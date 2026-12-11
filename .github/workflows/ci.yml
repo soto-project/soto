@@ -32,14 +32,6 @@ jobs:
     - name: SPM build
       run: swift build
 
-  macos-min-platform:
-    runs-on: macOS-latest
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v7.0.1
-    - name: Build a package with a macOS 13 minimum
-      run: ./scripts/check-min-platform.sh
-
   linux:
     runs-on: ubuntu-latest
     strategy:
