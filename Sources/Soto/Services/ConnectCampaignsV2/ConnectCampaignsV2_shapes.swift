@@ -287,7 +287,7 @@ extension ConnectCampaignsV2 {
         case telephony(TelephonyChannelSubtypeParameters)
         case whatsApp(WhatsAppChannelSubtypeParameters)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .email(let value):
@@ -327,7 +327,7 @@ extension ConnectCampaignsV2 {
         case lambda(LambdaIntegrationConfig)
         case qConnect(QConnectIntegrationConfig)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .customerProfiles(let value):
@@ -362,7 +362,7 @@ extension ConnectCampaignsV2 {
         case lambda(LambdaIntegrationIdentifier)
         case qConnect(QConnectIntegrationIdentifier)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .customerProfiles(let value):
@@ -397,7 +397,7 @@ extension ConnectCampaignsV2 {
         case lambda(LambdaIntegrationSummary)
         case qConnect(QConnectIntegrationSummary)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -430,7 +430,7 @@ extension ConnectCampaignsV2 {
         case customerProfilesSegmentArn(String)
         case eventTrigger(EventTrigger)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -449,7 +449,7 @@ extension ConnectCampaignsV2 {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .customerProfilesSegmentArn(let value):
@@ -482,7 +482,7 @@ extension ConnectCampaignsV2 {
         case preview(PreviewConfig)
         case progressive(ProgressiveConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -507,7 +507,7 @@ extension ConnectCampaignsV2 {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .agentless(let value):
@@ -584,7 +584,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.xAmzErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -845,7 +845,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.xAmzErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -1009,7 +1009,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.channelSubtype, key: "channelSubtype")
@@ -1035,7 +1035,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.config, key: "config")
@@ -1061,7 +1061,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.config, key: "config")
@@ -1085,7 +1085,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -1108,7 +1108,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -1133,7 +1133,7 @@ extension ConnectCampaignsV2 {
             self.connectInstanceId = connectInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.campaignDeletionPolicy, key: "campaignDeletionPolicy")
@@ -1159,7 +1159,7 @@ extension ConnectCampaignsV2 {
             self.integrationIdentifier = integrationIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectInstanceId, key: "connectInstanceId")
@@ -1186,7 +1186,7 @@ extension ConnectCampaignsV2 {
             self.connectInstanceId = connectInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectInstanceId, key: "connectInstanceId")
@@ -1209,7 +1209,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -1516,7 +1516,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -1552,7 +1552,7 @@ extension ConnectCampaignsV2 {
             self.connectInstanceId = connectInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectInstanceId, key: "connectInstanceId")
@@ -1588,7 +1588,7 @@ extension ConnectCampaignsV2 {
             self.connectInstanceId = connectInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectInstanceId, key: "connectInstanceId")
@@ -1624,7 +1624,7 @@ extension ConnectCampaignsV2 {
             self.connectInstanceId = connectInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectInstanceId, key: "connectInstanceId")
@@ -1737,7 +1737,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.xAmzErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -1755,7 +1755,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.state = try container.decode(CampaignState.self, forKey: .state)
@@ -1775,7 +1775,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.xAmzErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -1888,7 +1888,7 @@ extension ConnectCampaignsV2 {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectInstanceId, key: "connectInstanceId")
@@ -1932,7 +1932,7 @@ extension ConnectCampaignsV2 {
             self.arn = arn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "arn")
@@ -2018,7 +2018,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -2143,7 +2143,7 @@ extension ConnectCampaignsV2 {
             self.integrationConfig = integrationConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectInstanceId, key: "connectInstanceId")
@@ -2172,7 +2172,7 @@ extension ConnectCampaignsV2 {
             self.connectInstanceId = connectInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.communicationLimitsConfig, forKey: .communicationLimitsConfig)
@@ -2201,7 +2201,7 @@ extension ConnectCampaignsV2 {
             self.outboundRequests = outboundRequests
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -2250,7 +2250,7 @@ extension ConnectCampaignsV2 {
             self.profileOutboundRequests = profileOutboundRequests
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -2348,7 +2348,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.xAmzErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -2390,7 +2390,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -2439,7 +2439,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.xAmzErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -2544,7 +2544,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -2569,7 +2569,7 @@ extension ConnectCampaignsV2 {
             self.encryptionConfig = encryptionConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectInstanceId, key: "connectInstanceId")
@@ -2609,7 +2609,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -2682,7 +2682,7 @@ extension ConnectCampaignsV2 {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "arn")
@@ -2812,7 +2812,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.xAmzErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -2889,7 +2889,7 @@ extension ConnectCampaignsV2 {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "arn")
@@ -2921,7 +2921,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.channelSubtypeConfig, forKey: .channelSubtypeConfig)
@@ -2950,7 +2950,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.communicationLimitsOverride, forKey: .communicationLimitsOverride)
@@ -2979,7 +2979,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.communicationTimeConfig, forKey: .communicationTimeConfig)
@@ -3008,7 +3008,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.entryLimitsConfig, forKey: .entryLimitsConfig)
@@ -3037,7 +3037,7 @@ extension ConnectCampaignsV2 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.connectCampaignFlowArn, forKey: .connectCampaignFlowArn)
@@ -3068,7 +3068,7 @@ extension ConnectCampaignsV2 {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -3098,7 +3098,7 @@ extension ConnectCampaignsV2 {
             self.schedule = schedule
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -3127,7 +3127,7 @@ extension ConnectCampaignsV2 {
             self.source = source
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
@@ -3154,7 +3154,7 @@ extension ConnectCampaignsV2 {
             self.xAmzErrorType = xAmzErrorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.xAmzErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }

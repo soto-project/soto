@@ -445,7 +445,7 @@ extension EFS {
             self.sourceFileSystemId = sourceFileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.destinations, forKey: .destinations)
@@ -477,7 +477,7 @@ extension EFS {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -538,7 +538,7 @@ extension EFS {
             self.accessPointId = accessPointId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPointId, key: "AccessPointId")
@@ -561,7 +561,7 @@ extension EFS {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -584,7 +584,7 @@ extension EFS {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -607,7 +607,7 @@ extension EFS {
             self.mountTargetId = mountTargetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mountTargetId, key: "MountTargetId")
@@ -634,7 +634,7 @@ extension EFS {
             self.sourceFileSystemId = sourceFileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deletionMode, key: "deletionMode")
@@ -661,7 +661,7 @@ extension EFS {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -703,7 +703,7 @@ extension EFS {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accessPointId, key: "AccessPointId")
@@ -796,7 +796,7 @@ extension EFS {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -819,7 +819,7 @@ extension EFS {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -851,7 +851,7 @@ extension EFS {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.creationToken, key: "CreationToken")
@@ -906,7 +906,7 @@ extension EFS {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -929,7 +929,7 @@ extension EFS {
             self.mountTargetId = mountTargetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mountTargetId, key: "MountTargetId")
@@ -979,7 +979,7 @@ extension EFS {
             self.mountTargetId = mountTargetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accessPointId, key: "AccessPointId")
@@ -1043,7 +1043,7 @@ extension EFS {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.fileSystemId, key: "FileSystemId")
@@ -1096,7 +1096,7 @@ extension EFS {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -1429,7 +1429,7 @@ extension EFS {
             self.resourceId = resourceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -1479,7 +1479,7 @@ extension EFS {
             self.securityGroups = securityGroups
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mountTargetId, key: "MountTargetId")
@@ -1630,7 +1630,7 @@ extension EFS {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.backupPolicy, forKey: .backupPolicy)
@@ -1662,7 +1662,7 @@ extension EFS {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.bypassPolicyLockoutSafetyCheck, forKey: .bypassPolicyLockoutSafetyCheck)
@@ -1697,7 +1697,7 @@ extension EFS {
             self.lifecyclePolicies = lifecyclePolicies
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -1834,7 +1834,7 @@ extension EFS {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceId, key: "ResourceId")
@@ -1866,7 +1866,7 @@ extension EFS {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceId, key: "ResourceId")
@@ -1900,7 +1900,7 @@ extension EFS {
             self.replicationOverwriteProtection = replicationOverwriteProtection
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")
@@ -1932,7 +1932,7 @@ extension EFS {
             self.throughputMode = throughputMode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "FileSystemId")

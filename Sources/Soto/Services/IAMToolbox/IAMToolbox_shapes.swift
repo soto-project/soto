@@ -121,7 +121,7 @@ extension IAMToolbox {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.authorizationId, key: "authorizationId")

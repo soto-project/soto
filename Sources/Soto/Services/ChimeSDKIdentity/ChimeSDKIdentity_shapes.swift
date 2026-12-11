@@ -510,7 +510,7 @@ extension ChimeSDKIdentity {
             self.appInstanceArn = appInstanceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appInstanceAdminArn, forKey: .appInstanceAdminArn)
@@ -759,7 +759,7 @@ extension ChimeSDKIdentity {
             self.appInstanceArn = appInstanceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceAdminArn, key: "AppInstanceAdminArn")
@@ -787,7 +787,7 @@ extension ChimeSDKIdentity {
             self.appInstanceBotArn = appInstanceBotArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceBotArn, key: "AppInstanceBotArn")
@@ -811,7 +811,7 @@ extension ChimeSDKIdentity {
             self.appInstanceArn = appInstanceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
@@ -835,7 +835,7 @@ extension ChimeSDKIdentity {
             self.appInstanceUserArn = appInstanceUserArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceUserArn, key: "AppInstanceUserArn")
@@ -862,7 +862,7 @@ extension ChimeSDKIdentity {
             self.endpointId = endpointId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceUserArn, key: "AppInstanceUserArn")
@@ -892,7 +892,7 @@ extension ChimeSDKIdentity {
             self.appInstanceArn = appInstanceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceAdminArn, key: "AppInstanceAdminArn")
@@ -934,7 +934,7 @@ extension ChimeSDKIdentity {
             self.appInstanceBotArn = appInstanceBotArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceBotArn, key: "AppInstanceBotArn")
@@ -972,7 +972,7 @@ extension ChimeSDKIdentity {
             self.appInstanceArn = appInstanceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
@@ -1013,7 +1013,7 @@ extension ChimeSDKIdentity {
             self.endpointId = endpointId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceUserArn, key: "AppInstanceUserArn")
@@ -1053,7 +1053,7 @@ extension ChimeSDKIdentity {
             self.appInstanceUserArn = appInstanceUserArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceUserArn, key: "AppInstanceUserArn")
@@ -1172,7 +1172,7 @@ extension ChimeSDKIdentity {
             self.appInstanceArn = appInstanceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
@@ -1295,7 +1295,7 @@ extension ChimeSDKIdentity {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
@@ -1353,7 +1353,7 @@ extension ChimeSDKIdentity {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appInstanceArn, key: "app-instance-arn")
@@ -1411,7 +1411,7 @@ extension ChimeSDKIdentity {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceUserArn, key: "AppInstanceUserArn")
@@ -1465,7 +1465,7 @@ extension ChimeSDKIdentity {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appInstanceArn, key: "app-instance-arn")
@@ -1520,7 +1520,7 @@ extension ChimeSDKIdentity {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -1564,7 +1564,7 @@ extension ChimeSDKIdentity {
             self.resourceARN = resourceARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceARN, key: "arn")
@@ -1618,7 +1618,7 @@ extension ChimeSDKIdentity {
             self.appInstanceRetentionSettings = appInstanceRetentionSettings
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
@@ -1667,7 +1667,7 @@ extension ChimeSDKIdentity {
             self.expirationSettings = expirationSettings
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceUserArn, key: "AppInstanceUserArn")
@@ -1731,7 +1731,7 @@ extension ChimeSDKIdentity {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowMessages, forKey: .allowMessages)
@@ -1953,7 +1953,7 @@ extension ChimeSDKIdentity {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceBotArn, key: "AppInstanceBotArn")
@@ -2009,7 +2009,7 @@ extension ChimeSDKIdentity {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
@@ -2066,7 +2066,7 @@ extension ChimeSDKIdentity {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowMessages, forKey: .allowMessages)
@@ -2124,7 +2124,7 @@ extension ChimeSDKIdentity {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceUserArn, key: "AppInstanceUserArn")

@@ -90,7 +90,7 @@ extension PinpointSMSVoice {
             self.eventDestinationName = eventDestinationName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -138,7 +138,7 @@ extension PinpointSMSVoice {
             self.eventDestinationName = eventDestinationName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -161,7 +161,7 @@ extension PinpointSMSVoice {
             self.configurationSetName = configurationSetName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -239,7 +239,7 @@ extension PinpointSMSVoice {
             self.configurationSetName = configurationSetName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -291,7 +291,7 @@ extension PinpointSMSVoice {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -434,7 +434,7 @@ extension PinpointSMSVoice {
             self.eventDestinationName = eventDestinationName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")

@@ -224,7 +224,7 @@ extension ARCZonalShift {
             self.zonalShiftId = zonalShiftId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.zonalShiftId, key: "zonalShiftId")
@@ -286,7 +286,7 @@ extension ARCZonalShift {
             self.zonalShiftId = zonalShiftId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.zonalShiftId, key: "zonalShiftId")
@@ -444,7 +444,7 @@ extension ARCZonalShift {
             self.resourceIdentifier = resourceIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceIdentifier, key: "resourceIdentifier")
@@ -503,7 +503,7 @@ extension ARCZonalShift {
             self.resourceIdentifier = resourceIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceIdentifier, key: "resourceIdentifier")
@@ -570,7 +570,7 @@ extension ARCZonalShift {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -616,7 +616,7 @@ extension ARCZonalShift {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -667,7 +667,7 @@ extension ARCZonalShift {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -931,7 +931,7 @@ extension ARCZonalShift {
             self.resourceIdentifier = resourceIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowedWindows, forKey: .allowedWindows)
@@ -1021,7 +1021,7 @@ extension ARCZonalShift {
             self.zonalAutoshiftStatus = zonalAutoshiftStatus
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceIdentifier, key: "resourceIdentifier")
@@ -1071,7 +1071,7 @@ extension ARCZonalShift {
             self.zonalShiftId = zonalShiftId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)

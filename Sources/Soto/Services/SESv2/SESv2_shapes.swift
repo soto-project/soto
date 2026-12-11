@@ -691,7 +691,7 @@ extension SESv2 {
         /// Sign messages sent with the configuration set using S/MIME. For signing to apply, the email identity used to send a message must have an active S/MIME certificate association.
         case smimeScheme(SmimeSigningScheme)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -710,7 +710,7 @@ extension SESv2 {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .defaultScheme(let value):
@@ -1088,7 +1088,7 @@ extension SESv2 {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
@@ -1272,7 +1272,7 @@ extension SESv2 {
             self.eventDestinationName = eventDestinationName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -1404,7 +1404,7 @@ extension SESv2 {
             self.unsubscribeAll = unsubscribeAll
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributesData, forKey: .attributesData)
@@ -1561,7 +1561,7 @@ extension SESv2 {
             self.policyName = policyName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -2017,7 +2017,7 @@ extension SESv2 {
             self.eventDestinationName = eventDestinationName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -2040,7 +2040,7 @@ extension SESv2 {
             self.configurationSetName = configurationSetName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -2062,7 +2062,7 @@ extension SESv2 {
             self.contactListName = contactListName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
@@ -2087,7 +2087,7 @@ extension SESv2 {
             self.emailAddress = emailAddress
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
@@ -2110,7 +2110,7 @@ extension SESv2 {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -2136,7 +2136,7 @@ extension SESv2 {
             self.poolName = poolName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.poolName, key: "PoolName")
@@ -2161,7 +2161,7 @@ extension SESv2 {
             self.policyName = policyName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -2190,7 +2190,7 @@ extension SESv2 {
             self.emailIdentity = emailIdentity
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -2216,7 +2216,7 @@ extension SESv2 {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -2242,7 +2242,7 @@ extension SESv2 {
             self.endpointName = endpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointName, key: "EndpointName")
@@ -2283,7 +2283,7 @@ extension SESv2 {
             self.tenantName = tenantName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailAddress, key: "EmailAddress")
@@ -3108,7 +3108,7 @@ extension SESv2 {
             self.blacklistItemNames = blacklistItemNames
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.blacklistItemNames, key: "BlacklistItemNames")
@@ -3140,7 +3140,7 @@ extension SESv2 {
             self.configurationSetName = configurationSetName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -3172,7 +3172,7 @@ extension SESv2 {
             self.configurationSetName = configurationSetName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -3240,7 +3240,7 @@ extension SESv2 {
             self.contactListName = contactListName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
@@ -3295,7 +3295,7 @@ extension SESv2 {
             self.emailAddress = emailAddress
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
@@ -3356,7 +3356,7 @@ extension SESv2 {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -3416,7 +3416,7 @@ extension SESv2 {
             self.poolName = poolName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.poolName, key: "PoolName")
@@ -3448,7 +3448,7 @@ extension SESv2 {
             self.ip = ip
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ip, key: "Ip")
@@ -3486,7 +3486,7 @@ extension SESv2 {
             self.poolName = poolName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -3554,7 +3554,7 @@ extension SESv2 {
             self.reportId = reportId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reportId, key: "ReportId")
@@ -3602,7 +3602,7 @@ extension SESv2 {
             self.campaignId = campaignId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.campaignId, key: "CampaignId")
@@ -3640,7 +3640,7 @@ extension SESv2 {
             self.startDate = startDate
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domain, key: "Domain")
@@ -3710,7 +3710,7 @@ extension SESv2 {
             self.emailIdentity = emailIdentity
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -3746,7 +3746,7 @@ extension SESv2 {
             self.emailIdentity = emailIdentity
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -3818,7 +3818,7 @@ extension SESv2 {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -3862,7 +3862,7 @@ extension SESv2 {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
@@ -3930,7 +3930,7 @@ extension SESv2 {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
@@ -3998,7 +3998,7 @@ extension SESv2 {
             self.messageId = messageId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.messageId, key: "MessageId")
@@ -4046,7 +4046,7 @@ extension SESv2 {
             self.endpointName = endpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointName, key: "EndpointName")
@@ -4107,7 +4107,7 @@ extension SESv2 {
             self.reputationEntityType = reputationEntityType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reputationEntityReference, key: "ReputationEntityReference")
@@ -4147,7 +4147,7 @@ extension SESv2 {
             self.tenantName = tenantName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailAddress, key: "EmailAddress")
@@ -4451,7 +4451,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4491,7 +4491,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4555,7 +4555,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
@@ -4601,7 +4601,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4641,7 +4641,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4681,7 +4681,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4730,7 +4730,7 @@ extension SESv2 {
             self.subscribedDomain = subscribedDomain
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endDate, key: "EndDate")
@@ -4773,7 +4773,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4857,7 +4857,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4999,7 +4999,7 @@ extension SESv2 {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -5199,7 +5199,7 @@ extension SESv2 {
             self.tenantName = tenantName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endDate, key: "EndDate")
@@ -5244,7 +5244,7 @@ extension SESv2 {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "ResourceArn")
@@ -5959,7 +5959,7 @@ extension SESv2 {
             self.configurationSetName = configurationSetName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.archiveArn, forKey: .archiveArn)
@@ -5999,7 +5999,7 @@ extension SESv2 {
             self.tlsPolicy = tlsPolicy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -6036,7 +6036,7 @@ extension SESv2 {
             self.reputationMetricsEnabled = reputationMetricsEnabled
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -6064,7 +6064,7 @@ extension SESv2 {
             self.sendingEnabled = sendingEnabled
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -6098,7 +6098,7 @@ extension SESv2 {
             self.validationOptions = validationOptions
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -6132,7 +6132,7 @@ extension SESv2 {
             self.httpsPolicy = httpsPolicy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -6162,7 +6162,7 @@ extension SESv2 {
             self.vdmOptions = vdmOptions
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -6190,7 +6190,7 @@ extension SESv2 {
             self.ip = ip
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.destinationPoolName, forKey: .destinationPoolName)
@@ -6218,7 +6218,7 @@ extension SESv2 {
             self.scalingMode = scalingMode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.poolName, key: "PoolName")
@@ -6246,7 +6246,7 @@ extension SESv2 {
             self.warmupPercentage = warmupPercentage
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ip, key: "Ip")
@@ -6296,7 +6296,7 @@ extension SESv2 {
             self.emailIdentity = emailIdentity
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.configurationSetName, forKey: .configurationSetName)
@@ -6328,7 +6328,7 @@ extension SESv2 {
             self.signingEnabled = signingEnabled
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -6363,7 +6363,7 @@ extension SESv2 {
             self.signingAttributesOrigin = signingAttributesOrigin
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -6416,7 +6416,7 @@ extension SESv2 {
             self.emailIdentity = emailIdentity
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.emailForwardingEnabled, forKey: .emailForwardingEnabled)
@@ -6451,7 +6451,7 @@ extension SESv2 {
             self.mailFromDomain = mailFromDomain
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.behaviorOnMxFailure, forKey: .behaviorOnMxFailure)
@@ -7451,7 +7451,7 @@ extension SESv2 {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.templateData, forKey: .templateData)
@@ -7592,7 +7592,7 @@ extension SESv2 {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "ResourceArn")
@@ -7625,7 +7625,7 @@ extension SESv2 {
             self.eventDestinationName = eventDestinationName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -7683,7 +7683,7 @@ extension SESv2 {
             self.topics = topics
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
@@ -7722,7 +7722,7 @@ extension SESv2 {
             self.unsubscribeAll = unsubscribeAll
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributesData, forKey: .attributesData)
@@ -7767,7 +7767,7 @@ extension SESv2 {
             self.templateSubject = templateSubject
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.failureRedirectionURL, forKey: .failureRedirectionURL)
@@ -7810,7 +7810,7 @@ extension SESv2 {
             self.policyName = policyName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -7846,7 +7846,7 @@ extension SESv2 {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.templateContent, forKey: .templateContent)
@@ -7881,7 +7881,7 @@ extension SESv2 {
             self.sendingStatus = sendingStatus
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reputationEntityReference, key: "ReputationEntityReference")
@@ -7917,7 +7917,7 @@ extension SESv2 {
             self.reputationEntityType = reputationEntityType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.reputationEntityPolicy, forKey: .reputationEntityPolicy)

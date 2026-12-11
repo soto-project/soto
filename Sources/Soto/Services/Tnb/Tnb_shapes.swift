@@ -206,7 +206,7 @@ extension Tnb {
             self.nsLcmOpOccId = nsLcmOpOccId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsLcmOpOccId, key: "nsLcmOpOccId")
@@ -405,7 +405,7 @@ extension Tnb {
             self.vnfPkgId = vnfPkgId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vnfPkgId, key: "vnfPkgId")
@@ -427,7 +427,7 @@ extension Tnb {
             self.nsInstanceId = nsInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsInstanceId, key: "nsInstanceId")
@@ -449,7 +449,7 @@ extension Tnb {
             self.nsdInfoId = nsdInfoId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsdInfoId, key: "nsdInfoId")
@@ -503,7 +503,7 @@ extension Tnb {
             self.vnfInstanceId = vnfInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vnfInstanceId, key: "vnfInstanceId")
@@ -602,7 +602,7 @@ extension Tnb {
             self.vnfPkgId = vnfPkgId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accept, key: "Accept")
@@ -629,7 +629,7 @@ extension Tnb {
             self.packageContent = packageContent
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentType = try response.decodeHeaderIfPresent(PackageContentType.self, key: "Content-Type")
@@ -651,7 +651,7 @@ extension Tnb {
             self.vnfPkgId = vnfPkgId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accept, key: "Accept")
@@ -678,7 +678,7 @@ extension Tnb {
             self.vnfd = vnfd
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentType = try response.decodeHeaderIfPresent(DescriptorContentType.self, key: "Content-Type")
@@ -697,7 +697,7 @@ extension Tnb {
             self.vnfPkgId = vnfPkgId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vnfPkgId, key: "vnfPkgId")
@@ -808,7 +808,7 @@ extension Tnb {
             self.nsInstanceId = nsInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsInstanceId, key: "nsInstanceId")
@@ -896,7 +896,7 @@ extension Tnb {
             self.nsLcmOpOccId = nsLcmOpOccId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsLcmOpOccId, key: "nsLcmOpOccId")
@@ -1035,7 +1035,7 @@ extension Tnb {
             self.nsdInfoId = nsdInfoId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accept, key: "Accept")
@@ -1062,7 +1062,7 @@ extension Tnb {
             self.nsdContent = nsdContent
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentType = try response.decodeHeaderIfPresent(PackageContentType.self, key: "Content-Type")
@@ -1081,7 +1081,7 @@ extension Tnb {
             self.nsdInfoId = nsdInfoId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsdInfoId, key: "nsdInfoId")
@@ -1107,7 +1107,7 @@ extension Tnb {
             self.nsd = nsd
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentType = try response.decodeHeaderIfPresent(DescriptorContentType.self, key: "Content-Type")
@@ -1126,7 +1126,7 @@ extension Tnb {
             self.nsdInfoId = nsdInfoId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsdInfoId, key: "nsdInfoId")
@@ -1304,7 +1304,7 @@ extension Tnb {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalParamsForNs, forKey: .additionalParamsForNs)
@@ -1431,7 +1431,7 @@ extension Tnb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max_results")
@@ -1539,7 +1539,7 @@ extension Tnb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max_results")
@@ -1639,7 +1639,7 @@ extension Tnb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max_results")
@@ -1724,7 +1724,7 @@ extension Tnb {
             self.nsInstanceId = nsInstanceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max_results")
@@ -1871,7 +1871,7 @@ extension Tnb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max_results")
@@ -1908,7 +1908,7 @@ extension Tnb {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2000,7 +2000,7 @@ extension Tnb {
             self.vnfPkgId = vnfPkgId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.contentType, key: "Content-Type")
@@ -2077,7 +2077,7 @@ extension Tnb {
             self.nsdInfoId = nsdInfoId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.contentType, key: "Content-Type")
@@ -2155,7 +2155,7 @@ extension Tnb {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2192,7 +2192,7 @@ extension Tnb {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsInstanceId, key: "nsInstanceId")
@@ -2261,7 +2261,7 @@ extension Tnb {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2313,7 +2313,7 @@ extension Tnb {
             self.vnfPkgId = vnfPkgId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.operationalState, forKey: .operationalState)
@@ -2364,7 +2364,7 @@ extension Tnb {
             self.updateType = updateType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.modifyVnfInfoData, forKey: .modifyVnfInfoData)
@@ -2445,7 +2445,7 @@ extension Tnb {
             self.nsdOperationalState = nsdOperationalState
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.nsdInfoId, key: "nsdInfoId")
@@ -2512,7 +2512,7 @@ extension Tnb {
             self.vnfPkgId = vnfPkgId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.contentType, key: "Content-Type")
@@ -2589,7 +2589,7 @@ extension Tnb {
             self.nsdInfoId = nsdInfoId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.contentType, key: "Content-Type")

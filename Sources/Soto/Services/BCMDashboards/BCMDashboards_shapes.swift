@@ -189,7 +189,7 @@ extension BCMDashboards {
         /// The configuration for tabular display of the widget data.
         case table(TableDisplayConfigStruct)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -208,7 +208,7 @@ extension BCMDashboards {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .graph(let value):
@@ -248,7 +248,7 @@ extension BCMDashboards {
         /// The parameters for querying Savings Plans utilization data, showing how effectively your Savings Plans are being used.
         case savingsPlansUtilization(SavingsPlansUtilizationQuery)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -276,7 +276,7 @@ extension BCMDashboards {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .costAndUsage(let value):
@@ -446,7 +446,7 @@ extension BCMDashboards {
             self.scheduledReport = scheduledReport
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")
@@ -670,7 +670,7 @@ extension BCMDashboards {
             self.dryRun = dryRun
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arn, forKey: .arn)

@@ -614,7 +614,7 @@ extension Resiliencehubv2 {
         /// Contains details about a policy for which organization sharing was revoked, including the number of services that were affected.
         case policySharingRevoked(PolicySharingRevokedMetadata)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -653,7 +653,7 @@ extension Resiliencehubv2 {
         /// The S3 location where the report was written.
         case s3ReportOutput(S3ReportOutput)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -687,7 +687,7 @@ extension Resiliencehubv2 {
         case resourceTags([ResourceTag])
         case tfStateFileUrl(String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .cfnStackArn(let value):
@@ -776,7 +776,7 @@ extension Resiliencehubv2 {
         /// Metadata for a service workflow updated event.
         case serviceWorkflowUpdated(ServiceWorkflowUpdatedMetadata)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -889,7 +889,7 @@ extension Resiliencehubv2 {
         /// Metadata for a system user journey updated event.
         case systemUserJourneyUpdated(SystemUserJourneyUpdatedMetadata)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -948,7 +948,7 @@ extension Resiliencehubv2 {
         /// An error that prevented event collection from the source.
         case error(TestRunSourceEventError)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -979,7 +979,7 @@ extension Resiliencehubv2 {
         /// A success criteria alarm snapshot captured for the test run.
         case successCriteriaAlarm(TestRunSuccessCriteriaAlarmSummary)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1010,7 +1010,7 @@ extension Resiliencehubv2 {
         /// A success criteria alarm that determines whether the test passes or fails.
         case successCriteriaAlarm(SuccessCriteriaAlarmInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .observabilityAlarm(let value):
@@ -1041,7 +1041,7 @@ extension Resiliencehubv2 {
         /// A configured success criteria alarm.
         case successCriteriaAlarm(SuccessCriteriaAlarmSummary)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2789,7 +2789,7 @@ extension Resiliencehubv2 {
             self.serviceArn = serviceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.serviceArn, key: "serviceArn")
@@ -2848,7 +2848,7 @@ extension Resiliencehubv2 {
             self.serviceArn = serviceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.findingId, key: "findingId")
@@ -2888,7 +2888,7 @@ extension Resiliencehubv2 {
             self.policyArn = policyArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.policyArn, key: "policyArn")
@@ -2924,7 +2924,7 @@ extension Resiliencehubv2 {
             self.serviceArn = serviceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.serviceArn, key: "serviceArn")
@@ -2960,7 +2960,7 @@ extension Resiliencehubv2 {
             self.systemArn = systemArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.systemArn, key: "systemArn")
@@ -3000,7 +3000,7 @@ extension Resiliencehubv2 {
             self.testId = testId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.serviceArn, key: "serviceArn")
@@ -3042,7 +3042,7 @@ extension Resiliencehubv2 {
             self.testRunId = testRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.serviceArn, key: "serviceArn")
@@ -3081,7 +3081,7 @@ extension Resiliencehubv2 {
             self.testTemplateArn = testTemplateArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.testTemplateArn, key: "testTemplateArn")
@@ -3120,7 +3120,7 @@ extension Resiliencehubv2 {
             self.userJourneyId = userJourneyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.systemArn, key: "systemArn")
@@ -3377,7 +3377,7 @@ extension Resiliencehubv2 {
             self.source = source
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3437,7 +3437,7 @@ extension Resiliencehubv2 {
             self.serviceArn = serviceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3505,7 +3505,7 @@ extension Resiliencehubv2 {
             self.startedAfter = startedAfter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assessmentStatuses, key: "assessmentStatuses")
@@ -3570,7 +3570,7 @@ extension Resiliencehubv2 {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.failureCategory, key: "failureCategory")
@@ -3626,7 +3626,7 @@ extension Resiliencehubv2 {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3678,7 +3678,7 @@ extension Resiliencehubv2 {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "accountId")
@@ -3738,7 +3738,7 @@ extension Resiliencehubv2 {
             self.startTime = startTime
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "endTime")
@@ -3798,7 +3798,7 @@ extension Resiliencehubv2 {
             self.testRunId = testRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3855,7 +3855,7 @@ extension Resiliencehubv2 {
             self.testRunId = testRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3919,7 +3919,7 @@ extension Resiliencehubv2 {
             self.serviceFunctionId = serviceFunctionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.awsRegion, key: "awsRegion")
@@ -3997,7 +3997,7 @@ extension Resiliencehubv2 {
             self.startTime = startTime
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "endTime")
@@ -4050,7 +4050,7 @@ extension Resiliencehubv2 {
             self.serviceArn = serviceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4100,7 +4100,7 @@ extension Resiliencehubv2 {
             self.serviceArn = serviceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4164,7 +4164,7 @@ extension Resiliencehubv2 {
             self.userJourneyId = userJourneyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "accountId")
@@ -4239,7 +4239,7 @@ extension Resiliencehubv2 {
             self.systemArn = systemArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "endTime")
@@ -4293,7 +4293,7 @@ extension Resiliencehubv2 {
             self.ouId = ouId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4340,7 +4340,7 @@ extension Resiliencehubv2 {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -4383,7 +4383,7 @@ extension Resiliencehubv2 {
             self.testRunId = testRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4445,7 +4445,7 @@ extension Resiliencehubv2 {
             self.testRunId = testRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endedAt, key: "endedAt")
@@ -4506,7 +4506,7 @@ extension Resiliencehubv2 {
             self.testRunId = testRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4569,7 +4569,7 @@ extension Resiliencehubv2 {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4626,7 +4626,7 @@ extension Resiliencehubv2 {
             self.testId = testId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4685,7 +4685,7 @@ extension Resiliencehubv2 {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4753,7 +4753,7 @@ extension Resiliencehubv2 {
             self.serviceArn = serviceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4803,7 +4803,7 @@ extension Resiliencehubv2 {
             self.systemArn = systemArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -6763,7 +6763,7 @@ extension Resiliencehubv2 {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -7417,7 +7417,7 @@ extension Resiliencehubv2 {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")

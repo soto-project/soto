@@ -572,7 +572,7 @@ extension RAM {
             self.permissionArn = permissionArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -619,7 +619,7 @@ extension RAM {
             self.permissionVersion = permissionVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -664,7 +664,7 @@ extension RAM {
             self.resourceShareArn = resourceShareArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -1662,7 +1662,7 @@ extension RAM {
             self.resourceShareArn = resourceShareArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceShareArn, key: "resourceShareArn")

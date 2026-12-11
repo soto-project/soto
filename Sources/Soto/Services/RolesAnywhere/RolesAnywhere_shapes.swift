@@ -74,7 +74,7 @@ extension RolesAnywhere {
         /// The PEM-encoded data for the certificate anchor. Included for trust anchors of type CERTIFICATE_BUNDLE.
         case x509CertificateData(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -93,7 +93,7 @@ extension RolesAnywhere {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .acmPcaArn(let value):
@@ -338,7 +338,7 @@ extension RolesAnywhere {
             self.specifiers = specifiers
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.certificateField, key: "certificateField")
@@ -482,7 +482,7 @@ extension RolesAnywhere {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -519,7 +519,7 @@ extension RolesAnywhere {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
@@ -748,7 +748,7 @@ extension RolesAnywhere {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.certificateField, forKey: .certificateField)
@@ -867,7 +867,7 @@ extension RolesAnywhere {
             self.crlId = crlId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.crlId, key: "crlId")
@@ -891,7 +891,7 @@ extension RolesAnywhere {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.profileId, key: "profileId")
@@ -915,7 +915,7 @@ extension RolesAnywhere {
             self.subjectId = subjectId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.subjectId, key: "subjectId")
@@ -939,7 +939,7 @@ extension RolesAnywhere {
             self.trustAnchorId = trustAnchorId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.trustAnchorId, key: "trustAnchorId")
@@ -1231,7 +1231,7 @@ extension RolesAnywhere {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.crlData, forKey: .crlData)
@@ -1281,7 +1281,7 @@ extension RolesAnywhere {
             self.sessionPolicy = sessionPolicy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.acceptRoleSessionName, forKey: .acceptRoleSessionName)
@@ -1334,7 +1334,7 @@ extension RolesAnywhere {
             self.trustAnchorId = trustAnchorId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.name, forKey: .name)

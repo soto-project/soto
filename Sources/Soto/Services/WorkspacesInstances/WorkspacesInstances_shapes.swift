@@ -1221,7 +1221,7 @@ extension WorkspacesInstances {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
@@ -1959,7 +1959,7 @@ extension WorkspacesInstances {
             self.serviceCode = serviceCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)

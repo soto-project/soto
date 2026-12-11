@@ -352,7 +352,7 @@ extension PartnerCentralAccount {
         /// The seller profile information for the participant.
         case sellerProfile(SellerProfileSummary)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -387,7 +387,7 @@ extension PartnerCentralAccount {
         /// Details about a field-level validation error, if applicable.
         case fieldValidationError(FieldValidationError)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -418,7 +418,7 @@ extension PartnerCentralAccount {
         /// The registrant verification details to be used when starting an individual identity verification process.
         case registrantVerificationDetails(RegistrantVerificationDetails)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .businessVerificationDetails(let value):
@@ -449,7 +449,7 @@ extension PartnerCentralAccount {
         /// The response details from a registrant verification process, including verification results and any additional steps required for identity confirmation.
         case registrantVerificationResponse(RegistrantVerificationResponse)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(

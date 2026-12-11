@@ -63,7 +63,7 @@ extension SignerData {
             self.signatureTimestamp = signatureTimestamp
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.certificateHashes, key: "certificateHashes")

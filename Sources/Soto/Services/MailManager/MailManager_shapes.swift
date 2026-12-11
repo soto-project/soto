@@ -559,7 +559,7 @@ extension MailManager {
         /// A string expression to evaluate against email attributes.
         case stringExpression(ArchiveStringExpression)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -578,7 +578,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .booleanExpression(let value):
@@ -609,7 +609,7 @@ extension MailManager {
         /// The structure type for a boolean condition that provides the address lists to evaluate incoming traffic on.
         case isInAddressList(IngressIsInAddressList)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -628,7 +628,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .analysis(let value):
@@ -661,7 +661,7 @@ extension MailManager {
         /// The mutual TLS authentication configuration of the ingress endpoint resource.
         case tlsAuthConfiguration(TlsAuthConfiguration)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .secretArn(let value):
@@ -699,7 +699,7 @@ extension MailManager {
         /// The enum type representing the allowed attribute types for a string condition.
         case attribute(IngressStringEmailAttribute)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -718,7 +718,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .analysis(let value):
@@ -749,7 +749,7 @@ extension MailManager {
         /// Specifies the network configuration for the public ingress point.
         case publicNetworkConfiguration(PublicNetworkConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -768,7 +768,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .privateNetworkConfiguration(let value):
@@ -805,7 +805,7 @@ extension MailManager {
         /// This represents a TLS based condition matching on the incoming mail. It performs the operation configured in 'Operator' and evaluates the 'Protocol' object against the 'Value'.
         case tlsExpression(IngressTlsProtocolExpression)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -833,7 +833,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .booleanExpression(let value):
@@ -879,7 +879,7 @@ extension MailManager {
         /// The ARN of the secret created in secrets manager where the relay server's SMTP credentials are stored.
         case secretArn(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -898,7 +898,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .noAuthentication(let value):
@@ -949,7 +949,7 @@ extension MailManager {
         /// This action writes the MIME content of the email to an S3 bucket.
         case writeToS3(S3Action)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -998,7 +998,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .addHeader(let value):
@@ -1081,7 +1081,7 @@ extension MailManager {
         /// The structure representing the address lists and address list attribute that will be used in evaluation of boolean expression.
         case isInAddressList(RuleIsInAddressList)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1103,7 +1103,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .analysis(let value):
@@ -1147,7 +1147,7 @@ extension MailManager {
         /// The condition applies to a verdict expression passed in this field.
         case verdictExpression(RuleVerdictExpression)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1178,7 +1178,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .booleanExpression(let value):
@@ -1233,7 +1233,7 @@ extension MailManager {
         /// The email MIME X-Header attribute to evaluate in a string condition expression.
         case mimeHeaderAttribute(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1258,7 +1258,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .analysis(let value):
@@ -1297,7 +1297,7 @@ extension MailManager {
         /// The email verdict attribute to evaluate in a string verdict expression.
         case attribute(RuleVerdictAttribute)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1316,7 +1316,7 @@ extension MailManager {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .analysis(let value):

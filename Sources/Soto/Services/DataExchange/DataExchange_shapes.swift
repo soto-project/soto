@@ -313,7 +313,7 @@ extension DataExchange {
             self.dataGrantArn = dataGrantArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataGrantArn, key: "DataGrantArn")
@@ -642,7 +642,7 @@ extension DataExchange {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
@@ -1031,7 +1031,7 @@ extension DataExchange {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)
@@ -1337,7 +1337,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "AssetId")
@@ -1363,7 +1363,7 @@ extension DataExchange {
             self.dataGrantId = dataGrantId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataGrantId, key: "DataGrantId")
@@ -1385,7 +1385,7 @@ extension DataExchange {
             self.dataSetId = dataSetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -1407,7 +1407,7 @@ extension DataExchange {
             self.eventActionId = eventActionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.eventActionId, key: "EventActionId")
@@ -1428,7 +1428,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -1737,7 +1737,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "AssetId")
@@ -1819,7 +1819,7 @@ extension DataExchange {
             self.dataGrantId = dataGrantId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataGrantId, key: "DataGrantId")
@@ -1915,7 +1915,7 @@ extension DataExchange {
             self.dataSetId = dataSetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -1993,7 +1993,7 @@ extension DataExchange {
             self.eventActionId = eventActionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.eventActionId, key: "EventActionId")
@@ -2051,7 +2051,7 @@ extension DataExchange {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
@@ -2121,7 +2121,7 @@ extension DataExchange {
             self.dataGrantArn = dataGrantArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataGrantArn, key: "DataGrantArn")
@@ -2212,7 +2212,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -2888,7 +2888,7 @@ extension DataExchange {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -2936,7 +2936,7 @@ extension DataExchange {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -2986,7 +2986,7 @@ extension DataExchange {
             self.origin = origin
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3035,7 +3035,7 @@ extension DataExchange {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.eventSourceId, key: "eventSourceId")
@@ -3087,7 +3087,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.dataSetId, key: "dataSetId")
@@ -3137,7 +3137,7 @@ extension DataExchange {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.acceptanceState, key: "acceptanceState")
@@ -3189,7 +3189,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -3235,7 +3235,7 @@ extension DataExchange {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3656,7 +3656,7 @@ extension DataExchange {
             self.revocationComment = revocationComment
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -3926,7 +3926,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.assetId, key: "x-amzn-dataexchange-asset-id")
@@ -3954,7 +3954,7 @@ extension DataExchange {
             self.responseHeaders = responseHeaders
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
@@ -3988,7 +3988,7 @@ extension DataExchange {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4047,7 +4047,7 @@ extension DataExchange {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
@@ -4126,7 +4126,7 @@ extension DataExchange {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -4150,7 +4150,7 @@ extension DataExchange {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -4178,7 +4178,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "AssetId")
@@ -4265,7 +4265,7 @@ extension DataExchange {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -4347,7 +4347,7 @@ extension DataExchange {
             self.eventActionId = eventActionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.action, forKey: .action)
@@ -4413,7 +4413,7 @@ extension DataExchange {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)

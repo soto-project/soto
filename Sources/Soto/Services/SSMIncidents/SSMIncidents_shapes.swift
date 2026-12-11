@@ -155,7 +155,7 @@ extension SSMIncidents {
         /// The list of string values that the filter matches.
         case stringValues([String])
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .integerValues(let value):
@@ -186,7 +186,7 @@ extension SSMIncidents {
         /// Used to remove the chat channel from an incident record or response plan.
         case empty(EmptyChatChannel)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -205,7 +205,7 @@ extension SSMIncidents {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .chatbotSns(let value):
@@ -242,7 +242,7 @@ extension SSMIncidents {
         /// The value is equal to the provided string or integer.
         case equals(AttributeValueList)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .after(let value):
@@ -276,7 +276,7 @@ extension SSMIncidents {
         /// The Amazon Resource Name (ARN) of an Amazon Web Services resource referenced in a TimelineEvent.
         case resource(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -295,7 +295,7 @@ extension SSMIncidents {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .relatedItemId(let value):
@@ -328,7 +328,7 @@ extension SSMIncidents {
         /// Information about the CodeDeploy deployment associated with the finding.
         case codeDeployDeployment(CodeDeployDeployment)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -363,7 +363,7 @@ extension SSMIncidents {
         /// The URL, if the related item is a non-Amazon Web Services resource.
         case url(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -388,7 +388,7 @@ extension SSMIncidents {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .arn(let value):
@@ -430,7 +430,7 @@ extension SSMIncidents {
         /// Details about the related item you're deleting.
         case itemToRemove(ItemIdentifier)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .itemToAdd(let value):
@@ -461,7 +461,7 @@ extension SSMIncidents {
         /// Details about the Amazon Web Services Region that you're deleting to the replication set.
         case deleteRegionAction(DeleteRegionAction)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .addRegionAction(let value):
@@ -906,7 +906,7 @@ extension SSMIncidents {
             self.arn = arn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.arn, key: "arn")
@@ -1116,7 +1116,7 @@ extension SSMIncidents {
             self.arn = arn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.arn, key: "arn")
@@ -1153,7 +1153,7 @@ extension SSMIncidents {
             self.arn = arn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.arn, key: "arn")
@@ -1196,7 +1196,7 @@ extension SSMIncidents {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -1245,7 +1245,7 @@ extension SSMIncidents {
             self.arn = arn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.arn, key: "arn")
@@ -1313,7 +1313,7 @@ extension SSMIncidents {
             self.incidentRecordArn = incidentRecordArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.eventId, key: "eventId")
@@ -1787,7 +1787,7 @@ extension SSMIncidents {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2292,7 +2292,7 @@ extension SSMIncidents {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2421,7 +2421,7 @@ extension SSMIncidents {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")

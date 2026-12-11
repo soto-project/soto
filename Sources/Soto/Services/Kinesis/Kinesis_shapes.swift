@@ -253,7 +253,7 @@ extension Kinesis {
         /// After you call SubscribeToShard, Kinesis Data Streams sends events of this type to your consumer. For an example of how to handle these events, see Enhanced Fan-Out Using the Kinesis Data Streams API.
         case subscribeToShardEvent(SubscribeToShardEvent)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3295,7 +3295,7 @@ extension Kinesis {
             self.eventStream = eventStream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.eventStream = try container.decode(AWSEventStream<SubscribeToShardEventStream>.self)
         }

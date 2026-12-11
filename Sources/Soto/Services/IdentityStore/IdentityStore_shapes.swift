@@ -105,7 +105,7 @@ extension IdentityStore {
         /// An entity attribute that's unique to a specific entity.
         case uniqueAttribute(UniqueAttribute)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .externalId(let value):
@@ -1265,7 +1265,7 @@ extension IdentityStore {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -1799,7 +1799,7 @@ extension IdentityStore {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.reason = try container.decodeIfPresent(ThrottlingExceptionReason.self, forKey: .reason)

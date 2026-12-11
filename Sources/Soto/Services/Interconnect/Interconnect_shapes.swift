@@ -79,7 +79,7 @@ extension Interconnect {
         /// Identifies an DirectConnect Gateway attach point by DirectConnectGatewayID.
         case directConnectGateway(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -98,7 +98,7 @@ extension Interconnect {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .arn(let value):
@@ -133,7 +133,7 @@ extension Interconnect {
         /// The provider's name. Specifically, connections to/from this Last Mile Provider will be considered LastMile connections.
         case lastMileProvider(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -152,7 +152,7 @@ extension Interconnect {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .cloudServiceProvider(let value):

@@ -309,7 +309,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -377,7 +377,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -487,7 +487,7 @@ extension NovaAct {
             self.workflowDefinitionName = workflowDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.clientInfo, forKey: .clientInfo)
@@ -547,7 +547,7 @@ extension NovaAct {
             self.workflowDefinitionName = workflowDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowDefinitionName, key: "workflowDefinitionName")
@@ -588,7 +588,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowDefinitionName, key: "workflowDefinitionName")
@@ -628,7 +628,7 @@ extension NovaAct {
             self.workflowDefinitionName = workflowDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowDefinitionName, key: "workflowDefinitionName")
@@ -690,7 +690,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowDefinitionName, key: "workflowDefinitionName")
@@ -759,7 +759,7 @@ extension NovaAct {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.reason = try container.decodeIfPresent(InternalServerExceptionReason.self, forKey: .reason)
@@ -795,7 +795,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actId, key: "actId")
@@ -869,7 +869,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -925,7 +925,7 @@ extension NovaAct {
             self.clientCompatibilityVersion = clientCompatibilityVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientCompatibilityVersion, key: "clientCompatibilityVersion")
@@ -977,7 +977,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1037,7 +1037,7 @@ extension NovaAct {
             self.sortOrder = sortOrder
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1094,7 +1094,7 @@ extension NovaAct {
             self.workflowDefinitionName = workflowDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1268,7 +1268,7 @@ extension NovaAct {
             self.serviceCode = serviceCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)
@@ -1354,7 +1354,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actId, key: "actId")
@@ -1399,7 +1399,7 @@ extension NovaAct {
             self.workflowRunId = workflowRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.status, forKey: .status)

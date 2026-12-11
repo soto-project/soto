@@ -71,7 +71,7 @@ extension SageMakerA2IRuntime {
             self.humanLoopName = humanLoopName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.humanLoopName, key: "HumanLoopName")
@@ -99,7 +99,7 @@ extension SageMakerA2IRuntime {
             self.humanLoopName = humanLoopName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.humanLoopName, key: "HumanLoopName")
@@ -264,7 +264,7 @@ extension SageMakerA2IRuntime {
             self.sortOrder = sortOrder
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._creationTimeAfter, key: "CreationTimeAfter")

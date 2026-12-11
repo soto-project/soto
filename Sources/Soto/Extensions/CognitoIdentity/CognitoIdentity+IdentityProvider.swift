@@ -35,13 +35,13 @@ public struct IdentityProviderFactory: Sendable {
         public let logger: Logger
     }
 
-    private let cb: @Sendable (Context) -> IdentityProvider
+    private let cb: @Sendable (Context) -> any IdentityProvider
 
-    private init(cb: @escaping @Sendable (Context) -> IdentityProvider) {
+    private init(cb: @escaping @Sendable (Context) -> any IdentityProvider) {
         self.cb = cb
     }
 
-    func createProvider(context: Context) -> IdentityProvider {
+    func createProvider(context: Context) -> any IdentityProvider {
         self.cb(context)
     }
 }
@@ -59,7 +59,7 @@ extension CognitoIdentity {
 
     struct StaticIdentityProvider: IdentityProvider {
         let logins: [String: String]?
-        let getIdentityIdTask: Task<String, Error>
+        let getIdentityIdTask: Task<String, any Error>
 
         init(logins: [String: String]?, context: IdentityProviderFactory.Context) {
             self.logins = logins
@@ -129,7 +129,7 @@ extension CognitoIdentity {
 
 extension IdentityProviderFactory {
     /// Create your owncustom `IdentityProvider` given the IdentityProvider Context
-    public static func custom(_ factory: @escaping @Sendable (Context) -> IdentityProvider) -> Self {
+    public static func custom(_ factory: @escaping @Sendable (Context) -> any IdentityProvider) -> Self {
         Self(cb: factory)
     }
 

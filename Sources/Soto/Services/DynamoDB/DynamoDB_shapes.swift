@@ -573,7 +573,7 @@ extension DynamoDB {
         /// An attribute of type String Set. For example:  "SS": ["Giraffe", "Hippo" ,"Zebra"]
         case ss([String])
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -616,7 +616,7 @@ extension DynamoDB {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .b(let value):
@@ -682,7 +682,7 @@ extension DynamoDB {
         /// A request to perform an UpdateItem operation.
         case update(Update)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .conditionCheck(let value):
@@ -4806,7 +4806,7 @@ extension DynamoDB {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.confirmRemoveSelfResourceAccess, key: "x-amz-confirm-remove-self-resource-access")

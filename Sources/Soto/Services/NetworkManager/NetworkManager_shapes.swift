@@ -520,7 +520,7 @@ extension NetworkManager {
             self.attachmentId = attachmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -584,7 +584,7 @@ extension NetworkManager {
             self.linkId = linkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.connectPeerId, forKey: .connectPeerId)
@@ -643,7 +643,7 @@ extension NetworkManager {
             self.linkId = linkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.customerGatewayArn, forKey: .customerGatewayArn)
@@ -699,7 +699,7 @@ extension NetworkManager {
             self.linkId = linkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.deviceId, forKey: .deviceId)
@@ -754,7 +754,7 @@ extension NetworkManager {
             self.transitGatewayConnectPeerArn = transitGatewayConnectPeerArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.deviceId, forKey: .deviceId)
@@ -2021,7 +2021,7 @@ extension NetworkManager {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.connectedDeviceId, forKey: .connectedDeviceId)
@@ -2228,7 +2228,7 @@ extension NetworkManager {
             self.vendor = vendor
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.awsLocation, forKey: .awsLocation)
@@ -2426,7 +2426,7 @@ extension NetworkManager {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.bandwidth, forKey: .bandwidth)
@@ -2496,7 +2496,7 @@ extension NetworkManager {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -2814,7 +2814,7 @@ extension NetworkManager {
             self.attachmentId = attachmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -2851,7 +2851,7 @@ extension NetworkManager {
             self.connectPeerId = connectPeerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectPeerId, key: "ConnectPeerId")
@@ -2891,7 +2891,7 @@ extension NetworkManager {
             self.globalNetworkId = globalNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectionId, key: "ConnectionId")
@@ -2934,7 +2934,7 @@ extension NetworkManager {
             self.policyVersionId = policyVersionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -2975,7 +2975,7 @@ extension NetworkManager {
             self.prefixListArn = prefixListArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -3019,7 +3019,7 @@ extension NetworkManager {
             self.coreNetworkId = coreNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -3059,7 +3059,7 @@ extension NetworkManager {
             self.globalNetworkId = globalNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deviceId, key: "DeviceId")
@@ -3099,7 +3099,7 @@ extension NetworkManager {
             self.globalNetworkId = globalNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -3139,7 +3139,7 @@ extension NetworkManager {
             self.linkId = linkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -3179,7 +3179,7 @@ extension NetworkManager {
             self.peeringId = peeringId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.peeringId, key: "PeeringId")
@@ -3216,7 +3216,7 @@ extension NetworkManager {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3246,7 +3246,7 @@ extension NetworkManager {
             self.siteId = siteId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -3289,7 +3289,7 @@ extension NetworkManager {
             self.transitGatewayArn = transitGatewayArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -3335,7 +3335,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.globalNetworkIds, key: "globalNetworkIds")
@@ -3470,7 +3470,7 @@ extension NetworkManager {
             self.globalNetworkId = globalNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectPeerId, key: "ConnectPeerId")
@@ -3513,7 +3513,7 @@ extension NetworkManager {
             self.globalNetworkId = globalNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.customerGatewayArn, key: "CustomerGatewayArn")
@@ -3559,7 +3559,7 @@ extension NetworkManager {
             self.linkId = linkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deviceId, key: "deviceId")
@@ -3605,7 +3605,7 @@ extension NetworkManager {
             self.transitGatewayConnectPeerArn = transitGatewayConnectPeerArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -3666,7 +3666,7 @@ extension NetworkManager {
             self.policyVersionId = policyVersionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -3694,7 +3694,7 @@ extension NetworkManager {
             self.attachmentId = attachmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -3740,7 +3740,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.connectPeerIds, key: "connectPeerIds")
@@ -3792,7 +3792,7 @@ extension NetworkManager {
             self.connectPeerId = connectPeerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectPeerId, key: "ConnectPeerId")
@@ -3841,7 +3841,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.connectionIds, key: "connectionIds")
@@ -3905,7 +3905,7 @@ extension NetworkManager {
             self.policyVersionId = policyVersionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -3962,7 +3962,7 @@ extension NetworkManager {
             self.policyVersionId = policyVersionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -4016,7 +4016,7 @@ extension NetworkManager {
             self.policyVersionId = policyVersionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.alias, key: "alias")
@@ -4055,7 +4055,7 @@ extension NetworkManager {
             self.coreNetworkId = coreNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -4101,7 +4101,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.customerGatewayArns, key: "customerGatewayArns")
@@ -4165,7 +4165,7 @@ extension NetworkManager {
             self.siteId = siteId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deviceIds, key: "deviceIds")
@@ -4220,7 +4220,7 @@ extension NetworkManager {
             self.attachmentId = attachmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -4269,7 +4269,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deviceId, key: "deviceId")
@@ -4340,7 +4340,7 @@ extension NetworkManager {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -4410,7 +4410,7 @@ extension NetworkManager {
             self.resourceType = resourceType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -4484,7 +4484,7 @@ extension NetworkManager {
             self.resourceType = resourceType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "accountId")
@@ -4575,7 +4575,7 @@ extension NetworkManager {
             self.resourceType = resourceType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "accountId")
@@ -4669,7 +4669,7 @@ extension NetworkManager {
             self.types = types
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.destinationFilters, forKey: .destinationFilters)
@@ -4790,7 +4790,7 @@ extension NetworkManager {
             self.resourceType = resourceType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "accountId")
@@ -4857,7 +4857,7 @@ extension NetworkManager {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -4897,7 +4897,7 @@ extension NetworkManager {
             self.routeAnalysisId = routeAnalysisId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -4937,7 +4937,7 @@ extension NetworkManager {
             self.attachmentId = attachmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -4983,7 +4983,7 @@ extension NetworkManager {
             self.siteIds = siteIds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -5044,7 +5044,7 @@ extension NetworkManager {
             self.transitGatewayConnectPeerArns = transitGatewayConnectPeerArns
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -5096,7 +5096,7 @@ extension NetworkManager {
             self.peeringId = peeringId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.peeringId, key: "PeeringId")
@@ -5142,7 +5142,7 @@ extension NetworkManager {
             self.transitGatewayArns = transitGatewayArns
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -5194,7 +5194,7 @@ extension NetworkManager {
             self.attachmentId = attachmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -5231,7 +5231,7 @@ extension NetworkManager {
             self.attachmentId = attachmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -5302,7 +5302,7 @@ extension NetworkManager {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
@@ -5408,7 +5408,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.attachmentId, key: "attachmentId")
@@ -5473,7 +5473,7 @@ extension NetworkManager {
             self.state = state
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.attachmentType, key: "attachmentType")
@@ -5535,7 +5535,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.connectAttachmentId, key: "connectAttachmentId")
@@ -5591,7 +5591,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -5647,7 +5647,7 @@ extension NetworkManager {
             self.prefixListArn = prefixListArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -5724,7 +5724,7 @@ extension NetworkManager {
             self.segmentName = segmentName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.communityMatches, forKey: .communityMatches)
@@ -5814,7 +5814,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -5861,7 +5861,7 @@ extension NetworkManager {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -5920,7 +5920,7 @@ extension NetworkManager {
             self.state = state
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.coreNetworkId, key: "coreNetworkId")
@@ -5973,7 +5973,7 @@ extension NetworkManager {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -6558,7 +6558,7 @@ extension NetworkManager {
             self.policyDocument = policyDocument
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -6613,7 +6613,7 @@ extension NetworkManager {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.policyDocument, forKey: .policyDocument)
@@ -6648,7 +6648,7 @@ extension NetworkManager {
             self.transitGatewayArn = transitGatewayArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -6690,7 +6690,7 @@ extension NetworkManager {
             self.attachmentId = attachmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -6748,7 +6748,7 @@ extension NetworkManager {
             self.coreNetworkId = coreNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -6821,7 +6821,7 @@ extension NetworkManager {
             self.policyVersionId = policyVersionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -7256,7 +7256,7 @@ extension NetworkManager {
             self.useMiddleboxes = useMiddleboxes
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.destination, forKey: .destination)
@@ -7332,7 +7332,7 @@ extension NetworkManager {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -7365,7 +7365,7 @@ extension NetworkManager {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
@@ -7498,7 +7498,7 @@ extension NetworkManager {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -7542,7 +7542,7 @@ extension NetworkManager {
             self.linkId = linkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.connectedLinkId, forKey: .connectedLinkId)
@@ -7598,7 +7598,7 @@ extension NetworkManager {
             self.description = description
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
@@ -7666,7 +7666,7 @@ extension NetworkManager {
             self.vendor = vendor
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.awsLocation, forKey: .awsLocation)
@@ -7740,7 +7740,7 @@ extension NetworkManager {
             self.edgeLocations = edgeLocations
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "AttachmentId")
@@ -7788,7 +7788,7 @@ extension NetworkManager {
             self.globalNetworkId = globalNetworkId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -7845,7 +7845,7 @@ extension NetworkManager {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.bandwidth, forKey: .bandwidth)
@@ -7906,7 +7906,7 @@ extension NetworkManager {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
@@ -7968,7 +7968,7 @@ extension NetworkManager {
             self.siteId = siteId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -8025,7 +8025,7 @@ extension NetworkManager {
             self.removeSubnetArns = removeSubnetArns
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.addSubnetArns, forKey: .addSubnetArns)

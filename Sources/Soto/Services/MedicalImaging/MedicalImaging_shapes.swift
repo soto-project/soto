@@ -144,7 +144,7 @@ extension MedicalImaging {
         /// Specifies the previous image set version ID to revert the current image set back to.  You must provide either revertToVersionId or DICOMUpdates in your request. A ValidationException error is thrown if both parameters are provided at the same time.
         case revertToVersionId(String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .dicomUpdates(let value):
@@ -189,7 +189,7 @@ extension MedicalImaging {
         /// The timestamp input for search.
         case updatedAt(Date)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .createdAt(let value):
@@ -354,7 +354,7 @@ extension MedicalImaging {
             self.sourceImageSetId = sourceImageSetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.copyImageSetInformation)
@@ -834,7 +834,7 @@ extension MedicalImaging {
             self.datastoreId = datastoreId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -877,7 +877,7 @@ extension MedicalImaging {
             self.imageSetId = imageSetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -984,7 +984,7 @@ extension MedicalImaging {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -1024,7 +1024,7 @@ extension MedicalImaging {
             self.datastoreId = datastoreId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -1066,7 +1066,7 @@ extension MedicalImaging {
             self.imageSetId = imageSetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -1096,7 +1096,7 @@ extension MedicalImaging {
             self.imageFrameBlob = imageFrameBlob
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
@@ -1121,7 +1121,7 @@ extension MedicalImaging {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -1154,7 +1154,7 @@ extension MedicalImaging {
             self.imageSetMetadataBlob = imageSetMetadataBlob
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentEncoding = try response.decodeHeaderIfPresent(String.self, key: "Content-Encoding")
@@ -1180,7 +1180,7 @@ extension MedicalImaging {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -1391,7 +1391,7 @@ extension MedicalImaging {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -1443,7 +1443,7 @@ extension MedicalImaging {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.datastoreStatus, key: "datastoreStatus")
@@ -1496,7 +1496,7 @@ extension MedicalImaging {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -1543,7 +1543,7 @@ extension MedicalImaging {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -1669,7 +1669,7 @@ extension MedicalImaging {
             self.searchCriteria = searchCriteria
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.datastoreId, key: "datastoreId")
@@ -1759,7 +1759,7 @@ extension MedicalImaging {
             self.outputS3Uri = outputS3Uri
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.clientToken, forKey: .clientToken)
@@ -1844,7 +1844,7 @@ extension MedicalImaging {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -1882,7 +1882,7 @@ extension MedicalImaging {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -1930,7 +1930,7 @@ extension MedicalImaging {
             self.updateImageSetMetadataUpdates = updateImageSetMetadataUpdates
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.datastoreId, key: "datastoreId")

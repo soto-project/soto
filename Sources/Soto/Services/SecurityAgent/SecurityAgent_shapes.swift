@@ -668,7 +668,7 @@ extension SecurityAgent {
         /// The Amazon S3 location URI of a customer-staged certificate.
         case s3Location(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -690,7 +690,7 @@ extension SecurityAgent {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .artifactId(let value):
@@ -726,7 +726,7 @@ extension SecurityAgent {
         case githubRepository(GitHubRepositoryResource)
         case gitlabRepository(GitLabRepositoryResource)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bitbucketRepository(let value):
@@ -755,7 +755,7 @@ extension SecurityAgent {
         case githubRepository(GitHubRepositoryMetadata)
         case gitlabRepository(GitLabRepositoryMetadata)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -794,7 +794,7 @@ extension SecurityAgent {
         /// Filter integrations by provider type.
         case providerType(ProviderType)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .provider(let value):
@@ -816,7 +816,7 @@ extension SecurityAgent {
         /// The configuration for a service-managed private connection, where the service manages the resource gateway lifecycle.
         case serviceManaged(ServiceManagedInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .selfManaged(let value):
@@ -842,7 +842,7 @@ extension SecurityAgent {
         /// The configuration for a GitLab integration.
         case gitlab(GitLabIntegrationInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bitbucket(let value):
@@ -871,7 +871,7 @@ extension SecurityAgent {
         case github(GitHubResourceCapabilities)
         case gitlab(GitLabResourceCapabilities)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -896,7 +896,7 @@ extension SecurityAgent {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bitbucket(let value):
@@ -5838,7 +5838,7 @@ extension SecurityAgent {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -7149,7 +7149,7 @@ extension SecurityAgent {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -7865,7 +7865,7 @@ extension SecurityAgent {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")

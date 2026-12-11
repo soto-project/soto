@@ -445,7 +445,7 @@ extension S3Files {
             self.accessPointId = accessPointId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPointId, key: "accessPointId")
@@ -468,7 +468,7 @@ extension S3Files {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "fileSystemId")
@@ -494,7 +494,7 @@ extension S3Files {
             self.forceDelete = forceDelete
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "fileSystemId")
@@ -518,7 +518,7 @@ extension S3Files {
             self.mountTargetId = mountTargetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mountTargetId, key: "mountTargetId")
@@ -556,7 +556,7 @@ extension S3Files {
             self.accessPointId = accessPointId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPointId, key: "accessPointId")
@@ -629,7 +629,7 @@ extension S3Files {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "fileSystemId")
@@ -670,7 +670,7 @@ extension S3Files {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "fileSystemId")
@@ -755,7 +755,7 @@ extension S3Files {
             self.mountTargetId = mountTargetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mountTargetId, key: "mountTargetId")
@@ -837,7 +837,7 @@ extension S3Files {
             self.fileSystemId = fileSystemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "fileSystemId")
@@ -952,7 +952,7 @@ extension S3Files {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.fileSystemId, key: "fileSystemId")
@@ -1047,7 +1047,7 @@ extension S3Files {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.bucket, key: "bucket")
@@ -1152,7 +1152,7 @@ extension S3Files {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accessPointId, key: "accessPointId")
@@ -1204,7 +1204,7 @@ extension S3Files {
             self.resourceId = resourceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -1283,7 +1283,7 @@ extension S3Files {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileSystemId, key: "fileSystemId")
@@ -1322,7 +1322,7 @@ extension S3Files {
             self.latestVersionNumber = latestVersionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.expirationDataRules, forKey: .expirationDataRules)
@@ -1410,7 +1410,7 @@ extension S3Files {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceId, key: "resourceId")
@@ -1444,7 +1444,7 @@ extension S3Files {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceId, key: "resourceId")
@@ -1478,7 +1478,7 @@ extension S3Files {
             self.securityGroups = securityGroups
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mountTargetId, key: "mountTargetId")

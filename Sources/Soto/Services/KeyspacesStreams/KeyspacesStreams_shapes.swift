@@ -147,7 +147,7 @@ extension KeyspacesStreams {
         /// An integer value within the +/-10^38 range.
         case varintT(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(

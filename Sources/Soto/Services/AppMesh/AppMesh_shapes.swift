@@ -256,7 +256,7 @@ extension AppMesh {
         /// A reference to an object that represents a client's TLS Secret Discovery Service certificate.
         case sds(ListenerTlsSdsCertificate)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -275,7 +275,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .file(let value):
@@ -311,7 +311,7 @@ extension AppMesh {
         /// The specified ending characters of the method header to match on.
         case suffix(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -339,7 +339,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .exact(let value):
@@ -395,7 +395,7 @@ extension AppMesh {
         /// The value sent by the client must end with the specified characters.
         case suffix(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -423,7 +423,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .exact(let value):
@@ -479,7 +479,7 @@ extension AppMesh {
         /// The value sent by the client must end with the specified characters.
         case suffix(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -507,7 +507,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .exact(let value):
@@ -561,7 +561,7 @@ extension AppMesh {
         /// An object that represents types of timeouts.
         case tcp(TcpTimeout)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -586,7 +586,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .grpc(let value):
@@ -629,7 +629,7 @@ extension AppMesh {
         /// A reference to an object that represents a listener's Secret Discovery Service certificate.
         case sds(ListenerTlsSdsCertificate)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -651,7 +651,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .acm(let value):
@@ -685,7 +685,7 @@ extension AppMesh {
         /// A reference to an object that represents a listener's Transport Layer Security (TLS) Secret Discovery Service validation context trust.
         case sds(TlsValidationContextSdsTrust)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -704,7 +704,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .file(let value):
@@ -733,7 +733,7 @@ extension AppMesh {
         case json([JsonFormatRef])
         case text(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -752,7 +752,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .json(let value):
@@ -786,7 +786,7 @@ extension AppMesh {
         /// Specifies the DNS information for the virtual node.
         case dns(DnsServiceDiscovery)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -805,7 +805,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .awsCloudMap(let value):
@@ -838,7 +838,7 @@ extension AppMesh {
         /// A reference to an object that represents a Transport Layer Security (TLS) Secret Discovery Service validation context trust.
         case sds(TlsValidationContextSdsTrust)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -860,7 +860,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .acm(let value):
@@ -896,7 +896,7 @@ extension AppMesh {
         /// A reference to an object that represents a virtual gateway's client's Secret Discovery Service certificate.
         case sds(VirtualGatewayListenerTlsSdsCertificate)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -915,7 +915,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .file(let value):
@@ -948,7 +948,7 @@ extension AppMesh {
         /// An object that represents a type of connection pool.
         case http2(VirtualGatewayHttp2ConnectionPool)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -970,7 +970,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .grpc(let value):
@@ -1008,7 +1008,7 @@ extension AppMesh {
         /// A reference to an object that represents a virtual gateway's listener's Secret Discovery Service certificate.
         case sds(VirtualGatewayListenerTlsSdsCertificate)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1030,7 +1030,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .acm(let value):
@@ -1064,7 +1064,7 @@ extension AppMesh {
         /// A reference to an object that represents a virtual gateway's listener's Transport Layer Security (TLS) Secret Discovery Service validation context trust.
         case sds(VirtualGatewayTlsValidationContextSdsTrust)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1083,7 +1083,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .file(let value):
@@ -1116,7 +1116,7 @@ extension AppMesh {
         /// A reference to an object that represents a virtual gateway's Transport Layer Security (TLS) Secret Discovery Service validation context trust.
         case sds(VirtualGatewayTlsValidationContextSdsTrust)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1138,7 +1138,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .acm(let value):
@@ -1178,7 +1178,7 @@ extension AppMesh {
         /// An object that represents a type of connection pool.
         case tcp(VirtualNodeTcpConnectionPool)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1203,7 +1203,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .grpc(let value):
@@ -1244,7 +1244,7 @@ extension AppMesh {
         /// The virtual router associated with a virtual service.
         case virtualRouter(VirtualRouterServiceProvider)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1263,7 +1263,7 @@ extension AppMesh {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .virtualNode(let value):
@@ -1452,7 +1452,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -1497,7 +1497,7 @@ extension AppMesh {
             self.gatewayRoute = gatewayRoute
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.gatewayRoute = try container.decode(GatewayRouteData.self)
         }
@@ -1550,7 +1550,7 @@ extension AppMesh {
             self.mesh = mesh
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.mesh = try container.decode(MeshData.self)
         }
@@ -1586,7 +1586,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -1631,7 +1631,7 @@ extension AppMesh {
             self.route = route
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.route = try container.decode(RouteData.self)
         }
@@ -1664,7 +1664,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -1706,7 +1706,7 @@ extension AppMesh {
             self.virtualGateway = virtualGateway
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualGateway = try container.decode(VirtualGatewayData.self)
         }
@@ -1739,7 +1739,7 @@ extension AppMesh {
             self.virtualNodeName = virtualNodeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -1781,7 +1781,7 @@ extension AppMesh {
             self.virtualNode = virtualNode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualNode = try container.decode(VirtualNodeData.self)
         }
@@ -1814,7 +1814,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -1856,7 +1856,7 @@ extension AppMesh {
             self.virtualRouter = virtualRouter
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualRouter = try container.decode(VirtualRouterData.self)
         }
@@ -1889,7 +1889,7 @@ extension AppMesh {
             self.virtualServiceName = virtualServiceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -1929,7 +1929,7 @@ extension AppMesh {
             self.virtualService = virtualService
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualService = try container.decode(VirtualServiceData.self)
         }
@@ -1955,7 +1955,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayRouteName, key: "gatewayRouteName")
@@ -1987,7 +1987,7 @@ extension AppMesh {
             self.gatewayRoute = gatewayRoute
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.gatewayRoute = try container.decode(GatewayRouteData.self)
         }
@@ -2004,7 +2004,7 @@ extension AppMesh {
             self.meshName = meshName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2027,7 +2027,7 @@ extension AppMesh {
             self.mesh = mesh
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.mesh = try container.decode(MeshData.self)
         }
@@ -2053,7 +2053,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2085,7 +2085,7 @@ extension AppMesh {
             self.route = route
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.route = try container.decode(RouteData.self)
         }
@@ -2108,7 +2108,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2137,7 +2137,7 @@ extension AppMesh {
             self.virtualGateway = virtualGateway
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualGateway = try container.decode(VirtualGatewayData.self)
         }
@@ -2160,7 +2160,7 @@ extension AppMesh {
             self.virtualNodeName = virtualNodeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2189,7 +2189,7 @@ extension AppMesh {
             self.virtualNode = virtualNode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualNode = try container.decode(VirtualNodeData.self)
         }
@@ -2212,7 +2212,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2241,7 +2241,7 @@ extension AppMesh {
             self.virtualRouter = virtualRouter
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualRouter = try container.decode(VirtualRouterData.self)
         }
@@ -2264,7 +2264,7 @@ extension AppMesh {
             self.virtualServiceName = virtualServiceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2291,7 +2291,7 @@ extension AppMesh {
             self.virtualService = virtualService
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualService = try container.decode(VirtualServiceData.self)
         }
@@ -2317,7 +2317,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayRouteName, key: "gatewayRouteName")
@@ -2349,7 +2349,7 @@ extension AppMesh {
             self.gatewayRoute = gatewayRoute
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.gatewayRoute = try container.decode(GatewayRouteData.self)
         }
@@ -2369,7 +2369,7 @@ extension AppMesh {
             self.meshOwner = meshOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2395,7 +2395,7 @@ extension AppMesh {
             self.mesh = mesh
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.mesh = try container.decode(MeshData.self)
         }
@@ -2421,7 +2421,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2453,7 +2453,7 @@ extension AppMesh {
             self.route = route
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.route = try container.decode(RouteData.self)
         }
@@ -2476,7 +2476,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2505,7 +2505,7 @@ extension AppMesh {
             self.virtualGateway = virtualGateway
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualGateway = try container.decode(VirtualGatewayData.self)
         }
@@ -2528,7 +2528,7 @@ extension AppMesh {
             self.virtualNodeName = virtualNodeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2557,7 +2557,7 @@ extension AppMesh {
             self.virtualNode = virtualNode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualNode = try container.decode(VirtualNodeData.self)
         }
@@ -2580,7 +2580,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2609,7 +2609,7 @@ extension AppMesh {
             self.virtualRouter = virtualRouter
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualRouter = try container.decode(VirtualRouterData.self)
         }
@@ -2632,7 +2632,7 @@ extension AppMesh {
             self.virtualServiceName = virtualServiceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meshName, key: "meshName")
@@ -2659,7 +2659,7 @@ extension AppMesh {
             self.virtualService = virtualService
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualService = try container.decode(VirtualServiceData.self)
         }
@@ -3802,7 +3802,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
@@ -3856,7 +3856,7 @@ extension AppMesh {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
@@ -3910,7 +3910,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
@@ -3967,7 +3967,7 @@ extension AppMesh {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
@@ -4019,7 +4019,7 @@ extension AppMesh {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
@@ -4076,7 +4076,7 @@ extension AppMesh {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
@@ -4133,7 +4133,7 @@ extension AppMesh {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
@@ -4190,7 +4190,7 @@ extension AppMesh {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
@@ -4837,7 +4837,7 @@ extension AppMesh {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
@@ -5034,7 +5034,7 @@ extension AppMesh {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
@@ -5083,7 +5083,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5121,7 +5121,7 @@ extension AppMesh {
             self.gatewayRoute = gatewayRoute
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.gatewayRoute = try container.decode(GatewayRouteData.self)
         }
@@ -5145,7 +5145,7 @@ extension AppMesh {
             self.spec = spec
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5172,7 +5172,7 @@ extension AppMesh {
             self.mesh = mesh
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.mesh = try container.decode(MeshData.self)
         }
@@ -5205,7 +5205,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5243,7 +5243,7 @@ extension AppMesh {
             self.route = route
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.route = try container.decode(RouteData.self)
         }
@@ -5273,7 +5273,7 @@ extension AppMesh {
             self.virtualGatewayName = virtualGatewayName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5308,7 +5308,7 @@ extension AppMesh {
             self.virtualGateway = virtualGateway
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualGateway = try container.decode(VirtualGatewayData.self)
         }
@@ -5338,7 +5338,7 @@ extension AppMesh {
             self.virtualNodeName = virtualNodeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5373,7 +5373,7 @@ extension AppMesh {
             self.virtualNode = virtualNode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualNode = try container.decode(VirtualNodeData.self)
         }
@@ -5403,7 +5403,7 @@ extension AppMesh {
             self.virtualRouterName = virtualRouterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5438,7 +5438,7 @@ extension AppMesh {
             self.virtualRouter = virtualRouter
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualRouter = try container.decode(VirtualRouterData.self)
         }
@@ -5468,7 +5468,7 @@ extension AppMesh {
             self.virtualServiceName = virtualServiceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5501,7 +5501,7 @@ extension AppMesh {
             self.virtualService = virtualService
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.virtualService = try container.decode(VirtualServiceData.self)
         }

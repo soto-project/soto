@@ -588,7 +588,7 @@ extension DevOpsAgent {
         /// Slack-specific service details.
         case slack(RegisteredSlackServiceDetails)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -673,7 +673,7 @@ extension DevOpsAgent {
         /// A zip file containing multiple files
         case zip(AssetZipContent)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .file(let value):
@@ -707,7 +707,7 @@ extension DevOpsAgent {
         case bytes(AWSBase64Data)
         case text(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -726,7 +726,7 @@ extension DevOpsAgent {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bytes(let value):
@@ -757,7 +757,7 @@ extension DevOpsAgent {
         /// Tool use request from the assistant.
         case toolUse(AWSDocument)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -794,7 +794,7 @@ extension DevOpsAgent {
         /// MCP server configuration with OAuth client credentials.
         case oAuthClientCredentials(MCPServerOAuthClientCredentialsConfig)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .apiKey(let value):
@@ -838,7 +838,7 @@ extension DevOpsAgent {
         /// A message from the user.
         case userMessage([UserMessageBlock])
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -869,7 +869,7 @@ extension DevOpsAgent {
         /// Service manages the Resource Gateway lifecycle.
         case serviceManaged(ServiceManagedInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .selfManaged(let value):
@@ -902,7 +902,7 @@ extension DevOpsAgent {
         /// Remote agent configuration with OAuth client credentials.
         case oAuthClientCredentials(RemoteAgentOAuthClientCredentialsConfig)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .apiKey(let value):
@@ -938,7 +938,7 @@ extension DevOpsAgent {
         /// Text delta for text-based content blocks
         case textDelta(SendMessageTextDelta)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -983,7 +983,7 @@ extension DevOpsAgent {
         /// Emitted to provide a summary of agent actions
         case summary(SendMessageSummaryEvent)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1076,7 +1076,7 @@ extension DevOpsAgent {
         /// AWS source account configuration for monitoring resources.
         case sourceAws(SourceAwsConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1146,7 +1146,7 @@ extension DevOpsAgent {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .aws(let value):
@@ -1270,7 +1270,7 @@ extension DevOpsAgent {
         /// ServiceNow-specific service details.
         case servicenow(ServiceNowServiceDetails)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .azureidentity(let value):
@@ -1361,7 +1361,7 @@ extension DevOpsAgent {
         /// Tool execution result provided by the user.
         case toolResult(AWSDocument)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1762,7 +1762,7 @@ extension DevOpsAgent {
             self.serviceId = serviceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2037,7 +2037,7 @@ extension DevOpsAgent {
             self.path = path
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2102,7 +2102,7 @@ extension DevOpsAgent {
             self.metadata = metadata
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2169,7 +2169,7 @@ extension DevOpsAgent {
             self.title = title
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2237,7 +2237,7 @@ extension DevOpsAgent {
             self.userType = userType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2388,7 +2388,7 @@ extension DevOpsAgent {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.action, forKey: .action)
@@ -2479,7 +2479,7 @@ extension DevOpsAgent {
             self.agentSpaceId = agentSpaceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2511,7 +2511,7 @@ extension DevOpsAgent {
             self.path = path
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2549,7 +2549,7 @@ extension DevOpsAgent {
             self.assetId = assetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2580,7 +2580,7 @@ extension DevOpsAgent {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -2625,7 +2625,7 @@ extension DevOpsAgent {
             self.triggerId = triggerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2656,7 +2656,7 @@ extension DevOpsAgent {
             self.serviceId = serviceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.serviceId, key: "serviceId")
@@ -2684,7 +2684,7 @@ extension DevOpsAgent {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -2765,7 +2765,7 @@ extension DevOpsAgent {
             self.authFlow = authFlow
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2791,7 +2791,7 @@ extension DevOpsAgent {
             self.associationId = associationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -2917,7 +2917,7 @@ extension DevOpsAgent {
             self.provider = provider
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3118,7 +3118,7 @@ extension DevOpsAgent {
             self.agentSpaceId = agentSpaceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3163,7 +3163,7 @@ extension DevOpsAgent {
             self.assetVersion = assetVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3218,7 +3218,7 @@ extension DevOpsAgent {
             self.path = path
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3270,7 +3270,7 @@ extension DevOpsAgent {
             self.assetVersion = assetVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3315,7 +3315,7 @@ extension DevOpsAgent {
             self.associationId = associationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3357,7 +3357,7 @@ extension DevOpsAgent {
             self.taskId = taskId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3398,7 +3398,7 @@ extension DevOpsAgent {
             self.agentSpaceId = agentSpaceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3449,7 +3449,7 @@ extension DevOpsAgent {
             self.recommendationVersion = recommendationVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3491,7 +3491,7 @@ extension DevOpsAgent {
             self.serviceId = serviceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.serviceId, key: "serviceId")
@@ -3535,7 +3535,7 @@ extension DevOpsAgent {
             self.triggerId = triggerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -3992,7 +3992,7 @@ extension DevOpsAgent {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4046,7 +4046,7 @@ extension DevOpsAgent {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4099,7 +4099,7 @@ extension DevOpsAgent {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4150,7 +4150,7 @@ extension DevOpsAgent {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4214,7 +4214,7 @@ extension DevOpsAgent {
             self.updatedBefore = updatedBefore
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4273,7 +4273,7 @@ extension DevOpsAgent {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4333,7 +4333,7 @@ extension DevOpsAgent {
             self.sortField = sortField
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4406,7 +4406,7 @@ extension DevOpsAgent {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4462,7 +4462,7 @@ extension DevOpsAgent {
             self.taskId = taskId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4527,7 +4527,7 @@ extension DevOpsAgent {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4594,7 +4594,7 @@ extension DevOpsAgent {
             self.recordType = recordType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4653,7 +4653,7 @@ extension DevOpsAgent {
             self.executionId = executionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4738,7 +4738,7 @@ extension DevOpsAgent {
             self.taskId = taskId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4806,7 +4806,7 @@ extension DevOpsAgent {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.filterServiceType, key: "filterServiceType")
@@ -4848,7 +4848,7 @@ extension DevOpsAgent {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -4889,7 +4889,7 @@ extension DevOpsAgent {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -4940,7 +4940,7 @@ extension DevOpsAgent {
             self.associationId = associationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -5841,7 +5841,7 @@ extension DevOpsAgent {
             self.targetUrlPrivateConnectionName = targetUrlPrivateConnectionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.exchangeUrlPrivateConnectionName, forKey: .exchangeUrlPrivateConnectionName)
@@ -6702,7 +6702,7 @@ extension DevOpsAgent {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -6748,7 +6748,7 @@ extension DevOpsAgent {
             self.events = events
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.events = try container.decode(AWSEventStream<SendMessageEvents>.self)
         }
@@ -7196,7 +7196,7 @@ extension DevOpsAgent {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -7422,7 +7422,7 @@ extension DevOpsAgent {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -7465,7 +7465,7 @@ extension DevOpsAgent {
             self.preferences = preferences
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -7537,7 +7537,7 @@ extension DevOpsAgent {
             self.ttlSeconds = ttlSeconds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.action, forKey: .action)
@@ -7612,7 +7612,7 @@ extension DevOpsAgent {
             self.path = path
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -7677,7 +7677,7 @@ extension DevOpsAgent {
             self.metadata = metadata
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -7735,7 +7735,7 @@ extension DevOpsAgent {
             self.configuration = configuration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -7796,7 +7796,7 @@ extension DevOpsAgent {
             self.taskStatus = taskStatus
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -7851,7 +7851,7 @@ extension DevOpsAgent {
             self.goalId = goalId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -7897,7 +7897,7 @@ extension DevOpsAgent {
             self.idpClientSecret = idpClientSecret
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -7944,7 +7944,7 @@ extension DevOpsAgent {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.certificate, forKey: .certificate)
@@ -8035,7 +8035,7 @@ extension DevOpsAgent {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalContext, forKey: .additionalContext)
@@ -8092,7 +8092,7 @@ extension DevOpsAgent {
             self.triggerId = triggerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
@@ -8176,7 +8176,7 @@ extension DevOpsAgent {
             self.agentSpaceId = agentSpaceId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")

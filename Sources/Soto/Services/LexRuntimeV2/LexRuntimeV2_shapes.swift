@@ -168,7 +168,7 @@ extension LexRuntimeV2 {
         /// Text sent from your client application to Amazon Lex V2. Each TextInputEvent is processed individually.
         case textInputEvent(TextInputEvent)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .audioInputEvent(let value):
@@ -236,7 +236,7 @@ extension LexRuntimeV2 {
         /// Exception thrown when one or more parameters could not be validated. The message contains the name of the field that isn't valid.
         case validationException(ValidationException)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -579,7 +579,7 @@ extension LexRuntimeV2 {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAliasId, key: "botAliasId")
@@ -727,7 +727,7 @@ extension LexRuntimeV2 {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAliasId, key: "botAliasId")
@@ -1032,7 +1032,7 @@ extension LexRuntimeV2 {
             self.sessionState = sessionState
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAliasId, key: "botAliasId")
@@ -1096,7 +1096,7 @@ extension LexRuntimeV2 {
             self.sessionState = sessionState
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.audioStream = try container.decode(AWSHTTPBody.self)
@@ -1137,7 +1137,7 @@ extension LexRuntimeV2 {
             self.text = text
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAliasId, key: "botAliasId")
@@ -1240,7 +1240,7 @@ extension LexRuntimeV2 {
             self.sessionState = sessionState
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.botAliasId, key: "botAliasId")
@@ -1306,7 +1306,7 @@ extension LexRuntimeV2 {
             self.sessionState = sessionState
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.audioStream = try container.decode(AWSHTTPBody.self)
@@ -1571,7 +1571,7 @@ extension LexRuntimeV2 {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.botAliasId, key: "botAliasId")
@@ -1605,7 +1605,7 @@ extension LexRuntimeV2 {
             self.responseEventStream = responseEventStream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.responseEventStream = try container.decode(AWSEventStream<StartConversationResponseEventStream>.self)
         }

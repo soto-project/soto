@@ -153,7 +153,7 @@ extension LambdaMicrovms {
         /// Specifies that logging is disabled.
         case disabled(LoggingDisabled)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -172,7 +172,7 @@ extension LambdaMicrovms {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .cloudWatch(let value):
@@ -196,7 +196,7 @@ extension LambdaMicrovms {
         /// A range of ports.
         case range(PortRange)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .allPorts:
@@ -294,7 +294,7 @@ extension LambdaMicrovms {
             self.microvmIdentifier = microvmIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.allowedPorts, forKey: .allowedPorts)
@@ -542,7 +542,7 @@ extension LambdaMicrovms {
             self.microvmIdentifier = microvmIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.expirationInMinutes, forKey: .expirationInMinutes)
@@ -583,7 +583,7 @@ extension LambdaMicrovms {
             self.imageIdentifier = imageIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.imageIdentifier, key: "imageIdentifier")
@@ -627,7 +627,7 @@ extension LambdaMicrovms {
             self.imageVersion = imageVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.imageIdentifier, key: "imageIdentifier")
@@ -682,7 +682,7 @@ extension LambdaMicrovms {
             self.imageVersion = imageVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildId, key: "buildId")
@@ -763,7 +763,7 @@ extension LambdaMicrovms {
             self.imageIdentifier = imageIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.imageIdentifier, key: "imageIdentifier")
@@ -831,7 +831,7 @@ extension LambdaMicrovms {
             self.imageVersion = imageVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.imageIdentifier, key: "imageIdentifier")
@@ -947,7 +947,7 @@ extension LambdaMicrovms {
             self.microvmIdentifier = microvmIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.microvmIdentifier, key: "microvmIdentifier")
@@ -1076,7 +1076,7 @@ extension LambdaMicrovms {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
@@ -1113,7 +1113,7 @@ extension LambdaMicrovms {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.imageIdentifier, key: "imageIdentifier")
@@ -1159,7 +1159,7 @@ extension LambdaMicrovms {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1214,7 +1214,7 @@ extension LambdaMicrovms {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.architecture, key: "architecture")
@@ -1273,7 +1273,7 @@ extension LambdaMicrovms {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.imageIdentifier, key: "imageIdentifier")
@@ -1322,7 +1322,7 @@ extension LambdaMicrovms {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1375,7 +1375,7 @@ extension LambdaMicrovms {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imageIdentifier, key: "imageIdentifier")
@@ -1419,7 +1419,7 @@ extension LambdaMicrovms {
             self.resource = resource
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resource, key: "Resource")
@@ -1851,7 +1851,7 @@ extension LambdaMicrovms {
             self.microvmIdentifier = microvmIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.microvmIdentifier, key: "microvmIdentifier")
@@ -2074,7 +2074,7 @@ extension LambdaMicrovms {
             self.microvmIdentifier = microvmIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.microvmIdentifier, key: "microvmIdentifier")
@@ -2104,7 +2104,7 @@ extension LambdaMicrovms {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resource, key: "Resource")
@@ -2138,7 +2138,7 @@ extension LambdaMicrovms {
             self.microvmIdentifier = microvmIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.microvmIdentifier, key: "microvmIdentifier")
@@ -2171,7 +2171,7 @@ extension LambdaMicrovms {
             self.serviceCode = serviceCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)
@@ -2211,7 +2211,7 @@ extension LambdaMicrovms {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resource, key: "Resource")
@@ -2279,7 +2279,7 @@ extension LambdaMicrovms {
             self.resources = resources
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalOsCapabilities, forKey: .additionalOsCapabilities)
@@ -2447,7 +2447,7 @@ extension LambdaMicrovms {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.imageIdentifier, key: "imageIdentifier")

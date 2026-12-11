@@ -269,7 +269,7 @@ extension SSOAdmin {
         /// Configuration options for the urn:ietf:params:oauth:grant-type:token-exchange grant type.
         case tokenExchange(TokenExchangeGrant)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -294,7 +294,7 @@ extension SSOAdmin {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .authorizationCode(let value):

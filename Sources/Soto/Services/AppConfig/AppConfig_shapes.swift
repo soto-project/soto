@@ -222,7 +222,7 @@ extension AppConfig {
         /// A string value for the attribute.
         case stringValue(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -250,7 +250,7 @@ extension AppConfig {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .booleanValue(let value):
@@ -484,7 +484,7 @@ extension AppConfig {
             self.contentType = contentType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.configurationVersion = try response.decodeHeaderIfPresent(String.self, key: "Configuration-Version")
@@ -664,7 +664,7 @@ extension AppConfig {
             self.validators = validators
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -797,7 +797,7 @@ extension AppConfig {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -875,7 +875,7 @@ extension AppConfig {
             self.treatments = treatments
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -1008,7 +1008,7 @@ extension AppConfig {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.actions, forKey: .actions)
@@ -1078,7 +1078,7 @@ extension AppConfig {
             self.versionLabel = versionLabel
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -1115,7 +1115,7 @@ extension AppConfig {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -1144,7 +1144,7 @@ extension AppConfig {
             self.deletionProtectionCheck = deletionProtectionCheck
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -1171,7 +1171,7 @@ extension AppConfig {
             self.deploymentStrategyId = deploymentStrategyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deploymentStrategyId, key: "DeploymentStrategyId")
@@ -1199,7 +1199,7 @@ extension AppConfig {
             self.environmentId = environmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -1232,7 +1232,7 @@ extension AppConfig {
             self.experimentDefinitionIdentifier = experimentDefinitionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -1259,7 +1259,7 @@ extension AppConfig {
             self.extensionAssociationId = extensionAssociationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.extensionAssociationId, key: "ExtensionAssociationId")
@@ -1284,7 +1284,7 @@ extension AppConfig {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.extensionIdentifier, key: "ExtensionIdentifier")
@@ -1314,7 +1314,7 @@ extension AppConfig {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2322,7 +2322,7 @@ extension AppConfig {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2348,7 +2348,7 @@ extension AppConfig {
             self.configurationProfileId = configurationProfileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2386,7 +2386,7 @@ extension AppConfig {
             self.environment = environment
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.application, key: "Application")
@@ -2427,7 +2427,7 @@ extension AppConfig {
             self.environmentId = environmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2454,7 +2454,7 @@ extension AppConfig {
             self.deploymentStrategyId = deploymentStrategyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deploymentStrategyId, key: "DeploymentStrategyId")
@@ -2479,7 +2479,7 @@ extension AppConfig {
             self.environmentId = environmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2508,7 +2508,7 @@ extension AppConfig {
             self.experimentDefinitionIdentifier = experimentDefinitionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -2540,7 +2540,7 @@ extension AppConfig {
             self.run = run
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -2568,7 +2568,7 @@ extension AppConfig {
             self.extensionAssociationId = extensionAssociationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.extensionAssociationId, key: "ExtensionAssociationId")
@@ -2593,7 +2593,7 @@ extension AppConfig {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.extensionIdentifier, key: "ExtensionIdentifier")
@@ -2623,7 +2623,7 @@ extension AppConfig {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2672,7 +2672,7 @@ extension AppConfig {
             self.versionNumber = versionNumber
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.applicationId = try response.decodeHeaderIfPresent(String.self, key: "Application-Id")
@@ -2786,7 +2786,7 @@ extension AppConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max_results")
@@ -2821,7 +2821,7 @@ extension AppConfig {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2855,7 +2855,7 @@ extension AppConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max_results")
@@ -2890,7 +2890,7 @@ extension AppConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2928,7 +2928,7 @@ extension AppConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2972,7 +2972,7 @@ extension AppConfig {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.applicationIdentifier, key: "application_identifier")
@@ -3020,7 +3020,7 @@ extension AppConfig {
             self.run = run
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -3066,7 +3066,7 @@ extension AppConfig {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -3111,7 +3111,7 @@ extension AppConfig {
             self.resourceIdentifier = resourceIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.extensionIdentifier, key: "extension_identifier")
@@ -3151,7 +3151,7 @@ extension AppConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max_results")
@@ -3192,7 +3192,7 @@ extension AppConfig {
             self.versionLabel = versionLabel
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3227,7 +3227,7 @@ extension AppConfig {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3376,7 +3376,7 @@ extension AppConfig {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3458,7 +3458,7 @@ extension AppConfig {
             self.treatmentOverrides = treatmentOverrides
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -3515,7 +3515,7 @@ extension AppConfig {
             self.environmentId = environmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.allowRevert, key: "Allow-Revert")
@@ -3555,7 +3555,7 @@ extension AppConfig {
             self.run = run
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -3593,7 +3593,7 @@ extension AppConfig {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3683,7 +3683,7 @@ extension AppConfig {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3741,7 +3741,7 @@ extension AppConfig {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3790,7 +3790,7 @@ extension AppConfig {
             self.validators = validators
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3853,7 +3853,7 @@ extension AppConfig {
             self.growthType = growthType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.deploymentDurationInMinutes, forKey: .deploymentDurationInMinutes)
@@ -3905,7 +3905,7 @@ extension AppConfig {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3966,7 +3966,7 @@ extension AppConfig {
             self.treatments = treatments
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -4034,7 +4034,7 @@ extension AppConfig {
             self.treatmentOverrides = treatmentOverrides
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
@@ -4079,7 +4079,7 @@ extension AppConfig {
             self.parameters = parameters
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.extensionAssociationId, key: "ExtensionAssociationId")
@@ -4122,7 +4122,7 @@ extension AppConfig {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actions, forKey: .actions)
@@ -4173,7 +4173,7 @@ extension AppConfig {
             self.configurationVersion = configurationVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")

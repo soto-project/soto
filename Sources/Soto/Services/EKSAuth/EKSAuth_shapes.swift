@@ -50,7 +50,7 @@ extension EKSAuth {
             self.zone = zone
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clusterName, key: "clusterName")

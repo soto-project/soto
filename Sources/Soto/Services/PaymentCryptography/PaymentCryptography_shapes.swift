@@ -337,7 +337,7 @@ extension PaymentCryptography {
         /// Parameter information for key material export using the asymmetric TR-34 key exchange method.
         case tr34KeyBlock(ExportTr34KeyBlock)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .as2805KeyCryptogram(let value):
@@ -393,7 +393,7 @@ extension PaymentCryptography {
         /// Parameter information for trusted public key certificate import.
         case trustedCertificatePublicKey(TrustedCertificatePublicKey)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .as2805KeyCryptogram(let value):

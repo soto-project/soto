@@ -984,7 +984,7 @@ extension CustomerProfiles {
         /// Object that holds the profile attributes to segment on.
         case profileAttributes(ProfileAttributes)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1003,7 +1003,7 @@ extension CustomerProfiles {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .calculatedAttributes(let value):
@@ -1053,7 +1053,7 @@ extension CustomerProfiles {
             self.values = values
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -1367,7 +1367,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.destinationArn, forKey: .destinationArn)
@@ -1645,7 +1645,7 @@ extension CustomerProfiles {
             self.profileIds = profileIds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatedAttributeName, key: "CalculatedAttributeName")
@@ -1730,7 +1730,7 @@ extension CustomerProfiles {
             self.profileIds = profileIds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -1808,7 +1808,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -2214,7 +2214,7 @@ extension CustomerProfiles {
             self.useHistoricalData = useHistoricalData
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attributeDetails, forKey: .attributeDetails)
@@ -2358,7 +2358,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.description, forKey: .description)
@@ -2490,7 +2490,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataStore, forKey: .dataStore)
@@ -2607,7 +2607,7 @@ extension CustomerProfiles {
             self.uri = uri
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -2689,7 +2689,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -2813,7 +2813,7 @@ extension CustomerProfiles {
             self.workflowType = workflowType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -2955,7 +2955,7 @@ extension CustomerProfiles {
             self.shippingAddress = shippingAddress
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountNumber, forKey: .accountNumber)
@@ -3102,7 +3102,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -3190,7 +3190,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -3270,7 +3270,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -3372,7 +3372,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -3469,7 +3469,7 @@ extension CustomerProfiles {
             self.segmentSqlQuery = segmentSqlQuery
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -3507,7 +3507,7 @@ extension CustomerProfiles {
             self.statusCode = statusCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.domainName = try container.decodeIfPresent(String.self, forKey: .domainName)
@@ -3545,7 +3545,7 @@ extension CustomerProfiles {
             self.segmentDefinitionName = segmentDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.dataFormat, forKey: .dataFormat)
@@ -3613,7 +3613,7 @@ extension CustomerProfiles {
             self.uniqueKey = uniqueKey
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataExpiry, forKey: .dataExpiry)
@@ -3729,7 +3729,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatedAttributeName, key: "CalculatedAttributeName")
@@ -3764,7 +3764,7 @@ extension CustomerProfiles {
             self.layoutDefinitionName = layoutDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -3809,7 +3809,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -3841,7 +3841,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -3882,7 +3882,7 @@ extension CustomerProfiles {
             self.eventStreamName = eventStreamName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -3917,7 +3917,7 @@ extension CustomerProfiles {
             self.eventTriggerName = eventTriggerName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -3962,7 +3962,7 @@ extension CustomerProfiles {
             self.uri = uri
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4014,7 +4014,7 @@ extension CustomerProfiles {
             self.values = values
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4076,7 +4076,7 @@ extension CustomerProfiles {
             self.profileObjectUniqueKey = profileObjectUniqueKey
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4130,7 +4130,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4175,7 +4175,7 @@ extension CustomerProfiles {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4220,7 +4220,7 @@ extension CustomerProfiles {
             self.recommenderFilterName = recommenderFilterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4265,7 +4265,7 @@ extension CustomerProfiles {
             self.recommenderName = recommenderName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4300,7 +4300,7 @@ extension CustomerProfiles {
             self.recommenderSchemaName = recommenderSchemaName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4335,7 +4335,7 @@ extension CustomerProfiles {
             self.segmentDefinitionName = segmentDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4380,7 +4380,7 @@ extension CustomerProfiles {
             self.segmentDefinitionName = segmentDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4425,7 +4425,7 @@ extension CustomerProfiles {
             self.workflowId = workflowId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4481,7 +4481,7 @@ extension CustomerProfiles {
             self.objects = objects
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -4550,7 +4550,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -5346,7 +5346,7 @@ extension CustomerProfiles {
             self.minAllowedConfidenceScoreForMerging = minAllowedConfidenceScoreForMerging
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.conflictResolution, forKey: .conflictResolution)
@@ -5410,7 +5410,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatedAttributeName, key: "CalculatedAttributeName")
@@ -5506,7 +5506,7 @@ extension CustomerProfiles {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatedAttributeName, key: "CalculatedAttributeName")
@@ -5569,7 +5569,7 @@ extension CustomerProfiles {
             self.layoutDefinitionName = layoutDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -5650,7 +5650,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -5716,7 +5716,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -5802,7 +5802,7 @@ extension CustomerProfiles {
             self.eventStreamName = eventStreamName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -5871,7 +5871,7 @@ extension CustomerProfiles {
             self.eventTriggerName = eventTriggerName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -5948,7 +5948,7 @@ extension CustomerProfiles {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6031,7 +6031,7 @@ extension CustomerProfiles {
             self.uri = uri
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6127,7 +6127,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6219,7 +6219,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attributeName, key: "AttributeName")
@@ -6304,7 +6304,7 @@ extension CustomerProfiles {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6377,7 +6377,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6475,7 +6475,7 @@ extension CustomerProfiles {
             self.templateId = templateId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateId, key: "TemplateId")
@@ -6564,7 +6564,7 @@ extension CustomerProfiles {
             self.recommenderPromotionalFilters = recommenderPromotionalFilters
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.candidateIds, forKey: .candidateIds)
@@ -6651,7 +6651,7 @@ extension CustomerProfiles {
             self.recommenderFilterName = recommenderFilterName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6727,7 +6727,7 @@ extension CustomerProfiles {
             self.trainingMetricsCount = trainingMetricsCount
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6823,7 +6823,7 @@ extension CustomerProfiles {
             self.recommenderSchemaName = recommenderSchemaName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6880,7 +6880,7 @@ extension CustomerProfiles {
             self.segmentDefinitionName = segmentDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -6961,7 +6961,7 @@ extension CustomerProfiles {
             self.estimateId = estimateId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7003,7 +7003,7 @@ extension CustomerProfiles {
             self.statusCode = statusCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.domainName = try container.decodeIfPresent(String.self, forKey: .domainName)
@@ -7038,7 +7038,7 @@ extension CustomerProfiles {
             self.segmentDefinitionName = segmentDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7106,7 +7106,7 @@ extension CustomerProfiles {
             self.snapshotId = snapshotId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7177,7 +7177,7 @@ extension CustomerProfiles {
             self.segmentDefinitionName = segmentDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7254,7 +7254,7 @@ extension CustomerProfiles {
             self.searchValue = searchValue
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7329,7 +7329,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7398,7 +7398,7 @@ extension CustomerProfiles {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7451,7 +7451,7 @@ extension CustomerProfiles {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7530,7 +7530,7 @@ extension CustomerProfiles {
             self.workflowId = workflowId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7608,7 +7608,7 @@ extension CustomerProfiles {
             self.workflowId = workflowId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -7896,7 +7896,7 @@ extension CustomerProfiles {
             self.uri = uri
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.includeHidden, key: "include-hidden")
@@ -7994,7 +7994,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8081,7 +8081,7 @@ extension CustomerProfiles {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8163,7 +8163,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8217,7 +8217,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8268,7 +8268,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -8318,7 +8318,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8372,7 +8372,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8427,7 +8427,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8544,7 +8544,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8641,7 +8641,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attributeName, key: "AttributeName")
@@ -8705,7 +8705,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -8776,7 +8776,7 @@ extension CustomerProfiles {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actionType, forKey: .actionType)
@@ -8906,7 +8906,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -8956,7 +8956,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9041,7 +9041,7 @@ extension CustomerProfiles {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9107,7 +9107,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9158,7 +9158,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -9208,7 +9208,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9262,7 +9262,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9316,7 +9316,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9370,7 +9370,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9427,7 +9427,7 @@ extension CustomerProfiles {
             self.segmentDefinitionName = segmentDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9479,7 +9479,7 @@ extension CustomerProfiles {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -9522,7 +9522,7 @@ extension CustomerProfiles {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9623,7 +9623,7 @@ extension CustomerProfiles {
             self.workflowType = workflowType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -9811,7 +9811,7 @@ extension CustomerProfiles {
             self.profileIdsToBeMerged = profileIdsToBeMerged
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -10163,7 +10163,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attributeName, key: "AttributeName")
@@ -10199,7 +10199,7 @@ extension CustomerProfiles {
             self.statusCode = statusCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.attributeName = try container.decodeIfPresent(String.self, forKey: .attributeName)
@@ -10497,7 +10497,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -10615,7 +10615,7 @@ extension CustomerProfiles {
             self.uri = uri
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -10752,7 +10752,7 @@ extension CustomerProfiles {
             self.objectTypeName = objectTypeName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -10836,7 +10836,7 @@ extension CustomerProfiles {
             self.templateId = templateId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowProfileCreation, forKey: .allowProfileCreation)
@@ -10994,7 +10994,7 @@ extension CustomerProfiles {
             self.segmentDefinitionName = segmentDefinitionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -11878,7 +11878,7 @@ extension CustomerProfiles {
             self.values = values
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalSearchKeys, forKey: .additionalSearchKeys)
@@ -11971,7 +11971,7 @@ extension CustomerProfiles {
             self.recommender = recommender
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.candidateIds, forKey: .candidateIds)
@@ -12309,7 +12309,7 @@ extension CustomerProfiles {
             self.recommenderName = recommenderName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -12344,7 +12344,7 @@ extension CustomerProfiles {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -12379,7 +12379,7 @@ extension CustomerProfiles {
             self.recommenderName = recommenderName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -12414,7 +12414,7 @@ extension CustomerProfiles {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "DomainName")
@@ -12475,7 +12475,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -12644,7 +12644,7 @@ extension CustomerProfiles {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -12754,7 +12754,7 @@ extension CustomerProfiles {
             self.domainName = domainName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatedAttributeName, key: "CalculatedAttributeName")
@@ -12871,7 +12871,7 @@ extension CustomerProfiles {
             self.layoutType = layoutType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -12993,7 +12993,7 @@ extension CustomerProfiles {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataStore, forKey: .dataStore)
@@ -13119,7 +13119,7 @@ extension CustomerProfiles {
             self.segmentFilter = segmentFilter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -13296,7 +13296,7 @@ extension CustomerProfiles {
             self.shippingAddress = shippingAddress
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountNumber, forKey: .accountNumber)
@@ -13426,7 +13426,7 @@ extension CustomerProfiles {
             self.recommenderVersionName = recommenderVersionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)

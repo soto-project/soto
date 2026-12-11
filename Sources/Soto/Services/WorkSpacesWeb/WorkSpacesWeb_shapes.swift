@@ -317,7 +317,7 @@ extension WorkSpacesWeb {
         /// The filter that monitors only the listed set of events. New events are not auto-monitored.
         case include([Event])
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -335,7 +335,7 @@ extension WorkSpacesWeb {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .all:
@@ -367,7 +367,7 @@ extension WorkSpacesWeb {
         /// The S3 URI pointing to the image file. The URI must use the format s3://bucket-name/key-name. You must have read access to the S3 object.
         case s3Uri(String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .blob(let value):
@@ -398,7 +398,7 @@ extension WorkSpacesWeb {
         /// The S3 URI pointing to the image file. The URI must use the format s3://bucket-name/key-name. You must have read access to the S3 object.
         case s3Uri(String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .blob(let value):
@@ -437,7 +437,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.browserSettingsArn, key: "browserSettingsArn")
@@ -486,7 +486,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.dataProtectionSettingsArn, key: "dataProtectionSettingsArn")
@@ -535,7 +535,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ipAccessSettingsArn, key: "ipAccessSettingsArn")
@@ -584,7 +584,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.networkSettingsArn, key: "networkSettingsArn")
@@ -633,7 +633,7 @@ extension WorkSpacesWeb {
             self.sessionLoggerArn = sessionLoggerArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -682,7 +682,7 @@ extension WorkSpacesWeb {
             self.trustStoreArn = trustStoreArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -731,7 +731,7 @@ extension WorkSpacesWeb {
             self.userAccessLoggingSettingsArn = userAccessLoggingSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -780,7 +780,7 @@ extension WorkSpacesWeb {
             self.userSettingsArn = userSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -1984,7 +1984,7 @@ extension WorkSpacesWeb {
             self.browserSettingsArn = browserSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.browserSettingsArn, key: "browserSettingsArn")
@@ -2012,7 +2012,7 @@ extension WorkSpacesWeb {
             self.dataProtectionSettingsArn = dataProtectionSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataProtectionSettingsArn, key: "dataProtectionSettingsArn")
@@ -2040,7 +2040,7 @@ extension WorkSpacesWeb {
             self.identityProviderArn = identityProviderArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityProviderArn, key: "identityProviderArn")
@@ -2068,7 +2068,7 @@ extension WorkSpacesWeb {
             self.ipAccessSettingsArn = ipAccessSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ipAccessSettingsArn, key: "ipAccessSettingsArn")
@@ -2096,7 +2096,7 @@ extension WorkSpacesWeb {
             self.networkSettingsArn = networkSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.networkSettingsArn, key: "networkSettingsArn")
@@ -2124,7 +2124,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2152,7 +2152,7 @@ extension WorkSpacesWeb {
             self.sessionLoggerArn = sessionLoggerArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sessionLoggerArn, key: "sessionLoggerArn")
@@ -2180,7 +2180,7 @@ extension WorkSpacesWeb {
             self.trustStoreArn = trustStoreArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.trustStoreArn, key: "trustStoreArn")
@@ -2208,7 +2208,7 @@ extension WorkSpacesWeb {
             self.userAccessLoggingSettingsArn = userAccessLoggingSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.userAccessLoggingSettingsArn, key: "userAccessLoggingSettingsArn")
@@ -2236,7 +2236,7 @@ extension WorkSpacesWeb {
             self.userSettingsArn = userSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.userSettingsArn, key: "userSettingsArn")
@@ -2264,7 +2264,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2292,7 +2292,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2320,7 +2320,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2348,7 +2348,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2376,7 +2376,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2404,7 +2404,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2432,7 +2432,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2460,7 +2460,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2491,7 +2491,7 @@ extension WorkSpacesWeb {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalId, key: "portalId")
@@ -2523,7 +2523,7 @@ extension WorkSpacesWeb {
             self.browserSettingsArn = browserSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.browserSettingsArn, key: "browserSettingsArn")
@@ -2561,7 +2561,7 @@ extension WorkSpacesWeb {
             self.dataProtectionSettingsArn = dataProtectionSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataProtectionSettingsArn, key: "dataProtectionSettingsArn")
@@ -2599,7 +2599,7 @@ extension WorkSpacesWeb {
             self.identityProviderArn = identityProviderArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityProviderArn, key: "identityProviderArn")
@@ -2637,7 +2637,7 @@ extension WorkSpacesWeb {
             self.ipAccessSettingsArn = ipAccessSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ipAccessSettingsArn, key: "ipAccessSettingsArn")
@@ -2675,7 +2675,7 @@ extension WorkSpacesWeb {
             self.networkSettingsArn = networkSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.networkSettingsArn, key: "networkSettingsArn")
@@ -2713,7 +2713,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2751,7 +2751,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalArn, key: "portalArn")
@@ -2793,7 +2793,7 @@ extension WorkSpacesWeb {
             self.sessionLoggerArn = sessionLoggerArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sessionLoggerArn, key: "sessionLoggerArn")
@@ -2834,7 +2834,7 @@ extension WorkSpacesWeb {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalId, key: "portalId")
@@ -2879,7 +2879,7 @@ extension WorkSpacesWeb {
             self.trustStoreArn = trustStoreArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.thumbprint, key: "thumbprint")
@@ -2925,7 +2925,7 @@ extension WorkSpacesWeb {
             self.trustStoreArn = trustStoreArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.trustStoreArn, key: "trustStoreArn")
@@ -2963,7 +2963,7 @@ extension WorkSpacesWeb {
             self.userAccessLoggingSettingsArn = userAccessLoggingSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.userAccessLoggingSettingsArn, key: "userAccessLoggingSettingsArn")
@@ -3001,7 +3001,7 @@ extension WorkSpacesWeb {
             self.userSettingsArn = userSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.userSettingsArn, key: "userSettingsArn")
@@ -3208,7 +3208,7 @@ extension WorkSpacesWeb {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
@@ -3320,7 +3320,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3367,7 +3367,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3417,7 +3417,7 @@ extension WorkSpacesWeb {
             self.portalArn = portalArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3468,7 +3468,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3515,7 +3515,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3562,7 +3562,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3609,7 +3609,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3671,7 +3671,7 @@ extension WorkSpacesWeb {
             self.username = username
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3728,7 +3728,7 @@ extension WorkSpacesWeb {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3772,7 +3772,7 @@ extension WorkSpacesWeb {
             self.trustStoreArn = trustStoreArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3827,7 +3827,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3874,7 +3874,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3921,7 +3921,7 @@ extension WorkSpacesWeb {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4548,7 +4548,7 @@ extension WorkSpacesWeb {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4593,7 +4593,7 @@ extension WorkSpacesWeb {
             self.serviceCode = serviceCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)
@@ -4691,7 +4691,7 @@ extension WorkSpacesWeb {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -4735,7 +4735,7 @@ extension WorkSpacesWeb {
             self.webContentFilteringPolicy = webContentFilteringPolicy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.browserPolicy, forKey: .browserPolicy)
@@ -4798,7 +4798,7 @@ extension WorkSpacesWeb {
             self.inlineRedactionConfiguration = inlineRedactionConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4866,7 +4866,7 @@ extension WorkSpacesWeb {
             self.identityProviderType = identityProviderType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4936,7 +4936,7 @@ extension WorkSpacesWeb {
             self.ipRules = ipRules
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5008,7 +5008,7 @@ extension WorkSpacesWeb {
             self.vpcId = vpcId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5089,7 +5089,7 @@ extension WorkSpacesWeb {
             self.portalCustomDomain = portalCustomDomain
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.authenticationType, forKey: .authenticationType)
@@ -5154,7 +5154,7 @@ extension WorkSpacesWeb {
             self.sessionLoggerArn = sessionLoggerArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.displayName, forKey: .displayName)
@@ -5213,7 +5213,7 @@ extension WorkSpacesWeb {
             self.trustStoreArn = trustStoreArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.certificatesToAdd, forKey: .certificatesToAdd)
@@ -5275,7 +5275,7 @@ extension WorkSpacesWeb {
             self.userAccessLoggingSettingsArn = userAccessLoggingSettingsArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5362,7 +5362,7 @@ extension WorkSpacesWeb {
             self.webAuthnAllowed = webAuthnAllowed
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.brandingConfigurationInput, forKey: .brandingConfigurationInput)

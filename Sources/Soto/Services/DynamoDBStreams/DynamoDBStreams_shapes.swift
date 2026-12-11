@@ -115,7 +115,7 @@ extension DynamoDBStreams {
         /// An attribute of type String Set.  For example:  "SS": ["Giraffe", "Hippo" ,"Zebra"]
         case ss([String])
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(

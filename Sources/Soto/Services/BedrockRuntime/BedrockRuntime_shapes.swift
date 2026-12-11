@@ -595,7 +595,7 @@ extension BedrockRuntime {
         /// A reference to audio data stored in an Amazon S3 bucket. To see which models support S3 uploads, see Supported models and features for Converse.
         case s3Location(S3Location)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -614,7 +614,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bytes(let value):
@@ -651,7 +651,7 @@ extension BedrockRuntime {
         /// The web URL that was cited for this reference.
         case web(WebLocation)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -679,7 +679,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .documentChar(let value):
@@ -732,7 +732,7 @@ extension BedrockRuntime {
         /// Video to include in the message.
         case video(VideoBlock)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -787,7 +787,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .audio(let value):
@@ -872,7 +872,7 @@ extension BedrockRuntime {
         /// Information about a tool that the model is requesting to use.
         case toolUse(ToolUseBlockDelta)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -921,7 +921,7 @@ extension BedrockRuntime {
         /// Information about a tool that the model is requesting to use.
         case toolUse(ToolUseBlockStart)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -974,7 +974,7 @@ extension BedrockRuntime {
         /// The input fails to satisfy the constraints specified by Amazon Bedrock. For troubleshooting this error, see ValidationError in the Amazon Bedrock User Guide.
         case validationException(ValidationException)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1041,7 +1041,7 @@ extension BedrockRuntime {
         /// An InvokeModel request for which to count tokens. Use this field when you want to count tokens for a raw text input that would be sent to the InvokeModel operation.
         case invokeModel(InvokeModelTokensRequest)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .converse(let value):
@@ -1076,7 +1076,7 @@ extension BedrockRuntime {
         /// The text content of the document source.
         case text(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1101,7 +1101,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bytes(let value):
@@ -1148,7 +1148,7 @@ extension BedrockRuntime {
         /// Contains the result when the automated reasoning evaluation determines that the claims in the input are logically valid and definitively true based on the provided premises and policy rules.
         case valid(GuardrailAutomatedReasoningValidFinding)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1199,7 +1199,7 @@ extension BedrockRuntime {
         /// Text within content block to be evaluated by the guardrail.
         case text(GuardrailTextBlock)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .image(let value):
@@ -1221,7 +1221,7 @@ extension BedrockRuntime {
         /// The text to guard.
         case text(GuardrailConverseTextBlock)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1240,7 +1240,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .image(let value):
@@ -1262,7 +1262,7 @@ extension BedrockRuntime {
         /// The location of an image object in an Amazon S3 bucket. To see which models support S3 uploads, see Supported models and features for Converse.
         case s3Location(S3Location)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1281,7 +1281,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bytes(let value):
@@ -1322,7 +1322,7 @@ extension BedrockRuntime {
         /// The input fails to satisfy the constraints specified by an Amazon Web Services service.
         case validationException(ValidationException)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1373,7 +1373,7 @@ extension BedrockRuntime {
         /// The content in the reasoning that was encrypted by the model provider for safety reasons. The encryption doesn't affect the quality of responses.
         case redactedContent(AWSBase64Data)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1392,7 +1392,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .reasoningText(let value):
@@ -1416,7 +1416,7 @@ extension BedrockRuntime {
         /// The reasoning that the model used to return the output.
         case text(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1461,7 +1461,7 @@ extension BedrockRuntime {
         /// Input validation failed. Check your request parameters and retry the request.
         case validationException(ValidationException)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1514,7 +1514,7 @@ extension BedrockRuntime {
         /// A system prompt for the model.
         case text(String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .cachePoint(let value):
@@ -1550,7 +1550,7 @@ extension BedrockRuntime {
         /// The specfication for the tool.
         case toolSpec(ToolSpecification)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .cachePoint(let value):
@@ -1588,7 +1588,7 @@ extension BedrockRuntime {
         /// The Model must request the specified tool. Only supported by Anthropic Claude 3 and Amazon Nova models.
         case tool(SpecificToolChoice)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .any(let value):
@@ -1622,7 +1622,7 @@ extension BedrockRuntime {
         /// The reasoning the model used to return the output.
         case text(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1661,7 +1661,7 @@ extension BedrockRuntime {
         /// A tool result that is video.
         case video(VideoBlock)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1692,7 +1692,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .document(let value):
@@ -1739,7 +1739,7 @@ extension BedrockRuntime {
         /// The location of a video object in an Amazon S3 bucket. To see which models support S3 uploads, see Supported models and features for Converse.
         case s3Location(S3Location)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1758,7 +1758,7 @@ extension BedrockRuntime {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bytes(let value):
@@ -1840,7 +1840,7 @@ extension BedrockRuntime {
             self.source = source
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.content, forKey: .content)
@@ -2283,7 +2283,7 @@ extension BedrockRuntime {
             self.toolConfig = toolConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalModelRequestFields, forKey: .additionalModelRequestFields)
@@ -2466,7 +2466,7 @@ extension BedrockRuntime {
             self.toolConfig = toolConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalModelRequestFields, forKey: .additionalModelRequestFields)
@@ -2528,7 +2528,7 @@ extension BedrockRuntime {
             self.stream = stream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.stream = try container.decode(AWSEventStream<ConverseStreamOutput>.self)
         }
@@ -2620,7 +2620,7 @@ extension BedrockRuntime {
             self.modelId = modelId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.input, forKey: .input)
@@ -2776,7 +2776,7 @@ extension BedrockRuntime {
             self.invocationArn = invocationArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.invocationArn, key: "invocationArn")
@@ -4237,7 +4237,7 @@ extension BedrockRuntime {
             self.trace = trace
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "Accept")
@@ -4285,7 +4285,7 @@ extension BedrockRuntime {
             self.serviceTier = serviceTier
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
@@ -4327,7 +4327,7 @@ extension BedrockRuntime {
             self.modelId = modelId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
@@ -4353,7 +4353,7 @@ extension BedrockRuntime {
             self.body = body
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSEventStream<InvokeModelWithBidirectionalStreamOutput>.self)
         }
@@ -4397,7 +4397,7 @@ extension BedrockRuntime {
             self.trace = trace
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "X-Amzn-Bedrock-Accept")
@@ -4445,7 +4445,7 @@ extension BedrockRuntime {
             self.serviceTier = serviceTier
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSEventStream<ResponseStream>.self)
@@ -4508,7 +4508,7 @@ extension BedrockRuntime {
             self.submitTimeBefore = submitTimeBefore
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")

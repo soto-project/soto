@@ -1065,7 +1065,7 @@ extension PinpointSMSVoiceV2 {
         /// A plain text RCS message.
         case textMessage(RcsTextMessage)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .carousel(let value):
@@ -1114,7 +1114,7 @@ extension PinpointSMSVoiceV2 {
         /// A suggested action that shows a location on a map.
         case showLocation(RcsShowLocationAction)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .createCalendarEvent(let value):

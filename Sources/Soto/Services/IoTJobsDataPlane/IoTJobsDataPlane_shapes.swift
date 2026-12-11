@@ -123,7 +123,7 @@ extension IoTJobsDataPlane {
             self.thingName = thingName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.executionNumber, key: "executionNumber")
@@ -165,7 +165,7 @@ extension IoTJobsDataPlane {
             self.thingName = thingName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingName, key: "thingName")
@@ -382,7 +382,7 @@ extension IoTJobsDataPlane {
             self.thingName = thingName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.statusDetails, forKey: .statusDetails)
@@ -470,7 +470,7 @@ extension IoTJobsDataPlane {
             self.thingName = thingName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.executionNumber, forKey: .executionNumber)

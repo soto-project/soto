@@ -693,7 +693,7 @@ extension Lambda {
         /// A chunk of the streamed response payload.
         case payloadChunk(InvokeResponseStreamUpdate)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -795,7 +795,7 @@ extension Lambda {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.action, forKey: .action)
@@ -890,7 +890,7 @@ extension Lambda {
             self.statementId = statementId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.action, forKey: .action)
@@ -1558,7 +1558,7 @@ extension Lambda {
             self.updates = updates
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.checkpointToken, forKey: .checkpointToken)
@@ -1918,7 +1918,7 @@ extension Lambda {
             self.routingConfig = routingConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -2451,7 +2451,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.authType, forKey: .authType)
@@ -2543,7 +2543,7 @@ extension Lambda {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -2571,7 +2571,7 @@ extension Lambda {
             self.capacityProviderName = capacityProviderName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityProviderName, key: "CapacityProviderName")
@@ -2609,7 +2609,7 @@ extension Lambda {
             self.codeSigningConfigArn = codeSigningConfigArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.codeSigningConfigArn, key: "CodeSigningConfigArn")
@@ -2636,7 +2636,7 @@ extension Lambda {
             self.uuid = uuid
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.uuid, key: "UUID")
@@ -2659,7 +2659,7 @@ extension Lambda {
             self.functionName = functionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -2683,7 +2683,7 @@ extension Lambda {
             self.functionName = functionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -2710,7 +2710,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -2741,7 +2741,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -2769,7 +2769,7 @@ extension Lambda {
             self.statusCode = statusCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.statusCode = response.decodeStatus()
         }
@@ -2789,7 +2789,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -2820,7 +2820,7 @@ extension Lambda {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.layerName, key: "LayerName")
@@ -2848,7 +2848,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -2879,7 +2879,7 @@ extension Lambda {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -4219,7 +4219,7 @@ extension Lambda {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4247,7 +4247,7 @@ extension Lambda {
             self.capacityProviderName = capacityProviderName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityProviderName, key: "CapacityProviderName")
@@ -4285,7 +4285,7 @@ extension Lambda {
             self.codeSigningConfigArn = codeSigningConfigArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.codeSigningConfigArn, key: "CodeSigningConfigArn")
@@ -4334,7 +4334,7 @@ extension Lambda {
             self.reverseOrder = reverseOrder
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.durableExecutionArn, key: "DurableExecutionArn")
@@ -4385,7 +4385,7 @@ extension Lambda {
             self.includeExecutionData = includeExecutionData
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.durableExecutionArn, key: "DurableExecutionArn")
@@ -4481,7 +4481,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.checkpointToken, key: "CheckpointToken")
@@ -4531,7 +4531,7 @@ extension Lambda {
             self.uuid = uuid
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.uuid, key: "UUID")
@@ -4554,7 +4554,7 @@ extension Lambda {
             self.functionName = functionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4596,7 +4596,7 @@ extension Lambda {
             self.functionName = functionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4637,7 +4637,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4668,7 +4668,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4696,7 +4696,7 @@ extension Lambda {
             self.functionName = functionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4737,7 +4737,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4798,7 +4798,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4851,7 +4851,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -4917,7 +4917,7 @@ extension Lambda {
             self.arn = arn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.arn, key: "Arn")
@@ -4944,7 +4944,7 @@ extension Lambda {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.layerName, key: "LayerName")
@@ -4990,7 +4990,7 @@ extension Lambda {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.layerName, key: "LayerName")
@@ -5064,7 +5064,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -5113,7 +5113,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -5175,7 +5175,7 @@ extension Lambda {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -5219,7 +5219,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -5512,7 +5512,7 @@ extension Lambda {
             self.tenantId = tenantId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.clientContext, key: "X-Amz-Client-Context")
@@ -5568,7 +5568,7 @@ extension Lambda {
             self.statusCode = statusCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.durableExecutionArn = try response.decodeHeaderIfPresent(String.self, key: "X-Amz-Durable-Execution-Arn")
@@ -5595,7 +5595,7 @@ extension Lambda {
             self.invokeArgs = invokeArgs
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.functionName, key: "FunctionName")
@@ -5620,7 +5620,7 @@ extension Lambda {
             self.status = status
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.status = response.decodeStatus()
         }
@@ -5637,7 +5637,7 @@ extension Lambda {
             self.payload = payload
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.payload = try container.decode(AWSEventPayload.self)
         }
@@ -5694,7 +5694,7 @@ extension Lambda {
             self.tenantId = tenantId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.clientContext, key: "X-Amz-Client-Context")
@@ -5740,7 +5740,7 @@ extension Lambda {
             self.statusCode = statusCode
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eventStream = try container.decode(AWSEventStream<InvokeWithResponseStreamResponseEvent>.self)
@@ -6088,7 +6088,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -6144,7 +6144,7 @@ extension Lambda {
             self.state = state
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
@@ -6190,7 +6190,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
@@ -6256,7 +6256,7 @@ extension Lambda {
             self.statuses = statuses
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.durableExecutionName, key: "DurableExecutionName")
@@ -6325,7 +6325,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.eventSourceArn, key: "EventSourceArn")
@@ -6380,7 +6380,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -6432,7 +6432,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -6484,7 +6484,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityProviderName, key: "CapacityProviderName")
@@ -6540,7 +6540,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.codeSigningConfigArn, key: "CodeSigningConfigArn")
@@ -6594,7 +6594,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.functionVersion, key: "FunctionVersion")
@@ -6650,7 +6650,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.compatibleArchitecture, key: "CompatibleArchitecture")
@@ -6707,7 +6707,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.compatibleArchitecture, key: "CompatibleArchitecture")
@@ -6757,7 +6757,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -6803,7 +6803,7 @@ extension Lambda {
             self.resource = resource
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resource, key: "Resource")
@@ -6847,7 +6847,7 @@ extension Lambda {
             self.maxItems = maxItems
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -7301,7 +7301,7 @@ extension Lambda {
             self.licenseInfo = licenseInfo
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.compatibleArchitectures, forKey: .compatibleArchitectures)
@@ -7400,7 +7400,7 @@ extension Lambda {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.codeSha256, forKey: .codeSha256)
@@ -7437,7 +7437,7 @@ extension Lambda {
             self.functionName = functionName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.codeSigningConfigArn, forKey: .codeSigningConfigArn)
@@ -7487,7 +7487,7 @@ extension Lambda {
             self.reservedConcurrentExecutions = reservedConcurrentExecutions
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -7527,7 +7527,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.destinationConfig, forKey: .destinationConfig)
@@ -7570,7 +7570,7 @@ extension Lambda {
             self.recursiveLoop = recursiveLoop
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -7617,7 +7617,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -7669,7 +7669,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -7741,7 +7741,7 @@ extension Lambda {
             self.revisionId = revisionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.policy, forKey: .policy)
@@ -7802,7 +7802,7 @@ extension Lambda {
             self.updateRuntimeOn = updateRuntimeOn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -7883,7 +7883,7 @@ extension Lambda {
             self.versionNumber = versionNumber
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.layerName, key: "LayerName")
@@ -7922,7 +7922,7 @@ extension Lambda {
             self.statementId = statementId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionName, key: "FunctionName")
@@ -8224,7 +8224,7 @@ extension Lambda {
             self.error = error
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.callbackId, key: "CallbackId")
@@ -8253,7 +8253,7 @@ extension Lambda {
             self.callbackId = callbackId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.callbackId, key: "CallbackId")
@@ -8284,7 +8284,7 @@ extension Lambda {
             self.result = result
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.callbackId, key: "CallbackId")
@@ -8551,7 +8551,7 @@ extension Lambda {
             self.error = error
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.durableExecutionArn, key: "DurableExecutionArn")
@@ -8606,7 +8606,7 @@ extension Lambda {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resource, key: "Resource")
@@ -8699,7 +8699,7 @@ extension Lambda {
             self.type = type
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.reason = try container.decodeIfPresent(ThrottleReason.self, forKey: .reason)
@@ -8780,7 +8780,7 @@ extension Lambda {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resource, key: "Resource")
@@ -8825,7 +8825,7 @@ extension Lambda {
             self.routingConfig = routingConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -8875,7 +8875,7 @@ extension Lambda {
             self.telemetryConfig = telemetryConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityProviderName, key: "CapacityProviderName")
@@ -8932,7 +8932,7 @@ extension Lambda {
             self.description = description
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowedPublishers, forKey: .allowedPublishers)
@@ -9038,7 +9038,7 @@ extension Lambda {
             self.uuid = uuid
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.amazonManagedKafkaEventSourceConfig, forKey: .amazonManagedKafkaEventSourceConfig)
@@ -9170,7 +9170,7 @@ extension Lambda {
             self.zipFile = zipFile
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.architectures, forKey: .architectures)
@@ -9292,7 +9292,7 @@ extension Lambda {
             self.vpcConfig = vpcConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.capacityProviderConfig, forKey: .capacityProviderConfig)
@@ -9397,7 +9397,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.destinationConfig, forKey: .destinationConfig)
@@ -9449,7 +9449,7 @@ extension Lambda {
             self.qualifier = qualifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.authType, forKey: .authType)

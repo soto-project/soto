@@ -38,7 +38,7 @@ extension WorkMailMessageFlow {
             self.messageId = messageId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.messageId, key: "messageId")
@@ -63,7 +63,7 @@ extension WorkMailMessageFlow {
             self.messageContent = messageContent
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageContent = try container.decode(AWSHTTPBody.self)
         }
@@ -83,7 +83,7 @@ extension WorkMailMessageFlow {
             self.messageId = messageId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.content, forKey: .content)

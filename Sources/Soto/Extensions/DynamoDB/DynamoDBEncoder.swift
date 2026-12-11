@@ -12,6 +12,8 @@
 //
 //===----------------------------------------------------------------------===//
 
+import SotoCore
+
 #if canImport(FoundationEssentials)
 import FoundationEssentials
 #else
@@ -36,7 +38,7 @@ public class DynamoDBEncoder {
 
         /// Decode the `Date` as a custom value decoded by the given closure.
         @preconcurrency
-        case custom(@Sendable (Date, Encoder) -> DynamoDB.AttributeValue)
+        case custom(@Sendable (Date, any Encoder) -> DynamoDB.AttributeValue)
     }
 
     /// Options set on the top-level encoder to pass down the encoding hierarchy.
@@ -81,13 +83,13 @@ private protocol _EncoderContainer {
 /// editing the dictionary we push onto the stack
 private class _EncoderKeyedContainer: _EncoderContainer {
     private(set) var values: [String: DynamoDB.AttributeValue] = [:]
-    private(set) var nestedContainers: [String: _EncoderContainer] = [:]
+    private(set) var nestedContainers: [String: any _EncoderContainer] = [:]
 
     func addChild(path: String, child: DynamoDB.AttributeValue) {
         self.values[path] = child
     }
 
-    func addNestedContainer(path: String, child: _EncoderContainer) {
+    func addNestedContainer(path: String, child: any _EncoderContainer) {
         self.nestedContainers[path] = child
     }
 
@@ -107,13 +109,13 @@ private class _EncoderKeyedContainer: _EncoderContainer {
 /// editing the array we push onto the stack
 private class _EncoderUnkeyedContainer: _EncoderContainer {
     private(set) var values: [DynamoDB.AttributeValue] = []
-    private(set) var nestedContainers: [_EncoderContainer] = []
+    private(set) var nestedContainers: [any _EncoderContainer] = []
 
     func addChild(_ child: DynamoDB.AttributeValue) {
         self.values.append(child)
     }
 
-    func addNestedContainer(_ child: _EncoderContainer) {
+    func addNestedContainer(_ child: any _EncoderContainer) {
         self.nestedContainers.append(child)
     }
 
@@ -132,7 +134,7 @@ private struct _EncoderSingleValueContainer: _EncoderContainer {
 /// storage for DynamoDB Encoder. Stores a stack of encoder containers
 private struct _EncoderStorage {
     /// the container stack
-    private var containers: [_EncoderContainer] = []
+    private var containers: [any _EncoderContainer] = []
 
     /// initializes self with no containers
     init() {}
@@ -157,7 +159,7 @@ private struct _EncoderStorage {
     }
 
     /// pop a container from the storage
-    @discardableResult mutating func popContainer() -> _EncoderContainer {
+    @discardableResult mutating func popContainer() -> any _EncoderContainer {
         self.containers.removeLast()
     }
 
@@ -174,14 +176,14 @@ private struct _EncoderStorage {
 }
 
 private class _DynamoDBEncoder: Encoder {
-    var codingPath: [CodingKey]
+    var codingPath: [any CodingKey]
     fileprivate var storage: _EncoderStorage
     fileprivate let options: DynamoDBEncoder.Options
     var userInfo: [CodingUserInfoKey: Any] {
         self.options.userInfo
     }
 
-    fileprivate init(options: DynamoDBEncoder.Options, codingPath: [CodingKey] = []) {
+    fileprivate init(options: DynamoDBEncoder.Options, codingPath: [any CodingKey] = []) {
         self.codingPath = codingPath
         self.options = options
         self.storage = _EncoderStorage()
@@ -192,17 +194,17 @@ private class _DynamoDBEncoder: Encoder {
         return KeyedEncodingContainer(KEC(container: container, encoder: self))
     }
 
-    func unkeyedContainer() -> UnkeyedEncodingContainer {
+    func unkeyedContainer() -> any UnkeyedEncodingContainer {
         let container = self.storage.pushUnkeyedContainer()
         return UKEC(container: container, encoder: self)
     }
 
-    func singleValueContainer() -> SingleValueEncodingContainer {
+    func singleValueContainer() -> any SingleValueEncodingContainer {
         self
     }
 
     fileprivate struct KEC<Key: CodingKey>: KeyedEncodingContainerProtocol {
-        var codingPath: [CodingKey]
+        var codingPath: [any CodingKey]
         let container: _EncoderKeyedContainer
         let encoder: _DynamoDBEncoder
 
@@ -295,7 +297,7 @@ private class _DynamoDBEncoder: Encoder {
             return KeyedEncodingContainer(KEC<NestedKey>(container: nestedContainer, encoder: self.encoder))
         }
 
-        mutating func nestedUnkeyedContainer(forKey key: Key) -> UnkeyedEncodingContainer {
+        mutating func nestedUnkeyedContainer(forKey key: Key) -> any UnkeyedEncodingContainer {
             self.encoder.codingPath.append(key)
             defer { self.encoder.codingPath.removeLast() }
 
@@ -305,7 +307,7 @@ private class _DynamoDBEncoder: Encoder {
             return UKEC(container: nestedContainer, encoder: self.encoder)
         }
 
-        func _superEncoder(forKey key: CodingKey) -> Encoder {
+        func _superEncoder(forKey key: any CodingKey) -> any Encoder {
             self.encoder.codingPath.append(key)
             defer { self.encoder.codingPath.removeLast() }
 
@@ -315,17 +317,17 @@ private class _DynamoDBEncoder: Encoder {
             return _DynamoDBReferencingEncoder(encoder: self.encoder, container: nestedContainer)
         }
 
-        mutating func superEncoder() -> Encoder {
+        mutating func superEncoder() -> any Encoder {
             self._superEncoder(forKey: DynamoDBCodingKey.super)
         }
 
-        mutating func superEncoder(forKey key: Key) -> Encoder {
+        mutating func superEncoder(forKey key: Key) -> any Encoder {
             self._superEncoder(forKey: key)
         }
     }
 
     fileprivate struct UKEC: UnkeyedEncodingContainer {
-        var codingPath: [CodingKey]
+        var codingPath: [any CodingKey]
         var count: Int
         let container: _EncoderUnkeyedContainer
         let encoder: _DynamoDBEncoder
@@ -419,7 +421,7 @@ private class _DynamoDBEncoder: Encoder {
             return KeyedEncodingContainer(KEC<NestedKey>(container: nestedContainer, encoder: self.encoder))
         }
 
-        mutating func nestedUnkeyedContainer() -> UnkeyedEncodingContainer {
+        mutating func nestedUnkeyedContainer() -> any UnkeyedEncodingContainer {
             self.encoder.codingPath.append(DynamoDBCodingKey(index: self.count))
             defer { self.encoder.codingPath.removeLast() }
 
@@ -431,7 +433,7 @@ private class _DynamoDBEncoder: Encoder {
             return UKEC(container: nestedContainer, encoder: self.encoder)
         }
 
-        mutating func superEncoder() -> Encoder {
+        mutating func superEncoder() -> any Encoder {
             preconditionFailure("Attaching a superDecoder to a unkeyed container is unsupported")
         }
     }
@@ -537,7 +539,7 @@ extension _DynamoDBEncoder {
         }
     }
 
-    func box(_ value: Encodable) throws -> DynamoDB.AttributeValue {
+    func box(_ value: any Encodable) throws -> DynamoDB.AttributeValue {
         let type = Swift.type(of: value)
         if type == AWSBase64Data.self {
             return try self.box(value as! AWSBase64Data)

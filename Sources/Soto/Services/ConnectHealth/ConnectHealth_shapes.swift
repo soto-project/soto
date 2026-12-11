@@ -207,7 +207,7 @@ extension ConnectHealth {
         case configurationEvent(MedicalScribeConfigurationEvent)
         case sessionControlEvent(MedicalScribeSessionControlEvent)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .audioEvent(let value):
@@ -243,7 +243,7 @@ extension ConnectHealth {
         case transcriptEvent(MedicalScribeTranscriptEvent)
         case validationException(ValidationException)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -276,7 +276,7 @@ extension ConnectHealth {
         case customTemplate(CustomTemplate)
         case managedTemplate(ManagedTemplate)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .customTemplate(let value):
@@ -305,7 +305,7 @@ extension ConnectHealth {
         case customTemplate(CustomTemplateResponse)
         case managedTemplate(ManagedTemplateResponse)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -344,7 +344,7 @@ extension ConnectHealth {
             self.subscriptionId = subscriptionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -534,7 +534,7 @@ extension ConnectHealth {
             self.domainId = domainId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -657,7 +657,7 @@ extension ConnectHealth {
             self.subscriptionId = subscriptionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -698,7 +698,7 @@ extension ConnectHealth {
             self.domainId = domainId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -830,7 +830,7 @@ extension ConnectHealth {
             self.domainId = domainId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -901,7 +901,7 @@ extension ConnectHealth {
             self.subscriptionId = subscriptionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -948,7 +948,7 @@ extension ConnectHealth {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -1030,7 +1030,7 @@ extension ConnectHealth {
             self.subscriptionId = subscriptionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -1133,7 +1133,7 @@ extension ConnectHealth {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1177,7 +1177,7 @@ extension ConnectHealth {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
@@ -1221,7 +1221,7 @@ extension ConnectHealth {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -1640,7 +1640,7 @@ extension ConnectHealth {
             self.subscriptionId = subscriptionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.domainId, key: "x-amzn-medscribe-domain-id")
@@ -1700,7 +1700,7 @@ extension ConnectHealth {
             self.subscriptionId = subscriptionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.domainId = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-medscribe-domain-id")
@@ -1739,7 +1739,7 @@ extension ConnectHealth {
             self.userContext = userContext
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -1841,7 +1841,7 @@ extension ConnectHealth {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -1896,7 +1896,7 @@ extension ConnectHealth {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")

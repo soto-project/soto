@@ -355,7 +355,7 @@ extension MarketplaceDiscovery {
         /// An Amazon SageMaker model fulfillment option.
         case sageMakerModelFulfillmentOption(SageMakerModelFulfillmentOption)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -436,7 +436,7 @@ extension MarketplaceDiscovery {
         case validityTerm(ValidityTerm)
         case variablePaymentTerm(VariablePaymentTerm)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -511,7 +511,7 @@ extension MarketplaceDiscovery {
         /// A percentage band with minimum, maximum, and default values that bound the price increase at each renewal cycle.
         case percentageRange(PercentageRange)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -540,7 +540,7 @@ extension MarketplaceDiscovery {
         case embeddedImage(PromotionalEmbeddedImage)
         case embeddedVideo(PromotionalEmbeddedVideo)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(

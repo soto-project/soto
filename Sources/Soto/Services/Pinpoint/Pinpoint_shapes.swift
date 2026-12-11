@@ -2166,7 +2166,7 @@ extension Pinpoint {
             self.createApplicationRequest = createApplicationRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.singleValueContainer()
             try container.encode(self.createApplicationRequest)
         }
@@ -2182,7 +2182,7 @@ extension Pinpoint {
             self.applicationResponse = applicationResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.applicationResponse = try container.decode(ApplicationResponse.self)
         }
@@ -2219,7 +2219,7 @@ extension Pinpoint {
             self.writeCampaignRequest = writeCampaignRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2237,7 +2237,7 @@ extension Pinpoint {
             self.campaignResponse = campaignResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.campaignResponse = try container.decode(CampaignResponse.self)
         }
@@ -2256,7 +2256,7 @@ extension Pinpoint {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.emailTemplateRequest)
@@ -2274,7 +2274,7 @@ extension Pinpoint {
             self.createTemplateMessageBody = createTemplateMessageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.createTemplateMessageBody = try container.decode(CreateTemplateMessageBody.self)
         }
@@ -2293,7 +2293,7 @@ extension Pinpoint {
             self.exportJobRequest = exportJobRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2311,7 +2311,7 @@ extension Pinpoint {
             self.exportJobResponse = exportJobResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.exportJobResponse = try container.decode(ExportJobResponse.self)
         }
@@ -2330,7 +2330,7 @@ extension Pinpoint {
             self.importJobRequest = importJobRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2348,7 +2348,7 @@ extension Pinpoint {
             self.importJobResponse = importJobResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.importJobResponse = try container.decode(ImportJobResponse.self)
         }
@@ -2367,7 +2367,7 @@ extension Pinpoint {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.inAppTemplateRequest)
@@ -2385,7 +2385,7 @@ extension Pinpoint {
             self.templateCreateMessageBody = templateCreateMessageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.templateCreateMessageBody = try container.decode(TemplateCreateMessageBody.self)
         }
@@ -2404,7 +2404,7 @@ extension Pinpoint {
             self.writeJourneyRequest = writeJourneyRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2422,7 +2422,7 @@ extension Pinpoint {
             self.journeyResponse = journeyResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyResponse = try container.decode(JourneyResponse.self)
         }
@@ -2441,7 +2441,7 @@ extension Pinpoint {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.pushNotificationTemplateRequest)
@@ -2459,7 +2459,7 @@ extension Pinpoint {
             self.createTemplateMessageBody = createTemplateMessageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.createTemplateMessageBody = try container.decode(CreateTemplateMessageBody.self)
         }
@@ -2475,7 +2475,7 @@ extension Pinpoint {
             self.createRecommenderConfiguration = createRecommenderConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.singleValueContainer()
             try container.encode(self.createRecommenderConfiguration)
         }
@@ -2491,7 +2491,7 @@ extension Pinpoint {
             self.recommenderConfigurationResponse = recommenderConfigurationResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.recommenderConfigurationResponse = try container.decode(RecommenderConfigurationResponse.self)
         }
@@ -2556,7 +2556,7 @@ extension Pinpoint {
             self.writeSegmentRequest = writeSegmentRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2574,7 +2574,7 @@ extension Pinpoint {
             self.segmentResponse = segmentResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.segmentResponse = try container.decode(SegmentResponse.self)
         }
@@ -2593,7 +2593,7 @@ extension Pinpoint {
             self.templateName = templateName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.smsTemplateRequest)
@@ -2611,7 +2611,7 @@ extension Pinpoint {
             self.createTemplateMessageBody = createTemplateMessageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.createTemplateMessageBody = try container.decode(CreateTemplateMessageBody.self)
         }
@@ -2652,7 +2652,7 @@ extension Pinpoint {
             self.voiceTemplateRequest = voiceTemplateRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.templateName, key: "TemplateName")
@@ -2670,7 +2670,7 @@ extension Pinpoint {
             self.createTemplateMessageBody = createTemplateMessageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.createTemplateMessageBody = try container.decode(CreateTemplateMessageBody.self)
         }
@@ -2859,7 +2859,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2876,7 +2876,7 @@ extension Pinpoint {
             self.admChannelResponse = admChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.admChannelResponse = try container.decode(ADMChannelResponse.self)
         }
@@ -2893,7 +2893,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2910,7 +2910,7 @@ extension Pinpoint {
             self.apnsChannelResponse = apnsChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsChannelResponse = try container.decode(APNSChannelResponse.self)
         }
@@ -2927,7 +2927,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2944,7 +2944,7 @@ extension Pinpoint {
             self.apnsSandboxChannelResponse = apnsSandboxChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsSandboxChannelResponse = try container.decode(APNSSandboxChannelResponse.self)
         }
@@ -2961,7 +2961,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -2978,7 +2978,7 @@ extension Pinpoint {
             self.apnsVoipChannelResponse = apnsVoipChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsVoipChannelResponse = try container.decode(APNSVoipChannelResponse.self)
         }
@@ -2995,7 +2995,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3012,7 +3012,7 @@ extension Pinpoint {
             self.apnsVoipSandboxChannelResponse = apnsVoipSandboxChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsVoipSandboxChannelResponse = try container.decode(APNSVoipSandboxChannelResponse.self)
         }
@@ -3029,7 +3029,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3046,7 +3046,7 @@ extension Pinpoint {
             self.applicationResponse = applicationResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.applicationResponse = try container.decode(ApplicationResponse.self)
         }
@@ -3063,7 +3063,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3080,7 +3080,7 @@ extension Pinpoint {
             self.baiduChannelResponse = baiduChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.baiduChannelResponse = try container.decode(BaiduChannelResponse.self)
         }
@@ -3100,7 +3100,7 @@ extension Pinpoint {
             self.campaignId = campaignId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3118,7 +3118,7 @@ extension Pinpoint {
             self.campaignResponse = campaignResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.campaignResponse = try container.decode(CampaignResponse.self)
         }
@@ -3135,7 +3135,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3152,7 +3152,7 @@ extension Pinpoint {
             self.emailChannelResponse = emailChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.emailChannelResponse = try container.decode(EmailChannelResponse.self)
         }
@@ -3172,7 +3172,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -3190,7 +3190,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -3210,7 +3210,7 @@ extension Pinpoint {
             self.endpointId = endpointId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3228,7 +3228,7 @@ extension Pinpoint {
             self.endpointResponse = endpointResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.endpointResponse = try container.decode(EndpointResponse.self)
         }
@@ -3245,7 +3245,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3262,7 +3262,7 @@ extension Pinpoint {
             self.eventStream = eventStream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.eventStream = try container.decode(EventStream.self)
         }
@@ -3279,7 +3279,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3296,7 +3296,7 @@ extension Pinpoint {
             self.gcmChannelResponse = gcmChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.gcmChannelResponse = try container.decode(GCMChannelResponse.self)
         }
@@ -3316,7 +3316,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -3334,7 +3334,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -3354,7 +3354,7 @@ extension Pinpoint {
             self.journeyId = journeyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3372,7 +3372,7 @@ extension Pinpoint {
             self.journeyResponse = journeyResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyResponse = try container.decode(JourneyResponse.self)
         }
@@ -3392,7 +3392,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -3410,7 +3410,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -3427,7 +3427,7 @@ extension Pinpoint {
             self.recommenderId = recommenderId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.recommenderId, key: "RecommenderId")
@@ -3444,7 +3444,7 @@ extension Pinpoint {
             self.recommenderConfigurationResponse = recommenderConfigurationResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.recommenderConfigurationResponse = try container.decode(RecommenderConfigurationResponse.self)
         }
@@ -3464,7 +3464,7 @@ extension Pinpoint {
             self.segmentId = segmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3482,7 +3482,7 @@ extension Pinpoint {
             self.segmentResponse = segmentResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.segmentResponse = try container.decode(SegmentResponse.self)
         }
@@ -3499,7 +3499,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3516,7 +3516,7 @@ extension Pinpoint {
             self.smsChannelResponse = smsChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.smsChannelResponse = try container.decode(SMSChannelResponse.self)
         }
@@ -3536,7 +3536,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -3554,7 +3554,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -3574,7 +3574,7 @@ extension Pinpoint {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3592,7 +3592,7 @@ extension Pinpoint {
             self.endpointsResponse = endpointsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.endpointsResponse = try container.decode(EndpointsResponse.self)
         }
@@ -3609,7 +3609,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -3626,7 +3626,7 @@ extension Pinpoint {
             self.voiceChannelResponse = voiceChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.voiceChannelResponse = try container.decode(VoiceChannelResponse.self)
         }
@@ -3646,7 +3646,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -3664,7 +3664,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -4967,7 +4967,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -4984,7 +4984,7 @@ extension Pinpoint {
             self.admChannelResponse = admChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.admChannelResponse = try container.decode(ADMChannelResponse.self)
         }
@@ -5001,7 +5001,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5018,7 +5018,7 @@ extension Pinpoint {
             self.apnsChannelResponse = apnsChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsChannelResponse = try container.decode(APNSChannelResponse.self)
         }
@@ -5035,7 +5035,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5052,7 +5052,7 @@ extension Pinpoint {
             self.apnsSandboxChannelResponse = apnsSandboxChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsSandboxChannelResponse = try container.decode(APNSSandboxChannelResponse.self)
         }
@@ -5069,7 +5069,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5086,7 +5086,7 @@ extension Pinpoint {
             self.apnsVoipChannelResponse = apnsVoipChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsVoipChannelResponse = try container.decode(APNSVoipChannelResponse.self)
         }
@@ -5103,7 +5103,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5120,7 +5120,7 @@ extension Pinpoint {
             self.apnsVoipSandboxChannelResponse = apnsVoipSandboxChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsVoipSandboxChannelResponse = try container.decode(APNSVoipSandboxChannelResponse.self)
         }
@@ -5137,7 +5137,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5154,7 +5154,7 @@ extension Pinpoint {
             self.applicationResponse = applicationResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.applicationResponse = try container.decode(ApplicationResponse.self)
         }
@@ -5188,7 +5188,7 @@ extension Pinpoint {
             self.startTime = startTime
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5210,7 +5210,7 @@ extension Pinpoint {
             self.applicationDateRangeKpiResponse = applicationDateRangeKpiResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.applicationDateRangeKpiResponse = try container.decode(ApplicationDateRangeKpiResponse.self)
         }
@@ -5227,7 +5227,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5244,7 +5244,7 @@ extension Pinpoint {
             self.applicationSettingsResource = applicationSettingsResource
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.applicationSettingsResource = try container.decode(ApplicationSettingsResource.self)
         }
@@ -5264,7 +5264,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.pageSize, key: "page-size")
@@ -5282,7 +5282,7 @@ extension Pinpoint {
             self.applicationsResponse = applicationsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.applicationsResponse = try container.decode(ApplicationsResponse.self)
         }
@@ -5299,7 +5299,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5316,7 +5316,7 @@ extension Pinpoint {
             self.baiduChannelResponse = baiduChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.baiduChannelResponse = try container.decode(BaiduChannelResponse.self)
         }
@@ -5342,7 +5342,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5362,7 +5362,7 @@ extension Pinpoint {
             self.activitiesResponse = activitiesResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.activitiesResponse = try container.decode(ActivitiesResponse.self)
         }
@@ -5399,7 +5399,7 @@ extension Pinpoint {
             self.startTime = startTime
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5422,7 +5422,7 @@ extension Pinpoint {
             self.campaignDateRangeKpiResponse = campaignDateRangeKpiResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.campaignDateRangeKpiResponse = try container.decode(CampaignDateRangeKpiResponse.self)
         }
@@ -5442,7 +5442,7 @@ extension Pinpoint {
             self.campaignId = campaignId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5460,7 +5460,7 @@ extension Pinpoint {
             self.campaignResponse = campaignResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.campaignResponse = try container.decode(CampaignResponse.self)
         }
@@ -5483,7 +5483,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5502,7 +5502,7 @@ extension Pinpoint {
             self.campaignResponse = campaignResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.campaignResponse = try container.decode(CampaignResponse.self)
         }
@@ -5528,7 +5528,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5548,7 +5548,7 @@ extension Pinpoint {
             self.campaignsResponse = campaignsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.campaignsResponse = try container.decode(CampaignsResponse.self)
         }
@@ -5571,7 +5571,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5590,7 +5590,7 @@ extension Pinpoint {
             self.campaignsResponse = campaignsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.campaignsResponse = try container.decode(CampaignsResponse.self)
         }
@@ -5607,7 +5607,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5624,7 +5624,7 @@ extension Pinpoint {
             self.channelsResponse = channelsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.channelsResponse = try container.decode(ChannelsResponse.self)
         }
@@ -5641,7 +5641,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5658,7 +5658,7 @@ extension Pinpoint {
             self.emailChannelResponse = emailChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.emailChannelResponse = try container.decode(EmailChannelResponse.self)
         }
@@ -5678,7 +5678,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -5696,7 +5696,7 @@ extension Pinpoint {
             self.emailTemplateResponse = emailTemplateResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.emailTemplateResponse = try container.decode(EmailTemplateResponse.self)
         }
@@ -5716,7 +5716,7 @@ extension Pinpoint {
             self.endpointId = endpointId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5734,7 +5734,7 @@ extension Pinpoint {
             self.endpointResponse = endpointResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.endpointResponse = try container.decode(EndpointResponse.self)
         }
@@ -5751,7 +5751,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5768,7 +5768,7 @@ extension Pinpoint {
             self.eventStream = eventStream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.eventStream = try container.decode(EventStream.self)
         }
@@ -5788,7 +5788,7 @@ extension Pinpoint {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5806,7 +5806,7 @@ extension Pinpoint {
             self.exportJobResponse = exportJobResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.exportJobResponse = try container.decode(ExportJobResponse.self)
         }
@@ -5829,7 +5829,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5848,7 +5848,7 @@ extension Pinpoint {
             self.exportJobsResponse = exportJobsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.exportJobsResponse = try container.decode(ExportJobsResponse.self)
         }
@@ -5865,7 +5865,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5882,7 +5882,7 @@ extension Pinpoint {
             self.gcmChannelResponse = gcmChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.gcmChannelResponse = try container.decode(GCMChannelResponse.self)
         }
@@ -5902,7 +5902,7 @@ extension Pinpoint {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5920,7 +5920,7 @@ extension Pinpoint {
             self.importJobResponse = importJobResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.importJobResponse = try container.decode(ImportJobResponse.self)
         }
@@ -5943,7 +5943,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -5962,7 +5962,7 @@ extension Pinpoint {
             self.importJobsResponse = importJobsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.importJobsResponse = try container.decode(ImportJobsResponse.self)
         }
@@ -5982,7 +5982,7 @@ extension Pinpoint {
             self.endpointId = endpointId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6000,7 +6000,7 @@ extension Pinpoint {
             self.inAppMessagesResponse = inAppMessagesResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.inAppMessagesResponse = try container.decode(InAppMessagesResponse.self)
         }
@@ -6020,7 +6020,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -6038,7 +6038,7 @@ extension Pinpoint {
             self.inAppTemplateResponse = inAppTemplateResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.inAppTemplateResponse = try container.decode(InAppTemplateResponse.self)
         }
@@ -6075,7 +6075,7 @@ extension Pinpoint {
             self.startTime = startTime
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6098,7 +6098,7 @@ extension Pinpoint {
             self.journeyDateRangeKpiResponse = journeyDateRangeKpiResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyDateRangeKpiResponse = try container.decode(JourneyDateRangeKpiResponse.self)
         }
@@ -6127,7 +6127,7 @@ extension Pinpoint {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6148,7 +6148,7 @@ extension Pinpoint {
             self.journeyExecutionActivityMetricsResponse = journeyExecutionActivityMetricsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyExecutionActivityMetricsResponse = try container.decode(JourneyExecutionActivityMetricsResponse.self)
         }
@@ -6174,7 +6174,7 @@ extension Pinpoint {
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6194,7 +6194,7 @@ extension Pinpoint {
             self.journeyExecutionMetricsResponse = journeyExecutionMetricsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyExecutionMetricsResponse = try container.decode(JourneyExecutionMetricsResponse.self)
         }
@@ -6214,7 +6214,7 @@ extension Pinpoint {
             self.journeyId = journeyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6232,7 +6232,7 @@ extension Pinpoint {
             self.journeyResponse = journeyResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyResponse = try container.decode(JourneyResponse.self)
         }
@@ -6264,7 +6264,7 @@ extension Pinpoint {
             self.runId = runId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6286,7 +6286,7 @@ extension Pinpoint {
             self.journeyRunExecutionActivityMetricsResponse = journeyRunExecutionActivityMetricsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyRunExecutionActivityMetricsResponse = try container.decode(JourneyRunExecutionActivityMetricsResponse.self)
         }
@@ -6315,7 +6315,7 @@ extension Pinpoint {
             self.runId = runId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6336,7 +6336,7 @@ extension Pinpoint {
             self.journeyRunExecutionMetricsResponse = journeyRunExecutionMetricsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyRunExecutionMetricsResponse = try container.decode(JourneyRunExecutionMetricsResponse.self)
         }
@@ -6362,7 +6362,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6382,7 +6382,7 @@ extension Pinpoint {
             self.journeyRunsResponse = journeyRunsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyRunsResponse = try container.decode(JourneyRunsResponse.self)
         }
@@ -6402,7 +6402,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -6420,7 +6420,7 @@ extension Pinpoint {
             self.pushNotificationTemplateResponse = pushNotificationTemplateResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.pushNotificationTemplateResponse = try container.decode(PushNotificationTemplateResponse.self)
         }
@@ -6437,7 +6437,7 @@ extension Pinpoint {
             self.recommenderId = recommenderId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.recommenderId, key: "RecommenderId")
@@ -6454,7 +6454,7 @@ extension Pinpoint {
             self.recommenderConfigurationResponse = recommenderConfigurationResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.recommenderConfigurationResponse = try container.decode(RecommenderConfigurationResponse.self)
         }
@@ -6474,7 +6474,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.pageSize, key: "page-size")
@@ -6492,7 +6492,7 @@ extension Pinpoint {
             self.listRecommenderConfigurationsResponse = listRecommenderConfigurationsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.listRecommenderConfigurationsResponse = try container.decode(ListRecommenderConfigurationsResponse.self)
         }
@@ -6518,7 +6518,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6538,7 +6538,7 @@ extension Pinpoint {
             self.exportJobsResponse = exportJobsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.exportJobsResponse = try container.decode(ExportJobsResponse.self)
         }
@@ -6564,7 +6564,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6584,7 +6584,7 @@ extension Pinpoint {
             self.importJobsResponse = importJobsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.importJobsResponse = try container.decode(ImportJobsResponse.self)
         }
@@ -6604,7 +6604,7 @@ extension Pinpoint {
             self.segmentId = segmentId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6622,7 +6622,7 @@ extension Pinpoint {
             self.segmentResponse = segmentResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.segmentResponse = try container.decode(SegmentResponse.self)
         }
@@ -6645,7 +6645,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6664,7 +6664,7 @@ extension Pinpoint {
             self.segmentResponse = segmentResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.segmentResponse = try container.decode(SegmentResponse.self)
         }
@@ -6690,7 +6690,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6710,7 +6710,7 @@ extension Pinpoint {
             self.segmentsResponse = segmentsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.segmentsResponse = try container.decode(SegmentsResponse.self)
         }
@@ -6733,7 +6733,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6752,7 +6752,7 @@ extension Pinpoint {
             self.segmentsResponse = segmentsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.segmentsResponse = try container.decode(SegmentsResponse.self)
         }
@@ -6769,7 +6769,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6786,7 +6786,7 @@ extension Pinpoint {
             self.smsChannelResponse = smsChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.smsChannelResponse = try container.decode(SMSChannelResponse.self)
         }
@@ -6806,7 +6806,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -6824,7 +6824,7 @@ extension Pinpoint {
             self.smsTemplateResponse = smsTemplateResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.smsTemplateResponse = try container.decode(SMSTemplateResponse.self)
         }
@@ -6844,7 +6844,7 @@ extension Pinpoint {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6862,7 +6862,7 @@ extension Pinpoint {
             self.endpointsResponse = endpointsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.endpointsResponse = try container.decode(EndpointsResponse.self)
         }
@@ -6879,7 +6879,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -6896,7 +6896,7 @@ extension Pinpoint {
             self.voiceChannelResponse = voiceChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.voiceChannelResponse = try container.decode(VoiceChannelResponse.self)
         }
@@ -6916,7 +6916,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -6934,7 +6934,7 @@ extension Pinpoint {
             self.voiceTemplateResponse = voiceTemplateResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.voiceTemplateResponse = try container.decode(VoiceTemplateResponse.self)
         }
@@ -7967,7 +7967,7 @@ extension Pinpoint {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -7986,7 +7986,7 @@ extension Pinpoint {
             self.journeysResponse = journeysResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeysResponse = try container.decode(JourneysResponse.self)
         }
@@ -8021,7 +8021,7 @@ extension Pinpoint {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -8038,7 +8038,7 @@ extension Pinpoint {
             self.tagsModel = tagsModel
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.tagsModel = try container.decode(TagsModel.self)
         }
@@ -8064,7 +8064,7 @@ extension Pinpoint {
             self.templateType = templateType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -8084,7 +8084,7 @@ extension Pinpoint {
             self.templateVersionsResponse = templateVersionsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.templateVersionsResponse = try container.decode(TemplateVersionsResponse.self)
         }
@@ -8110,7 +8110,7 @@ extension Pinpoint {
             self.templateType = templateType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -8130,7 +8130,7 @@ extension Pinpoint {
             self.templatesResponse = templatesResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.templatesResponse = try container.decode(TemplatesResponse.self)
         }
@@ -8626,7 +8626,7 @@ extension Pinpoint {
             self.numberValidateRequest = numberValidateRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.singleValueContainer()
             try container.encode(self.numberValidateRequest)
         }
@@ -8642,7 +8642,7 @@ extension Pinpoint {
             self.numberValidateResponse = numberValidateResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.numberValidateResponse = try container.decode(NumberValidateResponse.self)
         }
@@ -8857,7 +8857,7 @@ extension Pinpoint {
             self.writeEventStream = writeEventStream
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -8875,7 +8875,7 @@ extension Pinpoint {
             self.eventStream = eventStream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.eventStream = try container.decode(EventStream.self)
         }
@@ -8894,7 +8894,7 @@ extension Pinpoint {
             self.eventsRequest = eventsRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -8912,7 +8912,7 @@ extension Pinpoint {
             self.eventsResponse = eventsResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.eventsResponse = try container.decode(EventsResponse.self)
         }
@@ -9074,7 +9074,7 @@ extension Pinpoint {
             self.updateAttributesRequest = updateAttributesRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -9093,7 +9093,7 @@ extension Pinpoint {
             self.attributesResource = attributesResource
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.attributesResource = try container.decode(AttributesResource.self)
         }
@@ -9720,7 +9720,7 @@ extension Pinpoint {
             self.messageRequest = messageRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -9738,7 +9738,7 @@ extension Pinpoint {
             self.messageResponse = messageResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageResponse = try container.decode(MessageResponse.self)
         }
@@ -9757,7 +9757,7 @@ extension Pinpoint {
             self.sendOTPMessageRequestParameters = sendOTPMessageRequestParameters
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -9829,7 +9829,7 @@ extension Pinpoint {
             self.messageResponse = messageResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageResponse = try container.decode(MessageResponse.self)
         }
@@ -9900,7 +9900,7 @@ extension Pinpoint {
             self.sendUsersMessageRequest = sendUsersMessageRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -9918,7 +9918,7 @@ extension Pinpoint {
             self.sendUsersMessageResponse = sendUsersMessageResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.sendUsersMessageResponse = try container.decode(SendUsersMessageResponse.self)
         }
@@ -10068,7 +10068,7 @@ extension Pinpoint {
             self.tagsModel = tagsModel
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -10376,7 +10376,7 @@ extension Pinpoint {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -10397,7 +10397,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.admChannelRequest)
@@ -10415,7 +10415,7 @@ extension Pinpoint {
             self.admChannelResponse = admChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.admChannelResponse = try container.decode(ADMChannelResponse.self)
         }
@@ -10434,7 +10434,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.apnsChannelRequest)
@@ -10452,7 +10452,7 @@ extension Pinpoint {
             self.apnsChannelResponse = apnsChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsChannelResponse = try container.decode(APNSChannelResponse.self)
         }
@@ -10471,7 +10471,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.apnsSandboxChannelRequest)
@@ -10489,7 +10489,7 @@ extension Pinpoint {
             self.apnsSandboxChannelResponse = apnsSandboxChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsSandboxChannelResponse = try container.decode(APNSSandboxChannelResponse.self)
         }
@@ -10508,7 +10508,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.apnsVoipChannelRequest)
@@ -10526,7 +10526,7 @@ extension Pinpoint {
             self.apnsVoipChannelResponse = apnsVoipChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsVoipChannelResponse = try container.decode(APNSVoipChannelResponse.self)
         }
@@ -10545,7 +10545,7 @@ extension Pinpoint {
             self.applicationId = applicationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.apnsVoipSandboxChannelRequest)
@@ -10563,7 +10563,7 @@ extension Pinpoint {
             self.apnsVoipSandboxChannelResponse = apnsVoipSandboxChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.apnsVoipSandboxChannelResponse = try container.decode(APNSVoipSandboxChannelResponse.self)
         }
@@ -10582,7 +10582,7 @@ extension Pinpoint {
             self.writeApplicationSettingsRequest = writeApplicationSettingsRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -10600,7 +10600,7 @@ extension Pinpoint {
             self.applicationSettingsResource = applicationSettingsResource
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.applicationSettingsResource = try container.decode(ApplicationSettingsResource.self)
         }
@@ -10633,7 +10633,7 @@ extension Pinpoint {
             self.baiduChannelRequest = baiduChannelRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -10651,7 +10651,7 @@ extension Pinpoint {
             self.baiduChannelResponse = baiduChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.baiduChannelResponse = try container.decode(BaiduChannelResponse.self)
         }
@@ -10673,7 +10673,7 @@ extension Pinpoint {
             self.writeCampaignRequest = writeCampaignRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -10692,7 +10692,7 @@ extension Pinpoint {
             self.campaignResponse = campaignResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.campaignResponse = try container.decode(CampaignResponse.self)
         }
@@ -10711,7 +10711,7 @@ extension Pinpoint {
             self.emailChannelRequest = emailChannelRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -10729,7 +10729,7 @@ extension Pinpoint {
             self.emailChannelResponse = emailChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.emailChannelResponse = try container.decode(EmailChannelResponse.self)
         }
@@ -10754,7 +10754,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.createNewVersion, key: "create-new-version")
@@ -10774,7 +10774,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -10796,7 +10796,7 @@ extension Pinpoint {
             self.endpointRequest = endpointRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -10815,7 +10815,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -10834,7 +10834,7 @@ extension Pinpoint {
             self.endpointBatchRequest = endpointBatchRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -10852,7 +10852,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -10871,7 +10871,7 @@ extension Pinpoint {
             self.gcmChannelRequest = gcmChannelRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -10889,7 +10889,7 @@ extension Pinpoint {
             self.gcmChannelResponse = gcmChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.gcmChannelResponse = try container.decode(GCMChannelResponse.self)
         }
@@ -10914,7 +10914,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.createNewVersion, key: "create-new-version")
@@ -10934,7 +10934,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -10956,7 +10956,7 @@ extension Pinpoint {
             self.writeJourneyRequest = writeJourneyRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -10975,7 +10975,7 @@ extension Pinpoint {
             self.journeyResponse = journeyResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyResponse = try container.decode(JourneyResponse.self)
         }
@@ -10997,7 +10997,7 @@ extension Pinpoint {
             self.journeyStateRequest = journeyStateRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -11016,7 +11016,7 @@ extension Pinpoint {
             self.journeyResponse = journeyResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.journeyResponse = try container.decode(JourneyResponse.self)
         }
@@ -11041,7 +11041,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.createNewVersion, key: "create-new-version")
@@ -11061,7 +11061,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -11080,7 +11080,7 @@ extension Pinpoint {
             self.updateRecommenderConfiguration = updateRecommenderConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.recommenderId, key: "RecommenderId")
@@ -11098,7 +11098,7 @@ extension Pinpoint {
             self.recommenderConfigurationResponse = recommenderConfigurationResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.recommenderConfigurationResponse = try container.decode(RecommenderConfigurationResponse.self)
         }
@@ -11166,7 +11166,7 @@ extension Pinpoint {
             self.writeSegmentRequest = writeSegmentRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -11185,7 +11185,7 @@ extension Pinpoint {
             self.segmentResponse = segmentResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.segmentResponse = try container.decode(SegmentResponse.self)
         }
@@ -11204,7 +11204,7 @@ extension Pinpoint {
             self.smsChannelRequest = smsChannelRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -11222,7 +11222,7 @@ extension Pinpoint {
             self.smsChannelResponse = smsChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.smsChannelResponse = try container.decode(SMSChannelResponse.self)
         }
@@ -11247,7 +11247,7 @@ extension Pinpoint {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.createNewVersion, key: "create-new-version")
@@ -11267,7 +11267,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -11289,7 +11289,7 @@ extension Pinpoint {
             self.templateType = templateType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.templateActiveVersionRequest)
@@ -11308,7 +11308,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -11327,7 +11327,7 @@ extension Pinpoint {
             self.voiceChannelRequest = voiceChannelRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -11345,7 +11345,7 @@ extension Pinpoint {
             self.voiceChannelResponse = voiceChannelResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.voiceChannelResponse = try container.decode(VoiceChannelResponse.self)
         }
@@ -11370,7 +11370,7 @@ extension Pinpoint {
             self.voiceTemplateRequest = voiceTemplateRequest
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.createNewVersion, key: "create-new-version")
@@ -11390,7 +11390,7 @@ extension Pinpoint {
             self.messageBody = messageBody
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.messageBody = try container.decode(MessageBody.self)
         }
@@ -11423,7 +11423,7 @@ extension Pinpoint {
             self.verifyOTPMessageRequestParameters = verifyOTPMessageRequestParameters
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.applicationId, key: "ApplicationId")
@@ -11463,7 +11463,7 @@ extension Pinpoint {
             self.verificationResponse = verificationResponse
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.verificationResponse = try container.decode(VerificationResponse.self)
         }

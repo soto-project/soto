@@ -293,7 +293,7 @@ extension PaymentCryptographyData {
         /// Parameter information for generating a KEK validation response during node-to-node initialization.
         case kekValidationResponse(KekValidationResponse)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .kekValidationRequest(let value):
@@ -333,7 +333,7 @@ extension PaymentCryptographyData {
         /// Card data parameters that are required to generate CDynamic Card Verification Value (dCVV) for the payment card.
         case dynamicCardVerificationValue(DynamicCardVerificationValue)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .amexCardSecurityCodeVersion1(let value):
@@ -400,7 +400,7 @@ extension PaymentCryptographyData {
         /// Card data parameters that are required to verify CDynamic Card Verification Value (dCVV) for the payment card.
         case dynamicCardVerificationValue(DynamicCardVerificationValue)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .amexCardSecurityCodeVersion1(let value):
@@ -461,7 +461,7 @@ extension PaymentCryptographyData {
         /// Parameters that are required for ARPC response generation using method2 after ARQC verification is successful.
         case arpcMethod2(CryptogramVerificationArpcMethod2)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .arpcMethod1(let value):
@@ -498,7 +498,7 @@ extension PaymentCryptographyData {
         /// Parameters to derive the confidentiality and integrity keys for a a payment card using Visa derivation method.
         case visa(VisaAttributes)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .amex(let value):
@@ -546,7 +546,7 @@ extension PaymentCryptographyData {
         /// Parameters that are required to perform encryption and decryption using symmetric keys.
         case symmetric(SymmetricEncryptionAttributes)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .asymmetric(let value):
@@ -593,7 +593,7 @@ extension PaymentCryptographyData {
         /// Parameters that are required for MAC generation or verification using EMV MAC algorithm.
         case emvMac(MacAlgorithmEmv)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .algorithm(let value):
@@ -639,7 +639,7 @@ extension PaymentCryptographyData {
         /// The unique data to identify a cardholder. In most cases, this is the same as cardholder's Primary Account Number (PAN). If a value is not provided, it defaults to PAN.
         case verificationValue(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -678,7 +678,7 @@ extension PaymentCryptographyData {
         /// Parameters that are required to generate or verify Visa PIN Verification Value (PVV).
         case visaPinVerificationValue(VisaPinVerificationValue)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .ibm3624NaturalPin(let value):
@@ -729,7 +729,7 @@ extension PaymentCryptographyData {
         /// Parameters that are required to generate or verify Visa PIN.
         case visaPin(VisaPinVerification)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .ibm3624Pin(let value):
@@ -762,7 +762,7 @@ extension PaymentCryptographyData {
         /// Specifies the parameters required to encrypt data using symmetric keys.
         case symmetric(SymmetricEncryptionAttributes)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .asymmetric(let value):
@@ -806,7 +806,7 @@ extension PaymentCryptographyData {
         /// Parameters to derive session key for a Visa payment cardfor ARQC verification.
         case visa(SessionKeyVisa)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .amex(let value):
@@ -857,7 +857,7 @@ extension PaymentCryptographyData {
         /// The transaction counter that is provided by the terminal during transaction processing.
         case applicationTransactionCounter(String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .applicationCryptogram(let value):
@@ -898,7 +898,7 @@ extension PaymentCryptographyData {
         /// Parameters that are required for ISO9564 PIN format 4 translation.
         case isoFormat4(TranslationPinDataIsoFormat034)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .as2805Format0(let value):
@@ -944,7 +944,7 @@ extension PaymentCryptographyData {
         /// The TR-31 wrapped key block.
         case tr31KeyBlock(String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .diffieHellmanSymmetricKey(let value):
@@ -1284,7 +1284,7 @@ extension PaymentCryptographyData {
             self.wrappedKey = wrappedKey
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.cipherText, forKey: .cipherText)
@@ -1741,7 +1741,7 @@ extension PaymentCryptographyData {
             self.wrappedKey = wrappedKey
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.encryptionAttributes, forKey: .encryptionAttributes)
@@ -2652,7 +2652,7 @@ extension PaymentCryptographyData {
             self.outgoingWrappedKey = outgoingWrappedKey
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.cipherText, forKey: .cipherText)

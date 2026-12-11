@@ -453,7 +453,7 @@ extension Route53RecoveryControlConfig {
             self.clusterArn = clusterArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clusterArn, key: "ClusterArn")
@@ -475,7 +475,7 @@ extension Route53RecoveryControlConfig {
             self.controlPanelArn = controlPanelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.controlPanelArn, key: "ControlPanelArn")
@@ -497,7 +497,7 @@ extension Route53RecoveryControlConfig {
             self.routingControlArn = routingControlArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.routingControlArn, key: "RoutingControlArn")
@@ -519,7 +519,7 @@ extension Route53RecoveryControlConfig {
             self.safetyRuleArn = safetyRuleArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.safetyRuleArn, key: "SafetyRuleArn")
@@ -541,7 +541,7 @@ extension Route53RecoveryControlConfig {
             self.clusterArn = clusterArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clusterArn, key: "ClusterArn")
@@ -573,7 +573,7 @@ extension Route53RecoveryControlConfig {
             self.controlPanelArn = controlPanelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.controlPanelArn, key: "ControlPanelArn")
@@ -605,7 +605,7 @@ extension Route53RecoveryControlConfig {
             self.routingControlArn = routingControlArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.routingControlArn, key: "RoutingControlArn")
@@ -637,7 +637,7 @@ extension Route53RecoveryControlConfig {
             self.safetyRuleArn = safetyRuleArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.safetyRuleArn, key: "SafetyRuleArn")
@@ -750,7 +750,7 @@ extension Route53RecoveryControlConfig {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -788,7 +788,7 @@ extension Route53RecoveryControlConfig {
             self.routingControlArn = routingControlArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -834,7 +834,7 @@ extension Route53RecoveryControlConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -882,7 +882,7 @@ extension Route53RecoveryControlConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clusterArn, key: "ClusterArn")
@@ -931,7 +931,7 @@ extension Route53RecoveryControlConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.controlPanelArn, key: "ControlPanelArn")
@@ -980,7 +980,7 @@ extension Route53RecoveryControlConfig {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.controlPanelArn, key: "ControlPanelArn")
@@ -1023,7 +1023,7 @@ extension Route53RecoveryControlConfig {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -1225,7 +1225,7 @@ extension Route53RecoveryControlConfig {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -1260,7 +1260,7 @@ extension Route53RecoveryControlConfig {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")

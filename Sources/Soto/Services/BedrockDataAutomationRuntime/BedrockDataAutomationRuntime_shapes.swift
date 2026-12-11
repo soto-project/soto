@@ -209,7 +209,7 @@ extension BedrockDataAutomationRuntime {
             self.invocationArn = invocationArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.invocationArn, key: "invocationArn")

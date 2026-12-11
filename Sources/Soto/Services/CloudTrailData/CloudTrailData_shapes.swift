@@ -90,7 +90,7 @@ extension CloudTrailData {
             self.externalId = externalId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.auditEvents, forKey: .auditEvents)

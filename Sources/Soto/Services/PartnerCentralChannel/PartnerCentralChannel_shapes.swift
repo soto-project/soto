@@ -217,7 +217,7 @@ extension PartnerCentralChannel {
         /// Payload for starting a service period handshake.
         case startServicePeriodPayload(StartServicePeriodPayload)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .revokeServicePeriodPayload(let value):
@@ -250,7 +250,7 @@ extension PartnerCentralChannel {
         /// Details for a start service period handshake.
         case startServicePeriodHandshakeDetail(StartServicePeriodHandshakeDetail)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -287,7 +287,7 @@ extension PartnerCentralChannel {
         /// Filters specific to start service period handshakes.
         case startServicePeriodTypeFilters(StartServicePeriodTypeFilters)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .programManagementAccountTypeFilters(let value):
@@ -314,7 +314,7 @@ extension PartnerCentralChannel {
         /// Sorting options specific to start service period handshakes.
         case startServicePeriodTypeSort(StartServicePeriodTypeSort)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .programManagementAccountTypeSort(let value):
@@ -341,7 +341,7 @@ extension PartnerCentralChannel {
         /// Configuration for resold unified operations support plans.
         case resoldUnifiedOperations(ResoldUnifiedOperations)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .partnerLedSupport(let value):

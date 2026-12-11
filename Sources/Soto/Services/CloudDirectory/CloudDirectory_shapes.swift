@@ -188,7 +188,7 @@ extension CloudDirectory {
         /// A string data value.
         case stringValue(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -216,7 +216,7 @@ extension CloudDirectory {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .binaryValue(let value):
@@ -261,7 +261,7 @@ extension CloudDirectory {
             self.schemaFacet = schemaFacet
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -300,7 +300,7 @@ extension CloudDirectory {
             self.publishedSchemaArn = publishedSchemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -348,7 +348,7 @@ extension CloudDirectory {
             self.parentReference = parentReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.childReference, forKey: .childReference)
@@ -399,7 +399,7 @@ extension CloudDirectory {
             self.policyReference = policyReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -432,7 +432,7 @@ extension CloudDirectory {
             self.targetReference = targetReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -481,7 +481,7 @@ extension CloudDirectory {
             self.typedLinkFacet = typedLinkFacet
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attributes, forKey: .attributes)
@@ -1788,7 +1788,7 @@ extension CloudDirectory {
             self.operations = operations
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -2161,7 +2161,7 @@ extension CloudDirectory {
             self.operations = operations
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2205,7 +2205,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.name, forKey: .name)
@@ -2270,7 +2270,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributes, forKey: .attributes)
@@ -2322,7 +2322,7 @@ extension CloudDirectory {
             self.parentReference = parentReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2384,7 +2384,7 @@ extension CloudDirectory {
             self.schemaFacets = schemaFacets
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2474,7 +2474,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.facet, forKey: .facet)
@@ -2503,7 +2503,7 @@ extension CloudDirectory {
             self.directoryArn = directoryArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2538,7 +2538,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.name, forKey: .name)
@@ -2572,7 +2572,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2597,7 +2597,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.schemaArn, key: "x-amz-data-partition")
@@ -2632,7 +2632,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.name, forKey: .name)
@@ -2667,7 +2667,7 @@ extension CloudDirectory {
             self.targetReference = targetReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2710,7 +2710,7 @@ extension CloudDirectory {
             self.parentReference = parentReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2759,7 +2759,7 @@ extension CloudDirectory {
             self.policyReference = policyReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2789,7 +2789,7 @@ extension CloudDirectory {
             self.typedLinkSpecifier = typedLinkSpecifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2840,7 +2840,7 @@ extension CloudDirectory {
             self.directoryArn = directoryArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -2872,7 +2872,7 @@ extension CloudDirectory {
             self.directoryArn = directoryArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -3071,7 +3071,7 @@ extension CloudDirectory {
             self.directoryArn = directoryArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -3106,7 +3106,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.name, forKey: .name)
@@ -3156,7 +3156,7 @@ extension CloudDirectory {
             self.typedLinkSpecifier = typedLinkSpecifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attributeNames, forKey: .attributeNames)
@@ -3216,7 +3216,7 @@ extension CloudDirectory {
             self.schemaFacet = schemaFacet
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attributeNames, forKey: .attributeNames)
@@ -3271,7 +3271,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -3311,7 +3311,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.schemaArn, key: "x-amz-data-partition")
@@ -3350,7 +3350,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.name, forKey: .name)
@@ -3507,7 +3507,7 @@ extension CloudDirectory {
             self.targetReference = targetReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -3648,7 +3648,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -3704,7 +3704,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -3767,7 +3767,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.consistencyLevel, forKey: .consistencyLevel)
@@ -3839,7 +3839,7 @@ extension CloudDirectory {
             self.rangesOnIndexedValues = rangesOnIndexedValues
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -3951,7 +3951,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -4014,7 +4014,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -4071,7 +4071,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -4133,7 +4133,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -4199,7 +4199,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -4265,7 +4265,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.consistencyLevel, forKey: .consistencyLevel)
@@ -4334,7 +4334,7 @@ extension CloudDirectory {
             self.policyReference = policyReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.consistencyLevel, key: "x-amz-consistency-level")
@@ -4479,7 +4479,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -4533,7 +4533,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -4587,7 +4587,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -4795,7 +4795,7 @@ extension CloudDirectory {
             self.version = version
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.developmentSchemaArn, key: "x-amz-data-partition")
@@ -4849,7 +4849,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.document, forKey: .document)
@@ -4890,7 +4890,7 @@ extension CloudDirectory {
             self.schemaFacet = schemaFacet
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.directoryArn, key: "x-amz-data-partition")
@@ -5240,7 +5240,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributeUpdates, forKey: .attributeUpdates)
@@ -5284,7 +5284,7 @@ extension CloudDirectory {
             self.typedLinkSpecifier = typedLinkSpecifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attributeUpdates, forKey: .attributeUpdates)
@@ -5324,7 +5324,7 @@ extension CloudDirectory {
             self.objectReference = objectReference
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attributeUpdates, forKey: .attributeUpdates)
@@ -5370,7 +5370,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.name, forKey: .name)
@@ -5420,7 +5420,7 @@ extension CloudDirectory {
             self.schemaArn = schemaArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attributeUpdates, forKey: .attributeUpdates)

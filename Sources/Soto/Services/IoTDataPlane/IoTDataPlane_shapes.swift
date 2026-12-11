@@ -54,7 +54,7 @@ extension IoTDataPlane {
             self.preventWillMessage = preventWillMessage
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.cleanSession, key: "cleanSession")
@@ -83,7 +83,7 @@ extension IoTDataPlane {
             self.thingName = thingName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.shadowName, key: "name")
@@ -112,7 +112,7 @@ extension IoTDataPlane {
             self.payload = payload
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.payload = try container.decode(AWSHTTPBody.self)
         }
@@ -132,7 +132,7 @@ extension IoTDataPlane {
             self.includeSocketInformation = includeSocketInformation
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clientId, key: "clientId")
@@ -223,7 +223,7 @@ extension IoTDataPlane {
             self.topic = topic
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.topic, key: "topic")
@@ -274,7 +274,7 @@ extension IoTDataPlane {
             self.thingName = thingName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.shadowName, key: "name")
@@ -303,7 +303,7 @@ extension IoTDataPlane {
             self.payload = payload
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.payload = try container.decode(AWSHTTPBody.self)
         }
@@ -326,7 +326,7 @@ extension IoTDataPlane {
             self.thingName = thingName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -379,7 +379,7 @@ extension IoTDataPlane {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -427,7 +427,7 @@ extension IoTDataPlane {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clientId, key: "clientId")
@@ -500,7 +500,7 @@ extension IoTDataPlane {
             self.userProperties = userProperties
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.contentType, key: "contentType")
@@ -585,7 +585,7 @@ extension IoTDataPlane {
             self.userProperties = userProperties
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.clientId, key: "clientId")
@@ -660,7 +660,7 @@ extension IoTDataPlane {
             self.thingName = thingName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.payload)
@@ -690,7 +690,7 @@ extension IoTDataPlane {
             self.payload = payload
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.payload = try container.decode(AWSHTTPBody.self)
         }

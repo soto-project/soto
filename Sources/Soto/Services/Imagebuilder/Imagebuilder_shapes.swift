@@ -2698,7 +2698,7 @@ extension Imagebuilder {
             self.componentBuildVersionArn = componentBuildVersionArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.componentBuildVersionArn, key: "componentBuildVersionArn")
@@ -2738,7 +2738,7 @@ extension Imagebuilder {
             self.containerRecipeArn = containerRecipeArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.containerRecipeArn, key: "containerRecipeArn")
@@ -2778,7 +2778,7 @@ extension Imagebuilder {
             self.distributionConfigurationArn = distributionConfigurationArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.distributionConfigurationArn, key: "distributionConfigurationArn")
@@ -2819,7 +2819,7 @@ extension Imagebuilder {
             self.imagePipelineArn = imagePipelineArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imagePipelineArn, key: "imagePipelineArn")
@@ -2859,7 +2859,7 @@ extension Imagebuilder {
             self.imageRecipeArn = imageRecipeArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imageRecipeArn, key: "imageRecipeArn")
@@ -2899,7 +2899,7 @@ extension Imagebuilder {
             self.imageBuildVersionArn = imageBuildVersionArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imageBuildVersionArn, key: "imageBuildVersionArn")
@@ -2939,7 +2939,7 @@ extension Imagebuilder {
             self.infrastructureConfigurationArn = infrastructureConfigurationArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.infrastructureConfigurationArn, key: "infrastructureConfigurationArn")
@@ -2980,7 +2980,7 @@ extension Imagebuilder {
             self.lifecyclePolicyArn = lifecyclePolicyArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.lifecyclePolicyArn, key: "lifecyclePolicyArn")
@@ -3017,7 +3017,7 @@ extension Imagebuilder {
             self.workflowBuildVersionArn = workflowBuildVersionArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.workflowBuildVersionArn, key: "workflowBuildVersionArn")
@@ -3527,7 +3527,7 @@ extension Imagebuilder {
             self.componentArn = componentArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.componentArn, key: "componentArn")
@@ -3571,7 +3571,7 @@ extension Imagebuilder {
             self.componentBuildVersionArn = componentBuildVersionArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.componentBuildVersionArn, key: "componentBuildVersionArn")
@@ -3618,7 +3618,7 @@ extension Imagebuilder {
             self.containerRecipeArn = containerRecipeArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.containerRecipeArn, key: "containerRecipeArn")
@@ -3660,7 +3660,7 @@ extension Imagebuilder {
             self.containerRecipeArn = containerRecipeArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.containerRecipeArn, key: "containerRecipeArn")
@@ -3707,7 +3707,7 @@ extension Imagebuilder {
             self.distributionConfigurationArn = distributionConfigurationArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.distributionConfigurationArn, key: "distributionConfigurationArn")
@@ -3747,7 +3747,7 @@ extension Imagebuilder {
             self.imagePipelineArn = imagePipelineArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imagePipelineArn, key: "imagePipelineArn")
@@ -3787,7 +3787,7 @@ extension Imagebuilder {
             self.imageArn = imageArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imageArn, key: "imageArn")
@@ -3830,7 +3830,7 @@ extension Imagebuilder {
             self.imageRecipeArn = imageRecipeArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imageRecipeArn, key: "imageRecipeArn")
@@ -3874,7 +3874,7 @@ extension Imagebuilder {
             self.imageRecipeArn = imageRecipeArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imageRecipeArn, key: "imageRecipeArn")
@@ -3926,7 +3926,7 @@ extension Imagebuilder {
             self.imageBuildVersionArn = imageBuildVersionArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.imageBuildVersionArn, key: "imageBuildVersionArn")
@@ -3973,7 +3973,7 @@ extension Imagebuilder {
             self.infrastructureConfigurationArn = infrastructureConfigurationArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.infrastructureConfigurationArn, key: "infrastructureConfigurationArn")
@@ -4013,7 +4013,7 @@ extension Imagebuilder {
             self.lifecycleExecutionId = lifecycleExecutionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.lifecycleExecutionId, key: "lifecycleExecutionId")
@@ -4049,7 +4049,7 @@ extension Imagebuilder {
             self.lifecyclePolicyArn = lifecyclePolicyArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.lifecyclePolicyArn, key: "lifecyclePolicyArn")
@@ -4139,7 +4139,7 @@ extension Imagebuilder {
             self.workflowExecutionId = workflowExecutionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.workflowExecutionId, key: "workflowExecutionId")
@@ -4242,7 +4242,7 @@ extension Imagebuilder {
             self.workflowBuildVersionArn = workflowBuildVersionArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.workflowBuildVersionArn, key: "workflowBuildVersionArn")
@@ -4286,7 +4286,7 @@ extension Imagebuilder {
             self.stepExecutionId = stepExecutionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.stepExecutionId, key: "stepExecutionId")
@@ -7655,7 +7655,7 @@ extension Imagebuilder {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -9025,7 +9025,7 @@ extension Imagebuilder {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -9091,7 +9091,7 @@ extension Imagebuilder {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")

@@ -810,7 +810,7 @@ extension Outposts {
             self.outpostIdentifier = outpostIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityTaskId, key: "CapacityTaskId")
@@ -842,7 +842,7 @@ extension Outposts {
             self.orderId = orderId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.orderId, key: "OrderId")
@@ -1217,7 +1217,7 @@ extension Outposts {
             self.vpcInformationList = vpcInformationList
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.outpostId, key: "OutpostId")
@@ -1481,7 +1481,7 @@ extension Outposts {
             self.outpostId = outpostId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.outpostId, key: "OutpostId")
@@ -1509,7 +1509,7 @@ extension Outposts {
             self.quoteIdentifier = quoteIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.quoteIdentifier, key: "QuoteIdentifier")
@@ -1537,7 +1537,7 @@ extension Outposts {
             self.siteId = siteId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.siteId, key: "SiteId")
@@ -1638,7 +1638,7 @@ extension Outposts {
             self.outpostIdentifier = outpostIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityTaskId, key: "CapacityTaskId")
@@ -1728,7 +1728,7 @@ extension Outposts {
             self.catalogItemId = catalogItemId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.catalogItemId, key: "CatalogItemId")
@@ -1766,7 +1766,7 @@ extension Outposts {
             self.connectionId = connectionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectionId, key: "ConnectionId")
@@ -1808,7 +1808,7 @@ extension Outposts {
             self.orderId = orderId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.orderId, key: "OrderId")
@@ -1849,7 +1849,7 @@ extension Outposts {
             self.outpostIdentifier = outpostIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -1909,7 +1909,7 @@ extension Outposts {
             self.outpostId = outpostId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.outpostId, key: "OutpostId")
@@ -1937,7 +1937,7 @@ extension Outposts {
             self.outpostId = outpostId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2014,7 +2014,7 @@ extension Outposts {
             self.outpostIdentifier = outpostIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assetId, key: "AssetId")
@@ -2069,7 +2069,7 @@ extension Outposts {
             self.outpostId = outpostId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.outpostId, key: "OutpostId")
@@ -2107,7 +2107,7 @@ extension Outposts {
             self.quoteIdentifier = quoteIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.quoteIdentifier, key: "QuoteIdentifier")
@@ -2145,7 +2145,7 @@ extension Outposts {
             self.outpostIdentifier = outpostIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.outpostIdentifier, key: "OutpostIdentifier")
@@ -2190,7 +2190,7 @@ extension Outposts {
             self.siteId = siteId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.addressType, key: "AddressType")
@@ -2236,7 +2236,7 @@ extension Outposts {
             self.siteId = siteId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.siteId, key: "SiteId")
@@ -2452,7 +2452,7 @@ extension Outposts {
             self.outpostIdentifier = outpostIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountIdFilter, key: "AccountIdFilter")
@@ -2532,7 +2532,7 @@ extension Outposts {
             self.statusFilter = statusFilter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assetTypeFilter, key: "AssetTypeFilter")
@@ -2599,7 +2599,7 @@ extension Outposts {
             self.outpostIdentifier = outpostIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityTaskId, key: "CapacityTaskId")
@@ -2658,7 +2658,7 @@ extension Outposts {
             self.outpostIdentifierFilter = outpostIdentifierFilter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.capacityTaskStatusFilter, key: "CapacityTaskStatusFilter")
@@ -2717,7 +2717,7 @@ extension Outposts {
             self.supportedStorageFilter = supportedStorageFilter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ec2FamilyFilter, key: "EC2FamilyFilter")
@@ -2775,7 +2775,7 @@ extension Outposts {
             self.outpostGenerationFilter = outpostGenerationFilter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2825,7 +2825,7 @@ extension Outposts {
             self.outpostIdentifierFilter = outpostIdentifierFilter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2883,7 +2883,7 @@ extension Outposts {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.availabilityZoneFilter, key: "AvailabilityZoneFilter")
@@ -2953,7 +2953,7 @@ extension Outposts {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -3008,7 +3008,7 @@ extension Outposts {
             self.operatingAddressStateOrRegionFilter = operatingAddressStateOrRegionFilter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -3069,7 +3069,7 @@ extension Outposts {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3788,7 +3788,7 @@ extension Outposts {
             self.taskActionOnBlockingInstances = taskActionOnBlockingInstances
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.assetId, forKey: .assetId)
@@ -3958,7 +3958,7 @@ extension Outposts {
             self.validateOnly = validateOnly
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.outpostIdentifier, key: "OutpostIdentifier")
@@ -4082,7 +4082,7 @@ extension Outposts {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -4124,7 +4124,7 @@ extension Outposts {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -4166,7 +4166,7 @@ extension Outposts {
             self.supportedHardwareType = supportedHardwareType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -4236,7 +4236,7 @@ extension Outposts {
             self.requestedPaymentTerms = requestedPaymentTerms
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.countryCode, forKey: .countryCode)
@@ -4312,7 +4312,7 @@ extension Outposts {
             self.siteId = siteId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.address, forKey: .address)
@@ -4367,7 +4367,7 @@ extension Outposts {
             self.siteId = siteId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -4447,7 +4447,7 @@ extension Outposts {
             self.uplinkGbps = uplinkGbps
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.fiberOpticCableType, forKey: .fiberOpticCableType)

@@ -44,7 +44,7 @@ extension CloudFrontKeyValueStore {
             self.kvsARN = kvsARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -96,7 +96,7 @@ extension CloudFrontKeyValueStore {
             self.totalSizeInBytes = totalSizeInBytes
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
@@ -119,7 +119,7 @@ extension CloudFrontKeyValueStore {
             self.kvsARN = kvsARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.kvsARN, key: "KvsARN")
@@ -163,7 +163,7 @@ extension CloudFrontKeyValueStore {
             self.totalSizeInBytes = totalSizeInBytes
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.created = try container.decode(Date.self, forKey: .created)
@@ -199,7 +199,7 @@ extension CloudFrontKeyValueStore {
             self.kvsARN = kvsARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.key, key: "Key")
@@ -257,7 +257,7 @@ extension CloudFrontKeyValueStore {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.kvsARN, key: "KvsARN")
@@ -327,7 +327,7 @@ extension CloudFrontKeyValueStore {
             self.value = value
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -386,7 +386,7 @@ extension CloudFrontKeyValueStore {
             self.totalSizeInBytes = totalSizeInBytes
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
@@ -418,7 +418,7 @@ extension CloudFrontKeyValueStore {
             self.puts = puts
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.deletes, forKey: .deletes)
@@ -459,7 +459,7 @@ extension CloudFrontKeyValueStore {
             self.totalSizeInBytes = totalSizeInBytes
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeader(String.self, key: "ETag")

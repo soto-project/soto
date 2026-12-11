@@ -229,7 +229,7 @@ extension GeoMaps {
             self.fontUnicodeRange = fontUnicodeRange
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fontStack, key: "FontStack")
@@ -258,7 +258,7 @@ extension GeoMaps {
             self.eTag = eTag
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
@@ -288,7 +288,7 @@ extension GeoMaps {
             self.variant = variant
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.colorScheme, key: "ColorScheme")
@@ -319,7 +319,7 @@ extension GeoMaps {
             self.eTag = eTag
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
@@ -397,7 +397,7 @@ extension GeoMaps {
             self.zoom = zoom
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.boundedPositions, key: "bounded-positions")
@@ -469,7 +469,7 @@ extension GeoMaps {
             self.pricingBucket = pricingBucket
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
@@ -521,7 +521,7 @@ extension GeoMaps {
             self.travelModes = travelModes
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.buildings, key: "buildings")
@@ -568,7 +568,7 @@ extension GeoMaps {
             self.eTag = eTag
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
@@ -604,7 +604,7 @@ extension GeoMaps {
             self.z = z
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.additionalFeatures, key: "additional-features")
@@ -648,7 +648,7 @@ extension GeoMaps {
             self.pricingBucket = pricingBucket
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)

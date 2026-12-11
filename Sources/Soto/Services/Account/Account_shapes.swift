@@ -151,7 +151,7 @@ extension Account {
             self.errorType = errorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.errorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -198,7 +198,7 @@ extension Account {
             self.errorType = errorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.errorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -630,7 +630,7 @@ extension Account {
             self.errorType = errorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.errorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -809,7 +809,7 @@ extension Account {
             self.errorType = errorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.errorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -826,7 +826,7 @@ extension Account {
             self.errorType = errorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.errorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
@@ -881,7 +881,7 @@ extension Account {
             self.errorType = errorType
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.errorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }

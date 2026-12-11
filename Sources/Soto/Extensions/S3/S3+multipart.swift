@@ -29,7 +29,7 @@ extension S3ErrorType {
         /// An empty download was returned
         case downloadEmpty(message: String)
         /// returned if an upload fails and `abortOnFail` is set to false. `uploadId` can be used in `resumeMultipartUpload`. `error` is the original error
-        case abortedUpload(resumeRequest: S3.ResumeMultipartUploadRequest, error: Error)
+        case abortedUpload(resumeRequest: S3.ResumeMultipartUploadRequest, error: any Error)
     }
 }
 
@@ -46,7 +46,7 @@ extension S3 {
 
     /// error thrown during upload of parts
     struct MultipartUploadError: Swift.Error {
-        let error: Swift.Error
+        let error: any Swift.Error
         let completedParts: [S3.CompletedPart]
         let completedBytes: Int
     }

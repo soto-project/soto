@@ -1377,7 +1377,7 @@ extension GeoRoutes {
             self.travelModeOptions = travelModeOptions
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allow, forKey: .allow)
@@ -1465,7 +1465,7 @@ extension GeoRoutes {
             self.snappedOrigin = snappedOrigin
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arrivalTime = try container.decodeIfPresent(String.self, forKey: .arrivalTime)
@@ -1532,7 +1532,7 @@ extension GeoRoutes {
             self.travelModeOptions = travelModeOptions
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allow, forKey: .allow)
@@ -1600,7 +1600,7 @@ extension GeoRoutes {
             self.routingBoundary = routingBoundary
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.errorCount = try container.decode(Int.self, forKey: .errorCount)
@@ -1697,7 +1697,7 @@ extension GeoRoutes {
             self.waypoints = waypoints
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allow, forKey: .allow)
@@ -1800,7 +1800,7 @@ extension GeoRoutes {
             self.routes = routes
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.legGeometryFormat = try container.decode(GeometryFormat.self, forKey: .legGeometryFormat)
@@ -2626,7 +2626,7 @@ extension GeoRoutes {
             self.waypoints = waypoints
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.avoid, forKey: .avoid)
@@ -2709,7 +2709,7 @@ extension GeoRoutes {
             self.timeBreakdown = timeBreakdown
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.connections = try container.decode([WaypointOptimizationConnection].self, forKey: .connections)
@@ -8097,7 +8097,7 @@ extension GeoRoutes {
             self.travelModeOptions = travelModeOptions
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.key, key: "key")
@@ -8148,7 +8148,7 @@ extension GeoRoutes {
             self.snappedTracePoints = snappedTracePoints
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.notices = try container.decode([RoadSnapNotice].self, forKey: .notices)

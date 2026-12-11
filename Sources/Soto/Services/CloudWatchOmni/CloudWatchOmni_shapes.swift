@@ -494,7 +494,7 @@ extension CloudWatchOmni {
         /// Credentials for an OAuth 2.0 authorization-code grant.
         case oauthCodeCredential(OAuthCodeCredential)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .apiKeyCredential(let value):
@@ -521,7 +521,7 @@ extension CloudWatchOmni {
         /// The name of the integration; unique within the account.
         case integrationName(String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .integrationArn(let value):

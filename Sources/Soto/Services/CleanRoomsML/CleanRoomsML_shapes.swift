@@ -946,7 +946,7 @@ extension CleanRoomsML {
             self.trainedModelInferenceJobArn = trainedModelInferenceJobArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -980,7 +980,7 @@ extension CleanRoomsML {
             self.versionIdentifier = versionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -1710,7 +1710,7 @@ extension CleanRoomsML {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.configuredModelAlgorithmArn, forKey: .configuredModelAlgorithmArn)
@@ -1872,7 +1872,7 @@ extension CleanRoomsML {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.configuredModelAlgorithmAssociations, forKey: .configuredModelAlgorithmAssociations)
@@ -1987,7 +1987,7 @@ extension CleanRoomsML {
             self.trainingInputMode = trainingInputMode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.configuredModelAlgorithmAssociationArn, forKey: .configuredModelAlgorithmAssociationArn)
@@ -2255,7 +2255,7 @@ extension CleanRoomsML {
             self.audienceGenerationJobArn = audienceGenerationJobArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.audienceGenerationJobArn, key: "audienceGenerationJobArn")
@@ -2279,7 +2279,7 @@ extension CleanRoomsML {
             self.audienceModelArn = audienceModelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.audienceModelArn, key: "audienceModelArn")
@@ -2303,7 +2303,7 @@ extension CleanRoomsML {
             self.configuredAudienceModelArn = configuredAudienceModelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredAudienceModelArn, key: "configuredAudienceModelArn")
@@ -2327,7 +2327,7 @@ extension CleanRoomsML {
             self.configuredAudienceModelArn = configuredAudienceModelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredAudienceModelArn, key: "configuredAudienceModelArn")
@@ -2354,7 +2354,7 @@ extension CleanRoomsML {
             self.membershipIdentifier = membershipIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredModelAlgorithmAssociationArn, key: "configuredModelAlgorithmAssociationArn")
@@ -2382,7 +2382,7 @@ extension CleanRoomsML {
             self.configuredModelAlgorithmArn = configuredModelAlgorithmArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredModelAlgorithmArn, key: "configuredModelAlgorithmArn")
@@ -2406,7 +2406,7 @@ extension CleanRoomsML {
             self.membershipIdentifier = membershipIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -2433,7 +2433,7 @@ extension CleanRoomsML {
             self.mlInputChannelArn = mlInputChannelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -2467,7 +2467,7 @@ extension CleanRoomsML {
             self.versionIdentifier = versionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -2499,7 +2499,7 @@ extension CleanRoomsML {
             self.trainingDatasetArn = trainingDatasetArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.trainingDatasetArn, key: "trainingDatasetArn")
@@ -2540,7 +2540,7 @@ extension CleanRoomsML {
             self.audienceGenerationJobArn = audienceGenerationJobArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.audienceGenerationJobArn, key: "audienceGenerationJobArn")
@@ -2634,7 +2634,7 @@ extension CleanRoomsML {
             self.audienceModelArn = audienceModelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.audienceModelArn, key: "audienceModelArn")
@@ -2719,7 +2719,7 @@ extension CleanRoomsML {
             self.configuredModelAlgorithmAssociationArn = configuredModelAlgorithmAssociationArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collaborationIdentifier, key: "collaborationIdentifier")
@@ -2799,7 +2799,7 @@ extension CleanRoomsML {
             self.mlInputChannelArn = mlInputChannelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collaborationIdentifier, key: "collaborationIdentifier")
@@ -2906,7 +2906,7 @@ extension CleanRoomsML {
             self.versionIdentifier = versionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collaborationIdentifier, key: "collaborationIdentifier")
@@ -3035,7 +3035,7 @@ extension CleanRoomsML {
             self.configuredAudienceModelArn = configuredAudienceModelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredAudienceModelArn, key: "configuredAudienceModelArn")
@@ -3081,7 +3081,7 @@ extension CleanRoomsML {
             self.configuredAudienceModelArn = configuredAudienceModelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredAudienceModelArn, key: "configuredAudienceModelArn")
@@ -3170,7 +3170,7 @@ extension CleanRoomsML {
             self.membershipIdentifier = membershipIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredModelAlgorithmAssociationArn, key: "configuredModelAlgorithmAssociationArn")
@@ -3248,7 +3248,7 @@ extension CleanRoomsML {
             self.configuredModelAlgorithmArn = configuredModelAlgorithmArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredModelAlgorithmArn, key: "configuredModelAlgorithmArn")
@@ -3322,7 +3322,7 @@ extension CleanRoomsML {
             self.membershipIdentifier = membershipIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -3375,7 +3375,7 @@ extension CleanRoomsML {
             self.mlInputChannelArn = mlInputChannelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -3499,7 +3499,7 @@ extension CleanRoomsML {
             self.trainedModelInferenceJobArn = trainedModelInferenceJobArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -3638,7 +3638,7 @@ extension CleanRoomsML {
             self.versionIdentifier = versionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.membershipIdentifier, key: "membershipIdentifier")
@@ -3783,7 +3783,7 @@ extension CleanRoomsML {
             self.trainingDatasetArn = trainingDatasetArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.trainingDatasetArn, key: "trainingDatasetArn")
@@ -4072,7 +4072,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.audienceGenerationJobArn, key: "audienceGenerationJobArn")
@@ -4129,7 +4129,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.collaborationId, key: "collaborationId")
@@ -4184,7 +4184,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4234,7 +4234,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collaborationIdentifier, key: "collaborationIdentifier")
@@ -4288,7 +4288,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collaborationIdentifier, key: "collaborationIdentifier")
@@ -4348,7 +4348,7 @@ extension CleanRoomsML {
             self.trainedModelVersionIdentifier = trainedModelVersionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collaborationIdentifier, key: "collaborationIdentifier")
@@ -4416,7 +4416,7 @@ extension CleanRoomsML {
             self.trainedModelVersionIdentifier = trainedModelVersionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collaborationIdentifier, key: "collaborationIdentifier")
@@ -4478,7 +4478,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collaborationIdentifier, key: "collaborationIdentifier")
@@ -4529,7 +4529,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4579,7 +4579,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4630,7 +4630,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4680,7 +4680,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4728,7 +4728,7 @@ extension CleanRoomsML {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -4778,7 +4778,7 @@ extension CleanRoomsML {
             self.trainedModelVersionIdentifier = trainedModelVersionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4846,7 +4846,7 @@ extension CleanRoomsML {
             self.trainedModelArn = trainedModelArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4905,7 +4905,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4956,7 +4956,7 @@ extension CleanRoomsML {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -5407,7 +5407,7 @@ extension CleanRoomsML {
             self.previousPolicyHash = previousPolicyHash
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configuredAudienceModelArn, key: "configuredAudienceModelArn")
@@ -5464,7 +5464,7 @@ extension CleanRoomsML {
             self.membershipIdentifier = membershipIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.defaultOutputLocation, forKey: .defaultOutputLocation)
@@ -5694,7 +5694,7 @@ extension CleanRoomsML {
             self.trainedModelVersionIdentifier = trainedModelVersionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -5779,7 +5779,7 @@ extension CleanRoomsML {
             self.trainedModelVersionIdentifier = trainedModelVersionIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.configuredModelAlgorithmAssociationArn, forKey: .configuredModelAlgorithmAssociationArn)
@@ -5962,7 +5962,7 @@ extension CleanRoomsML {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -6365,7 +6365,7 @@ extension CleanRoomsML {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -6417,7 +6417,7 @@ extension CleanRoomsML {
             self.sharedAudienceMetrics = sharedAudienceMetrics
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.audienceModelArn, forKey: .audienceModelArn)

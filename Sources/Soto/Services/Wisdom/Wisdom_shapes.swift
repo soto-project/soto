@@ -651,7 +651,7 @@ extension Wisdom {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -796,7 +796,7 @@ extension Wisdom {
             self.uploadId = uploadId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -983,7 +983,7 @@ extension Wisdom {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.channels, forKey: .channels)
@@ -1078,7 +1078,7 @@ extension Wisdom {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -1141,7 +1141,7 @@ extension Wisdom {
             self.assistantId = assistantId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantAssociationId, key: "assistantAssociationId")
@@ -1169,7 +1169,7 @@ extension Wisdom {
             self.assistantId = assistantId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -1199,7 +1199,7 @@ extension Wisdom {
             self.knowledgeBaseId = knowledgeBaseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
@@ -1231,7 +1231,7 @@ extension Wisdom {
             self.knowledgeBaseId = knowledgeBaseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.importJobId, key: "importJobId")
@@ -1259,7 +1259,7 @@ extension Wisdom {
             self.knowledgeBaseId = knowledgeBaseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -1289,7 +1289,7 @@ extension Wisdom {
             self.quickResponseId = quickResponseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -1409,7 +1409,7 @@ extension Wisdom {
             self.assistantId = assistantId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantAssociationId, key: "assistantAssociationId")
@@ -1447,7 +1447,7 @@ extension Wisdom {
             self.assistantId = assistantId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -1487,7 +1487,7 @@ extension Wisdom {
             self.knowledgeBaseId = knowledgeBaseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
@@ -1529,7 +1529,7 @@ extension Wisdom {
             self.knowledgeBaseId = knowledgeBaseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
@@ -1570,7 +1570,7 @@ extension Wisdom {
             self.knowledgeBaseId = knowledgeBaseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.importJobId, key: "importJobId")
@@ -1609,7 +1609,7 @@ extension Wisdom {
             self.knowledgeBaseId = knowledgeBaseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -1648,7 +1648,7 @@ extension Wisdom {
             self.quickResponseId = quickResponseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -1695,7 +1695,7 @@ extension Wisdom {
             self.waitTimeSeconds = waitTimeSeconds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -1746,7 +1746,7 @@ extension Wisdom {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -2074,7 +2074,7 @@ extension Wisdom {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -2124,7 +2124,7 @@ extension Wisdom {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -2176,7 +2176,7 @@ extension Wisdom {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -2230,7 +2230,7 @@ extension Wisdom {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -2281,7 +2281,7 @@ extension Wisdom {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -2333,7 +2333,7 @@ extension Wisdom {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -2380,7 +2380,7 @@ extension Wisdom {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2440,7 +2440,7 @@ extension Wisdom {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -2496,7 +2496,7 @@ extension Wisdom {
             self.queryText = queryText
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -3014,7 +3014,7 @@ extension Wisdom {
             self.knowledgeBaseId = knowledgeBaseId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -3106,7 +3106,7 @@ extension Wisdom {
             self.searchExpression = searchExpression
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -3189,7 +3189,7 @@ extension Wisdom {
             self.searchExpression = searchExpression
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributes, forKey: .attributes)
@@ -3252,7 +3252,7 @@ extension Wisdom {
             self.searchExpression = searchExpression
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -3402,7 +3402,7 @@ extension Wisdom {
             self.presignedUrlTimeToLive = presignedUrlTimeToLive
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.contentType, forKey: .contentType)
@@ -3474,7 +3474,7 @@ extension Wisdom {
             self.uploadId = uploadId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -3536,7 +3536,7 @@ extension Wisdom {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3589,7 +3589,7 @@ extension Wisdom {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3645,7 +3645,7 @@ extension Wisdom {
             self.uploadId = uploadId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
@@ -3715,7 +3715,7 @@ extension Wisdom {
             self.templateUri = templateUri
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -3796,7 +3796,7 @@ extension Wisdom {
             self.shortcutKey = shortcutKey
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.channels, forKey: .channels)

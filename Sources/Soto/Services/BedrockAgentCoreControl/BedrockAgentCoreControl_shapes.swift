@@ -1348,7 +1348,7 @@ extension BedrockAgentCoreControl {
         /// An action that routes the request to a specific target.
         case routeToTarget(RouteToTargetAction)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1367,7 +1367,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .configurationBundle(let value):
@@ -1398,7 +1398,7 @@ extension BedrockAgentCoreControl {
         /// The container configuration for the agent artifact.
         case containerConfiguration(ContainerConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1417,7 +1417,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .codeConfiguration(let value):
@@ -1447,7 +1447,7 @@ extension BedrockAgentCoreControl {
         case inlinePayload(String)
         case s3(S3Configuration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1466,7 +1466,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .inlinePayload(let value):
@@ -1497,7 +1497,7 @@ extension BedrockAgentCoreControl {
         /// An array of strings to check for a match.
         case matchValueStringList([String])
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1516,7 +1516,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .matchValueString(let value):
@@ -1554,7 +1554,7 @@ extension BedrockAgentCoreControl {
         /// A condition that matches on the identity of the caller making the request.
         case matchPrincipals(MatchPrincipals)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1573,7 +1573,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .matchPaths(let value):
@@ -1604,7 +1604,7 @@ extension BedrockAgentCoreControl {
         /// A weighted configuration bundle override that splits traffic between multiple bundle versions based on configured weights.
         case weightedOverride(WeightedOverride)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1623,7 +1623,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .staticOverride(let value):
@@ -1656,7 +1656,7 @@ extension BedrockAgentCoreControl {
         /// The OAuth credential provider. This provider uses OAuth authentication to access the target endpoint.
         case oauthCredentialProvider(OAuthCredentialProvider)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1678,7 +1678,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .apiKeyCredentialProvider(let value):
@@ -1714,7 +1714,7 @@ extension BedrockAgentCoreControl {
         /// The credential provider configuration for a Stripe Privy payment connector.
         case stripePrivy(PaymentCredentialProviderConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1733,7 +1733,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .coinbaseCDP(let value):
@@ -1770,7 +1770,7 @@ extension BedrockAgentCoreControl {
         /// The user preference override configuration for a custom memory strategy.
         case userPreferenceOverride(UserPreferenceOverrideConfigurationInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .episodicOverride(let value):
@@ -1820,7 +1820,7 @@ extension BedrockAgentCoreControl {
         /// The user preference consolidation override configuration.
         case userPreferenceConsolidationOverride(UserPreferenceConsolidationOverride)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1863,7 +1863,7 @@ extension BedrockAgentCoreControl {
         /// The user preference consolidation override configuration input.
         case userPreferenceConsolidationOverride(UserPreferenceOverrideConsolidationConfigurationInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .episodicConsolidationOverride(let value):
@@ -1906,7 +1906,7 @@ extension BedrockAgentCoreControl {
         /// The user preference extraction override configuration.
         case userPreferenceExtractionOverride(UserPreferenceExtractionOverride)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1943,7 +1943,7 @@ extension BedrockAgentCoreControl {
         /// The user preference extraction override configuration input.
         case userPreferenceExtractionOverride(UserPreferenceOverrideExtractionConfigurationInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .episodicExtractionOverride(let value):
@@ -1979,7 +1979,7 @@ extension BedrockAgentCoreControl {
         ///  Amazon S3 URI pointing to a JSONL file in the customer's bucket.
         case s3Source(S3Source)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .inlineExamples(let value):
@@ -2012,7 +2012,7 @@ extension BedrockAgentCoreControl {
         ///  The LLM-as-a-Judge configuration that uses a language model to evaluate agent performance based on custom instructions and rating scales.
         case llmAsAJudge(LlmAsAJudgeEvaluatorConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2034,7 +2034,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .codeBased(let value):
@@ -2070,7 +2070,7 @@ extension BedrockAgentCoreControl {
         ///  The OpenResponses model configuration for evaluation.
         case responsesEvaluatorModelConfig(OpenResponsesEvaluatorModelConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2089,7 +2089,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bedrockEvaluatorModelConfig(let value):
@@ -2124,7 +2124,7 @@ extension BedrockAgentCoreControl {
         /// Configuration for session storage. Session storage provides persistent storage that is preserved across AgentCore Runtime session invocations.
         case sessionStorage(SessionStorageConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2149,7 +2149,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .capacityProviderVolume(let value):
@@ -2192,7 +2192,7 @@ extension BedrockAgentCoreControl {
         ///  The string value for text-based filtering.
         case stringValue(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2214,7 +2214,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .booleanValue(let value):
@@ -2241,7 +2241,7 @@ extension BedrockAgentCoreControl {
         /// Use OAuth credentials for outbound authentication to the gateway.
         case oauth(OAuthCredentialProvider)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2261,7 +2261,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .awsIam:
@@ -2299,7 +2299,7 @@ extension BedrockAgentCoreControl {
         /// A hook that runs before the agent calls a tool.
         case beforeToolCall(HarnessBeforeToolCallHook)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2324,7 +2324,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .afterInvocation(let value):
@@ -2367,7 +2367,7 @@ extension BedrockAgentCoreControl {
         /// An Amazon SNS hook target that publishes the hook event without waiting for a response.
         case sns(HarnessHookSnsTarget)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2389,7 +2389,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .eventBridge(let value):
@@ -2427,7 +2427,7 @@ extension BedrockAgentCoreControl {
         /// Harness creates and manages a memory resource in the customer's account.
         case managedMemoryConfiguration(HarnessManagedMemoryConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2449,7 +2449,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .agentCoreMemoryConfiguration(let value):
@@ -2489,7 +2489,7 @@ extension BedrockAgentCoreControl {
         /// Configuration for an OpenAI model.
         case openAiModelConfig(HarnessOpenAiModelConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2514,7 +2514,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .bedrockModelConfig(let value):
@@ -2559,7 +2559,7 @@ extension BedrockAgentCoreControl {
         /// An S3 source containing the skill.
         case s3(HarnessSkillS3Source)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2584,7 +2584,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .awsSkills(let value):
@@ -2632,7 +2632,7 @@ extension BedrockAgentCoreControl {
         /// Configuration for remote MCP server.
         case remoteMcp(HarnessRemoteMcpConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2660,7 +2660,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .agentCoreBrowser(let value):
@@ -2706,7 +2706,7 @@ extension BedrockAgentCoreControl {
         /// Configuration for summarization-based truncation.
         case summarization(HarnessSummarizationConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2725,7 +2725,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .slidingWindow(let value):
@@ -2749,7 +2749,7 @@ extension BedrockAgentCoreControl {
         /// The passthrough configuration for the HTTP target. A passthrough target forwards requests directly to an external HTTP endpoint.
         case passthrough(PassthroughTargetConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2771,7 +2771,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .agentcoreRuntime(let value):
@@ -2807,7 +2807,7 @@ extension BedrockAgentCoreControl {
         /// The provider-based inference configuration. Use this option to explicitly configure the endpoint, model mapping, and operations for an LLM provider.
         case provider(InferenceProviderTargetConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2826,7 +2826,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .connector(let value):
@@ -2865,7 +2865,7 @@ extension BedrockAgentCoreControl {
         /// The Smithy model for the Model Context Protocol target. This model defines the API structure of the target using the Smithy specification.
         case smithyModel(ApiSchemaConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2896,7 +2896,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .apiGateway(let value):
@@ -2947,7 +2947,7 @@ extension BedrockAgentCoreControl {
         /// The Amazon S3 location of the tool schema. This location contains the schema definition file.
         case s3(S3Configuration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -2966,7 +2966,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .inlinePayload(let value):
@@ -3003,7 +3003,7 @@ extension BedrockAgentCoreControl {
         /// Input for creating a user preference memory strategy.
         case userPreferenceMemoryStrategy(UserPreferenceMemoryStrategyInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .customMemoryStrategy(let value):
@@ -3049,7 +3049,7 @@ extension BedrockAgentCoreControl {
         /// The updated episodic reflection configuration.
         case episodicReflectionConfiguration(EpisodicReflectionConfigurationInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .customReflectionConfiguration(let value):
@@ -3080,7 +3080,7 @@ extension BedrockAgentCoreControl {
         /// The discovery URL for the OAuth2 provider.
         case discoveryUrl(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3099,7 +3099,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .authorizationServerMetadata(let value):
@@ -3144,7 +3144,7 @@ extension BedrockAgentCoreControl {
         /// The configuration for a Slack OAuth2 provider.
         case slackOauth2ProviderConfig(SlackOauth2ProviderConfigInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .atlassianOauth2ProviderConfig(let value):
@@ -3224,7 +3224,7 @@ extension BedrockAgentCoreControl {
         /// The output configuration for a Slack OAuth2 provider.
         case slackOauth2ProviderConfig(SlackOauth2ProviderConfigOutput)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3283,7 +3283,7 @@ extension BedrockAgentCoreControl {
         /// The Stripe Privy configuration.
         case stripePrivyConfiguration(StripePrivyConfigurationInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .coinbaseCdpConfiguration(let value):
@@ -3314,7 +3314,7 @@ extension BedrockAgentCoreControl {
         /// The Stripe Privy configuration.
         case stripePrivyConfiguration(StripePrivyConfigurationOutput)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3347,7 +3347,7 @@ extension BedrockAgentCoreControl {
         /// The generated policy asset information within the policy definition structure. This contains information identifying a generated policy asset from the AI-powered policy generation process within the AgentCore Policy system. Each asset contains a Dogwood policy statement generated from natural language input, along with associated metadata and analysis findings to help users evaluate and select the most appropriate policy option.
         case policyGeneration(PolicyGenerationDetails)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3369,7 +3369,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .cedar(let value):
@@ -3405,7 +3405,7 @@ extension BedrockAgentCoreControl {
         /// Configuration for connecting to a private resource using a self-managed VPC Lattice resource configuration.
         case selfManagedLatticeResource(SelfManagedLatticeResource)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3424,7 +3424,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .managedVpcResource(let value):
@@ -3455,7 +3455,7 @@ extension BedrockAgentCoreControl {
         ///  The numerical rating scale with defined score values and descriptions for quantitative evaluation.
         case numerical([NumericalScaleDefinition])
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3474,7 +3474,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .categorical(let value):
@@ -3496,7 +3496,7 @@ extension BedrockAgentCoreControl {
         /// The configuration for the episodic reflection strategy.
         case episodicReflectionConfiguration(EpisodicReflectionConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3527,7 +3527,7 @@ extension BedrockAgentCoreControl {
         /// The OAuth credential provider configuration for authenticating with the external source.
         case oauthCredentialProvider(RegistryRecordOAuthCredentialProvider)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3546,7 +3546,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .iamCredentialProvider(let value):
@@ -3577,7 +3577,7 @@ extension BedrockAgentCoreControl {
         /// A weighted route that splits traffic between multiple targets.
         case weightedRoute(WeightedRoute)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3596,7 +3596,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .staticRoute(let value):
@@ -3629,7 +3629,7 @@ extension BedrockAgentCoreControl {
         /// The Model Context Protocol (MCP) configuration for the target. This configuration defines how the gateway uses MCP to communicate with the target.
         case mcp(McpTargetConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3651,7 +3651,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .http(let value):
@@ -3687,7 +3687,7 @@ extension BedrockAgentCoreControl {
         /// The Amazon S3 location of the tool schema. This location contains the schema definition file.
         case s3(S3Configuration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3706,7 +3706,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .inlinePayload(let value):
@@ -3737,7 +3737,7 @@ extension BedrockAgentCoreControl {
         /// The configuration for mounting your own Amazon Simple Storage Service (Amazon S3) Files access point into the session.
         case s3FilesConfiguration(S3FilesConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3756,7 +3756,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .efsConfiguration(let value):
@@ -3789,7 +3789,7 @@ extension BedrockAgentCoreControl {
         /// Token based trigger configuration.
         case tokenBasedTrigger(TokenBasedTrigger)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3826,7 +3826,7 @@ extension BedrockAgentCoreControl {
         /// Token based trigger configuration.
         case tokenBasedTrigger(TokenBasedTriggerInput)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .messageBasedTrigger(let value):
@@ -3850,7 +3850,7 @@ extension BedrockAgentCoreControl {
         case stringListValidation(StringListValidation)
         case stringValidation(StringValidation)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -3872,7 +3872,7 @@ extension BedrockAgentCoreControl {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .numberValidation(let value):
@@ -3937,7 +3937,7 @@ extension BedrockAgentCoreControl {
             self.source = source
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4398,7 +4398,7 @@ extension BedrockAgentCoreControl {
             self.rateLimits = rateLimits
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -5491,7 +5491,7 @@ extension BedrockAgentCoreControl {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
@@ -6461,7 +6461,7 @@ extension BedrockAgentCoreControl {
             self.datasetId = datasetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -6619,7 +6619,7 @@ extension BedrockAgentCoreControl {
             self.rateLimitId = rateLimitId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -6923,7 +6923,7 @@ extension BedrockAgentCoreControl {
             self.priority = priority
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.actions, forKey: .actions)
@@ -7040,7 +7040,7 @@ extension BedrockAgentCoreControl {
             self.targetConfiguration = targetConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -7183,7 +7183,7 @@ extension BedrockAgentCoreControl {
             self.targetVersion = targetVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -7719,7 +7719,7 @@ extension BedrockAgentCoreControl {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -8119,7 +8119,7 @@ extension BedrockAgentCoreControl {
             self.validationMode = validationMode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -8245,7 +8245,7 @@ extension BedrockAgentCoreControl {
             self.synchronizationType = synchronizationType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -8852,7 +8852,7 @@ extension BedrockAgentCoreControl {
             self.endpointName = endpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
@@ -8908,7 +8908,7 @@ extension BedrockAgentCoreControl {
             self.clientToken = clientToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
@@ -8987,7 +8987,7 @@ extension BedrockAgentCoreControl {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -9048,7 +9048,7 @@ extension BedrockAgentCoreControl {
             self.clientToken = clientToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.browserId, key: "browserId")
@@ -9100,7 +9100,7 @@ extension BedrockAgentCoreControl {
             self.clientToken = clientToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityProviderId, key: "capacityProviderId")
@@ -9149,7 +9149,7 @@ extension BedrockAgentCoreControl {
             self.codeInterpreterId = codeInterpreterId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -9198,7 +9198,7 @@ extension BedrockAgentCoreControl {
             self.bundleId = bundleId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bundleId, key: "bundleId")
@@ -9266,7 +9266,7 @@ extension BedrockAgentCoreControl {
             self.exampleIds = exampleIds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -9333,7 +9333,7 @@ extension BedrockAgentCoreControl {
             self.datasetVersion = datasetVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
@@ -9387,7 +9387,7 @@ extension BedrockAgentCoreControl {
             self.evaluatorId = evaluatorId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.evaluatorId, key: "evaluatorId")
@@ -9436,7 +9436,7 @@ extension BedrockAgentCoreControl {
             self.rateLimitId = rateLimitId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -9480,7 +9480,7 @@ extension BedrockAgentCoreControl {
             self.gatewayIdentifier = gatewayIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -9527,7 +9527,7 @@ extension BedrockAgentCoreControl {
             self.ruleId = ruleId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -9574,7 +9574,7 @@ extension BedrockAgentCoreControl {
             self.targetId = targetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -9630,7 +9630,7 @@ extension BedrockAgentCoreControl {
             self.harnessId = harnessId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -9678,7 +9678,7 @@ extension BedrockAgentCoreControl {
             self.harnessId = harnessId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -9722,7 +9722,7 @@ extension BedrockAgentCoreControl {
             self.memoryId = memoryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -9803,7 +9803,7 @@ extension BedrockAgentCoreControl {
             self.onlineEvaluationConfigId = onlineEvaluationConfigId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.onlineEvaluationConfigId, key: "onlineEvaluationConfigId")
@@ -9853,7 +9853,7 @@ extension BedrockAgentCoreControl {
             self.paymentManagerId = paymentManagerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -9930,7 +9930,7 @@ extension BedrockAgentCoreControl {
             self.paymentManagerId = paymentManagerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -9976,7 +9976,7 @@ extension BedrockAgentCoreControl {
             self.policyEngineId = policyEngineId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
@@ -10051,7 +10051,7 @@ extension BedrockAgentCoreControl {
             self.policyId = policyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
@@ -10137,7 +10137,7 @@ extension BedrockAgentCoreControl {
             self.registryId = registryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.recordId, key: "recordId")
@@ -10169,7 +10169,7 @@ extension BedrockAgentCoreControl {
             self.registryId = registryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.registryId, key: "registryId")
@@ -10207,7 +10207,7 @@ extension BedrockAgentCoreControl {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -11355,7 +11355,7 @@ extension BedrockAgentCoreControl {
             self.endpointName = endpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
@@ -11438,7 +11438,7 @@ extension BedrockAgentCoreControl {
             self.agentRuntimeVersion = agentRuntimeVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
@@ -11621,7 +11621,7 @@ extension BedrockAgentCoreControl {
             self.profileId = profileId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.profileId, key: "profileId")
@@ -11696,7 +11696,7 @@ extension BedrockAgentCoreControl {
             self.browserId = browserId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.browserId, key: "browserId")
@@ -11788,7 +11788,7 @@ extension BedrockAgentCoreControl {
             self.capacityProviderId = capacityProviderId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityProviderId, key: "capacityProviderId")
@@ -11868,7 +11868,7 @@ extension BedrockAgentCoreControl {
             self.codeInterpreterId = codeInterpreterId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.codeInterpreterId, key: "codeInterpreterId")
@@ -11952,7 +11952,7 @@ extension BedrockAgentCoreControl {
             self.bundleId = bundleId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.branchName, key: "branchName")
@@ -12031,7 +12031,7 @@ extension BedrockAgentCoreControl {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bundleId, key: "bundleId")
@@ -12184,7 +12184,7 @@ extension BedrockAgentCoreControl {
             self.datasetVersion = datasetVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
@@ -12285,7 +12285,7 @@ extension BedrockAgentCoreControl {
             self.includedData = includedData
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.evaluatorId, key: "evaluatorId")
@@ -12375,7 +12375,7 @@ extension BedrockAgentCoreControl {
             self.rateLimitId = rateLimitId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -12445,7 +12445,7 @@ extension BedrockAgentCoreControl {
             self.gatewayIdentifier = gatewayIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -12569,7 +12569,7 @@ extension BedrockAgentCoreControl {
             self.ruleId = ruleId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -12650,7 +12650,7 @@ extension BedrockAgentCoreControl {
             self.targetId = targetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -12753,7 +12753,7 @@ extension BedrockAgentCoreControl {
             self.harnessId = harnessId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointName, key: "endpointName")
@@ -12794,7 +12794,7 @@ extension BedrockAgentCoreControl {
             self.harnessVersion = harnessVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.harnessId, key: "harnessId")
@@ -12837,7 +12837,7 @@ extension BedrockAgentCoreControl {
             self.view = view
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.memoryId, key: "memoryId")
@@ -12953,7 +12953,7 @@ extension BedrockAgentCoreControl {
             self.onlineEvaluationConfigId = onlineEvaluationConfigId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.onlineEvaluationConfigId, key: "onlineEvaluationConfigId")
@@ -13052,7 +13052,7 @@ extension BedrockAgentCoreControl {
             self.paymentManagerId = paymentManagerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.paymentConnectorId, key: "paymentConnectorId")
@@ -13195,7 +13195,7 @@ extension BedrockAgentCoreControl {
             self.paymentManagerId = paymentManagerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.paymentManagerId, key: "paymentManagerId")
@@ -13281,7 +13281,7 @@ extension BedrockAgentCoreControl {
             self.policyEngineId = policyEngineId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
@@ -13353,7 +13353,7 @@ extension BedrockAgentCoreControl {
             self.policyEngineId = policyEngineId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
@@ -13420,7 +13420,7 @@ extension BedrockAgentCoreControl {
             self.policyGenerationId = policyGenerationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
@@ -13503,7 +13503,7 @@ extension BedrockAgentCoreControl {
             self.policyGenerationId = policyGenerationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
@@ -13582,7 +13582,7 @@ extension BedrockAgentCoreControl {
             self.policyId = policyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
@@ -13669,7 +13669,7 @@ extension BedrockAgentCoreControl {
             self.policyId = policyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
@@ -13744,7 +13744,7 @@ extension BedrockAgentCoreControl {
             self.registryId = registryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.recordId, key: "recordId")
@@ -13840,7 +13840,7 @@ extension BedrockAgentCoreControl {
             self.registryId = registryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.registryId, key: "registryId")
@@ -13920,7 +13920,7 @@ extension BedrockAgentCoreControl {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -16036,7 +16036,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
@@ -16089,7 +16089,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityProviderId, key: "capacityProviderId")
@@ -16144,7 +16144,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
@@ -16194,7 +16194,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -16286,7 +16286,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -16341,7 +16341,7 @@ extension BedrockAgentCoreControl {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -16390,7 +16390,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -16441,7 +16441,7 @@ extension BedrockAgentCoreControl {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -16496,7 +16496,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bundleId, key: "bundleId")
@@ -16545,7 +16545,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -16627,7 +16627,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
@@ -16689,7 +16689,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
@@ -16734,7 +16734,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -16774,7 +16774,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -16817,7 +16817,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -16870,7 +16870,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -16923,7 +16923,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -16973,7 +16973,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17024,7 +17024,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.harnessId, key: "harnessId")
@@ -17077,7 +17077,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.harnessId, key: "harnessId")
@@ -17127,7 +17127,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17247,7 +17247,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17290,7 +17290,7 @@ extension BedrockAgentCoreControl {
             self.paymentManagerId = paymentManagerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17378,7 +17378,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17432,7 +17432,7 @@ extension BedrockAgentCoreControl {
             self.targetResourceScope = targetResourceScope
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17487,7 +17487,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17535,7 +17535,7 @@ extension BedrockAgentCoreControl {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17589,7 +17589,7 @@ extension BedrockAgentCoreControl {
             self.policyGenerationId = policyGenerationId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17648,7 +17648,7 @@ extension BedrockAgentCoreControl {
             self.policyEngineId = policyEngineId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17703,7 +17703,7 @@ extension BedrockAgentCoreControl {
             self.policyEngineId = policyEngineId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17761,7 +17761,7 @@ extension BedrockAgentCoreControl {
             self.targetResourceScope = targetResourceScope
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -17822,7 +17822,7 @@ extension BedrockAgentCoreControl {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.authorizerType, key: "authorizerType")
@@ -17884,7 +17884,7 @@ extension BedrockAgentCoreControl {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.descriptorType, key: "descriptorType")
@@ -17939,7 +17939,7 @@ extension BedrockAgentCoreControl {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -19928,7 +19928,7 @@ extension BedrockAgentCoreControl {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.policy, forKey: .policy)
@@ -20263,7 +20263,7 @@ extension BedrockAgentCoreControl {
             self.paymentManagerId = paymentManagerId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -21115,7 +21115,7 @@ extension BedrockAgentCoreControl {
             self.resource = resource
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -21498,7 +21498,7 @@ extension BedrockAgentCoreControl {
             self.registryId = registryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.recordId, key: "recordId")
@@ -21716,7 +21716,7 @@ extension BedrockAgentCoreControl {
             self.targetIdList = targetIdList
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -21777,7 +21777,7 @@ extension BedrockAgentCoreControl {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -22089,7 +22089,7 @@ extension BedrockAgentCoreControl {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -22136,7 +22136,7 @@ extension BedrockAgentCoreControl {
             self.endpointName = endpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
@@ -22256,7 +22256,7 @@ extension BedrockAgentCoreControl {
             self.roleArn = roleArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.agentRuntimeArtifact, forKey: .agentRuntimeArtifact)
@@ -22451,7 +22451,7 @@ extension BedrockAgentCoreControl {
             self.description = description
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capacityProviderId, key: "capacityProviderId")
@@ -22547,7 +22547,7 @@ extension BedrockAgentCoreControl {
             self.parentVersionIds = parentVersionIds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.branchName, forKey: .branchName)
@@ -22732,7 +22732,7 @@ extension BedrockAgentCoreControl {
             self.examples = examples
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -22798,7 +22798,7 @@ extension BedrockAgentCoreControl {
             self.description = description
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -22865,7 +22865,7 @@ extension BedrockAgentCoreControl {
             self.level = level
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -22944,7 +22944,7 @@ extension BedrockAgentCoreControl {
             self.rateLimitId = rateLimitId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -23063,7 +23063,7 @@ extension BedrockAgentCoreControl {
             self.wafConfiguration = wafConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.authorizerConfiguration, forKey: .authorizerConfiguration)
@@ -23244,7 +23244,7 @@ extension BedrockAgentCoreControl {
             self.ruleId = ruleId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actions, forKey: .actions)
@@ -23364,7 +23364,7 @@ extension BedrockAgentCoreControl {
             self.targetId = targetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.credentialProviderConfigurations, forKey: .credentialProviderConfigurations)
@@ -23500,7 +23500,7 @@ extension BedrockAgentCoreControl {
             self.targetVersion = targetVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -23603,7 +23603,7 @@ extension BedrockAgentCoreControl {
             self.truncation = truncation
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowedTools, forKey: .allowedTools)
@@ -23733,7 +23733,7 @@ extension BedrockAgentCoreControl {
             self.streamDeliveryResources = streamDeliveryResources
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.addIndexedKeys, forKey: .addIndexedKeys)
@@ -23915,7 +23915,7 @@ extension BedrockAgentCoreControl {
             self.rule = rule
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -24028,7 +24028,7 @@ extension BedrockAgentCoreControl {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -24199,7 +24199,7 @@ extension BedrockAgentCoreControl {
             self.roleArn = roleArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.authorizerConfiguration, forKey: .authorizerConfiguration)
@@ -24298,7 +24298,7 @@ extension BedrockAgentCoreControl {
             self.policyEngineId = policyEngineId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -24389,7 +24389,7 @@ extension BedrockAgentCoreControl {
             self.validationMode = validationMode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.definition, forKey: .definition)
@@ -24511,7 +24511,7 @@ extension BedrockAgentCoreControl {
             self.triggerSynchronization = triggerSynchronization
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -24642,7 +24642,7 @@ extension BedrockAgentCoreControl {
             self.statusReason = statusReason
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.recordId, key: "recordId")
@@ -24722,7 +24722,7 @@ extension BedrockAgentCoreControl {
             self.registryId = registryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.approvalConfiguration, forKey: .approvalConfiguration)

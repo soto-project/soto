@@ -26,7 +26,7 @@ extension CognitoIdentity {
     struct IdentityCredentialProvider: CredentialProvider {
         let client: AWSClient
         let cognitoIdentity: CognitoIdentity
-        let identityProvider: IdentityProvider
+        let identityProvider: any IdentityProvider
         let identityPoolId: String
 
         init(

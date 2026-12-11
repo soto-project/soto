@@ -63,7 +63,7 @@ enum TestEnvironment {
     static let httpClient: HTTPClient = makeHTTPClient()
 
     /// current list of middleware
-    static var middlewares: AWSMiddlewareProtocol {
+    static var middlewares: any AWSMiddlewareProtocol {
         (Environment["AWS_ENABLE_LOGGING"] == "true")
             ? AWSLoggingMiddleware(logger: TestEnvironment.logger, logLevel: .info)
             : AWSMiddleware { request, context, next in

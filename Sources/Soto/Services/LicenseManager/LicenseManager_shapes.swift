@@ -4046,7 +4046,7 @@ extension LicenseManager {
             self.location = location
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
         }

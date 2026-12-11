@@ -117,7 +117,7 @@ extension Signin {
             self.tokenInput = tokenInput
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.singleValueContainer()
             try container.encode(self.tokenInput)
         }
@@ -193,7 +193,7 @@ extension Signin {
             self.tokenOutput = tokenOutput
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.tokenOutput = try container.decode(CreateOAuth2TokenResponseBody.self)
         }

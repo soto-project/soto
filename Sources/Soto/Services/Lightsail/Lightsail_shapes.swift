@@ -3203,7 +3203,7 @@ extension Lightsail {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.containers, forKey: .containers)
@@ -4257,7 +4257,7 @@ extension Lightsail {
             self.alarmName = alarmName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.alarmName, key: "alarmName")
@@ -4466,7 +4466,7 @@ extension Lightsail {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.image, key: "image")
@@ -4495,7 +4495,7 @@ extension Lightsail {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.serviceName, key: "serviceName")
@@ -5856,7 +5856,7 @@ extension Lightsail {
             self.pageToken = pageToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.alarmName, key: "alarmName")
@@ -6275,7 +6275,7 @@ extension Lightsail {
             self.protocols = protocols
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.protocols, key: "protocols")
@@ -6321,7 +6321,7 @@ extension Lightsail {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.serviceName, key: "serviceName")
@@ -6374,7 +6374,7 @@ extension Lightsail {
             self.startTime = startTime
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.containerName, key: "containerName")
@@ -6421,7 +6421,7 @@ extension Lightsail {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.serviceName, key: "serviceName")
@@ -6474,7 +6474,7 @@ extension Lightsail {
             self.statistics = statistics
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "endTime")
@@ -6537,7 +6537,7 @@ extension Lightsail {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.serviceName, key: "serviceName")
@@ -10109,7 +10109,7 @@ extension Lightsail {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.digest, forKey: .digest)
@@ -11387,7 +11387,7 @@ extension Lightsail {
             self.state = state
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.alarmName, key: "alarmName")
@@ -11635,7 +11635,7 @@ extension Lightsail {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.isDisabled, forKey: .isDisabled)

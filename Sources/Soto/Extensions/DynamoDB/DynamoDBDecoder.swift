@@ -12,6 +12,8 @@
 //
 //===----------------------------------------------------------------------===//
 
+import SotoCore
+
 #if canImport(FoundationEssentials)
 import FoundationEssentials
 #else
@@ -36,7 +38,7 @@ public class DynamoDBDecoder {
 
         /// Decode the `Date` as a custom value decoded by the given closure.
         @preconcurrency
-        case custom(@Sendable (_ decoder: Decoder) throws -> Date)
+        case custom(@Sendable (_ decoder: any Decoder) throws -> Date)
     }
 
     /// Options set on the top-level encoder to pass down the decoding hierarchy.
@@ -96,14 +98,14 @@ private struct _DecoderStorage {
 }
 
 private class _DynamoDBDecoder: Decoder {
-    var codingPath: [CodingKey]
+    var codingPath: [any CodingKey]
     var options: DynamoDBDecoder.Options
     let attributes: [String: DynamoDB.AttributeValue]
     var storage: _DecoderStorage
     var userInfo: [CodingUserInfoKey: Any] {
         options.userInfo
     }
-    init(referencing: [String: DynamoDB.AttributeValue], options: DynamoDBDecoder.Options, codingPath: [CodingKey] = []) {
+    init(referencing: [String: DynamoDB.AttributeValue], options: DynamoDBDecoder.Options, codingPath: [any CodingKey] = []) {
         self.codingPath = codingPath
         self.options = options
         self.attributes = referencing
@@ -117,16 +119,16 @@ private class _DynamoDBDecoder: Decoder {
         return KeyedDecodingContainer(KDC(attributes: attributes, decoder: self))
     }
 
-    func unkeyedContainer() throws -> UnkeyedDecodingContainer {
+    func unkeyedContainer() throws -> any UnkeyedDecodingContainer {
         UKDC(attribute: self.storage.topAttribute, decoder: self)
     }
 
-    func singleValueContainer() throws -> SingleValueDecodingContainer {
+    func singleValueContainer() throws -> any SingleValueDecodingContainer {
         self
     }
 
     struct KDC<Key: CodingKey>: KeyedDecodingContainerProtocol {
-        var codingPath: [CodingKey]
+        var codingPath: [any CodingKey]
         var allKeys: [Key]
         var decoder: _DynamoDBDecoder
         var attributes: [String: DynamoDB.AttributeValue]
@@ -227,14 +229,14 @@ private class _DynamoDBDecoder: Decoder {
             return KeyedDecodingContainer(KDC<NestedKey>(attributes: attributes, decoder: self.decoder))
         }
 
-        func nestedUnkeyedContainer(forKey key: Key) throws -> UnkeyedDecodingContainer {
+        func nestedUnkeyedContainer(forKey key: Key) throws -> any UnkeyedDecodingContainer {
             self.decoder.codingPath.append(key)
             defer { self.decoder.codingPath.removeLast() }
 
             return try UKDC(attribute: self.getValue(forKey: key), decoder: self.decoder)
         }
 
-        func _superDecoder(forKey key: CodingKey) throws -> Decoder {
+        func _superDecoder(forKey key: any CodingKey) throws -> any Decoder {
             self.decoder.codingPath.append(key)
             defer { self.decoder.codingPath.removeLast() }
 
@@ -247,17 +249,17 @@ private class _DynamoDBDecoder: Decoder {
             return _DynamoDBDecoder(referencing: attributes, options: self.decoder.options, codingPath: self.decoder.codingPath)
         }
 
-        func superDecoder() throws -> Decoder {
+        func superDecoder() throws -> any Decoder {
             try self._superDecoder(forKey: DynamoDBCodingKey.super)
         }
 
-        func superDecoder(forKey key: Key) throws -> Decoder {
+        func superDecoder(forKey key: Key) throws -> any Decoder {
             try self._superDecoder(forKey: key)
         }
     }
 
     struct UKDC: UnkeyedDecodingContainer {
-        var codingPath: [CodingKey]
+        var codingPath: [any CodingKey]
         var count: Int?
         var isAtEnd: Bool { self.currentIndex >= self.count! }
         var currentIndex: Int
@@ -498,14 +500,14 @@ private class _DynamoDBDecoder: Decoder {
             return KeyedDecodingContainer(KDC<NestedKey>(attributes: attributes, decoder: self.decoder))
         }
 
-        mutating func nestedUnkeyedContainer() throws -> UnkeyedDecodingContainer {
+        mutating func nestedUnkeyedContainer() throws -> any UnkeyedDecodingContainer {
             self.decoder.codingPath.append(DynamoDBCodingKey(index: self.currentIndex))
             defer { self.decoder.codingPath.removeLast() }
 
             return try UKDC(attribute: self.getAttributeValue(), decoder: self.decoder)
         }
 
-        mutating func superDecoder() throws -> Decoder {
+        mutating func superDecoder() throws -> any Decoder {
             preconditionFailure("Attaching a superDecoder to a unkeyed container is unsupported")
         }
     }
@@ -735,7 +737,7 @@ extension _DynamoDBDecoder {
         try self.unbox_(attribute, as: T.self) as! T
     }
 
-    func unbox_(_ attribute: DynamoDB.AttributeValue, as type: Decodable.Type) throws -> Any {
+    func unbox_(_ attribute: DynamoDB.AttributeValue, as type: any Decodable.Type) throws -> Any {
         if type == AWSBase64Data.self {
             return try self.unbox(attribute, as: AWSBase64Data.self)
         } else if type == Date.self {

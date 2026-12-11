@@ -13,6 +13,7 @@
 //===----------------------------------------------------------------------===//
 
 import Foundation
+import SotoCore
 import SotoSES
 import Testing
 

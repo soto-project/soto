@@ -386,7 +386,7 @@ extension MarketplaceCatalog {
         /// A filter for SaaS products.
         case saaSProductFilters(SaaSProductFilters)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .amiProductFilters(let value):
@@ -458,7 +458,7 @@ extension MarketplaceCatalog {
         /// A sort for SaaS products.
         case saaSProductSort(SaaSProductSort)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .amiProductSort(let value):
@@ -498,7 +498,7 @@ extension MarketplaceCatalog {
         /// Filters that apply to assessments performed against the Container Security framework.
         case containerSecurityFilters(ContainerSecurityFilters)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .amiSecurityFilters(let value):
@@ -529,7 +529,7 @@ extension MarketplaceCatalog {
         /// The details of the resource assessed under the Container Security framework.
         case containerSecuritySummary(ContainerSecuritySummary)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -935,7 +935,7 @@ extension MarketplaceCatalog {
             self.changeSetId = changeSetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.catalog, key: "catalog")
@@ -1563,7 +1563,7 @@ extension MarketplaceCatalog {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
@@ -1684,7 +1684,7 @@ extension MarketplaceCatalog {
             self.changeSetId = changeSetId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.catalog, key: "catalog")
@@ -1765,7 +1765,7 @@ extension MarketplaceCatalog {
             self.entityId = entityId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.catalog, key: "catalog")
@@ -2043,7 +2043,7 @@ extension MarketplaceCatalog {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")

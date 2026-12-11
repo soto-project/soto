@@ -457,7 +457,7 @@ extension Redshift {
         /// The identifier for a serverless namespace.
         case serverlessIdentifier(ServerlessIdentifier)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .provisionedIdentifier(let value):
@@ -490,7 +490,7 @@ extension Redshift {
         /// A list of scopes set up for S3 Access Grants integration.
         case s3AccessGrants([S3AccessGrantsScopeUnion])
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -512,7 +512,7 @@ extension Redshift {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .lakeFormation(let value):

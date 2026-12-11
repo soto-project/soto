@@ -405,7 +405,7 @@ extension TranscribeStreaming {
         /// Contains audio channel definitions and post-call analytics settings.
         case configurationEvent(ConfigurationEvent)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .audioEvent(let value):
@@ -441,7 +441,7 @@ extension TranscribeStreaming {
         /// Contains set of transcription results from one or more audio segments, along with additional  information per your request parameters. This can include information relating to channel definitions, partial result stabilization, sentiment, issue detection, and other transcription-related data.
         case utteranceEvent(UtteranceEvent)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -493,7 +493,7 @@ extension TranscribeStreaming {
         /// Specify the lifecycle of your streaming session, such as ending the session.
         case sessionControlEvent(MedicalScribeSessionControlEvent)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .audioEvent(let value):
@@ -530,7 +530,7 @@ extension TranscribeStreaming {
         /// The transcript event that contains real-time transcription results.
         case transcriptEvent(MedicalScribeTranscriptEvent)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -580,7 +580,7 @@ extension TranscribeStreaming {
         /// The MedicalTranscriptEvent associated with a  MedicalTranscriptResultStream. Contains a set of transcription results from one or more audio segments, along with  additional information per your request parameters. This can include information relating to alternative transcriptions, channel identification, partial result stabilization, language  identification, and other transcription-related data.
         case transcriptEvent(MedicalTranscriptEvent)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -635,7 +635,7 @@ extension TranscribeStreaming {
         /// Contains Transcript, which contains Results. The  object contains a set of transcription  results from one or more audio segments, along with additional information per your request  parameters.
         case transcriptEvent(TranscriptEvent)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -987,7 +987,7 @@ extension TranscribeStreaming {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sessionId, key: "SessionId")
@@ -1759,7 +1759,7 @@ extension TranscribeStreaming {
             self.vocabularyNames = vocabularyNames
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.audioStream)
@@ -1882,7 +1882,7 @@ extension TranscribeStreaming {
             self.vocabularyNames = vocabularyNames
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.callAnalyticsTranscriptResultStream = try container.decode(AWSEventStream<CallAnalyticsTranscriptResultStream>.self)
@@ -1931,7 +1931,7 @@ extension TranscribeStreaming {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.inputStream)
@@ -1977,7 +1977,7 @@ extension TranscribeStreaming {
             self.sessionId = sessionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.languageCode = try response.decodeHeaderIfPresent(MedicalScribeLanguageCode.self, key: "x-amzn-transcribe-language-code")
@@ -2032,7 +2032,7 @@ extension TranscribeStreaming {
             self.vocabularyName = vocabularyName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.audioStream)
@@ -2110,7 +2110,7 @@ extension TranscribeStreaming {
             self.vocabularyName = vocabularyName
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentIdentificationType = try response.decodeHeaderIfPresent(MedicalContentIdentificationType.self, key: "x-amzn-transcribe-content-identification-type")
@@ -2212,7 +2212,7 @@ extension TranscribeStreaming {
             self.vocabularyNames = vocabularyNames
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.audioStream)
@@ -2362,7 +2362,7 @@ extension TranscribeStreaming {
             self.vocabularyNames = vocabularyNames
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentIdentificationType = try response.decodeHeaderIfPresent(ContentIdentificationType.self, key: "x-amzn-transcribe-content-identification-type")

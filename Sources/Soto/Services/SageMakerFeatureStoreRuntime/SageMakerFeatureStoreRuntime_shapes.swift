@@ -339,7 +339,7 @@ extension SageMakerFeatureStoreRuntime {
             self.targetStores = targetStores
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deletionMode, key: "DeletionMode")
@@ -417,7 +417,7 @@ extension SageMakerFeatureStoreRuntime {
             self.recordIdentifierValueAsString = recordIdentifierValueAsString
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expirationTimeResponse, key: "ExpirationTimeResponse")
@@ -479,7 +479,7 @@ extension SageMakerFeatureStoreRuntime {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.featureGroupName, key: "FeatureGroupName")
@@ -541,7 +541,7 @@ extension SageMakerFeatureStoreRuntime {
             self.ttlDuration = ttlDuration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.featureGroupName, key: "FeatureGroupName")
@@ -613,7 +613,7 @@ extension SageMakerFeatureStoreRuntime {
             self.ttlDuration = ttlDuration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.featureGroupName, key: "FeatureGroupName")

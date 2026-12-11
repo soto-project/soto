@@ -422,7 +422,7 @@ extension IAM {
         /// The policy type to identify. All policies of the specified type are matched.
         case policyType(PolicyIdentifierPolicyType)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .inlinePolicyIdentifier(let value):

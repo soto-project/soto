@@ -99,7 +99,7 @@ extension AppConfigData {
             self.configurationToken = configurationToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.configurationToken, key: "configuration_token")
@@ -134,7 +134,7 @@ extension AppConfigData {
             self.versionLabel = versionLabel
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.configuration = try container.decode(AWSHTTPBody.self)

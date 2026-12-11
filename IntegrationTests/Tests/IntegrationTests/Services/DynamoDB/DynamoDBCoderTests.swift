@@ -168,7 +168,7 @@ struct DynamoDBCoderTests {
                 self.age = age
             }
 
-            init(from decoder: Decoder) throws {
+            init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 let nameContainer = try container.nestedContainer(keyedBy: NameCodingKeys.self, forKey: .name)
                 self.firstName = try nameContainer.decode(String.self, forKey: .firstName)
@@ -176,7 +176,7 @@ struct DynamoDBCoderTests {
                 self.age = try container.decode(Int.self, forKey: .age)
             }
 
-            func encode(to encoder: Encoder) throws {
+            func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 var nameContainer = container.nestedContainer(keyedBy: NameCodingKeys.self, forKey: .name)
                 try nameContainer.encode(self.firstName, forKey: .firstName)
@@ -216,7 +216,7 @@ struct DynamoDBCoderTests {
                 self.selected = selected
             }
 
-            init(from decoder: Decoder) throws {
+            init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 var testContainer = try container.nestedUnkeyedContainer(forKey: .test)
                 var indices: [Int] = []
@@ -227,7 +227,7 @@ struct DynamoDBCoderTests {
                 self.selected = try container.decode(Int.self, forKey: .selected)
             }
 
-            func encode(to encoder: Encoder) throws {
+            func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 var testContainer = container.nestedUnkeyedContainer(forKey: .test)
                 for index in self.indices {
@@ -265,14 +265,14 @@ struct DynamoDBCoderTests {
         class SuperEncoderTest: BaseClass {
             let subtype: String
 
-            required init(from decoder: Decoder) throws {
+            required init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 let superDecoder = try container.superDecoder()
                 self.subtype = try container.decode(String.self, forKey: .subtype)
                 try super.init(from: superDecoder)
             }
 
-            override func encode(to encoder: Encoder) throws {
+            override func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 let superEncoder = container.superEncoder()
                 try super.encode(to: superEncoder)
@@ -316,7 +316,7 @@ struct DynamoDBCoderTests {
                 self.body = try .init(from: decoder)
             }
 
-            func encode(to encoder: Encoder) throws {
+            func encode(to encoder: any Encoder) throws {
                 // Sub-values share the same encoder; their fields should merge.
                 try header.encode(to: encoder)
                 try body.encode(to: encoder)
@@ -361,7 +361,7 @@ struct DynamoDBCoderTests {
                 self.body = try .init(from: decoder)
             }
 
-            func encode(to encoder: Encoder) throws {
+            func encode(to encoder: any Encoder) throws {
                 // Sub-values share the same encoder; their fields should merge.
                 try header.encode(to: encoder)
                 try body.encode(to: encoder)

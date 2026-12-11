@@ -193,7 +193,7 @@ extension LexRuntimeService {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAlias, key: "botAlias")
@@ -327,7 +327,7 @@ extension LexRuntimeService {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAlias, key: "botAlias")
@@ -444,7 +444,7 @@ extension LexRuntimeService {
             self.retryAfterSeconds = retryAfterSeconds
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(String.self, key: "Retry-After")
         }
@@ -486,7 +486,7 @@ extension LexRuntimeService {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "Accept")
@@ -593,7 +593,7 @@ extension LexRuntimeService {
             self.slotToElicit = slotToElicit
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.activeContexts = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-active-contexts")
@@ -646,7 +646,7 @@ extension LexRuntimeService {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activeContexts, forKey: .activeContexts)
@@ -797,7 +797,7 @@ extension LexRuntimeService {
             self.userId = userId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accept, key: "Accept")
@@ -893,7 +893,7 @@ extension LexRuntimeService {
             self.slotToElicit = slotToElicit
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.activeContexts = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-active-contexts")

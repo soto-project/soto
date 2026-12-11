@@ -396,7 +396,7 @@ extension MarketplaceAgreement {
         /// Defines a payment model where sellers can submit variable payment requests up to a maximum charge amount, with configurable approval strategies and expiration timelines.
         case variablePaymentTerm(VariablePaymentTerm)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -471,7 +471,7 @@ extension MarketplaceAgreement {
         /// A range of price increase percentages that the proposer can choose from before the adjustment deadline of the agreement.
         case percentageRange(PercentageRange)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -501,7 +501,7 @@ extension MarketplaceAgreement {
         case renewalTermConfiguration(RenewalTermConfiguration)
         case variablePaymentTermConfiguration(VariablePaymentTermConfiguration)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .configurableUpfrontPricingTermConfiguration(let value):

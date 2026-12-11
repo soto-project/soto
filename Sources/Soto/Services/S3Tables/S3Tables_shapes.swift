@@ -208,7 +208,7 @@ extension S3Tables {
         /// Contains details about the Iceberg snapshot management settings for the table.
         case icebergSnapshotManagement(IcebergSnapshotManagementSettings)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -227,7 +227,7 @@ extension S3Tables {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .icebergCompaction(let value):
@@ -266,7 +266,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.namespace, forKey: .namespace)
@@ -386,7 +386,7 @@ extension S3Tables {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)
@@ -454,7 +454,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.namespace, key: "namespace")
@@ -480,7 +480,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -502,7 +502,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -524,7 +524,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -549,7 +549,7 @@ extension S3Tables {
             self.versionToken = versionToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.tableBucketARN, key: "tableBucketARN")
@@ -574,7 +574,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -602,7 +602,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -635,7 +635,7 @@ extension S3Tables {
             self.versionToken = versionToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.tableArn, key: "tableArn")
@@ -669,7 +669,7 @@ extension S3Tables {
             self.versionToken = versionToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -723,7 +723,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.namespace, key: "namespace")
@@ -783,7 +783,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -819,7 +819,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -859,7 +859,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -899,7 +899,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -935,7 +935,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.tableBucketARN, key: "tableBucketARN")
@@ -975,7 +975,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -1031,7 +1031,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -1073,7 +1073,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -1123,7 +1123,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -1177,7 +1177,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -1231,7 +1231,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -1289,7 +1289,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -1333,7 +1333,7 @@ extension S3Tables {
             self.tableArn = tableArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.tableArn, key: "tableArn")
@@ -1371,7 +1371,7 @@ extension S3Tables {
             self.tableArn = tableArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.tableArn, key: "tableArn")
@@ -1421,7 +1421,7 @@ extension S3Tables {
             self.tableArn = tableArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.tableArn, key: "tableArn")
@@ -1463,7 +1463,7 @@ extension S3Tables {
             self.tableArn = tableArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.tableArn, key: "tableArn")
@@ -1514,7 +1514,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.name, key: "name")
@@ -1632,7 +1632,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -1934,7 +1934,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.continuationToken, key: "continuationToken")
@@ -1990,7 +1990,7 @@ extension S3Tables {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.continuationToken, key: "continuationToken")
@@ -2048,7 +2048,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.continuationToken, key: "continuationToken")
@@ -2099,7 +2099,7 @@ extension S3Tables {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2188,7 +2188,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.encryptionConfiguration, forKey: .encryptionConfiguration)
@@ -2219,7 +2219,7 @@ extension S3Tables {
             self.value = value
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -2246,7 +2246,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tableBucketARN, key: "tableBucketARN")
@@ -2271,7 +2271,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.resourcePolicy, forKey: .resourcePolicy)
@@ -2304,7 +2304,7 @@ extension S3Tables {
             self.versionToken = versionToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.configuration, forKey: .configuration)
@@ -2354,7 +2354,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.storageClassConfiguration, forKey: .storageClassConfiguration)
@@ -2391,7 +2391,7 @@ extension S3Tables {
             self.value = value
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -2435,7 +2435,7 @@ extension S3Tables {
             self.tableBucketARN = tableBucketARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -2473,7 +2473,7 @@ extension S3Tables {
             self.value = value
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.tableArn, key: "tableArn")
@@ -2507,7 +2507,7 @@ extension S3Tables {
             self.versionToken = versionToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.configuration, forKey: .configuration)
@@ -2569,7 +2569,7 @@ extension S3Tables {
             self.versionToken = versionToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
@@ -3060,7 +3060,7 @@ extension S3Tables {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3099,7 +3099,7 @@ extension S3Tables {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3144,7 +3144,7 @@ extension S3Tables {
             self.versionToken = versionToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.metadataLocation, forKey: .metadataLocation)

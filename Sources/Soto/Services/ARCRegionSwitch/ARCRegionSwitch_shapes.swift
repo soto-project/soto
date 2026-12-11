@@ -464,7 +464,7 @@ extension ARCRegionSwitch {
         /// The Amazon Route 53 health check configuration.
         case route53HealthCheckConfig(Route53HealthCheckConfiguration)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -531,7 +531,7 @@ extension ARCRegionSwitch {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .arcRoutingControlConfig(let value):
@@ -642,7 +642,7 @@ extension ARCRegionSwitch {
         /// Information about a report delivered to Amazon S3.
         case s3ReportOutput(S3ReportOutput)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(

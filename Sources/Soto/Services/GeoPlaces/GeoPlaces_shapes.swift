@@ -884,7 +884,7 @@ extension GeoPlaces {
             self.queryText = queryText
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
@@ -938,7 +938,7 @@ extension GeoPlaces {
             self.resultItems = resultItems
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
@@ -1415,7 +1415,7 @@ extension GeoPlaces {
             self.queryText = queryText
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
@@ -1477,7 +1477,7 @@ extension GeoPlaces {
             self.resultItems = resultItems
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
@@ -1610,7 +1610,7 @@ extension GeoPlaces {
             self.politicalView = politicalView
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.additionalFeatures, key: "additional-features")
@@ -1714,7 +1714,7 @@ extension GeoPlaces {
             self.title = title
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessPoints = try container.decodeIfPresent([AccessPoint].self, forKey: .accessPoints)
@@ -2178,7 +2178,7 @@ extension GeoPlaces {
             self.queryRadius = queryRadius
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
@@ -2238,7 +2238,7 @@ extension GeoPlaces {
             self.resultItems = resultItems
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
@@ -2430,7 +2430,7 @@ extension GeoPlaces {
             self.queryRadius = queryRadius
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
@@ -2491,7 +2491,7 @@ extension GeoPlaces {
             self.resultItems = resultItems
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -2671,7 +2671,7 @@ extension GeoPlaces {
             self.travelMode = travelMode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
@@ -2734,7 +2734,7 @@ extension GeoPlaces {
             self.resultItems = resultItems
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -3145,7 +3145,7 @@ extension GeoPlaces {
             self.travelMode = travelMode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
@@ -3204,7 +3204,7 @@ extension GeoPlaces {
             self.resultItems = resultItems
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")

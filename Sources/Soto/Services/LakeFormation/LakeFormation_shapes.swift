@@ -2356,7 +2356,7 @@ extension LakeFormation {
             self.resultStream = resultStream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.resultStream = try container.decode(AWSHTTPBody.self)
         }

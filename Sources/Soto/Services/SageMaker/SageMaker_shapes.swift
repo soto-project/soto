@@ -5809,7 +5809,7 @@ extension SageMaker {
         /// A list of LoRA adapters identified by their Amazon S3 URIs. Use this when your adapters are stored as raw artifacts in Amazon S3.
         case s3Uris([AIAdapterS3Entry])
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -5828,7 +5828,7 @@ extension SageMaker {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .modelPackageArns(let value):
@@ -5873,7 +5873,7 @@ extension SageMaker {
         /// Settings used to configure an AutoML job V2 for the time-series forecasting problem type.
         case timeSeriesForecastingJobConfig(TimeSeriesForecastingJobConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -5901,7 +5901,7 @@ extension SageMaker {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .imageClassificationJobConfig(let value):
@@ -5947,7 +5947,7 @@ extension SageMaker {
         /// The resolved attributes for the text generation problem type.
         case textGenerationResolvedAttributes(TextGenerationResolvedAttributes)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -5980,7 +5980,7 @@ extension SageMaker {
         /// Defines the configuration for attaching an Amazon FSx for OpenZFS file system to the instances in the SageMaker HyperPod cluster instance group.
         case fsxOpenZfsConfig(ClusterFsxOpenZfsConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -6002,7 +6002,7 @@ extension SageMaker {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .ebsVolumeConfig(let value):
@@ -6040,7 +6040,7 @@ extension SageMaker {
         /// A custom file system in Amazon S3. This is only supported in Amazon SageMaker Unified Studio.
         case s3FileSystem(S3FileSystem)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -6062,7 +6062,7 @@ extension SageMaker {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .efsFileSystem(let value):
@@ -6100,7 +6100,7 @@ extension SageMaker {
         /// Configuration settings for a custom Amazon S3 file system.
         case s3FileSystemConfig(S3FileSystemConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -6122,7 +6122,7 @@ extension SageMaker {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .efsFileSystemConfig(let value):
@@ -6162,7 +6162,7 @@ extension SageMaker {
         /// Metadata related to instance group scaling events.
         case instanceGroupScaling(InstanceGroupScalingMetadata)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -6201,7 +6201,7 @@ extension SageMaker {
         /// Information about a predefined metric.
         case predefined(PredefinedMetricSpecification)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -6236,7 +6236,7 @@ extension SageMaker {
         /// Settings for the model speculative decoding technique that's applied by a model optimization job.
         case modelSpeculativeDecodingConfig(ModelSpeculativeDecodingConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -6261,7 +6261,7 @@ extension SageMaker {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .modelCompilationConfig(let value):
@@ -6302,7 +6302,7 @@ extension SageMaker {
         /// The string value of a categorical hyperparameter. If you specify a value for this parameter, you can't specify the NumberValue parameter.
         case stringValue(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -6321,7 +6321,7 @@ extension SageMaker {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .numberValue(let value):

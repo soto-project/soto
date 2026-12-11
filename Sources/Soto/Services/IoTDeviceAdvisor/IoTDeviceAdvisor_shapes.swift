@@ -183,7 +183,7 @@ extension IoTDeviceAdvisor {
             self.suiteDefinitionId = suiteDefinitionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.suiteDefinitionId, key: "suiteDefinitionId")
@@ -250,7 +250,7 @@ extension IoTDeviceAdvisor {
             self.thingArn = thingArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.authenticationMethod, key: "authenticationMethod")
@@ -297,7 +297,7 @@ extension IoTDeviceAdvisor {
             self.suiteDefinitionVersion = suiteDefinitionVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.suiteDefinitionId, key: "suiteDefinitionId")
@@ -368,7 +368,7 @@ extension IoTDeviceAdvisor {
             self.suiteRunId = suiteRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.suiteDefinitionId, key: "suiteDefinitionId")
@@ -411,7 +411,7 @@ extension IoTDeviceAdvisor {
             self.suiteRunId = suiteRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.suiteDefinitionId, key: "suiteDefinitionId")
@@ -516,7 +516,7 @@ extension IoTDeviceAdvisor {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -568,7 +568,7 @@ extension IoTDeviceAdvisor {
             self.suiteDefinitionVersion = suiteDefinitionVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -617,7 +617,7 @@ extension IoTDeviceAdvisor {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -663,7 +663,7 @@ extension IoTDeviceAdvisor {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.suiteDefinitionId, key: "suiteDefinitionId")
@@ -732,7 +732,7 @@ extension IoTDeviceAdvisor {
             self.suiteRunId = suiteRunId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.suiteDefinitionId, key: "suiteDefinitionId")
@@ -934,7 +934,7 @@ extension IoTDeviceAdvisor {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -1068,7 +1068,7 @@ extension IoTDeviceAdvisor {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -1104,7 +1104,7 @@ extension IoTDeviceAdvisor {
             self.suiteDefinitionId = suiteDefinitionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.suiteDefinitionConfiguration, forKey: .suiteDefinitionConfiguration)

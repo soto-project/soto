@@ -505,7 +505,7 @@ extension DatabaseMigrationService {
         case redshiftSettings(RedshiftDataProviderSettings)
         case sybaseAseSettings(SybaseAseDataProviderSettings)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -551,7 +551,7 @@ extension DatabaseMigrationService {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .docDbSettings(let value):

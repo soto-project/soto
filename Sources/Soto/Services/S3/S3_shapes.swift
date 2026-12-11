@@ -929,7 +929,7 @@ extension S3 {
         /// The tag to use when evaluating an analytics filter.
         case tag(Tag)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -951,7 +951,7 @@ extension S3 {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .and(let value):
@@ -991,7 +991,7 @@ extension S3 {
         /// The tag used when evaluating a metrics filter.   Tag filters are not supported for directory buckets.
         case tag(Tag)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1016,7 +1016,7 @@ extension S3 {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .accessPointArn(let value):
@@ -1061,7 +1061,7 @@ extension S3 {
         /// The Stats Event.
         case stats(StatsEvent)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -1136,7 +1136,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
@@ -1168,7 +1168,7 @@ extension S3 {
             self.uploadId = uploadId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -1777,7 +1777,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bucket = try container.decodeIfPresent(String.self, forKey: .bucket)
@@ -1897,7 +1897,7 @@ extension S3 {
             self.uploadId = uploadId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -2064,7 +2064,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
@@ -2239,7 +2239,7 @@ extension S3 {
             self.websiteRedirectLocation = websiteRedirectLocation
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.acl, key: "x-amz-acl")
@@ -2477,7 +2477,7 @@ extension S3 {
             self.metadataConfiguration = metadataConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -2513,7 +2513,7 @@ extension S3 {
             self.metadataTableConfiguration = metadataTableConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -2538,7 +2538,7 @@ extension S3 {
             self.location = location
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.bucketArn = try response.decodeHeaderIfPresent(String.self, key: "x-amz-bucket-arn")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -2586,7 +2586,7 @@ extension S3 {
             self.objectOwnership = objectOwnership
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.acl, key: "x-amz-acl")
@@ -2657,7 +2657,7 @@ extension S3 {
             self.uploadId = uploadId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.abortDate = try response.decodeHeaderIfPresent(Date.self, key: "x-amz-abort-date")
@@ -2796,7 +2796,7 @@ extension S3 {
             self.websiteRedirectLocation = websiteRedirectLocation
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.acl, key: "x-amz-acl")
@@ -2863,7 +2863,7 @@ extension S3 {
             self.ssekmsKeyId = ssekmsKeyId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
@@ -2904,7 +2904,7 @@ extension S3 {
             self.ssekmsKeyId = ssekmsKeyId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -2983,7 +2983,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3006,7 +3006,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3029,7 +3029,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3054,7 +3054,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3081,7 +3081,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3104,7 +3104,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3126,7 +3126,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3148,7 +3148,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3174,7 +3174,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3197,7 +3197,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3220,7 +3220,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3242,7 +3242,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3265,7 +3265,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3287,7 +3287,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3309,7 +3309,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3374,7 +3374,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.objectVersionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-object-version-id")
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
@@ -3409,7 +3409,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.annotationName, key: "annotationName")
@@ -3442,7 +3442,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.deleteMarker = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-delete-marker")
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
@@ -3488,7 +3488,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3519,7 +3519,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
@@ -3545,7 +3545,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3575,7 +3575,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.deleted = try container.decodeIfPresent([DeletedObject].self, forKey: .deleted)
@@ -3617,7 +3617,7 @@ extension S3 {
             self.requestPayer = requestPayer
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -3648,7 +3648,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3909,7 +3909,7 @@ extension S3 {
             self.abacStatus = abacStatus
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.abacStatus = try container.decode(AbacStatus.self)
         }
@@ -3929,7 +3929,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -3950,7 +3950,7 @@ extension S3 {
             self.status = status
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
@@ -3976,7 +3976,7 @@ extension S3 {
             self.requestPayer = requestPayer
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4022,7 +4022,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4041,7 +4041,7 @@ extension S3 {
             self.analyticsConfiguration = analyticsConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.analyticsConfiguration = try container.decode(AnalyticsConfiguration.self)
         }
@@ -4064,7 +4064,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4103,7 +4103,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4121,7 +4121,7 @@ extension S3 {
             self.serverSideEncryptionConfiguration = serverSideEncryptionConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.serverSideEncryptionConfiguration = try container.decode(ServerSideEncryptionConfiguration.self)
         }
@@ -4142,7 +4142,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4161,7 +4161,7 @@ extension S3 {
             self.intelligentTieringConfiguration = intelligentTieringConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.intelligentTieringConfiguration = try container.decode(IntelligentTieringConfiguration.self)
         }
@@ -4184,7 +4184,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4204,7 +4204,7 @@ extension S3 {
             self.inventoryConfiguration = inventoryConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.inventoryConfiguration = try container.decode(InventoryConfiguration.self)
         }
@@ -4228,7 +4228,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4251,7 +4251,7 @@ extension S3 {
             self.transitionDefaultMinimumObjectSize = transitionDefaultMinimumObjectSize
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.rules = try container.decodeIfPresent([LifecycleRule].self, forKey: .rules)
@@ -4275,7 +4275,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4313,7 +4313,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4348,7 +4348,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4367,7 +4367,7 @@ extension S3 {
             self.getBucketMetadataConfigurationResult = getBucketMetadataConfigurationResult
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.getBucketMetadataConfigurationResult = try container.decode(GetBucketMetadataConfigurationResult.self)
         }
@@ -4387,7 +4387,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4420,7 +4420,7 @@ extension S3 {
             self.getBucketMetadataTableConfigurationResult = getBucketMetadataTableConfigurationResult
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.getBucketMetadataTableConfigurationResult = try container.decode(GetBucketMetadataTableConfigurationResult.self)
         }
@@ -4440,7 +4440,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4481,7 +4481,7 @@ extension S3 {
             self.metricsConfiguration = metricsConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.metricsConfiguration = try container.decode(MetricsConfiguration.self)
         }
@@ -4505,7 +4505,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4530,7 +4530,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4549,7 +4549,7 @@ extension S3 {
             self.ownershipControls = ownershipControls
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.ownershipControls = try container.decode(OwnershipControls.self)
         }
@@ -4569,7 +4569,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4588,7 +4588,7 @@ extension S3 {
             self.policy = policy
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.policy = try container.decode(AWSHTTPBody.self)
         }
@@ -4611,7 +4611,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4630,7 +4630,7 @@ extension S3 {
             self.policyStatus = policyStatus
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.policyStatus = try container.decode(PolicyStatus.self)
         }
@@ -4650,7 +4650,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4668,7 +4668,7 @@ extension S3 {
             self.replicationConfiguration = replicationConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.replicationConfiguration = try container.decode(ReplicationConfiguration.self)
         }
@@ -4688,7 +4688,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4724,7 +4724,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4763,7 +4763,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4803,7 +4803,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4854,7 +4854,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4881,7 +4881,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.grants = try container.decode(OptionalCustomCoding<ArrayCoder<_GrantsEncoding, Grant>>.self, forKey: .grants).wrappedValue
@@ -4915,7 +4915,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -4996,7 +4996,7 @@ extension S3 {
             self.serverSideEncryption = serverSideEncryption
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.annotationPayload = try container.decode(AWSHTTPBody.self)
@@ -5050,7 +5050,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.annotationName, key: "annotationName")
@@ -5102,7 +5102,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.checksum = try container.decodeIfPresent(Checksum.self, forKey: .checksum)
@@ -5197,7 +5197,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -5229,7 +5229,7 @@ extension S3 {
             self.legalHold = legalHold
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.legalHold = try container.decode(ObjectLockLegalHold.self)
         }
@@ -5257,7 +5257,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -5283,7 +5283,7 @@ extension S3 {
             self.objectLockConfiguration = objectLockConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.objectLockConfiguration = try container.decode(ObjectLockConfiguration.self)
         }
@@ -5303,7 +5303,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -5459,7 +5459,7 @@ extension S3 {
             self.websiteRedirectLocation = websiteRedirectLocation
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.acceptRanges = try response.decodeHeaderIfPresent(String.self, key: "accept-ranges")
@@ -5585,7 +5585,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -5627,7 +5627,7 @@ extension S3 {
             self.retention = retention
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.retention = try container.decode(ObjectLockRetention.self)
         }
@@ -5655,7 +5655,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -5687,7 +5687,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.tagSet = try container.decode(CustomCoding<ArrayCoder<_TagSetEncoding, Tag>>.self, forKey: .tagSet).wrappedValue
@@ -5719,7 +5719,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -5748,7 +5748,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
@@ -5775,7 +5775,7 @@ extension S3 {
             self.requestPayer = requestPayer
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -5800,7 +5800,7 @@ extension S3 {
             self.publicAccessBlockConfiguration = publicAccessBlockConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.publicAccessBlockConfiguration = try container.decode(PublicAccessBlockConfiguration.self)
         }
@@ -5820,7 +5820,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -5911,7 +5911,7 @@ extension S3 {
             self.bucketRegion = bucketRegion
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.accessPointAlias = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-access-point-alias")
             self.bucketArn = try response.decodeHeaderIfPresent(String.self, key: "x-amz-bucket-arn")
@@ -5937,7 +5937,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -6092,7 +6092,7 @@ extension S3 {
             self.websiteRedirectLocation = websiteRedirectLocation
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.acceptRanges = try response.decodeHeaderIfPresent(String.self, key: "accept-ranges")
             self.archiveStatus = try response.decodeHeaderIfPresent(ArchiveStatus.self, key: "x-amz-archive-status")
@@ -6216,7 +6216,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -6904,7 +6904,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -6956,7 +6956,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -7009,7 +7009,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -7062,7 +7062,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -7120,7 +7120,7 @@ extension S3 {
             self.prefix = prefix
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.bucketRegion, key: "bucket-region")
@@ -7170,7 +7170,7 @@ extension S3 {
             self.maxDirectoryBuckets = maxDirectoryBuckets
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.continuationToken, key: "continuation-token")
@@ -7230,7 +7230,7 @@ extension S3 {
             self.uploads = uploads
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bucket = try container.decodeIfPresent(String.self, forKey: .bucket)
@@ -7295,7 +7295,7 @@ extension S3 {
             self.uploadIdMarker = uploadIdMarker
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -7350,7 +7350,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.annotationCount = try container.decodeIfPresent(Int.self, forKey: .annotationCount)
@@ -7406,7 +7406,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.annotationPrefix, key: "annotation-prefix")
@@ -7475,7 +7475,7 @@ extension S3 {
             self.versions = versions
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.commonPrefixes = try container.decodeIfPresent([CommonPrefix].self, forKey: .commonPrefixes)
@@ -7545,7 +7545,7 @@ extension S3 {
             self.versionIdMarker = versionIdMarker
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -7601,7 +7601,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.commonPrefixes = try container.decodeIfPresent([CommonPrefix].self, forKey: .commonPrefixes)
@@ -7663,7 +7663,7 @@ extension S3 {
             self.requestPayer = requestPayer
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -7724,7 +7724,7 @@ extension S3 {
             self.startAfter = startAfter
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.commonPrefixes = try container.decodeIfPresent([CommonPrefix].self, forKey: .commonPrefixes)
@@ -7797,7 +7797,7 @@ extension S3 {
             self.startAfter = startAfter
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -7870,7 +7870,7 @@ extension S3 {
             self.uploadId = uploadId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.abortDate = try response.decodeHeaderIfPresent(Date.self, key: "x-amz-abort-date")
@@ -7943,7 +7943,7 @@ extension S3 {
             self.uploadId = uploadId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -8788,7 +8788,7 @@ extension S3 {
             self.details = details
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.details = try container.decode(Progress.self)
         }
@@ -8845,7 +8845,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.abacStatus)
@@ -8878,7 +8878,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.accelerateConfiguration)
@@ -8931,7 +8931,7 @@ extension S3 {
             self.grantWriteACP = grantWriteACP
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.accessControlPolicy)
@@ -8969,7 +8969,7 @@ extension S3 {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.analyticsConfiguration)
@@ -9008,7 +9008,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9044,7 +9044,7 @@ extension S3 {
             self.serverSideEncryptionConfiguration = serverSideEncryptionConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9076,7 +9076,7 @@ extension S3 {
             self.intelligentTieringConfiguration = intelligentTieringConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9112,7 +9112,7 @@ extension S3 {
             self.inventoryConfiguration = inventoryConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9133,7 +9133,7 @@ extension S3 {
             self.transitionDefaultMinimumObjectSize = transitionDefaultMinimumObjectSize
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.transitionDefaultMinimumObjectSize = try response.decodeHeaderIfPresent(TransitionDefaultMinimumObjectSize.self, key: "x-amz-transition-default-minimum-object-size")
         }
@@ -9164,7 +9164,7 @@ extension S3 {
             self.transitionDefaultMinimumObjectSize = transitionDefaultMinimumObjectSize
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9204,7 +9204,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9237,7 +9237,7 @@ extension S3 {
             self.metricsConfiguration = metricsConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9271,7 +9271,7 @@ extension S3 {
             self.skipDestinationValidation = skipDestinationValidation
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9306,7 +9306,7 @@ extension S3 {
             self.ownershipControls = ownershipControls
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9346,7 +9346,7 @@ extension S3 {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9385,7 +9385,7 @@ extension S3 {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9426,7 +9426,7 @@ extension S3 {
             self.requestPaymentConfiguration = requestPaymentConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9462,7 +9462,7 @@ extension S3 {
             self.tagging = tagging
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9505,7 +9505,7 @@ extension S3 {
             self.versioningConfiguration = versioningConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9542,7 +9542,7 @@ extension S3 {
             self.websiteConfiguration = websiteConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9567,7 +9567,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
@@ -9624,7 +9624,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.accessControlPolicy)
@@ -9706,7 +9706,7 @@ extension S3 {
             self.serverSideEncryption = serverSideEncryption
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.annotationName = try container.decodeIfPresent(String.self, forKey: .annotationName)
@@ -9801,7 +9801,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.annotationName, key: "annotationName")
@@ -9841,7 +9841,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
@@ -9880,7 +9880,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -9908,7 +9908,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
@@ -9944,7 +9944,7 @@ extension S3 {
             self.token = token
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -10030,7 +10030,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
             self.checksumCRC32 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32")
@@ -10219,7 +10219,7 @@ extension S3 {
             self.writeOffsetBytes = writeOffsetBytes
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.acl, key: "x-amz-acl")
@@ -10288,7 +10288,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
@@ -10330,7 +10330,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -10360,7 +10360,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
@@ -10400,7 +10400,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -10444,7 +10444,7 @@ extension S3 {
             self.publicAccessBlockConfiguration = publicAccessBlockConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -10508,7 +10508,7 @@ extension S3 {
             self.payload = payload
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.payload = try container.decode(AWSEventPayload.self)
         }
@@ -10614,7 +10614,7 @@ extension S3 {
             self.sourceIfUnmodifiedSince = sourceIfUnmodifiedSince
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -10861,7 +10861,7 @@ extension S3 {
             self.restoreOutputPath = restoreOutputPath
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
             self.restoreOutputPath = try response.decodeHeaderIfPresent(String.self, key: "x-amz-restore-output-path")
@@ -10897,7 +10897,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -11172,7 +11172,7 @@ extension S3 {
             self.payload = payload
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.payload = try container.decode(AWSEventStream<SelectObjectContentEventStream>.self)
         }
@@ -11222,7 +11222,7 @@ extension S3 {
             self.sseCustomerKeyMD5 = sseCustomerKeyMD5
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -11427,7 +11427,7 @@ extension S3 {
             self.details = details
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.details = try container.decode(Stats.self)
         }
@@ -11636,7 +11636,7 @@ extension S3 {
             self.expectedBucketOwner = expectedBucketOwner
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.annotationTableConfiguration)
@@ -11672,7 +11672,7 @@ extension S3 {
             self.inventoryTableConfiguration = inventoryTableConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -11708,7 +11708,7 @@ extension S3 {
             self.journalTableConfiguration = journalTableConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -11752,7 +11752,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
@@ -11781,7 +11781,7 @@ extension S3 {
             self.requestCharged = requestCharged
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
@@ -11818,7 +11818,7 @@ extension S3 {
             self.ssekmsKeyId = ssekmsKeyId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
@@ -11898,7 +11898,7 @@ extension S3 {
             self.uploadId = uploadId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
@@ -11986,7 +11986,7 @@ extension S3 {
             self.ssekmsKeyId = ssekmsKeyId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
             self.checksumCRC32 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32")
@@ -12086,7 +12086,7 @@ extension S3 {
             self.uploadId = uploadId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
@@ -12319,7 +12319,7 @@ extension S3 {
             self.versionId = versionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.acceptRanges, key: "x-amz-fwd-header-accept-ranges")

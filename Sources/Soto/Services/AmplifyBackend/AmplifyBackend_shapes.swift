@@ -443,7 +443,7 @@ extension AmplifyBackend {
             self.targetEnvironmentName = targetEnvironmentName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -508,7 +508,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -686,7 +686,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -838,7 +838,7 @@ extension AmplifyBackend {
             self.backendManagerAppId = backendManagerAppId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -958,7 +958,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1031,7 +1031,7 @@ extension AmplifyBackend {
             self.appId = appId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1084,7 +1084,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1148,7 +1148,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1207,7 +1207,7 @@ extension AmplifyBackend {
             self.backendEnvironmentName = backendEnvironmentName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1269,7 +1269,7 @@ extension AmplifyBackend {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1322,7 +1322,7 @@ extension AmplifyBackend {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1379,7 +1379,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1441,7 +1441,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1494,7 +1494,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1554,7 +1554,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1612,7 +1612,7 @@ extension AmplifyBackend {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1677,7 +1677,7 @@ extension AmplifyBackend {
             self.backendEnvironmentName = backendEnvironmentName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1742,7 +1742,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1819,7 +1819,7 @@ extension AmplifyBackend {
             self.sessionId = sessionId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1879,7 +1879,7 @@ extension AmplifyBackend {
             self.webClientId = webClientId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -1950,7 +1950,7 @@ extension AmplifyBackend {
             self.serviceName = serviceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -2018,7 +2018,7 @@ extension AmplifyBackend {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -2146,7 +2146,7 @@ extension AmplifyBackend {
             self.cleanAmplifyApp = cleanAmplifyApp
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -2197,7 +2197,7 @@ extension AmplifyBackend {
             self.appId = appId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -2328,7 +2328,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -2501,7 +2501,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -2640,7 +2640,7 @@ extension AmplifyBackend {
             self.loginAuthConfig = loginAuthConfig
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -2699,7 +2699,7 @@ extension AmplifyBackend {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
@@ -2775,7 +2775,7 @@ extension AmplifyBackend {
             self.resourceName = resourceName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")

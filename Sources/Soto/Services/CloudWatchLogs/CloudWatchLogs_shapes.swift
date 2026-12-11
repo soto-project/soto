@@ -549,7 +549,7 @@ extension CloudWatchLogs {
         /// An internal error occurred during the streaming of log data. This exception is thrown when there's an issue with the internal streaming mechanism used by the GetLogObject operation.
         case internalStreamingException(InternalStreamingException)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -584,7 +584,7 @@ extension CloudWatchLogs {
         /// This object contains the log events and session metadata.
         case sessionUpdate(LiveTailSessionUpdate)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -4425,7 +4425,7 @@ extension CloudWatchLogs {
             self.fieldStream = fieldStream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.fieldStream = try container.decode(AWSEventStream<GetLogObjectResponseStream>.self)
         }
@@ -8483,7 +8483,7 @@ extension CloudWatchLogs {
             self.responseStream = responseStream
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.responseStream = try container.decode(AWSEventStream<StartLiveTailResponseStream>.self)
         }

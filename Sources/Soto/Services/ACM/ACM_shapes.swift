@@ -468,7 +468,7 @@ extension ACM {
         /// Filter by validation method.
         case validationMethod(ValidationMethod)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .acmeAccountId(let value):
@@ -533,7 +533,7 @@ extension ACM {
         /// Filter by X.509 certificate attributes.
         case x509AttributeFilter(X509AttributeFilter)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .acmCertificateMetadataFilter(let value):
@@ -575,7 +575,7 @@ extension ACM {
         /// A list of filter statements where at least one must be true.
         case or([CertificateFilterStatement])
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .and(let value):
@@ -634,7 +634,7 @@ extension ACM {
         /// Represents GeneralName as a URI.
         case uniformResourceIdentifier(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -683,7 +683,7 @@ extension ACM {
         case dnsValidationChallenge(DnsValidationChallenge)
         case emailValidationChallenge(EmailValidationChallenge)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -726,7 +726,7 @@ extension ACM {
         /// Filter by subject alternative names.
         case subjectAlternativeName(SubjectAlternativeNameFilter)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .extendedKeyUsage(let value):

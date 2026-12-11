@@ -420,7 +420,7 @@ extension BedrockDataAutomation {
         case deleteEntitiesInfo(DeleteEntitiesInfo)
         case upsertEntitiesInfo([UpsertEntityInfo])
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .deleteEntitiesInfo(let value):
@@ -799,7 +799,7 @@ extension BedrockDataAutomation {
             self.targetStage = targetStage
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.blueprintArn, key: "blueprintArn")
@@ -898,7 +898,7 @@ extension BedrockDataAutomation {
             self.clientToken = clientToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.blueprintArn, key: "blueprintArn")
@@ -1393,7 +1393,7 @@ extension BedrockDataAutomation {
             self.blueprintVersion = blueprintVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.blueprintArn, key: "blueprintArn")
@@ -1424,7 +1424,7 @@ extension BedrockDataAutomation {
             self.libraryArn = libraryArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.libraryArn, key: "libraryArn")
@@ -1463,7 +1463,7 @@ extension BedrockDataAutomation {
             self.projectArn = projectArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.projectArn, key: "projectArn")
@@ -1745,7 +1745,7 @@ extension BedrockDataAutomation {
             self.invocationArn = invocationArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.invocationArn, key: "invocationArn")
@@ -1801,7 +1801,7 @@ extension BedrockDataAutomation {
             self.blueprintVersion = blueprintVersion
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.blueprintArn, key: "blueprintArn")
@@ -1851,7 +1851,7 @@ extension BedrockDataAutomation {
             self.libraryArn = libraryArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.entityId, key: "entityId")
@@ -1896,7 +1896,7 @@ extension BedrockDataAutomation {
             self.libraryArn = libraryArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobArn, key: "jobArn")
@@ -1936,7 +1936,7 @@ extension BedrockDataAutomation {
             self.libraryArn = libraryArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.libraryArn, key: "libraryArn")
@@ -1975,7 +1975,7 @@ extension BedrockDataAutomation {
             self.projectStage = projectStage
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.projectArn, key: "projectArn")
@@ -2219,7 +2219,7 @@ extension BedrockDataAutomation {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -2387,7 +2387,7 @@ extension BedrockDataAutomation {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.entityType, key: "entityType")
@@ -2444,7 +2444,7 @@ extension BedrockDataAutomation {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.libraryArn, key: "libraryArn")
@@ -2937,7 +2937,7 @@ extension BedrockDataAutomation {
             self.schema = schema
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.blueprintArn, key: "blueprintArn")
@@ -2987,7 +2987,7 @@ extension BedrockDataAutomation {
             self.libraryDescription = libraryDescription
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -3050,7 +3050,7 @@ extension BedrockDataAutomation {
             self.standardOutputConfiguration = standardOutputConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.customOutputConfiguration, forKey: .customOutputConfiguration)

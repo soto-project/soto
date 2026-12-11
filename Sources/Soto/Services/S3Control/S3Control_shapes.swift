@@ -667,7 +667,7 @@ extension S3Control {
         /// Filters for objects that are encrypted by server-side encryption with Amazon S3 managed keys (SSE-S3).
         case sses3(SSES3Filter)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -695,7 +695,7 @@ extension S3Control {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .dssekms(let value):
@@ -939,7 +939,7 @@ extension S3Control {
             self.identityCenterArn = identityCenterArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -1170,7 +1170,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accessGrantsLocationConfiguration, forKey: .accessGrantsLocationConfiguration)
@@ -1276,7 +1276,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -1370,7 +1370,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -1447,7 +1447,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -1521,7 +1521,7 @@ extension S3Control {
             self.vpcConfiguration = vpcConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -1631,7 +1631,7 @@ extension S3Control {
             self.outpostId = outpostId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.acl, key: "x-amz-acl")
@@ -1668,7 +1668,7 @@ extension S3Control {
             self.location = location
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bucketArn = try container.decodeIfPresent(String.self, forKey: .bucketArn)
@@ -1720,7 +1720,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -1834,7 +1834,7 @@ extension S3Control {
             self.details = details
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -1889,7 +1889,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -1973,7 +1973,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantId, key: "AccessGrantId")
@@ -2002,7 +2002,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2027,7 +2027,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2055,7 +2055,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantsLocationId, key: "AccessGrantsLocationId")
@@ -2086,7 +2086,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2117,7 +2117,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2148,7 +2148,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2178,7 +2178,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2208,7 +2208,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2238,7 +2238,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2268,7 +2268,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2298,7 +2298,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2328,7 +2328,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2358,7 +2358,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2388,7 +2388,7 @@ extension S3Control {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2460,7 +2460,7 @@ extension S3Control {
             self.details = details
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2506,7 +2506,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2533,7 +2533,7 @@ extension S3Control {
             self.configId = configId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2564,7 +2564,7 @@ extension S3Control {
             self.configId = configId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2599,7 +2599,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2630,7 +2630,7 @@ extension S3Control {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2676,7 +2676,7 @@ extension S3Control {
             self.requestTokenARN = requestTokenARN
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2776,7 +2776,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2904,7 +2904,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantId, key: "AccessGrantId")
@@ -2982,7 +2982,7 @@ extension S3Control {
             self.s3Prefix = s3Prefix
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3029,7 +3029,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3054,7 +3054,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3149,7 +3149,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantsLocationId, key: "AccessGrantsLocationId")
@@ -3210,7 +3210,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3255,7 +3255,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3312,7 +3312,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3357,7 +3357,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3401,7 +3401,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3445,7 +3445,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3489,7 +3489,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3577,7 +3577,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3621,7 +3621,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3668,7 +3668,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3712,7 +3712,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3756,7 +3756,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3807,7 +3807,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3852,7 +3852,7 @@ extension S3Control {
             self.bucket = bucket
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3916,7 +3916,7 @@ extension S3Control {
             self.targetType = targetType
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3979,7 +3979,7 @@ extension S3Control {
             self.jobId = jobId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4026,7 +4026,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4071,7 +4071,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4115,7 +4115,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4160,7 +4160,7 @@ extension S3Control {
             self.mrap = mrap
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4208,7 +4208,7 @@ extension S3Control {
             self.publicAccessBlockConfiguration = publicAccessBlockConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.publicAccessBlockConfiguration = try container.decode(PublicAccessBlockConfiguration.self)
         }
@@ -4225,7 +4225,7 @@ extension S3Control {
             self.accountId = accountId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4252,7 +4252,7 @@ extension S3Control {
             self.configId = configId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4280,7 +4280,7 @@ extension S3Control {
             self.storageLensConfiguration = storageLensConfiguration
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.storageLensConfiguration = try container.decode(StorageLensConfiguration.self)
         }
@@ -4300,7 +4300,7 @@ extension S3Control {
             self.configId = configId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4348,7 +4348,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -4376,7 +4376,7 @@ extension S3Control {
             self.storageLensGroup = storageLensGroup
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.storageLensGroup = try container.decode(StorageLensGroup.self)
         }
@@ -5213,7 +5213,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5302,7 +5302,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5377,7 +5377,7 @@ extension S3Control {
             self.permission = permission
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5446,7 +5446,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5506,7 +5506,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5572,7 +5572,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5664,7 +5664,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5727,7 +5727,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5785,7 +5785,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5843,7 +5843,7 @@ extension S3Control {
             self.outpostId = outpostId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5925,7 +5925,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -5993,7 +5993,7 @@ extension S3Control {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6039,7 +6039,7 @@ extension S3Control {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6519,7 +6519,7 @@ extension S3Control {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6581,7 +6581,7 @@ extension S3Control {
             self.name = name
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6619,7 +6619,7 @@ extension S3Control {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6656,7 +6656,7 @@ extension S3Control {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6692,7 +6692,7 @@ extension S3Control {
             self.scope = scope
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6730,7 +6730,7 @@ extension S3Control {
             self.lifecycleConfiguration = lifecycleConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6769,7 +6769,7 @@ extension S3Control {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6807,7 +6807,7 @@ extension S3Control {
             self.replicationConfiguration = replicationConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6843,7 +6843,7 @@ extension S3Control {
             self.tagging = tagging
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6883,7 +6883,7 @@ extension S3Control {
             self.versioningConfiguration = versioningConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6919,7 +6919,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -6987,7 +6987,7 @@ extension S3Control {
             self.details = details
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -7037,7 +7037,7 @@ extension S3Control {
             self.publicAccessBlockConfiguration = publicAccessBlockConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -7074,7 +7074,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -7120,7 +7120,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -8735,7 +8735,7 @@ extension S3Control {
             self.routeUpdates = routeUpdates
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -8807,7 +8807,7 @@ extension S3Control {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -8894,7 +8894,7 @@ extension S3Control {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -8939,7 +8939,7 @@ extension S3Control {
             self.iamRoleArn = iamRoleArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantsLocationId, key: "AccessGrantsLocationId")
@@ -9009,7 +9009,7 @@ extension S3Control {
             self.priority = priority
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -9067,7 +9067,7 @@ extension S3Control {
             self.statusUpdateReason = statusUpdateReason
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -9127,7 +9127,7 @@ extension S3Control {
             self.storageLensGroup = storageLensGroup
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")

@@ -593,7 +593,7 @@ extension MediaPackageV2 {
             self.originEndpointName = originEndpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -781,7 +781,7 @@ extension MediaPackageV2 {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.channelGroupName, forKey: .channelGroupName)
@@ -885,7 +885,7 @@ extension MediaPackageV2 {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -1130,7 +1130,7 @@ extension MediaPackageV2 {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -1435,7 +1435,7 @@ extension MediaPackageV2 {
             self.uriSeparator = uriSeparator
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -1761,7 +1761,7 @@ extension MediaPackageV2 {
             self.channelGroupName = channelGroupName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -1792,7 +1792,7 @@ extension MediaPackageV2 {
             self.channelName = channelName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -1827,7 +1827,7 @@ extension MediaPackageV2 {
             self.channelName = channelName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -1865,7 +1865,7 @@ extension MediaPackageV2 {
             self.originEndpointName = originEndpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -1907,7 +1907,7 @@ extension MediaPackageV2 {
             self.originEndpointName = originEndpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -2079,7 +2079,7 @@ extension MediaPackageV2 {
             self.channelGroupName = channelGroupName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -2148,7 +2148,7 @@ extension MediaPackageV2 {
             self.channelName = channelName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -2201,7 +2201,7 @@ extension MediaPackageV2 {
             self.channelName = channelName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -2404,7 +2404,7 @@ extension MediaPackageV2 {
             self.originEndpointName = originEndpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -2639,7 +2639,7 @@ extension MediaPackageV2 {
             self.originEndpointName = originEndpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -2707,7 +2707,7 @@ extension MediaPackageV2 {
             self.originEndpointName = originEndpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -3045,7 +3045,7 @@ extension MediaPackageV2 {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3093,7 +3093,7 @@ extension MediaPackageV2 {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -3172,7 +3172,7 @@ extension MediaPackageV2 {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -3298,7 +3298,7 @@ extension MediaPackageV2 {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -3348,7 +3348,7 @@ extension MediaPackageV2 {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3500,7 +3500,7 @@ extension MediaPackageV2 {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -3548,7 +3548,7 @@ extension MediaPackageV2 {
             self.policy = policy
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cdnAuthConfiguration, forKey: .cdnAuthConfiguration)
@@ -3594,7 +3594,7 @@ extension MediaPackageV2 {
             self.channelName = channelName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -3654,7 +3654,7 @@ extension MediaPackageV2 {
             self.originEndpointName = originEndpointName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -3927,7 +3927,7 @@ extension MediaPackageV2 {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3951,7 +3951,7 @@ extension MediaPackageV2 {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
@@ -3976,7 +3976,7 @@ extension MediaPackageV2 {
             self.eTag = eTag
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -4068,7 +4068,7 @@ extension MediaPackageV2 {
             self.outputHeaderConfiguration = outputHeaderConfiguration
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")
@@ -4222,7 +4222,7 @@ extension MediaPackageV2 {
             self.uriSeparator = uriSeparator
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelGroupName, key: "ChannelGroupName")

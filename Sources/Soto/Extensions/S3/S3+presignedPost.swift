@@ -53,7 +53,7 @@ extension S3 {
         case match(String, String)
         case rule(String, String, String)
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             switch self {
             case .match(let field, let value):
                 let condition = [field: value]

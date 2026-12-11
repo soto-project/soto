@@ -265,7 +265,7 @@ extension NeptuneGraph {
             self.taskIdentifier = taskIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskIdentifier, key: "taskIdentifier")
@@ -333,7 +333,7 @@ extension NeptuneGraph {
             self.taskIdentifier = taskIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskIdentifier, key: "taskIdentifier")
@@ -396,7 +396,7 @@ extension NeptuneGraph {
             self.queryId = queryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.graphIdentifier, key: "graphIdentifier")
@@ -790,7 +790,7 @@ extension NeptuneGraph {
             self.vpcSecurityGroupIds = vpcSecurityGroupIds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -859,7 +859,7 @@ extension NeptuneGraph {
             self.skipSnapshot = skipSnapshot
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -951,7 +951,7 @@ extension NeptuneGraph {
             self.snapshotIdentifier = snapshotIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.snapshotIdentifier, key: "snapshotIdentifier")
@@ -1014,7 +1014,7 @@ extension NeptuneGraph {
             self.vpcId = vpcId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -1100,7 +1100,7 @@ extension NeptuneGraph {
             self.queryTimeoutMilliseconds = queryTimeoutMilliseconds
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.explainMode, forKey: .explainMode)
@@ -1137,7 +1137,7 @@ extension NeptuneGraph {
             self.payload = payload
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.payload = try container.decode(AWSHTTPBody.self)
         }
@@ -1312,7 +1312,7 @@ extension NeptuneGraph {
             self.taskIdentifier = taskIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskIdentifier, key: "taskIdentifier")
@@ -1388,7 +1388,7 @@ extension NeptuneGraph {
             self.graphIdentifier = graphIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -1479,7 +1479,7 @@ extension NeptuneGraph {
             self.snapshotIdentifier = snapshotIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.snapshotIdentifier, key: "snapshotIdentifier")
@@ -1542,7 +1542,7 @@ extension NeptuneGraph {
             self.mode = mode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.graphIdentifier, key: "graphIdentifier")
@@ -1588,7 +1588,7 @@ extension NeptuneGraph {
             self.taskIdentifier = taskIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskIdentifier, key: "taskIdentifier")
@@ -1667,7 +1667,7 @@ extension NeptuneGraph {
             self.vpcId = vpcId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -1720,7 +1720,7 @@ extension NeptuneGraph {
             self.queryId = queryId
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.graphIdentifier, key: "graphIdentifier")
@@ -2014,7 +2014,7 @@ extension NeptuneGraph {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.graphIdentifier, key: "graphIdentifier")
@@ -2066,7 +2066,7 @@ extension NeptuneGraph {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.graphIdentifier, key: "graphIdentifier")
@@ -2115,7 +2115,7 @@ extension NeptuneGraph {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -2165,7 +2165,7 @@ extension NeptuneGraph {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.graphIdentifier, key: "graphIdentifier")
@@ -2217,7 +2217,7 @@ extension NeptuneGraph {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -2269,7 +2269,7 @@ extension NeptuneGraph {
             self.state = state
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.graphIdentifier, key: "graphIdentifier")
@@ -2308,7 +2308,7 @@ extension NeptuneGraph {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2453,7 +2453,7 @@ extension NeptuneGraph {
             self.skipSnapshot = skipSnapshot
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -2565,7 +2565,7 @@ extension NeptuneGraph {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.deletionProtection, forKey: .deletionProtection)
@@ -2817,7 +2817,7 @@ extension NeptuneGraph {
             self.graphIdentifier = graphIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -2928,7 +2928,7 @@ extension NeptuneGraph {
             self.source = source
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.blankNodeHandling, forKey: .blankNodeHandling)
@@ -3007,7 +3007,7 @@ extension NeptuneGraph {
             self.graphIdentifier = graphIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
@@ -3101,7 +3101,7 @@ extension NeptuneGraph {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3156,7 +3156,7 @@ extension NeptuneGraph {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3200,7 +3200,7 @@ extension NeptuneGraph {
             self.publicConnectivity = publicConnectivity
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.deletionProtection, forKey: .deletionProtection)

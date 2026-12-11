@@ -319,7 +319,7 @@ extension TrustedAdvisor {
             self.organizationRecommendationIdentifier = organizationRecommendationIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.organizationRecommendationIdentifier, key: "organizationRecommendationIdentifier")
@@ -360,7 +360,7 @@ extension TrustedAdvisor {
             self.recommendationIdentifier = recommendationIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.language, key: "language")
@@ -414,7 +414,7 @@ extension TrustedAdvisor {
             self.source = source
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.awsService, key: "awsService")
@@ -469,7 +469,7 @@ extension TrustedAdvisor {
             self.organizationRecommendationIdentifier = organizationRecommendationIdentifier
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.affectedAccountId, key: "affectedAccountId")
@@ -535,7 +535,7 @@ extension TrustedAdvisor {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.affectedAccountId, key: "affectedAccountId")
@@ -613,7 +613,7 @@ extension TrustedAdvisor {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.afterLastUpdatedAt, key: "afterLastUpdatedAt")
@@ -684,7 +684,7 @@ extension TrustedAdvisor {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.exclusionStatus, key: "exclusionStatus")
@@ -750,7 +750,7 @@ extension TrustedAdvisor {
             self.status = status
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsResourceArn, key: "awsResourceArn")
@@ -831,7 +831,7 @@ extension TrustedAdvisor {
             self.type = type
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.afterLastUpdatedAt, key: "afterLastUpdatedAt")
@@ -1442,7 +1442,7 @@ extension TrustedAdvisor {
             self.updateReasonCode = updateReasonCode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.lifecycleStage, forKey: .lifecycleStage)
@@ -1485,7 +1485,7 @@ extension TrustedAdvisor {
             self.updateReasonCode = updateReasonCode
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.lifecycleStage, forKey: .lifecycleStage)

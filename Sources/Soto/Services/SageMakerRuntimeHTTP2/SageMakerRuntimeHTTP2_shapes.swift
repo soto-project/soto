@@ -35,7 +35,7 @@ extension SageMakerRuntimeHTTP2 {
         /// Payload part event.
         case payloadPart(ResponsePayloadPart)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -91,7 +91,7 @@ extension SageMakerRuntimeHTTP2 {
             self.targetVariant = targetVariant
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
@@ -117,7 +117,7 @@ extension SageMakerRuntimeHTTP2 {
             self.invokedProductionVariant = invokedProductionVariant
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSEventStream<ResponseStreamEvent>.self)
@@ -192,7 +192,7 @@ extension SageMakerRuntimeHTTP2 {
             self.p = p
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsEventContainer
             let container = try decoder.singleValueContainer()
             self.bytes = try container.decode(AWSEventPayload.self)

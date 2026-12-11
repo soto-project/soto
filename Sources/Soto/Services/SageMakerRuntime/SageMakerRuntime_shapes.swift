@@ -35,7 +35,7 @@ extension SageMakerRuntime {
         /// A wrapper for pieces of the payload that's returned in response to a streaming inference request. A streaming inference response consists of one or more payload parts.
         case payloadPart(PayloadPart)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -109,7 +109,7 @@ extension SageMakerRuntime {
             self.s3OutputPathExtension = s3OutputPathExtension
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "X-Amzn-SageMaker-Accept")
@@ -171,7 +171,7 @@ extension SageMakerRuntime {
             self.outputLocation = outputLocation
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.failureLocation = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-SageMaker-FailureLocation")
@@ -229,7 +229,7 @@ extension SageMakerRuntime {
             self.targetVariant = targetVariant
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "Accept")
@@ -307,7 +307,7 @@ extension SageMakerRuntime {
             self.newSessionId = newSessionId
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
@@ -360,7 +360,7 @@ extension SageMakerRuntime {
             self.targetVariant = targetVariant
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "X-Amzn-SageMaker-Accept")
@@ -423,7 +423,7 @@ extension SageMakerRuntime {
             self.invokedProductionVariant = invokedProductionVariant
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSEventStream<ResponseStream>.self)
@@ -470,7 +470,7 @@ extension SageMakerRuntime {
             self.bytes = bytes
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.bytes = try container.decode(AWSEventPayload.self)
         }

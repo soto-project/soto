@@ -206,7 +206,7 @@ extension AmplifyUIBuilder {
         /// The configuration for an application with no API being used.
         case noApiConfig(NoApiRenderConfig)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -228,7 +228,7 @@ extension AmplifyUIBuilder {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .dataStoreConfig(let value):
@@ -255,7 +255,7 @@ extension AmplifyUIBuilder {
         /// The field position is to the right of the field specified by the string.
         case rightOf(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -277,7 +277,7 @@ extension AmplifyUIBuilder {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .below(let value):
@@ -302,7 +302,7 @@ extension AmplifyUIBuilder {
         /// The value of the style setting.
         case value(String)
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             guard container.allKeys.count == 1, let key = container.allKeys.first else {
                 let context = DecodingError.Context(
@@ -321,7 +321,7 @@ extension AmplifyUIBuilder {
             }
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .tokenReference(let value):
@@ -1200,7 +1200,7 @@ extension AmplifyUIBuilder {
             self.environmentName = environmentName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.appId, key: "appId")
@@ -1225,7 +1225,7 @@ extension AmplifyUIBuilder {
             self.entity = entity
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.entity = try container.decode(Component.self)
         }
@@ -1313,7 +1313,7 @@ extension AmplifyUIBuilder {
             self.formToCreate = formToCreate
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.appId, key: "appId")
@@ -1338,7 +1338,7 @@ extension AmplifyUIBuilder {
             self.entity = entity
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.entity = try container.decode(Form.self)
         }
@@ -1402,7 +1402,7 @@ extension AmplifyUIBuilder {
             self.themeToCreate = themeToCreate
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.appId, key: "appId")
@@ -1427,7 +1427,7 @@ extension AmplifyUIBuilder {
             self.entity = entity
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.entity = try container.decode(Theme.self)
         }
@@ -1454,7 +1454,7 @@ extension AmplifyUIBuilder {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -1480,7 +1480,7 @@ extension AmplifyUIBuilder {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -1506,7 +1506,7 @@ extension AmplifyUIBuilder {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -1529,7 +1529,7 @@ extension AmplifyUIBuilder {
             self.request = request
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.provider, key: "provider")
@@ -1598,7 +1598,7 @@ extension AmplifyUIBuilder {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -1642,7 +1642,7 @@ extension AmplifyUIBuilder {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -1686,7 +1686,7 @@ extension AmplifyUIBuilder {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2168,7 +2168,7 @@ extension AmplifyUIBuilder {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2194,7 +2194,7 @@ extension AmplifyUIBuilder {
             self.job = job
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.job = try container.decode(CodegenJob.self)
         }
@@ -2217,7 +2217,7 @@ extension AmplifyUIBuilder {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2237,7 +2237,7 @@ extension AmplifyUIBuilder {
             self.component = component
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.component = try container.decode(Component.self)
         }
@@ -2260,7 +2260,7 @@ extension AmplifyUIBuilder {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2280,7 +2280,7 @@ extension AmplifyUIBuilder {
             self.form = form
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.form = try container.decode(Form.self)
         }
@@ -2300,7 +2300,7 @@ extension AmplifyUIBuilder {
             self.environmentName = environmentName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2339,7 +2339,7 @@ extension AmplifyUIBuilder {
             self.id = id
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2359,7 +2359,7 @@ extension AmplifyUIBuilder {
             self.theme = theme
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.theme = try container.decode(Theme.self)
         }
@@ -2415,7 +2415,7 @@ extension AmplifyUIBuilder {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2471,7 +2471,7 @@ extension AmplifyUIBuilder {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2524,7 +2524,7 @@ extension AmplifyUIBuilder {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2568,7 +2568,7 @@ extension AmplifyUIBuilder {
             self.resourceArn = resourceArn
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -2609,7 +2609,7 @@ extension AmplifyUIBuilder {
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "appId")
@@ -2746,7 +2746,7 @@ extension AmplifyUIBuilder {
             self.featureName = featureName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.appId, key: "appId")
@@ -2808,7 +2808,7 @@ extension AmplifyUIBuilder {
             self.refreshTokenBody = refreshTokenBody
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.provider, key: "provider")
@@ -2964,7 +2964,7 @@ extension AmplifyUIBuilder {
             self.environmentName = environmentName
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.appId, key: "appId")
@@ -2992,7 +2992,7 @@ extension AmplifyUIBuilder {
             self.entity = entity
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.entity = try container.decode(CodegenJob.self)
         }
@@ -3012,7 +3012,7 @@ extension AmplifyUIBuilder {
             self.tags = tags
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3158,7 +3158,7 @@ extension AmplifyUIBuilder {
             self.tagKeys = tagKeys
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -3273,7 +3273,7 @@ extension AmplifyUIBuilder {
             self.updatedComponent = updatedComponent
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.appId, key: "appId")
@@ -3299,7 +3299,7 @@ extension AmplifyUIBuilder {
             self.entity = entity
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.entity = try container.decode(Component.self)
         }
@@ -3379,7 +3379,7 @@ extension AmplifyUIBuilder {
             self.updatedForm = updatedForm
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.appId, key: "appId")
@@ -3405,7 +3405,7 @@ extension AmplifyUIBuilder {
             self.entity = entity
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.entity = try container.decode(Form.self)
         }
@@ -3465,7 +3465,7 @@ extension AmplifyUIBuilder {
             self.updatedTheme = updatedTheme
         }
 
-        public func encode(to encoder: Encoder) throws {
+        public func encode(to encoder: any Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.appId, key: "appId")
@@ -3491,7 +3491,7 @@ extension AmplifyUIBuilder {
             self.entity = entity
         }
 
-        public init(from decoder: Decoder) throws {
+        public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             self.entity = try container.decode(Theme.self)
         }
