@@ -17,9 +17,9 @@ import Logging
 @_spi(SotoInternal) import SotoSignerV4
 
 #if canImport(FoundationEssentials)
-import FoundationEssentials
+public import FoundationEssentials
 #else
-import Foundation
+public import Foundation
 #endif
 
 extension S3ErrorType {

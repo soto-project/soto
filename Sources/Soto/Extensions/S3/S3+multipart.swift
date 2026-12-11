@@ -13,10 +13,10 @@
 //===----------------------------------------------------------------------===//
 
 import Atomics
-import Logging
+public import Logging
 import NIOConcurrencyHelpers
-import NIOCore
-import NIOPosix
+public import NIOCore
+public import NIOPosix
 import SotoCore
 import _NIOFileSystem
 
