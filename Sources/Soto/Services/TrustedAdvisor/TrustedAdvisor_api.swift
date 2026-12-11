@@ -124,7 +124,7 @@ public struct TrustedAdvisor: AWSService {
     /// Update one or more exclusion statuses for a list of recommendation resources. This API supports up to 25 unique recommendation resource ARNs per request. This API currently doesn't support prioritized recommendation resources. This API updates global recommendations, eliminating the need to call the API in each AWS Region. After submitting an exclusion update, note that it might take a few minutes for the changes to be reflected in the system.
     @Sendable
     @inlinable
-    public func batchUpdateRecommendationResourceExclusion(_ input: BatchUpdateRecommendationResourceExclusionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateRecommendationResourceExclusionResponse {
+    public func batchUpdateRecommendationResourceExclusion(_ input: BatchUpdateRecommendationResourceExclusionRequest, logger: Logger = .current) async throws -> BatchUpdateRecommendationResourceExclusionResponse {
         try await self.client.execute(
             operation: "BatchUpdateRecommendationResourceExclusion", 
             path: "/v1/batch-update-recommendation-resource-exclusion", 
@@ -142,7 +142,7 @@ public struct TrustedAdvisor: AWSService {
     @inlinable
     public func batchUpdateRecommendationResourceExclusion(
         recommendationResourceExclusions: [RecommendationResourceExclusion],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateRecommendationResourceExclusionResponse {
         let input = BatchUpdateRecommendationResourceExclusionRequest(
             recommendationResourceExclusions: recommendationResourceExclusions
@@ -153,7 +153,7 @@ public struct TrustedAdvisor: AWSService {
     /// Get a specific recommendation within an AWS Organizations organization. This API supports only prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func getOrganizationRecommendation(_ input: GetOrganizationRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOrganizationRecommendationResponse {
+    public func getOrganizationRecommendation(_ input: GetOrganizationRecommendationRequest, logger: Logger = .current) async throws -> GetOrganizationRecommendationResponse {
         try await self.client.execute(
             operation: "GetOrganizationRecommendation", 
             path: "/v1/organization-recommendations/{organizationRecommendationIdentifier}", 
@@ -171,7 +171,7 @@ public struct TrustedAdvisor: AWSService {
     @inlinable
     public func getOrganizationRecommendation(
         organizationRecommendationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOrganizationRecommendationResponse {
         let input = GetOrganizationRecommendationRequest(
             organizationRecommendationIdentifier: organizationRecommendationIdentifier
@@ -182,7 +182,7 @@ public struct TrustedAdvisor: AWSService {
     /// Get a specific Recommendation. This API provides global recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func getRecommendation(_ input: GetRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationResponse {
+    public func getRecommendation(_ input: GetRecommendationRequest, logger: Logger = .current) async throws -> GetRecommendationResponse {
         try await self.client.execute(
             operation: "GetRecommendation", 
             path: "/v1/recommendations/{recommendationIdentifier}", 
@@ -202,7 +202,7 @@ public struct TrustedAdvisor: AWSService {
     public func getRecommendation(
         language: RecommendationLanguage? = nil,
         recommendationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationResponse {
         let input = GetRecommendationRequest(
             language: language, 
@@ -214,7 +214,7 @@ public struct TrustedAdvisor: AWSService {
     /// List a filterable set of Checks. This API provides global recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func listChecks(_ input: ListChecksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChecksResponse {
+    public func listChecks(_ input: ListChecksRequest, logger: Logger = .current) async throws -> ListChecksResponse {
         try await self.client.execute(
             operation: "ListChecks", 
             path: "/v1/checks", 
@@ -242,7 +242,7 @@ public struct TrustedAdvisor: AWSService {
         nextToken: String? = nil,
         pillar: RecommendationPillar? = nil,
         source: RecommendationSource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChecksResponse {
         let input = ListChecksRequest(
             awsService: awsService, 
@@ -258,7 +258,7 @@ public struct TrustedAdvisor: AWSService {
     /// Lists the accounts that own the resources for an organization aggregate recommendation. This API only supports prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func listOrganizationRecommendationAccounts(_ input: ListOrganizationRecommendationAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationRecommendationAccountsResponse {
+    public func listOrganizationRecommendationAccounts(_ input: ListOrganizationRecommendationAccountsRequest, logger: Logger = .current) async throws -> ListOrganizationRecommendationAccountsResponse {
         try await self.client.execute(
             operation: "ListOrganizationRecommendationAccounts", 
             path: "/v1/organization-recommendations/{organizationRecommendationIdentifier}/accounts", 
@@ -282,7 +282,7 @@ public struct TrustedAdvisor: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationRecommendationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationRecommendationAccountsResponse {
         let input = ListOrganizationRecommendationAccountsRequest(
             affectedAccountId: affectedAccountId, 
@@ -296,7 +296,7 @@ public struct TrustedAdvisor: AWSService {
     /// List Resources of a Recommendation within an Organization. This API only supports prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func listOrganizationRecommendationResources(_ input: ListOrganizationRecommendationResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationRecommendationResourcesResponse {
+    public func listOrganizationRecommendationResources(_ input: ListOrganizationRecommendationResourcesRequest, logger: Logger = .current) async throws -> ListOrganizationRecommendationResourcesResponse {
         try await self.client.execute(
             operation: "ListOrganizationRecommendationResources", 
             path: "/v1/organization-recommendations/{organizationRecommendationIdentifier}/resources", 
@@ -326,7 +326,7 @@ public struct TrustedAdvisor: AWSService {
         organizationRecommendationIdentifier: String,
         regionCode: String? = nil,
         status: ResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationRecommendationResourcesResponse {
         let input = ListOrganizationRecommendationResourcesRequest(
             affectedAccountId: affectedAccountId, 
@@ -343,7 +343,7 @@ public struct TrustedAdvisor: AWSService {
     /// List a filterable set of Recommendations within an Organization. This API only supports prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func listOrganizationRecommendations(_ input: ListOrganizationRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationRecommendationsResponse {
+    public func listOrganizationRecommendations(_ input: ListOrganizationRecommendationsRequest, logger: Logger = .current) async throws -> ListOrganizationRecommendationsResponse {
         try await self.client.execute(
             operation: "ListOrganizationRecommendations", 
             path: "/v1/organization-recommendations", 
@@ -379,7 +379,7 @@ public struct TrustedAdvisor: AWSService {
         source: RecommendationSource? = nil,
         status: RecommendationStatus? = nil,
         type: RecommendationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationRecommendationsResponse {
         let input = ListOrganizationRecommendationsRequest(
             afterLastUpdatedAt: afterLastUpdatedAt, 
@@ -399,7 +399,7 @@ public struct TrustedAdvisor: AWSService {
     /// List Resources of a Recommendation. This API provides global recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func listRecommendationResources(_ input: ListRecommendationResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationResourcesResponse {
+    public func listRecommendationResources(_ input: ListRecommendationResourcesRequest, logger: Logger = .current) async throws -> ListRecommendationResourcesResponse {
         try await self.client.execute(
             operation: "ListRecommendationResources", 
             path: "/v1/recommendations/{recommendationIdentifier}/resources", 
@@ -429,7 +429,7 @@ public struct TrustedAdvisor: AWSService {
         recommendationIdentifier: String,
         regionCode: String? = nil,
         status: ResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationResourcesResponse {
         let input = ListRecommendationResourcesRequest(
             exclusionStatus: exclusionStatus, 
@@ -446,7 +446,7 @@ public struct TrustedAdvisor: AWSService {
     /// List a filterable set of Recommendations. This API provides global recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationsResponse {
+    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = .current) async throws -> ListRecommendationsResponse {
         try await self.client.execute(
             operation: "ListRecommendations", 
             path: "/v1/recommendations", 
@@ -484,7 +484,7 @@ public struct TrustedAdvisor: AWSService {
         source: RecommendationSource? = nil,
         status: RecommendationStatus? = nil,
         type: RecommendationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationsResponse {
         let input = ListRecommendationsRequest(
             afterLastUpdatedAt: afterLastUpdatedAt, 
@@ -505,7 +505,7 @@ public struct TrustedAdvisor: AWSService {
     /// List all Trusted Advisor recommendations for a given AWS resource ARN.
     @Sendable
     @inlinable
-    public func listRecommendationsForResource(_ input: ListRecommendationsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationsForResourceResponse {
+    public func listRecommendationsForResource(_ input: ListRecommendationsForResourceRequest, logger: Logger = .current) async throws -> ListRecommendationsForResourceResponse {
         try await self.client.execute(
             operation: "ListRecommendationsForResource", 
             path: "/v1/recommendations-for-resource/{awsResourceArn}", 
@@ -535,7 +535,7 @@ public struct TrustedAdvisor: AWSService {
         nextToken: String? = nil,
         pillar: RecommendationPillar? = nil,
         status: ResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationsForResourceResponse {
         let input = ListRecommendationsForResourceRequest(
             awsResourceArn: awsResourceArn, 
@@ -552,7 +552,7 @@ public struct TrustedAdvisor: AWSService {
     /// Update the lifecycle of a Recommendation within an Organization. This API only supports prioritized recommendations and updates global priority recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func updateOrganizationRecommendationLifecycle(_ input: UpdateOrganizationRecommendationLifecycleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateOrganizationRecommendationLifecycle(_ input: UpdateOrganizationRecommendationLifecycleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateOrganizationRecommendationLifecycle", 
             path: "/v1/organization-recommendations/{organizationRecommendationIdentifier}/lifecycle", 
@@ -576,7 +576,7 @@ public struct TrustedAdvisor: AWSService {
         organizationRecommendationIdentifier: String,
         updateReason: String? = nil,
         updateReasonCode: UpdateRecommendationLifecycleStageReasonCode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateOrganizationRecommendationLifecycleRequest(
             lifecycleStage: lifecycleStage, 
@@ -590,7 +590,7 @@ public struct TrustedAdvisor: AWSService {
     /// Update the lifecyle of a Recommendation. This API only supports prioritized recommendations and updates global priority recommendations, eliminating the need to call the API in each AWS Region.
     @Sendable
     @inlinable
-    public func updateRecommendationLifecycle(_ input: UpdateRecommendationLifecycleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRecommendationLifecycle(_ input: UpdateRecommendationLifecycleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRecommendationLifecycle", 
             path: "/v1/recommendations/{recommendationIdentifier}/lifecycle", 
@@ -614,7 +614,7 @@ public struct TrustedAdvisor: AWSService {
         recommendationIdentifier: String,
         updateReason: String? = nil,
         updateReasonCode: UpdateRecommendationLifecycleStageReasonCode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRecommendationLifecycleRequest(
             lifecycleStage: lifecycleStage, 
@@ -647,7 +647,7 @@ extension TrustedAdvisor {
     @inlinable
     public func listChecksPaginator(
         _ input: ListChecksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChecksRequest, ListChecksResponse> {
         return .init(
             input: input,
@@ -673,7 +673,7 @@ extension TrustedAdvisor {
         maxResults: Int? = nil,
         pillar: RecommendationPillar? = nil,
         source: RecommendationSource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChecksRequest, ListChecksResponse> {
         let input = ListChecksRequest(
             awsService: awsService, 
@@ -693,7 +693,7 @@ extension TrustedAdvisor {
     @inlinable
     public func listOrganizationRecommendationAccountsPaginator(
         _ input: ListOrganizationRecommendationAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationRecommendationAccountsRequest, ListOrganizationRecommendationAccountsResponse> {
         return .init(
             input: input,
@@ -715,7 +715,7 @@ extension TrustedAdvisor {
         affectedAccountId: String? = nil,
         maxResults: Int? = nil,
         organizationRecommendationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationRecommendationAccountsRequest, ListOrganizationRecommendationAccountsResponse> {
         let input = ListOrganizationRecommendationAccountsRequest(
             affectedAccountId: affectedAccountId, 
@@ -733,7 +733,7 @@ extension TrustedAdvisor {
     @inlinable
     public func listOrganizationRecommendationResourcesPaginator(
         _ input: ListOrganizationRecommendationResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationRecommendationResourcesRequest, ListOrganizationRecommendationResourcesResponse> {
         return .init(
             input: input,
@@ -761,7 +761,7 @@ extension TrustedAdvisor {
         organizationRecommendationIdentifier: String,
         regionCode: String? = nil,
         status: ResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationRecommendationResourcesRequest, ListOrganizationRecommendationResourcesResponse> {
         let input = ListOrganizationRecommendationResourcesRequest(
             affectedAccountId: affectedAccountId, 
@@ -782,7 +782,7 @@ extension TrustedAdvisor {
     @inlinable
     public func listOrganizationRecommendationsPaginator(
         _ input: ListOrganizationRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationRecommendationsRequest, ListOrganizationRecommendationsResponse> {
         return .init(
             input: input,
@@ -816,7 +816,7 @@ extension TrustedAdvisor {
         source: RecommendationSource? = nil,
         status: RecommendationStatus? = nil,
         type: RecommendationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationRecommendationsRequest, ListOrganizationRecommendationsResponse> {
         let input = ListOrganizationRecommendationsRequest(
             afterLastUpdatedAt: afterLastUpdatedAt, 
@@ -840,7 +840,7 @@ extension TrustedAdvisor {
     @inlinable
     public func listRecommendationResourcesPaginator(
         _ input: ListRecommendationResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationResourcesRequest, ListRecommendationResourcesResponse> {
         return .init(
             input: input,
@@ -868,7 +868,7 @@ extension TrustedAdvisor {
         recommendationIdentifier: String,
         regionCode: String? = nil,
         status: ResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationResourcesRequest, ListRecommendationResourcesResponse> {
         let input = ListRecommendationResourcesRequest(
             exclusionStatus: exclusionStatus, 
@@ -889,7 +889,7 @@ extension TrustedAdvisor {
     @inlinable
     public func listRecommendationsPaginator(
         _ input: ListRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         return .init(
             input: input,
@@ -925,7 +925,7 @@ extension TrustedAdvisor {
         source: RecommendationSource? = nil,
         status: RecommendationStatus? = nil,
         type: RecommendationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         let input = ListRecommendationsRequest(
             afterLastUpdatedAt: afterLastUpdatedAt, 
@@ -950,7 +950,7 @@ extension TrustedAdvisor {
     @inlinable
     public func listRecommendationsForResourcePaginator(
         _ input: ListRecommendationsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationsForResourceRequest, ListRecommendationsForResourceResponse> {
         return .init(
             input: input,
@@ -978,7 +978,7 @@ extension TrustedAdvisor {
         maxResults: Int? = nil,
         pillar: RecommendationPillar? = nil,
         status: ResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationsForResourceRequest, ListRecommendationsForResourceResponse> {
         let input = ListRecommendationsForResourceRequest(
             awsResourceArn: awsResourceArn, 

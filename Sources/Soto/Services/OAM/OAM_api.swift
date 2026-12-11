@@ -118,7 +118,7 @@ public struct OAM: AWSService {
     /// Creates a link between a source account and a sink that you have created in a monitoring account. After the link is created, data is sent from the source account to the monitoring account. When you create a link, you can optionally specify filters that specify which metric namespaces and which log groups are shared from the source account to the monitoring account. Before you create a link, you must create a sink in the monitoring account and create a sink policy in that account. The sink policy must permit the source account to link to it. You can grant permission to source accounts by granting permission to an entire organization or to individual accounts. For more information, see CreateSink and PutSinkPolicy. Each monitoring account can be linked to as many as 100,000 source accounts. Each source account can be linked to as many as five monitoring accounts.
     @Sendable
     @inlinable
-    public func createLink(_ input: CreateLinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLinkOutput {
+    public func createLink(_ input: CreateLinkInput, logger: Logger = .current) async throws -> CreateLinkOutput {
         try await self.client.execute(
             operation: "CreateLink", 
             path: "/CreateLink", 
@@ -144,7 +144,7 @@ public struct OAM: AWSService {
         resourceTypes: [ResourceType],
         sinkIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLinkOutput {
         let input = CreateLinkInput(
             labelTemplate: labelTemplate, 
@@ -159,7 +159,7 @@ public struct OAM: AWSService {
     /// Use this to create a sink in the current account, so that it can be used as a monitoring account in CloudWatch cross-account observability. A sink is a resource that represents an attachment point in a monitoring account. Source accounts can link to the sink to send observability data. After you create a sink, you must create a sink policy that allows source accounts to attach to it. For more information, see PutSinkPolicy. Each account can contain one sink per Region. If you delete a sink, you can then create a new one in that Region.
     @Sendable
     @inlinable
-    public func createSink(_ input: CreateSinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSinkOutput {
+    public func createSink(_ input: CreateSinkInput, logger: Logger = .current) async throws -> CreateSinkOutput {
         try await self.client.execute(
             operation: "CreateSink", 
             path: "/CreateSink", 
@@ -179,7 +179,7 @@ public struct OAM: AWSService {
     public func createSink(
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSinkOutput {
         let input = CreateSinkInput(
             name: name, 
@@ -191,7 +191,7 @@ public struct OAM: AWSService {
     /// Deletes a link between a monitoring account sink and a source account. You must run this operation in the source account.
     @Sendable
     @inlinable
-    public func deleteLink(_ input: DeleteLinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLinkOutput {
+    public func deleteLink(_ input: DeleteLinkInput, logger: Logger = .current) async throws -> DeleteLinkOutput {
         try await self.client.execute(
             operation: "DeleteLink", 
             path: "/DeleteLink", 
@@ -209,7 +209,7 @@ public struct OAM: AWSService {
     @inlinable
     public func deleteLink(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLinkOutput {
         let input = DeleteLinkInput(
             identifier: identifier
@@ -220,7 +220,7 @@ public struct OAM: AWSService {
     /// Deletes a sink. You must delete all links to a sink before you can delete that sink.
     @Sendable
     @inlinable
-    public func deleteSink(_ input: DeleteSinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSinkOutput {
+    public func deleteSink(_ input: DeleteSinkInput, logger: Logger = .current) async throws -> DeleteSinkOutput {
         try await self.client.execute(
             operation: "DeleteSink", 
             path: "/DeleteSink", 
@@ -238,7 +238,7 @@ public struct OAM: AWSService {
     @inlinable
     public func deleteSink(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSinkOutput {
         let input = DeleteSinkInput(
             identifier: identifier
@@ -249,7 +249,7 @@ public struct OAM: AWSService {
     /// Returns complete information about one link. To use this operation, provide the link ARN. To retrieve a list of link ARNs, use ListLinks.
     @Sendable
     @inlinable
-    public func getLink(_ input: GetLinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLinkOutput {
+    public func getLink(_ input: GetLinkInput, logger: Logger = .current) async throws -> GetLinkOutput {
         try await self.client.execute(
             operation: "GetLink", 
             path: "/GetLink", 
@@ -269,7 +269,7 @@ public struct OAM: AWSService {
     public func getLink(
         identifier: String,
         includeTags: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLinkOutput {
         let input = GetLinkInput(
             identifier: identifier, 
@@ -281,7 +281,7 @@ public struct OAM: AWSService {
     /// Returns complete information about one monitoring account sink. To use this operation, provide the sink ARN. To retrieve a list of sink ARNs, use ListSinks.
     @Sendable
     @inlinable
-    public func getSink(_ input: GetSinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSinkOutput {
+    public func getSink(_ input: GetSinkInput, logger: Logger = .current) async throws -> GetSinkOutput {
         try await self.client.execute(
             operation: "GetSink", 
             path: "/GetSink", 
@@ -301,7 +301,7 @@ public struct OAM: AWSService {
     public func getSink(
         identifier: String,
         includeTags: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSinkOutput {
         let input = GetSinkInput(
             identifier: identifier, 
@@ -313,7 +313,7 @@ public struct OAM: AWSService {
     /// Returns the current sink policy attached to this sink. The sink policy specifies what accounts can attach to this sink as source accounts, and what types of data they can share.
     @Sendable
     @inlinable
-    public func getSinkPolicy(_ input: GetSinkPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSinkPolicyOutput {
+    public func getSinkPolicy(_ input: GetSinkPolicyInput, logger: Logger = .current) async throws -> GetSinkPolicyOutput {
         try await self.client.execute(
             operation: "GetSinkPolicy", 
             path: "/GetSinkPolicy", 
@@ -331,7 +331,7 @@ public struct OAM: AWSService {
     @inlinable
     public func getSinkPolicy(
         sinkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSinkPolicyOutput {
         let input = GetSinkPolicyInput(
             sinkIdentifier: sinkIdentifier
@@ -342,7 +342,7 @@ public struct OAM: AWSService {
     /// Returns a list of source account links that are linked to this monitoring account sink. To use this operation, provide the sink ARN. To retrieve a list of sink ARNs, use ListSinks. To find a list of links for one source account, use ListLinks.
     @Sendable
     @inlinable
-    public func listAttachedLinks(_ input: ListAttachedLinksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachedLinksOutput {
+    public func listAttachedLinks(_ input: ListAttachedLinksInput, logger: Logger = .current) async throws -> ListAttachedLinksOutput {
         try await self.client.execute(
             operation: "ListAttachedLinks", 
             path: "/ListAttachedLinks", 
@@ -364,7 +364,7 @@ public struct OAM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sinkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttachedLinksOutput {
         let input = ListAttachedLinksInput(
             maxResults: maxResults, 
@@ -377,7 +377,7 @@ public struct OAM: AWSService {
     /// Use this operation in a source account to return a list of links to monitoring account sinks that this source account has. To find a list of links for one monitoring account sink, use ListAttachedLinks from within the monitoring account.
     @Sendable
     @inlinable
-    public func listLinks(_ input: ListLinksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLinksOutput {
+    public func listLinks(_ input: ListLinksInput, logger: Logger = .current) async throws -> ListLinksOutput {
         try await self.client.execute(
             operation: "ListLinks", 
             path: "/ListLinks", 
@@ -397,7 +397,7 @@ public struct OAM: AWSService {
     public func listLinks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLinksOutput {
         let input = ListLinksInput(
             maxResults: maxResults, 
@@ -409,7 +409,7 @@ public struct OAM: AWSService {
     /// Use this operation in a monitoring account to return the list of sinks created in that account.
     @Sendable
     @inlinable
-    public func listSinks(_ input: ListSinksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSinksOutput {
+    public func listSinks(_ input: ListSinksInput, logger: Logger = .current) async throws -> ListSinksOutput {
         try await self.client.execute(
             operation: "ListSinks", 
             path: "/ListSinks", 
@@ -429,7 +429,7 @@ public struct OAM: AWSService {
     public func listSinks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSinksOutput {
         let input = ListSinksInput(
             maxResults: maxResults, 
@@ -441,7 +441,7 @@ public struct OAM: AWSService {
     /// Displays the tags associated with a resource. Both sinks and links support tagging.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -459,7 +459,7 @@ public struct OAM: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -470,7 +470,7 @@ public struct OAM: AWSService {
     /// Creates or updates the resource policy that grants permissions to source accounts to link to the monitoring account sink. When you create a sink policy, you can grant permissions to all accounts in an organization or to individual accounts. You can also use a sink policy to limit the types of data that is shared. The six types of services with their respective resource types that you can allow or deny are:    Metrics - Specify with AWS::CloudWatch::Metric     Log groups - Specify with AWS::Logs::LogGroup     Traces - Specify with AWS::XRay::Trace     Application Insights - Applications - Specify with AWS::ApplicationInsights::Application     Internet Monitor - Specify with AWS::InternetMonitor::Monitor     Application Signals - Specify with AWS::ApplicationSignals::Service and AWS::ApplicationSignals::ServiceLevelObjective    See the examples in this section to see how to specify permitted source accounts and data types.
     @Sendable
     @inlinable
-    public func putSinkPolicy(_ input: PutSinkPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSinkPolicyOutput {
+    public func putSinkPolicy(_ input: PutSinkPolicyInput, logger: Logger = .current) async throws -> PutSinkPolicyOutput {
         try await self.client.execute(
             operation: "PutSinkPolicy", 
             path: "/PutSinkPolicy", 
@@ -490,7 +490,7 @@ public struct OAM: AWSService {
     public func putSinkPolicy(
         policy: String,
         sinkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSinkPolicyOutput {
         let input = PutSinkPolicyInput(
             policy: policy, 
@@ -502,7 +502,7 @@ public struct OAM: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified resource. Both sinks and links can be tagged.  Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with a resource that already has tags. If you specify a new tag key for the alarm, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the alarm, the new tag value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a resource.  Unlike tagging permissions in other Amazon Web Services services, to tag or untag links and sinks you must have the oam:ResourceTag permission. The iam:ResourceTag permission does not allow you to tag and untag links and sinks.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -522,7 +522,7 @@ public struct OAM: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -534,7 +534,7 @@ public struct OAM: AWSService {
     /// Removes one or more tags from the specified resource.  Unlike tagging permissions in other Amazon Web Services services, to tag or untag links and sinks you must have the oam:ResourceTag permission. The iam:TagResource permission does not allow you to tag and untag links and sinks.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -554,7 +554,7 @@ public struct OAM: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -566,7 +566,7 @@ public struct OAM: AWSService {
     /// Use this operation to change what types of data are shared from a source account to its linked monitoring account sink. You can't change the sink or change the monitoring account with this operation. When you update a link, you can optionally specify filters that specify which metric namespaces and which log groups are shared from the source account to the monitoring account. To update the list of tags associated with the sink, use TagResource.
     @Sendable
     @inlinable
-    public func updateLink(_ input: UpdateLinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLinkOutput {
+    public func updateLink(_ input: UpdateLinkInput, logger: Logger = .current) async throws -> UpdateLinkOutput {
         try await self.client.execute(
             operation: "UpdateLink", 
             path: "/UpdateLink", 
@@ -590,7 +590,7 @@ public struct OAM: AWSService {
         includeTags: Bool? = nil,
         linkConfiguration: LinkConfiguration? = nil,
         resourceTypes: [ResourceType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLinkOutput {
         let input = UpdateLinkInput(
             identifier: identifier, 
@@ -623,7 +623,7 @@ extension OAM {
     @inlinable
     public func listAttachedLinksPaginator(
         _ input: ListAttachedLinksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttachedLinksInput, ListAttachedLinksOutput> {
         return .init(
             input: input,
@@ -643,7 +643,7 @@ extension OAM {
     public func listAttachedLinksPaginator(
         maxResults: Int? = nil,
         sinkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttachedLinksInput, ListAttachedLinksOutput> {
         let input = ListAttachedLinksInput(
             maxResults: maxResults, 
@@ -660,7 +660,7 @@ extension OAM {
     @inlinable
     public func listLinksPaginator(
         _ input: ListLinksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLinksInput, ListLinksOutput> {
         return .init(
             input: input,
@@ -678,7 +678,7 @@ extension OAM {
     @inlinable
     public func listLinksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLinksInput, ListLinksOutput> {
         let input = ListLinksInput(
             maxResults: maxResults
@@ -694,7 +694,7 @@ extension OAM {
     @inlinable
     public func listSinksPaginator(
         _ input: ListSinksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSinksInput, ListSinksOutput> {
         return .init(
             input: input,
@@ -712,7 +712,7 @@ extension OAM {
     @inlinable
     public func listSinksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSinksInput, ListSinksOutput> {
         let input = ListSinksInput(
             maxResults: maxResults

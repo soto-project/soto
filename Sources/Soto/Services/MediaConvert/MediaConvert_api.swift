@@ -161,7 +161,7 @@ public struct MediaConvert: AWSService {
     /// Associates an AWS Certificate Manager (ACM) Amazon Resource Name (ARN) with AWS Elemental MediaConvert.
     @Sendable
     @inlinable
-    public func associateCertificate(_ input: AssociateCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateCertificateResponse {
+    public func associateCertificate(_ input: AssociateCertificateRequest, logger: Logger = .current) async throws -> AssociateCertificateResponse {
         try await self.client.execute(
             operation: "AssociateCertificate", 
             path: "/2017-08-29/certificates", 
@@ -179,7 +179,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func associateCertificate(
         arn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateCertificateResponse {
         let input = AssociateCertificateRequest(
             arn: arn
@@ -190,7 +190,7 @@ public struct MediaConvert: AWSService {
     /// Permanently cancel a job. Once you have canceled a job, you can't start it again.
     @Sendable
     @inlinable
-    public func cancelJob(_ input: CancelJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobResponse {
+    public func cancelJob(_ input: CancelJobRequest, logger: Logger = .current) async throws -> CancelJobResponse {
         try await self.client.execute(
             operation: "CancelJob", 
             path: "/2017-08-29/jobs/{Id}", 
@@ -208,7 +208,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func cancelJob(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobResponse {
         let input = CancelJobRequest(
             id: id
@@ -219,7 +219,7 @@ public struct MediaConvert: AWSService {
     /// Create a new transcoding job. For information about jobs and job settings, see the User Guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
     @Sendable
     @inlinable
-    public func createJob(_ input: CreateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobResponse {
+    public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResponse {
         try await self.client.execute(
             operation: "CreateJob", 
             path: "/2017-08-29/jobs", 
@@ -263,7 +263,7 @@ public struct MediaConvert: AWSService {
         statusUpdateInterval: StatusUpdateInterval? = nil,
         tags: [String: String]? = nil,
         userMetadata: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobResponse {
         let input = CreateJobRequest(
             accelerationSettings: accelerationSettings, 
@@ -287,7 +287,7 @@ public struct MediaConvert: AWSService {
     /// Create a new job template. For information about job templates see the User Guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
     @Sendable
     @inlinable
-    public func createJobTemplate(_ input: CreateJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobTemplateResponse {
+    public func createJobTemplate(_ input: CreateJobTemplateRequest, logger: Logger = .current) async throws -> CreateJobTemplateResponse {
         try await self.client.execute(
             operation: "CreateJobTemplate", 
             path: "/2017-08-29/jobTemplates", 
@@ -323,7 +323,7 @@ public struct MediaConvert: AWSService {
         settings: JobTemplateSettings? = nil,
         statusUpdateInterval: StatusUpdateInterval? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobTemplateResponse {
         let input = CreateJobTemplateRequest(
             accelerationSettings: accelerationSettings, 
@@ -343,7 +343,7 @@ public struct MediaConvert: AWSService {
     /// Create a new preset. For information about job templates see the User Guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
     @Sendable
     @inlinable
-    public func createPreset(_ input: CreatePresetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePresetResponse {
+    public func createPreset(_ input: CreatePresetRequest, logger: Logger = .current) async throws -> CreatePresetResponse {
         try await self.client.execute(
             operation: "CreatePreset", 
             path: "/2017-08-29/presets", 
@@ -369,7 +369,7 @@ public struct MediaConvert: AWSService {
         name: String? = nil,
         settings: PresetSettings? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePresetResponse {
         let input = CreatePresetRequest(
             category: category, 
@@ -384,7 +384,7 @@ public struct MediaConvert: AWSService {
     /// Create a new transcoding queue. For information about queues, see Working With Queues in the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-queues.html
     @Sendable
     @inlinable
-    public func createQueue(_ input: CreateQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueResponse {
+    public func createQueue(_ input: CreateQueueRequest, logger: Logger = .current) async throws -> CreateQueueResponse {
         try await self.client.execute(
             operation: "CreateQueue", 
             path: "/2017-08-29/queues", 
@@ -416,7 +416,7 @@ public struct MediaConvert: AWSService {
         reservationPlanSettings: ReservationPlanSettings? = nil,
         status: QueueStatus? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueueResponse {
         let input = CreateQueueRequest(
             concurrentJobs: concurrentJobs, 
@@ -434,7 +434,7 @@ public struct MediaConvert: AWSService {
     /// Create a new resource share request for MediaConvert resources with AWS Support.
     @Sendable
     @inlinable
-    public func createResourceShare(_ input: CreateResourceShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceShareResponse {
+    public func createResourceShare(_ input: CreateResourceShareRequest, logger: Logger = .current) async throws -> CreateResourceShareResponse {
         try await self.client.execute(
             operation: "CreateResourceShare", 
             path: "/2017-08-29/resourceShares", 
@@ -454,7 +454,7 @@ public struct MediaConvert: AWSService {
     public func createResourceShare(
         jobId: String? = nil,
         supportCaseId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceShareResponse {
         let input = CreateResourceShareRequest(
             jobId: jobId, 
@@ -466,7 +466,7 @@ public struct MediaConvert: AWSService {
     /// Permanently delete a job template you have created.
     @Sendable
     @inlinable
-    public func deleteJobTemplate(_ input: DeleteJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobTemplateResponse {
+    public func deleteJobTemplate(_ input: DeleteJobTemplateRequest, logger: Logger = .current) async throws -> DeleteJobTemplateResponse {
         try await self.client.execute(
             operation: "DeleteJobTemplate", 
             path: "/2017-08-29/jobTemplates/{Name}", 
@@ -484,7 +484,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func deleteJobTemplate(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobTemplateResponse {
         let input = DeleteJobTemplateRequest(
             name: name
@@ -495,7 +495,7 @@ public struct MediaConvert: AWSService {
     /// Permanently delete a policy that you created.
     @Sendable
     @inlinable
-    public func deletePolicy(logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyResponse {
+    public func deletePolicy(logger: Logger = .current) async throws -> DeletePolicyResponse {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/2017-08-29/policy", 
@@ -508,7 +508,7 @@ public struct MediaConvert: AWSService {
     /// Permanently delete a preset you have created.
     @Sendable
     @inlinable
-    public func deletePreset(_ input: DeletePresetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePresetResponse {
+    public func deletePreset(_ input: DeletePresetRequest, logger: Logger = .current) async throws -> DeletePresetResponse {
         try await self.client.execute(
             operation: "DeletePreset", 
             path: "/2017-08-29/presets/{Name}", 
@@ -526,7 +526,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func deletePreset(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePresetResponse {
         let input = DeletePresetRequest(
             name: name
@@ -537,7 +537,7 @@ public struct MediaConvert: AWSService {
     /// Permanently delete a queue you have created.
     @Sendable
     @inlinable
-    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueueResponse {
+    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = .current) async throws -> DeleteQueueResponse {
         try await self.client.execute(
             operation: "DeleteQueue", 
             path: "/2017-08-29/queues/{Name}", 
@@ -555,7 +555,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func deleteQueue(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueueResponse {
         let input = DeleteQueueRequest(
             name: name
@@ -567,7 +567,7 @@ public struct MediaConvert: AWSService {
     @available(*, deprecated, message: "DescribeEndpoints and account specific endpoints are no longer required. We recommend that you send your requests directly to the regional endpoint instead.")
     @Sendable
     @inlinable
-    public func describeEndpoints(_ input: DescribeEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointsResponse {
+    public func describeEndpoints(_ input: DescribeEndpointsRequest, logger: Logger = .current) async throws -> DescribeEndpointsResponse {
         try await self.client.execute(
             operation: "DescribeEndpoints", 
             path: "/2017-08-29/endpoints", 
@@ -590,7 +590,7 @@ public struct MediaConvert: AWSService {
         maxResults: Int? = nil,
         mode: DescribeEndpointsMode? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointsResponse {
         let input = DescribeEndpointsRequest(
             maxResults: maxResults, 
@@ -603,7 +603,7 @@ public struct MediaConvert: AWSService {
     /// Removes an association between the Amazon Resource Name (ARN) of an AWS Certificate Manager (ACM) certificate and an AWS Elemental MediaConvert resource.
     @Sendable
     @inlinable
-    public func disassociateCertificate(_ input: DisassociateCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateCertificateResponse {
+    public func disassociateCertificate(_ input: DisassociateCertificateRequest, logger: Logger = .current) async throws -> DisassociateCertificateResponse {
         try await self.client.execute(
             operation: "DisassociateCertificate", 
             path: "/2017-08-29/certificates/{Arn}", 
@@ -621,7 +621,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func disassociateCertificate(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateCertificateResponse {
         let input = DisassociateCertificateRequest(
             arn: arn
@@ -632,7 +632,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve the JSON for a specific transcoding job.
     @Sendable
     @inlinable
-    public func getJob(_ input: GetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobResponse {
+    public func getJob(_ input: GetJobRequest, logger: Logger = .current) async throws -> GetJobResponse {
         try await self.client.execute(
             operation: "GetJob", 
             path: "/2017-08-29/jobs/{Id}", 
@@ -650,7 +650,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func getJob(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobResponse {
         let input = GetJobRequest(
             id: id
@@ -661,7 +661,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve the JSON for a specific job template.
     @Sendable
     @inlinable
-    public func getJobTemplate(_ input: GetJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobTemplateResponse {
+    public func getJobTemplate(_ input: GetJobTemplateRequest, logger: Logger = .current) async throws -> GetJobTemplateResponse {
         try await self.client.execute(
             operation: "GetJobTemplate", 
             path: "/2017-08-29/jobTemplates/{Name}", 
@@ -679,7 +679,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func getJobTemplate(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobTemplateResponse {
         let input = GetJobTemplateRequest(
             name: name
@@ -690,7 +690,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve a JSON array of up to twenty of your most recent jobs matched by a jobs query.
     @Sendable
     @inlinable
-    public func getJobsQueryResults(_ input: GetJobsQueryResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobsQueryResultsResponse {
+    public func getJobsQueryResults(_ input: GetJobsQueryResultsRequest, logger: Logger = .current) async throws -> GetJobsQueryResultsResponse {
         try await self.client.execute(
             operation: "GetJobsQueryResults", 
             path: "/2017-08-29/jobsQueries/{Id}", 
@@ -708,7 +708,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func getJobsQueryResults(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobsQueryResultsResponse {
         let input = GetJobsQueryResultsRequest(
             id: id
@@ -719,7 +719,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve the JSON for your policy.
     @Sendable
     @inlinable
-    public func getPolicy(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyResponse {
+    public func getPolicy(logger: Logger = .current) async throws -> GetPolicyResponse {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/2017-08-29/policy", 
@@ -732,7 +732,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve the JSON for a specific preset.
     @Sendable
     @inlinable
-    public func getPreset(_ input: GetPresetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPresetResponse {
+    public func getPreset(_ input: GetPresetRequest, logger: Logger = .current) async throws -> GetPresetResponse {
         try await self.client.execute(
             operation: "GetPreset", 
             path: "/2017-08-29/presets/{Name}", 
@@ -750,7 +750,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func getPreset(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPresetResponse {
         let input = GetPresetRequest(
             name: name
@@ -761,7 +761,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve the JSON for a specific queue.
     @Sendable
     @inlinable
-    public func getQueue(_ input: GetQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueueResponse {
+    public func getQueue(_ input: GetQueueRequest, logger: Logger = .current) async throws -> GetQueueResponse {
         try await self.client.execute(
             operation: "GetQueue", 
             path: "/2017-08-29/queues/{Name}", 
@@ -779,7 +779,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func getQueue(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueueResponse {
         let input = GetQueueRequest(
             name: name
@@ -790,7 +790,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve a JSON array of up to twenty of your job templates. This will return the templates themselves, not just a list of them. To retrieve the next twenty templates, use the nextToken string returned with the array
     @Sendable
     @inlinable
-    public func listJobTemplates(_ input: ListJobTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobTemplatesResponse {
+    public func listJobTemplates(_ input: ListJobTemplatesRequest, logger: Logger = .current) async throws -> ListJobTemplatesResponse {
         try await self.client.execute(
             operation: "ListJobTemplates", 
             path: "/2017-08-29/jobTemplates", 
@@ -816,7 +816,7 @@ public struct MediaConvert: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         order: Order? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobTemplatesResponse {
         let input = ListJobTemplatesRequest(
             category: category, 
@@ -831,7 +831,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve a JSON array of up to twenty of your most recently created jobs. This array includes in-process, completed, and errored jobs. This will return the jobs themselves, not just a list of the jobs. To retrieve the twenty next most recent jobs, use the nextToken string returned with the array.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/2017-08-29/jobs", 
@@ -857,7 +857,7 @@ public struct MediaConvert: AWSService {
         order: Order? = nil,
         queue: String? = nil,
         status: JobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             maxResults: maxResults, 
@@ -872,7 +872,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve a JSON array of up to twenty of your presets. This will return the presets themselves, not just a list of them. To retrieve the next twenty presets, use the nextToken string returned with the array.
     @Sendable
     @inlinable
-    public func listPresets(_ input: ListPresetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPresetsResponse {
+    public func listPresets(_ input: ListPresetsRequest, logger: Logger = .current) async throws -> ListPresetsResponse {
         try await self.client.execute(
             operation: "ListPresets", 
             path: "/2017-08-29/presets", 
@@ -898,7 +898,7 @@ public struct MediaConvert: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         order: Order? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPresetsResponse {
         let input = ListPresetsRequest(
             category: category, 
@@ -913,7 +913,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve a JSON array of up to twenty of your queues. This will return the queues themselves, not just a list of them. To retrieve the next twenty queues, use the nextToken string returned with the array.
     @Sendable
     @inlinable
-    public func listQueues(_ input: ListQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueuesResponse {
+    public func listQueues(_ input: ListQueuesRequest, logger: Logger = .current) async throws -> ListQueuesResponse {
         try await self.client.execute(
             operation: "ListQueues", 
             path: "/2017-08-29/queues", 
@@ -937,7 +937,7 @@ public struct MediaConvert: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         order: Order? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueuesResponse {
         let input = ListQueuesRequest(
             listBy: listBy, 
@@ -951,7 +951,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve the tags for a MediaConvert resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/2017-08-29/tags/{Arn}", 
@@ -969,7 +969,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -980,7 +980,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve a JSON array of all available Job engine versions and the date they expire.
     @Sendable
     @inlinable
-    public func listVersions(_ input: ListVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVersionsResponse {
+    public func listVersions(_ input: ListVersionsRequest, logger: Logger = .current) async throws -> ListVersionsResponse {
         try await self.client.execute(
             operation: "ListVersions", 
             path: "/2017-08-29/versions", 
@@ -1000,7 +1000,7 @@ public struct MediaConvert: AWSService {
     public func listVersions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVersionsResponse {
         let input = ListVersionsRequest(
             maxResults: maxResults, 
@@ -1012,7 +1012,7 @@ public struct MediaConvert: AWSService {
     /// Use Probe to obtain detailed information about your input media files. Probe returns a JSON that includes container, codec, frame rate, resolution, track count, audio layout, captions, and more. You can use this information to learn more about your media files, or to help make decisions while automating your transcoding workflow. Probe supports the following input container formats: MP4, QuickTime (MOV), 3GP, 3G2, Matroska (MKV), WebM, MXF, MPEG-TS, MPEG-PS, AVI, WAV, MP3, FLAC, Ogg, and ASF (Windows Media / WMA). The fields that Probe returns vary by container and codec. A field isn't returned when the source doesn't contain it, or when it isn't available for that container and codec.
     @Sendable
     @inlinable
-    public func probe(_ input: ProbeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProbeResponse {
+    public func probe(_ input: ProbeRequest, logger: Logger = .current) async throws -> ProbeResponse {
         try await self.client.execute(
             operation: "Probe", 
             path: "/2017-08-29/probe", 
@@ -1030,7 +1030,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func probe(
         inputFiles: [ProbeInputFile]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProbeResponse {
         let input = ProbeRequest(
             inputFiles: inputFiles
@@ -1041,7 +1041,7 @@ public struct MediaConvert: AWSService {
     /// Create or change your policy. For more information about policies, see the user guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
     @Sendable
     @inlinable
-    public func putPolicy(_ input: PutPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPolicyResponse {
+    public func putPolicy(_ input: PutPolicyRequest, logger: Logger = .current) async throws -> PutPolicyResponse {
         try await self.client.execute(
             operation: "PutPolicy", 
             path: "/2017-08-29/policy", 
@@ -1059,7 +1059,7 @@ public struct MediaConvert: AWSService {
     @inlinable
     public func putPolicy(
         policy: Policy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPolicyResponse {
         let input = PutPolicyRequest(
             policy: policy
@@ -1070,7 +1070,7 @@ public struct MediaConvert: AWSService {
     /// Retrieve a JSON array that includes job details for up to twenty of your most recent jobs. Optionally filter results further according to input file, queue, or status. To retrieve the twenty next most recent jobs, use the nextToken string returned with the array.
     @Sendable
     @inlinable
-    public func searchJobs(_ input: SearchJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchJobsResponse {
+    public func searchJobs(_ input: SearchJobsRequest, logger: Logger = .current) async throws -> SearchJobsResponse {
         try await self.client.execute(
             operation: "SearchJobs", 
             path: "/2017-08-29/search", 
@@ -1098,7 +1098,7 @@ public struct MediaConvert: AWSService {
         order: Order? = nil,
         queue: String? = nil,
         status: JobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchJobsResponse {
         let input = SearchJobsRequest(
             inputFile: inputFile, 
@@ -1114,7 +1114,7 @@ public struct MediaConvert: AWSService {
     /// Start an asynchronous jobs query using the provided filters. To receive the list of jobs that match your query, call the GetJobsQueryResults API using the query ID returned by this API.
     @Sendable
     @inlinable
-    public func startJobsQuery(_ input: StartJobsQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartJobsQueryResponse {
+    public func startJobsQuery(_ input: StartJobsQueryRequest, logger: Logger = .current) async throws -> StartJobsQueryResponse {
         try await self.client.execute(
             operation: "StartJobsQuery", 
             path: "/2017-08-29/jobsQueries", 
@@ -1138,7 +1138,7 @@ public struct MediaConvert: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         order: Order? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartJobsQueryResponse {
         let input = StartJobsQueryRequest(
             filterList: filterList, 
@@ -1152,7 +1152,7 @@ public struct MediaConvert: AWSService {
     /// Add tags to a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/2017-08-29/tags", 
@@ -1172,7 +1172,7 @@ public struct MediaConvert: AWSService {
     public func tagResource(
         arn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             arn: arn, 
@@ -1184,7 +1184,7 @@ public struct MediaConvert: AWSService {
     /// Remove tags from a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/2017-08-29/tags/{Arn}", 
@@ -1204,7 +1204,7 @@ public struct MediaConvert: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -1216,7 +1216,7 @@ public struct MediaConvert: AWSService {
     /// Modify one of your existing job templates.
     @Sendable
     @inlinable
-    public func updateJobTemplate(_ input: UpdateJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJobTemplateResponse {
+    public func updateJobTemplate(_ input: UpdateJobTemplateRequest, logger: Logger = .current) async throws -> UpdateJobTemplateResponse {
         try await self.client.execute(
             operation: "UpdateJobTemplate", 
             path: "/2017-08-29/jobTemplates/{Name}", 
@@ -1250,7 +1250,7 @@ public struct MediaConvert: AWSService {
         queue: String? = nil,
         settings: JobTemplateSettings? = nil,
         statusUpdateInterval: StatusUpdateInterval? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJobTemplateResponse {
         let input = UpdateJobTemplateRequest(
             accelerationSettings: accelerationSettings, 
@@ -1269,7 +1269,7 @@ public struct MediaConvert: AWSService {
     /// Modify one of your existing presets.
     @Sendable
     @inlinable
-    public func updatePreset(_ input: UpdatePresetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePresetResponse {
+    public func updatePreset(_ input: UpdatePresetRequest, logger: Logger = .current) async throws -> UpdatePresetResponse {
         try await self.client.execute(
             operation: "UpdatePreset", 
             path: "/2017-08-29/presets/{Name}", 
@@ -1293,7 +1293,7 @@ public struct MediaConvert: AWSService {
         description: String? = nil,
         name: String,
         settings: PresetSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePresetResponse {
         let input = UpdatePresetRequest(
             category: category, 
@@ -1307,7 +1307,7 @@ public struct MediaConvert: AWSService {
     /// Modify one of your existing queues.
     @Sendable
     @inlinable
-    public func updateQueue(_ input: UpdateQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueueResponse {
+    public func updateQueue(_ input: UpdateQueueRequest, logger: Logger = .current) async throws -> UpdateQueueResponse {
         try await self.client.execute(
             operation: "UpdateQueue", 
             path: "/2017-08-29/queues/{Name}", 
@@ -1335,7 +1335,7 @@ public struct MediaConvert: AWSService {
         name: String,
         reservationPlanSettings: ReservationPlanSettings? = nil,
         status: QueueStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQueueResponse {
         let input = UpdateQueueRequest(
             concurrentJobs: concurrentJobs, 
@@ -1371,7 +1371,7 @@ extension MediaConvert {
     @inlinable
     public func describeEndpointsPaginator(
         _ input: DescribeEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEndpointsRequest, DescribeEndpointsResponse> {
         return .init(
             input: input,
@@ -1392,7 +1392,7 @@ extension MediaConvert {
     public func describeEndpointsPaginator(
         maxResults: Int? = nil,
         mode: DescribeEndpointsMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEndpointsRequest, DescribeEndpointsResponse> {
         let input = DescribeEndpointsRequest(
             maxResults: maxResults, 
@@ -1409,7 +1409,7 @@ extension MediaConvert {
     @inlinable
     public func listJobTemplatesPaginator(
         _ input: ListJobTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobTemplatesRequest, ListJobTemplatesResponse> {
         return .init(
             input: input,
@@ -1433,7 +1433,7 @@ extension MediaConvert {
         listBy: JobTemplateListBy? = nil,
         maxResults: Int? = nil,
         order: Order? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobTemplatesRequest, ListJobTemplatesResponse> {
         let input = ListJobTemplatesRequest(
             category: category, 
@@ -1452,7 +1452,7 @@ extension MediaConvert {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -1476,7 +1476,7 @@ extension MediaConvert {
         order: Order? = nil,
         queue: String? = nil,
         status: JobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             maxResults: maxResults, 
@@ -1495,7 +1495,7 @@ extension MediaConvert {
     @inlinable
     public func listPresetsPaginator(
         _ input: ListPresetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPresetsRequest, ListPresetsResponse> {
         return .init(
             input: input,
@@ -1519,7 +1519,7 @@ extension MediaConvert {
         listBy: PresetListBy? = nil,
         maxResults: Int? = nil,
         order: Order? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPresetsRequest, ListPresetsResponse> {
         let input = ListPresetsRequest(
             category: category, 
@@ -1538,7 +1538,7 @@ extension MediaConvert {
     @inlinable
     public func listQueuesPaginator(
         _ input: ListQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResponse> {
         return .init(
             input: input,
@@ -1560,7 +1560,7 @@ extension MediaConvert {
         listBy: QueueListBy? = nil,
         maxResults: Int? = nil,
         order: Order? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResponse> {
         let input = ListQueuesRequest(
             listBy: listBy, 
@@ -1578,7 +1578,7 @@ extension MediaConvert {
     @inlinable
     public func listVersionsPaginator(
         _ input: ListVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVersionsRequest, ListVersionsResponse> {
         return .init(
             input: input,
@@ -1596,7 +1596,7 @@ extension MediaConvert {
     @inlinable
     public func listVersionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVersionsRequest, ListVersionsResponse> {
         let input = ListVersionsRequest(
             maxResults: maxResults
@@ -1612,7 +1612,7 @@ extension MediaConvert {
     @inlinable
     public func searchJobsPaginator(
         _ input: SearchJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchJobsRequest, SearchJobsResponse> {
         return .init(
             input: input,
@@ -1638,7 +1638,7 @@ extension MediaConvert {
         order: Order? = nil,
         queue: String? = nil,
         status: JobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchJobsRequest, SearchJobsResponse> {
         let input = SearchJobsRequest(
             inputFile: inputFile, 

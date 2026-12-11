@@ -145,7 +145,7 @@ public struct Organizations: AWSService {
     /// Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.  Only the management account can accept the following handshakes:   Enable all features final confirmation (APPROVE_ALL_FEATURES)   Billing transfer (TRANSFER_RESPONSIBILITY)   For more information, see Enabling all features and Responding to a billing transfer invitation in the Organizations User Guide.  Only a member account can accept the following handshakes:   Invitation to join (INVITE)   Approve all features request (ENABLE_ALL_FEATURES)   For more information, see Responding to invitations and Enabling all features in the Organizations User Guide. When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an AccountJoinedOrganization event is logged with joinedMethod:INVITED and joinedTime fields. If the account departed one organization and joined another, both an AccountDepartedOrganization event with departureMethod:LEFT and departureTime and an AccountJoinedOrganization event with joinedMethod:INVITED and joinedTime are logged in their respective management accounts. When a billing transfer (TRANSFER_RESPONSIBILITY) handshake is accepted, Organizations publishes a ResponsibilityTransferAccepted service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see Example log entries: AcceptResponsibilityTransfer in the Organizations User Guide.
     @Sendable
     @inlinable
-    public func acceptHandshake(_ input: AcceptHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptHandshakeResponse {
+    public func acceptHandshake(_ input: AcceptHandshakeRequest, logger: Logger = .current) async throws -> AcceptHandshakeResponse {
         try await self.client.execute(
             operation: "AcceptHandshake", 
             path: "/", 
@@ -163,7 +163,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func acceptHandshake(
         handshakeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptHandshakeResponse {
         let input = AcceptHandshakeRequest(
             handshakeId: handshakeId
@@ -174,7 +174,7 @@ public struct Organizations: AWSService {
     /// Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the Organizations User Guide for information about each policy type:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY    You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func attachPolicy(_ input: AttachPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func attachPolicy(_ input: AttachPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AttachPolicy", 
             path: "/", 
@@ -194,7 +194,7 @@ public struct Organizations: AWSService {
     public func attachPolicy(
         policyId: String,
         targetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AttachPolicyRequest(
             policyId: policyId, 
@@ -206,7 +206,7 @@ public struct Organizations: AWSService {
     /// Cancels a Handshake. Only the account that sent a handshake can call this operation. The recipient of the handshake can't cancel it, but can use DeclineHandshake to decline. After a handshake is canceled, the recipient can no longer respond to the handshake. You can view canceled handshakes in API responses for 30 days before they are deleted.
     @Sendable
     @inlinable
-    public func cancelHandshake(_ input: CancelHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelHandshakeResponse {
+    public func cancelHandshake(_ input: CancelHandshakeRequest, logger: Logger = .current) async throws -> CancelHandshakeResponse {
         try await self.client.execute(
             operation: "CancelHandshake", 
             path: "/", 
@@ -224,7 +224,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func cancelHandshake(
         handshakeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelHandshakeResponse {
         let input = CancelHandshakeRequest(
             handshakeId: handshakeId
@@ -235,7 +235,7 @@ public struct Organizations: AWSService {
     /// Closes an Amazon Web Services member account within an organization. You can close an account when all features are enabled . You can't close the management account with this API. This is an asynchronous request that Amazon Web Services performs in the background. Because CloseAccount operates asynchronously, it can return a successful completion message even though account closure might still be in progress. You need to wait a few minutes before the account is fully closed. To check the status of the request, do one of the following:   Use the AccountId that you sent in the CloseAccount request to provide as a parameter to the DescribeAccount operation.  While the close account request is in progress, Account status will indicate PENDING_CLOSURE. When the close account request completes, the status will change to SUSPENDED.    Check the CloudTrail log for the CloseAccountResult event that gets published after the account closes successfully. For information on using CloudTrail with Organizations, see Logging and monitoring in Organizations in the Organizations User Guide.      Resources remaining within the account after closing will be automatically deleted after 90 days. During this 90-day period, the resources won't be available unless you contact Amazon Web Services Support to reopen the account. After 90 days, you can't reopen an account.  You might still receive a bill after account closure.    Within a rolling 30 day period you can close the higher of either 250 or 20% of the member accounts in your organization,  up to a maximum of 1,000. This quota is not bound by a calendar month, but starts when you close an account. After you reach this limit, you can't close additional accounts. For more information, see Closing a member account in your organization and Quotas for Organizations in the Organizations User Guide.    To reinstate a closed account, contact Amazon Web Services Support within the 90-day grace period while the account is in SUSPENDED status.    If the Amazon Web Services account you attempt to close is linked to an Amazon Web Services GovCloud (US) account, the CloseAccount request will close both accounts. To learn important pre-closure details, see  Closing an Amazon Web Services GovCloud (US) account in the  Amazon Web Services GovCloud User Guide.    After the permanent termination of the account after the 90-day waiting period, Organizations logs a membership event in CloudTrail. The event is an AccountDepartedOrganization event with departureMethod:CLEANED and departureTime. This event is available only in the management account's event history.
     @Sendable
     @inlinable
-    public func closeAccount(_ input: CloseAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func closeAccount(_ input: CloseAccountRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CloseAccount", 
             path: "/", 
@@ -253,7 +253,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func closeAccount(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CloseAccountRequest(
             accountId: accountId
@@ -264,7 +264,7 @@ public struct Organizations: AWSService {
     /// Creates an Amazon Web Services account that is automatically a member of the organization whose credentials made the request. This is an asynchronous request that Amazon Web Services performs in the background. Because CreateAccount operates asynchronously, it can return a successful completion message even though account initialization might still be in progress. You might need to wait a few minutes before you can successfully access the account. To check the status of the request, do one of the following:   Use the Id value of the CreateAccountStatus response element from this operation to provide as a parameter to the DescribeCreateAccountStatus operation.   Check the CloudTrail log for the CreateAccountResult event. For information on using CloudTrail with Organizations, see Logging and monitoring in Organizations in the Organizations User Guide.   Additionally, the AccountJoinedOrganization event is logged in CloudTrail and is available only in the management account's event history. This event includes joinedMethod:Created and joinedTime fields to provide context on how and when the account joined the organization. The user who calls the API to create an account must have the organizations:CreateAccount permission. If you enabled all features in the organization, Organizations creates the required service-linked role named AWSServiceRoleForOrganizations. For more information, see Organizations and service-linked roles in the Organizations User Guide. If the request includes tags, then the requester must have the organizations:TagResource permission. Organizations preconfigures the new member account with a role (named OrganizationAccountAccessRole by default) that grants users in the management account administrator permissions in the new member account. Principals in the management account can assume the role. Organizations clones the company name and address information for the new account from the organization's management account. You can only call this operation from the management account. For more information about creating accounts, see Creating a member account in your organization in the Organizations User Guide.    When you create an account in an organization using the Organizations console, API, or CLI commands, the information required for the account to operate as a standalone account, such as a payment method is not automatically collected. If you must remove an account from your organization later, you can do so only after you provide the missing information. For more information, see Considerations before removing an account from an organization in the Organizations User Guide.   If you get an exception that indicates that you exceeded your account limits for the organization, contact Amazon Web Services Support.   If you get an exception that indicates that the operation failed because your organization is still initializing, wait one hour and then try again. If the error persists, contact Amazon Web Services Support.   It isn't recommended to use CreateAccount to create multiple temporary accounts, and using the CreateAccount API to close accounts is subject to a 30-day usage quota. For information on the requirements and process for closing an account, see Closing a member account in your organization in the Organizations User Guide.     When you create a member account with this operation, you can choose whether to create the account with the IAM User and Role Access to Billing Information switch enabled. If you enable it, IAM users and roles that have appropriate permissions can view billing information for the account. If you disable it, only the account root user can access billing information. For information about how to disable this switch for an account, see Granting access to your billing information and tools.
     @Sendable
     @inlinable
-    public func createAccount(_ input: CreateAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccountResponse {
+    public func createAccount(_ input: CreateAccountRequest, logger: Logger = .current) async throws -> CreateAccountResponse {
         try await self.client.execute(
             operation: "CreateAccount", 
             path: "/", 
@@ -290,7 +290,7 @@ public struct Organizations: AWSService {
         iamUserAccessToBilling: IAMUserAccessToBilling? = nil,
         roleName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccountResponse {
         let input = CreateAccountRequest(
             accountName: accountName, 
@@ -305,7 +305,7 @@ public struct Organizations: AWSService {
     /// This action is available if all of the following are true:   You're authorized to create accounts in the Amazon Web Services GovCloud (US) Region. For more information on the Amazon Web Services GovCloud (US) Region, see the  Amazon Web Services GovCloud User Guide.    You already have an account in the Amazon Web Services GovCloud (US) Region that is paired with a management account of an organization in the commercial Region.   You call this action from the management account of your organization in the commercial Region.   You have the organizations:CreateGovCloudAccount permission.    Organizations automatically creates the required service-linked role named AWSServiceRoleForOrganizations. For more information, see Organizations and service-linked roles in the Organizations User Guide. Amazon Web Services automatically enables CloudTrail for Amazon Web Services GovCloud (US) accounts, but you should also do the following:   Verify that CloudTrail is enabled to store logs.   Create an Amazon S3 bucket for CloudTrail log storage. For more information, see Verifying CloudTrail Is Enabled in the Amazon Web Services GovCloud User Guide.    If the request includes tags, then the requester must have the organizations:TagResource permission. The tags are attached to the commercial account associated with the GovCloud account, rather than the GovCloud account itself. To add tags to the GovCloud account, call the TagResource operation in the GovCloud Region after the new GovCloud account exists. You call this action from the management account of your organization in the commercial Region to create a standalone Amazon Web Services account in the Amazon Web Services GovCloud (US) Region. After the account is created, the management account of an organization in the Amazon Web Services GovCloud (US) Region can invite it to that organization. For more information on inviting standalone accounts in the Amazon Web Services GovCloud (US) to join an organization, see Organizations in the Amazon Web Services GovCloud User Guide. Calling CreateGovCloudAccount is an asynchronous request that Amazon Web Services performs in the background. Because CreateGovCloudAccount operates asynchronously, it can return a successful completion message even though account initialization might still be in progress. You might need to wait a few minutes before you can successfully access the account. To check the status of the request, do one of the following:   Use the Id response element from this operation to provide as a parameter to the DescribeCreateAccountStatus operation.   Check the CloudTrail log for the CreateAccountResult event. For information on using CloudTrail with Organizations, see Logging and monitoring in Organizations in the Organizations User Guide.   Additionally, the AccountJoinedOrganization event is logged in CloudTrail and is available only in the management account's event history only for the linked commercial account. This event includes joinedMethod:Created and joinedTime fields to provide context on how and when the account joined the organization.  When you call the CreateGovCloudAccount action, you create two accounts: a standalone account in the Amazon Web Services GovCloud (US) Region and an associated account in the commercial Region for billing and support purposes. The account in the commercial Region is automatically a member of the organization whose credentials made the request. Both accounts are associated with the same email address. A role is created in the new account in the commercial Region that allows the management account in the organization in the commercial Region to assume it. An Amazon Web Services GovCloud (US) account is then created and associated with the commercial account that you just created. A role is also created in the new Amazon Web Services GovCloud (US) account that can be assumed by the Amazon Web Services GovCloud (US) account that is associated with the management account of the commercial organization. For more information and to view a diagram that explains how account access works, see Organizations in the Amazon Web Services GovCloud User Guide. For more information about creating accounts, see Creating a member account in your organization in the Organizations User Guide.    When you create an account in an organization using the Organizations console, API, or CLI commands, the information required for the account to operate as a standalone account is not automatically collected. This includes a payment method and signing the end user license agreement (EULA). If you must remove an account from your organization later, you can do so only after you provide the missing information. For more information, see Considerations before removing an account from an organization in the Organizations User Guide.   If you get an exception that indicates that you exceeded your account limits for the organization, contact Amazon Web Services Support.   If you get an exception that indicates that the operation failed because your organization is still initializing, wait one hour and then try again. If the error persists, contact Amazon Web Services Support.   Using CreateGovCloudAccount to create multiple temporary accounts isn't recommended. You can only close an account from the Amazon Web Services Billing and Cost Management console, and you must be signed in as the root user. For information on the requirements and process for closing an account, see Closing a member account in your organization in the Organizations User Guide.     When you create a member account with this operation, you can choose whether to create the account with the IAM User and Role Access to Billing Information switch enabled. If you enable it, IAM users and roles that have appropriate permissions can view billing information for the account. If you disable it, only the account root user can access billing information. For information about how to disable this switch for an account, see Granting access to your billing information and tools.
     @Sendable
     @inlinable
-    public func createGovCloudAccount(_ input: CreateGovCloudAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGovCloudAccountResponse {
+    public func createGovCloudAccount(_ input: CreateGovCloudAccountRequest, logger: Logger = .current) async throws -> CreateGovCloudAccountResponse {
         try await self.client.execute(
             operation: "CreateGovCloudAccount", 
             path: "/", 
@@ -331,7 +331,7 @@ public struct Organizations: AWSService {
         iamUserAccessToBilling: IAMUserAccessToBilling? = nil,
         roleName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGovCloudAccountResponse {
         let input = CreateGovCloudAccountRequest(
             accountName: accountName, 
@@ -346,7 +346,7 @@ public struct Organizations: AWSService {
     /// Creates an Amazon Web Services organization. The account whose user is calling the CreateOrganization operation automatically becomes the management account of the new organization. This operation must be called using credentials from the account that is to become the new organization's management account. The principal must also have the relevant IAM permissions. By default (or if you set the FeatureSet parameter to ALL), the new organization is created with all features enabled and service control policies automatically enabled in the root. If you instead choose to create the organization supporting only the consolidated billing features by setting the FeatureSet parameter to CONSOLIDATED_BILLING, no policy types are enabled by default and you can't use organization policies. The AccountJoinedOrganization event is logged in CloudTrail and is available only in the management account's event history. This event includes joinedMethod:INVITED and joinedTime fields to provide context on how and when the account joined the organization.
     @Sendable
     @inlinable
-    public func createOrganization(_ input: CreateOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOrganizationResponse {
+    public func createOrganization(_ input: CreateOrganizationRequest, logger: Logger = .current) async throws -> CreateOrganizationResponse {
         try await self.client.execute(
             operation: "CreateOrganization", 
             path: "/", 
@@ -364,7 +364,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func createOrganization(
         featureSet: OrganizationFeatureSet? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOrganizationResponse {
         let input = CreateOrganizationRequest(
             featureSet: featureSet
@@ -375,7 +375,7 @@ public struct Organizations: AWSService {
     /// Creates an organizational unit (OU) within a root or parent OU. An OU is a container for accounts that enables you to organize your accounts to apply policies according to your business requirements. The number of levels deep that you can nest OUs is dependent upon the policy types enabled for that root. For service control policies, the limit is five. For more information about OUs, see Managing organizational units (OUs) in the Organizations User Guide. If the request includes tags, then the requester must have the organizations:TagResource permission. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func createOrganizationalUnit(_ input: CreateOrganizationalUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOrganizationalUnitResponse {
+    public func createOrganizationalUnit(_ input: CreateOrganizationalUnitRequest, logger: Logger = .current) async throws -> CreateOrganizationalUnitResponse {
         try await self.client.execute(
             operation: "CreateOrganizationalUnit", 
             path: "/", 
@@ -397,7 +397,7 @@ public struct Organizations: AWSService {
         name: String,
         parentId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOrganizationalUnitResponse {
         let input = CreateOrganizationalUnitRequest(
             name: name, 
@@ -410,7 +410,7 @@ public struct Organizations: AWSService {
     /// Creates a policy of a specified type that you can attach to a root, an organizational unit (OU), or an individual Amazon Web Services account. For more information about policies and their use, see Managing Organizations policies. If the request includes tags, then the requester must have the organizations:TagResource permission. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func createPolicy(_ input: CreatePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyResponse {
+    public func createPolicy(_ input: CreatePolicyRequest, logger: Logger = .current) async throws -> CreatePolicyResponse {
         try await self.client.execute(
             operation: "CreatePolicy", 
             path: "/", 
@@ -436,7 +436,7 @@ public struct Organizations: AWSService {
         name: String,
         tags: [Tag]? = nil,
         type: PolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyResponse {
         let input = CreatePolicyRequest(
             content: content, 
@@ -451,7 +451,7 @@ public struct Organizations: AWSService {
     /// Declines a Handshake. Only the account that receives a handshake can call this operation. The sender of the handshake can use CancelHandshake to cancel if the handshake hasn't yet been responded to. You can view canceled handshakes in API responses for 30 days before they are deleted.
     @Sendable
     @inlinable
-    public func declineHandshake(_ input: DeclineHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeclineHandshakeResponse {
+    public func declineHandshake(_ input: DeclineHandshakeRequest, logger: Logger = .current) async throws -> DeclineHandshakeResponse {
         try await self.client.execute(
             operation: "DeclineHandshake", 
             path: "/", 
@@ -469,7 +469,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func declineHandshake(
         handshakeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeclineHandshakeResponse {
         let input = DeclineHandshakeRequest(
             handshakeId: handshakeId
@@ -480,7 +480,7 @@ public struct Organizations: AWSService {
     /// Deletes the organization. You can delete an organization only by using credentials from the management account. The organization must be empty of member accounts. When an organization is deleted, Organizations logs a membership event in CloudTrail. The event is an AccountDepartedOrganization event with departureMethod:LEFT and departureTime. This event is available only in the management account's event history.
     @Sendable
     @inlinable
-    public func deleteOrganization(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOrganization(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOrganization", 
             path: "/", 
@@ -493,7 +493,7 @@ public struct Organizations: AWSService {
     /// Deletes an organizational unit (OU) from a root or another OU. You must first remove all accounts and child OUs from the OU that you want to delete. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func deleteOrganizationalUnit(_ input: DeleteOrganizationalUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOrganizationalUnit(_ input: DeleteOrganizationalUnitRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOrganizationalUnit", 
             path: "/", 
@@ -511,7 +511,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func deleteOrganizationalUnit(
         organizationalUnitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteOrganizationalUnitRequest(
             organizationalUnitId: organizationalUnitId
@@ -522,7 +522,7 @@ public struct Organizations: AWSService {
     /// Deletes the specified policy from your organization. Before you perform this operation, you must first detach the policy from all organizational units (OUs), roots, and accounts. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/", 
@@ -540,7 +540,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func deletePolicy(
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePolicyRequest(
             policyId: policyId
@@ -551,7 +551,7 @@ public struct Organizations: AWSService {
     /// Deletes the resource policy from your organization. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourcePolicy(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -564,7 +564,7 @@ public struct Organizations: AWSService {
     /// Removes the specified member Amazon Web Services account as a delegated administrator for the specified Amazon Web Services service.  Deregistering a delegated administrator can have unintended impacts on the functionality of the enabled Amazon Web Services service. See the documentation for the enabled service before you deregister a delegated administrator so that you understand any potential impacts.  You can run this action only for Amazon Web Services services that support this feature. For a current list of services that support it, see the column Supports  Delegated Administrator in the table at Amazon Web Services Services that you can use with  Organizations in the Organizations User Guide.  You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func deregisterDelegatedAdministrator(_ input: DeregisterDelegatedAdministratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deregisterDelegatedAdministrator(_ input: DeregisterDelegatedAdministratorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeregisterDelegatedAdministrator", 
             path: "/", 
@@ -584,7 +584,7 @@ public struct Organizations: AWSService {
     public func deregisterDelegatedAdministrator(
         accountId: String,
         servicePrincipal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeregisterDelegatedAdministratorRequest(
             accountId: accountId, 
@@ -596,7 +596,7 @@ public struct Organizations: AWSService {
     /// Retrieves Organizations-related information about the specified account. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func describeAccount(_ input: DescribeAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountResponse {
+    public func describeAccount(_ input: DescribeAccountRequest, logger: Logger = .current) async throws -> DescribeAccountResponse {
         try await self.client.execute(
             operation: "DescribeAccount", 
             path: "/", 
@@ -614,7 +614,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func describeAccount(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountResponse {
         let input = DescribeAccountRequest(
             accountId: accountId
@@ -625,7 +625,7 @@ public struct Organizations: AWSService {
     /// Retrieves the current status of an asynchronous request to create an account. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func describeCreateAccountStatus(_ input: DescribeCreateAccountStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCreateAccountStatusResponse {
+    public func describeCreateAccountStatus(_ input: DescribeCreateAccountStatusRequest, logger: Logger = .current) async throws -> DescribeCreateAccountStatusResponse {
         try await self.client.execute(
             operation: "DescribeCreateAccountStatus", 
             path: "/", 
@@ -643,7 +643,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func describeCreateAccountStatus(
         createAccountRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCreateAccountStatusResponse {
         let input = DescribeCreateAccountStatusRequest(
             createAccountRequestId: createAccountRequestId
@@ -654,7 +654,7 @@ public struct Organizations: AWSService {
     /// Returns the contents of the effective policy for specified policy type and account. The effective policy is the aggregation of any policies of the specified type that the account inherits, plus any policy of that type that is directly attached to the account. This operation applies only to management policies. It does not apply to authorization policies: service control policies (SCPs) and resource control policies (RCPs). For more information about policy inheritance, see Understanding management policy inheritance in the Organizations User Guide. You can call this operation from any account in a organization.
     @Sendable
     @inlinable
-    public func describeEffectivePolicy(_ input: DescribeEffectivePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEffectivePolicyResponse {
+    public func describeEffectivePolicy(_ input: DescribeEffectivePolicyRequest, logger: Logger = .current) async throws -> DescribeEffectivePolicyResponse {
         try await self.client.execute(
             operation: "DescribeEffectivePolicy", 
             path: "/", 
@@ -674,7 +674,7 @@ public struct Organizations: AWSService {
     public func describeEffectivePolicy(
         policyType: EffectivePolicyType,
         targetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEffectivePolicyResponse {
         let input = DescribeEffectivePolicyRequest(
             policyType: policyType, 
@@ -686,7 +686,7 @@ public struct Organizations: AWSService {
     /// Returns details for a handshake. A handshake is the secure exchange of information between two Amazon Web Services accounts: a sender and a recipient. You can view ACCEPTED, DECLINED, or CANCELED handshakes in API Responses for 30 days before they are deleted. You can call this operation from any account in a organization.
     @Sendable
     @inlinable
-    public func describeHandshake(_ input: DescribeHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHandshakeResponse {
+    public func describeHandshake(_ input: DescribeHandshakeRequest, logger: Logger = .current) async throws -> DescribeHandshakeResponse {
         try await self.client.execute(
             operation: "DescribeHandshake", 
             path: "/", 
@@ -704,7 +704,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func describeHandshake(
         handshakeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHandshakeResponse {
         let input = DescribeHandshakeRequest(
             handshakeId: handshakeId
@@ -715,7 +715,7 @@ public struct Organizations: AWSService {
     /// Retrieves information about the organization that the user's account belongs to. You can call this operation from any account in a organization.  Even if a policy type is shown as available in the organization, you can disable it separately at the root level with DisablePolicyType. Use ListRoots to see the status of policy types for a specified root.
     @Sendable
     @inlinable
-    public func describeOrganization(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationResponse {
+    public func describeOrganization(logger: Logger = .current) async throws -> DescribeOrganizationResponse {
         try await self.client.execute(
             operation: "DescribeOrganization", 
             path: "/", 
@@ -728,7 +728,7 @@ public struct Organizations: AWSService {
     /// Retrieves information about an organizational unit (OU). You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func describeOrganizationalUnit(_ input: DescribeOrganizationalUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationalUnitResponse {
+    public func describeOrganizationalUnit(_ input: DescribeOrganizationalUnitRequest, logger: Logger = .current) async throws -> DescribeOrganizationalUnitResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationalUnit", 
             path: "/", 
@@ -746,7 +746,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func describeOrganizationalUnit(
         organizationalUnitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationalUnitResponse {
         let input = DescribeOrganizationalUnitRequest(
             organizationalUnitId: organizationalUnitId
@@ -757,7 +757,7 @@ public struct Organizations: AWSService {
     /// Retrieves information about a policy. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func describePolicy(_ input: DescribePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePolicyResponse {
+    public func describePolicy(_ input: DescribePolicyRequest, logger: Logger = .current) async throws -> DescribePolicyResponse {
         try await self.client.execute(
             operation: "DescribePolicy", 
             path: "/", 
@@ -775,7 +775,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func describePolicy(
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePolicyResponse {
         let input = DescribePolicyRequest(
             policyId: policyId
@@ -786,7 +786,7 @@ public struct Organizations: AWSService {
     /// Retrieves information about a resource policy. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func describeResourcePolicy(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePolicyResponse {
+    public func describeResourcePolicy(logger: Logger = .current) async throws -> DescribeResourcePolicyResponse {
         try await self.client.execute(
             operation: "DescribeResourcePolicy", 
             path: "/", 
@@ -799,7 +799,7 @@ public struct Organizations: AWSService {
     /// Returns details for a transfer. A transfer is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization.
     @Sendable
     @inlinable
-    public func describeResponsibilityTransfer(_ input: DescribeResponsibilityTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResponsibilityTransferResponse {
+    public func describeResponsibilityTransfer(_ input: DescribeResponsibilityTransferRequest, logger: Logger = .current) async throws -> DescribeResponsibilityTransferResponse {
         try await self.client.execute(
             operation: "DescribeResponsibilityTransfer", 
             path: "/", 
@@ -817,7 +817,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func describeResponsibilityTransfer(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResponsibilityTransferResponse {
         let input = DescribeResponsibilityTransferRequest(
             id: id
@@ -828,7 +828,7 @@ public struct Organizations: AWSService {
     /// Detaches a policy from a target root, organizational unit (OU), or account.  If the policy being detached is a service control policy (SCP), the changes to permissions for Identity and Access Management (IAM) users and roles in affected accounts are immediate.  Every root, OU, and account must have at least one SCP attached. If you want to replace the default FullAWSAccess policy with an SCP that limits the permissions that can be delegated, you must attach the replacement SCP before you can remove the default SCP. This is the authorization strategy of an "allow list". If you instead attach a second SCP and leave the FullAWSAccess SCP still attached, and specify "Effect": "Deny" in the second SCP to override the "Effect": "Allow" in the FullAWSAccess policy (or any other attached SCP), you're using the authorization strategy of a "deny list". You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func detachPolicy(_ input: DetachPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func detachPolicy(_ input: DetachPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DetachPolicy", 
             path: "/", 
@@ -848,7 +848,7 @@ public struct Organizations: AWSService {
     public func detachPolicy(
         policyId: String,
         targetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DetachPolicyRequest(
             policyId: policyId, 
@@ -860,7 +860,7 @@ public struct Organizations: AWSService {
     /// Disables the integration of an Amazon Web Services service (the service that is specified by ServicePrincipal) with Organizations. When you disable integration, the specified service no longer can create a service-linked role in new accounts in your organization. This means the service can't perform operations on your behalf on any new accounts in your organization. The service can still perform operations in older accounts until the service completes its clean-up from Organizations.  We  strongly recommend that you don't use this command to disable integration between Organizations and the specified Amazon Web Services service. Instead, use the console or commands that are provided by the specified service. This lets the trusted service perform any required initialization when enabling trusted access, such as creating any required resources and any required clean up of resources when disabling trusted access.  For information about how to disable trusted service access to your organization using the trusted service, see the Learn more link under the Supports Trusted Access column at Amazon Web Services services that you can use with Organizations. on this page. If you disable access by using this command, it causes the following actions to occur:   The service can no longer create a service-linked role in the accounts in your organization. This means that the service can't perform operations on your behalf on any new accounts in your organization. The service can still perform operations in older accounts until the service completes its clean-up from Organizations.    The service can no longer perform tasks in the member accounts in the organization, unless those operations are explicitly permitted by the IAM policies that are attached to your roles. This includes any data aggregation from the member accounts to the management account, or to a delegated administrator account, where relevant.   Some services detect this and clean up any remaining data or resources related to the integration, while other services stop accessing the organization but leave any historical data and configuration in place to support a possible re-enabling of the integration.   Using the other service's console or commands to disable the integration ensures that the other service is aware that it can clean up any resources that are required only for the integration. How the service cleans up its resources in the organization's accounts depends on that service. For more information, see the documentation for the other Amazon Web Services service.   After you perform the DisableAWSServiceAccess operation, the specified service can no longer perform operations in your organization's accounts  For more information about integrating other services with Organizations, including the list of services that work with Organizations, see Using Organizations with other Amazon Web Services services in the Organizations User Guide. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func disableAWSServiceAccess(_ input: DisableAWSServiceAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableAWSServiceAccess(_ input: DisableAWSServiceAccessRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableAWSServiceAccess", 
             path: "/", 
@@ -878,7 +878,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func disableAWSServiceAccess(
         servicePrincipal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisableAWSServiceAccessRequest(
             servicePrincipal: servicePrincipal
@@ -889,7 +889,7 @@ public struct Organizations: AWSService {
     /// Disables an organizational policy type in a root. A policy of a certain type can be attached to entities in a root only if that type is enabled in the root. After you perform this operation, you no longer can attach policies of the specified type to that root or to any organizational unit (OU) or account in that root. You can undo this by using the EnablePolicyType operation. This is an asynchronous request that Amazon Web Services performs in the background. If you disable a policy type for a root, it still appears enabled for the organization if all features are enabled for the organization. Amazon Web Services recommends that you first use ListRoots to see the status of policy types for a specified root, and then use this operation. You can only call this operation from the management account or a member account that is a delegated administrator. To view the status of available policy types in the organization, use ListRoots.
     @Sendable
     @inlinable
-    public func disablePolicyType(_ input: DisablePolicyTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisablePolicyTypeResponse {
+    public func disablePolicyType(_ input: DisablePolicyTypeRequest, logger: Logger = .current) async throws -> DisablePolicyTypeResponse {
         try await self.client.execute(
             operation: "DisablePolicyType", 
             path: "/", 
@@ -909,7 +909,7 @@ public struct Organizations: AWSService {
     public func disablePolicyType(
         policyType: PolicyType,
         rootId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisablePolicyTypeResponse {
         let input = DisablePolicyTypeRequest(
             policyType: policyType, 
@@ -921,7 +921,7 @@ public struct Organizations: AWSService {
     /// Provides an Amazon Web Services service (the service that is specified by ServicePrincipal) with permissions to view the structure of an organization, create a service-linked role in all the accounts in the organization, and allow the service to perform operations on behalf of the organization and its accounts. Establishing these permissions can be a first step in enabling the integration of an Amazon Web Services service with Organizations.  We recommend that you enable integration between Organizations and the specified Amazon Web Services service by using the console or commands that are provided by the specified service. Doing so ensures that the service is aware that it can create the resources that are required for the integration. How the service creates those resources in the organization's accounts depends on that service. For more information, see the documentation for the other Amazon Web Services service.  For more information about enabling services to integrate with Organizations, see Using Organizations with other Amazon Web Services services in the Organizations User Guide. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func enableAWSServiceAccess(_ input: EnableAWSServiceAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func enableAWSServiceAccess(_ input: EnableAWSServiceAccessRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "EnableAWSServiceAccess", 
             path: "/", 
@@ -939,7 +939,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func enableAWSServiceAccess(
         servicePrincipal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = EnableAWSServiceAccessRequest(
             servicePrincipal: servicePrincipal
@@ -950,7 +950,7 @@ public struct Organizations: AWSService {
     /// Enables all features in an organization. This enables the use of organization policies that can restrict the services and actions that can be called in each account. Until you enable all features, you have access only to consolidated billing, and you can't use any of the advanced account administration features that Organizations supports. For more information, see Enabling all features in your organization in the Organizations User Guide.  This operation is required only for organizations that were created explicitly with only the consolidated billing features enabled. Calling this operation sends a handshake to every invited account in the organization. The feature set change can be finalized and the additional features enabled only after all administrators in the invited accounts approve the change by accepting the handshake.  After you enable all features, you can separately enable or disable individual policy types in a root using EnablePolicyType and DisablePolicyType. To see the status of policy types in a root, use ListRoots. After all invited member accounts accept the handshake, you finalize the feature set change by accepting the handshake that contains "Action": "ENABLE_ALL_FEATURES". This completes the change. After you enable all features in your organization, the management account in the organization can apply policies on all member accounts. These policies can restrict what users and even administrators in those accounts can do. The management account can apply policies that prevent accounts from leaving the organization. Ensure that your account administrators are aware of this. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func enableAllFeatures(logger: Logger = AWSClient.loggingDisabled) async throws -> EnableAllFeaturesResponse {
+    public func enableAllFeatures(logger: Logger = .current) async throws -> EnableAllFeaturesResponse {
         try await self.client.execute(
             operation: "EnableAllFeatures", 
             path: "/", 
@@ -963,7 +963,7 @@ public struct Organizations: AWSService {
     /// Enables a policy type in a root. After you enable a policy type in a root, you can attach policies of that type to the root, any organizational unit (OU), or account in that root. You can undo this by using the DisablePolicyType operation. This is an asynchronous request that Amazon Web Services performs in the background. Amazon Web Services recommends that you first use ListRoots to see the status of policy types for a specified root, and then use this operation. You can only call this operation from the management account or a member account that is a delegated administrator. You can enable a policy type in a root only if that policy type is available in the organization. To view the status of available policy types in the organization, use ListRoots.
     @Sendable
     @inlinable
-    public func enablePolicyType(_ input: EnablePolicyTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnablePolicyTypeResponse {
+    public func enablePolicyType(_ input: EnablePolicyTypeRequest, logger: Logger = .current) async throws -> EnablePolicyTypeResponse {
         try await self.client.execute(
             operation: "EnablePolicyType", 
             path: "/", 
@@ -983,7 +983,7 @@ public struct Organizations: AWSService {
     public func enablePolicyType(
         policyType: PolicyType,
         rootId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnablePolicyTypeResponse {
         let input = EnablePolicyTypeRequest(
             policyType: policyType, 
@@ -995,7 +995,7 @@ public struct Organizations: AWSService {
     /// Sends an invitation to another account to join your organization as a member account. Organizations sends email on your behalf to the email address that is associated with the other account's owner. The invitation is implemented as a Handshake whose details are in the response.  If you receive an exception that indicates that you exceeded your account limits for the organization or that the operation failed because your organization is still initializing, wait one hour and then try again. If the error persists after an hour, contact Amazon Web Services Support.  If the request includes tags, then the requester must have the organizations:TagResource permission. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func inviteAccountToOrganization(_ input: InviteAccountToOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InviteAccountToOrganizationResponse {
+    public func inviteAccountToOrganization(_ input: InviteAccountToOrganizationRequest, logger: Logger = .current) async throws -> InviteAccountToOrganizationResponse {
         try await self.client.execute(
             operation: "InviteAccountToOrganization", 
             path: "/", 
@@ -1017,7 +1017,7 @@ public struct Organizations: AWSService {
         notes: String? = nil,
         tags: [Tag]? = nil,
         target: HandshakeParty,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InviteAccountToOrganizationResponse {
         let input = InviteAccountToOrganizationRequest(
             notes: notes, 
@@ -1030,7 +1030,7 @@ public struct Organizations: AWSService {
     /// Sends an invitation to another organization's management account to designate your account with the specified responsibilities for their organization. The invitation is implemented as a Handshake whose details are in the response. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func inviteOrganizationToTransferResponsibility(_ input: InviteOrganizationToTransferResponsibilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InviteOrganizationToTransferResponsibilityResponse {
+    public func inviteOrganizationToTransferResponsibility(_ input: InviteOrganizationToTransferResponsibilityRequest, logger: Logger = .current) async throws -> InviteOrganizationToTransferResponsibilityResponse {
         try await self.client.execute(
             operation: "InviteOrganizationToTransferResponsibility", 
             path: "/", 
@@ -1058,7 +1058,7 @@ public struct Organizations: AWSService {
         tags: [Tag]? = nil,
         target: HandshakeParty,
         type: ResponsibilityTransferType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InviteOrganizationToTransferResponsibilityResponse {
         let input = InviteOrganizationToTransferResponsibilityRequest(
             notes: notes, 
@@ -1074,7 +1074,7 @@ public struct Organizations: AWSService {
     /// Removes a member account from its parent organization. This version of the operation is performed by the account that wants to leave. To remove a member account as a user in the management account, use RemoveAccountFromOrganization instead. You can only call from operation from a member account. When an account leaves an organization, Organizations logs a membership event in CloudTrail. The event is an AccountDepartedOrganization event with departureMethod:LEFT and departureTime. This event is available only in the management account's event history.    The management account in an organization with all features enabled can set service control policies (SCPs) that can restrict what administrators of member accounts can do. This includes preventing them from successfully calling LeaveOrganization and leaving the organization.   You can leave an organization as a member account only if the account is configured with the information required to operate as a standalone account. When you create an account in an organization using the Organizations console, API, or CLI commands, the information required of standalone accounts is not automatically collected. For each account that you want to make standalone, you must perform the following steps. If any of the steps are already completed for this account, that step doesn't appear.   Choose a support plan   Provide and verify the required contact information   Provide a current payment method   Amazon Web Services uses the payment method to charge for any billable (not free tier) Amazon Web Services activity that occurs while the account isn't attached to an organization. For more information, see Considerations before removing an account from an organization in the Organizations User Guide.   The account that you want to leave must not be a delegated administrator account for any Amazon Web Services service enabled for your organization. If the account is a delegated administrator, you must first change the delegated administrator account to another account that is remaining in the organization.   After the account leaves the organization, all tags that were attached to the account object in the organization are deleted. Amazon Web Services accounts outside of an organization do not support tags.   A newly created account has a waiting period before it can be removed from its organization. You must wait until at least four days after the account was created. Invited accounts aren't subject to this waiting period.   If you are using an organization principal to call LeaveOrganization across multiple accounts, you can only do this up to 5 accounts per second in a single organization.
     @Sendable
     @inlinable
-    public func leaveOrganization(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func leaveOrganization(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "LeaveOrganization", 
             path: "/", 
@@ -1087,7 +1087,7 @@ public struct Organizations: AWSService {
     /// Returns a list of the Amazon Web Services services that you enabled to integrate with your organization. After a service on this list creates the resources that it requires for the integration, it can perform operations on your organization and its accounts. For more information about integrating other services with Organizations, including the list of services that currently work with Organizations, see Using Organizations with other Amazon Web Services services in the Organizations User Guide. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listAWSServiceAccessForOrganization(_ input: ListAWSServiceAccessForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAWSServiceAccessForOrganizationResponse {
+    public func listAWSServiceAccessForOrganization(_ input: ListAWSServiceAccessForOrganizationRequest, logger: Logger = .current) async throws -> ListAWSServiceAccessForOrganizationResponse {
         try await self.client.execute(
             operation: "ListAWSServiceAccessForOrganization", 
             path: "/", 
@@ -1107,7 +1107,7 @@ public struct Organizations: AWSService {
     public func listAWSServiceAccessForOrganization(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAWSServiceAccessForOrganizationResponse {
         let input = ListAWSServiceAccessForOrganizationRequest(
             maxResults: maxResults, 
@@ -1121,7 +1121,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listAccounts(_ input: ListAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountsResponse {
+    public func listAccounts(_ input: ListAccountsRequest, logger: Logger = .current) async throws -> ListAccountsResponse {
         try await self.client.execute(
             operation: "ListAccounts", 
             path: "/", 
@@ -1143,7 +1143,7 @@ public struct Organizations: AWSService {
     public func listAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountsResponse {
         let input = ListAccountsRequest(
             maxResults: maxResults, 
@@ -1157,7 +1157,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listAccountsForParent(_ input: ListAccountsForParentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountsForParentResponse {
+    public func listAccountsForParent(_ input: ListAccountsForParentRequest, logger: Logger = .current) async throws -> ListAccountsForParentResponse {
         try await self.client.execute(
             operation: "ListAccountsForParent", 
             path: "/", 
@@ -1181,7 +1181,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountsForParentResponse {
         let input = ListAccountsForParentRequest(
             maxResults: maxResults, 
@@ -1194,7 +1194,7 @@ public struct Organizations: AWSService {
     /// Lists all the accounts in an organization that have invalid effective policies. An invalid effective policy is an effective policy that fails validation checks, resulting in the effective policy not being fully enforced on all the intended accounts within an organization. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listAccountsWithInvalidEffectivePolicy(_ input: ListAccountsWithInvalidEffectivePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountsWithInvalidEffectivePolicyResponse {
+    public func listAccountsWithInvalidEffectivePolicy(_ input: ListAccountsWithInvalidEffectivePolicyRequest, logger: Logger = .current) async throws -> ListAccountsWithInvalidEffectivePolicyResponse {
         try await self.client.execute(
             operation: "ListAccountsWithInvalidEffectivePolicy", 
             path: "/", 
@@ -1216,7 +1216,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyType: EffectivePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountsWithInvalidEffectivePolicyResponse {
         let input = ListAccountsWithInvalidEffectivePolicyRequest(
             maxResults: maxResults, 
@@ -1231,7 +1231,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listChildren(_ input: ListChildrenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChildrenResponse {
+    public func listChildren(_ input: ListChildrenRequest, logger: Logger = .current) async throws -> ListChildrenResponse {
         try await self.client.execute(
             operation: "ListChildren", 
             path: "/", 
@@ -1257,7 +1257,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChildrenResponse {
         let input = ListChildrenRequest(
             childType: childType, 
@@ -1273,7 +1273,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listCreateAccountStatus(_ input: ListCreateAccountStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCreateAccountStatusResponse {
+    public func listCreateAccountStatus(_ input: ListCreateAccountStatusRequest, logger: Logger = .current) async throws -> ListCreateAccountStatusResponse {
         try await self.client.execute(
             operation: "ListCreateAccountStatus", 
             path: "/", 
@@ -1297,7 +1297,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         states: [CreateAccountState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCreateAccountStatusResponse {
         let input = ListCreateAccountStatusRequest(
             maxResults: maxResults, 
@@ -1310,7 +1310,7 @@ public struct Organizations: AWSService {
     /// Lists the Amazon Web Services accounts that are designated as delegated administrators in this organization. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listDelegatedAdministrators(_ input: ListDelegatedAdministratorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDelegatedAdministratorsResponse {
+    public func listDelegatedAdministrators(_ input: ListDelegatedAdministratorsRequest, logger: Logger = .current) async throws -> ListDelegatedAdministratorsResponse {
         try await self.client.execute(
             operation: "ListDelegatedAdministrators", 
             path: "/", 
@@ -1332,7 +1332,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         servicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDelegatedAdministratorsResponse {
         let input = ListDelegatedAdministratorsRequest(
             maxResults: maxResults, 
@@ -1345,7 +1345,7 @@ public struct Organizations: AWSService {
     /// List the Amazon Web Services services for which the specified account is a delegated administrator. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listDelegatedServicesForAccount(_ input: ListDelegatedServicesForAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDelegatedServicesForAccountResponse {
+    public func listDelegatedServicesForAccount(_ input: ListDelegatedServicesForAccountRequest, logger: Logger = .current) async throws -> ListDelegatedServicesForAccountResponse {
         try await self.client.execute(
             operation: "ListDelegatedServicesForAccount", 
             path: "/", 
@@ -1367,7 +1367,7 @@ public struct Organizations: AWSService {
         accountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDelegatedServicesForAccountResponse {
         let input = ListDelegatedServicesForAccountRequest(
             accountId: accountId, 
@@ -1380,7 +1380,7 @@ public struct Organizations: AWSService {
     /// Lists all the validation errors on an effective policy for a specified account and policy type. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listEffectivePolicyValidationErrors(_ input: ListEffectivePolicyValidationErrorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEffectivePolicyValidationErrorsResponse {
+    public func listEffectivePolicyValidationErrors(_ input: ListEffectivePolicyValidationErrorsRequest, logger: Logger = .current) async throws -> ListEffectivePolicyValidationErrorsResponse {
         try await self.client.execute(
             operation: "ListEffectivePolicyValidationErrors", 
             path: "/", 
@@ -1404,7 +1404,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyType: EffectivePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEffectivePolicyValidationErrorsResponse {
         let input = ListEffectivePolicyValidationErrorsRequest(
             accountId: accountId, 
@@ -1420,7 +1420,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.
     @Sendable
     @inlinable
-    public func listHandshakesForAccount(_ input: ListHandshakesForAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHandshakesForAccountResponse {
+    public func listHandshakesForAccount(_ input: ListHandshakesForAccountRequest, logger: Logger = .current) async throws -> ListHandshakesForAccountResponse {
         try await self.client.execute(
             operation: "ListHandshakesForAccount", 
             path: "/", 
@@ -1444,7 +1444,7 @@ public struct Organizations: AWSService {
         filter: HandshakeFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHandshakesForAccountResponse {
         let input = ListHandshakesForAccountRequest(
             filter: filter, 
@@ -1459,7 +1459,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.
     @Sendable
     @inlinable
-    public func listHandshakesForOrganization(_ input: ListHandshakesForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHandshakesForOrganizationResponse {
+    public func listHandshakesForOrganization(_ input: ListHandshakesForOrganizationRequest, logger: Logger = .current) async throws -> ListHandshakesForOrganizationResponse {
         try await self.client.execute(
             operation: "ListHandshakesForOrganization", 
             path: "/", 
@@ -1483,7 +1483,7 @@ public struct Organizations: AWSService {
         filter: HandshakeFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHandshakesForOrganizationResponse {
         let input = ListHandshakesForOrganizationRequest(
             filter: filter, 
@@ -1498,7 +1498,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.
     @Sendable
     @inlinable
-    public func listInboundResponsibilityTransfers(_ input: ListInboundResponsibilityTransfersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInboundResponsibilityTransfersResponse {
+    public func listInboundResponsibilityTransfers(_ input: ListInboundResponsibilityTransfersRequest, logger: Logger = .current) async throws -> ListInboundResponsibilityTransfersResponse {
         try await self.client.execute(
             operation: "ListInboundResponsibilityTransfers", 
             path: "/", 
@@ -1524,7 +1524,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: ResponsibilityTransferType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInboundResponsibilityTransfersResponse {
         let input = ListInboundResponsibilityTransfersRequest(
             id: id, 
@@ -1540,7 +1540,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listOrganizationalUnitsForParent(_ input: ListOrganizationalUnitsForParentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationalUnitsForParentResponse {
+    public func listOrganizationalUnitsForParent(_ input: ListOrganizationalUnitsForParentRequest, logger: Logger = .current) async throws -> ListOrganizationalUnitsForParentResponse {
         try await self.client.execute(
             operation: "ListOrganizationalUnitsForParent", 
             path: "/", 
@@ -1564,7 +1564,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationalUnitsForParentResponse {
         let input = ListOrganizationalUnitsForParentRequest(
             maxResults: maxResults, 
@@ -1579,7 +1579,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.
     @Sendable
     @inlinable
-    public func listOutboundResponsibilityTransfers(_ input: ListOutboundResponsibilityTransfersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOutboundResponsibilityTransfersResponse {
+    public func listOutboundResponsibilityTransfers(_ input: ListOutboundResponsibilityTransfersRequest, logger: Logger = .current) async throws -> ListOutboundResponsibilityTransfersResponse {
         try await self.client.execute(
             operation: "ListOutboundResponsibilityTransfers", 
             path: "/", 
@@ -1603,7 +1603,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: ResponsibilityTransferType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOutboundResponsibilityTransfersResponse {
         let input = ListOutboundResponsibilityTransfersRequest(
             maxResults: maxResults, 
@@ -1618,7 +1618,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.  In the current release, a child can have only a single parent.
     @Sendable
     @inlinable
-    public func listParents(_ input: ListParentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListParentsResponse {
+    public func listParents(_ input: ListParentsRequest, logger: Logger = .current) async throws -> ListParentsResponse {
         try await self.client.execute(
             operation: "ListParents", 
             path: "/", 
@@ -1642,7 +1642,7 @@ public struct Organizations: AWSService {
         childId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListParentsResponse {
         let input = ListParentsRequest(
             childId: childId, 
@@ -1657,7 +1657,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesResponse {
+    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = .current) async throws -> ListPoliciesResponse {
         try await self.client.execute(
             operation: "ListPolicies", 
             path: "/", 
@@ -1681,7 +1681,7 @@ public struct Organizations: AWSService {
         filter: PolicyType,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesResponse {
         let input = ListPoliciesRequest(
             filter: filter, 
@@ -1696,7 +1696,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listPoliciesForTarget(_ input: ListPoliciesForTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesForTargetResponse {
+    public func listPoliciesForTarget(_ input: ListPoliciesForTargetRequest, logger: Logger = .current) async throws -> ListPoliciesForTargetResponse {
         try await self.client.execute(
             operation: "ListPoliciesForTarget", 
             path: "/", 
@@ -1722,7 +1722,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         targetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesForTargetResponse {
         let input = ListPoliciesForTargetRequest(
             filter: filter, 
@@ -1738,7 +1738,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.  Policy types can be enabled and disabled in roots. This is distinct from whether they're available in the organization. When you enable all features, you make policy types available for use in that organization. Individual policy types can then be enabled and disabled in a root. To see the availability of a policy type in an organization, use DescribeOrganization.
     @Sendable
     @inlinable
-    public func listRoots(_ input: ListRootsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRootsResponse {
+    public func listRoots(_ input: ListRootsRequest, logger: Logger = .current) async throws -> ListRootsResponse {
         try await self.client.execute(
             operation: "ListRoots", 
             path: "/", 
@@ -1760,7 +1760,7 @@ public struct Organizations: AWSService {
     public func listRoots(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRootsResponse {
         let input = ListRootsRequest(
             maxResults: maxResults, 
@@ -1772,7 +1772,7 @@ public struct Organizations: AWSService {
     /// Lists tags that are attached to the specified resource. You can attach tags to the following resources in Organizations.   Amazon Web Services account   Organization root   Organizational unit (OU)   Policy (any type)   You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1792,7 +1792,7 @@ public struct Organizations: AWSService {
     public func listTagsForResource(
         nextToken: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             nextToken: nextToken, 
@@ -1806,7 +1806,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func listTargetsForPolicy(_ input: ListTargetsForPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetsForPolicyResponse {
+    public func listTargetsForPolicy(_ input: ListTargetsForPolicyRequest, logger: Logger = .current) async throws -> ListTargetsForPolicyResponse {
         try await self.client.execute(
             operation: "ListTargetsForPolicy", 
             path: "/", 
@@ -1830,7 +1830,7 @@ public struct Organizations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetsForPolicyResponse {
         let input = ListTargetsForPolicyRequest(
             maxResults: maxResults, 
@@ -1843,7 +1843,7 @@ public struct Organizations: AWSService {
     /// Moves an account from its current source parent root or organizational unit (OU) to the specified destination parent root or OU. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func moveAccount(_ input: MoveAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func moveAccount(_ input: MoveAccountRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "MoveAccount", 
             path: "/", 
@@ -1865,7 +1865,7 @@ public struct Organizations: AWSService {
         accountId: String,
         destinationParentId: String,
         sourceParentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = MoveAccountRequest(
             accountId: accountId, 
@@ -1878,7 +1878,7 @@ public struct Organizations: AWSService {
     /// Creates or updates a resource policy. You can only call this operation from the management account..
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -1898,7 +1898,7 @@ public struct Organizations: AWSService {
     public func putResourcePolicy(
         content: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             content: content, 
@@ -1910,7 +1910,7 @@ public struct Organizations: AWSService {
     /// Enables the specified member account to administer the Organizations features of the specified Amazon Web Services service. It grants read-only access to Organizations service data. The account still requires IAM permissions to access and administer the Amazon Web Services service. You can run this action only for Amazon Web Services services that support this feature. For a current list of services that support it, see the column Supports  Delegated Administrator in the table at Amazon Web Services Services that you can use with  Organizations in the Organizations User Guide.  You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func registerDelegatedAdministrator(_ input: RegisterDelegatedAdministratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func registerDelegatedAdministrator(_ input: RegisterDelegatedAdministratorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RegisterDelegatedAdministrator", 
             path: "/", 
@@ -1930,7 +1930,7 @@ public struct Organizations: AWSService {
     public func registerDelegatedAdministrator(
         accountId: String,
         servicePrincipal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RegisterDelegatedAdministratorRequest(
             accountId: accountId, 
@@ -1942,7 +1942,7 @@ public struct Organizations: AWSService {
     /// Removes the specified account from the organization. The removed account becomes a standalone account that isn't a member of any organization. It's no longer subject to any policies and is responsible for its own bill payments. The organization's management account is no longer charged for any expenses accrued by the member account after it's removed from the organization. You can only call this operation from the management account. Member accounts can remove themselves with LeaveOrganization instead. When an account is removed from an organization, Organizations logs a membership event in CloudTrail. The event is an AccountDepartedOrganization event with departureMethod:REMOVED and departureTime. This event is available only in the management account's event history.    You can remove an account from your organization only if the account is configured with the information required to operate as a standalone account. When you create an account in an organization using the Organizations console, API, or CLI commands, the information required of standalone accounts is not automatically collected. For more information, see Considerations before removing an account from an organization in the Organizations User Guide.   The account that you want to leave must not be a delegated administrator account for any Amazon Web Services service enabled for your organization. If the account is a delegated administrator, you must first change the delegated administrator account to another account that is remaining in the organization.   After the account leaves the organization, all tags that were attached to the account object in the organization are deleted. Amazon Web Services accounts outside of an organization do not support tags.
     @Sendable
     @inlinable
-    public func removeAccountFromOrganization(_ input: RemoveAccountFromOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeAccountFromOrganization(_ input: RemoveAccountFromOrganizationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveAccountFromOrganization", 
             path: "/", 
@@ -1960,7 +1960,7 @@ public struct Organizations: AWSService {
     @inlinable
     public func removeAccountFromOrganization(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveAccountFromOrganizationRequest(
             accountId: accountId
@@ -1971,7 +1971,7 @@ public struct Organizations: AWSService {
     /// Adds one or more tags to the specified resource. Currently, you can attach tags to the following resources in Organizations.   Amazon Web Services account   Organization root   Organizational unit (OU)   Policy (any type)   You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1991,7 +1991,7 @@ public struct Organizations: AWSService {
     public func tagResource(
         resourceId: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceId: resourceId, 
@@ -2003,7 +2003,7 @@ public struct Organizations: AWSService {
     /// Ends a transfer. A transfer is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. When a transfer ends, Organizations publishes a ResponsibilityTransferTerminated service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see Example log entries: TerminateResponsibilityTransfer in the Organizations User Guide.
     @Sendable
     @inlinable
-    public func terminateResponsibilityTransfer(_ input: TerminateResponsibilityTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateResponsibilityTransferResponse {
+    public func terminateResponsibilityTransfer(_ input: TerminateResponsibilityTransferRequest, logger: Logger = .current) async throws -> TerminateResponsibilityTransferResponse {
         try await self.client.execute(
             operation: "TerminateResponsibilityTransfer", 
             path: "/", 
@@ -2023,7 +2023,7 @@ public struct Organizations: AWSService {
     public func terminateResponsibilityTransfer(
         endTimestamp: Date? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateResponsibilityTransferResponse {
         let input = TerminateResponsibilityTransferRequest(
             endTimestamp: endTimestamp, 
@@ -2035,7 +2035,7 @@ public struct Organizations: AWSService {
     /// Removes any tags with the specified keys from the specified resource. You can attach tags to the following resources in Organizations.   Amazon Web Services account   Organization root   Organizational unit (OU)   Policy (any type)   You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2055,7 +2055,7 @@ public struct Organizations: AWSService {
     public func untagResource(
         resourceId: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceId: resourceId, 
@@ -2067,7 +2067,7 @@ public struct Organizations: AWSService {
     /// Renames the specified organizational unit (OU). The ID and ARN don't change. The child OUs and accounts remain in place, and any attached policies of the OU remain attached. You can only call this operation from the management account.
     @Sendable
     @inlinable
-    public func updateOrganizationalUnit(_ input: UpdateOrganizationalUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOrganizationalUnitResponse {
+    public func updateOrganizationalUnit(_ input: UpdateOrganizationalUnitRequest, logger: Logger = .current) async throws -> UpdateOrganizationalUnitResponse {
         try await self.client.execute(
             operation: "UpdateOrganizationalUnit", 
             path: "/", 
@@ -2087,7 +2087,7 @@ public struct Organizations: AWSService {
     public func updateOrganizationalUnit(
         name: String? = nil,
         organizationalUnitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOrganizationalUnitResponse {
         let input = UpdateOrganizationalUnitRequest(
             name: name, 
@@ -2099,7 +2099,7 @@ public struct Organizations: AWSService {
     /// Updates an existing policy with a new name, description, or content. If you don't supply any parameter, that value remains unchanged. You can't change a policy's type. You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
-    public func updatePolicy(_ input: UpdatePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePolicyResponse {
+    public func updatePolicy(_ input: UpdatePolicyRequest, logger: Logger = .current) async throws -> UpdatePolicyResponse {
         try await self.client.execute(
             operation: "UpdatePolicy", 
             path: "/", 
@@ -2123,7 +2123,7 @@ public struct Organizations: AWSService {
         description: String? = nil,
         name: String? = nil,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePolicyResponse {
         let input = UpdatePolicyRequest(
             content: content, 
@@ -2137,7 +2137,7 @@ public struct Organizations: AWSService {
     /// Updates a transfer. A transfer is the arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. You can update the name assigned to a transfer.
     @Sendable
     @inlinable
-    public func updateResponsibilityTransfer(_ input: UpdateResponsibilityTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResponsibilityTransferResponse {
+    public func updateResponsibilityTransfer(_ input: UpdateResponsibilityTransferRequest, logger: Logger = .current) async throws -> UpdateResponsibilityTransferResponse {
         try await self.client.execute(
             operation: "UpdateResponsibilityTransfer", 
             path: "/", 
@@ -2157,7 +2157,7 @@ public struct Organizations: AWSService {
     public func updateResponsibilityTransfer(
         id: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResponsibilityTransferResponse {
         let input = UpdateResponsibilityTransferRequest(
             id: id, 
@@ -2188,7 +2188,7 @@ extension Organizations {
     @inlinable
     public func listAWSServiceAccessForOrganizationPaginator(
         _ input: ListAWSServiceAccessForOrganizationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAWSServiceAccessForOrganizationRequest, ListAWSServiceAccessForOrganizationResponse> {
         return .init(
             input: input,
@@ -2206,7 +2206,7 @@ extension Organizations {
     @inlinable
     public func listAWSServiceAccessForOrganizationPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAWSServiceAccessForOrganizationRequest, ListAWSServiceAccessForOrganizationResponse> {
         let input = ListAWSServiceAccessForOrganizationRequest(
             maxResults: maxResults
@@ -2222,7 +2222,7 @@ extension Organizations {
     @inlinable
     public func listAccountsPaginator(
         _ input: ListAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountsRequest, ListAccountsResponse> {
         return .init(
             input: input,
@@ -2240,7 +2240,7 @@ extension Organizations {
     @inlinable
     public func listAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountsRequest, ListAccountsResponse> {
         let input = ListAccountsRequest(
             maxResults: maxResults
@@ -2256,7 +2256,7 @@ extension Organizations {
     @inlinable
     public func listAccountsForParentPaginator(
         _ input: ListAccountsForParentRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountsForParentRequest, ListAccountsForParentResponse> {
         return .init(
             input: input,
@@ -2276,7 +2276,7 @@ extension Organizations {
     public func listAccountsForParentPaginator(
         maxResults: Int? = nil,
         parentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountsForParentRequest, ListAccountsForParentResponse> {
         let input = ListAccountsForParentRequest(
             maxResults: maxResults, 
@@ -2293,7 +2293,7 @@ extension Organizations {
     @inlinable
     public func listAccountsWithInvalidEffectivePolicyPaginator(
         _ input: ListAccountsWithInvalidEffectivePolicyRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountsWithInvalidEffectivePolicyRequest, ListAccountsWithInvalidEffectivePolicyResponse> {
         return .init(
             input: input,
@@ -2313,7 +2313,7 @@ extension Organizations {
     public func listAccountsWithInvalidEffectivePolicyPaginator(
         maxResults: Int? = nil,
         policyType: EffectivePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountsWithInvalidEffectivePolicyRequest, ListAccountsWithInvalidEffectivePolicyResponse> {
         let input = ListAccountsWithInvalidEffectivePolicyRequest(
             maxResults: maxResults, 
@@ -2330,7 +2330,7 @@ extension Organizations {
     @inlinable
     public func listChildrenPaginator(
         _ input: ListChildrenRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChildrenRequest, ListChildrenResponse> {
         return .init(
             input: input,
@@ -2352,7 +2352,7 @@ extension Organizations {
         childType: ChildType,
         maxResults: Int? = nil,
         parentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChildrenRequest, ListChildrenResponse> {
         let input = ListChildrenRequest(
             childType: childType, 
@@ -2370,7 +2370,7 @@ extension Organizations {
     @inlinable
     public func listCreateAccountStatusPaginator(
         _ input: ListCreateAccountStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCreateAccountStatusRequest, ListCreateAccountStatusResponse> {
         return .init(
             input: input,
@@ -2390,7 +2390,7 @@ extension Organizations {
     public func listCreateAccountStatusPaginator(
         maxResults: Int? = nil,
         states: [CreateAccountState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCreateAccountStatusRequest, ListCreateAccountStatusResponse> {
         let input = ListCreateAccountStatusRequest(
             maxResults: maxResults, 
@@ -2407,7 +2407,7 @@ extension Organizations {
     @inlinable
     public func listDelegatedAdministratorsPaginator(
         _ input: ListDelegatedAdministratorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDelegatedAdministratorsRequest, ListDelegatedAdministratorsResponse> {
         return .init(
             input: input,
@@ -2427,7 +2427,7 @@ extension Organizations {
     public func listDelegatedAdministratorsPaginator(
         maxResults: Int? = nil,
         servicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDelegatedAdministratorsRequest, ListDelegatedAdministratorsResponse> {
         let input = ListDelegatedAdministratorsRequest(
             maxResults: maxResults, 
@@ -2444,7 +2444,7 @@ extension Organizations {
     @inlinable
     public func listDelegatedServicesForAccountPaginator(
         _ input: ListDelegatedServicesForAccountRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDelegatedServicesForAccountRequest, ListDelegatedServicesForAccountResponse> {
         return .init(
             input: input,
@@ -2464,7 +2464,7 @@ extension Organizations {
     public func listDelegatedServicesForAccountPaginator(
         accountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDelegatedServicesForAccountRequest, ListDelegatedServicesForAccountResponse> {
         let input = ListDelegatedServicesForAccountRequest(
             accountId: accountId, 
@@ -2481,7 +2481,7 @@ extension Organizations {
     @inlinable
     public func listEffectivePolicyValidationErrorsPaginator(
         _ input: ListEffectivePolicyValidationErrorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEffectivePolicyValidationErrorsRequest, ListEffectivePolicyValidationErrorsResponse> {
         return .init(
             input: input,
@@ -2503,7 +2503,7 @@ extension Organizations {
         accountId: String,
         maxResults: Int? = nil,
         policyType: EffectivePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEffectivePolicyValidationErrorsRequest, ListEffectivePolicyValidationErrorsResponse> {
         let input = ListEffectivePolicyValidationErrorsRequest(
             accountId: accountId, 
@@ -2521,7 +2521,7 @@ extension Organizations {
     @inlinable
     public func listHandshakesForAccountPaginator(
         _ input: ListHandshakesForAccountRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHandshakesForAccountRequest, ListHandshakesForAccountResponse> {
         return .init(
             input: input,
@@ -2541,7 +2541,7 @@ extension Organizations {
     public func listHandshakesForAccountPaginator(
         filter: HandshakeFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHandshakesForAccountRequest, ListHandshakesForAccountResponse> {
         let input = ListHandshakesForAccountRequest(
             filter: filter, 
@@ -2558,7 +2558,7 @@ extension Organizations {
     @inlinable
     public func listHandshakesForOrganizationPaginator(
         _ input: ListHandshakesForOrganizationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHandshakesForOrganizationRequest, ListHandshakesForOrganizationResponse> {
         return .init(
             input: input,
@@ -2578,7 +2578,7 @@ extension Organizations {
     public func listHandshakesForOrganizationPaginator(
         filter: HandshakeFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHandshakesForOrganizationRequest, ListHandshakesForOrganizationResponse> {
         let input = ListHandshakesForOrganizationRequest(
             filter: filter, 
@@ -2595,7 +2595,7 @@ extension Organizations {
     @inlinable
     public func listOrganizationalUnitsForParentPaginator(
         _ input: ListOrganizationalUnitsForParentRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationalUnitsForParentRequest, ListOrganizationalUnitsForParentResponse> {
         return .init(
             input: input,
@@ -2615,7 +2615,7 @@ extension Organizations {
     public func listOrganizationalUnitsForParentPaginator(
         maxResults: Int? = nil,
         parentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationalUnitsForParentRequest, ListOrganizationalUnitsForParentResponse> {
         let input = ListOrganizationalUnitsForParentRequest(
             maxResults: maxResults, 
@@ -2632,7 +2632,7 @@ extension Organizations {
     @inlinable
     public func listParentsPaginator(
         _ input: ListParentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListParentsRequest, ListParentsResponse> {
         return .init(
             input: input,
@@ -2652,7 +2652,7 @@ extension Organizations {
     public func listParentsPaginator(
         childId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListParentsRequest, ListParentsResponse> {
         let input = ListParentsRequest(
             childId: childId, 
@@ -2669,7 +2669,7 @@ extension Organizations {
     @inlinable
     public func listPoliciesPaginator(
         _ input: ListPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         return .init(
             input: input,
@@ -2689,7 +2689,7 @@ extension Organizations {
     public func listPoliciesPaginator(
         filter: PolicyType,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         let input = ListPoliciesRequest(
             filter: filter, 
@@ -2706,7 +2706,7 @@ extension Organizations {
     @inlinable
     public func listPoliciesForTargetPaginator(
         _ input: ListPoliciesForTargetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesForTargetRequest, ListPoliciesForTargetResponse> {
         return .init(
             input: input,
@@ -2728,7 +2728,7 @@ extension Organizations {
         filter: PolicyType,
         maxResults: Int? = nil,
         targetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesForTargetRequest, ListPoliciesForTargetResponse> {
         let input = ListPoliciesForTargetRequest(
             filter: filter, 
@@ -2746,7 +2746,7 @@ extension Organizations {
     @inlinable
     public func listRootsPaginator(
         _ input: ListRootsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRootsRequest, ListRootsResponse> {
         return .init(
             input: input,
@@ -2764,7 +2764,7 @@ extension Organizations {
     @inlinable
     public func listRootsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRootsRequest, ListRootsResponse> {
         let input = ListRootsRequest(
             maxResults: maxResults
@@ -2780,7 +2780,7 @@ extension Organizations {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -2798,7 +2798,7 @@ extension Organizations {
     @inlinable
     public func listTagsForResourcePaginator(
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             resourceId: resourceId
@@ -2814,7 +2814,7 @@ extension Organizations {
     @inlinable
     public func listTargetsForPolicyPaginator(
         _ input: ListTargetsForPolicyRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetsForPolicyRequest, ListTargetsForPolicyResponse> {
         return .init(
             input: input,
@@ -2834,7 +2834,7 @@ extension Organizations {
     public func listTargetsForPolicyPaginator(
         maxResults: Int? = nil,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetsForPolicyRequest, ListTargetsForPolicyResponse> {
         let input = ListTargetsForPolicyRequest(
             maxResults: maxResults, 

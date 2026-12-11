@@ -129,7 +129,7 @@ public struct EBS: AWSService {
     /// Seals and completes the snapshot after all of the required blocks of data have been written to it. Completing the snapshot changes the status to completed. You cannot write new blocks to a snapshot after it has been completed.  You should always retry requests that receive server (5xx)  error responses, and ThrottlingException and RequestThrottledException  client error responses. For more information see Error retries in the  Amazon Elastic Compute Cloud User Guide.
     @Sendable
     @inlinable
-    public func completeSnapshot(_ input: CompleteSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteSnapshotResponse {
+    public func completeSnapshot(_ input: CompleteSnapshotRequest, logger: Logger = .current) async throws -> CompleteSnapshotResponse {
         try await self.client.execute(
             operation: "CompleteSnapshot", 
             path: "/snapshots/completion/{SnapshotId}", 
@@ -155,7 +155,7 @@ public struct EBS: AWSService {
         checksumAggregationMethod: ChecksumAggregationMethod? = nil,
         checksumAlgorithm: ChecksumAlgorithm? = nil,
         snapshotId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteSnapshotResponse {
         let input = CompleteSnapshotRequest(
             changedBlocksCount: changedBlocksCount, 
@@ -170,7 +170,7 @@ public struct EBS: AWSService {
     /// Returns the data in a block in an Amazon Elastic Block Store snapshot.  You should always retry requests that receive server (5xx)  error responses, and ThrottlingException and RequestThrottledException  client error responses. For more information see Error retries in the  Amazon Elastic Compute Cloud User Guide.
     @Sendable
     @inlinable
-    public func getSnapshotBlock(_ input: GetSnapshotBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSnapshotBlockResponse {
+    public func getSnapshotBlock(_ input: GetSnapshotBlockRequest, logger: Logger = .current) async throws -> GetSnapshotBlockResponse {
         try await self.client.execute(
             operation: "GetSnapshotBlock", 
             path: "/snapshots/{SnapshotId}/blocks/{BlockIndex}", 
@@ -192,7 +192,7 @@ public struct EBS: AWSService {
         blockIndex: Int,
         blockToken: String,
         snapshotId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSnapshotBlockResponse {
         let input = GetSnapshotBlockRequest(
             blockIndex: blockIndex, 
@@ -205,7 +205,7 @@ public struct EBS: AWSService {
     /// Returns information about the blocks that are different between two Amazon Elastic Block Store snapshots of the same volume/snapshot lineage.  You should always retry requests that receive server (5xx)  error responses, and ThrottlingException and RequestThrottledException  client error responses. For more information see Error retries in the  Amazon Elastic Compute Cloud User Guide.
     @Sendable
     @inlinable
-    public func listChangedBlocks(_ input: ListChangedBlocksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChangedBlocksResponse {
+    public func listChangedBlocks(_ input: ListChangedBlocksRequest, logger: Logger = .current) async throws -> ListChangedBlocksResponse {
         try await self.client.execute(
             operation: "ListChangedBlocks", 
             path: "/snapshots/{SecondSnapshotId}/changedblocks", 
@@ -231,7 +231,7 @@ public struct EBS: AWSService {
         nextToken: String? = nil,
         secondSnapshotId: String,
         startingBlockIndex: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChangedBlocksResponse {
         let input = ListChangedBlocksRequest(
             firstSnapshotId: firstSnapshotId, 
@@ -246,7 +246,7 @@ public struct EBS: AWSService {
     /// Returns information about the blocks in an Amazon Elastic Block Store snapshot.  You should always retry requests that receive server (5xx)  error responses, and ThrottlingException and RequestThrottledException  client error responses. For more information see Error retries in the  Amazon Elastic Compute Cloud User Guide.
     @Sendable
     @inlinable
-    public func listSnapshotBlocks(_ input: ListSnapshotBlocksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSnapshotBlocksResponse {
+    public func listSnapshotBlocks(_ input: ListSnapshotBlocksRequest, logger: Logger = .current) async throws -> ListSnapshotBlocksResponse {
         try await self.client.execute(
             operation: "ListSnapshotBlocks", 
             path: "/snapshots/{SnapshotId}/blocks", 
@@ -270,7 +270,7 @@ public struct EBS: AWSService {
         nextToken: String? = nil,
         snapshotId: String,
         startingBlockIndex: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSnapshotBlocksResponse {
         let input = ListSnapshotBlocksRequest(
             maxResults: maxResults, 
@@ -284,7 +284,7 @@ public struct EBS: AWSService {
     /// Writes a block of data to a snapshot. If the specified block contains data, the existing data is overwritten. The target snapshot must be in the pending state. Data written to a snapshot must be aligned with 512-KiB sectors.  You should always retry requests that receive server (5xx)  error responses, and ThrottlingException and RequestThrottledException  client error responses. For more information see Error retries in the  Amazon Elastic Compute Cloud User Guide.
     @Sendable
     @inlinable
-    public func putSnapshotBlock(_ input: PutSnapshotBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSnapshotBlockResponse {
+    public func putSnapshotBlock(_ input: PutSnapshotBlockRequest, logger: Logger = .current) async throws -> PutSnapshotBlockResponse {
         try await self.client.execute(
             operation: "PutSnapshotBlock", 
             path: "/snapshots/{SnapshotId}/blocks/{BlockIndex}", 
@@ -314,7 +314,7 @@ public struct EBS: AWSService {
         dataLength: Int,
         progress: Int? = nil,
         snapshotId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSnapshotBlockResponse {
         let input = PutSnapshotBlockRequest(
             blockData: blockData, 
@@ -331,7 +331,7 @@ public struct EBS: AWSService {
     /// Creates a new Amazon EBS snapshot. The new snapshot enters the pending state after the request completes.  After creating the snapshot, use  PutSnapshotBlock to write blocks of data to the snapshot.  You should always retry requests that receive server (5xx)  error responses, and ThrottlingException and RequestThrottledException  client error responses. For more information see Error retries in the  Amazon Elastic Compute Cloud User Guide.
     @Sendable
     @inlinable
-    public func startSnapshot(_ input: StartSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSnapshotResponse {
+    public func startSnapshot(_ input: StartSnapshotRequest, logger: Logger = .current) async throws -> StartSnapshotResponse {
         try await self.client.execute(
             operation: "StartSnapshot", 
             path: "/snapshots", 
@@ -363,7 +363,7 @@ public struct EBS: AWSService {
         tags: [Tag]? = nil,
         timeout: Int? = nil,
         volumeSize: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSnapshotResponse {
         let input = StartSnapshotRequest(
             clientToken: clientToken, 
@@ -400,7 +400,7 @@ extension EBS {
     @inlinable
     public func listChangedBlocksPaginator(
         _ input: ListChangedBlocksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChangedBlocksRequest, ListChangedBlocksResponse> {
         return .init(
             input: input,
@@ -424,7 +424,7 @@ extension EBS {
         maxResults: Int? = nil,
         secondSnapshotId: String,
         startingBlockIndex: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChangedBlocksRequest, ListChangedBlocksResponse> {
         let input = ListChangedBlocksRequest(
             firstSnapshotId: firstSnapshotId, 
@@ -443,7 +443,7 @@ extension EBS {
     @inlinable
     public func listSnapshotBlocksPaginator(
         _ input: ListSnapshotBlocksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSnapshotBlocksRequest, ListSnapshotBlocksResponse> {
         return .init(
             input: input,
@@ -465,7 +465,7 @@ extension EBS {
         maxResults: Int? = nil,
         snapshotId: String,
         startingBlockIndex: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSnapshotBlocksRequest, ListSnapshotBlocksResponse> {
         let input = ListSnapshotBlocksRequest(
             maxResults: maxResults, 

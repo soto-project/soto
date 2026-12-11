@@ -118,7 +118,7 @@ public struct S3Tables: AWSService {
     /// Creates a namespace. A namespace is a logical grouping of tables within your table bucket, which you can use to organize tables. For more information, see Create a namespace in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:CreateNamespace permission to use this operation.
     @Sendable
     @inlinable
-    public func createNamespace(_ input: CreateNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNamespaceResponse {
+    public func createNamespace(_ input: CreateNamespaceRequest, logger: Logger = .current) async throws -> CreateNamespaceResponse {
         try await self.client.execute(
             operation: "CreateNamespace", 
             path: "/namespaces/{tableBucketARN}", 
@@ -138,7 +138,7 @@ public struct S3Tables: AWSService {
     public func createNamespace(
         namespace: [String],
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNamespaceResponse {
         let input = CreateNamespaceRequest(
             namespace: namespace, 
@@ -150,7 +150,7 @@ public struct S3Tables: AWSService {
     /// Creates a new table associated with the given namespace in a table bucket. For more information, see Creating an Amazon S3 table in the Amazon Simple Storage Service User Guide.  Permissions    You must have the s3tables:CreateTable permission to use this operation.    If you use this operation with the optional metadata request parameter you must have the s3tables:PutTableData permission.    If you use this operation with the optional encryptionConfiguration request parameter you must have the s3tables:PutTableEncryption permission.    If you use this operation with the storageClassConfiguration request parameter, you must have the s3tables:PutTableStorageClass permission.   To create a table with tags, you must have the s3tables:TagResource permission in addition to s3tables:CreateTable permission.    Additionally, If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see Permissions requirements for S3 Tables SSE-KMS encryption.
     @Sendable
     @inlinable
-    public func createTable(_ input: CreateTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTableResponse {
+    public func createTable(_ input: CreateTableRequest, logger: Logger = .current) async throws -> CreateTableResponse {
         try await self.client.execute(
             operation: "CreateTable", 
             path: "/tables/{tableBucketARN}/{namespace}", 
@@ -182,7 +182,7 @@ public struct S3Tables: AWSService {
         storageClassConfiguration: StorageClassConfiguration? = nil,
         tableBucketARN: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTableResponse {
         let input = CreateTableRequest(
             encryptionConfiguration: encryptionConfiguration, 
@@ -200,7 +200,7 @@ public struct S3Tables: AWSService {
     /// Creates a table bucket. For more information, see Creating a table bucket in the Amazon Simple Storage Service User Guide.  Permissions    You must have the s3tables:CreateTableBucket permission to use this operation.    If you use this operation with the optional encryptionConfiguration parameter you must have the s3tables:PutTableBucketEncryption permission.   If you use this operation with the storageClassConfiguration request parameter, you must have the s3tables:PutTableBucketStorageClass permission.   To create a table bucket with tags, you must have the s3tables:TagResource permission in addition to s3tables:CreateTableBucket permission.
     @Sendable
     @inlinable
-    public func createTableBucket(_ input: CreateTableBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTableBucketResponse {
+    public func createTableBucket(_ input: CreateTableBucketRequest, logger: Logger = .current) async throws -> CreateTableBucketResponse {
         try await self.client.execute(
             operation: "CreateTableBucket", 
             path: "/buckets", 
@@ -224,7 +224,7 @@ public struct S3Tables: AWSService {
         name: String,
         storageClassConfiguration: StorageClassConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTableBucketResponse {
         let input = CreateTableBucketRequest(
             encryptionConfiguration: encryptionConfiguration, 
@@ -238,7 +238,7 @@ public struct S3Tables: AWSService {
     /// Deletes a namespace. For more information, see Delete a namespace in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:DeleteNamespace permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteNamespace(_ input: DeleteNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteNamespace(_ input: DeleteNamespaceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteNamespace", 
             path: "/namespaces/{tableBucketARN}/{namespace}", 
@@ -258,7 +258,7 @@ public struct S3Tables: AWSService {
     public func deleteNamespace(
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteNamespaceRequest(
             namespace: namespace, 
@@ -270,7 +270,7 @@ public struct S3Tables: AWSService {
     /// Deletes a table. For more information, see Deleting an Amazon S3 table in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:DeleteTable permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteTable(_ input: DeleteTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTable(_ input: DeleteTableRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTable", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}", 
@@ -294,7 +294,7 @@ public struct S3Tables: AWSService {
         namespace: String,
         tableBucketARN: String,
         versionToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTableRequest(
             name: name, 
@@ -308,7 +308,7 @@ public struct S3Tables: AWSService {
     /// Deletes a table bucket. For more information, see Deleting a table bucket in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:DeleteTableBucket permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteTableBucket(_ input: DeleteTableBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTableBucket(_ input: DeleteTableBucketRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTableBucket", 
             path: "/buckets/{tableBucketARN}", 
@@ -326,7 +326,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func deleteTableBucket(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTableBucketRequest(
             tableBucketARN: tableBucketARN
@@ -337,7 +337,7 @@ public struct S3Tables: AWSService {
     /// Deletes the encryption configuration for a table bucket.  Permissions  You must have the s3tables:DeleteTableBucketEncryption permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteTableBucketEncryption(_ input: DeleteTableBucketEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTableBucketEncryption(_ input: DeleteTableBucketEncryptionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTableBucketEncryption", 
             path: "/buckets/{tableBucketARN}/encryption", 
@@ -355,7 +355,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func deleteTableBucketEncryption(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTableBucketEncryptionRequest(
             tableBucketARN: tableBucketARN
@@ -366,7 +366,7 @@ public struct S3Tables: AWSService {
     /// Deletes the metrics configuration for a table bucket.  Permissions  You must have the s3tables:DeleteTableBucketMetricsConfiguration permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteTableBucketMetricsConfiguration(_ input: DeleteTableBucketMetricsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTableBucketMetricsConfiguration(_ input: DeleteTableBucketMetricsConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTableBucketMetricsConfiguration", 
             path: "/buckets/{tableBucketARN}/metrics", 
@@ -384,7 +384,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func deleteTableBucketMetricsConfiguration(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTableBucketMetricsConfigurationRequest(
             tableBucketARN: tableBucketARN
@@ -395,7 +395,7 @@ public struct S3Tables: AWSService {
     /// Deletes a table bucket policy. For more information, see Deleting a table bucket policy in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:DeleteTableBucketPolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteTableBucketPolicy(_ input: DeleteTableBucketPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTableBucketPolicy(_ input: DeleteTableBucketPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTableBucketPolicy", 
             path: "/buckets/{tableBucketARN}/policy", 
@@ -413,7 +413,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func deleteTableBucketPolicy(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTableBucketPolicyRequest(
             tableBucketARN: tableBucketARN
@@ -424,7 +424,7 @@ public struct S3Tables: AWSService {
     /// Deletes the replication configuration for a table bucket. After deletion, new table updates will no longer be replicated to destination buckets, though existing replicated tables will remain in destination buckets.  Permissions  You must have the s3tables:DeleteTableBucketReplication permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteTableBucketReplication(_ input: DeleteTableBucketReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTableBucketReplication(_ input: DeleteTableBucketReplicationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTableBucketReplication", 
             path: "/table-bucket-replication", 
@@ -444,7 +444,7 @@ public struct S3Tables: AWSService {
     public func deleteTableBucketReplication(
         tableBucketARN: String,
         versionToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTableBucketReplicationRequest(
             tableBucketARN: tableBucketARN, 
@@ -456,7 +456,7 @@ public struct S3Tables: AWSService {
     /// Deletes a table policy. For more information, see Deleting a table policy in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:DeleteTablePolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteTablePolicy(_ input: DeleteTablePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTablePolicy(_ input: DeleteTablePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTablePolicy", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/policy", 
@@ -478,7 +478,7 @@ public struct S3Tables: AWSService {
         name: String,
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTablePolicyRequest(
             name: name, 
@@ -491,7 +491,7 @@ public struct S3Tables: AWSService {
     /// Deletes the replication configuration for a specific table. After deletion, new updates to this table will no longer be replicated to destination tables, though existing replicated copies will remain in destination buckets.  Permissions  You must have the s3tables:DeleteTableReplication permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteTableReplication(_ input: DeleteTableReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTableReplication(_ input: DeleteTableReplicationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTableReplication", 
             path: "/table-replication", 
@@ -511,7 +511,7 @@ public struct S3Tables: AWSService {
     public func deleteTableReplication(
         tableArn: String,
         versionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTableReplicationRequest(
             tableArn: tableArn, 
@@ -523,7 +523,7 @@ public struct S3Tables: AWSService {
     /// Gets details about a namespace. For more information, see Table namespaces in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetNamespace permission to use this operation.
     @Sendable
     @inlinable
-    public func getNamespace(_ input: GetNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNamespaceResponse {
+    public func getNamespace(_ input: GetNamespaceRequest, logger: Logger = .current) async throws -> GetNamespaceResponse {
         try await self.client.execute(
             operation: "GetNamespace", 
             path: "/namespaces/{tableBucketARN}/{namespace}", 
@@ -543,7 +543,7 @@ public struct S3Tables: AWSService {
     public func getNamespace(
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNamespaceResponse {
         let input = GetNamespaceRequest(
             namespace: namespace, 
@@ -555,7 +555,7 @@ public struct S3Tables: AWSService {
     /// Gets details about a table. For more information, see S3 Tables in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTable permission to use this operation.
     @Sendable
     @inlinable
-    public func getTable(_ input: GetTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableResponse {
+    public func getTable(_ input: GetTableRequest, logger: Logger = .current) async throws -> GetTableResponse {
         try await self.client.execute(
             operation: "GetTable", 
             path: "/get-table", 
@@ -579,7 +579,7 @@ public struct S3Tables: AWSService {
         namespace: String? = nil,
         tableArn: String? = nil,
         tableBucketARN: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableResponse {
         let input = GetTableRequest(
             name: name, 
@@ -593,7 +593,7 @@ public struct S3Tables: AWSService {
     /// Gets details on a table bucket. For more information, see Viewing details about an Amazon S3 table bucket in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTableBucket permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableBucket(_ input: GetTableBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableBucketResponse {
+    public func getTableBucket(_ input: GetTableBucketRequest, logger: Logger = .current) async throws -> GetTableBucketResponse {
         try await self.client.execute(
             operation: "GetTableBucket", 
             path: "/buckets/{tableBucketARN}", 
@@ -611,7 +611,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableBucket(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableBucketResponse {
         let input = GetTableBucketRequest(
             tableBucketARN: tableBucketARN
@@ -622,7 +622,7 @@ public struct S3Tables: AWSService {
     /// Gets the encryption configuration for a table bucket.  Permissions  You must have the s3tables:GetTableBucketEncryption permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableBucketEncryption(_ input: GetTableBucketEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableBucketEncryptionResponse {
+    public func getTableBucketEncryption(_ input: GetTableBucketEncryptionRequest, logger: Logger = .current) async throws -> GetTableBucketEncryptionResponse {
         try await self.client.execute(
             operation: "GetTableBucketEncryption", 
             path: "/buckets/{tableBucketARN}/encryption", 
@@ -640,7 +640,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableBucketEncryption(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableBucketEncryptionResponse {
         let input = GetTableBucketEncryptionRequest(
             tableBucketARN: tableBucketARN
@@ -651,7 +651,7 @@ public struct S3Tables: AWSService {
     /// Gets details about a maintenance configuration for a given table bucket. For more information, see Amazon S3 table bucket maintenance in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTableBucketMaintenanceConfiguration permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableBucketMaintenanceConfiguration(_ input: GetTableBucketMaintenanceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableBucketMaintenanceConfigurationResponse {
+    public func getTableBucketMaintenanceConfiguration(_ input: GetTableBucketMaintenanceConfigurationRequest, logger: Logger = .current) async throws -> GetTableBucketMaintenanceConfigurationResponse {
         try await self.client.execute(
             operation: "GetTableBucketMaintenanceConfiguration", 
             path: "/buckets/{tableBucketARN}/maintenance", 
@@ -669,7 +669,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableBucketMaintenanceConfiguration(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableBucketMaintenanceConfigurationResponse {
         let input = GetTableBucketMaintenanceConfigurationRequest(
             tableBucketARN: tableBucketARN
@@ -680,7 +680,7 @@ public struct S3Tables: AWSService {
     /// Gets the metrics configuration for a table bucket.  Permissions  You must have the s3tables:GetTableBucketMetricsConfiguration permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableBucketMetricsConfiguration(_ input: GetTableBucketMetricsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableBucketMetricsConfigurationResponse {
+    public func getTableBucketMetricsConfiguration(_ input: GetTableBucketMetricsConfigurationRequest, logger: Logger = .current) async throws -> GetTableBucketMetricsConfigurationResponse {
         try await self.client.execute(
             operation: "GetTableBucketMetricsConfiguration", 
             path: "/buckets/{tableBucketARN}/metrics", 
@@ -698,7 +698,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableBucketMetricsConfiguration(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableBucketMetricsConfigurationResponse {
         let input = GetTableBucketMetricsConfigurationRequest(
             tableBucketARN: tableBucketARN
@@ -709,7 +709,7 @@ public struct S3Tables: AWSService {
     /// Gets details about a table bucket policy. For more information, see Viewing a table bucket policy in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTableBucketPolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableBucketPolicy(_ input: GetTableBucketPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableBucketPolicyResponse {
+    public func getTableBucketPolicy(_ input: GetTableBucketPolicyRequest, logger: Logger = .current) async throws -> GetTableBucketPolicyResponse {
         try await self.client.execute(
             operation: "GetTableBucketPolicy", 
             path: "/buckets/{tableBucketARN}/policy", 
@@ -727,7 +727,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableBucketPolicy(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableBucketPolicyResponse {
         let input = GetTableBucketPolicyRequest(
             tableBucketARN: tableBucketARN
@@ -738,7 +738,7 @@ public struct S3Tables: AWSService {
     /// Retrieves the replication configuration for a table bucket.This operation returns the IAM role, versionToken, and replication rules that define how tables in this bucket are replicated to other buckets.  Permissions  You must have the s3tables:GetTableBucketReplication permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableBucketReplication(_ input: GetTableBucketReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableBucketReplicationResponse {
+    public func getTableBucketReplication(_ input: GetTableBucketReplicationRequest, logger: Logger = .current) async throws -> GetTableBucketReplicationResponse {
         try await self.client.execute(
             operation: "GetTableBucketReplication", 
             path: "/table-bucket-replication", 
@@ -756,7 +756,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableBucketReplication(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableBucketReplicationResponse {
         let input = GetTableBucketReplicationRequest(
             tableBucketARN: tableBucketARN
@@ -767,7 +767,7 @@ public struct S3Tables: AWSService {
     /// Retrieves the storage class configuration for a specific table. This allows you to view the storage class settings that apply to an individual table, which may differ from the table bucket's default configuration.  Permissions  You must have the s3tables:GetTableBucketStorageClass permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableBucketStorageClass(_ input: GetTableBucketStorageClassRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableBucketStorageClassResponse {
+    public func getTableBucketStorageClass(_ input: GetTableBucketStorageClassRequest, logger: Logger = .current) async throws -> GetTableBucketStorageClassResponse {
         try await self.client.execute(
             operation: "GetTableBucketStorageClass", 
             path: "/buckets/{tableBucketARN}/storage-class", 
@@ -785,7 +785,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableBucketStorageClass(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableBucketStorageClassResponse {
         let input = GetTableBucketStorageClassRequest(
             tableBucketARN: tableBucketARN
@@ -796,7 +796,7 @@ public struct S3Tables: AWSService {
     /// Gets the encryption configuration for a table.  Permissions  You must have the s3tables:GetTableEncryption permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableEncryption(_ input: GetTableEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableEncryptionResponse {
+    public func getTableEncryption(_ input: GetTableEncryptionRequest, logger: Logger = .current) async throws -> GetTableEncryptionResponse {
         try await self.client.execute(
             operation: "GetTableEncryption", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/encryption", 
@@ -818,7 +818,7 @@ public struct S3Tables: AWSService {
         name: String,
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableEncryptionResponse {
         let input = GetTableEncryptionRequest(
             name: name, 
@@ -831,7 +831,7 @@ public struct S3Tables: AWSService {
     /// Gets details about the maintenance configuration of a table. For more information, see S3 Tables maintenance in the Amazon Simple Storage Service User Guide.  Permissions    You must have the s3tables:GetTableMaintenanceConfiguration permission to use this operation.    You must have the s3tables:GetTableData permission to use set the compaction strategy to sort or zorder.
     @Sendable
     @inlinable
-    public func getTableMaintenanceConfiguration(_ input: GetTableMaintenanceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableMaintenanceConfigurationResponse {
+    public func getTableMaintenanceConfiguration(_ input: GetTableMaintenanceConfigurationRequest, logger: Logger = .current) async throws -> GetTableMaintenanceConfigurationResponse {
         try await self.client.execute(
             operation: "GetTableMaintenanceConfiguration", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/maintenance", 
@@ -853,7 +853,7 @@ public struct S3Tables: AWSService {
         name: String,
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableMaintenanceConfigurationResponse {
         let input = GetTableMaintenanceConfigurationRequest(
             name: name, 
@@ -866,7 +866,7 @@ public struct S3Tables: AWSService {
     /// Gets the status of a maintenance job for a table. For more information, see S3 Tables maintenance in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTableMaintenanceJobStatus permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableMaintenanceJobStatus(_ input: GetTableMaintenanceJobStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableMaintenanceJobStatusResponse {
+    public func getTableMaintenanceJobStatus(_ input: GetTableMaintenanceJobStatusRequest, logger: Logger = .current) async throws -> GetTableMaintenanceJobStatusResponse {
         try await self.client.execute(
             operation: "GetTableMaintenanceJobStatus", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/maintenance-job-status", 
@@ -888,7 +888,7 @@ public struct S3Tables: AWSService {
         name: String,
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableMaintenanceJobStatusResponse {
         let input = GetTableMaintenanceJobStatusRequest(
             name: name, 
@@ -901,7 +901,7 @@ public struct S3Tables: AWSService {
     /// Gets the location of the table metadata.  Permissions  You must have the s3tables:GetTableMetadataLocation permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableMetadataLocation(_ input: GetTableMetadataLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableMetadataLocationResponse {
+    public func getTableMetadataLocation(_ input: GetTableMetadataLocationRequest, logger: Logger = .current) async throws -> GetTableMetadataLocationResponse {
         try await self.client.execute(
             operation: "GetTableMetadataLocation", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/metadata-location", 
@@ -923,7 +923,7 @@ public struct S3Tables: AWSService {
         name: String,
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableMetadataLocationResponse {
         let input = GetTableMetadataLocationRequest(
             name: name, 
@@ -936,7 +936,7 @@ public struct S3Tables: AWSService {
     /// Gets details about a table policy. For more information, see Viewing a table policy in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTablePolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func getTablePolicy(_ input: GetTablePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTablePolicyResponse {
+    public func getTablePolicy(_ input: GetTablePolicyRequest, logger: Logger = .current) async throws -> GetTablePolicyResponse {
         try await self.client.execute(
             operation: "GetTablePolicy", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/policy", 
@@ -958,7 +958,7 @@ public struct S3Tables: AWSService {
         name: String,
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTablePolicyResponse {
         let input = GetTablePolicyRequest(
             name: name, 
@@ -971,7 +971,7 @@ public struct S3Tables: AWSService {
     /// Retrieves the expiration configuration settings for records in a table, and the status of the configuration. If the status of the configuration is enabled, records expire and are automatically removed from the table after the specified number of days.  Permissions  You must have the s3tables:GetTableRecordExpirationConfiguration permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableRecordExpirationConfiguration(_ input: GetTableRecordExpirationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableRecordExpirationConfigurationResponse {
+    public func getTableRecordExpirationConfiguration(_ input: GetTableRecordExpirationConfigurationRequest, logger: Logger = .current) async throws -> GetTableRecordExpirationConfigurationResponse {
         try await self.client.execute(
             operation: "GetTableRecordExpirationConfiguration", 
             path: "/table-record-expiration", 
@@ -989,7 +989,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableRecordExpirationConfiguration(
         tableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableRecordExpirationConfigurationResponse {
         let input = GetTableRecordExpirationConfigurationRequest(
             tableArn: tableArn
@@ -1000,7 +1000,7 @@ public struct S3Tables: AWSService {
     /// Retrieves the status, metrics, and details of the latest record expiration job for a table. This includes when the job ran, and whether it succeeded or failed. If the job ran successfully, this also includes statistics about the records that were removed.  Permissions  You must have the s3tables:GetTableRecordExpirationJobStatus permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableRecordExpirationJobStatus(_ input: GetTableRecordExpirationJobStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableRecordExpirationJobStatusResponse {
+    public func getTableRecordExpirationJobStatus(_ input: GetTableRecordExpirationJobStatusRequest, logger: Logger = .current) async throws -> GetTableRecordExpirationJobStatusResponse {
         try await self.client.execute(
             operation: "GetTableRecordExpirationJobStatus", 
             path: "/table-record-expiration-job-status", 
@@ -1018,7 +1018,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableRecordExpirationJobStatus(
         tableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableRecordExpirationJobStatusResponse {
         let input = GetTableRecordExpirationJobStatusRequest(
             tableArn: tableArn
@@ -1029,7 +1029,7 @@ public struct S3Tables: AWSService {
     /// Retrieves the replication configuration for a specific table.  Permissions  You must have the s3tables:GetTableReplication permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableReplication(_ input: GetTableReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableReplicationResponse {
+    public func getTableReplication(_ input: GetTableReplicationRequest, logger: Logger = .current) async throws -> GetTableReplicationResponse {
         try await self.client.execute(
             operation: "GetTableReplication", 
             path: "/table-replication", 
@@ -1047,7 +1047,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableReplication(
         tableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableReplicationResponse {
         let input = GetTableReplicationRequest(
             tableArn: tableArn
@@ -1058,7 +1058,7 @@ public struct S3Tables: AWSService {
     /// Retrieves the replication status for a table, including the status of replication to each destination. This operation provides visibility into replication health and progress.  Permissions  You must have the s3tables:GetTableReplicationStatus permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableReplicationStatus(_ input: GetTableReplicationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableReplicationStatusResponse {
+    public func getTableReplicationStatus(_ input: GetTableReplicationStatusRequest, logger: Logger = .current) async throws -> GetTableReplicationStatusResponse {
         try await self.client.execute(
             operation: "GetTableReplicationStatus", 
             path: "/replication-status", 
@@ -1076,7 +1076,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func getTableReplicationStatus(
         tableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableReplicationStatusResponse {
         let input = GetTableReplicationStatusRequest(
             tableArn: tableArn
@@ -1087,7 +1087,7 @@ public struct S3Tables: AWSService {
     /// Retrieves the storage class configuration for a specific table. This allows you to view the storage class settings that apply to an individual table, which may differ from the table bucket's default configuration.  Permissions  You must have the s3tables:GetTableStorageClass permission to use this operation.
     @Sendable
     @inlinable
-    public func getTableStorageClass(_ input: GetTableStorageClassRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableStorageClassResponse {
+    public func getTableStorageClass(_ input: GetTableStorageClassRequest, logger: Logger = .current) async throws -> GetTableStorageClassResponse {
         try await self.client.execute(
             operation: "GetTableStorageClass", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/storage-class", 
@@ -1109,7 +1109,7 @@ public struct S3Tables: AWSService {
         name: String,
         namespace: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableStorageClassResponse {
         let input = GetTableStorageClassRequest(
             name: name, 
@@ -1122,7 +1122,7 @@ public struct S3Tables: AWSService {
     /// Lists the namespaces within a table bucket. For more information, see Table namespaces in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:ListNamespaces permission to use this operation.
     @Sendable
     @inlinable
-    public func listNamespaces(_ input: ListNamespacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNamespacesResponse {
+    public func listNamespaces(_ input: ListNamespacesRequest, logger: Logger = .current) async throws -> ListNamespacesResponse {
         try await self.client.execute(
             operation: "ListNamespaces", 
             path: "/namespaces/{tableBucketARN}", 
@@ -1146,7 +1146,7 @@ public struct S3Tables: AWSService {
         maxNamespaces: Int? = nil,
         prefix: String? = nil,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNamespacesResponse {
         let input = ListNamespacesRequest(
             continuationToken: continuationToken, 
@@ -1160,7 +1160,7 @@ public struct S3Tables: AWSService {
     /// Lists table buckets for your account. For more information, see S3 Table buckets in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:ListTableBuckets permission to use this operation.
     @Sendable
     @inlinable
-    public func listTableBuckets(_ input: ListTableBucketsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTableBucketsResponse {
+    public func listTableBuckets(_ input: ListTableBucketsRequest, logger: Logger = .current) async throws -> ListTableBucketsResponse {
         try await self.client.execute(
             operation: "ListTableBuckets", 
             path: "/buckets", 
@@ -1184,7 +1184,7 @@ public struct S3Tables: AWSService {
         maxBuckets: Int? = nil,
         prefix: String? = nil,
         type: TableBucketType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTableBucketsResponse {
         let input = ListTableBucketsRequest(
             continuationToken: continuationToken, 
@@ -1198,7 +1198,7 @@ public struct S3Tables: AWSService {
     /// List tables in the given table bucket. For more information, see S3 Tables in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:ListTables permission to use this operation.
     @Sendable
     @inlinable
-    public func listTables(_ input: ListTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTablesResponse {
+    public func listTables(_ input: ListTablesRequest, logger: Logger = .current) async throws -> ListTablesResponse {
         try await self.client.execute(
             operation: "ListTables", 
             path: "/tables/{tableBucketARN}", 
@@ -1224,7 +1224,7 @@ public struct S3Tables: AWSService {
         namespace: String? = nil,
         prefix: String? = nil,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTablesResponse {
         let input = ListTablesRequest(
             continuationToken: continuationToken, 
@@ -1239,7 +1239,7 @@ public struct S3Tables: AWSService {
     /// Lists all of the tags applied to a specified Amazon S3 Tables resource. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to resources.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:ListTagsForResource permission to use this operation.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tag/{resourceArn}", 
@@ -1257,7 +1257,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1268,7 +1268,7 @@ public struct S3Tables: AWSService {
     /// Sets the encryption configuration for a table bucket.  Permissions  You must have the s3tables:PutTableBucketEncryption permission to use this operation.  If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see Permissions requirements for S3 Tables SSE-KMS encryption in the Amazon Simple Storage Service User Guide.
     @Sendable
     @inlinable
-    public func putTableBucketEncryption(_ input: PutTableBucketEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTableBucketEncryption(_ input: PutTableBucketEncryptionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTableBucketEncryption", 
             path: "/buckets/{tableBucketARN}/encryption", 
@@ -1288,7 +1288,7 @@ public struct S3Tables: AWSService {
     public func putTableBucketEncryption(
         encryptionConfiguration: EncryptionConfiguration,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTableBucketEncryptionRequest(
             encryptionConfiguration: encryptionConfiguration, 
@@ -1300,7 +1300,7 @@ public struct S3Tables: AWSService {
     /// Creates a new maintenance configuration or replaces an existing maintenance configuration for a table bucket. For more information, see Amazon S3 table bucket maintenance in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:PutTableBucketMaintenanceConfiguration permission to use this operation.
     @Sendable
     @inlinable
-    public func putTableBucketMaintenanceConfiguration(_ input: PutTableBucketMaintenanceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTableBucketMaintenanceConfiguration(_ input: PutTableBucketMaintenanceConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTableBucketMaintenanceConfiguration", 
             path: "/buckets/{tableBucketARN}/maintenance/{type}", 
@@ -1322,7 +1322,7 @@ public struct S3Tables: AWSService {
         tableBucketARN: String,
         type: TableBucketMaintenanceType,
         value: TableBucketMaintenanceConfigurationValue,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTableBucketMaintenanceConfigurationRequest(
             tableBucketARN: tableBucketARN, 
@@ -1335,7 +1335,7 @@ public struct S3Tables: AWSService {
     /// Sets the metrics configuration for a table bucket.  Permissions  You must have the s3tables:PutTableBucketMetricsConfiguration permission to use this operation.
     @Sendable
     @inlinable
-    public func putTableBucketMetricsConfiguration(_ input: PutTableBucketMetricsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTableBucketMetricsConfiguration(_ input: PutTableBucketMetricsConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTableBucketMetricsConfiguration", 
             path: "/buckets/{tableBucketARN}/metrics", 
@@ -1353,7 +1353,7 @@ public struct S3Tables: AWSService {
     @inlinable
     public func putTableBucketMetricsConfiguration(
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTableBucketMetricsConfigurationRequest(
             tableBucketARN: tableBucketARN
@@ -1364,7 +1364,7 @@ public struct S3Tables: AWSService {
     /// Creates a new table bucket policy or replaces an existing table bucket policy for a table bucket. For more information, see Adding a table bucket policy in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:PutTableBucketPolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func putTableBucketPolicy(_ input: PutTableBucketPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTableBucketPolicy(_ input: PutTableBucketPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTableBucketPolicy", 
             path: "/buckets/{tableBucketARN}/policy", 
@@ -1384,7 +1384,7 @@ public struct S3Tables: AWSService {
     public func putTableBucketPolicy(
         resourcePolicy: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTableBucketPolicyRequest(
             resourcePolicy: resourcePolicy, 
@@ -1396,7 +1396,7 @@ public struct S3Tables: AWSService {
     /// Creates or updates the replication configuration for a table bucket. This operation defines how tables in the source bucket are replicated to destination buckets. Replication helps ensure data availability and disaster recovery across regions or accounts.  Permissions    You must have the s3tables:PutTableBucketReplication permission to use this operation. The IAM role specified in the configuration must have permissions to read from the source bucket and write permissions to all destination buckets.   You must also have the following permissions:    s3tables:GetTable permission on the source table.    s3tables:ListTables permission on the bucket containing the table.    s3tables:CreateTable permission for the destination.    s3tables:CreateNamespace permission for the destination.    s3tables:GetTableMaintenanceConfig permission for the source bucket.    s3tables:PutTableMaintenanceConfig permission for the destination bucket.     You must have iam:PassRole permission with condition allowing roles to be passed to replication.s3tables.amazonaws.com.
     @Sendable
     @inlinable
-    public func putTableBucketReplication(_ input: PutTableBucketReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTableBucketReplicationResponse {
+    public func putTableBucketReplication(_ input: PutTableBucketReplicationRequest, logger: Logger = .current) async throws -> PutTableBucketReplicationResponse {
         try await self.client.execute(
             operation: "PutTableBucketReplication", 
             path: "/table-bucket-replication", 
@@ -1418,7 +1418,7 @@ public struct S3Tables: AWSService {
         configuration: TableBucketReplicationConfiguration,
         tableBucketARN: String,
         versionToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTableBucketReplicationResponse {
         let input = PutTableBucketReplicationRequest(
             configuration: configuration, 
@@ -1431,7 +1431,7 @@ public struct S3Tables: AWSService {
     /// Sets or updates the storage class configuration for a table bucket. This configuration serves as the default storage class for all new tables created in the bucket, allowing you to optimize storage costs at the bucket level.  Permissions  You must have the s3tables:PutTableBucketStorageClass permission to use this operation.
     @Sendable
     @inlinable
-    public func putTableBucketStorageClass(_ input: PutTableBucketStorageClassRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTableBucketStorageClass(_ input: PutTableBucketStorageClassRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTableBucketStorageClass", 
             path: "/buckets/{tableBucketARN}/storage-class", 
@@ -1451,7 +1451,7 @@ public struct S3Tables: AWSService {
     public func putTableBucketStorageClass(
         storageClassConfiguration: StorageClassConfiguration,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTableBucketStorageClassRequest(
             storageClassConfiguration: storageClassConfiguration, 
@@ -1463,7 +1463,7 @@ public struct S3Tables: AWSService {
     /// Creates a new maintenance configuration or replaces an existing maintenance configuration for a table. For more information, see S3 Tables maintenance in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:PutTableMaintenanceConfiguration permission to use this operation.
     @Sendable
     @inlinable
-    public func putTableMaintenanceConfiguration(_ input: PutTableMaintenanceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTableMaintenanceConfiguration(_ input: PutTableMaintenanceConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTableMaintenanceConfiguration", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/maintenance/{type}", 
@@ -1489,7 +1489,7 @@ public struct S3Tables: AWSService {
         tableBucketARN: String,
         type: TableMaintenanceType,
         value: TableMaintenanceConfigurationValue,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTableMaintenanceConfigurationRequest(
             name: name, 
@@ -1504,7 +1504,7 @@ public struct S3Tables: AWSService {
     /// Creates a new table policy or replaces an existing table policy for a table. For more information, see Adding a table policy in the Amazon Simple Storage Service User Guide.   Permissions  You must have the s3tables:PutTablePolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func putTablePolicy(_ input: PutTablePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTablePolicy(_ input: PutTablePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTablePolicy", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/policy", 
@@ -1528,7 +1528,7 @@ public struct S3Tables: AWSService {
         namespace: String,
         resourcePolicy: String,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTablePolicyRequest(
             name: name, 
@@ -1542,7 +1542,7 @@ public struct S3Tables: AWSService {
     /// Creates or updates the expiration configuration settings for records in a table, including the status of the configuration. If you enable record expiration for a table, records expire and are automatically removed from the table after the number of days that you specify.  Permissions  You must have the s3tables:PutTableRecordExpirationConfiguration permission to use this operation.
     @Sendable
     @inlinable
-    public func putTableRecordExpirationConfiguration(_ input: PutTableRecordExpirationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTableRecordExpirationConfiguration(_ input: PutTableRecordExpirationConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTableRecordExpirationConfiguration", 
             path: "/table-record-expiration", 
@@ -1562,7 +1562,7 @@ public struct S3Tables: AWSService {
     public func putTableRecordExpirationConfiguration(
         tableArn: String,
         value: TableRecordExpirationConfigurationValue,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTableRecordExpirationConfigurationRequest(
             tableArn: tableArn, 
@@ -1574,7 +1574,7 @@ public struct S3Tables: AWSService {
     /// Creates or updates the replication configuration for a specific table. This operation allows you to define table-level replication independently of bucket-level replication, providing granular control over which tables are replicated and where.  Permissions    You must have the s3tables:PutTableReplication permission to use this operation. The IAM role specified in the configuration must have permissions to read from the source table and write to all destination tables.   You must also have the following permissions:    s3tables:GetTable permission on the source table being replicated.    s3tables:CreateTable permission for the destination.    s3tables:CreateNamespace permission for the destination.    s3tables:GetTableMaintenanceConfig permission for the source table.    s3tables:PutTableMaintenanceConfig permission for the destination table.     You must have iam:PassRole permission with condition allowing roles to be passed to replication.s3tables.amazonaws.com.
     @Sendable
     @inlinable
-    public func putTableReplication(_ input: PutTableReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTableReplicationResponse {
+    public func putTableReplication(_ input: PutTableReplicationRequest, logger: Logger = .current) async throws -> PutTableReplicationResponse {
         try await self.client.execute(
             operation: "PutTableReplication", 
             path: "/table-replication", 
@@ -1596,7 +1596,7 @@ public struct S3Tables: AWSService {
         configuration: TableReplicationConfiguration,
         tableArn: String,
         versionToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTableReplicationResponse {
         let input = PutTableReplicationRequest(
             configuration: configuration, 
@@ -1609,7 +1609,7 @@ public struct S3Tables: AWSService {
     /// Renames a table or a namespace. For more information, see S3 Tables in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:RenameTable permission to use this operation.
     @Sendable
     @inlinable
-    public func renameTable(_ input: RenameTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func renameTable(_ input: RenameTableRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RenameTable", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/rename", 
@@ -1637,7 +1637,7 @@ public struct S3Tables: AWSService {
         newNamespaceName: String? = nil,
         tableBucketARN: String,
         versionToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RenameTableRequest(
             name: name, 
@@ -1653,7 +1653,7 @@ public struct S3Tables: AWSService {
     /// Applies one or more user-defined tags to an Amazon S3 Tables resource or updates existing tags. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 tags for each S3 resource.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:TagResource permission to use this operation.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tag/{resourceArn}", 
@@ -1673,7 +1673,7 @@ public struct S3Tables: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1685,7 +1685,7 @@ public struct S3Tables: AWSService {
     /// Removes the specified user-defined tags from an Amazon S3 Tables resource. You can pass one or more tag keys.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:UntagResource permission to use this operation.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tag/{resourceArn}", 
@@ -1705,7 +1705,7 @@ public struct S3Tables: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1717,7 +1717,7 @@ public struct S3Tables: AWSService {
     /// Updates the metadata location for a table. The metadata location of a table must be an S3 URI that begins with the table's warehouse location. The metadata location for an Apache Iceberg table must end with .metadata.json, or if the metadata file is Gzip-compressed, .metadata.json.gz.  Permissions  You must have the s3tables:UpdateTableMetadataLocation permission to use this operation.
     @Sendable
     @inlinable
-    public func updateTableMetadataLocation(_ input: UpdateTableMetadataLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTableMetadataLocationResponse {
+    public func updateTableMetadataLocation(_ input: UpdateTableMetadataLocationRequest, logger: Logger = .current) async throws -> UpdateTableMetadataLocationResponse {
         try await self.client.execute(
             operation: "UpdateTableMetadataLocation", 
             path: "/tables/{tableBucketARN}/{namespace}/{name}/metadata-location", 
@@ -1743,7 +1743,7 @@ public struct S3Tables: AWSService {
         namespace: String,
         tableBucketARN: String,
         versionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTableMetadataLocationResponse {
         let input = UpdateTableMetadataLocationRequest(
             metadataLocation: metadataLocation, 
@@ -1777,7 +1777,7 @@ extension S3Tables {
     @inlinable
     public func listNamespacesPaginator(
         _ input: ListNamespacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNamespacesRequest, ListNamespacesResponse> {
         return .init(
             input: input,
@@ -1799,7 +1799,7 @@ extension S3Tables {
         maxNamespaces: Int? = nil,
         prefix: String? = nil,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNamespacesRequest, ListNamespacesResponse> {
         let input = ListNamespacesRequest(
             maxNamespaces: maxNamespaces, 
@@ -1817,7 +1817,7 @@ extension S3Tables {
     @inlinable
     public func listTableBucketsPaginator(
         _ input: ListTableBucketsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTableBucketsRequest, ListTableBucketsResponse> {
         return .init(
             input: input,
@@ -1839,7 +1839,7 @@ extension S3Tables {
         maxBuckets: Int? = nil,
         prefix: String? = nil,
         type: TableBucketType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTableBucketsRequest, ListTableBucketsResponse> {
         let input = ListTableBucketsRequest(
             maxBuckets: maxBuckets, 
@@ -1857,7 +1857,7 @@ extension S3Tables {
     @inlinable
     public func listTablesPaginator(
         _ input: ListTablesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTablesRequest, ListTablesResponse> {
         return .init(
             input: input,
@@ -1881,7 +1881,7 @@ extension S3Tables {
         namespace: String? = nil,
         prefix: String? = nil,
         tableBucketARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTablesRequest, ListTablesResponse> {
         let input = ListTablesRequest(
             maxTables: maxTables, 

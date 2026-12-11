@@ -147,7 +147,7 @@ public struct Amp: AWSService {
     /// The CreateAlertManagerDefinition operation creates the alert manager definition in a workspace. If a workspace already has an alert manager definition, don't use this operation to update it. Instead, use PutAlertManagerDefinition.
     @Sendable
     @inlinable
-    public func createAlertManagerDefinition(_ input: CreateAlertManagerDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAlertManagerDefinitionResponse {
+    public func createAlertManagerDefinition(_ input: CreateAlertManagerDefinitionRequest, logger: Logger = .current) async throws -> CreateAlertManagerDefinitionResponse {
         try await self.client.execute(
             operation: "CreateAlertManagerDefinition", 
             path: "/workspaces/{workspaceId}/alertmanager/definition", 
@@ -169,7 +169,7 @@ public struct Amp: AWSService {
         clientToken: String? = CreateAlertManagerDefinitionRequest.idempotencyToken(),
         data: AWSBase64Data,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAlertManagerDefinitionResponse {
         let input = CreateAlertManagerDefinitionRequest(
             clientToken: clientToken, 
@@ -182,7 +182,7 @@ public struct Amp: AWSService {
     /// Creates an anomaly detector within a workspace using the Random Cut Forest algorithm for time-series analysis. The anomaly detector analyzes Amazon Managed Service for Prometheus metrics to identify unusual patterns and behaviors.
     @Sendable
     @inlinable
-    public func createAnomalyDetector(_ input: CreateAnomalyDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnomalyDetectorResponse {
+    public func createAnomalyDetector(_ input: CreateAnomalyDetectorRequest, logger: Logger = .current) async throws -> CreateAnomalyDetectorResponse {
         try await self.client.execute(
             operation: "CreateAnomalyDetector", 
             path: "/workspaces/{workspaceId}/anomalydetectors", 
@@ -214,7 +214,7 @@ public struct Amp: AWSService {
         missingDataAction: AnomalyDetectorMissingDataAction? = nil,
         tags: [String: String]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnomalyDetectorResponse {
         let input = CreateAnomalyDetectorRequest(
             alias: alias, 
@@ -232,7 +232,7 @@ public struct Amp: AWSService {
     /// The CreateLoggingConfiguration operation creates rules and alerting logging configuration for the workspace. Use this operation to set the CloudWatch log group to which the logs will be published to.  These logging configurations are only for rules and alerting logs.
     @Sendable
     @inlinable
-    public func createLoggingConfiguration(_ input: CreateLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLoggingConfigurationResponse {
+    public func createLoggingConfiguration(_ input: CreateLoggingConfigurationRequest, logger: Logger = .current) async throws -> CreateLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "CreateLoggingConfiguration", 
             path: "/workspaces/{workspaceId}/logging", 
@@ -254,7 +254,7 @@ public struct Amp: AWSService {
         clientToken: String? = CreateLoggingConfigurationRequest.idempotencyToken(),
         logGroupArn: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLoggingConfigurationResponse {
         let input = CreateLoggingConfigurationRequest(
             clientToken: clientToken, 
@@ -267,7 +267,7 @@ public struct Amp: AWSService {
     /// Creates a query logging configuration for the specified workspace. This operation enables logging of queries that exceed the specified QSP threshold.
     @Sendable
     @inlinable
-    public func createQueryLoggingConfiguration(_ input: CreateQueryLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueryLoggingConfigurationResponse {
+    public func createQueryLoggingConfiguration(_ input: CreateQueryLoggingConfigurationRequest, logger: Logger = .current) async throws -> CreateQueryLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "CreateQueryLoggingConfiguration", 
             path: "/workspaces/{workspaceId}/logging/query", 
@@ -289,7 +289,7 @@ public struct Amp: AWSService {
         clientToken: String? = CreateQueryLoggingConfigurationRequest.idempotencyToken(),
         destinations: [LoggingDestination],
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueryLoggingConfigurationResponse {
         let input = CreateQueryLoggingConfigurationRequest(
             clientToken: clientToken, 
@@ -302,7 +302,7 @@ public struct Amp: AWSService {
     /// The CreateRuleGroupsNamespace operation creates a rule groups namespace within a workspace. A rule groups namespace is associated with exactly one rules file. A workspace can have multiple rule groups namespaces.  The combined length of a rule group namespace and a rule group name cannot exceed 721 UTF-8 bytes.  Use this operation only to create new rule groups namespaces. To update an existing rule groups namespace, use PutRuleGroupsNamespace.
     @Sendable
     @inlinable
-    public func createRuleGroupsNamespace(_ input: CreateRuleGroupsNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleGroupsNamespaceResponse {
+    public func createRuleGroupsNamespace(_ input: CreateRuleGroupsNamespaceRequest, logger: Logger = .current) async throws -> CreateRuleGroupsNamespaceResponse {
         try await self.client.execute(
             operation: "CreateRuleGroupsNamespace", 
             path: "/workspaces/{workspaceId}/rulegroupsnamespaces", 
@@ -328,7 +328,7 @@ public struct Amp: AWSService {
         name: String,
         tags: [String: String]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleGroupsNamespaceResponse {
         let input = CreateRuleGroupsNamespaceRequest(
             clientToken: clientToken, 
@@ -343,7 +343,7 @@ public struct Amp: AWSService {
     /// Creates a scraper to collect metrics from Prometheus-compatible sources. The scraper sends the collected metrics to Amazon Managed Service for Prometheus workspaces or CloudWatch datasets. You can configure scrapers to collect metrics from Amazon EKS clusters, Amazon MSK clusters, or from VPC-based sources that support DNS-based service discovery. Scrapers are flexible. You can configure a scraper to control which metrics to collect, the frequency of collection, which transformations to apply to the metrics, and more. An IAM role will be created for you that Amazon Managed Service for Prometheus uses to access the metrics in your source. You must configure this role with a policy that allows it to scrape metrics from your source. For Amazon EKS sources, see Configuring your Amazon EKS cluster in the Amazon Managed Service for Prometheus User Guide. The scrapeConfiguration parameter contains the base-64 encoded YAML configuration for the scraper. When creating a scraper, the service creates a Network Interface in each Availability Zone that are passed into CreateScraper through subnets. These network interfaces are used to connect to your source within the VPC for scraping metrics.  For more information about collectors, including what metrics are collected, and how to configure the scraper, see Using an Amazon Web Services managed collector in the Amazon Managed Service for Prometheus User Guide.
     @Sendable
     @inlinable
-    public func createScraper(_ input: CreateScraperRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScraperResponse {
+    public func createScraper(_ input: CreateScraperRequest, logger: Logger = .current) async throws -> CreateScraperResponse {
         try await self.client.execute(
             operation: "CreateScraper", 
             path: "/scrapers", 
@@ -375,7 +375,7 @@ public struct Amp: AWSService {
         scrapeConfiguration: ScrapeConfiguration,
         source: Source,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScraperResponse {
         let input = CreateScraperRequest(
             alias: alias, 
@@ -393,7 +393,7 @@ public struct Amp: AWSService {
     /// Creates a Prometheus workspace. A workspace is a logical space dedicated to the storage and querying of Prometheus metrics. You can have one or more workspaces in each Region in your account.
     @Sendable
     @inlinable
-    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceResponse {
+    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = .current) async throws -> CreateWorkspaceResponse {
         try await self.client.execute(
             operation: "CreateWorkspace", 
             path: "/workspaces", 
@@ -417,7 +417,7 @@ public struct Amp: AWSService {
         clientToken: String? = CreateWorkspaceRequest.idempotencyToken(),
         kmsKeyArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceResponse {
         let input = CreateWorkspaceRequest(
             alias: alias, 
@@ -431,7 +431,7 @@ public struct Amp: AWSService {
     /// Deletes the alert manager definition from a workspace.
     @Sendable
     @inlinable
-    public func deleteAlertManagerDefinition(_ input: DeleteAlertManagerDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAlertManagerDefinition(_ input: DeleteAlertManagerDefinitionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAlertManagerDefinition", 
             path: "/workspaces/{workspaceId}/alertmanager/definition", 
@@ -451,7 +451,7 @@ public struct Amp: AWSService {
     public func deleteAlertManagerDefinition(
         clientToken: String? = DeleteAlertManagerDefinitionRequest.idempotencyToken(),
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAlertManagerDefinitionRequest(
             clientToken: clientToken, 
@@ -463,7 +463,7 @@ public struct Amp: AWSService {
     /// Removes an anomaly detector from a workspace. This operation is idempotent.
     @Sendable
     @inlinable
-    public func deleteAnomalyDetector(_ input: DeleteAnomalyDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAnomalyDetector(_ input: DeleteAnomalyDetectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAnomalyDetector", 
             path: "/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}", 
@@ -485,7 +485,7 @@ public struct Amp: AWSService {
         anomalyDetectorId: String,
         clientToken: String? = DeleteAnomalyDetectorRequest.idempotencyToken(),
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAnomalyDetectorRequest(
             anomalyDetectorId: anomalyDetectorId, 
@@ -498,7 +498,7 @@ public struct Amp: AWSService {
     /// Deletes the rules and alerting logging configuration for a workspace.  These logging configurations are only for rules and alerting logs.
     @Sendable
     @inlinable
-    public func deleteLoggingConfiguration(_ input: DeleteLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLoggingConfiguration(_ input: DeleteLoggingConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLoggingConfiguration", 
             path: "/workspaces/{workspaceId}/logging", 
@@ -518,7 +518,7 @@ public struct Amp: AWSService {
     public func deleteLoggingConfiguration(
         clientToken: String? = DeleteLoggingConfigurationRequest.idempotencyToken(),
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLoggingConfigurationRequest(
             clientToken: clientToken, 
@@ -530,7 +530,7 @@ public struct Amp: AWSService {
     /// Deletes the query logging configuration for the specified workspace.
     @Sendable
     @inlinable
-    public func deleteQueryLoggingConfiguration(_ input: DeleteQueryLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteQueryLoggingConfiguration(_ input: DeleteQueryLoggingConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteQueryLoggingConfiguration", 
             path: "/workspaces/{workspaceId}/logging/query", 
@@ -550,7 +550,7 @@ public struct Amp: AWSService {
     public func deleteQueryLoggingConfiguration(
         clientToken: String? = DeleteQueryLoggingConfigurationRequest.idempotencyToken(),
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteQueryLoggingConfigurationRequest(
             clientToken: clientToken, 
@@ -562,7 +562,7 @@ public struct Amp: AWSService {
     /// Deletes the resource-based policy attached to an Amazon Managed Service for Prometheus workspace.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/workspaces/{workspaceId}/policy", 
@@ -584,7 +584,7 @@ public struct Amp: AWSService {
         clientToken: String? = DeleteResourcePolicyRequest.idempotencyToken(),
         revisionId: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourcePolicyRequest(
             clientToken: clientToken, 
@@ -597,7 +597,7 @@ public struct Amp: AWSService {
     /// Deletes one rule groups namespace and its associated rule groups definition.
     @Sendable
     @inlinable
-    public func deleteRuleGroupsNamespace(_ input: DeleteRuleGroupsNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRuleGroupsNamespace(_ input: DeleteRuleGroupsNamespaceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRuleGroupsNamespace", 
             path: "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}", 
@@ -619,7 +619,7 @@ public struct Amp: AWSService {
         clientToken: String? = DeleteRuleGroupsNamespaceRequest.idempotencyToken(),
         name: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRuleGroupsNamespaceRequest(
             clientToken: clientToken, 
@@ -632,7 +632,7 @@ public struct Amp: AWSService {
     /// The DeleteScraper operation deletes one scraper, and stops any metrics collection that the scraper performs.
     @Sendable
     @inlinable
-    public func deleteScraper(_ input: DeleteScraperRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScraperResponse {
+    public func deleteScraper(_ input: DeleteScraperRequest, logger: Logger = .current) async throws -> DeleteScraperResponse {
         try await self.client.execute(
             operation: "DeleteScraper", 
             path: "/scrapers/{scraperId}", 
@@ -652,7 +652,7 @@ public struct Amp: AWSService {
     public func deleteScraper(
         clientToken: String? = DeleteScraperRequest.idempotencyToken(),
         scraperId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScraperResponse {
         let input = DeleteScraperRequest(
             clientToken: clientToken, 
@@ -664,7 +664,7 @@ public struct Amp: AWSService {
     /// Deletes the logging configuration for a Amazon Managed Service for Prometheus scraper.
     @Sendable
     @inlinable
-    public func deleteScraperLoggingConfiguration(_ input: DeleteScraperLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteScraperLoggingConfiguration(_ input: DeleteScraperLoggingConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteScraperLoggingConfiguration", 
             path: "/scrapers/{scraperId}/logging-configuration", 
@@ -684,7 +684,7 @@ public struct Amp: AWSService {
     public func deleteScraperLoggingConfiguration(
         clientToken: String? = DeleteScraperLoggingConfigurationRequest.idempotencyToken(),
         scraperId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteScraperLoggingConfigurationRequest(
             clientToken: clientToken, 
@@ -696,7 +696,7 @@ public struct Amp: AWSService {
     /// Deletes an existing workspace.   When you delete a workspace, the data that has been ingested into it is not immediately deleted. It will be permanently deleted within one month.
     @Sendable
     @inlinable
-    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -716,7 +716,7 @@ public struct Amp: AWSService {
     public func deleteWorkspace(
         clientToken: String? = DeleteWorkspaceRequest.idempotencyToken(),
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWorkspaceRequest(
             clientToken: clientToken, 
@@ -728,7 +728,7 @@ public struct Amp: AWSService {
     /// Retrieves the full information about the alert manager definition for a workspace.
     @Sendable
     @inlinable
-    public func describeAlertManagerDefinition(_ input: DescribeAlertManagerDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAlertManagerDefinitionResponse {
+    public func describeAlertManagerDefinition(_ input: DescribeAlertManagerDefinitionRequest, logger: Logger = .current) async throws -> DescribeAlertManagerDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeAlertManagerDefinition", 
             path: "/workspaces/{workspaceId}/alertmanager/definition", 
@@ -746,7 +746,7 @@ public struct Amp: AWSService {
     @inlinable
     public func describeAlertManagerDefinition(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAlertManagerDefinitionResponse {
         let input = DescribeAlertManagerDefinitionRequest(
             workspaceId: workspaceId
@@ -757,7 +757,7 @@ public struct Amp: AWSService {
     /// Retrieves detailed information about a specific anomaly detector, including its status and configuration.
     @Sendable
     @inlinable
-    public func describeAnomalyDetector(_ input: DescribeAnomalyDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAnomalyDetectorResponse {
+    public func describeAnomalyDetector(_ input: DescribeAnomalyDetectorRequest, logger: Logger = .current) async throws -> DescribeAnomalyDetectorResponse {
         try await self.client.execute(
             operation: "DescribeAnomalyDetector", 
             path: "/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}", 
@@ -777,7 +777,7 @@ public struct Amp: AWSService {
     public func describeAnomalyDetector(
         anomalyDetectorId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAnomalyDetectorResponse {
         let input = DescribeAnomalyDetectorRequest(
             anomalyDetectorId: anomalyDetectorId, 
@@ -789,7 +789,7 @@ public struct Amp: AWSService {
     /// Returns complete information about the current rules and alerting logging configuration of the workspace.  These logging configurations are only for rules and alerting logs.
     @Sendable
     @inlinable
-    public func describeLoggingConfiguration(_ input: DescribeLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLoggingConfigurationResponse {
+    public func describeLoggingConfiguration(_ input: DescribeLoggingConfigurationRequest, logger: Logger = .current) async throws -> DescribeLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeLoggingConfiguration", 
             path: "/workspaces/{workspaceId}/logging", 
@@ -807,7 +807,7 @@ public struct Amp: AWSService {
     @inlinable
     public func describeLoggingConfiguration(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLoggingConfigurationResponse {
         let input = DescribeLoggingConfigurationRequest(
             workspaceId: workspaceId
@@ -818,7 +818,7 @@ public struct Amp: AWSService {
     /// Retrieves the details of the query logging configuration for the specified workspace.
     @Sendable
     @inlinable
-    public func describeQueryLoggingConfiguration(_ input: DescribeQueryLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQueryLoggingConfigurationResponse {
+    public func describeQueryLoggingConfiguration(_ input: DescribeQueryLoggingConfigurationRequest, logger: Logger = .current) async throws -> DescribeQueryLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeQueryLoggingConfiguration", 
             path: "/workspaces/{workspaceId}/logging/query", 
@@ -836,7 +836,7 @@ public struct Amp: AWSService {
     @inlinable
     public func describeQueryLoggingConfiguration(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQueryLoggingConfigurationResponse {
         let input = DescribeQueryLoggingConfigurationRequest(
             workspaceId: workspaceId
@@ -847,7 +847,7 @@ public struct Amp: AWSService {
     /// Returns information about the resource-based policy attached to an Amazon Managed Service for Prometheus workspace.
     @Sendable
     @inlinable
-    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePolicyResponse {
+    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = .current) async throws -> DescribeResourcePolicyResponse {
         try await self.client.execute(
             operation: "DescribeResourcePolicy", 
             path: "/workspaces/{workspaceId}/policy", 
@@ -865,7 +865,7 @@ public struct Amp: AWSService {
     @inlinable
     public func describeResourcePolicy(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourcePolicyResponse {
         let input = DescribeResourcePolicyRequest(
             workspaceId: workspaceId
@@ -876,7 +876,7 @@ public struct Amp: AWSService {
     /// Returns complete information about one rule groups namespace. To retrieve a list of rule groups namespaces, use ListRuleGroupsNamespaces.
     @Sendable
     @inlinable
-    public func describeRuleGroupsNamespace(_ input: DescribeRuleGroupsNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRuleGroupsNamespaceResponse {
+    public func describeRuleGroupsNamespace(_ input: DescribeRuleGroupsNamespaceRequest, logger: Logger = .current) async throws -> DescribeRuleGroupsNamespaceResponse {
         try await self.client.execute(
             operation: "DescribeRuleGroupsNamespace", 
             path: "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}", 
@@ -896,7 +896,7 @@ public struct Amp: AWSService {
     public func describeRuleGroupsNamespace(
         name: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRuleGroupsNamespaceResponse {
         let input = DescribeRuleGroupsNamespaceRequest(
             name: name, 
@@ -908,7 +908,7 @@ public struct Amp: AWSService {
     /// The DescribeScraper operation displays information about an existing scraper.
     @Sendable
     @inlinable
-    public func describeScraper(_ input: DescribeScraperRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScraperResponse {
+    public func describeScraper(_ input: DescribeScraperRequest, logger: Logger = .current) async throws -> DescribeScraperResponse {
         try await self.client.execute(
             operation: "DescribeScraper", 
             path: "/scrapers/{scraperId}", 
@@ -926,7 +926,7 @@ public struct Amp: AWSService {
     @inlinable
     public func describeScraper(
         scraperId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScraperResponse {
         let input = DescribeScraperRequest(
             scraperId: scraperId
@@ -937,7 +937,7 @@ public struct Amp: AWSService {
     /// Describes the logging configuration for a Amazon Managed Service for Prometheus scraper.
     @Sendable
     @inlinable
-    public func describeScraperLoggingConfiguration(_ input: DescribeScraperLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScraperLoggingConfigurationResponse {
+    public func describeScraperLoggingConfiguration(_ input: DescribeScraperLoggingConfigurationRequest, logger: Logger = .current) async throws -> DescribeScraperLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeScraperLoggingConfiguration", 
             path: "/scrapers/{scraperId}/logging-configuration", 
@@ -955,7 +955,7 @@ public struct Amp: AWSService {
     @inlinable
     public func describeScraperLoggingConfiguration(
         scraperId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScraperLoggingConfigurationResponse {
         let input = DescribeScraperLoggingConfigurationRequest(
             scraperId: scraperId
@@ -966,7 +966,7 @@ public struct Amp: AWSService {
     /// Returns information about an existing workspace.
     @Sendable
     @inlinable
-    public func describeWorkspace(_ input: DescribeWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceResponse {
+    public func describeWorkspace(_ input: DescribeWorkspaceRequest, logger: Logger = .current) async throws -> DescribeWorkspaceResponse {
         try await self.client.execute(
             operation: "DescribeWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -984,7 +984,7 @@ public struct Amp: AWSService {
     @inlinable
     public func describeWorkspace(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceResponse {
         let input = DescribeWorkspaceRequest(
             workspaceId: workspaceId
@@ -995,7 +995,7 @@ public struct Amp: AWSService {
     /// Use this operation to return information about the configuration of a workspace. The configuration details returned include workspace configuration status, label set limits, and retention period.
     @Sendable
     @inlinable
-    public func describeWorkspaceConfiguration(_ input: DescribeWorkspaceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceConfigurationResponse {
+    public func describeWorkspaceConfiguration(_ input: DescribeWorkspaceConfigurationRequest, logger: Logger = .current) async throws -> DescribeWorkspaceConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeWorkspaceConfiguration", 
             path: "/workspaces/{workspaceId}/configuration", 
@@ -1013,7 +1013,7 @@ public struct Amp: AWSService {
     @inlinable
     public func describeWorkspaceConfiguration(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceConfigurationResponse {
         let input = DescribeWorkspaceConfigurationRequest(
             workspaceId: workspaceId
@@ -1024,7 +1024,7 @@ public struct Amp: AWSService {
     /// The GetDefaultScraperConfiguration operation returns the default scraper configuration used when Amazon EKS creates a scraper for you.
     @Sendable
     @inlinable
-    public func getDefaultScraperConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDefaultScraperConfigurationResponse {
+    public func getDefaultScraperConfiguration(logger: Logger = .current) async throws -> GetDefaultScraperConfigurationResponse {
         try await self.client.execute(
             operation: "GetDefaultScraperConfiguration", 
             path: "/scraperconfiguration", 
@@ -1037,7 +1037,7 @@ public struct Amp: AWSService {
     /// Returns a paginated list of anomaly detectors for a workspace with optional filtering by alias.
     @Sendable
     @inlinable
-    public func listAnomalyDetectors(_ input: ListAnomalyDetectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnomalyDetectorsResponse {
+    public func listAnomalyDetectors(_ input: ListAnomalyDetectorsRequest, logger: Logger = .current) async throws -> ListAnomalyDetectorsResponse {
         try await self.client.execute(
             operation: "ListAnomalyDetectors", 
             path: "/workspaces/{workspaceId}/anomalydetectors", 
@@ -1061,7 +1061,7 @@ public struct Amp: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnomalyDetectorsResponse {
         let input = ListAnomalyDetectorsRequest(
             alias: alias, 
@@ -1075,7 +1075,7 @@ public struct Amp: AWSService {
     /// Returns a list of rule groups namespaces in a workspace.
     @Sendable
     @inlinable
-    public func listRuleGroupsNamespaces(_ input: ListRuleGroupsNamespacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleGroupsNamespacesResponse {
+    public func listRuleGroupsNamespaces(_ input: ListRuleGroupsNamespacesRequest, logger: Logger = .current) async throws -> ListRuleGroupsNamespacesResponse {
         try await self.client.execute(
             operation: "ListRuleGroupsNamespaces", 
             path: "/workspaces/{workspaceId}/rulegroupsnamespaces", 
@@ -1099,7 +1099,7 @@ public struct Amp: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleGroupsNamespacesResponse {
         let input = ListRuleGroupsNamespacesRequest(
             maxResults: maxResults, 
@@ -1113,7 +1113,7 @@ public struct Amp: AWSService {
     /// The ListScrapers operation lists all of the scrapers in your account. This includes scrapers being created or deleted. You can optionally filter the returned list.
     @Sendable
     @inlinable
-    public func listScrapers(_ input: ListScrapersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScrapersResponse {
+    public func listScrapers(_ input: ListScrapersRequest, logger: Logger = .current) async throws -> ListScrapersResponse {
         try await self.client.execute(
             operation: "ListScrapers", 
             path: "/scrapers", 
@@ -1135,7 +1135,7 @@ public struct Amp: AWSService {
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScrapersResponse {
         let input = ListScrapersRequest(
             filters: filters, 
@@ -1148,7 +1148,7 @@ public struct Amp: AWSService {
     /// The ListTagsForResource operation returns the tags that are associated with an Amazon Managed Service for Prometheus resource. Currently, the only resources that can be tagged are scrapers, workspaces, and rule groups namespaces.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1166,7 +1166,7 @@ public struct Amp: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1177,7 +1177,7 @@ public struct Amp: AWSService {
     /// Lists all of the Amazon Managed Service for Prometheus workspaces in your account. This includes workspaces being created or deleted.
     @Sendable
     @inlinable
-    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspacesResponse {
+    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = .current) async throws -> ListWorkspacesResponse {
         try await self.client.execute(
             operation: "ListWorkspaces", 
             path: "/workspaces", 
@@ -1199,7 +1199,7 @@ public struct Amp: AWSService {
         alias: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspacesResponse {
         let input = ListWorkspacesRequest(
             alias: alias, 
@@ -1212,7 +1212,7 @@ public struct Amp: AWSService {
     /// Updates an existing alert manager definition in a workspace. If the workspace does not already have an alert manager definition, don't use this operation to create it. Instead, use CreateAlertManagerDefinition.
     @Sendable
     @inlinable
-    public func putAlertManagerDefinition(_ input: PutAlertManagerDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAlertManagerDefinitionResponse {
+    public func putAlertManagerDefinition(_ input: PutAlertManagerDefinitionRequest, logger: Logger = .current) async throws -> PutAlertManagerDefinitionResponse {
         try await self.client.execute(
             operation: "PutAlertManagerDefinition", 
             path: "/workspaces/{workspaceId}/alertmanager/definition", 
@@ -1234,7 +1234,7 @@ public struct Amp: AWSService {
         clientToken: String? = PutAlertManagerDefinitionRequest.idempotencyToken(),
         data: AWSBase64Data,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAlertManagerDefinitionResponse {
         let input = PutAlertManagerDefinitionRequest(
             clientToken: clientToken, 
@@ -1247,7 +1247,7 @@ public struct Amp: AWSService {
     /// When you call PutAnomalyDetector, the operation creates a new anomaly detector if one doesn't exist, or updates an existing one. Each call to this operation triggers a complete retraining of the detector, which includes querying the minimum required samples and backfilling the detector with historical data. This process occurs regardless of whether you're making a minor change like updating the evaluation interval or making more substantial modifications. The operation serves as the single method for creating, updating, and retraining anomaly detectors.
     @Sendable
     @inlinable
-    public func putAnomalyDetector(_ input: PutAnomalyDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAnomalyDetectorResponse {
+    public func putAnomalyDetector(_ input: PutAnomalyDetectorRequest, logger: Logger = .current) async throws -> PutAnomalyDetectorResponse {
         try await self.client.execute(
             operation: "PutAnomalyDetector", 
             path: "/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}", 
@@ -1277,7 +1277,7 @@ public struct Amp: AWSService {
         labels: [String: String]? = nil,
         missingDataAction: AnomalyDetectorMissingDataAction? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAnomalyDetectorResponse {
         let input = PutAnomalyDetectorRequest(
             anomalyDetectorId: anomalyDetectorId, 
@@ -1294,7 +1294,7 @@ public struct Amp: AWSService {
     /// Creates or updates a resource-based policy for an Amazon Managed Service for Prometheus workspace. Use resource-based policies to grant permissions to other AWS accounts or services to access your workspace. Only Prometheus-compatible APIs can be used for workspace sharing. You can add non-Prometheus-compatible APIs to the policy, but they will be ignored. For more information, see Prometheus-compatible APIs in the Amazon Managed Service for Prometheus User Guide. If your workspace uses customer-managed KMS keys for encryption, you must grant the principals in your resource-based policy access to those KMS keys. You can do this by creating KMS grants. For more information, see CreateGrant in the AWS Key Management Service API Reference and Encryption at rest in the Amazon Managed Service for Prometheus User Guide. For more information about working with IAM, see Using Amazon Managed Service for Prometheus with IAM in the Amazon Managed Service for Prometheus User Guide.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/workspaces/{workspaceId}/policy", 
@@ -1318,7 +1318,7 @@ public struct Amp: AWSService {
         policyDocument: String,
         revisionId: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             clientToken: clientToken, 
@@ -1332,7 +1332,7 @@ public struct Amp: AWSService {
     /// Updates an existing rule groups namespace within a workspace. A rule groups namespace is associated with exactly one rules file. A workspace can have multiple rule groups namespaces.  The combined length of a rule group namespace and a rule group name cannot exceed 721 UTF-8 bytes.  Use this operation only to update existing rule groups namespaces. To create a new rule groups namespace, use CreateRuleGroupsNamespace. You can't use this operation to add tags to an existing rule groups namespace. Instead, use TagResource.
     @Sendable
     @inlinable
-    public func putRuleGroupsNamespace(_ input: PutRuleGroupsNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRuleGroupsNamespaceResponse {
+    public func putRuleGroupsNamespace(_ input: PutRuleGroupsNamespaceRequest, logger: Logger = .current) async throws -> PutRuleGroupsNamespaceResponse {
         try await self.client.execute(
             operation: "PutRuleGroupsNamespace", 
             path: "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}", 
@@ -1356,7 +1356,7 @@ public struct Amp: AWSService {
         data: AWSBase64Data,
         name: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRuleGroupsNamespaceResponse {
         let input = PutRuleGroupsNamespaceRequest(
             clientToken: clientToken, 
@@ -1370,7 +1370,7 @@ public struct Amp: AWSService {
     /// The TagResource operation associates tags with an Amazon Managed Service for Prometheus resource. The only resources that can be tagged are rule groups namespaces, scrapers, and workspaces. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag. To remove a tag, use UntagResource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1390,7 +1390,7 @@ public struct Amp: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1402,7 +1402,7 @@ public struct Amp: AWSService {
     /// Removes the specified tags from an Amazon Managed Service for Prometheus resource. The only resources that can be tagged are rule groups namespaces, scrapers, and workspaces.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1422,7 +1422,7 @@ public struct Amp: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1434,7 +1434,7 @@ public struct Amp: AWSService {
     /// Updates the log group ARN or the workspace ID of the current rules and alerting logging configuration.  These logging configurations are only for rules and alerting logs.
     @Sendable
     @inlinable
-    public func updateLoggingConfiguration(_ input: UpdateLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLoggingConfigurationResponse {
+    public func updateLoggingConfiguration(_ input: UpdateLoggingConfigurationRequest, logger: Logger = .current) async throws -> UpdateLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateLoggingConfiguration", 
             path: "/workspaces/{workspaceId}/logging", 
@@ -1456,7 +1456,7 @@ public struct Amp: AWSService {
         clientToken: String? = UpdateLoggingConfigurationRequest.idempotencyToken(),
         logGroupArn: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLoggingConfigurationResponse {
         let input = UpdateLoggingConfigurationRequest(
             clientToken: clientToken, 
@@ -1469,7 +1469,7 @@ public struct Amp: AWSService {
     /// Updates the query logging configuration for the specified workspace.
     @Sendable
     @inlinable
-    public func updateQueryLoggingConfiguration(_ input: UpdateQueryLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueryLoggingConfigurationResponse {
+    public func updateQueryLoggingConfiguration(_ input: UpdateQueryLoggingConfigurationRequest, logger: Logger = .current) async throws -> UpdateQueryLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateQueryLoggingConfiguration", 
             path: "/workspaces/{workspaceId}/logging/query", 
@@ -1491,7 +1491,7 @@ public struct Amp: AWSService {
         clientToken: String? = UpdateQueryLoggingConfigurationRequest.idempotencyToken(),
         destinations: [LoggingDestination],
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQueryLoggingConfigurationResponse {
         let input = UpdateQueryLoggingConfigurationRequest(
             clientToken: clientToken, 
@@ -1504,7 +1504,7 @@ public struct Amp: AWSService {
     /// Updates an existing scraper. You can't use this function to update the source from which the scraper is collecting metrics. To change the source, delete the scraper and create a new one.
     @Sendable
     @inlinable
-    public func updateScraper(_ input: UpdateScraperRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScraperResponse {
+    public func updateScraper(_ input: UpdateScraperRequest, logger: Logger = .current) async throws -> UpdateScraperResponse {
         try await self.client.execute(
             operation: "UpdateScraper", 
             path: "/scrapers/{scraperId}", 
@@ -1534,7 +1534,7 @@ public struct Amp: AWSService {
         roleConfiguration: RoleConfiguration? = nil,
         scrapeConfiguration: ScrapeConfiguration? = nil,
         scraperId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScraperResponse {
         let input = UpdateScraperRequest(
             alias: alias, 
@@ -1551,7 +1551,7 @@ public struct Amp: AWSService {
     /// Updates the logging configuration for a Amazon Managed Service for Prometheus scraper.
     @Sendable
     @inlinable
-    public func updateScraperLoggingConfiguration(_ input: UpdateScraperLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScraperLoggingConfigurationResponse {
+    public func updateScraperLoggingConfiguration(_ input: UpdateScraperLoggingConfigurationRequest, logger: Logger = .current) async throws -> UpdateScraperLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateScraperLoggingConfiguration", 
             path: "/scrapers/{scraperId}/logging-configuration", 
@@ -1573,7 +1573,7 @@ public struct Amp: AWSService {
         loggingDestination: ScraperLoggingDestination,
         scraperComponents: [ScraperComponent]? = nil,
         scraperId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScraperLoggingConfigurationResponse {
         let input = UpdateScraperLoggingConfigurationRequest(
             loggingDestination: loggingDestination, 
@@ -1586,7 +1586,7 @@ public struct Amp: AWSService {
     /// Updates the alias of an existing workspace.
     @Sendable
     @inlinable
-    public func updateWorkspaceAlias(_ input: UpdateWorkspaceAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateWorkspaceAlias(_ input: UpdateWorkspaceAliasRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateWorkspaceAlias", 
             path: "/workspaces/{workspaceId}/alias", 
@@ -1608,7 +1608,7 @@ public struct Amp: AWSService {
         alias: String? = nil,
         clientToken: String? = UpdateWorkspaceAliasRequest.idempotencyToken(),
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateWorkspaceAliasRequest(
             alias: alias, 
@@ -1621,7 +1621,7 @@ public struct Amp: AWSService {
     /// Use this operation to create or update the label sets, label set limits, and retention period of a workspace. You must specify at least one of limitsPerLabelSet or retentionPeriodInDays for the request to be valid.
     @Sendable
     @inlinable
-    public func updateWorkspaceConfiguration(_ input: UpdateWorkspaceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceConfigurationResponse {
+    public func updateWorkspaceConfiguration(_ input: UpdateWorkspaceConfigurationRequest, logger: Logger = .current) async throws -> UpdateWorkspaceConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateWorkspaceConfiguration", 
             path: "/workspaces/{workspaceId}/configuration", 
@@ -1649,7 +1649,7 @@ public struct Amp: AWSService {
         retentionPeriodInDays: Int? = nil,
         ruleQueryOffsetInSeconds: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceConfigurationResponse {
         let input = UpdateWorkspaceConfigurationRequest(
             clientToken: clientToken, 
@@ -1684,7 +1684,7 @@ extension Amp {
     @inlinable
     public func listAnomalyDetectorsPaginator(
         _ input: ListAnomalyDetectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnomalyDetectorsRequest, ListAnomalyDetectorsResponse> {
         return .init(
             input: input,
@@ -1706,7 +1706,7 @@ extension Amp {
         alias: String? = nil,
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnomalyDetectorsRequest, ListAnomalyDetectorsResponse> {
         let input = ListAnomalyDetectorsRequest(
             alias: alias, 
@@ -1724,7 +1724,7 @@ extension Amp {
     @inlinable
     public func listRuleGroupsNamespacesPaginator(
         _ input: ListRuleGroupsNamespacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRuleGroupsNamespacesRequest, ListRuleGroupsNamespacesResponse> {
         return .init(
             input: input,
@@ -1746,7 +1746,7 @@ extension Amp {
         maxResults: Int? = nil,
         name: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRuleGroupsNamespacesRequest, ListRuleGroupsNamespacesResponse> {
         let input = ListRuleGroupsNamespacesRequest(
             maxResults: maxResults, 
@@ -1764,7 +1764,7 @@ extension Amp {
     @inlinable
     public func listScrapersPaginator(
         _ input: ListScrapersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScrapersRequest, ListScrapersResponse> {
         return .init(
             input: input,
@@ -1784,7 +1784,7 @@ extension Amp {
     public func listScrapersPaginator(
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScrapersRequest, ListScrapersResponse> {
         let input = ListScrapersRequest(
             filters: filters, 
@@ -1801,7 +1801,7 @@ extension Amp {
     @inlinable
     public func listWorkspacesPaginator(
         _ input: ListWorkspacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         return .init(
             input: input,
@@ -1821,7 +1821,7 @@ extension Amp {
     public func listWorkspacesPaginator(
         alias: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         let input = ListWorkspacesRequest(
             alias: alias, 
@@ -1890,7 +1890,7 @@ extension Amp {
     public func waitUntilAnomalyDetectorActive(
         _ input: DescribeAnomalyDetectorRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAnomalyDetectorRequest, _>(
             acceptors: [
@@ -1912,7 +1912,7 @@ extension Amp {
     public func waitUntilAnomalyDetectorActive(
         anomalyDetectorId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAnomalyDetectorRequest(
             anomalyDetectorId: anomalyDetectorId, 
@@ -1930,7 +1930,7 @@ extension Amp {
     public func waitUntilAnomalyDetectorDeleted(
         _ input: DescribeAnomalyDetectorRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAnomalyDetectorRequest, _>(
             acceptors: [
@@ -1951,7 +1951,7 @@ extension Amp {
     public func waitUntilAnomalyDetectorDeleted(
         anomalyDetectorId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAnomalyDetectorRequest(
             anomalyDetectorId: anomalyDetectorId, 
@@ -1969,7 +1969,7 @@ extension Amp {
     public func waitUntilScraperActive(
         _ input: DescribeScraperRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeScraperRequest, _>(
             acceptors: [
@@ -1988,7 +1988,7 @@ extension Amp {
     @inlinable
     public func waitUntilScraperActive(
         scraperId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeScraperRequest(
             scraperId: scraperId
@@ -2005,7 +2005,7 @@ extension Amp {
     public func waitUntilScraperDeleted(
         _ input: DescribeScraperRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeScraperRequest, _>(
             acceptors: [
@@ -2024,7 +2024,7 @@ extension Amp {
     @inlinable
     public func waitUntilScraperDeleted(
         scraperId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeScraperRequest(
             scraperId: scraperId
@@ -2041,7 +2041,7 @@ extension Amp {
     public func waitUntilWorkspaceActive(
         _ input: DescribeWorkspaceRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeWorkspaceRequest, _>(
             acceptors: [
@@ -2061,7 +2061,7 @@ extension Amp {
     @inlinable
     public func waitUntilWorkspaceActive(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeWorkspaceRequest(
             workspaceId: workspaceId
@@ -2078,7 +2078,7 @@ extension Amp {
     public func waitUntilWorkspaceDeleted(
         _ input: DescribeWorkspaceRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeWorkspaceRequest, _>(
             acceptors: [
@@ -2097,7 +2097,7 @@ extension Amp {
     @inlinable
     public func waitUntilWorkspaceDeleted(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeWorkspaceRequest(
             workspaceId: workspaceId

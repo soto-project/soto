@@ -179,7 +179,7 @@ public struct DLM: AWSService {
     /// 				the request body, or in the PolicyDetails request structure, but not both.
     @Sendable
     @inlinable
-    public func createLifecyclePolicy(_ input: CreateLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLifecyclePolicyResponse {
+    public func createLifecyclePolicy(_ input: CreateLifecyclePolicyRequest, logger: Logger = .current) async throws -> CreateLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "CreateLifecyclePolicy", 
             path: "/policies", 
@@ -221,7 +221,7 @@ public struct DLM: AWSService {
         retainInterval: Int? = nil,
         state: SettablePolicyStateValues? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLifecyclePolicyResponse {
         let input = CreateLifecyclePolicyRequest(
             copyTags: copyTags, 
@@ -245,7 +245,7 @@ public struct DLM: AWSService {
     /// 			policies.
     @Sendable
     @inlinable
-    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLifecyclePolicyResponse {
+    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyRequest, logger: Logger = .current) async throws -> DeleteLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "DeleteLifecyclePolicy", 
             path: "/policies/{PolicyId}", 
@@ -265,7 +265,7 @@ public struct DLM: AWSService {
     @inlinable
     public func deleteLifecyclePolicy(
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLifecyclePolicyResponse {
         let input = DeleteLifecyclePolicyRequest(
             policyId: policyId
@@ -276,7 +276,7 @@ public struct DLM: AWSService {
     /// Gets summary information about all or the specified data lifecycle policies. To get complete information about a policy, use GetLifecyclePolicy.
     @Sendable
     @inlinable
-    public func getLifecyclePolicies(_ input: GetLifecyclePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLifecyclePoliciesResponse {
+    public func getLifecyclePolicies(_ input: GetLifecyclePoliciesRequest, logger: Logger = .current) async throws -> GetLifecyclePoliciesResponse {
         try await self.client.execute(
             operation: "GetLifecyclePolicies", 
             path: "/policies", 
@@ -304,7 +304,7 @@ public struct DLM: AWSService {
         state: GettablePolicyStateValues? = nil,
         tagsToAdd: [String]? = nil,
         targetTags: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLifecyclePoliciesResponse {
         let input = GetLifecyclePoliciesRequest(
             defaultPolicyType: defaultPolicyType, 
@@ -320,7 +320,7 @@ public struct DLM: AWSService {
     /// Gets detailed information about the specified lifecycle policy.
     @Sendable
     @inlinable
-    public func getLifecyclePolicy(_ input: GetLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLifecyclePolicyResponse {
+    public func getLifecyclePolicy(_ input: GetLifecyclePolicyRequest, logger: Logger = .current) async throws -> GetLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "GetLifecyclePolicy", 
             path: "/policies/{PolicyId}", 
@@ -338,7 +338,7 @@ public struct DLM: AWSService {
     @inlinable
     public func getLifecyclePolicy(
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLifecyclePolicyResponse {
         let input = GetLifecyclePolicyRequest(
             policyId: policyId
@@ -349,7 +349,7 @@ public struct DLM: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -367,7 +367,7 @@ public struct DLM: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -378,7 +378,7 @@ public struct DLM: AWSService {
     /// Adds the specified tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -398,7 +398,7 @@ public struct DLM: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -410,7 +410,7 @@ public struct DLM: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -430,7 +430,7 @@ public struct DLM: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -443,7 +443,7 @@ public struct DLM: AWSService {
     /// 			policies.
     @Sendable
     @inlinable
-    public func updateLifecyclePolicy(_ input: UpdateLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLifecyclePolicyResponse {
+    public func updateLifecyclePolicy(_ input: UpdateLifecyclePolicyRequest, logger: Logger = .current) async throws -> UpdateLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "UpdateLifecyclePolicy", 
             path: "/policies/{PolicyId}", 
@@ -482,7 +482,7 @@ public struct DLM: AWSService {
         policyId: String,
         retainInterval: Int? = nil,
         state: SettablePolicyStateValues? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLifecyclePolicyResponse {
         let input = UpdateLifecyclePolicyRequest(
             copyTags: copyTags, 

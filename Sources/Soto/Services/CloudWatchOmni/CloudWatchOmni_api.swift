@@ -127,7 +127,7 @@ public struct CloudWatchOmni: AWSService {
     /// grants, and DeleteAccessGrant to remove them.
     @Sendable
     @inlinable
-    public func createAccessGrant(_ input: CreateAccessGrantInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessGrantOutput {
+    public func createAccessGrant(_ input: CreateAccessGrantInput, logger: Logger = .current) async throws -> CreateAccessGrantOutput {
         try await self.client.execute(
             operation: "CreateAccessGrant", 
             path: "/", 
@@ -163,7 +163,7 @@ public struct CloudWatchOmni: AWSService {
         scopedActions: [ScopedActions]? = nil,
         spaceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessGrantOutput {
         let input = CreateAccessGrantInput(
             clientToken: clientToken, 
@@ -183,7 +183,7 @@ public struct CloudWatchOmni: AWSService {
     /// and UpdateAccessProfile to modify one.
     @Sendable
     @inlinable
-    public func createAccessProfile(_ input: CreateAccessProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessProfileOutput {
+    public func createAccessProfile(_ input: CreateAccessProfileInput, logger: Logger = .current) async throws -> CreateAccessProfileOutput {
         try await self.client.execute(
             operation: "CreateAccessProfile", 
             path: "/", 
@@ -211,7 +211,7 @@ public struct CloudWatchOmni: AWSService {
         name: String,
         spaceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessProfileOutput {
         let input = CreateAccessProfileInput(
             clientToken: clientToken, 
@@ -228,7 +228,7 @@ public struct CloudWatchOmni: AWSService {
     /// and DeleteAlert to remove it.
     @Sendable
     @inlinable
-    public func createAlert(_ input: CreateAlertInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAlertOutput {
+    public func createAlert(_ input: CreateAlertInput, logger: Logger = .current) async throws -> CreateAlertOutput {
         try await self.client.execute(
             operation: "CreateAlert", 
             path: "/", 
@@ -264,7 +264,7 @@ public struct CloudWatchOmni: AWSService {
         rule: Rule,
         spaceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAlertOutput {
         let input = CreateAlertInput(
             clientToken: clientToken, 
@@ -285,7 +285,7 @@ public struct CloudWatchOmni: AWSService {
     /// configuration, and CreateSpace to add spaces within it.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainOutput {
+    public func createDomain(_ input: CreateDomainInput, logger: Logger = .current) async throws -> CreateDomainOutput {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/", 
@@ -313,7 +313,7 @@ public struct CloudWatchOmni: AWSService {
         identityProviders: [IdentityProvider],
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainOutput {
         let input = CreateDomainInput(
             clientToken: clientToken, 
@@ -329,7 +329,7 @@ public struct CloudWatchOmni: AWSService {
     /// organization domain.
     @Sendable
     @inlinable
-    public func createDomainAccessGrantForOrganization(_ input: CreateDomainAccessGrantForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainAccessGrantForOrganizationOutput {
+    public func createDomainAccessGrantForOrganization(_ input: CreateDomainAccessGrantForOrganizationInput, logger: Logger = .current) async throws -> CreateDomainAccessGrantForOrganizationOutput {
         try await self.client.execute(
             operation: "CreateDomainAccessGrantForOrganization", 
             path: "/", 
@@ -358,7 +358,7 @@ public struct CloudWatchOmni: AWSService {
         permission: OrganizationGrantPermission,
         principal: OrganizationAccessGrantPrincipal,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainAccessGrantForOrganizationOutput {
         let input = CreateDomainAccessGrantForOrganizationInput(
             clientToken: clientToken, 
@@ -375,7 +375,7 @@ public struct CloudWatchOmni: AWSService {
     /// Only the organization's management account can call this operation.
     @Sendable
     @inlinable
-    public func createDomainForOrganization(_ input: CreateDomainForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainForOrganizationOutput {
+    public func createDomainForOrganization(_ input: CreateDomainForOrganizationInput, logger: Logger = .current) async throws -> CreateDomainForOrganizationOutput {
         try await self.client.execute(
             operation: "CreateDomainForOrganization", 
             path: "/", 
@@ -404,7 +404,7 @@ public struct CloudWatchOmni: AWSService {
         identityProviders: [IdentityProvider],
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainForOrganizationOutput {
         let input = CreateDomainForOrganizationInput(
             clientToken: clientToken, 
@@ -422,7 +422,7 @@ public struct CloudWatchOmni: AWSService {
     /// consent, an authorization URL is returned for the user to complete setup.
     @Sendable
     @inlinable
-    public func createIntegration(_ input: CreateIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntegrationOutput {
+    public func createIntegration(_ input: CreateIntegrationInput, logger: Logger = .current) async throws -> CreateIntegrationOutput {
         try await self.client.execute(
             operation: "CreateIntegration", 
             path: "/", 
@@ -454,7 +454,7 @@ public struct CloudWatchOmni: AWSService {
         name: String,
         roleArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntegrationOutput {
         let input = CreateIntegrationInput(
             clientToken: clientToken, 
@@ -473,7 +473,7 @@ public struct CloudWatchOmni: AWSService {
     /// UpdateOmniDashboard to modify one, and DeleteOmniDashboard to remove it.
     @Sendable
     @inlinable
-    public func createOmniDashboard(_ input: CreateOmniDashboardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOmniDashboardOutput {
+    public func createOmniDashboard(_ input: CreateOmniDashboardInput, logger: Logger = .current) async throws -> CreateOmniDashboardOutput {
         try await self.client.execute(
             operation: "CreateOmniDashboard", 
             path: "/", 
@@ -503,7 +503,7 @@ public struct CloudWatchOmni: AWSService {
         name: String,
         spaceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOmniDashboardOutput {
         let input = CreateOmniDashboardInput(
             body: body, 
@@ -521,7 +521,7 @@ public struct CloudWatchOmni: AWSService {
     /// exchanged for an authenticated, domain-scoped session and can be used only once.
     @Sendable
     @inlinable
-    public func createOneTimeDeepLinkCode(_ input: CreateOneTimeDeepLinkCodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOneTimeDeepLinkCodeOutput {
+    public func createOneTimeDeepLinkCode(_ input: CreateOneTimeDeepLinkCodeInput, logger: Logger = .current) async throws -> CreateOneTimeDeepLinkCodeOutput {
         try await self.client.execute(
             operation: "CreateOneTimeDeepLinkCode", 
             path: "/", 
@@ -545,7 +545,7 @@ public struct CloudWatchOmni: AWSService {
         domainId: String,
         redirectUrl: String? = nil,
         ttlSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOneTimeDeepLinkCodeOutput {
         let input = CreateOneTimeDeepLinkCodeInput(
             domainId: domainId, 
@@ -560,7 +560,7 @@ public struct CloudWatchOmni: AWSService {
     /// UpdateSpace to modify it, and DeleteSpace to remove it.
     @Sendable
     @inlinable
-    public func createSpace(_ input: CreateSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSpaceOutput {
+    public func createSpace(_ input: CreateSpaceInput, logger: Logger = .current) async throws -> CreateSpaceOutput {
         try await self.client.execute(
             operation: "CreateSpace", 
             path: "/", 
@@ -592,7 +592,7 @@ public struct CloudWatchOmni: AWSService {
         encryptionConfiguration: EncryptionConfiguration? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSpaceOutput {
         let input = CreateSpaceInput(
             agentCoreEvaluationRoleArn: agentCoreEvaluationRoleArn, 
@@ -613,7 +613,7 @@ public struct CloudWatchOmni: AWSService {
     /// by AWS.
     @Sendable
     @inlinable
-    public func createView(_ input: CreateViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateViewResponse {
+    public func createView(_ input: CreateViewRequest, logger: Logger = .current) async throws -> CreateViewResponse {
         try await self.client.execute(
             operation: "CreateView", 
             path: "/", 
@@ -643,7 +643,7 @@ public struct CloudWatchOmni: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateViewResponse {
         let input = CreateViewRequest(
             clientToken: clientToken, 
@@ -659,7 +659,7 @@ public struct CloudWatchOmni: AWSService {
     /// A service-managed grant cannot be deleted.
     @Sendable
     @inlinable
-    public func deleteAccessGrant(_ input: DeleteAccessGrantInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessGrantOutput {
+    public func deleteAccessGrant(_ input: DeleteAccessGrantInput, logger: Logger = .current) async throws -> DeleteAccessGrantOutput {
         try await self.client.execute(
             operation: "DeleteAccessGrant", 
             path: "/", 
@@ -678,7 +678,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func deleteAccessGrant(
         grantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessGrantOutput {
         let input = DeleteAccessGrantInput(
             grantId: grantId
@@ -690,7 +690,7 @@ public struct CloudWatchOmni: AWSService {
     /// An access profile cannot be deleted while access grants reference it.
     @Sendable
     @inlinable
-    public func deleteAccessProfile(_ input: DeleteAccessProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessProfileOutput {
+    public func deleteAccessProfile(_ input: DeleteAccessProfileInput, logger: Logger = .current) async throws -> DeleteAccessProfileOutput {
         try await self.client.execute(
             operation: "DeleteAccessProfile", 
             path: "/", 
@@ -711,7 +711,7 @@ public struct CloudWatchOmni: AWSService {
     public func deleteAccessProfile(
         profileId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessProfileOutput {
         let input = DeleteAccessProfileInput(
             profileId: profileId, 
@@ -724,7 +724,7 @@ public struct CloudWatchOmni: AWSService {
     /// Idempotent: deleting an alert that has already been removed succeeds without error.
     @Sendable
     @inlinable
-    public func deleteAlert(_ input: DeleteAlertInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAlertOutput {
+    public func deleteAlert(_ input: DeleteAlertInput, logger: Logger = .current) async throws -> DeleteAlertOutput {
         try await self.client.execute(
             operation: "DeleteAlert", 
             path: "/", 
@@ -745,7 +745,7 @@ public struct CloudWatchOmni: AWSService {
     public func deleteAlert(
         alertId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAlertOutput {
         let input = DeleteAlertInput(
             alertId: alertId, 
@@ -759,7 +759,7 @@ public struct CloudWatchOmni: AWSService {
     /// A domain cannot be deleted while it contains spaces.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainOutput {
+    public func deleteDomain(_ input: DeleteDomainInput, logger: Logger = .current) async throws -> DeleteDomainOutput {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/", 
@@ -779,7 +779,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func deleteDomain(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainOutput {
         let input = DeleteDomainInput(
             domainId: domainId
@@ -792,7 +792,7 @@ public struct CloudWatchOmni: AWSService {
     /// A service-managed grant cannot be deleted.
     @Sendable
     @inlinable
-    public func deleteDomainAccessGrantForOrganization(_ input: DeleteDomainAccessGrantForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainAccessGrantForOrganizationOutput {
+    public func deleteDomainAccessGrantForOrganization(_ input: DeleteDomainAccessGrantForOrganizationInput, logger: Logger = .current) async throws -> DeleteDomainAccessGrantForOrganizationOutput {
         try await self.client.execute(
             operation: "DeleteDomainAccessGrantForOrganization", 
             path: "/", 
@@ -812,7 +812,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func deleteDomainAccessGrantForOrganization(
         grantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainAccessGrantForOrganizationOutput {
         let input = DeleteDomainAccessGrantForOrganizationInput(
             grantId: grantId
@@ -825,7 +825,7 @@ public struct CloudWatchOmni: AWSService {
     /// A domain cannot be deleted while it contains spaces.
     @Sendable
     @inlinable
-    public func deleteDomainForOrganization(_ input: DeleteDomainForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainForOrganizationOutput {
+    public func deleteDomainForOrganization(_ input: DeleteDomainForOrganizationInput, logger: Logger = .current) async throws -> DeleteDomainForOrganizationOutput {
         try await self.client.execute(
             operation: "DeleteDomainForOrganization", 
             path: "/", 
@@ -845,7 +845,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func deleteDomainForOrganization(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainForOrganizationOutput {
         let input = DeleteDomainForOrganizationInput(
             domainId: domainId
@@ -856,7 +856,7 @@ public struct CloudWatchOmni: AWSService {
     /// Deletes an integration. Returns the resulting status.
     @Sendable
     @inlinable
-    public func deleteIntegration(_ input: DeleteIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntegrationOutput {
+    public func deleteIntegration(_ input: DeleteIntegrationInput, logger: Logger = .current) async throws -> DeleteIntegrationOutput {
         try await self.client.execute(
             operation: "DeleteIntegration", 
             path: "/", 
@@ -874,7 +874,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func deleteIntegration(
         identifier: IntegrationIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntegrationOutput {
         let input = DeleteIntegrationInput(
             identifier: identifier
@@ -885,7 +885,7 @@ public struct CloudWatchOmni: AWSService {
     /// Removes a dashboard from a space.
     @Sendable
     @inlinable
-    public func deleteOmniDashboard(_ input: DeleteOmniDashboardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOmniDashboardOutput {
+    public func deleteOmniDashboard(_ input: DeleteOmniDashboardInput, logger: Logger = .current) async throws -> DeleteOmniDashboardOutput {
         try await self.client.execute(
             operation: "DeleteOmniDashboard", 
             path: "/", 
@@ -905,7 +905,7 @@ public struct CloudWatchOmni: AWSService {
     public func deleteOmniDashboard(
         dashboardId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOmniDashboardOutput {
         let input = DeleteOmniDashboardInput(
             dashboardId: dashboardId, 
@@ -917,7 +917,7 @@ public struct CloudWatchOmni: AWSService {
     /// Removes a space and all of its resources.
     @Sendable
     @inlinable
-    public func deleteSpace(_ input: DeleteSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSpaceOutput {
+    public func deleteSpace(_ input: DeleteSpaceInput, logger: Logger = .current) async throws -> DeleteSpaceOutput {
         try await self.client.execute(
             operation: "DeleteSpace", 
             path: "/", 
@@ -935,7 +935,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func deleteSpace(
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSpaceOutput {
         let input = DeleteSpaceInput(
             spaceId: spaceId
@@ -948,7 +948,7 @@ public struct CloudWatchOmni: AWSService {
     /// cannot be deleted.
     @Sendable
     @inlinable
-    public func deleteView(_ input: DeleteViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteViewResponse {
+    public func deleteView(_ input: DeleteViewRequest, logger: Logger = .current) async throws -> DeleteViewResponse {
         try await self.client.execute(
             operation: "DeleteView", 
             path: "/", 
@@ -968,7 +968,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func deleteView(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteViewResponse {
         let input = DeleteViewRequest(
             name: name
@@ -979,7 +979,7 @@ public struct CloudWatchOmni: AWSService {
     /// Retrieves the full detail of a single AccessGrant by ID.
     @Sendable
     @inlinable
-    public func getAccessGrant(_ input: GetAccessGrantInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessGrantOutput {
+    public func getAccessGrant(_ input: GetAccessGrantInput, logger: Logger = .current) async throws -> GetAccessGrantOutput {
         try await self.client.execute(
             operation: "GetAccessGrant", 
             path: "/", 
@@ -997,7 +997,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func getAccessGrant(
         grantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessGrantOutput {
         let input = GetAccessGrantInput(
             grantId: grantId
@@ -1010,7 +1010,7 @@ public struct CloudWatchOmni: AWSService {
     /// assume the profile.
     @Sendable
     @inlinable
-    public func getAccessProfile(_ input: GetAccessProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessProfileOutput {
+    public func getAccessProfile(_ input: GetAccessProfileInput, logger: Logger = .current) async throws -> GetAccessProfileOutput {
         try await self.client.execute(
             operation: "GetAccessProfile", 
             path: "/", 
@@ -1032,7 +1032,7 @@ public struct CloudWatchOmni: AWSService {
     public func getAccessProfile(
         profileId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessProfileOutput {
         let input = GetAccessProfileInput(
             profileId: profileId, 
@@ -1045,7 +1045,7 @@ public struct CloudWatchOmni: AWSService {
     /// Use ListAlerts to enumerate alerts in the space.
     @Sendable
     @inlinable
-    public func getAlert(_ input: GetAlertInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAlertOutput {
+    public func getAlert(_ input: GetAlertInput, logger: Logger = .current) async throws -> GetAlertOutput {
         try await self.client.execute(
             operation: "GetAlert", 
             path: "/", 
@@ -1066,7 +1066,7 @@ public struct CloudWatchOmni: AWSService {
     public func getAlert(
         alertId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAlertOutput {
         let input = GetAlertInput(
             alertId: alertId, 
@@ -1083,7 +1083,7 @@ public struct CloudWatchOmni: AWSService {
     /// relationship data attached to those nodes.
     @Sendable
     @inlinable
-    public func getContextGraph(_ input: GetContextGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContextGraphOutput {
+    public func getContextGraph(_ input: GetContextGraphInput, logger: Logger = .current) async throws -> GetContextGraphOutput {
         try await self.client.execute(
             operation: "GetContextGraph", 
             path: "/", 
@@ -1122,7 +1122,7 @@ public struct CloudWatchOmni: AWSService {
         nextToken: String? = nil,
         nodeFilters: NodeFilters? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContextGraphOutput {
         let input = GetContextGraphInput(
             depth: depth, 
@@ -1141,7 +1141,7 @@ public struct CloudWatchOmni: AWSService {
     /// Retrieves the details of a domain by ID.
     @Sendable
     @inlinable
-    public func getDomain(_ input: GetDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainOutput {
+    public func getDomain(_ input: GetDomainInput, logger: Logger = .current) async throws -> GetDomainOutput {
         try await self.client.execute(
             operation: "GetDomain", 
             path: "/", 
@@ -1159,7 +1159,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func getDomain(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainOutput {
         let input = GetDomainInput(
             domainId: domainId
@@ -1170,7 +1170,7 @@ public struct CloudWatchOmni: AWSService {
     /// Retrieves the full detail of a single organization access grant by ID.
     @Sendable
     @inlinable
-    public func getDomainAccessGrantForOrganization(_ input: GetDomainAccessGrantForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainAccessGrantForOrganizationOutput {
+    public func getDomainAccessGrantForOrganization(_ input: GetDomainAccessGrantForOrganizationInput, logger: Logger = .current) async throws -> GetDomainAccessGrantForOrganizationOutput {
         try await self.client.execute(
             operation: "GetDomainAccessGrantForOrganization", 
             path: "/", 
@@ -1188,7 +1188,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func getDomainAccessGrantForOrganization(
         grantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainAccessGrantForOrganizationOutput {
         let input = GetDomainAccessGrantForOrganizationInput(
             grantId: grantId
@@ -1199,7 +1199,7 @@ public struct CloudWatchOmni: AWSService {
     /// Retrieves the details of an organization domain by ID.
     @Sendable
     @inlinable
-    public func getDomainForOrganization(_ input: GetDomainForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainForOrganizationOutput {
+    public func getDomainForOrganization(_ input: GetDomainForOrganizationInput, logger: Logger = .current) async throws -> GetDomainForOrganizationOutput {
         try await self.client.execute(
             operation: "GetDomainForOrganization", 
             path: "/", 
@@ -1217,7 +1217,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func getDomainForOrganization(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainForOrganizationOutput {
         let input = GetDomainForOrganizationInput(
             domainId: domainId
@@ -1229,7 +1229,7 @@ public struct CloudWatchOmni: AWSService {
     /// Amazon Resource Name, or name.
     @Sendable
     @inlinable
-    public func getIntegration(_ input: GetIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntegrationOutput {
+    public func getIntegration(_ input: GetIntegrationInput, logger: Logger = .current) async throws -> GetIntegrationOutput {
         try await self.client.execute(
             operation: "GetIntegration", 
             path: "/", 
@@ -1248,7 +1248,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func getIntegration(
         identifier: IntegrationIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntegrationOutput {
         let input = GetIntegrationInput(
             identifier: identifier
@@ -1261,7 +1261,7 @@ public struct CloudWatchOmni: AWSService {
     /// Returns the default configuration if none exists yet.
     @Sendable
     @inlinable
-    public func getIntelligenceConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntelligenceConfigurationOutput {
+    public func getIntelligenceConfiguration(logger: Logger = .current) async throws -> GetIntelligenceConfigurationOutput {
         try await self.client.execute(
             operation: "GetIntelligenceConfiguration", 
             path: "/", 
@@ -1274,7 +1274,7 @@ public struct CloudWatchOmni: AWSService {
     /// Retrieves a dashboard by ID within a space.
     @Sendable
     @inlinable
-    public func getOmniDashboard(_ input: GetOmniDashboardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOmniDashboardOutput {
+    public func getOmniDashboard(_ input: GetOmniDashboardInput, logger: Logger = .current) async throws -> GetOmniDashboardOutput {
         try await self.client.execute(
             operation: "GetOmniDashboard", 
             path: "/", 
@@ -1294,7 +1294,7 @@ public struct CloudWatchOmni: AWSService {
     public func getOmniDashboard(
         dashboardId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOmniDashboardOutput {
         let input = GetOmniDashboardInput(
             dashboardId: dashboardId, 
@@ -1306,7 +1306,7 @@ public struct CloudWatchOmni: AWSService {
     /// Retrieves the details of a space by ID.
     @Sendable
     @inlinable
-    public func getSpace(_ input: GetSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSpaceOutput {
+    public func getSpace(_ input: GetSpaceInput, logger: Logger = .current) async throws -> GetSpaceOutput {
         try await self.client.execute(
             operation: "GetSpace", 
             path: "/", 
@@ -1324,7 +1324,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func getSpace(
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSpaceOutput {
         let input = GetSpaceInput(
             spaceId: spaceId
@@ -1340,7 +1340,7 @@ public struct CloudWatchOmni: AWSService {
     /// already exist.
     @Sendable
     @inlinable
-    public func getSpaceCredentialsForOrganization(_ input: GetSpaceCredentialsForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSpaceCredentialsForOrganizationOutput {
+    public func getSpaceCredentialsForOrganization(_ input: GetSpaceCredentialsForOrganizationInput, logger: Logger = .current) async throws -> GetSpaceCredentialsForOrganizationOutput {
         try await self.client.execute(
             operation: "GetSpaceCredentialsForOrganization", 
             path: "/", 
@@ -1365,7 +1365,7 @@ public struct CloudWatchOmni: AWSService {
     public func getSpaceCredentialsForOrganization(
         context: SpaceCredentialRequestContext,
         credentialType: OrganizationCredentialType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSpaceCredentialsForOrganizationOutput {
         let input = GetSpaceCredentialsForOrganizationInput(
             context: context, 
@@ -1377,7 +1377,7 @@ public struct CloudWatchOmni: AWSService {
     /// Returns the results for the specified query.
     @Sendable
     @inlinable
-    public func getTelemetryQueryResults(_ input: GetTelemetryQueryResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTelemetryQueryResultsResponse {
+    public func getTelemetryQueryResults(_ input: GetTelemetryQueryResultsRequest, logger: Logger = .current) async throws -> GetTelemetryQueryResultsResponse {
         try await self.client.execute(
             operation: "GetTelemetryQueryResults", 
             path: "/", 
@@ -1399,7 +1399,7 @@ public struct CloudWatchOmni: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTelemetryQueryResultsResponse {
         let input = GetTelemetryQueryResultsRequest(
             maxResults: maxResults, 
@@ -1412,7 +1412,7 @@ public struct CloudWatchOmni: AWSService {
     /// Returns the definition and metadata of the specified view.
     @Sendable
     @inlinable
-    public func getView(_ input: GetViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetViewResponse {
+    public func getView(_ input: GetViewRequest, logger: Logger = .current) async throws -> GetViewResponse {
         try await self.client.execute(
             operation: "GetView", 
             path: "/", 
@@ -1430,7 +1430,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func getView(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetViewResponse {
         let input = GetViewRequest(
             name: name
@@ -1443,7 +1443,7 @@ public struct CloudWatchOmni: AWSService {
     /// With no filters, returns the grants for the current account and Region.
     @Sendable
     @inlinable
-    public func listAccessGrants(_ input: ListAccessGrantsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessGrantsOutput {
+    public func listAccessGrants(_ input: ListAccessGrantsInput, logger: Logger = .current) async throws -> ListAccessGrantsOutput {
         try await self.client.execute(
             operation: "ListAccessGrants", 
             path: "/", 
@@ -1475,7 +1475,7 @@ public struct CloudWatchOmni: AWSService {
         principalId: String? = nil,
         principalType: AccessGrantPrincipalType? = nil,
         spaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessGrantsOutput {
         let input = ListAccessGrantsInput(
             domainId: domainId, 
@@ -1492,7 +1492,7 @@ public struct CloudWatchOmni: AWSService {
     /// Returns the access profiles in a space.
     @Sendable
     @inlinable
-    public func listAccessProfiles(_ input: ListAccessProfilesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessProfilesOutput {
+    public func listAccessProfiles(_ input: ListAccessProfilesInput, logger: Logger = .current) async throws -> ListAccessProfilesOutput {
         try await self.client.execute(
             operation: "ListAccessProfiles", 
             path: "/", 
@@ -1514,7 +1514,7 @@ public struct CloudWatchOmni: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessProfilesOutput {
         let input = ListAccessProfilesInput(
             maxResults: maxResults, 
@@ -1529,7 +1529,7 @@ public struct CloudWatchOmni: AWSService {
     /// Use GetAlert to retrieve a single alert's full detail.
     @Sendable
     @inlinable
-    public func listAlerts(_ input: ListAlertsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAlertsOutput {
+    public func listAlerts(_ input: ListAlertsInput, logger: Logger = .current) async throws -> ListAlertsOutput {
         try await self.client.execute(
             operation: "ListAlerts", 
             path: "/", 
@@ -1559,7 +1559,7 @@ public struct CloudWatchOmni: AWSService {
         sortBy: AlertSortField? = nil,
         sortOrder: AlertSortOrder? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAlertsOutput {
         let input = ListAlertsInput(
             filterCriteria: filterCriteria, 
@@ -1578,7 +1578,7 @@ public struct CloudWatchOmni: AWSService {
     /// organization.
     @Sendable
     @inlinable
-    public func listDomainAccessGrantsForOrganization(_ input: ListDomainAccessGrantsForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainAccessGrantsForOrganizationOutput {
+    public func listDomainAccessGrantsForOrganization(_ input: ListDomainAccessGrantsForOrganizationInput, logger: Logger = .current) async throws -> ListDomainAccessGrantsForOrganizationOutput {
         try await self.client.execute(
             operation: "ListDomainAccessGrantsForOrganization", 
             path: "/", 
@@ -1609,7 +1609,7 @@ public struct CloudWatchOmni: AWSService {
         permission: OrganizationGrantPermission? = nil,
         principalId: String? = nil,
         principalType: OrganizationGrantPrincipalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainAccessGrantsForOrganizationOutput {
         let input = ListDomainAccessGrantsForOrganizationInput(
             domainId: domainId, 
@@ -1626,7 +1626,7 @@ public struct CloudWatchOmni: AWSService {
     /// organization-scoped domain, if either exists. At most two domains are returned.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsOutput {
+    public func listDomains(_ input: ListDomainsInput, logger: Logger = .current) async throws -> ListDomainsOutput {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/", 
@@ -1647,7 +1647,7 @@ public struct CloudWatchOmni: AWSService {
     public func listDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsOutput {
         let input = ListDomainsInput(
             maxResults: maxResults, 
@@ -1660,7 +1660,7 @@ public struct CloudWatchOmni: AWSService {
     /// or name. Results are paginated.
     @Sendable
     @inlinable
-    public func listIntegrations(_ input: ListIntegrationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntegrationsOutput {
+    public func listIntegrations(_ input: ListIntegrationsInput, logger: Logger = .current) async throws -> ListIntegrationsOutput {
         try await self.client.execute(
             operation: "ListIntegrations", 
             path: "/", 
@@ -1687,7 +1687,7 @@ public struct CloudWatchOmni: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         status: IntegrationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntegrationsOutput {
         let input = ListIntegrationsInput(
             integrationType: integrationType, 
@@ -1702,7 +1702,7 @@ public struct CloudWatchOmni: AWSService {
     /// Returns the dashboards in a space, optionally filtered by name prefix.
     @Sendable
     @inlinable
-    public func listOmniDashboards(_ input: ListOmniDashboardsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOmniDashboardsOutput {
+    public func listOmniDashboards(_ input: ListOmniDashboardsInput, logger: Logger = .current) async throws -> ListOmniDashboardsOutput {
         try await self.client.execute(
             operation: "ListOmniDashboards", 
             path: "/", 
@@ -1726,7 +1726,7 @@ public struct CloudWatchOmni: AWSService {
         namePrefix: String? = nil,
         nextToken: String? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOmniDashboardsOutput {
         let input = ListOmniDashboardsInput(
             maxResults: maxResults, 
@@ -1740,7 +1740,7 @@ public struct CloudWatchOmni: AWSService {
     /// Returns the spaces in the account, optionally filtered by domain.
     @Sendable
     @inlinable
-    public func listSpaces(_ input: ListSpacesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpacesOutput {
+    public func listSpaces(_ input: ListSpacesInput, logger: Logger = .current) async throws -> ListSpacesOutput {
         try await self.client.execute(
             operation: "ListSpaces", 
             path: "/", 
@@ -1762,7 +1762,7 @@ public struct CloudWatchOmni: AWSService {
         domainId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpacesOutput {
         let input = ListSpacesInput(
             domainId: domainId, 
@@ -1775,7 +1775,7 @@ public struct CloudWatchOmni: AWSService {
     /// Returns the spaces across all member accounts in the organization.
     @Sendable
     @inlinable
-    public func listSpacesForOrganization(_ input: ListSpacesForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpacesForOrganizationOutput {
+    public func listSpacesForOrganization(_ input: ListSpacesForOrganizationInput, logger: Logger = .current) async throws -> ListSpacesForOrganizationOutput {
         try await self.client.execute(
             operation: "ListSpacesForOrganization", 
             path: "/", 
@@ -1795,7 +1795,7 @@ public struct CloudWatchOmni: AWSService {
     public func listSpacesForOrganization(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpacesForOrganizationOutput {
         let input = ListSpacesForOrganizationInput(
             maxResults: maxResults, 
@@ -1811,7 +1811,7 @@ public struct CloudWatchOmni: AWSService {
     /// engine does not normalize identifier case.
     @Sendable
     @inlinable
-    public func listTelemetryFields(_ input: ListTelemetryFieldsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTelemetryFieldsResponse {
+    public func listTelemetryFields(_ input: ListTelemetryFieldsRequest, logger: Logger = .current) async throws -> ListTelemetryFieldsResponse {
         try await self.client.execute(
             operation: "ListTelemetryFields", 
             path: "/", 
@@ -1841,7 +1841,7 @@ public struct CloudWatchOmni: AWSService {
         nextToken: String? = nil,
         startTime: Date? = nil,
         telemetryType: TelemetryType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTelemetryFieldsResponse {
         let input = ListTelemetryFieldsRequest(
             dataSetName: dataSetName, 
@@ -1857,7 +1857,7 @@ public struct CloudWatchOmni: AWSService {
     /// Returns a list of telemetry query sessions owned by the caller.
     @Sendable
     @inlinable
-    public func listTelemetryQuerySessions(_ input: ListTelemetryQuerySessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTelemetryQuerySessionsResponse {
+    public func listTelemetryQuerySessions(_ input: ListTelemetryQuerySessionsRequest, logger: Logger = .current) async throws -> ListTelemetryQuerySessionsResponse {
         try await self.client.execute(
             operation: "ListTelemetryQuerySessions", 
             path: "/", 
@@ -1878,7 +1878,7 @@ public struct CloudWatchOmni: AWSService {
     public func listTelemetryQuerySessions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTelemetryQuerySessionsResponse {
         let input = ListTelemetryQuerySessionsRequest(
             maxResults: maxResults, 
@@ -1892,7 +1892,7 @@ public struct CloudWatchOmni: AWSService {
     /// definitions are not included — use GetView to retrieve them.
     @Sendable
     @inlinable
-    public func listViews(_ input: ListViewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListViewsResponse {
+    public func listViews(_ input: ListViewsRequest, logger: Logger = .current) async throws -> ListViewsResponse {
         try await self.client.execute(
             operation: "ListViews", 
             path: "/", 
@@ -1916,7 +1916,7 @@ public struct CloudWatchOmni: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: ViewType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListViewsResponse {
         let input = ListViewsRequest(
             maxResults: maxResults, 
@@ -1930,7 +1930,7 @@ public struct CloudWatchOmni: AWSService {
     /// Account is identified via FAS (caller identity).
     @Sendable
     @inlinable
-    public func putIntelligenceConfiguration(_ input: PutIntelligenceConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIntelligenceConfigurationOutput {
+    public func putIntelligenceConfiguration(_ input: PutIntelligenceConfigurationInput, logger: Logger = .current) async throws -> PutIntelligenceConfigurationOutput {
         try await self.client.execute(
             operation: "PutIntelligenceConfiguration", 
             path: "/", 
@@ -1953,7 +1953,7 @@ public struct CloudWatchOmni: AWSService {
         clientToken: String? = PutIntelligenceConfigurationInput.idempotencyToken(),
         kmsKeyArn: String? = nil,
         removeKmsKey: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutIntelligenceConfigurationOutput {
         let input = PutIntelligenceConfigurationInput(
             clientToken: clientToken, 
@@ -1969,7 +1969,7 @@ public struct CloudWatchOmni: AWSService {
     /// principalType of IDC_USER for a user or IDC_GROUP for a group.
     @Sendable
     @inlinable
-    public func searchPrincipals(_ input: SearchPrincipalsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchPrincipalsOutput {
+    public func searchPrincipals(_ input: SearchPrincipalsInput, logger: Logger = .current) async throws -> SearchPrincipalsOutput {
         try await self.client.execute(
             operation: "SearchPrincipals", 
             path: "/", 
@@ -1996,7 +1996,7 @@ public struct CloudWatchOmni: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchQuery: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchPrincipalsOutput {
         let input = SearchPrincipalsInput(
             domainId: domainId, 
@@ -2013,7 +2013,7 @@ public struct CloudWatchOmni: AWSService {
     /// query status.
     @Sendable
     @inlinable
-    public func startTelemetryQuery(_ input: StartTelemetryQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTelemetryQueryResponse {
+    public func startTelemetryQuery(_ input: StartTelemetryQueryRequest, logger: Logger = .current) async throws -> StartTelemetryQueryResponse {
         try await self.client.execute(
             operation: "StartTelemetryQuery", 
             path: "/", 
@@ -2036,7 +2036,7 @@ public struct CloudWatchOmni: AWSService {
     public func startTelemetryQuery(
         queryString: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTelemetryQueryResponse {
         let input = StartTelemetryQueryRequest(
             queryString: queryString, 
@@ -2051,7 +2051,7 @@ public struct CloudWatchOmni: AWSService {
     /// StartTelemetryQuery.
     @Sendable
     @inlinable
-    public func startTelemetryQuerySession(_ input: StartTelemetryQuerySessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTelemetryQuerySessionResponse {
+    public func startTelemetryQuerySession(_ input: StartTelemetryQuerySessionRequest, logger: Logger = .current) async throws -> StartTelemetryQuerySessionResponse {
         try await self.client.execute(
             operation: "StartTelemetryQuerySession", 
             path: "/", 
@@ -2072,7 +2072,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func startTelemetryQuerySession(
         sessionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTelemetryQuerySessionResponse {
         let input = StartTelemetryQuerySessionRequest(
             sessionName: sessionName
@@ -2083,7 +2083,7 @@ public struct CloudWatchOmni: AWSService {
     /// Stops a running telemetry query.
     @Sendable
     @inlinable
-    public func stopTelemetryQuery(_ input: StopTelemetryQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTelemetryQueryResponse {
+    public func stopTelemetryQuery(_ input: StopTelemetryQueryRequest, logger: Logger = .current) async throws -> StopTelemetryQueryResponse {
         try await self.client.execute(
             operation: "StopTelemetryQuery", 
             path: "/", 
@@ -2101,7 +2101,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func stopTelemetryQuery(
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTelemetryQueryResponse {
         let input = StopTelemetryQueryRequest(
             queryId: queryId
@@ -2114,7 +2114,7 @@ public struct CloudWatchOmni: AWSService {
     /// be reused.
     @Sendable
     @inlinable
-    public func stopTelemetryQuerySession(_ input: StopTelemetryQuerySessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTelemetryQuerySessionResponse {
+    public func stopTelemetryQuerySession(_ input: StopTelemetryQuerySessionRequest, logger: Logger = .current) async throws -> StopTelemetryQuerySessionResponse {
         try await self.client.execute(
             operation: "StopTelemetryQuerySession", 
             path: "/", 
@@ -2134,7 +2134,7 @@ public struct CloudWatchOmni: AWSService {
     @inlinable
     public func stopTelemetryQuerySession(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTelemetryQuerySessionResponse {
         let input = StopTelemetryQuerySessionRequest(
             sessionId: sessionId
@@ -2146,7 +2146,7 @@ public struct CloudWatchOmni: AWSService {
     /// Only the provided fields are changed; omitted fields are left unchanged.
     @Sendable
     @inlinable
-    public func updateAccessProfile(_ input: UpdateAccessProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessProfileOutput {
+    public func updateAccessProfile(_ input: UpdateAccessProfileInput, logger: Logger = .current) async throws -> UpdateAccessProfileOutput {
         try await self.client.execute(
             operation: "UpdateAccessProfile", 
             path: "/", 
@@ -2171,7 +2171,7 @@ public struct CloudWatchOmni: AWSService {
         name: String? = nil,
         profileId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessProfileOutput {
         let input = UpdateAccessProfileInput(
             description: description, 
@@ -2186,7 +2186,7 @@ public struct CloudWatchOmni: AWSService {
     /// Only non-null fields overwrite existing values.
     @Sendable
     @inlinable
-    public func updateAlert(_ input: UpdateAlertInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAlertOutput {
+    public func updateAlert(_ input: UpdateAlertInput, logger: Logger = .current) async throws -> UpdateAlertOutput {
         try await self.client.execute(
             operation: "UpdateAlert", 
             path: "/", 
@@ -2219,7 +2219,7 @@ public struct CloudWatchOmni: AWSService {
         profileId: String? = nil,
         rule: Rule? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAlertOutput {
         let input = UpdateAlertInput(
             alertId: alertId, 
@@ -2239,7 +2239,7 @@ public struct CloudWatchOmni: AWSService {
     /// Renaming a domain also changes the endpoint URLs derived from its name.
     @Sendable
     @inlinable
-    public func updateDomain(_ input: UpdateDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainOutput {
+    public func updateDomain(_ input: UpdateDomainInput, logger: Logger = .current) async throws -> UpdateDomainOutput {
         try await self.client.execute(
             operation: "UpdateDomain", 
             path: "/", 
@@ -2265,7 +2265,7 @@ public struct CloudWatchOmni: AWSService {
         identityProviderConfiguration: IdentityProviderConfiguration? = nil,
         identityProviders: [IdentityProvider]? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainOutput {
         let input = UpdateDomainInput(
             domainId: domainId, 
@@ -2282,7 +2282,7 @@ public struct CloudWatchOmni: AWSService {
     /// Renaming a domain also changes the endpoint URLs derived from its name.
     @Sendable
     @inlinable
-    public func updateDomainForOrganization(_ input: UpdateDomainForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainForOrganizationOutput {
+    public func updateDomainForOrganization(_ input: UpdateDomainForOrganizationInput, logger: Logger = .current) async throws -> UpdateDomainForOrganizationOutput {
         try await self.client.execute(
             operation: "UpdateDomainForOrganization", 
             path: "/", 
@@ -2309,7 +2309,7 @@ public struct CloudWatchOmni: AWSService {
         identityProviderConfiguration: IdentityProviderConfiguration? = nil,
         identityProviders: [IdentityProvider]? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainForOrganizationOutput {
         let input = UpdateDomainForOrganizationInput(
             domainId: domainId, 
@@ -2324,7 +2324,7 @@ public struct CloudWatchOmni: AWSService {
     /// fields you provide are changed.
     @Sendable
     @inlinable
-    public func updateIntegration(_ input: UpdateIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIntegrationOutput {
+    public func updateIntegration(_ input: UpdateIntegrationInput, logger: Logger = .current) async throws -> UpdateIntegrationOutput {
         try await self.client.execute(
             operation: "UpdateIntegration", 
             path: "/", 
@@ -2349,7 +2349,7 @@ public struct CloudWatchOmni: AWSService {
         identifier: IntegrationIdentifier,
         integrationAttributes: [String: String]? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIntegrationOutput {
         let input = UpdateIntegrationInput(
             credential: credential, 
@@ -2364,7 +2364,7 @@ public struct CloudWatchOmni: AWSService {
     /// Only the provided fields are changed; omitted fields are left unchanged.
     @Sendable
     @inlinable
-    public func updateOmniDashboard(_ input: UpdateOmniDashboardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOmniDashboardOutput {
+    public func updateOmniDashboard(_ input: UpdateOmniDashboardInput, logger: Logger = .current) async throws -> UpdateOmniDashboardOutput {
         try await self.client.execute(
             operation: "UpdateOmniDashboard", 
             path: "/", 
@@ -2391,7 +2391,7 @@ public struct CloudWatchOmni: AWSService {
         description: String? = nil,
         name: String? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOmniDashboardOutput {
         let input = UpdateOmniDashboardInput(
             body: body, 
@@ -2407,7 +2407,7 @@ public struct CloudWatchOmni: AWSService {
     /// Only the provided fields are changed; omitted fields are left unchanged.
     @Sendable
     @inlinable
-    public func updateSpace(_ input: UpdateSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSpaceOutput {
+    public func updateSpace(_ input: UpdateSpaceInput, logger: Logger = .current) async throws -> UpdateSpaceOutput {
         try await self.client.execute(
             operation: "UpdateSpace", 
             path: "/", 
@@ -2430,7 +2430,7 @@ public struct CloudWatchOmni: AWSService {
         encryptionConfiguration: EncryptionConfiguration? = nil,
         name: String? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSpaceOutput {
         let input = UpdateSpaceInput(
             encryptionConfiguration: encryptionConfiguration, 
@@ -2445,7 +2445,7 @@ public struct CloudWatchOmni: AWSService {
     /// updated.
     @Sendable
     @inlinable
-    public func updateView(_ input: UpdateViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateViewResponse {
+    public func updateView(_ input: UpdateViewRequest, logger: Logger = .current) async throws -> UpdateViewResponse {
         try await self.client.execute(
             operation: "UpdateView", 
             path: "/", 
@@ -2469,7 +2469,7 @@ public struct CloudWatchOmni: AWSService {
         definition: String? = nil,
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateViewResponse {
         let input = UpdateViewRequest(
             definition: definition, 
@@ -2501,7 +2501,7 @@ extension CloudWatchOmni {
     @inlinable
     public func getContextGraphPaginator(
         _ input: GetContextGraphInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetContextGraphInput, GetContextGraphOutput> {
         return .init(
             input: input,
@@ -2533,7 +2533,7 @@ extension CloudWatchOmni {
         maxResults: Int? = nil,
         nodeFilters: NodeFilters? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetContextGraphInput, GetContextGraphOutput> {
         let input = GetContextGraphInput(
             depth: depth, 
@@ -2556,7 +2556,7 @@ extension CloudWatchOmni {
     @inlinable
     public func getTelemetryQueryResultsPaginator(
         _ input: GetTelemetryQueryResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTelemetryQueryResultsRequest, GetTelemetryQueryResultsResponse> {
         return .init(
             input: input,
@@ -2576,7 +2576,7 @@ extension CloudWatchOmni {
     public func getTelemetryQueryResultsPaginator(
         maxResults: Int? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTelemetryQueryResultsRequest, GetTelemetryQueryResultsResponse> {
         let input = GetTelemetryQueryResultsRequest(
             maxResults: maxResults, 
@@ -2593,7 +2593,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listAccessGrantsPaginator(
         _ input: ListAccessGrantsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessGrantsInput, ListAccessGrantsOutput> {
         return .init(
             input: input,
@@ -2621,7 +2621,7 @@ extension CloudWatchOmni {
         principalId: String? = nil,
         principalType: AccessGrantPrincipalType? = nil,
         spaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessGrantsInput, ListAccessGrantsOutput> {
         let input = ListAccessGrantsInput(
             domainId: domainId, 
@@ -2642,7 +2642,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listAccessProfilesPaginator(
         _ input: ListAccessProfilesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessProfilesInput, ListAccessProfilesOutput> {
         return .init(
             input: input,
@@ -2662,7 +2662,7 @@ extension CloudWatchOmni {
     public func listAccessProfilesPaginator(
         maxResults: Int? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessProfilesInput, ListAccessProfilesOutput> {
         let input = ListAccessProfilesInput(
             maxResults: maxResults, 
@@ -2679,7 +2679,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listAlertsPaginator(
         _ input: ListAlertsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAlertsInput, ListAlertsOutput> {
         return .init(
             input: input,
@@ -2705,7 +2705,7 @@ extension CloudWatchOmni {
         sortBy: AlertSortField? = nil,
         sortOrder: AlertSortOrder? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAlertsInput, ListAlertsOutput> {
         let input = ListAlertsInput(
             filterCriteria: filterCriteria, 
@@ -2725,7 +2725,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listDomainAccessGrantsForOrganizationPaginator(
         _ input: ListDomainAccessGrantsForOrganizationInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainAccessGrantsForOrganizationInput, ListDomainAccessGrantsForOrganizationOutput> {
         return .init(
             input: input,
@@ -2751,7 +2751,7 @@ extension CloudWatchOmni {
         permission: OrganizationGrantPermission? = nil,
         principalId: String? = nil,
         principalType: OrganizationGrantPrincipalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainAccessGrantsForOrganizationInput, ListDomainAccessGrantsForOrganizationOutput> {
         let input = ListDomainAccessGrantsForOrganizationInput(
             domainId: domainId, 
@@ -2771,7 +2771,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsInput, ListDomainsOutput> {
         return .init(
             input: input,
@@ -2789,7 +2789,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listDomainsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsInput, ListDomainsOutput> {
         let input = ListDomainsInput(
             maxResults: maxResults
@@ -2805,7 +2805,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listIntegrationsPaginator(
         _ input: ListIntegrationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntegrationsInput, ListIntegrationsOutput> {
         return .init(
             input: input,
@@ -2829,7 +2829,7 @@ extension CloudWatchOmni {
         maxResults: Int? = nil,
         name: String? = nil,
         status: IntegrationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntegrationsInput, ListIntegrationsOutput> {
         let input = ListIntegrationsInput(
             integrationType: integrationType, 
@@ -2848,7 +2848,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listOmniDashboardsPaginator(
         _ input: ListOmniDashboardsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOmniDashboardsInput, ListOmniDashboardsOutput> {
         return .init(
             input: input,
@@ -2870,7 +2870,7 @@ extension CloudWatchOmni {
         maxResults: Int? = nil,
         namePrefix: String? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOmniDashboardsInput, ListOmniDashboardsOutput> {
         let input = ListOmniDashboardsInput(
             maxResults: maxResults, 
@@ -2888,7 +2888,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listSpacesPaginator(
         _ input: ListSpacesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSpacesInput, ListSpacesOutput> {
         return .init(
             input: input,
@@ -2908,7 +2908,7 @@ extension CloudWatchOmni {
     public func listSpacesPaginator(
         domainId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSpacesInput, ListSpacesOutput> {
         let input = ListSpacesInput(
             domainId: domainId, 
@@ -2925,7 +2925,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listSpacesForOrganizationPaginator(
         _ input: ListSpacesForOrganizationInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSpacesForOrganizationInput, ListSpacesForOrganizationOutput> {
         return .init(
             input: input,
@@ -2943,7 +2943,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listSpacesForOrganizationPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSpacesForOrganizationInput, ListSpacesForOrganizationOutput> {
         let input = ListSpacesForOrganizationInput(
             maxResults: maxResults
@@ -2959,7 +2959,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listTelemetryFieldsPaginator(
         _ input: ListTelemetryFieldsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTelemetryFieldsRequest, ListTelemetryFieldsResponse> {
         return .init(
             input: input,
@@ -2983,7 +2983,7 @@ extension CloudWatchOmni {
         endTime: Date? = nil,
         startTime: Date? = nil,
         telemetryType: TelemetryType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTelemetryFieldsRequest, ListTelemetryFieldsResponse> {
         let input = ListTelemetryFieldsRequest(
             dataSetName: dataSetName, 
@@ -3002,7 +3002,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listTelemetryQuerySessionsPaginator(
         _ input: ListTelemetryQuerySessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTelemetryQuerySessionsRequest, ListTelemetryQuerySessionsResponse> {
         return .init(
             input: input,
@@ -3020,7 +3020,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listTelemetryQuerySessionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTelemetryQuerySessionsRequest, ListTelemetryQuerySessionsResponse> {
         let input = ListTelemetryQuerySessionsRequest(
             maxResults: maxResults
@@ -3036,7 +3036,7 @@ extension CloudWatchOmni {
     @inlinable
     public func listViewsPaginator(
         _ input: ListViewsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListViewsRequest, ListViewsResponse> {
         return .init(
             input: input,
@@ -3056,7 +3056,7 @@ extension CloudWatchOmni {
     public func listViewsPaginator(
         maxResults: Int? = nil,
         type: ViewType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListViewsRequest, ListViewsResponse> {
         let input = ListViewsRequest(
             maxResults: maxResults, 
@@ -3073,7 +3073,7 @@ extension CloudWatchOmni {
     @inlinable
     public func searchPrincipalsPaginator(
         _ input: SearchPrincipalsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchPrincipalsInput, SearchPrincipalsOutput> {
         return .init(
             input: input,
@@ -3095,7 +3095,7 @@ extension CloudWatchOmni {
         domainId: String,
         maxResults: Int? = nil,
         searchQuery: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchPrincipalsInput, SearchPrincipalsOutput> {
         let input = SearchPrincipalsInput(
             domainId: domainId, 

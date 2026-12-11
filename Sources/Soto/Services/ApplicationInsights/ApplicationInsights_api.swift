@@ -177,7 +177,7 @@ public struct ApplicationInsights: AWSService {
     /// Adds a workload to a component. Each component can have at most five workloads.
     @Sendable
     @inlinable
-    public func addWorkload(_ input: AddWorkloadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddWorkloadResponse {
+    public func addWorkload(_ input: AddWorkloadRequest, logger: Logger = .current) async throws -> AddWorkloadResponse {
         try await self.client.execute(
             operation: "AddWorkload", 
             path: "/", 
@@ -199,7 +199,7 @@ public struct ApplicationInsights: AWSService {
         componentName: String,
         resourceGroupName: String,
         workloadConfiguration: WorkloadConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddWorkloadResponse {
         let input = AddWorkloadRequest(
             componentName: componentName, 
@@ -212,7 +212,7 @@ public struct ApplicationInsights: AWSService {
     /// Adds an application that is created from a resource group.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/", 
@@ -248,7 +248,7 @@ public struct ApplicationInsights: AWSService {
         resourceGroupName: String? = nil,
         snsNotificationArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             attachMissingPermission: attachMissingPermission, 
@@ -268,7 +268,7 @@ public struct ApplicationInsights: AWSService {
     /// Creates a custom component by grouping similar standalone instances to monitor.
     @Sendable
     @inlinable
-    public func createComponent(_ input: CreateComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComponentResponse {
+    public func createComponent(_ input: CreateComponentRequest, logger: Logger = .current) async throws -> CreateComponentResponse {
         try await self.client.execute(
             operation: "CreateComponent", 
             path: "/", 
@@ -290,7 +290,7 @@ public struct ApplicationInsights: AWSService {
         componentName: String,
         resourceGroupName: String,
         resourceList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComponentResponse {
         let input = CreateComponentRequest(
             componentName: componentName, 
@@ -303,7 +303,7 @@ public struct ApplicationInsights: AWSService {
     /// Adds an log pattern to a LogPatternSet.
     @Sendable
     @inlinable
-    public func createLogPattern(_ input: CreateLogPatternRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLogPatternResponse {
+    public func createLogPattern(_ input: CreateLogPatternRequest, logger: Logger = .current) async throws -> CreateLogPatternResponse {
         try await self.client.execute(
             operation: "CreateLogPattern", 
             path: "/", 
@@ -329,7 +329,7 @@ public struct ApplicationInsights: AWSService {
         patternSetName: String,
         rank: Int = 0,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLogPatternResponse {
         let input = CreateLogPatternRequest(
             pattern: pattern, 
@@ -344,7 +344,7 @@ public struct ApplicationInsights: AWSService {
     /// Removes the specified application from monitoring. Does not delete the application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/", 
@@ -362,7 +362,7 @@ public struct ApplicationInsights: AWSService {
     @inlinable
     public func deleteApplication(
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             resourceGroupName: resourceGroupName
@@ -373,7 +373,7 @@ public struct ApplicationInsights: AWSService {
     /// Ungroups a custom component. When you ungroup custom components, all applicable monitors that are set up for the component are removed and the instances revert to their standalone status.
     @Sendable
     @inlinable
-    public func deleteComponent(_ input: DeleteComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteComponentResponse {
+    public func deleteComponent(_ input: DeleteComponentRequest, logger: Logger = .current) async throws -> DeleteComponentResponse {
         try await self.client.execute(
             operation: "DeleteComponent", 
             path: "/", 
@@ -393,7 +393,7 @@ public struct ApplicationInsights: AWSService {
     public func deleteComponent(
         componentName: String,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteComponentResponse {
         let input = DeleteComponentRequest(
             componentName: componentName, 
@@ -405,7 +405,7 @@ public struct ApplicationInsights: AWSService {
     /// Removes the specified log pattern from a LogPatternSet.
     @Sendable
     @inlinable
-    public func deleteLogPattern(_ input: DeleteLogPatternRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLogPatternResponse {
+    public func deleteLogPattern(_ input: DeleteLogPatternRequest, logger: Logger = .current) async throws -> DeleteLogPatternResponse {
         try await self.client.execute(
             operation: "DeleteLogPattern", 
             path: "/", 
@@ -427,7 +427,7 @@ public struct ApplicationInsights: AWSService {
         patternName: String,
         patternSetName: String,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLogPatternResponse {
         let input = DeleteLogPatternRequest(
             patternName: patternName, 
@@ -440,7 +440,7 @@ public struct ApplicationInsights: AWSService {
     /// Describes the application.
     @Sendable
     @inlinable
-    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationResponse {
+    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = .current) async throws -> DescribeApplicationResponse {
         try await self.client.execute(
             operation: "DescribeApplication", 
             path: "/", 
@@ -460,7 +460,7 @@ public struct ApplicationInsights: AWSService {
     public func describeApplication(
         accountId: String? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationResponse {
         let input = DescribeApplicationRequest(
             accountId: accountId, 
@@ -472,7 +472,7 @@ public struct ApplicationInsights: AWSService {
     /// Describes a component and lists the resources that are grouped together in a component.
     @Sendable
     @inlinable
-    public func describeComponent(_ input: DescribeComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComponentResponse {
+    public func describeComponent(_ input: DescribeComponentRequest, logger: Logger = .current) async throws -> DescribeComponentResponse {
         try await self.client.execute(
             operation: "DescribeComponent", 
             path: "/", 
@@ -494,7 +494,7 @@ public struct ApplicationInsights: AWSService {
         accountId: String? = nil,
         componentName: String,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComponentResponse {
         let input = DescribeComponentRequest(
             accountId: accountId, 
@@ -507,7 +507,7 @@ public struct ApplicationInsights: AWSService {
     /// Describes the monitoring configuration of the component.
     @Sendable
     @inlinable
-    public func describeComponentConfiguration(_ input: DescribeComponentConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComponentConfigurationResponse {
+    public func describeComponentConfiguration(_ input: DescribeComponentConfigurationRequest, logger: Logger = .current) async throws -> DescribeComponentConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeComponentConfiguration", 
             path: "/", 
@@ -529,7 +529,7 @@ public struct ApplicationInsights: AWSService {
         accountId: String? = nil,
         componentName: String,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComponentConfigurationResponse {
         let input = DescribeComponentConfigurationRequest(
             accountId: accountId, 
@@ -542,7 +542,7 @@ public struct ApplicationInsights: AWSService {
     /// Describes the recommended monitoring configuration of the component.
     @Sendable
     @inlinable
-    public func describeComponentConfigurationRecommendation(_ input: DescribeComponentConfigurationRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComponentConfigurationRecommendationResponse {
+    public func describeComponentConfigurationRecommendation(_ input: DescribeComponentConfigurationRecommendationRequest, logger: Logger = .current) async throws -> DescribeComponentConfigurationRecommendationResponse {
         try await self.client.execute(
             operation: "DescribeComponentConfigurationRecommendation", 
             path: "/", 
@@ -568,7 +568,7 @@ public struct ApplicationInsights: AWSService {
         resourceGroupName: String,
         tier: Tier,
         workloadName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComponentConfigurationRecommendationResponse {
         let input = DescribeComponentConfigurationRecommendationRequest(
             componentName: componentName, 
@@ -583,7 +583,7 @@ public struct ApplicationInsights: AWSService {
     /// Describe a specific log pattern from a LogPatternSet.
     @Sendable
     @inlinable
-    public func describeLogPattern(_ input: DescribeLogPatternRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLogPatternResponse {
+    public func describeLogPattern(_ input: DescribeLogPatternRequest, logger: Logger = .current) async throws -> DescribeLogPatternResponse {
         try await self.client.execute(
             operation: "DescribeLogPattern", 
             path: "/", 
@@ -607,7 +607,7 @@ public struct ApplicationInsights: AWSService {
         patternName: String,
         patternSetName: String,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLogPatternResponse {
         let input = DescribeLogPatternRequest(
             accountId: accountId, 
@@ -621,7 +621,7 @@ public struct ApplicationInsights: AWSService {
     /// Describes an anomaly or error with the application.
     @Sendable
     @inlinable
-    public func describeObservation(_ input: DescribeObservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeObservationResponse {
+    public func describeObservation(_ input: DescribeObservationRequest, logger: Logger = .current) async throws -> DescribeObservationResponse {
         try await self.client.execute(
             operation: "DescribeObservation", 
             path: "/", 
@@ -641,7 +641,7 @@ public struct ApplicationInsights: AWSService {
     public func describeObservation(
         accountId: String? = nil,
         observationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeObservationResponse {
         let input = DescribeObservationRequest(
             accountId: accountId, 
@@ -653,7 +653,7 @@ public struct ApplicationInsights: AWSService {
     /// Describes an application problem.
     @Sendable
     @inlinable
-    public func describeProblem(_ input: DescribeProblemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProblemResponse {
+    public func describeProblem(_ input: DescribeProblemRequest, logger: Logger = .current) async throws -> DescribeProblemResponse {
         try await self.client.execute(
             operation: "DescribeProblem", 
             path: "/", 
@@ -673,7 +673,7 @@ public struct ApplicationInsights: AWSService {
     public func describeProblem(
         accountId: String? = nil,
         problemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProblemResponse {
         let input = DescribeProblemRequest(
             accountId: accountId, 
@@ -685,7 +685,7 @@ public struct ApplicationInsights: AWSService {
     /// Describes the anomalies or errors associated with the problem.
     @Sendable
     @inlinable
-    public func describeProblemObservations(_ input: DescribeProblemObservationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProblemObservationsResponse {
+    public func describeProblemObservations(_ input: DescribeProblemObservationsRequest, logger: Logger = .current) async throws -> DescribeProblemObservationsResponse {
         try await self.client.execute(
             operation: "DescribeProblemObservations", 
             path: "/", 
@@ -705,7 +705,7 @@ public struct ApplicationInsights: AWSService {
     public func describeProblemObservations(
         accountId: String? = nil,
         problemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProblemObservationsResponse {
         let input = DescribeProblemObservationsRequest(
             accountId: accountId, 
@@ -717,7 +717,7 @@ public struct ApplicationInsights: AWSService {
     /// Describes a workload and its configuration.
     @Sendable
     @inlinable
-    public func describeWorkload(_ input: DescribeWorkloadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkloadResponse {
+    public func describeWorkload(_ input: DescribeWorkloadRequest, logger: Logger = .current) async throws -> DescribeWorkloadResponse {
         try await self.client.execute(
             operation: "DescribeWorkload", 
             path: "/", 
@@ -741,7 +741,7 @@ public struct ApplicationInsights: AWSService {
         componentName: String,
         resourceGroupName: String,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkloadResponse {
         let input = DescribeWorkloadRequest(
             accountId: accountId, 
@@ -755,7 +755,7 @@ public struct ApplicationInsights: AWSService {
     /// Lists the IDs of the applications that you are monitoring.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/", 
@@ -777,7 +777,7 @@ public struct ApplicationInsights: AWSService {
         accountId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             accountId: accountId, 
@@ -790,7 +790,7 @@ public struct ApplicationInsights: AWSService {
     /// Lists the auto-grouped, standalone, and custom components of the application.
     @Sendable
     @inlinable
-    public func listComponents(_ input: ListComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentsResponse {
+    public func listComponents(_ input: ListComponentsRequest, logger: Logger = .current) async throws -> ListComponentsResponse {
         try await self.client.execute(
             operation: "ListComponents", 
             path: "/", 
@@ -814,7 +814,7 @@ public struct ApplicationInsights: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentsResponse {
         let input = ListComponentsRequest(
             accountId: accountId, 
@@ -828,7 +828,7 @@ public struct ApplicationInsights: AWSService {
     ///  Lists the INFO, WARN, and ERROR events for periodic configuration updates performed by Application Insights. Examples of events represented are:    INFO: creating a new alarm or updating an alarm threshold.   WARN: alarm not created due to insufficient data points used to predict thresholds.   ERROR: alarm not created due to permission errors or exceeding quotas.
     @Sendable
     @inlinable
-    public func listConfigurationHistory(_ input: ListConfigurationHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationHistoryResponse {
+    public func listConfigurationHistory(_ input: ListConfigurationHistoryRequest, logger: Logger = .current) async throws -> ListConfigurationHistoryResponse {
         try await self.client.execute(
             operation: "ListConfigurationHistory", 
             path: "/", 
@@ -858,7 +858,7 @@ public struct ApplicationInsights: AWSService {
         nextToken: String? = nil,
         resourceGroupName: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationHistoryResponse {
         let input = ListConfigurationHistoryRequest(
             accountId: accountId, 
@@ -875,7 +875,7 @@ public struct ApplicationInsights: AWSService {
     /// Lists the log pattern sets in the specific application.
     @Sendable
     @inlinable
-    public func listLogPatternSets(_ input: ListLogPatternSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLogPatternSetsResponse {
+    public func listLogPatternSets(_ input: ListLogPatternSetsRequest, logger: Logger = .current) async throws -> ListLogPatternSetsResponse {
         try await self.client.execute(
             operation: "ListLogPatternSets", 
             path: "/", 
@@ -899,7 +899,7 @@ public struct ApplicationInsights: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLogPatternSetsResponse {
         let input = ListLogPatternSetsRequest(
             accountId: accountId, 
@@ -913,7 +913,7 @@ public struct ApplicationInsights: AWSService {
     /// Lists the log patterns in the specific log LogPatternSet.
     @Sendable
     @inlinable
-    public func listLogPatterns(_ input: ListLogPatternsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLogPatternsResponse {
+    public func listLogPatterns(_ input: ListLogPatternsRequest, logger: Logger = .current) async throws -> ListLogPatternsResponse {
         try await self.client.execute(
             operation: "ListLogPatterns", 
             path: "/", 
@@ -939,7 +939,7 @@ public struct ApplicationInsights: AWSService {
         nextToken: String? = nil,
         patternSetName: String? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLogPatternsResponse {
         let input = ListLogPatternsRequest(
             accountId: accountId, 
@@ -954,7 +954,7 @@ public struct ApplicationInsights: AWSService {
     /// Lists the problems with your application.
     @Sendable
     @inlinable
-    public func listProblems(_ input: ListProblemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProblemsResponse {
+    public func listProblems(_ input: ListProblemsRequest, logger: Logger = .current) async throws -> ListProblemsResponse {
         try await self.client.execute(
             operation: "ListProblems", 
             path: "/", 
@@ -986,7 +986,7 @@ public struct ApplicationInsights: AWSService {
         resourceGroupName: String? = nil,
         startTime: Date? = nil,
         visibility: Visibility? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProblemsResponse {
         let input = ListProblemsRequest(
             accountId: accountId, 
@@ -1004,7 +1004,7 @@ public struct ApplicationInsights: AWSService {
     /// Retrieve a list of the tags (keys and values) that are associated with a specified application. A tag is a label that you optionally define and associate with an application. Each tag consists of a required tag key and an optional associated tag value. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1022,7 +1022,7 @@ public struct ApplicationInsights: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -1033,7 +1033,7 @@ public struct ApplicationInsights: AWSService {
     /// Lists the workloads that are configured on a given component.
     @Sendable
     @inlinable
-    public func listWorkloads(_ input: ListWorkloadsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadsResponse {
+    public func listWorkloads(_ input: ListWorkloadsRequest, logger: Logger = .current) async throws -> ListWorkloadsResponse {
         try await self.client.execute(
             operation: "ListWorkloads", 
             path: "/", 
@@ -1059,7 +1059,7 @@ public struct ApplicationInsights: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkloadsResponse {
         let input = ListWorkloadsRequest(
             accountId: accountId, 
@@ -1074,7 +1074,7 @@ public struct ApplicationInsights: AWSService {
     /// Remove workload from a component.
     @Sendable
     @inlinable
-    public func removeWorkload(_ input: RemoveWorkloadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveWorkloadResponse {
+    public func removeWorkload(_ input: RemoveWorkloadRequest, logger: Logger = .current) async throws -> RemoveWorkloadResponse {
         try await self.client.execute(
             operation: "RemoveWorkload", 
             path: "/", 
@@ -1096,7 +1096,7 @@ public struct ApplicationInsights: AWSService {
         componentName: String,
         resourceGroupName: String,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveWorkloadResponse {
         let input = RemoveWorkloadRequest(
             componentName: componentName, 
@@ -1109,7 +1109,7 @@ public struct ApplicationInsights: AWSService {
     /// Add one or more tags (keys and values) to a specified application. A tag is a label that you optionally define and associate with an application. Tags can help you categorize and manage application in different ways, such as by purpose, owner, environment, or other criteria.  Each tag consists of a required tag key and an associated tag value, both of which you define. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1129,7 +1129,7 @@ public struct ApplicationInsights: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1141,7 +1141,7 @@ public struct ApplicationInsights: AWSService {
     /// Remove one or more tags (keys and values) from a specified application.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1161,7 +1161,7 @@ public struct ApplicationInsights: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1173,7 +1173,7 @@ public struct ApplicationInsights: AWSService {
     /// Updates the application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/", 
@@ -1205,7 +1205,7 @@ public struct ApplicationInsights: AWSService {
         removeSNSTopic: Bool? = nil,
         resourceGroupName: String,
         snsNotificationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             attachMissingPermission: attachMissingPermission, 
@@ -1223,7 +1223,7 @@ public struct ApplicationInsights: AWSService {
     /// Updates the custom component name and/or the list of resources that make up the component.
     @Sendable
     @inlinable
-    public func updateComponent(_ input: UpdateComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComponentResponse {
+    public func updateComponent(_ input: UpdateComponentRequest, logger: Logger = .current) async throws -> UpdateComponentResponse {
         try await self.client.execute(
             operation: "UpdateComponent", 
             path: "/", 
@@ -1247,7 +1247,7 @@ public struct ApplicationInsights: AWSService {
         newComponentName: String? = nil,
         resourceGroupName: String,
         resourceList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComponentResponse {
         let input = UpdateComponentRequest(
             componentName: componentName, 
@@ -1261,7 +1261,7 @@ public struct ApplicationInsights: AWSService {
     /// Updates the monitoring configurations for the component. The configuration input parameter is an escaped JSON of the configuration and should match the schema of what is returned by DescribeComponentConfigurationRecommendation.
     @Sendable
     @inlinable
-    public func updateComponentConfiguration(_ input: UpdateComponentConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComponentConfigurationResponse {
+    public func updateComponentConfiguration(_ input: UpdateComponentConfigurationRequest, logger: Logger = .current) async throws -> UpdateComponentConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateComponentConfiguration", 
             path: "/", 
@@ -1289,7 +1289,7 @@ public struct ApplicationInsights: AWSService {
         monitor: Bool? = nil,
         resourceGroupName: String,
         tier: Tier? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComponentConfigurationResponse {
         let input = UpdateComponentConfigurationRequest(
             autoConfigEnabled: autoConfigEnabled, 
@@ -1305,7 +1305,7 @@ public struct ApplicationInsights: AWSService {
     /// Adds a log pattern to a LogPatternSet.
     @Sendable
     @inlinable
-    public func updateLogPattern(_ input: UpdateLogPatternRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLogPatternResponse {
+    public func updateLogPattern(_ input: UpdateLogPatternRequest, logger: Logger = .current) async throws -> UpdateLogPatternResponse {
         try await self.client.execute(
             operation: "UpdateLogPattern", 
             path: "/", 
@@ -1331,7 +1331,7 @@ public struct ApplicationInsights: AWSService {
         patternSetName: String,
         rank: Int? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLogPatternResponse {
         let input = UpdateLogPatternRequest(
             pattern: pattern, 
@@ -1346,7 +1346,7 @@ public struct ApplicationInsights: AWSService {
     /// Updates the visibility of the problem or specifies the problem as RESOLVED.
     @Sendable
     @inlinable
-    public func updateProblem(_ input: UpdateProblemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProblemResponse {
+    public func updateProblem(_ input: UpdateProblemRequest, logger: Logger = .current) async throws -> UpdateProblemResponse {
         try await self.client.execute(
             operation: "UpdateProblem", 
             path: "/", 
@@ -1368,7 +1368,7 @@ public struct ApplicationInsights: AWSService {
         problemId: String,
         updateStatus: UpdateStatus? = nil,
         visibility: Visibility? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProblemResponse {
         let input = UpdateProblemRequest(
             problemId: problemId, 
@@ -1381,7 +1381,7 @@ public struct ApplicationInsights: AWSService {
     /// Adds a workload to a component. Each component can have at most five workloads.
     @Sendable
     @inlinable
-    public func updateWorkload(_ input: UpdateWorkloadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkloadResponse {
+    public func updateWorkload(_ input: UpdateWorkloadRequest, logger: Logger = .current) async throws -> UpdateWorkloadResponse {
         try await self.client.execute(
             operation: "UpdateWorkload", 
             path: "/", 
@@ -1405,7 +1405,7 @@ public struct ApplicationInsights: AWSService {
         resourceGroupName: String,
         workloadConfiguration: WorkloadConfiguration,
         workloadId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkloadResponse {
         let input = UpdateWorkloadRequest(
             componentName: componentName, 
@@ -1438,7 +1438,7 @@ extension ApplicationInsights {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -1458,7 +1458,7 @@ extension ApplicationInsights {
     public func listApplicationsPaginator(
         accountId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             accountId: accountId, 
@@ -1475,7 +1475,7 @@ extension ApplicationInsights {
     @inlinable
     public func listComponentsPaginator(
         _ input: ListComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         return .init(
             input: input,
@@ -1497,7 +1497,7 @@ extension ApplicationInsights {
         accountId: String? = nil,
         maxResults: Int? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         let input = ListComponentsRequest(
             accountId: accountId, 
@@ -1515,7 +1515,7 @@ extension ApplicationInsights {
     @inlinable
     public func listConfigurationHistoryPaginator(
         _ input: ListConfigurationHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationHistoryRequest, ListConfigurationHistoryResponse> {
         return .init(
             input: input,
@@ -1543,7 +1543,7 @@ extension ApplicationInsights {
         maxResults: Int? = nil,
         resourceGroupName: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationHistoryRequest, ListConfigurationHistoryResponse> {
         let input = ListConfigurationHistoryRequest(
             accountId: accountId, 
@@ -1564,7 +1564,7 @@ extension ApplicationInsights {
     @inlinable
     public func listLogPatternSetsPaginator(
         _ input: ListLogPatternSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLogPatternSetsRequest, ListLogPatternSetsResponse> {
         return .init(
             input: input,
@@ -1586,7 +1586,7 @@ extension ApplicationInsights {
         accountId: String? = nil,
         maxResults: Int? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLogPatternSetsRequest, ListLogPatternSetsResponse> {
         let input = ListLogPatternSetsRequest(
             accountId: accountId, 
@@ -1604,7 +1604,7 @@ extension ApplicationInsights {
     @inlinable
     public func listLogPatternsPaginator(
         _ input: ListLogPatternsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLogPatternsRequest, ListLogPatternsResponse> {
         return .init(
             input: input,
@@ -1628,7 +1628,7 @@ extension ApplicationInsights {
         maxResults: Int? = nil,
         patternSetName: String? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLogPatternsRequest, ListLogPatternsResponse> {
         let input = ListLogPatternsRequest(
             accountId: accountId, 
@@ -1647,7 +1647,7 @@ extension ApplicationInsights {
     @inlinable
     public func listProblemsPaginator(
         _ input: ListProblemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProblemsRequest, ListProblemsResponse> {
         return .init(
             input: input,
@@ -1677,7 +1677,7 @@ extension ApplicationInsights {
         resourceGroupName: String? = nil,
         startTime: Date? = nil,
         visibility: Visibility? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProblemsRequest, ListProblemsResponse> {
         let input = ListProblemsRequest(
             accountId: accountId, 
@@ -1699,7 +1699,7 @@ extension ApplicationInsights {
     @inlinable
     public func listWorkloadsPaginator(
         _ input: ListWorkloadsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkloadsRequest, ListWorkloadsResponse> {
         return .init(
             input: input,
@@ -1723,7 +1723,7 @@ extension ApplicationInsights {
         componentName: String,
         maxResults: Int? = nil,
         resourceGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkloadsRequest, ListWorkloadsResponse> {
         let input = ListWorkloadsRequest(
             accountId: accountId, 

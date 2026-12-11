@@ -125,7 +125,7 @@ public struct ConnectCampaigns: AWSService {
     /// Creates a campaign for the specified Amazon Connect account. This API is idempotent.
     @Sendable
     @inlinable
-    public func createCampaign(_ input: CreateCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCampaignResponse {
+    public func createCampaign(_ input: CreateCampaignRequest, logger: Logger = .current) async throws -> CreateCampaignResponse {
         try await self.client.execute(
             operation: "CreateCampaign", 
             path: "/campaigns", 
@@ -151,7 +151,7 @@ public struct ConnectCampaigns: AWSService {
         name: String,
         outboundCallConfig: OutboundCallConfig,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCampaignResponse {
         let input = CreateCampaignRequest(
             connectInstanceId: connectInstanceId, 
@@ -166,7 +166,7 @@ public struct ConnectCampaigns: AWSService {
     /// Deletes a campaign from the specified Amazon Connect account.
     @Sendable
     @inlinable
-    public func deleteCampaign(_ input: DeleteCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCampaign(_ input: DeleteCampaignRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCampaign", 
             path: "/campaigns/{id}", 
@@ -184,7 +184,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func deleteCampaign(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCampaignRequest(
             id: id
@@ -195,7 +195,7 @@ public struct ConnectCampaigns: AWSService {
     /// Deletes a connect instance config from the specified AWS account.
     @Sendable
     @inlinable
-    public func deleteConnectInstanceConfig(_ input: DeleteConnectInstanceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnectInstanceConfig(_ input: DeleteConnectInstanceConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnectInstanceConfig", 
             path: "/connect-instance/{connectInstanceId}/config", 
@@ -213,7 +213,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func deleteConnectInstanceConfig(
         connectInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectInstanceConfigRequest(
             connectInstanceId: connectInstanceId
@@ -224,7 +224,7 @@ public struct ConnectCampaigns: AWSService {
     /// Delete the Connect Campaigns onboarding job for the specified Amazon Connect instance.
     @Sendable
     @inlinable
-    public func deleteInstanceOnboardingJob(_ input: DeleteInstanceOnboardingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteInstanceOnboardingJob(_ input: DeleteInstanceOnboardingJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteInstanceOnboardingJob", 
             path: "/connect-instance/{connectInstanceId}/onboarding", 
@@ -242,7 +242,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func deleteInstanceOnboardingJob(
         connectInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteInstanceOnboardingJobRequest(
             connectInstanceId: connectInstanceId
@@ -253,7 +253,7 @@ public struct ConnectCampaigns: AWSService {
     /// Describes the specific campaign.
     @Sendable
     @inlinable
-    public func describeCampaign(_ input: DescribeCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCampaignResponse {
+    public func describeCampaign(_ input: DescribeCampaignRequest, logger: Logger = .current) async throws -> DescribeCampaignResponse {
         try await self.client.execute(
             operation: "DescribeCampaign", 
             path: "/campaigns/{id}", 
@@ -271,7 +271,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func describeCampaign(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCampaignResponse {
         let input = DescribeCampaignRequest(
             id: id
@@ -282,7 +282,7 @@ public struct ConnectCampaigns: AWSService {
     /// Get state of a campaign for the specified Amazon Connect account.
     @Sendable
     @inlinable
-    public func getCampaignState(_ input: GetCampaignStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignStateResponse {
+    public func getCampaignState(_ input: GetCampaignStateRequest, logger: Logger = .current) async throws -> GetCampaignStateResponse {
         try await self.client.execute(
             operation: "GetCampaignState", 
             path: "/campaigns/{id}/state", 
@@ -300,7 +300,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func getCampaignState(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignStateResponse {
         let input = GetCampaignStateRequest(
             id: id
@@ -311,7 +311,7 @@ public struct ConnectCampaigns: AWSService {
     /// Get state of campaigns for the specified Amazon Connect account.
     @Sendable
     @inlinable
-    public func getCampaignStateBatch(_ input: GetCampaignStateBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignStateBatchResponse {
+    public func getCampaignStateBatch(_ input: GetCampaignStateBatchRequest, logger: Logger = .current) async throws -> GetCampaignStateBatchResponse {
         try await self.client.execute(
             operation: "GetCampaignStateBatch", 
             path: "/campaigns-state", 
@@ -329,7 +329,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func getCampaignStateBatch(
         campaignIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignStateBatchResponse {
         let input = GetCampaignStateBatchRequest(
             campaignIds: campaignIds
@@ -340,7 +340,7 @@ public struct ConnectCampaigns: AWSService {
     /// Get the specific Connect instance config.
     @Sendable
     @inlinable
-    public func getConnectInstanceConfig(_ input: GetConnectInstanceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectInstanceConfigResponse {
+    public func getConnectInstanceConfig(_ input: GetConnectInstanceConfigRequest, logger: Logger = .current) async throws -> GetConnectInstanceConfigResponse {
         try await self.client.execute(
             operation: "GetConnectInstanceConfig", 
             path: "/connect-instance/{connectInstanceId}/config", 
@@ -358,7 +358,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func getConnectInstanceConfig(
         connectInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectInstanceConfigResponse {
         let input = GetConnectInstanceConfigRequest(
             connectInstanceId: connectInstanceId
@@ -369,7 +369,7 @@ public struct ConnectCampaigns: AWSService {
     /// Get the specific instance onboarding job status.
     @Sendable
     @inlinable
-    public func getInstanceOnboardingJobStatus(_ input: GetInstanceOnboardingJobStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceOnboardingJobStatusResponse {
+    public func getInstanceOnboardingJobStatus(_ input: GetInstanceOnboardingJobStatusRequest, logger: Logger = .current) async throws -> GetInstanceOnboardingJobStatusResponse {
         try await self.client.execute(
             operation: "GetInstanceOnboardingJobStatus", 
             path: "/connect-instance/{connectInstanceId}/onboarding", 
@@ -387,7 +387,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func getInstanceOnboardingJobStatus(
         connectInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceOnboardingJobStatusResponse {
         let input = GetInstanceOnboardingJobStatusRequest(
             connectInstanceId: connectInstanceId
@@ -398,7 +398,7 @@ public struct ConnectCampaigns: AWSService {
     /// Provides summary information about the campaigns under the specified Amazon Connect account.
     @Sendable
     @inlinable
-    public func listCampaigns(_ input: ListCampaignsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCampaignsResponse {
+    public func listCampaigns(_ input: ListCampaignsRequest, logger: Logger = .current) async throws -> ListCampaignsResponse {
         try await self.client.execute(
             operation: "ListCampaigns", 
             path: "/campaigns-summary", 
@@ -420,7 +420,7 @@ public struct ConnectCampaigns: AWSService {
         filters: CampaignFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCampaignsResponse {
         let input = ListCampaignsRequest(
             filters: filters, 
@@ -433,7 +433,7 @@ public struct ConnectCampaigns: AWSService {
     /// List tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{arn}", 
@@ -451,7 +451,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -462,7 +462,7 @@ public struct ConnectCampaigns: AWSService {
     /// Pauses a campaign for the specified Amazon Connect account.
     @Sendable
     @inlinable
-    public func pauseCampaign(_ input: PauseCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func pauseCampaign(_ input: PauseCampaignRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PauseCampaign", 
             path: "/campaigns/{id}/pause", 
@@ -480,7 +480,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func pauseCampaign(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PauseCampaignRequest(
             id: id
@@ -491,7 +491,7 @@ public struct ConnectCampaigns: AWSService {
     /// Creates dials requests for the specified campaign Amazon Connect account. This API is idempotent.
     @Sendable
     @inlinable
-    public func putDialRequestBatch(_ input: PutDialRequestBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDialRequestBatchResponse {
+    public func putDialRequestBatch(_ input: PutDialRequestBatchRequest, logger: Logger = .current) async throws -> PutDialRequestBatchResponse {
         try await self.client.execute(
             operation: "PutDialRequestBatch", 
             path: "/campaigns/{id}/dial-requests", 
@@ -511,7 +511,7 @@ public struct ConnectCampaigns: AWSService {
     public func putDialRequestBatch(
         dialRequests: [DialRequest],
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDialRequestBatchResponse {
         let input = PutDialRequestBatchRequest(
             dialRequests: dialRequests, 
@@ -523,7 +523,7 @@ public struct ConnectCampaigns: AWSService {
     /// Stops a campaign for the specified Amazon Connect account.
     @Sendable
     @inlinable
-    public func resumeCampaign(_ input: ResumeCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func resumeCampaign(_ input: ResumeCampaignRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ResumeCampaign", 
             path: "/campaigns/{id}/resume", 
@@ -541,7 +541,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func resumeCampaign(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ResumeCampaignRequest(
             id: id
@@ -552,7 +552,7 @@ public struct ConnectCampaigns: AWSService {
     /// Starts a campaign for the specified Amazon Connect account.
     @Sendable
     @inlinable
-    public func startCampaign(_ input: StartCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startCampaign(_ input: StartCampaignRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartCampaign", 
             path: "/campaigns/{id}/start", 
@@ -570,7 +570,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func startCampaign(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartCampaignRequest(
             id: id
@@ -581,7 +581,7 @@ public struct ConnectCampaigns: AWSService {
     /// Onboard the specific Amazon Connect instance to Connect Campaigns.
     @Sendable
     @inlinable
-    public func startInstanceOnboardingJob(_ input: StartInstanceOnboardingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartInstanceOnboardingJobResponse {
+    public func startInstanceOnboardingJob(_ input: StartInstanceOnboardingJobRequest, logger: Logger = .current) async throws -> StartInstanceOnboardingJobResponse {
         try await self.client.execute(
             operation: "StartInstanceOnboardingJob", 
             path: "/connect-instance/{connectInstanceId}/onboarding", 
@@ -601,7 +601,7 @@ public struct ConnectCampaigns: AWSService {
     public func startInstanceOnboardingJob(
         connectInstanceId: String,
         encryptionConfig: EncryptionConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartInstanceOnboardingJobResponse {
         let input = StartInstanceOnboardingJobRequest(
             connectInstanceId: connectInstanceId, 
@@ -613,7 +613,7 @@ public struct ConnectCampaigns: AWSService {
     /// Stops a campaign for the specified Amazon Connect account.
     @Sendable
     @inlinable
-    public func stopCampaign(_ input: StopCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopCampaign(_ input: StopCampaignRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopCampaign", 
             path: "/campaigns/{id}/stop", 
@@ -631,7 +631,7 @@ public struct ConnectCampaigns: AWSService {
     @inlinable
     public func stopCampaign(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopCampaignRequest(
             id: id
@@ -642,7 +642,7 @@ public struct ConnectCampaigns: AWSService {
     /// Tag a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{arn}", 
@@ -662,7 +662,7 @@ public struct ConnectCampaigns: AWSService {
     public func tagResource(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             arn: arn, 
@@ -674,7 +674,7 @@ public struct ConnectCampaigns: AWSService {
     /// Untag a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{arn}", 
@@ -694,7 +694,7 @@ public struct ConnectCampaigns: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -706,7 +706,7 @@ public struct ConnectCampaigns: AWSService {
     /// Updates the dialer config of a campaign. This API is idempotent.
     @Sendable
     @inlinable
-    public func updateCampaignDialerConfig(_ input: UpdateCampaignDialerConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCampaignDialerConfig(_ input: UpdateCampaignDialerConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCampaignDialerConfig", 
             path: "/campaigns/{id}/dialer-config", 
@@ -726,7 +726,7 @@ public struct ConnectCampaigns: AWSService {
     public func updateCampaignDialerConfig(
         dialerConfig: DialerConfig,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCampaignDialerConfigRequest(
             dialerConfig: dialerConfig, 
@@ -738,7 +738,7 @@ public struct ConnectCampaigns: AWSService {
     /// Updates the name of a campaign. This API is idempotent.
     @Sendable
     @inlinable
-    public func updateCampaignName(_ input: UpdateCampaignNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCampaignName(_ input: UpdateCampaignNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCampaignName", 
             path: "/campaigns/{id}/name", 
@@ -758,7 +758,7 @@ public struct ConnectCampaigns: AWSService {
     public func updateCampaignName(
         id: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCampaignNameRequest(
             id: id, 
@@ -770,7 +770,7 @@ public struct ConnectCampaigns: AWSService {
     /// Updates the outbound call config of a campaign. This API is idempotent.
     @Sendable
     @inlinable
-    public func updateCampaignOutboundCallConfig(_ input: UpdateCampaignOutboundCallConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCampaignOutboundCallConfig(_ input: UpdateCampaignOutboundCallConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCampaignOutboundCallConfig", 
             path: "/campaigns/{id}/outbound-call-config", 
@@ -794,7 +794,7 @@ public struct ConnectCampaigns: AWSService {
         connectContactFlowId: String? = nil,
         connectSourcePhoneNumber: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCampaignOutboundCallConfigRequest(
             answerMachineDetectionConfig: answerMachineDetectionConfig, 
@@ -827,7 +827,7 @@ extension ConnectCampaigns {
     @inlinable
     public func listCampaignsPaginator(
         _ input: ListCampaignsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCampaignsRequest, ListCampaignsResponse> {
         return .init(
             input: input,
@@ -847,7 +847,7 @@ extension ConnectCampaigns {
     public func listCampaignsPaginator(
         filters: CampaignFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCampaignsRequest, ListCampaignsResponse> {
         let input = ListCampaignsRequest(
             filters: filters, 

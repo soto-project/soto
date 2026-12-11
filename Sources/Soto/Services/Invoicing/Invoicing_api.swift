@@ -119,7 +119,7 @@ public struct Invoicing: AWSService {
     /// This gets the invoice profile associated with a set of accounts. The accounts must be linked accounts under the requester management account organization.
     @Sendable
     @inlinable
-    public func batchGetInvoiceProfile(_ input: BatchGetInvoiceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetInvoiceProfileResponse {
+    public func batchGetInvoiceProfile(_ input: BatchGetInvoiceProfileRequest, logger: Logger = .current) async throws -> BatchGetInvoiceProfileResponse {
         try await self.client.execute(
             operation: "BatchGetInvoiceProfile", 
             path: "/", 
@@ -137,7 +137,7 @@ public struct Invoicing: AWSService {
     @inlinable
     public func batchGetInvoiceProfile(
         accountIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetInvoiceProfileResponse {
         let input = BatchGetInvoiceProfileRequest(
             accountIds: accountIds
@@ -148,7 +148,7 @@ public struct Invoicing: AWSService {
     /// This creates a new invoice unit with the provided definition.
     @Sendable
     @inlinable
-    public func createInvoiceUnit(_ input: CreateInvoiceUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInvoiceUnitResponse {
+    public func createInvoiceUnit(_ input: CreateInvoiceUnitRequest, logger: Logger = .current) async throws -> CreateInvoiceUnitResponse {
         try await self.client.execute(
             operation: "CreateInvoiceUnit", 
             path: "/", 
@@ -178,7 +178,7 @@ public struct Invoicing: AWSService {
         resourceTags: [ResourceTag]? = nil,
         rule: InvoiceUnitRule,
         taxInheritanceDisabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInvoiceUnitResponse {
         let input = CreateInvoiceUnitRequest(
             clientToken: clientToken, 
@@ -195,7 +195,7 @@ public struct Invoicing: AWSService {
     ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.
     @Sendable
     @inlinable
-    public func createProcurementPortalPreference(_ input: CreateProcurementPortalPreferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProcurementPortalPreferenceResponse {
+    public func createProcurementPortalPreference(_ input: CreateProcurementPortalPreferenceRequest, logger: Logger = .current) async throws -> CreateProcurementPortalPreferenceResponse {
         try await self.client.execute(
             operation: "CreateProcurementPortalPreference", 
             path: "/", 
@@ -241,7 +241,7 @@ public struct Invoicing: AWSService {
         supplierDomain: SupplierDomain,
         supplierIdentifier: String,
         testEnvPreference: TestEnvPreferenceInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProcurementPortalPreferenceResponse {
         let input = CreateProcurementPortalPreferenceRequest(
             buyerDomain: buyerDomain, 
@@ -266,7 +266,7 @@ public struct Invoicing: AWSService {
     /// This deletes an invoice unit with the provided invoice unit ARN.
     @Sendable
     @inlinable
-    public func deleteInvoiceUnit(_ input: DeleteInvoiceUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInvoiceUnitResponse {
+    public func deleteInvoiceUnit(_ input: DeleteInvoiceUnitRequest, logger: Logger = .current) async throws -> DeleteInvoiceUnitResponse {
         try await self.client.execute(
             operation: "DeleteInvoiceUnit", 
             path: "/", 
@@ -286,7 +286,7 @@ public struct Invoicing: AWSService {
     public func deleteInvoiceUnit(
         clientToken: String? = DeleteInvoiceUnitRequest.idempotencyToken(),
         invoiceUnitArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInvoiceUnitResponse {
         let input = DeleteInvoiceUnitRequest(
             clientToken: clientToken, 
@@ -298,7 +298,7 @@ public struct Invoicing: AWSService {
     ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Deletes an existing procurement portal preference. This action cannot be undone. Active e-invoice delivery and PO retrieval configurations will be terminated.
     @Sendable
     @inlinable
-    public func deleteProcurementPortalPreference(_ input: DeleteProcurementPortalPreferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProcurementPortalPreferenceResponse {
+    public func deleteProcurementPortalPreference(_ input: DeleteProcurementPortalPreferenceRequest, logger: Logger = .current) async throws -> DeleteProcurementPortalPreferenceResponse {
         try await self.client.execute(
             operation: "DeleteProcurementPortalPreference", 
             path: "/", 
@@ -318,7 +318,7 @@ public struct Invoicing: AWSService {
     public func deleteProcurementPortalPreference(
         clientToken: String? = DeleteProcurementPortalPreferenceRequest.idempotencyToken(),
         procurementPortalPreferenceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProcurementPortalPreferenceResponse {
         let input = DeleteProcurementPortalPreferenceRequest(
             clientToken: clientToken, 
@@ -330,7 +330,7 @@ public struct Invoicing: AWSService {
     /// Returns a URL to download the invoice document and supplemental documents associated with an invoice. The URLs are pre-signed and have expiration time. For special cases like Brazil, where Amazon Web Services generated invoice identifiers and government provided identifiers do not match, use the Amazon Web Services generated invoice identifier when making API requests. To grant IAM permission to use this operation, the caller needs the invoicing:GetInvoicePDF policy action.
     @Sendable
     @inlinable
-    public func getInvoicePDF(_ input: GetInvoicePDFRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvoicePDFResponse {
+    public func getInvoicePDF(_ input: GetInvoicePDFRequest, logger: Logger = .current) async throws -> GetInvoicePDFResponse {
         try await self.client.execute(
             operation: "GetInvoicePDF", 
             path: "/", 
@@ -348,7 +348,7 @@ public struct Invoicing: AWSService {
     @inlinable
     public func getInvoicePDF(
         invoiceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvoicePDFResponse {
         let input = GetInvoicePDFRequest(
             invoiceId: invoiceId
@@ -359,7 +359,7 @@ public struct Invoicing: AWSService {
     /// This retrieves the invoice unit definition.
     @Sendable
     @inlinable
-    public func getInvoiceUnit(_ input: GetInvoiceUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvoiceUnitResponse {
+    public func getInvoiceUnit(_ input: GetInvoiceUnitRequest, logger: Logger = .current) async throws -> GetInvoiceUnitResponse {
         try await self.client.execute(
             operation: "GetInvoiceUnit", 
             path: "/", 
@@ -379,7 +379,7 @@ public struct Invoicing: AWSService {
     public func getInvoiceUnit(
         asOf: Date? = nil,
         invoiceUnitArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvoiceUnitResponse {
         let input = GetInvoiceUnitRequest(
             asOf: asOf, 
@@ -391,7 +391,7 @@ public struct Invoicing: AWSService {
     ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Retrieves the details of a specific procurement portal preference configuration.
     @Sendable
     @inlinable
-    public func getProcurementPortalPreference(_ input: GetProcurementPortalPreferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProcurementPortalPreferenceResponse {
+    public func getProcurementPortalPreference(_ input: GetProcurementPortalPreferenceRequest, logger: Logger = .current) async throws -> GetProcurementPortalPreferenceResponse {
         try await self.client.execute(
             operation: "GetProcurementPortalPreference", 
             path: "/", 
@@ -409,7 +409,7 @@ public struct Invoicing: AWSService {
     @inlinable
     public func getProcurementPortalPreference(
         procurementPortalPreferenceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProcurementPortalPreferenceResponse {
         let input = GetProcurementPortalPreferenceRequest(
             procurementPortalPreferenceArn: procurementPortalPreferenceArn
@@ -420,7 +420,7 @@ public struct Invoicing: AWSService {
     /// Retrieves your invoice details programmatically, without line item details.
     @Sendable
     @inlinable
-    public func listInvoiceSummaries(_ input: ListInvoiceSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvoiceSummariesResponse {
+    public func listInvoiceSummaries(_ input: ListInvoiceSummariesRequest, logger: Logger = .current) async throws -> ListInvoiceSummariesResponse {
         try await self.client.execute(
             operation: "ListInvoiceSummaries", 
             path: "/", 
@@ -444,7 +444,7 @@ public struct Invoicing: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         selector: InvoiceSummariesSelector,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvoiceSummariesResponse {
         let input = ListInvoiceSummariesRequest(
             filter: filter, 
@@ -458,7 +458,7 @@ public struct Invoicing: AWSService {
     /// This fetches a list of all invoice unit definitions for a given account, as of the provided AsOf date.
     @Sendable
     @inlinable
-    public func listInvoiceUnits(_ input: ListInvoiceUnitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvoiceUnitsResponse {
+    public func listInvoiceUnits(_ input: ListInvoiceUnitsRequest, logger: Logger = .current) async throws -> ListInvoiceUnitsResponse {
         try await self.client.execute(
             operation: "ListInvoiceUnits", 
             path: "/", 
@@ -482,7 +482,7 @@ public struct Invoicing: AWSService {
         filters: Filters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvoiceUnitsResponse {
         let input = ListInvoiceUnitsRequest(
             asOf: asOf, 
@@ -496,7 +496,7 @@ public struct Invoicing: AWSService {
     ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Retrieves a list of procurement portal preferences associated with the Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listProcurementPortalPreferences(_ input: ListProcurementPortalPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProcurementPortalPreferencesResponse {
+    public func listProcurementPortalPreferences(_ input: ListProcurementPortalPreferencesRequest, logger: Logger = .current) async throws -> ListProcurementPortalPreferencesResponse {
         try await self.client.execute(
             operation: "ListProcurementPortalPreferences", 
             path: "/", 
@@ -516,7 +516,7 @@ public struct Invoicing: AWSService {
     public func listProcurementPortalPreferences(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProcurementPortalPreferencesResponse {
         let input = ListProcurementPortalPreferencesRequest(
             maxResults: maxResults, 
@@ -528,7 +528,7 @@ public struct Invoicing: AWSService {
     /// Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.
     @Sendable
     @inlinable
-    public func listProcurementPortalSuppliers(_ input: ListProcurementPortalSuppliersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProcurementPortalSuppliersResponse {
+    public func listProcurementPortalSuppliers(_ input: ListProcurementPortalSuppliersRequest, logger: Logger = .current) async throws -> ListProcurementPortalSuppliersResponse {
         try await self.client.execute(
             operation: "ListProcurementPortalSuppliers", 
             path: "/", 
@@ -550,7 +550,7 @@ public struct Invoicing: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         portalIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProcurementPortalSuppliersResponse {
         let input = ListProcurementPortalSuppliersRequest(
             maxResults: maxResults, 
@@ -563,7 +563,7 @@ public struct Invoicing: AWSService {
     /// Returns the Amazon Web Services-supported procurement portals for e-invoice delivery and purchase order retrieval. Each entry includes the portal identifier, name, and default feature configurations, which define the supported document and attachment types. For faster, more reliable responses, use pagination.
     @Sendable
     @inlinable
-    public func listProcurementPortals(_ input: ListProcurementPortalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProcurementPortalsResponse {
+    public func listProcurementPortals(_ input: ListProcurementPortalsRequest, logger: Logger = .current) async throws -> ListProcurementPortalsResponse {
         try await self.client.execute(
             operation: "ListProcurementPortals", 
             path: "/", 
@@ -583,7 +583,7 @@ public struct Invoicing: AWSService {
     public func listProcurementPortals(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProcurementPortalsResponse {
         let input = ListProcurementPortalsRequest(
             maxResults: maxResults, 
@@ -595,7 +595,7 @@ public struct Invoicing: AWSService {
     /// Lists the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -613,7 +613,7 @@ public struct Invoicing: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -624,7 +624,7 @@ public struct Invoicing: AWSService {
     ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Updates an existing procurement portal preference configuration. This operation can modify settings for e-invoice delivery and purchase order retrieval.
     @Sendable
     @inlinable
-    public func putProcurementPortalPreference(_ input: PutProcurementPortalPreferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProcurementPortalPreferenceResponse {
+    public func putProcurementPortalPreference(_ input: PutProcurementPortalPreferenceRequest, logger: Logger = .current) async throws -> PutProcurementPortalPreferenceResponse {
         try await self.client.execute(
             operation: "PutProcurementPortalPreference", 
             path: "/", 
@@ -660,7 +660,7 @@ public struct Invoicing: AWSService {
         purchaseOrderRetrievalEnabled: Bool,
         selector: ProcurementPortalPreferenceSelector? = nil,
         testEnvPreference: TestEnvPreferenceInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutProcurementPortalPreferenceResponse {
         let input = PutProcurementPortalPreferenceRequest(
             clientToken: clientToken, 
@@ -680,7 +680,7 @@ public struct Invoicing: AWSService {
     ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Sends a validation request for a procurement portal preference. This operation initiates the validation process by issuing a validation code that confirms ownership and connectivity of the configured procurement portal endpoint. Use VerifyProcurementPortalValidation to submit the received code and complete validation.
     @Sendable
     @inlinable
-    public func sendProcurementPortalValidation(_ input: SendProcurementPortalValidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendProcurementPortalValidationResponse {
+    public func sendProcurementPortalValidation(_ input: SendProcurementPortalValidationRequest, logger: Logger = .current) async throws -> SendProcurementPortalValidationResponse {
         try await self.client.execute(
             operation: "SendProcurementPortalValidation", 
             path: "/", 
@@ -700,7 +700,7 @@ public struct Invoicing: AWSService {
     public func sendProcurementPortalValidation(
         clientToken: String? = SendProcurementPortalValidationRequest.idempotencyToken(),
         procurementPortalPreferenceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendProcurementPortalValidationResponse {
         let input = SendProcurementPortalValidationRequest(
             clientToken: clientToken, 
@@ -712,7 +712,7 @@ public struct Invoicing: AWSService {
     /// Adds a tag to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -732,7 +732,7 @@ public struct Invoicing: AWSService {
     public func tagResource(
         resourceArn: String,
         resourceTags: [ResourceTag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -744,7 +744,7 @@ public struct Invoicing: AWSService {
     ///  Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -764,7 +764,7 @@ public struct Invoicing: AWSService {
     public func untagResource(
         resourceArn: String,
         resourceTagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -776,7 +776,7 @@ public struct Invoicing: AWSService {
     /// You can update the invoice unit configuration at any time, and Amazon Web Services will use the latest configuration at the end of the month.
     @Sendable
     @inlinable
-    public func updateInvoiceUnit(_ input: UpdateInvoiceUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInvoiceUnitResponse {
+    public func updateInvoiceUnit(_ input: UpdateInvoiceUnitRequest, logger: Logger = .current) async throws -> UpdateInvoiceUnitResponse {
         try await self.client.execute(
             operation: "UpdateInvoiceUnit", 
             path: "/", 
@@ -802,7 +802,7 @@ public struct Invoicing: AWSService {
         invoiceUnitArn: String,
         rule: InvoiceUnitRule? = nil,
         taxInheritanceDisabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInvoiceUnitResponse {
         let input = UpdateInvoiceUnitRequest(
             clientToken: clientToken, 
@@ -817,7 +817,7 @@ public struct Invoicing: AWSService {
     ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Updates the status of a procurement portal preference, including the activation state of e-invoice delivery and purchase order retrieval features.
     @Sendable
     @inlinable
-    public func updateProcurementPortalPreferenceStatus(_ input: UpdateProcurementPortalPreferenceStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProcurementPortalPreferenceStatusResponse {
+    public func updateProcurementPortalPreferenceStatus(_ input: UpdateProcurementPortalPreferenceStatusRequest, logger: Logger = .current) async throws -> UpdateProcurementPortalPreferenceStatusResponse {
         try await self.client.execute(
             operation: "UpdateProcurementPortalPreferenceStatus", 
             path: "/", 
@@ -845,7 +845,7 @@ public struct Invoicing: AWSService {
         procurementPortalPreferenceArn: String,
         purchaseOrderRetrievalPreferenceStatus: ProcurementPortalPreferenceStatus? = nil,
         purchaseOrderRetrievalPreferenceStatusReason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProcurementPortalPreferenceStatusResponse {
         let input = UpdateProcurementPortalPreferenceStatusRequest(
             clientToken: clientToken, 
@@ -861,7 +861,7 @@ public struct Invoicing: AWSService {
     ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Submits a validation code to complete the validation of a procurement portal preference. Use this operation after calling SendProcurementPortalValidation to confirm ownership and connectivity of the configured procurement portal endpoint.
     @Sendable
     @inlinable
-    public func verifyProcurementPortalValidation(_ input: VerifyProcurementPortalValidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyProcurementPortalValidationResponse {
+    public func verifyProcurementPortalValidation(_ input: VerifyProcurementPortalValidationRequest, logger: Logger = .current) async throws -> VerifyProcurementPortalValidationResponse {
         try await self.client.execute(
             operation: "VerifyProcurementPortalValidation", 
             path: "/", 
@@ -883,7 +883,7 @@ public struct Invoicing: AWSService {
         clientToken: String? = VerifyProcurementPortalValidationRequest.idempotencyToken(),
         code: String,
         procurementPortalPreferenceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyProcurementPortalValidationResponse {
         let input = VerifyProcurementPortalValidationRequest(
             clientToken: clientToken, 
@@ -915,7 +915,7 @@ extension Invoicing {
     @inlinable
     public func listInvoiceSummariesPaginator(
         _ input: ListInvoiceSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvoiceSummariesRequest, ListInvoiceSummariesResponse> {
         return .init(
             input: input,
@@ -937,7 +937,7 @@ extension Invoicing {
         filter: InvoiceSummariesFilter? = nil,
         maxResults: Int? = nil,
         selector: InvoiceSummariesSelector,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvoiceSummariesRequest, ListInvoiceSummariesResponse> {
         let input = ListInvoiceSummariesRequest(
             filter: filter, 
@@ -955,7 +955,7 @@ extension Invoicing {
     @inlinable
     public func listInvoiceUnitsPaginator(
         _ input: ListInvoiceUnitsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvoiceUnitsRequest, ListInvoiceUnitsResponse> {
         return .init(
             input: input,
@@ -977,7 +977,7 @@ extension Invoicing {
         asOf: Date? = nil,
         filters: Filters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvoiceUnitsRequest, ListInvoiceUnitsResponse> {
         let input = ListInvoiceUnitsRequest(
             asOf: asOf, 
@@ -995,7 +995,7 @@ extension Invoicing {
     @inlinable
     public func listProcurementPortalPreferencesPaginator(
         _ input: ListProcurementPortalPreferencesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProcurementPortalPreferencesRequest, ListProcurementPortalPreferencesResponse> {
         return .init(
             input: input,
@@ -1013,7 +1013,7 @@ extension Invoicing {
     @inlinable
     public func listProcurementPortalPreferencesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProcurementPortalPreferencesRequest, ListProcurementPortalPreferencesResponse> {
         let input = ListProcurementPortalPreferencesRequest(
             maxResults: maxResults
@@ -1029,7 +1029,7 @@ extension Invoicing {
     @inlinable
     public func listProcurementPortalSuppliersPaginator(
         _ input: ListProcurementPortalSuppliersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProcurementPortalSuppliersRequest, ListProcurementPortalSuppliersResponse> {
         return .init(
             input: input,
@@ -1049,7 +1049,7 @@ extension Invoicing {
     public func listProcurementPortalSuppliersPaginator(
         maxResults: Int? = nil,
         portalIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProcurementPortalSuppliersRequest, ListProcurementPortalSuppliersResponse> {
         let input = ListProcurementPortalSuppliersRequest(
             maxResults: maxResults, 
@@ -1066,7 +1066,7 @@ extension Invoicing {
     @inlinable
     public func listProcurementPortalsPaginator(
         _ input: ListProcurementPortalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProcurementPortalsRequest, ListProcurementPortalsResponse> {
         return .init(
             input: input,
@@ -1084,7 +1084,7 @@ extension Invoicing {
     @inlinable
     public func listProcurementPortalsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProcurementPortalsRequest, ListProcurementPortalsResponse> {
         let input = ListProcurementPortalsRequest(
             maxResults: maxResults

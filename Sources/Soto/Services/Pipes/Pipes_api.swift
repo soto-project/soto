@@ -119,7 +119,7 @@ public struct Pipes: AWSService {
     /// Create a pipe. Amazon EventBridge Pipes connect event sources to targets and reduces the need for specialized knowledge and integration code.
     @Sendable
     @inlinable
-    public func createPipe(_ input: CreatePipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePipeResponse {
+    public func createPipe(_ input: CreatePipeRequest, logger: Logger = .current) async throws -> CreatePipeResponse {
         try await self.client.execute(
             operation: "CreatePipe", 
             path: "/v1/pipes/{Name}", 
@@ -161,7 +161,7 @@ public struct Pipes: AWSService {
         tags: [String: String]? = nil,
         target: String,
         targetParameters: PipeTargetParameters? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePipeResponse {
         let input = CreatePipeRequest(
             description: description, 
@@ -184,7 +184,7 @@ public struct Pipes: AWSService {
     /// Delete an existing pipe. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide.
     @Sendable
     @inlinable
-    public func deletePipe(_ input: DeletePipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePipeResponse {
+    public func deletePipe(_ input: DeletePipeRequest, logger: Logger = .current) async throws -> DeletePipeResponse {
         try await self.client.execute(
             operation: "DeletePipe", 
             path: "/v1/pipes/{Name}", 
@@ -202,7 +202,7 @@ public struct Pipes: AWSService {
     @inlinable
     public func deletePipe(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePipeResponse {
         let input = DeletePipeRequest(
             name: name
@@ -213,7 +213,7 @@ public struct Pipes: AWSService {
     /// Get the information about an existing pipe. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide.
     @Sendable
     @inlinable
-    public func describePipe(_ input: DescribePipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePipeResponse {
+    public func describePipe(_ input: DescribePipeRequest, logger: Logger = .current) async throws -> DescribePipeResponse {
         try await self.client.execute(
             operation: "DescribePipe", 
             path: "/v1/pipes/{Name}", 
@@ -231,7 +231,7 @@ public struct Pipes: AWSService {
     @inlinable
     public func describePipe(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePipeResponse {
         let input = DescribePipeRequest(
             name: name
@@ -242,7 +242,7 @@ public struct Pipes: AWSService {
     /// Get the pipes associated with this account. For more information about pipes, see Amazon EventBridge Pipes in the Amazon EventBridge User Guide.
     @Sendable
     @inlinable
-    public func listPipes(_ input: ListPipesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipesResponse {
+    public func listPipes(_ input: ListPipesRequest, logger: Logger = .current) async throws -> ListPipesResponse {
         try await self.client.execute(
             operation: "ListPipes", 
             path: "/v1/pipes", 
@@ -272,7 +272,7 @@ public struct Pipes: AWSService {
         nextToken: String? = nil,
         sourcePrefix: String? = nil,
         targetPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipesResponse {
         let input = ListPipesRequest(
             currentState: currentState, 
@@ -289,7 +289,7 @@ public struct Pipes: AWSService {
     /// Displays the tags associated with a pipe.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -307,7 +307,7 @@ public struct Pipes: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -318,7 +318,7 @@ public struct Pipes: AWSService {
     /// Start an existing pipe.
     @Sendable
     @inlinable
-    public func startPipe(_ input: StartPipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPipeResponse {
+    public func startPipe(_ input: StartPipeRequest, logger: Logger = .current) async throws -> StartPipeResponse {
         try await self.client.execute(
             operation: "StartPipe", 
             path: "/v1/pipes/{Name}/start", 
@@ -336,7 +336,7 @@ public struct Pipes: AWSService {
     @inlinable
     public func startPipe(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPipeResponse {
         let input = StartPipeRequest(
             name: name
@@ -347,7 +347,7 @@ public struct Pipes: AWSService {
     /// Stop an existing pipe.
     @Sendable
     @inlinable
-    public func stopPipe(_ input: StopPipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopPipeResponse {
+    public func stopPipe(_ input: StopPipeRequest, logger: Logger = .current) async throws -> StopPipeResponse {
         try await self.client.execute(
             operation: "StopPipe", 
             path: "/v1/pipes/{Name}/stop", 
@@ -365,7 +365,7 @@ public struct Pipes: AWSService {
     @inlinable
     public func stopPipe(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopPipeResponse {
         let input = StopPipeRequest(
             name: name
@@ -376,7 +376,7 @@ public struct Pipes: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified pipe. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with a pipe that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the pipe. If you specify a tag key that is already associated with the pipe, the new tag value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a pipe.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -396,7 +396,7 @@ public struct Pipes: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -408,7 +408,7 @@ public struct Pipes: AWSService {
     /// Removes one or more tags from the specified pipes.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -428,7 +428,7 @@ public struct Pipes: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -440,7 +440,7 @@ public struct Pipes: AWSService {
     /// Update an existing pipe. When you call UpdatePipe, EventBridge only the updates fields you have specified in the request; the rest remain unchanged. The exception to this is if you modify any Amazon Web Services-service specific fields in the SourceParameters, EnrichmentParameters, or TargetParameters objects. For example, DynamoDBStreamParameters or EventBridgeEventBusParameters. EventBridge updates the fields in these objects atomically as one and overrides existing values. This is by design, and means that if you don't specify an optional field in one of these Parameters objects, EventBridge sets that field to its system-default value during the update. For more information about pipes, see  Amazon EventBridge Pipes in the Amazon EventBridge User Guide.
     @Sendable
     @inlinable
-    public func updatePipe(_ input: UpdatePipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePipeResponse {
+    public func updatePipe(_ input: UpdatePipeRequest, logger: Logger = .current) async throws -> UpdatePipeResponse {
         try await self.client.execute(
             operation: "UpdatePipe", 
             path: "/v1/pipes/{Name}", 
@@ -478,7 +478,7 @@ public struct Pipes: AWSService {
         sourceParameters: UpdatePipeSourceParameters? = nil,
         target: String? = nil,
         targetParameters: PipeTargetParameters? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePipeResponse {
         let input = UpdatePipeRequest(
             description: description, 
@@ -518,7 +518,7 @@ extension Pipes {
     @inlinable
     public func listPipesPaginator(
         _ input: ListPipesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipesRequest, ListPipesResponse> {
         return .init(
             input: input,
@@ -546,7 +546,7 @@ extension Pipes {
         namePrefix: String? = nil,
         sourcePrefix: String? = nil,
         targetPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipesRequest, ListPipesResponse> {
         let input = ListPipesRequest(
             currentState: currentState, 

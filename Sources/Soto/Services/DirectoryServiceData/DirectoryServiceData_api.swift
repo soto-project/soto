@@ -119,7 +119,7 @@ public struct DirectoryServiceData: AWSService {
     /// Adds an existing user, group, or computer as a group member.
     @Sendable
     @inlinable
-    public func addGroupMember(_ input: AddGroupMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddGroupMemberResult {
+    public func addGroupMember(_ input: AddGroupMemberRequest, logger: Logger = .current) async throws -> AddGroupMemberResult {
         try await self.client.execute(
             operation: "AddGroupMember", 
             path: "/GroupMemberships/AddGroupMember", 
@@ -145,7 +145,7 @@ public struct DirectoryServiceData: AWSService {
         groupName: String,
         memberName: String,
         memberRealm: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddGroupMemberResult {
         let input = AddGroupMemberRequest(
             clientToken: clientToken, 
@@ -160,7 +160,7 @@ public struct DirectoryServiceData: AWSService {
     /// Creates a new group.
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupResult {
+    public func createGroup(_ input: CreateGroupRequest, logger: Logger = .current) async throws -> CreateGroupResult {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/Groups/CreateGroup", 
@@ -188,7 +188,7 @@ public struct DirectoryServiceData: AWSService {
         groupType: GroupType? = nil,
         otherAttributes: [String: AttributeValue]? = nil,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupResult {
         let input = CreateGroupRequest(
             clientToken: clientToken, 
@@ -204,7 +204,7 @@ public struct DirectoryServiceData: AWSService {
     /// Creates a new user.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResult {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResult {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/Users/CreateUser", 
@@ -234,7 +234,7 @@ public struct DirectoryServiceData: AWSService {
         otherAttributes: [String: AttributeValue]? = nil,
         samAccountName: String,
         surname: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResult {
         let input = CreateUserRequest(
             clientToken: clientToken, 
@@ -251,7 +251,7 @@ public struct DirectoryServiceData: AWSService {
     /// Deletes a group.
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupResult {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = .current) async throws -> DeleteGroupResult {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/Groups/DeleteGroup", 
@@ -273,7 +273,7 @@ public struct DirectoryServiceData: AWSService {
         clientToken: String? = DeleteGroupRequest.idempotencyToken(),
         directoryId: String,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupResult {
         let input = DeleteGroupRequest(
             clientToken: clientToken, 
@@ -286,7 +286,7 @@ public struct DirectoryServiceData: AWSService {
     /// Deletes a user.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResult {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResult {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/Users/DeleteUser", 
@@ -308,7 +308,7 @@ public struct DirectoryServiceData: AWSService {
         clientToken: String? = DeleteUserRequest.idempotencyToken(),
         directoryId: String,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResult {
         let input = DeleteUserRequest(
             clientToken: clientToken, 
@@ -321,7 +321,7 @@ public struct DirectoryServiceData: AWSService {
     /// Returns information about a specific group.
     @Sendable
     @inlinable
-    public func describeGroup(_ input: DescribeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGroupResult {
+    public func describeGroup(_ input: DescribeGroupRequest, logger: Logger = .current) async throws -> DescribeGroupResult {
         try await self.client.execute(
             operation: "DescribeGroup", 
             path: "/Groups/DescribeGroup", 
@@ -345,7 +345,7 @@ public struct DirectoryServiceData: AWSService {
         otherAttributes: [String]? = nil,
         realm: String? = nil,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGroupResult {
         let input = DescribeGroupRequest(
             directoryId: directoryId, 
@@ -359,7 +359,7 @@ public struct DirectoryServiceData: AWSService {
     /// Returns information about a specific user.
     @Sendable
     @inlinable
-    public func describeUser(_ input: DescribeUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserResult {
+    public func describeUser(_ input: DescribeUserRequest, logger: Logger = .current) async throws -> DescribeUserResult {
         try await self.client.execute(
             operation: "DescribeUser", 
             path: "/Users/DescribeUser", 
@@ -383,7 +383,7 @@ public struct DirectoryServiceData: AWSService {
         otherAttributes: [String]? = nil,
         realm: String? = nil,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserResult {
         let input = DescribeUserRequest(
             directoryId: directoryId, 
@@ -397,7 +397,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Deactivates an active user account. For information about how to enable an inactive user account, see ResetUserPassword in the Directory Service API Reference.
     @Sendable
     @inlinable
-    public func disableUser(_ input: DisableUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableUserResult {
+    public func disableUser(_ input: DisableUserRequest, logger: Logger = .current) async throws -> DisableUserResult {
         try await self.client.execute(
             operation: "DisableUser", 
             path: "/Users/DisableUser", 
@@ -419,7 +419,7 @@ public struct DirectoryServiceData: AWSService {
         clientToken: String? = DisableUserRequest.idempotencyToken(),
         directoryId: String,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableUserResult {
         let input = DisableUserRequest(
             clientToken: clientToken, 
@@ -432,7 +432,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Returns member information for the specified group.  This operation supports pagination with the use of the NextToken request and response parameters. If more results are available, the ListGroupMembers.NextToken member contains a token that you pass in the next call to ListGroupMembers. This retrieves the next set of items.  You can also specify a maximum number of return results with the MaxResults parameter.
     @Sendable
     @inlinable
-    public func listGroupMembers(_ input: ListGroupMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupMembersResult {
+    public func listGroupMembers(_ input: ListGroupMembersRequest, logger: Logger = .current) async throws -> ListGroupMembersResult {
         try await self.client.execute(
             operation: "ListGroupMembers", 
             path: "/GroupMemberships/ListGroupMembers", 
@@ -460,7 +460,7 @@ public struct DirectoryServiceData: AWSService {
         nextToken: String? = nil,
         realm: String? = nil,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupMembersResult {
         let input = ListGroupMembersRequest(
             directoryId: directoryId, 
@@ -476,7 +476,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Returns group information for the specified directory.  This operation supports pagination with the use of the NextToken request and response parameters. If more results are available, the ListGroups.NextToken member contains a token that you pass in the next call to ListGroups. This retrieves the next set of items.  You can also specify a maximum number of return results with the MaxResults parameter.
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsResult {
+    public func listGroups(_ input: ListGroupsRequest, logger: Logger = .current) async throws -> ListGroupsResult {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/Groups/ListGroups", 
@@ -500,7 +500,7 @@ public struct DirectoryServiceData: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         realm: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsResult {
         let input = ListGroupsRequest(
             directoryId: directoryId, 
@@ -514,7 +514,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Returns group information for the specified member.  This operation supports pagination with the use of the NextToken request and response parameters. If more results are available, the ListGroupsForMember.NextToken member contains a token that you pass in the next call to ListGroupsForMember. This retrieves the next set of items.  You can also specify a maximum number of return results with the MaxResults parameter.
     @Sendable
     @inlinable
-    public func listGroupsForMember(_ input: ListGroupsForMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsForMemberResult {
+    public func listGroupsForMember(_ input: ListGroupsForMemberRequest, logger: Logger = .current) async throws -> ListGroupsForMemberResult {
         try await self.client.execute(
             operation: "ListGroupsForMember", 
             path: "/GroupMemberships/ListGroupsForMember", 
@@ -542,7 +542,7 @@ public struct DirectoryServiceData: AWSService {
         nextToken: String? = nil,
         realm: String? = nil,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsForMemberResult {
         let input = ListGroupsForMemberRequest(
             directoryId: directoryId, 
@@ -558,7 +558,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Returns user information for the specified directory.  This operation supports pagination with the use of the NextToken request and response parameters. If more results are available, the ListUsers.NextToken member contains a token that you pass in the next call to ListUsers. This retrieves the next set of items.  You can also specify a maximum number of return results with the MaxResults parameter.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResult {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResult {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/Users/ListUsers", 
@@ -582,7 +582,7 @@ public struct DirectoryServiceData: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         realm: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResult {
         let input = ListUsersRequest(
             directoryId: directoryId, 
@@ -596,7 +596,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Removes a member from a group.
     @Sendable
     @inlinable
-    public func removeGroupMember(_ input: RemoveGroupMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveGroupMemberResult {
+    public func removeGroupMember(_ input: RemoveGroupMemberRequest, logger: Logger = .current) async throws -> RemoveGroupMemberResult {
         try await self.client.execute(
             operation: "RemoveGroupMember", 
             path: "/GroupMemberships/RemoveGroupMember", 
@@ -622,7 +622,7 @@ public struct DirectoryServiceData: AWSService {
         groupName: String,
         memberName: String,
         memberRealm: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveGroupMemberResult {
         let input = RemoveGroupMemberRequest(
             clientToken: clientToken, 
@@ -637,7 +637,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Searches the specified directory for a group. You can find groups that match the SearchString parameter with the value of their attributes included in the SearchString parameter.  This operation supports pagination with the use of the NextToken request and response parameters. If more results are available, the SearchGroups.NextToken member contains a token that you pass in the next call to SearchGroups. This retrieves the next set of items.  You can also specify a maximum number of return results with the MaxResults parameter.
     @Sendable
     @inlinable
-    public func searchGroups(_ input: SearchGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchGroupsResult {
+    public func searchGroups(_ input: SearchGroupsRequest, logger: Logger = .current) async throws -> SearchGroupsResult {
         try await self.client.execute(
             operation: "SearchGroups", 
             path: "/Groups/SearchGroups", 
@@ -665,7 +665,7 @@ public struct DirectoryServiceData: AWSService {
         realm: String? = nil,
         searchAttributes: [String],
         searchString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchGroupsResult {
         let input = SearchGroupsRequest(
             directoryId: directoryId, 
@@ -681,7 +681,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Searches the specified directory for a user. You can find users that match the SearchString parameter with the value of their attributes included in the SearchString parameter. This operation supports pagination with the use of the NextToken request and response parameters. If more results are available, the SearchUsers.NextToken member contains a token that you pass in the next call to SearchUsers. This retrieves the next set of items.  You can also specify a maximum number of return results with the MaxResults parameter.
     @Sendable
     @inlinable
-    public func searchUsers(_ input: SearchUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchUsersResult {
+    public func searchUsers(_ input: SearchUsersRequest, logger: Logger = .current) async throws -> SearchUsersResult {
         try await self.client.execute(
             operation: "SearchUsers", 
             path: "/Users/SearchUsers", 
@@ -709,7 +709,7 @@ public struct DirectoryServiceData: AWSService {
         realm: String? = nil,
         searchAttributes: [String],
         searchString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchUsersResult {
         let input = SearchUsersRequest(
             directoryId: directoryId, 
@@ -725,7 +725,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Updates group information.
     @Sendable
     @inlinable
-    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupResult {
+    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = .current) async throws -> UpdateGroupResult {
         try await self.client.execute(
             operation: "UpdateGroup", 
             path: "/Groups/UpdateGroup", 
@@ -755,7 +755,7 @@ public struct DirectoryServiceData: AWSService {
         otherAttributes: [String: AttributeValue]? = nil,
         samAccountName: String,
         updateType: UpdateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupResult {
         let input = UpdateGroupRequest(
             clientToken: clientToken, 
@@ -772,7 +772,7 @@ public struct DirectoryServiceData: AWSService {
     ///  Updates user information.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResult {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResult {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/Users/UpdateUser", 
@@ -804,7 +804,7 @@ public struct DirectoryServiceData: AWSService {
         samAccountName: String,
         surname: String? = nil,
         updateType: UpdateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResult {
         let input = UpdateUserRequest(
             clientToken: clientToken, 
@@ -841,7 +841,7 @@ extension DirectoryServiceData {
     @inlinable
     public func listGroupMembersPaginator(
         _ input: ListGroupMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupMembersRequest, ListGroupMembersResult> {
         return .init(
             input: input,
@@ -867,7 +867,7 @@ extension DirectoryServiceData {
         memberRealm: String? = nil,
         realm: String? = nil,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupMembersRequest, ListGroupMembersResult> {
         let input = ListGroupMembersRequest(
             directoryId: directoryId, 
@@ -887,7 +887,7 @@ extension DirectoryServiceData {
     @inlinable
     public func listGroupsPaginator(
         _ input: ListGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResult> {
         return .init(
             input: input,
@@ -909,7 +909,7 @@ extension DirectoryServiceData {
         directoryId: String,
         maxResults: Int? = nil,
         realm: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResult> {
         let input = ListGroupsRequest(
             directoryId: directoryId, 
@@ -927,7 +927,7 @@ extension DirectoryServiceData {
     @inlinable
     public func listGroupsForMemberPaginator(
         _ input: ListGroupsForMemberRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsForMemberRequest, ListGroupsForMemberResult> {
         return .init(
             input: input,
@@ -953,7 +953,7 @@ extension DirectoryServiceData {
         memberRealm: String? = nil,
         realm: String? = nil,
         samAccountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsForMemberRequest, ListGroupsForMemberResult> {
         let input = ListGroupsForMemberRequest(
             directoryId: directoryId, 
@@ -973,7 +973,7 @@ extension DirectoryServiceData {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResult> {
         return .init(
             input: input,
@@ -995,7 +995,7 @@ extension DirectoryServiceData {
         directoryId: String,
         maxResults: Int? = nil,
         realm: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResult> {
         let input = ListUsersRequest(
             directoryId: directoryId, 
@@ -1013,7 +1013,7 @@ extension DirectoryServiceData {
     @inlinable
     public func searchGroupsPaginator(
         _ input: SearchGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchGroupsRequest, SearchGroupsResult> {
         return .init(
             input: input,
@@ -1039,7 +1039,7 @@ extension DirectoryServiceData {
         realm: String? = nil,
         searchAttributes: [String],
         searchString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchGroupsRequest, SearchGroupsResult> {
         let input = SearchGroupsRequest(
             directoryId: directoryId, 
@@ -1059,7 +1059,7 @@ extension DirectoryServiceData {
     @inlinable
     public func searchUsersPaginator(
         _ input: SearchUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchUsersRequest, SearchUsersResult> {
         return .init(
             input: input,
@@ -1085,7 +1085,7 @@ extension DirectoryServiceData {
         realm: String? = nil,
         searchAttributes: [String],
         searchString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchUsersRequest, SearchUsersResult> {
         let input = SearchUsersRequest(
             directoryId: directoryId, 

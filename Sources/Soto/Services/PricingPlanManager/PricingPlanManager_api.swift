@@ -118,7 +118,7 @@ public struct PricingPlanManager: AWSService {
     /// Approves a subscription that is in PENDING_APPROVAL status, activating it and starting billing.  This operation requires the current ETag value for concurrency control. Retrieve it from a previous GetSubscription or ListSubscriptions response.
     @Sendable
     @inlinable
-    public func approvePaidSubscription(_ input: ApprovePaidSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ApprovePaidSubscriptionOutput {
+    public func approvePaidSubscription(_ input: ApprovePaidSubscriptionInput, logger: Logger = .current) async throws -> ApprovePaidSubscriptionOutput {
         try await self.client.execute(
             operation: "ApprovePaidSubscription", 
             path: "/v1/ApprovePaidSubscription", 
@@ -140,7 +140,7 @@ public struct PricingPlanManager: AWSService {
         arn: String,
         clientToken: String? = ApprovePaidSubscriptionInput.idempotencyToken(),
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApprovePaidSubscriptionOutput {
         let input = ApprovePaidSubscriptionInput(
             arn: arn, 
@@ -153,7 +153,7 @@ public struct PricingPlanManager: AWSService {
     /// Adds one or more resources to an existing subscription. The subscription must be in an active state that is not pending other changes.  For subscriptions in the CloudFront plan family, the associated resources must include exactly one Amazon CloudFront distribution and one WAF web ACL. You can also include other supported resources, such as Amazon Route 53 hosted zones, and CloudFront KeyValueStores.
     @Sendable
     @inlinable
-    public func associateResourcesToSubscription(_ input: AssociateResourcesToSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateResourcesToSubscriptionOutput {
+    public func associateResourcesToSubscription(_ input: AssociateResourcesToSubscriptionInput, logger: Logger = .current) async throws -> AssociateResourcesToSubscriptionOutput {
         try await self.client.execute(
             operation: "AssociateResourcesToSubscription", 
             path: "/v1/AssociateResourcesToSubscription", 
@@ -177,7 +177,7 @@ public struct PricingPlanManager: AWSService {
         clientToken: String? = AssociateResourcesToSubscriptionInput.idempotencyToken(),
         ifMatch: String,
         resourceArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateResourcesToSubscriptionOutput {
         let input = AssociateResourcesToSubscriptionInput(
             arn: arn, 
@@ -191,7 +191,7 @@ public struct PricingPlanManager: AWSService {
     /// Cancels a flat-rate pricing subscription.  For active subscriptions, the cancellation is scheduled to take effect at the end of the current billing period. The subscription remains active until that date. To revert a pending cancellation, use CancelSubscriptionChange. For subscriptions in PENDING_APPROVAL status, the subscription is deleted immediately without scheduling.
     @Sendable
     @inlinable
-    public func cancelSubscription(_ input: CancelSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelSubscriptionOutput {
+    public func cancelSubscription(_ input: CancelSubscriptionInput, logger: Logger = .current) async throws -> CancelSubscriptionOutput {
         try await self.client.execute(
             operation: "CancelSubscription", 
             path: "/v1/CancelSubscription", 
@@ -213,7 +213,7 @@ public struct PricingPlanManager: AWSService {
         arn: String,
         clientToken: String? = CancelSubscriptionInput.idempotencyToken(),
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelSubscriptionOutput {
         let input = CancelSubscriptionInput(
             arn: arn, 
@@ -226,7 +226,7 @@ public struct PricingPlanManager: AWSService {
     /// Cancels a pending scheduled change on a subscription, such as a pending downgrade or cancellation. The subscription returns to its state before the change was scheduled.  You cannot cancel a scheduled change close to its effective date. If the change is within the processing window, this operation returns an error.
     @Sendable
     @inlinable
-    public func cancelSubscriptionChange(_ input: CancelSubscriptionChangeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelSubscriptionChangeOutput {
+    public func cancelSubscriptionChange(_ input: CancelSubscriptionChangeInput, logger: Logger = .current) async throws -> CancelSubscriptionChangeOutput {
         try await self.client.execute(
             operation: "CancelSubscriptionChange", 
             path: "/v1/CancelSubscriptionChange", 
@@ -248,7 +248,7 @@ public struct PricingPlanManager: AWSService {
         arn: String,
         clientToken: String? = CancelSubscriptionChangeInput.idempotencyToken(),
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelSubscriptionChangeOutput {
         let input = CancelSubscriptionChangeInput(
             arn: arn, 
@@ -261,7 +261,7 @@ public struct PricingPlanManager: AWSService {
     /// Creates a flat-rate pricing subscription for the specified resources.  When approvalMode is set to MANUAL, paid-tier subscriptions are created in PENDING_APPROVAL status and require a separate ApprovePaidSubscription call before billing starts. Free-tier subscriptions are always activated immediately regardless of approval mode. When approvalMode is set to IMMEDIATE or is not specified, the subscription is activated immediately.
     @Sendable
     @inlinable
-    public func createSubscription(_ input: CreateSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriptionOutput {
+    public func createSubscription(_ input: CreateSubscriptionInput, logger: Logger = .current) async throws -> CreateSubscriptionOutput {
         try await self.client.execute(
             operation: "CreateSubscription", 
             path: "/v1/CreateSubscription", 
@@ -289,7 +289,7 @@ public struct PricingPlanManager: AWSService {
         planTier: String,
         resourceArns: [String],
         usageLevel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriptionOutput {
         let input = CreateSubscriptionInput(
             approvalMode: approvalMode, 
@@ -305,7 +305,7 @@ public struct PricingPlanManager: AWSService {
     /// Removes one or more resources from an existing subscription.  For subscriptions in the CloudFront plan family, the associated resources must always include exactly one Amazon CloudFront distribution and exactly one WAF web ACL. You cannot remove these required resources.
     @Sendable
     @inlinable
-    public func disassociateResourcesFromSubscription(_ input: DisassociateResourcesFromSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateResourcesFromSubscriptionOutput {
+    public func disassociateResourcesFromSubscription(_ input: DisassociateResourcesFromSubscriptionInput, logger: Logger = .current) async throws -> DisassociateResourcesFromSubscriptionOutput {
         try await self.client.execute(
             operation: "DisassociateResourcesFromSubscription", 
             path: "/v1/DisassociateResourcesFromSubscription", 
@@ -329,7 +329,7 @@ public struct PricingPlanManager: AWSService {
         clientToken: String? = DisassociateResourcesFromSubscriptionInput.idempotencyToken(),
         ifMatch: String,
         resourceArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateResourcesFromSubscriptionOutput {
         let input = DisassociateResourcesFromSubscriptionInput(
             arn: arn, 
@@ -343,7 +343,7 @@ public struct PricingPlanManager: AWSService {
     /// Returns the details of a flat-rate pricing subscription, including its current status, associated resources, and any pending scheduled changes.
     @Sendable
     @inlinable
-    public func getSubscription(_ input: GetSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionOutput {
+    public func getSubscription(_ input: GetSubscriptionInput, logger: Logger = .current) async throws -> GetSubscriptionOutput {
         try await self.client.execute(
             operation: "GetSubscription", 
             path: "/v1/GetSubscription", 
@@ -361,7 +361,7 @@ public struct PricingPlanManager: AWSService {
     @inlinable
     public func getSubscription(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSubscriptionOutput {
         let input = GetSubscriptionInput(
             arn: arn
@@ -372,7 +372,7 @@ public struct PricingPlanManager: AWSService {
     /// Returns a summary of all flat-rate pricing subscriptions in the calling account.
     @Sendable
     @inlinable
-    public func listSubscriptions(_ input: ListSubscriptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionsOutput {
+    public func listSubscriptions(_ input: ListSubscriptionsInput, logger: Logger = .current) async throws -> ListSubscriptionsOutput {
         try await self.client.execute(
             operation: "ListSubscriptions", 
             path: "/v1/ListSubscriptions", 
@@ -390,7 +390,7 @@ public struct PricingPlanManager: AWSService {
     @inlinable
     public func listSubscriptions(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscriptionsOutput {
         let input = ListSubscriptionsInput(
             nextToken: nextToken
@@ -401,7 +401,7 @@ public struct PricingPlanManager: AWSService {
     /// Changes the plan tier of an existing subscription.  Upgrades take effect immediately. Downgrades are scheduled and the current tier remains unchanged until the end of the billing cycle (calendar month). You cannot update a subscription while a scheduled change is pending. To make a new change, first cancel the pending change using CancelSubscriptionChange. This operation replaces the plan tier value. If you omit the optional usageLevel field, it is reset to the default.
     @Sendable
     @inlinable
-    public func updateSubscription(_ input: UpdateSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriptionOutput {
+    public func updateSubscription(_ input: UpdateSubscriptionInput, logger: Logger = .current) async throws -> UpdateSubscriptionOutput {
         try await self.client.execute(
             operation: "UpdateSubscription", 
             path: "/v1/UpdateSubscription", 
@@ -427,7 +427,7 @@ public struct PricingPlanManager: AWSService {
         ifMatch: String,
         planTier: String,
         usageLevel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriptionOutput {
         let input = UpdateSubscriptionInput(
             arn: arn, 
@@ -461,7 +461,7 @@ extension PricingPlanManager {
     @inlinable
     public func listSubscriptionsPaginator(
         _ input: ListSubscriptionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsInput, ListSubscriptionsOutput> {
         return .init(
             input: input,
@@ -477,7 +477,7 @@ extension PricingPlanManager {
     ///   - logger: Logger used for logging
     @inlinable
     public func listSubscriptionsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsInput, ListSubscriptionsOutput> {
         let input = ListSubscriptionsInput(
         )

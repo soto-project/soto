@@ -134,7 +134,7 @@ public struct StorageGateway: AWSService {
     /// Activates the gateway you previously deployed on your host. In the activation process, you specify information such as the Amazon Web Services Region that you want to use for storing snapshots or tapes, the time zone for scheduled snapshots the gateway snapshot schedule window, an activation key, and a name for your gateway. The activation process also associates your gateway with your account. For more information, see UpdateGatewayInformation.  You must turn on the gateway VM before you can activate your gateway.
     @Sendable
     @inlinable
-    public func activateGateway(_ input: ActivateGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateGatewayOutput {
+    public func activateGateway(_ input: ActivateGatewayInput, logger: Logger = .current) async throws -> ActivateGatewayOutput {
         try await self.client.execute(
             operation: "ActivateGateway", 
             path: "/", 
@@ -166,7 +166,7 @@ public struct StorageGateway: AWSService {
         mediumChangerType: String? = nil,
         tags: [Tag]? = nil,
         tapeDriveType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateGatewayOutput {
         let input = ActivateGatewayInput(
             activationKey: activationKey, 
@@ -184,7 +184,7 @@ public struct StorageGateway: AWSService {
     /// Configures one or more gateway local disks as cache for a gateway. This operation is only supported in the cached volume, tape, and file gateway type (see How Storage Gateway works (architecture). In the request, you specify the gateway Amazon Resource Name (ARN) to which you want to add cache, and one or more disk IDs that you want to configure as cache.
     @Sendable
     @inlinable
-    public func addCache(_ input: AddCacheInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddCacheOutput {
+    public func addCache(_ input: AddCacheInput, logger: Logger = .current) async throws -> AddCacheOutput {
         try await self.client.execute(
             operation: "AddCache", 
             path: "/", 
@@ -204,7 +204,7 @@ public struct StorageGateway: AWSService {
     public func addCache(
         diskIds: [String],
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddCacheOutput {
         let input = AddCacheInput(
             diskIds: diskIds, 
@@ -216,7 +216,7 @@ public struct StorageGateway: AWSService {
     /// Adds one or more tags to the specified resource. You use tags to add metadata to resources, which you can use to categorize these resources. For example, you can categorize resources by purpose, owner, environment, or team. Each tag consists of a key and a value, which you define. You can add tags to the following Storage Gateway resources:   Storage gateways of all types   Storage volumes   Virtual tapes   NFS and SMB file shares   File System associations   You can create a maximum of 50 tags for each resource. Virtual tapes and storage volumes that are recovered to a new gateway maintain their tags.
     @Sendable
     @inlinable
-    public func addTagsToResource(_ input: AddTagsToResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsToResourceOutput {
+    public func addTagsToResource(_ input: AddTagsToResourceInput, logger: Logger = .current) async throws -> AddTagsToResourceOutput {
         try await self.client.execute(
             operation: "AddTagsToResource", 
             path: "/", 
@@ -236,7 +236,7 @@ public struct StorageGateway: AWSService {
     public func addTagsToResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsToResourceOutput {
         let input = AddTagsToResourceInput(
             resourceARN: resourceARN, 
@@ -248,7 +248,7 @@ public struct StorageGateway: AWSService {
     /// Configures one or more gateway local disks as upload buffer for a specified gateway. This operation is supported for the stored volume, cached volume, and tape gateway types. In the request, you specify the gateway Amazon Resource Name (ARN) to which you want to add upload buffer, and one or more disk IDs that you want to configure as upload buffer.
     @Sendable
     @inlinable
-    public func addUploadBuffer(_ input: AddUploadBufferInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddUploadBufferOutput {
+    public func addUploadBuffer(_ input: AddUploadBufferInput, logger: Logger = .current) async throws -> AddUploadBufferOutput {
         try await self.client.execute(
             operation: "AddUploadBuffer", 
             path: "/", 
@@ -268,7 +268,7 @@ public struct StorageGateway: AWSService {
     public func addUploadBuffer(
         diskIds: [String],
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddUploadBufferOutput {
         let input = AddUploadBufferInput(
             diskIds: diskIds, 
@@ -280,7 +280,7 @@ public struct StorageGateway: AWSService {
     /// Configures one or more gateway local disks as working storage for a gateway. This operation is only supported in the stored volume gateway type. This operation is deprecated in cached volume API version 20120630. Use AddUploadBuffer instead.  Working storage is also referred to as upload buffer. You can also use the AddUploadBuffer operation to add upload buffer to a stored volume gateway.  In the request, you specify the gateway Amazon Resource Name (ARN) to which you want to add working storage, and one or more disk IDs that you want to configure as working storage.
     @Sendable
     @inlinable
-    public func addWorkingStorage(_ input: AddWorkingStorageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddWorkingStorageOutput {
+    public func addWorkingStorage(_ input: AddWorkingStorageInput, logger: Logger = .current) async throws -> AddWorkingStorageOutput {
         try await self.client.execute(
             operation: "AddWorkingStorage", 
             path: "/", 
@@ -300,7 +300,7 @@ public struct StorageGateway: AWSService {
     public func addWorkingStorage(
         diskIds: [String],
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddWorkingStorageOutput {
         let input = AddWorkingStorageInput(
             diskIds: diskIds, 
@@ -312,7 +312,7 @@ public struct StorageGateway: AWSService {
     /// Assigns a tape to a tape pool for archiving. The tape assigned to a pool is archived in the S3 storage class that is associated with the pool. When you use your backup application to eject the tape, the tape is archived directly into the S3 storage class (S3 Glacier or S3 Glacier Deep Archive) that corresponds to the pool.
     @Sendable
     @inlinable
-    public func assignTapePool(_ input: AssignTapePoolInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssignTapePoolOutput {
+    public func assignTapePool(_ input: AssignTapePoolInput, logger: Logger = .current) async throws -> AssignTapePoolOutput {
         try await self.client.execute(
             operation: "AssignTapePool", 
             path: "/", 
@@ -334,7 +334,7 @@ public struct StorageGateway: AWSService {
         bypassGovernanceRetention: Bool? = nil,
         poolId: String,
         tapeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssignTapePoolOutput {
         let input = AssignTapePoolInput(
             bypassGovernanceRetention: bypassGovernanceRetention, 
@@ -347,7 +347,7 @@ public struct StorageGateway: AWSService {
     /// Associate an Amazon FSx file system with the FSx File Gateway. After the association process is complete, the file shares on the Amazon FSx file system are available for access through the gateway. This operation only supports the FSx File Gateway type.
     @Sendable
     @inlinable
-    public func associateFileSystem(_ input: AssociateFileSystemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateFileSystemOutput {
+    public func associateFileSystem(_ input: AssociateFileSystemInput, logger: Logger = .current) async throws -> AssociateFileSystemOutput {
         try await self.client.execute(
             operation: "AssociateFileSystem", 
             path: "/", 
@@ -381,7 +381,7 @@ public struct StorageGateway: AWSService {
         password: String,
         tags: [Tag]? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateFileSystemOutput {
         let input = AssociateFileSystemInput(
             auditDestinationARN: auditDestinationARN, 
@@ -400,7 +400,7 @@ public struct StorageGateway: AWSService {
     /// Connects a volume to an iSCSI connection and then attaches the volume to the specified gateway. Detaching and attaching a volume enables you to recover your data from one gateway to a different gateway without creating a snapshot. It also makes it easier to move your volumes from an on-premises gateway to a gateway hosted on an Amazon EC2 instance.
     @Sendable
     @inlinable
-    public func attachVolume(_ input: AttachVolumeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachVolumeOutput {
+    public func attachVolume(_ input: AttachVolumeInput, logger: Logger = .current) async throws -> AttachVolumeOutput {
         try await self.client.execute(
             operation: "AttachVolume", 
             path: "/", 
@@ -426,7 +426,7 @@ public struct StorageGateway: AWSService {
         networkInterfaceId: String,
         targetName: String? = nil,
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachVolumeOutput {
         let input = AttachVolumeInput(
             diskId: diskId, 
@@ -441,7 +441,7 @@ public struct StorageGateway: AWSService {
     /// Cancels archiving of a virtual tape to the virtual tape shelf (VTS) after the archiving process is initiated. This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func cancelArchival(_ input: CancelArchivalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelArchivalOutput {
+    public func cancelArchival(_ input: CancelArchivalInput, logger: Logger = .current) async throws -> CancelArchivalOutput {
         try await self.client.execute(
             operation: "CancelArchival", 
             path: "/", 
@@ -461,7 +461,7 @@ public struct StorageGateway: AWSService {
     public func cancelArchival(
         gatewayARN: String,
         tapeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelArchivalOutput {
         let input = CancelArchivalInput(
             gatewayARN: gatewayARN, 
@@ -473,7 +473,7 @@ public struct StorageGateway: AWSService {
     /// Cancels generation of a specified cache report. You can use this operation to manually cancel an IN-PROGRESS report for any reason. This action changes the report status from IN-PROGRESS to CANCELLED. You can only cancel in-progress reports. If the the report you attempt to cancel is in FAILED, ERROR, or COMPLETED state, the cancel operation returns an error.
     @Sendable
     @inlinable
-    public func cancelCacheReport(_ input: CancelCacheReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelCacheReportOutput {
+    public func cancelCacheReport(_ input: CancelCacheReportInput, logger: Logger = .current) async throws -> CancelCacheReportOutput {
         try await self.client.execute(
             operation: "CancelCacheReport", 
             path: "/", 
@@ -491,7 +491,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func cancelCacheReport(
         cacheReportARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelCacheReportOutput {
         let input = CancelCacheReportInput(
             cacheReportARN: cacheReportARN
@@ -502,7 +502,7 @@ public struct StorageGateway: AWSService {
     /// Cancels retrieval of a virtual tape from the virtual tape shelf (VTS) to a gateway after the retrieval process is initiated. The virtual tape is returned to the VTS. This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func cancelRetrieval(_ input: CancelRetrievalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelRetrievalOutput {
+    public func cancelRetrieval(_ input: CancelRetrievalInput, logger: Logger = .current) async throws -> CancelRetrievalOutput {
         try await self.client.execute(
             operation: "CancelRetrieval", 
             path: "/", 
@@ -522,7 +522,7 @@ public struct StorageGateway: AWSService {
     public func cancelRetrieval(
         gatewayARN: String,
         tapeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelRetrievalOutput {
         let input = CancelRetrievalInput(
             gatewayARN: gatewayARN, 
@@ -534,7 +534,7 @@ public struct StorageGateway: AWSService {
     /// Creates a cached volume on a specified cached volume gateway. This operation is only supported in the cached volume gateway type.  Cache storage must be allocated to the gateway before you can create a cached volume. Use the AddCache operation to add cache storage to a gateway.  In the request, you must specify the gateway, size of the volume in bytes, the iSCSI target name, an IP address on which to expose the target, and a unique client token. In response, the gateway creates the volume and returns information about it. This information includes the volume Amazon Resource Name (ARN), its size, and the iSCSI target ARN that initiators can use to connect to the volume target. Optionally, you can provide the ARN for an existing volume as the SourceVolumeARN for this cached volume, which creates an exact copy of the existing volume’s latest recovery point. The VolumeSizeInBytes value must be equal to or larger than the size of the copied volume, in bytes.
     @Sendable
     @inlinable
-    public func createCachediSCSIVolume(_ input: CreateCachediSCSIVolumeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCachediSCSIVolumeOutput {
+    public func createCachediSCSIVolume(_ input: CreateCachediSCSIVolumeInput, logger: Logger = .current) async throws -> CreateCachediSCSIVolumeOutput {
         try await self.client.execute(
             operation: "CreateCachediSCSIVolume", 
             path: "/", 
@@ -570,7 +570,7 @@ public struct StorageGateway: AWSService {
         tags: [Tag]? = nil,
         targetName: String,
         volumeSizeInBytes: Int64 = 0,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCachediSCSIVolumeOutput {
         let input = CreateCachediSCSIVolumeInput(
             clientToken: clientToken, 
@@ -590,7 +590,7 @@ public struct StorageGateway: AWSService {
     /// Creates a Network File System (NFS) file share on an existing S3 File Gateway. In Storage Gateway, a file share is a file system mount point backed by Amazon S3 cloud storage. Storage Gateway exposes file shares using an NFS interface. This operation is only supported for S3 File Gateways.  S3 File gateway requires Security Token Service (Amazon Web Services STS) to be activated to enable you to create a file share. Make sure Amazon Web Services STS is activated in the Amazon Web Services Region you are creating your S3 File Gateway in. If Amazon Web Services STS is not activated in the Amazon Web Services Region, activate it. For information about how to activate Amazon Web Services STS, see Activating and deactivating Amazon Web Services STS in an Amazon Web Services Region in the Identity and Access Management User Guide. S3 File Gateways do not support creating hard or symbolic links on a file share.
     @Sendable
     @inlinable
-    public func createNFSFileShare(_ input: CreateNFSFileShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNFSFileShareOutput {
+    public func createNFSFileShare(_ input: CreateNFSFileShareInput, logger: Logger = .current) async throws -> CreateNFSFileShareOutput {
         try await self.client.execute(
             operation: "CreateNFSFileShare", 
             path: "/", 
@@ -648,7 +648,7 @@ public struct StorageGateway: AWSService {
         squash: String? = nil,
         tags: [Tag]? = nil,
         vpcEndpointDNSName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNFSFileShareOutput {
         let input = CreateNFSFileShareInput(
             auditDestinationARN: auditDestinationARN, 
@@ -679,7 +679,7 @@ public struct StorageGateway: AWSService {
     /// Creates a Server Message Block (SMB) file share on an existing S3 File Gateway. In Storage Gateway, a file share is a file system mount point backed by Amazon S3 cloud storage. Storage Gateway exposes file shares using an SMB interface. This operation is only supported for S3 File Gateways.  S3 File Gateways require Security Token Service (Amazon Web Services STS) to be activated to enable you to create a file share. Make sure that Amazon Web Services STS is activated in the Amazon Web Services Region you are creating your S3 File Gateway in. If Amazon Web Services STS is not activated in this Amazon Web Services Region, activate it. For information about how to activate Amazon Web Services STS, see Activating and deactivating Amazon Web Services STS in an Amazon Web Services Region in the Identity and Access Management User Guide. File gateways don't support creating hard or symbolic links on a file share.
     @Sendable
     @inlinable
-    public func createSMBFileShare(_ input: CreateSMBFileShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSMBFileShareOutput {
+    public func createSMBFileShare(_ input: CreateSMBFileShareInput, logger: Logger = .current) async throws -> CreateSMBFileShareOutput {
         try await self.client.execute(
             operation: "CreateSMBFileShare", 
             path: "/", 
@@ -747,7 +747,7 @@ public struct StorageGateway: AWSService {
         tags: [Tag]? = nil,
         validUserList: [String]? = nil,
         vpcEndpointDNSName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSMBFileShareOutput {
         let input = CreateSMBFileShareInput(
             accessBasedEnumeration: accessBasedEnumeration, 
@@ -783,7 +783,7 @@ public struct StorageGateway: AWSService {
     /// Initiates a snapshot of a volume. Storage Gateway provides the ability to back up point-in-time snapshots of your data to Amazon Simple Storage (Amazon S3) for durable off-site recovery, and also import the data to an Amazon Elastic Block Store (EBS) volume in Amazon Elastic Compute Cloud (EC2). You can take snapshots of your gateway volume on a scheduled or ad hoc basis. This API enables you to take an ad hoc snapshot. For more information, see Editing a snapshot schedule. In the CreateSnapshot request, you identify the volume by providing its Amazon Resource Name (ARN). You must also provide description for the snapshot. When Storage Gateway takes the snapshot of specified volume, the snapshot and description appears in the Storage Gateway console. In response, Storage Gateway returns you a snapshot ID. You can use this snapshot ID to check the snapshot progress or later use it when you want to create a volume from a snapshot. This operation is only supported in stored and cached volume gateway type.  To list or delete a snapshot, you must use the Amazon EC2 API. For more information, see DescribeSnapshots or DeleteSnapshot in the Amazon Elastic Compute Cloud API Reference.   Volume and snapshot IDs are changing to a longer length ID format. For more information, see the important note on the Welcome page.
     @Sendable
     @inlinable
-    public func createSnapshot(_ input: CreateSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotOutput {
+    public func createSnapshot(_ input: CreateSnapshotInput, logger: Logger = .current) async throws -> CreateSnapshotOutput {
         try await self.client.execute(
             operation: "CreateSnapshot", 
             path: "/", 
@@ -805,7 +805,7 @@ public struct StorageGateway: AWSService {
         snapshotDescription: String,
         tags: [Tag]? = nil,
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotOutput {
         let input = CreateSnapshotInput(
             snapshotDescription: snapshotDescription, 
@@ -818,7 +818,7 @@ public struct StorageGateway: AWSService {
     /// Initiates a snapshot of a gateway from a volume recovery point. This operation is only supported in the cached volume gateway type. A volume recovery point is a point in time at which all data of the volume is consistent and from which you can create a snapshot. To get a list of volume recovery point for cached volume gateway, use ListVolumeRecoveryPoints. In the CreateSnapshotFromVolumeRecoveryPoint request, you identify the volume by providing its Amazon Resource Name (ARN). You must also provide a description for the snapshot. When the gateway takes a snapshot of the specified volume, the snapshot and its description appear in the Storage Gateway console. In response, the gateway returns you a snapshot ID. You can use this snapshot ID to check the snapshot progress or later use it when you want to create a volume from a snapshot.  To list or delete a snapshot, you must use the Amazon EC2 API. For more information, see DescribeSnapshots or DeleteSnapshot in the Amazon Elastic Compute Cloud API Reference.
     @Sendable
     @inlinable
-    public func createSnapshotFromVolumeRecoveryPoint(_ input: CreateSnapshotFromVolumeRecoveryPointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotFromVolumeRecoveryPointOutput {
+    public func createSnapshotFromVolumeRecoveryPoint(_ input: CreateSnapshotFromVolumeRecoveryPointInput, logger: Logger = .current) async throws -> CreateSnapshotFromVolumeRecoveryPointOutput {
         try await self.client.execute(
             operation: "CreateSnapshotFromVolumeRecoveryPoint", 
             path: "/", 
@@ -840,7 +840,7 @@ public struct StorageGateway: AWSService {
         snapshotDescription: String,
         tags: [Tag]? = nil,
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotFromVolumeRecoveryPointOutput {
         let input = CreateSnapshotFromVolumeRecoveryPointInput(
             snapshotDescription: snapshotDescription, 
@@ -853,7 +853,7 @@ public struct StorageGateway: AWSService {
     /// Creates a volume on a specified gateway. This operation is only supported in the stored volume gateway type. The size of the volume to create is inferred from the disk size. You can choose to preserve existing data on the disk, create volume from an existing snapshot, or create an empty volume. If you choose to create an empty gateway volume, then any existing data on the disk is erased. In the request, you must specify the gateway and the disk information on which you are creating the volume. In response, the gateway creates the volume and returns volume information such as the volume Amazon Resource Name (ARN), its size, and the iSCSI target ARN that initiators can use to connect to the volume target.
     @Sendable
     @inlinable
-    public func createStorediSCSIVolume(_ input: CreateStorediSCSIVolumeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStorediSCSIVolumeOutput {
+    public func createStorediSCSIVolume(_ input: CreateStorediSCSIVolumeInput, logger: Logger = .current) async throws -> CreateStorediSCSIVolumeOutput {
         try await self.client.execute(
             operation: "CreateStorediSCSIVolume", 
             path: "/", 
@@ -887,7 +887,7 @@ public struct StorageGateway: AWSService {
         snapshotId: String? = nil,
         tags: [Tag]? = nil,
         targetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStorediSCSIVolumeOutput {
         let input = CreateStorediSCSIVolumeInput(
             diskId: diskId, 
@@ -906,7 +906,7 @@ public struct StorageGateway: AWSService {
     /// Creates a new custom tape pool. You can use custom tape pool to enable tape retention lock on tapes that are archived in the custom pool.
     @Sendable
     @inlinable
-    public func createTapePool(_ input: CreateTapePoolInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTapePoolOutput {
+    public func createTapePool(_ input: CreateTapePoolInput, logger: Logger = .current) async throws -> CreateTapePoolOutput {
         try await self.client.execute(
             operation: "CreateTapePool", 
             path: "/", 
@@ -932,7 +932,7 @@ public struct StorageGateway: AWSService {
         retentionLockType: RetentionLockType? = nil,
         storageClass: TapeStorageClass,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTapePoolOutput {
         let input = CreateTapePoolInput(
             poolName: poolName, 
@@ -947,7 +947,7 @@ public struct StorageGateway: AWSService {
     /// Creates a virtual tape by using your own barcode. You write data to the virtual tape and then archive the tape. A barcode is unique and cannot be reused if it has already been used on a tape. This applies to barcodes used on deleted tapes. This operation is only supported in the tape gateway type.  Cache storage must be allocated to the gateway before you can create a virtual tape. Use the AddCache operation to add cache storage to a gateway.
     @Sendable
     @inlinable
-    public func createTapeWithBarcode(_ input: CreateTapeWithBarcodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTapeWithBarcodeOutput {
+    public func createTapeWithBarcode(_ input: CreateTapeWithBarcodeInput, logger: Logger = .current) async throws -> CreateTapeWithBarcodeOutput {
         try await self.client.execute(
             operation: "CreateTapeWithBarcode", 
             path: "/", 
@@ -979,7 +979,7 @@ public struct StorageGateway: AWSService {
         tapeBarcode: String,
         tapeSizeInBytes: Int64,
         worm: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTapeWithBarcodeOutput {
         let input = CreateTapeWithBarcodeInput(
             gatewayARN: gatewayARN, 
@@ -997,7 +997,7 @@ public struct StorageGateway: AWSService {
     /// Creates one or more virtual tapes. You write data to the virtual tapes and then archive the tapes. This operation is only supported in the tape gateway type.  Cache storage must be allocated to the gateway before you can create virtual tapes. Use the AddCache operation to add cache storage to a gateway.
     @Sendable
     @inlinable
-    public func createTapes(_ input: CreateTapesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTapesOutput {
+    public func createTapes(_ input: CreateTapesInput, logger: Logger = .current) async throws -> CreateTapesOutput {
         try await self.client.execute(
             operation: "CreateTapes", 
             path: "/", 
@@ -1033,7 +1033,7 @@ public struct StorageGateway: AWSService {
         tapeBarcodePrefix: String,
         tapeSizeInBytes: Int64,
         worm: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTapesOutput {
         let input = CreateTapesInput(
             clientToken: clientToken, 
@@ -1053,7 +1053,7 @@ public struct StorageGateway: AWSService {
     /// Deletes the automatic tape creation policy of a gateway. If you delete this policy, new virtual tapes must be created manually. Use the Amazon Resource Name (ARN) of the gateway in your request to remove the policy.
     @Sendable
     @inlinable
-    public func deleteAutomaticTapeCreationPolicy(_ input: DeleteAutomaticTapeCreationPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutomaticTapeCreationPolicyOutput {
+    public func deleteAutomaticTapeCreationPolicy(_ input: DeleteAutomaticTapeCreationPolicyInput, logger: Logger = .current) async throws -> DeleteAutomaticTapeCreationPolicyOutput {
         try await self.client.execute(
             operation: "DeleteAutomaticTapeCreationPolicy", 
             path: "/", 
@@ -1071,7 +1071,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func deleteAutomaticTapeCreationPolicy(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutomaticTapeCreationPolicyOutput {
         let input = DeleteAutomaticTapeCreationPolicyInput(
             gatewayARN: gatewayARN
@@ -1082,7 +1082,7 @@ public struct StorageGateway: AWSService {
     /// Deletes the bandwidth rate limits of a gateway. You can delete either the upload and download bandwidth rate limit, or you can delete both. If you delete only one of the limits, the other limit remains unchanged. To specify which gateway to work with, use the Amazon Resource Name (ARN) of the gateway in your request. This operation is supported only for the stored volume, cached volume, and tape gateway types.
     @Sendable
     @inlinable
-    public func deleteBandwidthRateLimit(_ input: DeleteBandwidthRateLimitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBandwidthRateLimitOutput {
+    public func deleteBandwidthRateLimit(_ input: DeleteBandwidthRateLimitInput, logger: Logger = .current) async throws -> DeleteBandwidthRateLimitOutput {
         try await self.client.execute(
             operation: "DeleteBandwidthRateLimit", 
             path: "/", 
@@ -1102,7 +1102,7 @@ public struct StorageGateway: AWSService {
     public func deleteBandwidthRateLimit(
         bandwidthType: String,
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBandwidthRateLimitOutput {
         let input = DeleteBandwidthRateLimitInput(
             bandwidthType: bandwidthType, 
@@ -1114,7 +1114,7 @@ public struct StorageGateway: AWSService {
     /// Deletes the specified cache report and any associated tags from the Storage Gateway database. You can only delete completed reports. If the status of the report you attempt to delete still IN-PROGRESS, the delete operation returns an error. You can use CancelCacheReport to cancel an IN-PROGRESS report.   DeleteCacheReport does not delete the report object from your Amazon S3 bucket.
     @Sendable
     @inlinable
-    public func deleteCacheReport(_ input: DeleteCacheReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCacheReportOutput {
+    public func deleteCacheReport(_ input: DeleteCacheReportInput, logger: Logger = .current) async throws -> DeleteCacheReportOutput {
         try await self.client.execute(
             operation: "DeleteCacheReport", 
             path: "/", 
@@ -1132,7 +1132,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func deleteCacheReport(
         cacheReportARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCacheReportOutput {
         let input = DeleteCacheReportInput(
             cacheReportARN: cacheReportARN
@@ -1143,7 +1143,7 @@ public struct StorageGateway: AWSService {
     /// Deletes Challenge-Handshake Authentication Protocol (CHAP) credentials for a specified iSCSI target and initiator pair. This operation is supported in volume and tape gateway types.
     @Sendable
     @inlinable
-    public func deleteChapCredentials(_ input: DeleteChapCredentialsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChapCredentialsOutput {
+    public func deleteChapCredentials(_ input: DeleteChapCredentialsInput, logger: Logger = .current) async throws -> DeleteChapCredentialsOutput {
         try await self.client.execute(
             operation: "DeleteChapCredentials", 
             path: "/", 
@@ -1163,7 +1163,7 @@ public struct StorageGateway: AWSService {
     public func deleteChapCredentials(
         initiatorName: String,
         targetARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChapCredentialsOutput {
         let input = DeleteChapCredentialsInput(
             initiatorName: initiatorName, 
@@ -1175,7 +1175,7 @@ public struct StorageGateway: AWSService {
     /// Deletes a file share from an S3 File Gateway. This operation is only supported for S3 File Gateways.
     @Sendable
     @inlinable
-    public func deleteFileShare(_ input: DeleteFileShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFileShareOutput {
+    public func deleteFileShare(_ input: DeleteFileShareInput, logger: Logger = .current) async throws -> DeleteFileShareOutput {
         try await self.client.execute(
             operation: "DeleteFileShare", 
             path: "/", 
@@ -1195,7 +1195,7 @@ public struct StorageGateway: AWSService {
     public func deleteFileShare(
         fileShareARN: String,
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFileShareOutput {
         let input = DeleteFileShareInput(
             fileShareARN: fileShareARN, 
@@ -1207,7 +1207,7 @@ public struct StorageGateway: AWSService {
     /// Deletes a gateway. To specify which gateway to delete, use the Amazon Resource Name (ARN) of the gateway in your request. The operation deletes the gateway; however, it does not delete the gateway virtual machine (VM) from your host computer. After you delete a gateway, you cannot reactivate it. Completed snapshots of the gateway volumes are not deleted upon deleting the gateway, however, pending snapshots will not complete. After you delete a gateway, your next step is to remove it from your environment.  You no longer pay software charges after the gateway is deleted; however, your existing Amazon EBS snapshots persist and you will continue to be billed for these snapshots. You can choose to remove all remaining Amazon EBS snapshots by canceling your Amazon EC2 subscription.  If you prefer not to cancel your Amazon EC2 subscription, you can delete your snapshots using the Amazon EC2 console. For more information, see the Storage Gateway detail page.
     @Sendable
     @inlinable
-    public func deleteGateway(_ input: DeleteGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGatewayOutput {
+    public func deleteGateway(_ input: DeleteGatewayInput, logger: Logger = .current) async throws -> DeleteGatewayOutput {
         try await self.client.execute(
             operation: "DeleteGateway", 
             path: "/", 
@@ -1225,7 +1225,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func deleteGateway(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGatewayOutput {
         let input = DeleteGatewayInput(
             gatewayARN: gatewayARN
@@ -1236,7 +1236,7 @@ public struct StorageGateway: AWSService {
     /// Deletes a snapshot of a volume. You can take snapshots of your gateway volumes on a scheduled or ad hoc basis. This API action enables you to delete a snapshot schedule for a volume. For more information, see Backing up your volumes. In the DeleteSnapshotSchedule request, you identify the volume by providing its Amazon Resource Name (ARN). This operation is only supported for cached volume gateway types.  To list or delete a snapshot, you must use the Amazon EC2 API. For more information, go to DescribeSnapshots in the Amazon Elastic Compute Cloud API Reference.
     @Sendable
     @inlinable
-    public func deleteSnapshotSchedule(_ input: DeleteSnapshotScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotScheduleOutput {
+    public func deleteSnapshotSchedule(_ input: DeleteSnapshotScheduleInput, logger: Logger = .current) async throws -> DeleteSnapshotScheduleOutput {
         try await self.client.execute(
             operation: "DeleteSnapshotSchedule", 
             path: "/", 
@@ -1254,7 +1254,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func deleteSnapshotSchedule(
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSnapshotScheduleOutput {
         let input = DeleteSnapshotScheduleInput(
             volumeARN: volumeARN
@@ -1265,7 +1265,7 @@ public struct StorageGateway: AWSService {
     /// Deletes the specified virtual tape. This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func deleteTape(_ input: DeleteTapeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTapeOutput {
+    public func deleteTape(_ input: DeleteTapeInput, logger: Logger = .current) async throws -> DeleteTapeOutput {
         try await self.client.execute(
             operation: "DeleteTape", 
             path: "/", 
@@ -1287,7 +1287,7 @@ public struct StorageGateway: AWSService {
         bypassGovernanceRetention: Bool? = nil,
         gatewayARN: String,
         tapeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTapeOutput {
         let input = DeleteTapeInput(
             bypassGovernanceRetention: bypassGovernanceRetention, 
@@ -1300,7 +1300,7 @@ public struct StorageGateway: AWSService {
     /// Deletes the specified virtual tape from the virtual tape shelf (VTS). This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func deleteTapeArchive(_ input: DeleteTapeArchiveInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTapeArchiveOutput {
+    public func deleteTapeArchive(_ input: DeleteTapeArchiveInput, logger: Logger = .current) async throws -> DeleteTapeArchiveOutput {
         try await self.client.execute(
             operation: "DeleteTapeArchive", 
             path: "/", 
@@ -1320,7 +1320,7 @@ public struct StorageGateway: AWSService {
     public func deleteTapeArchive(
         bypassGovernanceRetention: Bool? = nil,
         tapeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTapeArchiveOutput {
         let input = DeleteTapeArchiveInput(
             bypassGovernanceRetention: bypassGovernanceRetention, 
@@ -1332,7 +1332,7 @@ public struct StorageGateway: AWSService {
     /// Delete a custom tape pool. A custom tape pool can only be deleted if there are no tapes in the pool and if there are no automatic tape creation policies that reference the custom tape pool.
     @Sendable
     @inlinable
-    public func deleteTapePool(_ input: DeleteTapePoolInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTapePoolOutput {
+    public func deleteTapePool(_ input: DeleteTapePoolInput, logger: Logger = .current) async throws -> DeleteTapePoolOutput {
         try await self.client.execute(
             operation: "DeleteTapePool", 
             path: "/", 
@@ -1350,7 +1350,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func deleteTapePool(
         poolARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTapePoolOutput {
         let input = DeleteTapePoolInput(
             poolARN: poolARN
@@ -1361,7 +1361,7 @@ public struct StorageGateway: AWSService {
     /// Deletes the specified storage volume that you previously created using the CreateCachediSCSIVolume or CreateStorediSCSIVolume API. This operation is only supported in the cached volume and stored volume types. For stored volume gateways, the local disk that was configured as the storage volume is not deleted. You can reuse the local disk to create another storage volume. Before you delete a volume, make sure there are no iSCSI connections to the volume you are deleting. You should also make sure there is no snapshot in progress. You can use the Amazon Elastic Compute Cloud (Amazon EC2) API to query snapshots on the volume you are deleting and check the snapshot status. For more information, go to DescribeSnapshots in the Amazon Elastic Compute Cloud API Reference. In the request, you must provide the Amazon Resource Name (ARN) of the storage volume you want to delete.
     @Sendable
     @inlinable
-    public func deleteVolume(_ input: DeleteVolumeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVolumeOutput {
+    public func deleteVolume(_ input: DeleteVolumeInput, logger: Logger = .current) async throws -> DeleteVolumeOutput {
         try await self.client.execute(
             operation: "DeleteVolume", 
             path: "/", 
@@ -1379,7 +1379,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func deleteVolume(
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVolumeOutput {
         let input = DeleteVolumeInput(
             volumeARN: volumeARN
@@ -1390,7 +1390,7 @@ public struct StorageGateway: AWSService {
     /// Returns information about the most recent high availability monitoring test that was performed on the host in a cluster. If a test isn't performed, the status and start time in the response would be null.
     @Sendable
     @inlinable
-    public func describeAvailabilityMonitorTest(_ input: DescribeAvailabilityMonitorTestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAvailabilityMonitorTestOutput {
+    public func describeAvailabilityMonitorTest(_ input: DescribeAvailabilityMonitorTestInput, logger: Logger = .current) async throws -> DescribeAvailabilityMonitorTestOutput {
         try await self.client.execute(
             operation: "DescribeAvailabilityMonitorTest", 
             path: "/", 
@@ -1408,7 +1408,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeAvailabilityMonitorTest(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAvailabilityMonitorTestOutput {
         let input = DescribeAvailabilityMonitorTestInput(
             gatewayARN: gatewayARN
@@ -1419,7 +1419,7 @@ public struct StorageGateway: AWSService {
     /// Returns the bandwidth rate limits of a gateway. By default, these limits are not set, which means no bandwidth rate limiting is in effect. This operation is supported only for the stored volume, cached volume, and tape gateway types. To describe bandwidth rate limits for S3 file gateways, use DescribeBandwidthRateLimitSchedule. This operation returns a value for a bandwidth rate limit only if the limit is set. If no limits are set for the gateway, then this operation returns only the gateway ARN in the response body. To specify which gateway to describe, use the Amazon Resource Name (ARN) of the gateway in your request.
     @Sendable
     @inlinable
-    public func describeBandwidthRateLimit(_ input: DescribeBandwidthRateLimitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBandwidthRateLimitOutput {
+    public func describeBandwidthRateLimit(_ input: DescribeBandwidthRateLimitInput, logger: Logger = .current) async throws -> DescribeBandwidthRateLimitOutput {
         try await self.client.execute(
             operation: "DescribeBandwidthRateLimit", 
             path: "/", 
@@ -1437,7 +1437,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeBandwidthRateLimit(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBandwidthRateLimitOutput {
         let input = DescribeBandwidthRateLimitInput(
             gatewayARN: gatewayARN
@@ -1448,7 +1448,7 @@ public struct StorageGateway: AWSService {
     ///  Returns information about the bandwidth rate limit schedule of a gateway. By default, gateways do not have bandwidth rate limit schedules, which means no bandwidth rate limiting is in effect. This operation is supported only for volume, tape and S3 file gateways. FSx file gateways do not support bandwidth rate limits. This operation returns information about a gateway's bandwidth rate limit schedule. A bandwidth rate limit schedule consists of one or more bandwidth rate limit intervals. A bandwidth rate limit interval defines a period of time on one or more days of the week, during which bandwidth rate limits are specified for uploading, downloading, or both.  A bandwidth rate limit interval consists of one or more days of the week, a start hour and minute, an ending hour and minute, and bandwidth rate limits for uploading and downloading  If no bandwidth rate limit schedule intervals are set for the gateway, this operation returns an empty response. To specify which gateway to describe, use the Amazon Resource Name (ARN) of the gateway in your request.
     @Sendable
     @inlinable
-    public func describeBandwidthRateLimitSchedule(_ input: DescribeBandwidthRateLimitScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBandwidthRateLimitScheduleOutput {
+    public func describeBandwidthRateLimitSchedule(_ input: DescribeBandwidthRateLimitScheduleInput, logger: Logger = .current) async throws -> DescribeBandwidthRateLimitScheduleOutput {
         try await self.client.execute(
             operation: "DescribeBandwidthRateLimitSchedule", 
             path: "/", 
@@ -1466,7 +1466,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeBandwidthRateLimitSchedule(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBandwidthRateLimitScheduleOutput {
         let input = DescribeBandwidthRateLimitScheduleInput(
             gatewayARN: gatewayARN
@@ -1477,7 +1477,7 @@ public struct StorageGateway: AWSService {
     /// Returns information about the cache of a gateway. This operation is only supported in the cached volume, tape, and file gateway types. The response includes disk IDs that are configured as cache, and it includes the amount of cache allocated and used.
     @Sendable
     @inlinable
-    public func describeCache(_ input: DescribeCacheInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCacheOutput {
+    public func describeCache(_ input: DescribeCacheInput, logger: Logger = .current) async throws -> DescribeCacheOutput {
         try await self.client.execute(
             operation: "DescribeCache", 
             path: "/", 
@@ -1495,7 +1495,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeCache(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCacheOutput {
         let input = DescribeCacheInput(
             gatewayARN: gatewayARN
@@ -1506,7 +1506,7 @@ public struct StorageGateway: AWSService {
     /// Returns information about the specified cache report, including completion status and generation progress.
     @Sendable
     @inlinable
-    public func describeCacheReport(_ input: DescribeCacheReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCacheReportOutput {
+    public func describeCacheReport(_ input: DescribeCacheReportInput, logger: Logger = .current) async throws -> DescribeCacheReportOutput {
         try await self.client.execute(
             operation: "DescribeCacheReport", 
             path: "/", 
@@ -1524,7 +1524,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeCacheReport(
         cacheReportARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCacheReportOutput {
         let input = DescribeCacheReportInput(
             cacheReportARN: cacheReportARN
@@ -1535,7 +1535,7 @@ public struct StorageGateway: AWSService {
     /// Returns a description of the gateway volumes specified in the request. This operation is only supported in the cached volume gateway types. The list of gateway volumes in the request must be from one gateway. In the response, Storage Gateway returns volume information sorted by volume Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func describeCachediSCSIVolumes(_ input: DescribeCachediSCSIVolumesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCachediSCSIVolumesOutput {
+    public func describeCachediSCSIVolumes(_ input: DescribeCachediSCSIVolumesInput, logger: Logger = .current) async throws -> DescribeCachediSCSIVolumesOutput {
         try await self.client.execute(
             operation: "DescribeCachediSCSIVolumes", 
             path: "/", 
@@ -1553,7 +1553,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeCachediSCSIVolumes(
         volumeARNs: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCachediSCSIVolumesOutput {
         let input = DescribeCachediSCSIVolumesInput(
             volumeARNs: volumeARNs
@@ -1564,7 +1564,7 @@ public struct StorageGateway: AWSService {
     /// Returns an array of Challenge-Handshake Authentication Protocol (CHAP) credentials information for a specified iSCSI target, one for each target-initiator pair. This operation is supported in the volume and tape gateway types.
     @Sendable
     @inlinable
-    public func describeChapCredentials(_ input: DescribeChapCredentialsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChapCredentialsOutput {
+    public func describeChapCredentials(_ input: DescribeChapCredentialsInput, logger: Logger = .current) async throws -> DescribeChapCredentialsOutput {
         try await self.client.execute(
             operation: "DescribeChapCredentials", 
             path: "/", 
@@ -1582,7 +1582,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeChapCredentials(
         targetARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChapCredentialsOutput {
         let input = DescribeChapCredentialsInput(
             targetARN: targetARN
@@ -1593,7 +1593,7 @@ public struct StorageGateway: AWSService {
     /// Gets the file system association information. This operation is only supported for FSx File Gateways.
     @Sendable
     @inlinable
-    public func describeFileSystemAssociations(_ input: DescribeFileSystemAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFileSystemAssociationsOutput {
+    public func describeFileSystemAssociations(_ input: DescribeFileSystemAssociationsInput, logger: Logger = .current) async throws -> DescribeFileSystemAssociationsOutput {
         try await self.client.execute(
             operation: "DescribeFileSystemAssociations", 
             path: "/", 
@@ -1611,7 +1611,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeFileSystemAssociations(
         fileSystemAssociationARNList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFileSystemAssociationsOutput {
         let input = DescribeFileSystemAssociationsInput(
             fileSystemAssociationARNList: fileSystemAssociationARNList
@@ -1622,7 +1622,7 @@ public struct StorageGateway: AWSService {
     /// Returns metadata about a gateway such as its name, network interfaces, time zone, status, and software version. To specify which gateway to describe, use the Amazon Resource Name (ARN) of the gateway in your request.
     @Sendable
     @inlinable
-    public func describeGatewayInformation(_ input: DescribeGatewayInformationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGatewayInformationOutput {
+    public func describeGatewayInformation(_ input: DescribeGatewayInformationInput, logger: Logger = .current) async throws -> DescribeGatewayInformationOutput {
         try await self.client.execute(
             operation: "DescribeGatewayInformation", 
             path: "/", 
@@ -1640,7 +1640,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeGatewayInformation(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGatewayInformationOutput {
         let input = DescribeGatewayInformationInput(
             gatewayARN: gatewayARN
@@ -1651,7 +1651,7 @@ public struct StorageGateway: AWSService {
     /// Returns your gateway's maintenance window schedule information, with values for monthly or weekly cadence, specific day and time to begin maintenance, and which types of updates to apply. Time values returned are for the gateway's time zone.
     @Sendable
     @inlinable
-    public func describeMaintenanceStartTime(_ input: DescribeMaintenanceStartTimeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceStartTimeOutput {
+    public func describeMaintenanceStartTime(_ input: DescribeMaintenanceStartTimeInput, logger: Logger = .current) async throws -> DescribeMaintenanceStartTimeOutput {
         try await self.client.execute(
             operation: "DescribeMaintenanceStartTime", 
             path: "/", 
@@ -1669,7 +1669,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeMaintenanceStartTime(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceStartTimeOutput {
         let input = DescribeMaintenanceStartTimeInput(
             gatewayARN: gatewayARN
@@ -1680,7 +1680,7 @@ public struct StorageGateway: AWSService {
     /// Gets a description for one or more Network File System (NFS) file shares from an S3 File Gateway. This operation is only supported for S3 File Gateways.
     @Sendable
     @inlinable
-    public func describeNFSFileShares(_ input: DescribeNFSFileSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNFSFileSharesOutput {
+    public func describeNFSFileShares(_ input: DescribeNFSFileSharesInput, logger: Logger = .current) async throws -> DescribeNFSFileSharesOutput {
         try await self.client.execute(
             operation: "DescribeNFSFileShares", 
             path: "/", 
@@ -1698,7 +1698,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeNFSFileShares(
         fileShareARNList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNFSFileSharesOutput {
         let input = DescribeNFSFileSharesInput(
             fileShareARNList: fileShareARNList
@@ -1709,7 +1709,7 @@ public struct StorageGateway: AWSService {
     /// Gets a description for one or more Server Message Block (SMB) file shares from a S3 File Gateway. This operation is only supported for S3 File Gateways.
     @Sendable
     @inlinable
-    public func describeSMBFileShares(_ input: DescribeSMBFileSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSMBFileSharesOutput {
+    public func describeSMBFileShares(_ input: DescribeSMBFileSharesInput, logger: Logger = .current) async throws -> DescribeSMBFileSharesOutput {
         try await self.client.execute(
             operation: "DescribeSMBFileShares", 
             path: "/", 
@@ -1727,7 +1727,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeSMBFileShares(
         fileShareARNList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSMBFileSharesOutput {
         let input = DescribeSMBFileSharesInput(
             fileShareARNList: fileShareARNList
@@ -1738,7 +1738,7 @@ public struct StorageGateway: AWSService {
     /// Gets a description of a Server Message Block (SMB) file share settings from a file gateway. This operation is only supported for file gateways.
     @Sendable
     @inlinable
-    public func describeSMBSettings(_ input: DescribeSMBSettingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSMBSettingsOutput {
+    public func describeSMBSettings(_ input: DescribeSMBSettingsInput, logger: Logger = .current) async throws -> DescribeSMBSettingsOutput {
         try await self.client.execute(
             operation: "DescribeSMBSettings", 
             path: "/", 
@@ -1756,7 +1756,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeSMBSettings(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSMBSettingsOutput {
         let input = DescribeSMBSettingsInput(
             gatewayARN: gatewayARN
@@ -1767,7 +1767,7 @@ public struct StorageGateway: AWSService {
     /// Describes the snapshot schedule for the specified gateway volume. The snapshot schedule information includes intervals at which snapshots are automatically initiated on the volume. This operation is only supported in the cached volume and stored volume types.
     @Sendable
     @inlinable
-    public func describeSnapshotSchedule(_ input: DescribeSnapshotScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapshotScheduleOutput {
+    public func describeSnapshotSchedule(_ input: DescribeSnapshotScheduleInput, logger: Logger = .current) async throws -> DescribeSnapshotScheduleOutput {
         try await self.client.execute(
             operation: "DescribeSnapshotSchedule", 
             path: "/", 
@@ -1785,7 +1785,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeSnapshotSchedule(
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSnapshotScheduleOutput {
         let input = DescribeSnapshotScheduleInput(
             volumeARN: volumeARN
@@ -1796,7 +1796,7 @@ public struct StorageGateway: AWSService {
     /// Returns the description of the gateway volumes specified in the request. The list of gateway volumes in the request must be from one gateway. In the response, Storage Gateway returns volume information sorted by volume ARNs. This operation is only supported in stored volume gateway type.
     @Sendable
     @inlinable
-    public func describeStorediSCSIVolumes(_ input: DescribeStorediSCSIVolumesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStorediSCSIVolumesOutput {
+    public func describeStorediSCSIVolumes(_ input: DescribeStorediSCSIVolumesInput, logger: Logger = .current) async throws -> DescribeStorediSCSIVolumesOutput {
         try await self.client.execute(
             operation: "DescribeStorediSCSIVolumes", 
             path: "/", 
@@ -1814,7 +1814,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeStorediSCSIVolumes(
         volumeARNs: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStorediSCSIVolumesOutput {
         let input = DescribeStorediSCSIVolumesInput(
             volumeARNs: volumeARNs
@@ -1825,7 +1825,7 @@ public struct StorageGateway: AWSService {
     /// Returns a description of specified virtual tapes in the virtual tape shelf (VTS). This operation is only supported in the tape gateway type. If a specific TapeARN is not specified, Storage Gateway returns a description of all virtual tapes found in the VTS associated with your account.
     @Sendable
     @inlinable
-    public func describeTapeArchives(_ input: DescribeTapeArchivesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTapeArchivesOutput {
+    public func describeTapeArchives(_ input: DescribeTapeArchivesInput, logger: Logger = .current) async throws -> DescribeTapeArchivesOutput {
         try await self.client.execute(
             operation: "DescribeTapeArchives", 
             path: "/", 
@@ -1847,7 +1847,7 @@ public struct StorageGateway: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         tapeARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTapeArchivesOutput {
         let input = DescribeTapeArchivesInput(
             limit: limit, 
@@ -1860,7 +1860,7 @@ public struct StorageGateway: AWSService {
     /// Returns a list of virtual tape recovery points that are available for the specified tape gateway. A recovery point is a point-in-time view of a virtual tape at which all the data on the virtual tape is consistent. If your gateway crashes, virtual tapes that have recovery points can be recovered to a new gateway. This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func describeTapeRecoveryPoints(_ input: DescribeTapeRecoveryPointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTapeRecoveryPointsOutput {
+    public func describeTapeRecoveryPoints(_ input: DescribeTapeRecoveryPointsInput, logger: Logger = .current) async throws -> DescribeTapeRecoveryPointsOutput {
         try await self.client.execute(
             operation: "DescribeTapeRecoveryPoints", 
             path: "/", 
@@ -1882,7 +1882,7 @@ public struct StorageGateway: AWSService {
         gatewayARN: String,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTapeRecoveryPointsOutput {
         let input = DescribeTapeRecoveryPointsInput(
             gatewayARN: gatewayARN, 
@@ -1895,7 +1895,7 @@ public struct StorageGateway: AWSService {
     /// Returns a description of virtual tapes that correspond to the specified Amazon Resource Names (ARNs). If TapeARN is not specified, returns a description of the virtual tapes associated with the specified gateway. This operation is only supported for the tape gateway type. The operation supports pagination. By default, the operation returns a maximum of up to 100 tapes. You can optionally specify the Limit field in the body to limit the number of tapes in the response. If the number of tapes returned in the response is truncated, the response includes a Marker field. You can use this Marker value in your subsequent request to retrieve the next set of tapes.
     @Sendable
     @inlinable
-    public func describeTapes(_ input: DescribeTapesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTapesOutput {
+    public func describeTapes(_ input: DescribeTapesInput, logger: Logger = .current) async throws -> DescribeTapesOutput {
         try await self.client.execute(
             operation: "DescribeTapes", 
             path: "/", 
@@ -1919,7 +1919,7 @@ public struct StorageGateway: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         tapeARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTapesOutput {
         let input = DescribeTapesInput(
             gatewayARN: gatewayARN, 
@@ -1933,7 +1933,7 @@ public struct StorageGateway: AWSService {
     /// Returns information about the upload buffer of a gateway. This operation is supported for the stored volume, cached volume, and tape gateway types. The response includes disk IDs that are configured as upload buffer space, and it includes the amount of upload buffer space allocated and used.
     @Sendable
     @inlinable
-    public func describeUploadBuffer(_ input: DescribeUploadBufferInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUploadBufferOutput {
+    public func describeUploadBuffer(_ input: DescribeUploadBufferInput, logger: Logger = .current) async throws -> DescribeUploadBufferOutput {
         try await self.client.execute(
             operation: "DescribeUploadBuffer", 
             path: "/", 
@@ -1951,7 +1951,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeUploadBuffer(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUploadBufferOutput {
         let input = DescribeUploadBufferInput(
             gatewayARN: gatewayARN
@@ -1962,7 +1962,7 @@ public struct StorageGateway: AWSService {
     /// Returns a description of virtual tape library (VTL) devices for the specified tape gateway. In the response, Storage Gateway returns VTL device information. This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func describeVTLDevices(_ input: DescribeVTLDevicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVTLDevicesOutput {
+    public func describeVTLDevices(_ input: DescribeVTLDevicesInput, logger: Logger = .current) async throws -> DescribeVTLDevicesOutput {
         try await self.client.execute(
             operation: "DescribeVTLDevices", 
             path: "/", 
@@ -1986,7 +1986,7 @@ public struct StorageGateway: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         vtlDeviceARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVTLDevicesOutput {
         let input = DescribeVTLDevicesInput(
             gatewayARN: gatewayARN, 
@@ -2000,7 +2000,7 @@ public struct StorageGateway: AWSService {
     /// Returns information about the working storage of a gateway. This operation is only supported in the stored volumes gateway type. This operation is deprecated in cached volumes API version (20120630). Use DescribeUploadBuffer instead.  Working storage is also referred to as upload buffer. You can also use the DescribeUploadBuffer operation to add upload buffer to a stored volume gateway.  The response includes disk IDs that are configured as working storage, and it includes the amount of working storage allocated and used.
     @Sendable
     @inlinable
-    public func describeWorkingStorage(_ input: DescribeWorkingStorageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkingStorageOutput {
+    public func describeWorkingStorage(_ input: DescribeWorkingStorageInput, logger: Logger = .current) async throws -> DescribeWorkingStorageOutput {
         try await self.client.execute(
             operation: "DescribeWorkingStorage", 
             path: "/", 
@@ -2018,7 +2018,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func describeWorkingStorage(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkingStorageOutput {
         let input = DescribeWorkingStorageInput(
             gatewayARN: gatewayARN
@@ -2029,7 +2029,7 @@ public struct StorageGateway: AWSService {
     /// Disconnects a volume from an iSCSI connection and then detaches the volume from the specified gateway. Detaching and attaching a volume enables you to recover your data from one gateway to a different gateway without creating a snapshot. It also makes it easier to move your volumes from an on-premises gateway to a gateway hosted on an Amazon EC2 instance. This operation is only supported in the volume gateway type.
     @Sendable
     @inlinable
-    public func detachVolume(_ input: DetachVolumeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachVolumeOutput {
+    public func detachVolume(_ input: DetachVolumeInput, logger: Logger = .current) async throws -> DetachVolumeOutput {
         try await self.client.execute(
             operation: "DetachVolume", 
             path: "/", 
@@ -2049,7 +2049,7 @@ public struct StorageGateway: AWSService {
     public func detachVolume(
         forceDetach: Bool? = nil,
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachVolumeOutput {
         let input = DetachVolumeInput(
             forceDetach: forceDetach, 
@@ -2061,7 +2061,7 @@ public struct StorageGateway: AWSService {
     /// Disables a tape gateway when the gateway is no longer functioning. For example, if your gateway VM is damaged, you can disable the gateway so you can recover virtual tapes. Use this operation for a tape gateway that is not reachable or not functioning. This operation is only supported in the tape gateway type.  After a gateway is disabled, it cannot be enabled.
     @Sendable
     @inlinable
-    public func disableGateway(_ input: DisableGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableGatewayOutput {
+    public func disableGateway(_ input: DisableGatewayInput, logger: Logger = .current) async throws -> DisableGatewayOutput {
         try await self.client.execute(
             operation: "DisableGateway", 
             path: "/", 
@@ -2079,7 +2079,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func disableGateway(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableGatewayOutput {
         let input = DisableGatewayInput(
             gatewayARN: gatewayARN
@@ -2090,7 +2090,7 @@ public struct StorageGateway: AWSService {
     /// Disassociates an Amazon FSx file system from the specified gateway. After the disassociation process finishes, the gateway can no longer access the Amazon FSx file system. This operation is only supported in the FSx File Gateway type.
     @Sendable
     @inlinable
-    public func disassociateFileSystem(_ input: DisassociateFileSystemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFileSystemOutput {
+    public func disassociateFileSystem(_ input: DisassociateFileSystemInput, logger: Logger = .current) async throws -> DisassociateFileSystemOutput {
         try await self.client.execute(
             operation: "DisassociateFileSystem", 
             path: "/", 
@@ -2110,7 +2110,7 @@ public struct StorageGateway: AWSService {
     public func disassociateFileSystem(
         fileSystemAssociationARN: String,
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFileSystemOutput {
         let input = DisassociateFileSystemInput(
             fileSystemAssociationARN: fileSystemAssociationARN, 
@@ -2122,7 +2122,7 @@ public struct StorageGateway: AWSService {
     /// Starts a process that cleans the specified file share's cache of file entries that are failing upload to Amazon S3. This API operation reports success if the request is received with valid arguments, and there are no other cache clean operations currently in-progress for the specified file share. After a successful request, the cache clean operation occurs asynchronously and reports progress using CloudWatch logs and notifications.  If ForceRemove is set to True, the cache clean operation will delete file data from the gateway which might otherwise be recoverable. We recommend using this operation only after all other methods to clear files failing upload have been exhausted, and if your business need outweighs the potential data loss.
     @Sendable
     @inlinable
-    public func evictFilesFailingUpload(_ input: EvictFilesFailingUploadInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EvictFilesFailingUploadOutput {
+    public func evictFilesFailingUpload(_ input: EvictFilesFailingUploadInput, logger: Logger = .current) async throws -> EvictFilesFailingUploadOutput {
         try await self.client.execute(
             operation: "EvictFilesFailingUpload", 
             path: "/", 
@@ -2142,7 +2142,7 @@ public struct StorageGateway: AWSService {
     public func evictFilesFailingUpload(
         fileShareARN: String,
         forceRemove: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EvictFilesFailingUploadOutput {
         let input = EvictFilesFailingUploadInput(
             fileShareARN: fileShareARN, 
@@ -2154,7 +2154,7 @@ public struct StorageGateway: AWSService {
     /// Adds a file gateway to an Active Directory domain. This operation is only supported for file gateways that support the SMB file protocol.  Joining a domain creates an Active Directory computer account in the default organizational unit, using the gateway's Gateway ID as the account name (for example, SGW-1234ADE). If your Active Directory environment requires that you pre-stage accounts to facilitate the join domain process, you will need to create this account ahead of time. To create the gateway's computer account in an organizational unit other than the default, you must specify the organizational unit when joining the domain.
     @Sendable
     @inlinable
-    public func joinDomain(_ input: JoinDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> JoinDomainOutput {
+    public func joinDomain(_ input: JoinDomainInput, logger: Logger = .current) async throws -> JoinDomainOutput {
         try await self.client.execute(
             operation: "JoinDomain", 
             path: "/", 
@@ -2184,7 +2184,7 @@ public struct StorageGateway: AWSService {
         password: String,
         timeoutInSeconds: Int? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> JoinDomainOutput {
         let input = JoinDomainInput(
             domainControllers: domainControllers, 
@@ -2201,7 +2201,7 @@ public struct StorageGateway: AWSService {
     /// Lists the automatic tape creation policies for a gateway. If there are no automatic tape creation policies for the gateway, it returns an empty list. This operation is only supported for tape gateways.
     @Sendable
     @inlinable
-    public func listAutomaticTapeCreationPolicies(_ input: ListAutomaticTapeCreationPoliciesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomaticTapeCreationPoliciesOutput {
+    public func listAutomaticTapeCreationPolicies(_ input: ListAutomaticTapeCreationPoliciesInput, logger: Logger = .current) async throws -> ListAutomaticTapeCreationPoliciesOutput {
         try await self.client.execute(
             operation: "ListAutomaticTapeCreationPolicies", 
             path: "/", 
@@ -2219,7 +2219,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func listAutomaticTapeCreationPolicies(
         gatewayARN: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomaticTapeCreationPoliciesOutput {
         let input = ListAutomaticTapeCreationPoliciesInput(
             gatewayARN: gatewayARN
@@ -2230,7 +2230,7 @@ public struct StorageGateway: AWSService {
     /// Returns a list of existing cache reports for all file shares associated with your Amazon Web Services account. This list includes all information provided by the DescribeCacheReport action, such as report name, status, completion progress, start time, end time, filters, and tags.
     @Sendable
     @inlinable
-    public func listCacheReports(_ input: ListCacheReportsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCacheReportsOutput {
+    public func listCacheReports(_ input: ListCacheReportsInput, logger: Logger = .current) async throws -> ListCacheReportsOutput {
         try await self.client.execute(
             operation: "ListCacheReports", 
             path: "/", 
@@ -2248,7 +2248,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func listCacheReports(
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCacheReportsOutput {
         let input = ListCacheReportsInput(
             marker: marker
@@ -2259,7 +2259,7 @@ public struct StorageGateway: AWSService {
     /// Gets a list of the file shares for a specific S3 File Gateway, or the list of file shares that belong to the calling Amazon Web Services account. This operation is only supported for S3 File Gateways.
     @Sendable
     @inlinable
-    public func listFileShares(_ input: ListFileSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFileSharesOutput {
+    public func listFileShares(_ input: ListFileSharesInput, logger: Logger = .current) async throws -> ListFileSharesOutput {
         try await self.client.execute(
             operation: "ListFileShares", 
             path: "/", 
@@ -2281,7 +2281,7 @@ public struct StorageGateway: AWSService {
         gatewayARN: String? = nil,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFileSharesOutput {
         let input = ListFileSharesInput(
             gatewayARN: gatewayARN, 
@@ -2294,7 +2294,7 @@ public struct StorageGateway: AWSService {
     /// Gets a list of FileSystemAssociationSummary objects. Each object contains a summary of a file system association. This operation is only supported for FSx File Gateways.
     @Sendable
     @inlinable
-    public func listFileSystemAssociations(_ input: ListFileSystemAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFileSystemAssociationsOutput {
+    public func listFileSystemAssociations(_ input: ListFileSystemAssociationsInput, logger: Logger = .current) async throws -> ListFileSystemAssociationsOutput {
         try await self.client.execute(
             operation: "ListFileSystemAssociations", 
             path: "/", 
@@ -2316,7 +2316,7 @@ public struct StorageGateway: AWSService {
         gatewayARN: String? = nil,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFileSystemAssociationsOutput {
         let input = ListFileSystemAssociationsInput(
             gatewayARN: gatewayARN, 
@@ -2329,7 +2329,7 @@ public struct StorageGateway: AWSService {
     /// Lists gateways owned by an Amazon Web Services account in an Amazon Web Services Region specified in the request. The returned list is ordered by gateway Amazon Resource Name (ARN). By default, the operation returns a maximum of 100 gateways. This operation supports pagination that allows you to optionally reduce the number of gateways returned in a response. If you have more gateways than are returned in a response (that is, the response returns only a truncated list of your gateways), the response contains a marker that you can specify in your next request to fetch the next page of gateways.
     @Sendable
     @inlinable
-    public func listGateways(_ input: ListGatewaysInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewaysOutput {
+    public func listGateways(_ input: ListGatewaysInput, logger: Logger = .current) async throws -> ListGatewaysOutput {
         try await self.client.execute(
             operation: "ListGateways", 
             path: "/", 
@@ -2349,7 +2349,7 @@ public struct StorageGateway: AWSService {
     public func listGateways(
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewaysOutput {
         let input = ListGatewaysInput(
             limit: limit, 
@@ -2361,7 +2361,7 @@ public struct StorageGateway: AWSService {
     /// Returns a list of the gateway's local disks. To specify which gateway to describe, you use the Amazon Resource Name (ARN) of the gateway in the body of the request. The request returns a list of all disks, specifying which are configured as working storage, cache storage, or stored volume or not configured at all. The response includes a DiskStatus field. This field can have a value of present (the disk is available to use), missing (the disk is no longer connected to the gateway), or mismatch (the disk node is occupied by a disk that has incorrect metadata or the disk content is corrupted).
     @Sendable
     @inlinable
-    public func listLocalDisks(_ input: ListLocalDisksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLocalDisksOutput {
+    public func listLocalDisks(_ input: ListLocalDisksInput, logger: Logger = .current) async throws -> ListLocalDisksOutput {
         try await self.client.execute(
             operation: "ListLocalDisks", 
             path: "/", 
@@ -2379,7 +2379,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func listLocalDisks(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLocalDisksOutput {
         let input = ListLocalDisksInput(
             gatewayARN: gatewayARN
@@ -2390,7 +2390,7 @@ public struct StorageGateway: AWSService {
     /// Lists the tags that have been added to the specified resource. This operation is supported in storage gateways of all types.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2412,7 +2412,7 @@ public struct StorageGateway: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             limit: limit, 
@@ -2425,7 +2425,7 @@ public struct StorageGateway: AWSService {
     /// Lists custom tape pools. You specify custom tape pools to list by specifying one or more custom tape pool Amazon Resource Names (ARNs). If you don't specify a custom tape pool ARN, the operation lists all custom tape pools. This operation supports pagination. You can optionally specify the Limit parameter in the body to limit the number of tape pools in the response. If the number of tape pools returned in the response is truncated, the response includes a Marker element that you can use in your subsequent request to retrieve the next set of tape pools.
     @Sendable
     @inlinable
-    public func listTapePools(_ input: ListTapePoolsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTapePoolsOutput {
+    public func listTapePools(_ input: ListTapePoolsInput, logger: Logger = .current) async throws -> ListTapePoolsOutput {
         try await self.client.execute(
             operation: "ListTapePools", 
             path: "/", 
@@ -2447,7 +2447,7 @@ public struct StorageGateway: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         poolARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTapePoolsOutput {
         let input = ListTapePoolsInput(
             limit: limit, 
@@ -2460,7 +2460,7 @@ public struct StorageGateway: AWSService {
     /// Lists virtual tapes in your virtual tape library (VTL) and your virtual tape shelf (VTS). You specify the tapes to list by specifying one or more tape Amazon Resource Names (ARNs). If you don't specify a tape ARN, the operation lists all virtual tapes in both your VTL and VTS. This operation supports pagination. By default, the operation returns a maximum of up to 100 tapes. You can optionally specify the Limit parameter in the body to limit the number of tapes in the response. If the number of tapes returned in the response is truncated, the response includes a Marker element that you can use in your subsequent request to retrieve the next set of tapes. This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func listTapes(_ input: ListTapesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTapesOutput {
+    public func listTapes(_ input: ListTapesInput, logger: Logger = .current) async throws -> ListTapesOutput {
         try await self.client.execute(
             operation: "ListTapes", 
             path: "/", 
@@ -2482,7 +2482,7 @@ public struct StorageGateway: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         tapeARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTapesOutput {
         let input = ListTapesInput(
             limit: limit, 
@@ -2495,7 +2495,7 @@ public struct StorageGateway: AWSService {
     /// Lists iSCSI initiators that are connected to a volume. You can use this operation to determine whether a volume is being used or not. This operation is only supported in the cached volume and stored volume gateway types.
     @Sendable
     @inlinable
-    public func listVolumeInitiators(_ input: ListVolumeInitiatorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVolumeInitiatorsOutput {
+    public func listVolumeInitiators(_ input: ListVolumeInitiatorsInput, logger: Logger = .current) async throws -> ListVolumeInitiatorsOutput {
         try await self.client.execute(
             operation: "ListVolumeInitiators", 
             path: "/", 
@@ -2513,7 +2513,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func listVolumeInitiators(
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVolumeInitiatorsOutput {
         let input = ListVolumeInitiatorsInput(
             volumeARN: volumeARN
@@ -2524,7 +2524,7 @@ public struct StorageGateway: AWSService {
     /// Lists the recovery points for a specified gateway. This operation is only supported in the cached volume gateway type. Each cache volume has one recovery point. A volume recovery point is a point in time at which all data of the volume is consistent and from which you can create a snapshot or clone a new cached volume from a source volume. To create a snapshot from a volume recovery point use the CreateSnapshotFromVolumeRecoveryPoint operation.
     @Sendable
     @inlinable
-    public func listVolumeRecoveryPoints(_ input: ListVolumeRecoveryPointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVolumeRecoveryPointsOutput {
+    public func listVolumeRecoveryPoints(_ input: ListVolumeRecoveryPointsInput, logger: Logger = .current) async throws -> ListVolumeRecoveryPointsOutput {
         try await self.client.execute(
             operation: "ListVolumeRecoveryPoints", 
             path: "/", 
@@ -2542,7 +2542,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func listVolumeRecoveryPoints(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVolumeRecoveryPointsOutput {
         let input = ListVolumeRecoveryPointsInput(
             gatewayARN: gatewayARN
@@ -2553,7 +2553,7 @@ public struct StorageGateway: AWSService {
     /// Lists the iSCSI stored volumes of a gateway. Results are sorted by volume ARN. The response includes only the volume ARNs. If you want additional volume information, use the DescribeStorediSCSIVolumes or the DescribeCachediSCSIVolumes API. The operation supports pagination. By default, the operation returns a maximum of up to 100 volumes. You can optionally specify the Limit field in the body to limit the number of volumes in the response. If the number of volumes returned in the response is truncated, the response includes a Marker field. You can use this Marker value in your subsequent request to retrieve the next set of volumes. This operation is only supported in the cached volume and stored volume gateway types.
     @Sendable
     @inlinable
-    public func listVolumes(_ input: ListVolumesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVolumesOutput {
+    public func listVolumes(_ input: ListVolumesInput, logger: Logger = .current) async throws -> ListVolumesOutput {
         try await self.client.execute(
             operation: "ListVolumes", 
             path: "/", 
@@ -2575,7 +2575,7 @@ public struct StorageGateway: AWSService {
         gatewayARN: String? = nil,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVolumesOutput {
         let input = ListVolumesInput(
             gatewayARN: gatewayARN, 
@@ -2588,7 +2588,7 @@ public struct StorageGateway: AWSService {
     /// Sends you notification through Amazon EventBridge when all files written to your file share have been uploaded to Amazon S3. Storage Gateway can send a notification through Amazon EventBridge when all files written to your file share up to that point in time have been uploaded to Amazon S3. These files include files written to the file share up to the time that you make a request for notification. When the upload is done, Storage Gateway sends you notification through EventBridge. You can configure EventBridge to send the notification through event targets such as Amazon SNS or Lambda function. This operation is only supported for S3 File Gateways. For more information, see Getting file upload notification in the Amazon S3 File Gateway User Guide.
     @Sendable
     @inlinable
-    public func notifyWhenUploaded(_ input: NotifyWhenUploadedInput, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyWhenUploadedOutput {
+    public func notifyWhenUploaded(_ input: NotifyWhenUploadedInput, logger: Logger = .current) async throws -> NotifyWhenUploadedOutput {
         try await self.client.execute(
             operation: "NotifyWhenUploaded", 
             path: "/", 
@@ -2606,7 +2606,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func notifyWhenUploaded(
         fileShareARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyWhenUploadedOutput {
         let input = NotifyWhenUploadedInput(
             fileShareARN: fileShareARN
@@ -2617,7 +2617,7 @@ public struct StorageGateway: AWSService {
     /// Refreshes the cached inventory of objects for the specified file share. This operation finds objects in the Amazon S3 bucket that were added, removed, or replaced since the gateway last listed the bucket's contents and cached the results. This operation does not import files into the S3 File Gateway cache storage. It only updates the cached inventory to reflect changes in the inventory of the objects in the S3 bucket. This operation is only supported in the S3 File Gateway types. You can subscribe to be notified through an Amazon CloudWatch event when your RefreshCache operation completes. For more information, see Getting notified about file operations in the Amazon S3 File Gateway User Guide. This operation is Only supported for S3 File Gateways. When this API is called, it only initiates the refresh operation. When the API call completes and returns a success code, it doesn't necessarily mean that the file refresh has completed. You should use the refresh-complete notification to determine that the operation has completed before you check for new files on the gateway file share. You can subscribe to be notified through a CloudWatch event when your RefreshCache operation completes. Throttle limit: This API is asynchronous, so the gateway will accept no more than two refreshes at any time. We recommend using the refresh-complete CloudWatch event notification before issuing additional requests. For more information, see Getting notified about file operations in the Amazon S3 File Gateway User Guide.    Wait at least 60 seconds between consecutive RefreshCache API requests.   If you invoke the RefreshCache API when two requests are already being processed, any new request will cause an InvalidGatewayRequestException error because too many requests were sent to the server.     The S3 bucket name does not need to be included when entering the list of folders in the FolderList parameter.  For more information, see Getting notified about file operations in the Amazon S3 File Gateway User Guide.
     @Sendable
     @inlinable
-    public func refreshCache(_ input: RefreshCacheInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RefreshCacheOutput {
+    public func refreshCache(_ input: RefreshCacheInput, logger: Logger = .current) async throws -> RefreshCacheOutput {
         try await self.client.execute(
             operation: "RefreshCache", 
             path: "/", 
@@ -2639,7 +2639,7 @@ public struct StorageGateway: AWSService {
         fileShareARN: String,
         folderList: [String]? = nil,
         recursive: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RefreshCacheOutput {
         let input = RefreshCacheInput(
             fileShareARN: fileShareARN, 
@@ -2652,7 +2652,7 @@ public struct StorageGateway: AWSService {
     /// Removes one or more tags from the specified resource. This operation is supported in storage gateways of all types.
     @Sendable
     @inlinable
-    public func removeTagsFromResource(_ input: RemoveTagsFromResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsFromResourceOutput {
+    public func removeTagsFromResource(_ input: RemoveTagsFromResourceInput, logger: Logger = .current) async throws -> RemoveTagsFromResourceOutput {
         try await self.client.execute(
             operation: "RemoveTagsFromResource", 
             path: "/", 
@@ -2672,7 +2672,7 @@ public struct StorageGateway: AWSService {
     public func removeTagsFromResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsFromResourceOutput {
         let input = RemoveTagsFromResourceInput(
             resourceARN: resourceARN, 
@@ -2684,7 +2684,7 @@ public struct StorageGateway: AWSService {
     /// Resets all cache disks that have encountered an error and makes the disks available for reconfiguration as cache storage. If your cache disk encounters an error, the gateway prevents read and write operations on virtual tapes in the gateway. For example, an error can occur when a disk is corrupted or removed from the gateway. When a cache is reset, the gateway loses its cache storage. At this point, you can reconfigure the disks as cache disks. This operation is only supported in the cached volume and tape types.  If the cache disk you are resetting contains data that has not been uploaded to Amazon S3 yet, that data can be lost. After you reset cache disks, there will be no configured cache disks left in the gateway, so you must configure at least one new cache disk for your gateway to function properly.
     @Sendable
     @inlinable
-    public func resetCache(_ input: ResetCacheInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetCacheOutput {
+    public func resetCache(_ input: ResetCacheInput, logger: Logger = .current) async throws -> ResetCacheOutput {
         try await self.client.execute(
             operation: "ResetCache", 
             path: "/", 
@@ -2702,7 +2702,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func resetCache(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetCacheOutput {
         let input = ResetCacheInput(
             gatewayARN: gatewayARN
@@ -2713,7 +2713,7 @@ public struct StorageGateway: AWSService {
     /// Retrieves an archived virtual tape from the virtual tape shelf (VTS) to a tape gateway. Virtual tapes archived in the VTS are not associated with any gateway. However after a tape is retrieved, it is associated with a gateway, even though it is also listed in the VTS, that is, archive. This operation is only supported in the tape gateway type. Once a tape is successfully retrieved to a gateway, it cannot be retrieved again to another gateway. You must archive the tape again before you can retrieve it to another gateway. This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func retrieveTapeArchive(_ input: RetrieveTapeArchiveInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveTapeArchiveOutput {
+    public func retrieveTapeArchive(_ input: RetrieveTapeArchiveInput, logger: Logger = .current) async throws -> RetrieveTapeArchiveOutput {
         try await self.client.execute(
             operation: "RetrieveTapeArchive", 
             path: "/", 
@@ -2733,7 +2733,7 @@ public struct StorageGateway: AWSService {
     public func retrieveTapeArchive(
         gatewayARN: String,
         tapeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveTapeArchiveOutput {
         let input = RetrieveTapeArchiveInput(
             gatewayARN: gatewayARN, 
@@ -2745,7 +2745,7 @@ public struct StorageGateway: AWSService {
     /// Retrieves the recovery point for the specified virtual tape. This operation is only supported in the tape gateway type. A recovery point is a point in time view of a virtual tape at which all the data on the tape is consistent. If your gateway crashes, virtual tapes that have recovery points can be recovered to a new gateway.  The virtual tape can be retrieved to only one gateway. The retrieved tape is read-only. The virtual tape can be retrieved to only a tape gateway. There is no charge for retrieving recovery points.
     @Sendable
     @inlinable
-    public func retrieveTapeRecoveryPoint(_ input: RetrieveTapeRecoveryPointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveTapeRecoveryPointOutput {
+    public func retrieveTapeRecoveryPoint(_ input: RetrieveTapeRecoveryPointInput, logger: Logger = .current) async throws -> RetrieveTapeRecoveryPointOutput {
         try await self.client.execute(
             operation: "RetrieveTapeRecoveryPoint", 
             path: "/", 
@@ -2765,7 +2765,7 @@ public struct StorageGateway: AWSService {
     public func retrieveTapeRecoveryPoint(
         gatewayARN: String,
         tapeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveTapeRecoveryPointOutput {
         let input = RetrieveTapeRecoveryPointInput(
             gatewayARN: gatewayARN, 
@@ -2777,7 +2777,7 @@ public struct StorageGateway: AWSService {
     /// Sets the password for your VM local console. When you log in to the local console for the first time, you log in to the VM with the default credentials. We recommend that you set a new password. You don't need to know the default password to set a new password.
     @Sendable
     @inlinable
-    public func setLocalConsolePassword(_ input: SetLocalConsolePasswordInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetLocalConsolePasswordOutput {
+    public func setLocalConsolePassword(_ input: SetLocalConsolePasswordInput, logger: Logger = .current) async throws -> SetLocalConsolePasswordOutput {
         try await self.client.execute(
             operation: "SetLocalConsolePassword", 
             path: "/", 
@@ -2797,7 +2797,7 @@ public struct StorageGateway: AWSService {
     public func setLocalConsolePassword(
         gatewayARN: String,
         localConsolePassword: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetLocalConsolePasswordOutput {
         let input = SetLocalConsolePasswordInput(
             gatewayARN: gatewayARN, 
@@ -2809,7 +2809,7 @@ public struct StorageGateway: AWSService {
     /// Sets the password for the guest user smbguest. The smbguest user is the user when the authentication method for the file share is set to GuestAccess. This operation only supported for S3 File Gateways
     @Sendable
     @inlinable
-    public func setSMBGuestPassword(_ input: SetSMBGuestPasswordInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetSMBGuestPasswordOutput {
+    public func setSMBGuestPassword(_ input: SetSMBGuestPasswordInput, logger: Logger = .current) async throws -> SetSMBGuestPasswordOutput {
         try await self.client.execute(
             operation: "SetSMBGuestPassword", 
             path: "/", 
@@ -2829,7 +2829,7 @@ public struct StorageGateway: AWSService {
     public func setSMBGuestPassword(
         gatewayARN: String,
         password: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetSMBGuestPasswordOutput {
         let input = SetSMBGuestPasswordInput(
             gatewayARN: gatewayARN, 
@@ -2841,7 +2841,7 @@ public struct StorageGateway: AWSService {
     /// Shuts down a Tape Gateway or Volume Gateway. To specify which gateway to shut down, use the Amazon Resource Name (ARN) of the gateway in the body of your request.  This API action cannot be used to shut down S3 File Gateway or FSx File Gateway.  The operation shuts down the gateway service component running in the gateway's virtual machine (VM) and not the host VM.  If you want to shut down the VM, it is recommended that you first shut down the gateway component in the VM to avoid unpredictable conditions.  After the gateway is shutdown, you cannot call any other API except StartGateway, DescribeGatewayInformation, and ListGateways. For more information, see ActivateGateway. Your applications cannot read from or write to the gateway's storage volumes, and there are no snapshots taken.  When you make a shutdown request, you will get a 200 OK success response immediately. However, it might take some time for the gateway to shut down. You can call the DescribeGatewayInformation API to check the status. For more information, see ActivateGateway.  If do not intend to use the gateway again, you must delete the gateway (using DeleteGateway) to no longer pay software charges associated with the gateway.
     @Sendable
     @inlinable
-    public func shutdownGateway(_ input: ShutdownGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ShutdownGatewayOutput {
+    public func shutdownGateway(_ input: ShutdownGatewayInput, logger: Logger = .current) async throws -> ShutdownGatewayOutput {
         try await self.client.execute(
             operation: "ShutdownGateway", 
             path: "/", 
@@ -2859,7 +2859,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func shutdownGateway(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ShutdownGatewayOutput {
         let input = ShutdownGatewayInput(
             gatewayARN: gatewayARN
@@ -2870,7 +2870,7 @@ public struct StorageGateway: AWSService {
     /// Start a test that verifies that the specified gateway is configured for High Availability monitoring in your host environment. This request only initiates the test and that a successful response only indicates that the test was started. It doesn't indicate that the test passed. For the status of the test, invoke the DescribeAvailabilityMonitorTest API.  Starting this test will cause your gateway to go offline for a brief period.
     @Sendable
     @inlinable
-    public func startAvailabilityMonitorTest(_ input: StartAvailabilityMonitorTestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAvailabilityMonitorTestOutput {
+    public func startAvailabilityMonitorTest(_ input: StartAvailabilityMonitorTestInput, logger: Logger = .current) async throws -> StartAvailabilityMonitorTestOutput {
         try await self.client.execute(
             operation: "StartAvailabilityMonitorTest", 
             path: "/", 
@@ -2888,7 +2888,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func startAvailabilityMonitorTest(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAvailabilityMonitorTestOutput {
         let input = StartAvailabilityMonitorTestInput(
             gatewayARN: gatewayARN
@@ -2899,7 +2899,7 @@ public struct StorageGateway: AWSService {
     /// Starts generating a report of the file metadata currently cached by an S3 File Gateway for a specific file share. You can use this report to identify and resolve issues if you have files failing upload from your gateway to Amazon S3. The report is a CSV file containing a list of files which match the set of filter parameters you specify in the request.  The Files Failing Upload flag is reset every 24 hours and during gateway reboot. If this report captures the files after the reset, but before they become flagged again, they will not be reported as Files Failing Upload.  The following requirements must be met to successfully generate a cache report:   You must have s3:PutObject and s3:AbortMultipartUpload permissions for the Amazon S3 bucket where you want to store the cache report.   No other cache reports can currently be in-progress for the specified file share.   There must be fewer than 10 existing cache reports for the specified file share.   The gateway must be online and connected to Amazon Web Services.   The root disk must have at least 20GB of free space when report generation starts.   You must specify at least one value for InclusionFilters or ExclusionFilters in the request.
     @Sendable
     @inlinable
-    public func startCacheReport(_ input: StartCacheReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCacheReportOutput {
+    public func startCacheReport(_ input: StartCacheReportInput, logger: Logger = .current) async throws -> StartCacheReportOutput {
         try await self.client.execute(
             operation: "StartCacheReport", 
             path: "/", 
@@ -2933,7 +2933,7 @@ public struct StorageGateway: AWSService {
         role: String,
         tags: [Tag]? = nil,
         vpcEndpointDNSName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCacheReportOutput {
         let input = StartCacheReportInput(
             bucketRegion: bucketRegion, 
@@ -2952,7 +2952,7 @@ public struct StorageGateway: AWSService {
     /// Starts a gateway that you previously shut down (see ShutdownGateway). After the gateway starts, you can then make other API calls, your applications can read from or write to the gateway's storage volumes and you will be able to take snapshot backups.  When you make a request, you will get a 200 OK success response immediately. However, it might take some time for the gateway to be ready. You should call DescribeGatewayInformation and check the status before making any additional API calls. For more information, see ActivateGateway.  To specify which gateway to start, use the Amazon Resource Name (ARN) of the gateway in your request.
     @Sendable
     @inlinable
-    public func startGateway(_ input: StartGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartGatewayOutput {
+    public func startGateway(_ input: StartGatewayInput, logger: Logger = .current) async throws -> StartGatewayOutput {
         try await self.client.execute(
             operation: "StartGateway", 
             path: "/", 
@@ -2970,7 +2970,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func startGateway(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartGatewayOutput {
         let input = StartGatewayInput(
             gatewayARN: gatewayARN
@@ -2981,7 +2981,7 @@ public struct StorageGateway: AWSService {
     /// Updates the automatic tape creation policy of a gateway. Use this to update the policy with a new set of automatic tape creation rules. This is only supported for tape gateways. By default, there is no automatic tape creation policy.  A gateway can have only one automatic tape creation policy.
     @Sendable
     @inlinable
-    public func updateAutomaticTapeCreationPolicy(_ input: UpdateAutomaticTapeCreationPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutomaticTapeCreationPolicyOutput {
+    public func updateAutomaticTapeCreationPolicy(_ input: UpdateAutomaticTapeCreationPolicyInput, logger: Logger = .current) async throws -> UpdateAutomaticTapeCreationPolicyOutput {
         try await self.client.execute(
             operation: "UpdateAutomaticTapeCreationPolicy", 
             path: "/", 
@@ -3001,7 +3001,7 @@ public struct StorageGateway: AWSService {
     public func updateAutomaticTapeCreationPolicy(
         automaticTapeCreationRules: [AutomaticTapeCreationRule],
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutomaticTapeCreationPolicyOutput {
         let input = UpdateAutomaticTapeCreationPolicyInput(
             automaticTapeCreationRules: automaticTapeCreationRules, 
@@ -3013,7 +3013,7 @@ public struct StorageGateway: AWSService {
     /// Updates the bandwidth rate limits of a gateway. You can update both the upload and download bandwidth rate limit or specify only one of the two. If you don't set a bandwidth rate limit, the existing rate limit remains. This operation is supported only for the stored volume, cached volume, and tape gateway types. To update bandwidth rate limits for S3 file gateways, use UpdateBandwidthRateLimitSchedule. By default, a gateway's bandwidth rate limits are not set. If you don't set any limit, the gateway does not have any limitations on its bandwidth usage and could potentially use the maximum available bandwidth. To specify which gateway to update, use the Amazon Resource Name (ARN) of the gateway in your request.
     @Sendable
     @inlinable
-    public func updateBandwidthRateLimit(_ input: UpdateBandwidthRateLimitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBandwidthRateLimitOutput {
+    public func updateBandwidthRateLimit(_ input: UpdateBandwidthRateLimitInput, logger: Logger = .current) async throws -> UpdateBandwidthRateLimitOutput {
         try await self.client.execute(
             operation: "UpdateBandwidthRateLimit", 
             path: "/", 
@@ -3035,7 +3035,7 @@ public struct StorageGateway: AWSService {
         averageDownloadRateLimitInBitsPerSec: Int64? = nil,
         averageUploadRateLimitInBitsPerSec: Int64? = nil,
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBandwidthRateLimitOutput {
         let input = UpdateBandwidthRateLimitInput(
             averageDownloadRateLimitInBitsPerSec: averageDownloadRateLimitInBitsPerSec, 
@@ -3048,7 +3048,7 @@ public struct StorageGateway: AWSService {
     ///  Updates the bandwidth rate limit schedule for a specified gateway. By default, gateways do not have bandwidth rate limit schedules, which means no bandwidth rate limiting is in effect. Use this to initiate or update a gateway's bandwidth rate limit schedule. This operation is supported for volume, tape, and S3 file gateways. S3 file gateways support bandwidth rate limits for upload only. FSx file gateways do not support bandwidth rate limits.
     @Sendable
     @inlinable
-    public func updateBandwidthRateLimitSchedule(_ input: UpdateBandwidthRateLimitScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBandwidthRateLimitScheduleOutput {
+    public func updateBandwidthRateLimitSchedule(_ input: UpdateBandwidthRateLimitScheduleInput, logger: Logger = .current) async throws -> UpdateBandwidthRateLimitScheduleOutput {
         try await self.client.execute(
             operation: "UpdateBandwidthRateLimitSchedule", 
             path: "/", 
@@ -3068,7 +3068,7 @@ public struct StorageGateway: AWSService {
     public func updateBandwidthRateLimitSchedule(
         bandwidthRateLimitIntervals: [BandwidthRateLimitInterval],
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBandwidthRateLimitScheduleOutput {
         let input = UpdateBandwidthRateLimitScheduleInput(
             bandwidthRateLimitIntervals: bandwidthRateLimitIntervals, 
@@ -3080,7 +3080,7 @@ public struct StorageGateway: AWSService {
     /// Updates the Challenge-Handshake Authentication Protocol (CHAP) credentials for a specified iSCSI target. By default, a gateway does not have CHAP enabled; however, for added security, you might use it. This operation is supported in the volume and tape gateway types.  When you update CHAP credentials, all existing connections on the target are closed and initiators must reconnect with the new credentials.
     @Sendable
     @inlinable
-    public func updateChapCredentials(_ input: UpdateChapCredentialsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChapCredentialsOutput {
+    public func updateChapCredentials(_ input: UpdateChapCredentialsInput, logger: Logger = .current) async throws -> UpdateChapCredentialsOutput {
         try await self.client.execute(
             operation: "UpdateChapCredentials", 
             path: "/", 
@@ -3104,7 +3104,7 @@ public struct StorageGateway: AWSService {
         secretToAuthenticateInitiator: String,
         secretToAuthenticateTarget: String? = nil,
         targetARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChapCredentialsOutput {
         let input = UpdateChapCredentialsInput(
             initiatorName: initiatorName, 
@@ -3118,7 +3118,7 @@ public struct StorageGateway: AWSService {
     /// Updates a file system association. This operation is only supported in the FSx File Gateways.
     @Sendable
     @inlinable
-    public func updateFileSystemAssociation(_ input: UpdateFileSystemAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFileSystemAssociationOutput {
+    public func updateFileSystemAssociation(_ input: UpdateFileSystemAssociationInput, logger: Logger = .current) async throws -> UpdateFileSystemAssociationOutput {
         try await self.client.execute(
             operation: "UpdateFileSystemAssociation", 
             path: "/", 
@@ -3144,7 +3144,7 @@ public struct StorageGateway: AWSService {
         fileSystemAssociationARN: String,
         password: String? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFileSystemAssociationOutput {
         let input = UpdateFileSystemAssociationInput(
             auditDestinationARN: auditDestinationARN, 
@@ -3159,7 +3159,7 @@ public struct StorageGateway: AWSService {
     /// Updates a gateway's metadata, which includes the gateway's name, time zone, and metadata cache size. To specify which gateway to update, use the Amazon Resource Name (ARN) of the gateway in your request.  For gateways activated after September 2, 2015, the gateway's ARN contains the gateway ID rather than the gateway name. However, changing the name of the gateway has no effect on the gateway's ARN.
     @Sendable
     @inlinable
-    public func updateGatewayInformation(_ input: UpdateGatewayInformationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayInformationOutput {
+    public func updateGatewayInformation(_ input: UpdateGatewayInformationInput, logger: Logger = .current) async throws -> UpdateGatewayInformationOutput {
         try await self.client.execute(
             operation: "UpdateGatewayInformation", 
             path: "/", 
@@ -3185,7 +3185,7 @@ public struct StorageGateway: AWSService {
         gatewayCapacity: GatewayCapacity? = nil,
         gatewayName: String? = nil,
         gatewayTimezone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayInformationOutput {
         let input = UpdateGatewayInformationInput(
             cloudWatchLogGroupARN: cloudWatchLogGroupARN, 
@@ -3200,7 +3200,7 @@ public struct StorageGateway: AWSService {
     /// Updates the gateway virtual machine (VM) software. The request immediately triggers the software update.  When you make this request, you get a 200 OK success response immediately. However, it might take some time for the update to complete. You can call DescribeGatewayInformation to verify the gateway is in the STATE_RUNNING state.   A software update forces a system restart of your gateway. You can minimize the chance of any disruption to your applications by increasing your iSCSI Initiators' timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and Linux, see Customizing your Windows iSCSI settings and Customizing your Linux iSCSI settings, respectively.
     @Sendable
     @inlinable
-    public func updateGatewaySoftwareNow(_ input: UpdateGatewaySoftwareNowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewaySoftwareNowOutput {
+    public func updateGatewaySoftwareNow(_ input: UpdateGatewaySoftwareNowInput, logger: Logger = .current) async throws -> UpdateGatewaySoftwareNowOutput {
         try await self.client.execute(
             operation: "UpdateGatewaySoftwareNow", 
             path: "/", 
@@ -3218,7 +3218,7 @@ public struct StorageGateway: AWSService {
     @inlinable
     public func updateGatewaySoftwareNow(
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewaySoftwareNowOutput {
         let input = UpdateGatewaySoftwareNowInput(
             gatewayARN: gatewayARN
@@ -3229,7 +3229,7 @@ public struct StorageGateway: AWSService {
     /// Updates a gateway's maintenance window schedule, with settings for monthly or weekly cadence, specific day and time to begin maintenance, and which types of updates to apply. Time configuration uses the gateway's time zone. You can pass values for a complete maintenance schedule, or update policy, or both. Previous values will persist for whichever setting you choose not to modify. If an incomplete or invalid maintenance schedule is passed, the entire request will be rejected with an error and no changes will occur. A complete maintenance schedule must include values for both MinuteOfHour and HourOfDay, and either DayOfMonth or DayOfWeek.  We recommend keeping maintenance updates turned on, except in specific use cases where the brief disruptions caused by updating the gateway could critically impact your deployment.
     @Sendable
     @inlinable
-    public func updateMaintenanceStartTime(_ input: UpdateMaintenanceStartTimeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMaintenanceStartTimeOutput {
+    public func updateMaintenanceStartTime(_ input: UpdateMaintenanceStartTimeInput, logger: Logger = .current) async throws -> UpdateMaintenanceStartTimeOutput {
         try await self.client.execute(
             operation: "UpdateMaintenanceStartTime", 
             path: "/", 
@@ -3257,7 +3257,7 @@ public struct StorageGateway: AWSService {
         hourOfDay: Int? = nil,
         minuteOfHour: Int? = nil,
         softwareUpdatePreferences: SoftwareUpdatePreferences? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMaintenanceStartTimeOutput {
         let input = UpdateMaintenanceStartTimeInput(
             dayOfMonth: dayOfMonth, 
@@ -3273,7 +3273,7 @@ public struct StorageGateway: AWSService {
     /// Updates a Network File System (NFS) file share. This operation is only supported in S3 File Gateways.  To leave a file share field unchanged, set the corresponding input field to null.  Updates the following file share settings:   Default storage class for your S3 bucket   Metadata defaults for your S3 bucket   Allowed NFS clients for your file share   Squash settings   Write status of your file share
     @Sendable
     @inlinable
-    public func updateNFSFileShare(_ input: UpdateNFSFileShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNFSFileShareOutput {
+    public func updateNFSFileShare(_ input: UpdateNFSFileShareInput, logger: Logger = .current) async throws -> UpdateNFSFileShareOutput {
         try await self.client.execute(
             operation: "UpdateNFSFileShare", 
             path: "/", 
@@ -3319,7 +3319,7 @@ public struct StorageGateway: AWSService {
         readOnly: Bool? = nil,
         requesterPays: Bool? = nil,
         squash: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNFSFileShareOutput {
         let input = UpdateNFSFileShareInput(
             auditDestinationARN: auditDestinationARN, 
@@ -3344,7 +3344,7 @@ public struct StorageGateway: AWSService {
     /// Updates a Server Message Block (SMB) file share. This operation is only supported for S3 File Gateways.  To leave a file share field unchanged, set the corresponding input field to null.   File gateways require Security Token Service (Amazon Web Services STS) to be activated to enable you to create a file share. Make sure that Amazon Web Services STS is activated in the Amazon Web Services Region you are creating your file gateway in. If Amazon Web Services STS is not activated in this Amazon Web Services Region, activate it. For information about how to activate Amazon Web Services STS, see Activating and deactivating Amazon Web Services STS in an Amazon Web Services Region in the Identity and Access Management User Guide. File gateways don't support creating hard or symbolic links on a file share.
     @Sendable
     @inlinable
-    public func updateSMBFileShare(_ input: UpdateSMBFileShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSMBFileShareOutput {
+    public func updateSMBFileShare(_ input: UpdateSMBFileShareInput, logger: Logger = .current) async throws -> UpdateSMBFileShareOutput {
         try await self.client.execute(
             operation: "UpdateSMBFileShare", 
             path: "/", 
@@ -3398,7 +3398,7 @@ public struct StorageGateway: AWSService {
         requesterPays: Bool? = nil,
         smbaclEnabled: Bool? = nil,
         validUserList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSMBFileShareOutput {
         let input = UpdateSMBFileShareInput(
             accessBasedEnumeration: accessBasedEnumeration, 
@@ -3427,7 +3427,7 @@ public struct StorageGateway: AWSService {
     /// Controls whether the shares on an S3 File Gateway are visible in a net view or browse list. The operation is only supported for S3 File Gateways.
     @Sendable
     @inlinable
-    public func updateSMBFileShareVisibility(_ input: UpdateSMBFileShareVisibilityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSMBFileShareVisibilityOutput {
+    public func updateSMBFileShareVisibility(_ input: UpdateSMBFileShareVisibilityInput, logger: Logger = .current) async throws -> UpdateSMBFileShareVisibilityOutput {
         try await self.client.execute(
             operation: "UpdateSMBFileShareVisibility", 
             path: "/", 
@@ -3447,7 +3447,7 @@ public struct StorageGateway: AWSService {
     public func updateSMBFileShareVisibility(
         fileSharesVisible: Bool,
         gatewayARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSMBFileShareVisibilityOutput {
         let input = UpdateSMBFileShareVisibilityInput(
             fileSharesVisible: fileSharesVisible, 
@@ -3459,7 +3459,7 @@ public struct StorageGateway: AWSService {
     /// Updates the list of Active Directory users and groups that have special permissions for SMB file shares on the gateway.
     @Sendable
     @inlinable
-    public func updateSMBLocalGroups(_ input: UpdateSMBLocalGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSMBLocalGroupsOutput {
+    public func updateSMBLocalGroups(_ input: UpdateSMBLocalGroupsInput, logger: Logger = .current) async throws -> UpdateSMBLocalGroupsOutput {
         try await self.client.execute(
             operation: "UpdateSMBLocalGroups", 
             path: "/", 
@@ -3479,7 +3479,7 @@ public struct StorageGateway: AWSService {
     public func updateSMBLocalGroups(
         gatewayARN: String,
         smbLocalGroups: SMBLocalGroups,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSMBLocalGroupsOutput {
         let input = UpdateSMBLocalGroupsInput(
             gatewayARN: gatewayARN, 
@@ -3491,7 +3491,7 @@ public struct StorageGateway: AWSService {
     /// Updates the SMB security strategy level for an Amazon S3 file gateway. This action is only supported for Amazon S3 file gateways.  For information about configuring this setting using the Amazon Web Services console, see Setting a security level for your gateway in the Amazon S3 File Gateway User Guide. A higher security strategy level can affect performance of the gateway.
     @Sendable
     @inlinable
-    public func updateSMBSecurityStrategy(_ input: UpdateSMBSecurityStrategyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSMBSecurityStrategyOutput {
+    public func updateSMBSecurityStrategy(_ input: UpdateSMBSecurityStrategyInput, logger: Logger = .current) async throws -> UpdateSMBSecurityStrategyOutput {
         try await self.client.execute(
             operation: "UpdateSMBSecurityStrategy", 
             path: "/", 
@@ -3511,7 +3511,7 @@ public struct StorageGateway: AWSService {
     public func updateSMBSecurityStrategy(
         gatewayARN: String,
         smbSecurityStrategy: SMBSecurityStrategy,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSMBSecurityStrategyOutput {
         let input = UpdateSMBSecurityStrategyInput(
             gatewayARN: gatewayARN, 
@@ -3523,7 +3523,7 @@ public struct StorageGateway: AWSService {
     /// Updates a snapshot schedule configured for a gateway volume. This operation is only supported in the cached volume and stored volume gateway types. The default snapshot schedule for volume is once every 24 hours, starting at the creation time of the volume. You can use this API to change the snapshot schedule configured for the volume. In the request you must identify the gateway volume whose snapshot schedule you want to update, and the schedule information, including when you want the snapshot to begin on a day and the frequency (in hours) of snapshots.
     @Sendable
     @inlinable
-    public func updateSnapshotSchedule(_ input: UpdateSnapshotScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSnapshotScheduleOutput {
+    public func updateSnapshotSchedule(_ input: UpdateSnapshotScheduleInput, logger: Logger = .current) async throws -> UpdateSnapshotScheduleOutput {
         try await self.client.execute(
             operation: "UpdateSnapshotSchedule", 
             path: "/", 
@@ -3549,7 +3549,7 @@ public struct StorageGateway: AWSService {
         startAt: Int,
         tags: [Tag]? = nil,
         volumeARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSnapshotScheduleOutput {
         let input = UpdateSnapshotScheduleInput(
             description: description, 
@@ -3564,7 +3564,7 @@ public struct StorageGateway: AWSService {
     /// Updates the type of medium changer in a tape gateway. When you activate a tape gateway, you select a medium changer type for the tape gateway. This operation enables you to select a different type of medium changer after a tape gateway is activated. This operation is only supported in the tape gateway type.
     @Sendable
     @inlinable
-    public func updateVTLDeviceType(_ input: UpdateVTLDeviceTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVTLDeviceTypeOutput {
+    public func updateVTLDeviceType(_ input: UpdateVTLDeviceTypeInput, logger: Logger = .current) async throws -> UpdateVTLDeviceTypeOutput {
         try await self.client.execute(
             operation: "UpdateVTLDeviceType", 
             path: "/", 
@@ -3584,7 +3584,7 @@ public struct StorageGateway: AWSService {
     public func updateVTLDeviceType(
         deviceType: String,
         vtlDeviceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVTLDeviceTypeOutput {
         let input = UpdateVTLDeviceTypeInput(
             deviceType: deviceType, 
@@ -3615,7 +3615,7 @@ extension StorageGateway {
     @inlinable
     public func describeTapeArchivesPaginator(
         _ input: DescribeTapeArchivesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTapeArchivesInput, DescribeTapeArchivesOutput> {
         return .init(
             input: input,
@@ -3635,7 +3635,7 @@ extension StorageGateway {
     public func describeTapeArchivesPaginator(
         limit: Int? = nil,
         tapeARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTapeArchivesInput, DescribeTapeArchivesOutput> {
         let input = DescribeTapeArchivesInput(
             limit: limit, 
@@ -3652,7 +3652,7 @@ extension StorageGateway {
     @inlinable
     public func describeTapeRecoveryPointsPaginator(
         _ input: DescribeTapeRecoveryPointsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTapeRecoveryPointsInput, DescribeTapeRecoveryPointsOutput> {
         return .init(
             input: input,
@@ -3672,7 +3672,7 @@ extension StorageGateway {
     public func describeTapeRecoveryPointsPaginator(
         gatewayARN: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTapeRecoveryPointsInput, DescribeTapeRecoveryPointsOutput> {
         let input = DescribeTapeRecoveryPointsInput(
             gatewayARN: gatewayARN, 
@@ -3689,7 +3689,7 @@ extension StorageGateway {
     @inlinable
     public func describeTapesPaginator(
         _ input: DescribeTapesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTapesInput, DescribeTapesOutput> {
         return .init(
             input: input,
@@ -3711,7 +3711,7 @@ extension StorageGateway {
         gatewayARN: String,
         limit: Int? = nil,
         tapeARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTapesInput, DescribeTapesOutput> {
         let input = DescribeTapesInput(
             gatewayARN: gatewayARN, 
@@ -3729,7 +3729,7 @@ extension StorageGateway {
     @inlinable
     public func describeVTLDevicesPaginator(
         _ input: DescribeVTLDevicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeVTLDevicesInput, DescribeVTLDevicesOutput> {
         return .init(
             input: input,
@@ -3751,7 +3751,7 @@ extension StorageGateway {
         gatewayARN: String,
         limit: Int? = nil,
         vtlDeviceARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeVTLDevicesInput, DescribeVTLDevicesOutput> {
         let input = DescribeVTLDevicesInput(
             gatewayARN: gatewayARN, 
@@ -3769,7 +3769,7 @@ extension StorageGateway {
     @inlinable
     public func listCacheReportsPaginator(
         _ input: ListCacheReportsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCacheReportsInput, ListCacheReportsOutput> {
         return .init(
             input: input,
@@ -3785,7 +3785,7 @@ extension StorageGateway {
     ///   - logger: Logger used for logging
     @inlinable
     public func listCacheReportsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCacheReportsInput, ListCacheReportsOutput> {
         let input = ListCacheReportsInput(
         )
@@ -3800,7 +3800,7 @@ extension StorageGateway {
     @inlinable
     public func listFileSharesPaginator(
         _ input: ListFileSharesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFileSharesInput, ListFileSharesOutput> {
         return .init(
             input: input,
@@ -3820,7 +3820,7 @@ extension StorageGateway {
     public func listFileSharesPaginator(
         gatewayARN: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFileSharesInput, ListFileSharesOutput> {
         let input = ListFileSharesInput(
             gatewayARN: gatewayARN, 
@@ -3837,7 +3837,7 @@ extension StorageGateway {
     @inlinable
     public func listFileSystemAssociationsPaginator(
         _ input: ListFileSystemAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFileSystemAssociationsInput, ListFileSystemAssociationsOutput> {
         return .init(
             input: input,
@@ -3857,7 +3857,7 @@ extension StorageGateway {
     public func listFileSystemAssociationsPaginator(
         gatewayARN: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFileSystemAssociationsInput, ListFileSystemAssociationsOutput> {
         let input = ListFileSystemAssociationsInput(
             gatewayARN: gatewayARN, 
@@ -3874,7 +3874,7 @@ extension StorageGateway {
     @inlinable
     public func listGatewaysPaginator(
         _ input: ListGatewaysInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewaysInput, ListGatewaysOutput> {
         return .init(
             input: input,
@@ -3892,7 +3892,7 @@ extension StorageGateway {
     @inlinable
     public func listGatewaysPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewaysInput, ListGatewaysOutput> {
         let input = ListGatewaysInput(
             limit: limit
@@ -3908,7 +3908,7 @@ extension StorageGateway {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         return .init(
             input: input,
@@ -3928,7 +3928,7 @@ extension StorageGateway {
     public func listTagsForResourcePaginator(
         limit: Int? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         let input = ListTagsForResourceInput(
             limit: limit, 
@@ -3945,7 +3945,7 @@ extension StorageGateway {
     @inlinable
     public func listTapePoolsPaginator(
         _ input: ListTapePoolsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTapePoolsInput, ListTapePoolsOutput> {
         return .init(
             input: input,
@@ -3965,7 +3965,7 @@ extension StorageGateway {
     public func listTapePoolsPaginator(
         limit: Int? = nil,
         poolARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTapePoolsInput, ListTapePoolsOutput> {
         let input = ListTapePoolsInput(
             limit: limit, 
@@ -3982,7 +3982,7 @@ extension StorageGateway {
     @inlinable
     public func listTapesPaginator(
         _ input: ListTapesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTapesInput, ListTapesOutput> {
         return .init(
             input: input,
@@ -4002,7 +4002,7 @@ extension StorageGateway {
     public func listTapesPaginator(
         limit: Int? = nil,
         tapeARNs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTapesInput, ListTapesOutput> {
         let input = ListTapesInput(
             limit: limit, 
@@ -4019,7 +4019,7 @@ extension StorageGateway {
     @inlinable
     public func listVolumesPaginator(
         _ input: ListVolumesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVolumesInput, ListVolumesOutput> {
         return .init(
             input: input,
@@ -4039,7 +4039,7 @@ extension StorageGateway {
     public func listVolumesPaginator(
         gatewayARN: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVolumesInput, ListVolumesOutput> {
         let input = ListVolumesInput(
             gatewayARN: gatewayARN, 

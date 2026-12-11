@@ -144,7 +144,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs).
     @Sendable
     @inlinable
-    public func batchGetCollaborationAnalysisTemplate(_ input: BatchGetCollaborationAnalysisTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCollaborationAnalysisTemplateOutput {
+    public func batchGetCollaborationAnalysisTemplate(_ input: BatchGetCollaborationAnalysisTemplateInput, logger: Logger = .current) async throws -> BatchGetCollaborationAnalysisTemplateOutput {
         try await self.client.execute(
             operation: "BatchGetCollaborationAnalysisTemplate", 
             path: "/collaborations/{collaborationIdentifier}/batch-analysistemplates", 
@@ -164,7 +164,7 @@ public struct CleanRooms: AWSService {
     public func batchGetCollaborationAnalysisTemplate(
         analysisTemplateArns: [String],
         collaborationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCollaborationAnalysisTemplateOutput {
         let input = BatchGetCollaborationAnalysisTemplateInput(
             analysisTemplateArns: analysisTemplateArns, 
@@ -176,7 +176,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves multiple schemas by their identifiers.
     @Sendable
     @inlinable
-    public func batchGetSchema(_ input: BatchGetSchemaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetSchemaOutput {
+    public func batchGetSchema(_ input: BatchGetSchemaInput, logger: Logger = .current) async throws -> BatchGetSchemaOutput {
         try await self.client.execute(
             operation: "BatchGetSchema", 
             path: "/collaborations/{collaborationIdentifier}/batch-schema", 
@@ -196,7 +196,7 @@ public struct CleanRooms: AWSService {
     public func batchGetSchema(
         collaborationIdentifier: String,
         names: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetSchemaOutput {
         let input = BatchGetSchemaInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -208,7 +208,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves multiple analysis rule schemas.
     @Sendable
     @inlinable
-    public func batchGetSchemaAnalysisRule(_ input: BatchGetSchemaAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetSchemaAnalysisRuleOutput {
+    public func batchGetSchemaAnalysisRule(_ input: BatchGetSchemaAnalysisRuleInput, logger: Logger = .current) async throws -> BatchGetSchemaAnalysisRuleOutput {
         try await self.client.execute(
             operation: "BatchGetSchemaAnalysisRule", 
             path: "/collaborations/{collaborationIdentifier}/batch-schema-analysis-rule", 
@@ -228,7 +228,7 @@ public struct CleanRooms: AWSService {
     public func batchGetSchemaAnalysisRule(
         collaborationIdentifier: String,
         schemaAnalysisRuleRequests: [SchemaAnalysisRuleRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetSchemaAnalysisRuleOutput {
         let input = BatchGetSchemaAnalysisRuleInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -240,7 +240,7 @@ public struct CleanRooms: AWSService {
     /// Creates a new analysis template.
     @Sendable
     @inlinable
-    public func createAnalysisTemplate(_ input: CreateAnalysisTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnalysisTemplateOutput {
+    public func createAnalysisTemplate(_ input: CreateAnalysisTemplateInput, logger: Logger = .current) async throws -> CreateAnalysisTemplateOutput {
         try await self.client.execute(
             operation: "CreateAnalysisTemplate", 
             path: "/memberships/{membershipIdentifier}/analysistemplates", 
@@ -276,7 +276,7 @@ public struct CleanRooms: AWSService {
         source: AnalysisSource,
         syntheticDataParameters: SyntheticDataParameters? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnalysisTemplateOutput {
         let input = CreateAnalysisTemplateInput(
             analysisParameters: analysisParameters, 
@@ -296,7 +296,7 @@ public struct CleanRooms: AWSService {
     /// Creates a new collaboration.
     @Sendable
     @inlinable
-    public func createCollaboration(_ input: CreateCollaborationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCollaborationOutput {
+    public func createCollaboration(_ input: CreateCollaborationInput, logger: Logger = .current) async throws -> CreateCollaborationOutput {
         try await self.client.execute(
             operation: "CreateCollaboration", 
             path: "/collaborations", 
@@ -342,7 +342,7 @@ public struct CleanRooms: AWSService {
         name: String,
         queryLogStatus: CollaborationQueryLogStatus,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCollaborationOutput {
         let input = CreateCollaborationInput(
             allowedResultRegions: allowedResultRegions, 
@@ -367,7 +367,7 @@ public struct CleanRooms: AWSService {
     /// Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach.
     @Sendable
     @inlinable
-    public func createCollaborationChangeRequest(_ input: CreateCollaborationChangeRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCollaborationChangeRequestOutput {
+    public func createCollaborationChangeRequest(_ input: CreateCollaborationChangeRequestInput, logger: Logger = .current) async throws -> CreateCollaborationChangeRequestOutput {
         try await self.client.execute(
             operation: "CreateCollaborationChangeRequest", 
             path: "/collaborations/{collaborationIdentifier}/changeRequests", 
@@ -387,7 +387,7 @@ public struct CleanRooms: AWSService {
     public func createCollaborationChangeRequest(
         changes: [ChangeInput],
         collaborationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCollaborationChangeRequestOutput {
         let input = CreateCollaborationChangeRequestInput(
             changes: changes, 
@@ -399,7 +399,7 @@ public struct CleanRooms: AWSService {
     /// Provides the details necessary to create a configured audience model association.
     @Sendable
     @inlinable
-    public func createConfiguredAudienceModelAssociation(_ input: CreateConfiguredAudienceModelAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfiguredAudienceModelAssociationOutput {
+    public func createConfiguredAudienceModelAssociation(_ input: CreateConfiguredAudienceModelAssociationInput, logger: Logger = .current) async throws -> CreateConfiguredAudienceModelAssociationOutput {
         try await self.client.execute(
             operation: "CreateConfiguredAudienceModelAssociation", 
             path: "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations", 
@@ -427,7 +427,7 @@ public struct CleanRooms: AWSService {
         manageResourcePolicies: Bool,
         membershipIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfiguredAudienceModelAssociationOutput {
         let input = CreateConfiguredAudienceModelAssociationInput(
             configuredAudienceModelArn: configuredAudienceModelArn, 
@@ -443,7 +443,7 @@ public struct CleanRooms: AWSService {
     /// Creates a new configured table resource.
     @Sendable
     @inlinable
-    public func createConfiguredTable(_ input: CreateConfiguredTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfiguredTableOutput {
+    public func createConfiguredTable(_ input: CreateConfiguredTableInput, logger: Logger = .current) async throws -> CreateConfiguredTableOutput {
         try await self.client.execute(
             operation: "CreateConfiguredTable", 
             path: "/configuredTables", 
@@ -473,7 +473,7 @@ public struct CleanRooms: AWSService {
         selectedAnalysisMethods: [SelectedAnalysisMethod]? = nil,
         tableReference: TableReference,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfiguredTableOutput {
         let input = CreateConfiguredTableInput(
             allowedColumns: allowedColumns, 
@@ -490,7 +490,7 @@ public struct CleanRooms: AWSService {
     /// Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table.
     @Sendable
     @inlinable
-    public func createConfiguredTableAnalysisRule(_ input: CreateConfiguredTableAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfiguredTableAnalysisRuleOutput {
+    public func createConfiguredTableAnalysisRule(_ input: CreateConfiguredTableAnalysisRuleInput, logger: Logger = .current) async throws -> CreateConfiguredTableAnalysisRuleOutput {
         try await self.client.execute(
             operation: "CreateConfiguredTableAnalysisRule", 
             path: "/configuredTables/{configuredTableIdentifier}/analysisRule", 
@@ -512,7 +512,7 @@ public struct CleanRooms: AWSService {
         analysisRulePolicy: ConfiguredTableAnalysisRulePolicy,
         analysisRuleType: ConfiguredTableAnalysisRuleType,
         configuredTableIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfiguredTableAnalysisRuleOutput {
         let input = CreateConfiguredTableAnalysisRuleInput(
             analysisRulePolicy: analysisRulePolicy, 
@@ -525,7 +525,7 @@ public struct CleanRooms: AWSService {
     /// Creates a configured table association. A configured table association links a configured table with a collaboration.
     @Sendable
     @inlinable
-    public func createConfiguredTableAssociation(_ input: CreateConfiguredTableAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfiguredTableAssociationOutput {
+    public func createConfiguredTableAssociation(_ input: CreateConfiguredTableAssociationInput, logger: Logger = .current) async throws -> CreateConfiguredTableAssociationOutput {
         try await self.client.execute(
             operation: "CreateConfiguredTableAssociation", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations", 
@@ -553,7 +553,7 @@ public struct CleanRooms: AWSService {
         name: String,
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfiguredTableAssociationOutput {
         let input = CreateConfiguredTableAssociationInput(
             configuredTableIdentifier: configuredTableIdentifier, 
@@ -569,7 +569,7 @@ public struct CleanRooms: AWSService {
     ///  Creates a new analysis rule for an associated configured table.
     @Sendable
     @inlinable
-    public func createConfiguredTableAssociationAnalysisRule(_ input: CreateConfiguredTableAssociationAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfiguredTableAssociationAnalysisRuleOutput {
+    public func createConfiguredTableAssociationAnalysisRule(_ input: CreateConfiguredTableAssociationAnalysisRuleInput, logger: Logger = .current) async throws -> CreateConfiguredTableAssociationAnalysisRuleOutput {
         try await self.client.execute(
             operation: "CreateConfiguredTableAssociationAnalysisRule", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule", 
@@ -593,7 +593,7 @@ public struct CleanRooms: AWSService {
         analysisRuleType: ConfiguredTableAssociationAnalysisRuleType,
         configuredTableAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfiguredTableAssociationAnalysisRuleOutput {
         let input = CreateConfiguredTableAssociationAnalysisRuleInput(
             analysisRulePolicy: analysisRulePolicy, 
@@ -607,7 +607,7 @@ public struct CleanRooms: AWSService {
     /// Creates an ID mapping table.
     @Sendable
     @inlinable
-    public func createIdMappingTable(_ input: CreateIdMappingTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdMappingTableOutput {
+    public func createIdMappingTable(_ input: CreateIdMappingTableInput, logger: Logger = .current) async throws -> CreateIdMappingTableOutput {
         try await self.client.execute(
             operation: "CreateIdMappingTable", 
             path: "/memberships/{membershipIdentifier}/idmappingtables", 
@@ -635,7 +635,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdMappingTableOutput {
         let input = CreateIdMappingTableInput(
             description: description, 
@@ -651,7 +651,7 @@ public struct CleanRooms: AWSService {
     /// Creates an ID namespace association.
     @Sendable
     @inlinable
-    public func createIdNamespaceAssociation(_ input: CreateIdNamespaceAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdNamespaceAssociationOutput {
+    public func createIdNamespaceAssociation(_ input: CreateIdNamespaceAssociationInput, logger: Logger = .current) async throws -> CreateIdNamespaceAssociationOutput {
         try await self.client.execute(
             operation: "CreateIdNamespaceAssociation", 
             path: "/memberships/{membershipIdentifier}/idnamespaceassociations", 
@@ -679,7 +679,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdNamespaceAssociationOutput {
         let input = CreateIdNamespaceAssociationInput(
             description: description, 
@@ -695,7 +695,7 @@ public struct CleanRooms: AWSService {
     /// Creates an intermediate table in a membership. The intermediate table is owned by the member with the CAN_QUERY ability. To populate the table with results, use PopulateIntermediateTable.
     @Sendable
     @inlinable
-    public func createIntermediateTable(_ input: CreateIntermediateTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntermediateTableOutput {
+    public func createIntermediateTable(_ input: CreateIntermediateTableInput, logger: Logger = .current) async throws -> CreateIntermediateTableOutput {
         try await self.client.execute(
             operation: "CreateIntermediateTable", 
             path: "/memberships/{membershipIdentifier}/intermediateTables", 
@@ -725,7 +725,7 @@ public struct CleanRooms: AWSService {
         populationAnalysisConfiguration: PopulationAnalysisConfiguration,
         retentionInDays: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntermediateTableOutput {
         let input = CreateIntermediateTableInput(
             description: description, 
@@ -742,7 +742,7 @@ public struct CleanRooms: AWSService {
     /// Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation.
     @Sendable
     @inlinable
-    public func createIntermediateTableAnalysisRule(_ input: CreateIntermediateTableAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntermediateTableAnalysisRuleOutput {
+    public func createIntermediateTableAnalysisRule(_ input: CreateIntermediateTableAnalysisRuleInput, logger: Logger = .current) async throws -> CreateIntermediateTableAnalysisRuleOutput {
         try await self.client.execute(
             operation: "CreateIntermediateTableAnalysisRule", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule", 
@@ -766,7 +766,7 @@ public struct CleanRooms: AWSService {
         analysisRuleType: IntermediateTableAnalysisRuleType,
         intermediateTableIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntermediateTableAnalysisRuleOutput {
         let input = CreateIntermediateTableAnalysisRuleInput(
             analysisRulePolicy: analysisRulePolicy, 
@@ -780,7 +780,7 @@ public struct CleanRooms: AWSService {
     /// Creates a membership for a specific collaboration identifier and joins the collaboration.
     @Sendable
     @inlinable
-    public func createMembership(_ input: CreateMembershipInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMembershipOutput {
+    public func createMembership(_ input: CreateMembershipInput, logger: Logger = .current) async throws -> CreateMembershipOutput {
         try await self.client.execute(
             operation: "CreateMembership", 
             path: "/memberships", 
@@ -812,7 +812,7 @@ public struct CleanRooms: AWSService {
         paymentConfiguration: MembershipPaymentConfiguration? = nil,
         queryLogStatus: MembershipQueryLogStatus,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMembershipOutput {
         let input = CreateMembershipInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -830,7 +830,7 @@ public struct CleanRooms: AWSService {
     /// Creates a privacy budget template for a specified collaboration. Each collaboration can have only one privacy budget template. If you need to change the privacy budget template, use the UpdatePrivacyBudgetTemplate operation.
     @Sendable
     @inlinable
-    public func createPrivacyBudgetTemplate(_ input: CreatePrivacyBudgetTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePrivacyBudgetTemplateOutput {
+    public func createPrivacyBudgetTemplate(_ input: CreatePrivacyBudgetTemplateInput, logger: Logger = .current) async throws -> CreatePrivacyBudgetTemplateOutput {
         try await self.client.execute(
             operation: "CreatePrivacyBudgetTemplate", 
             path: "/memberships/{membershipIdentifier}/privacybudgettemplates", 
@@ -856,7 +856,7 @@ public struct CleanRooms: AWSService {
         parameters: PrivacyBudgetTemplateParametersInput,
         privacyBudgetType: PrivacyBudgetType,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePrivacyBudgetTemplateOutput {
         let input = CreatePrivacyBudgetTemplateInput(
             autoRefresh: autoRefresh, 
@@ -871,7 +871,7 @@ public struct CleanRooms: AWSService {
     /// Deletes an analysis template.
     @Sendable
     @inlinable
-    public func deleteAnalysisTemplate(_ input: DeleteAnalysisTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAnalysisTemplateOutput {
+    public func deleteAnalysisTemplate(_ input: DeleteAnalysisTemplateInput, logger: Logger = .current) async throws -> DeleteAnalysisTemplateOutput {
         try await self.client.execute(
             operation: "DeleteAnalysisTemplate", 
             path: "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}", 
@@ -891,7 +891,7 @@ public struct CleanRooms: AWSService {
     public func deleteAnalysisTemplate(
         analysisTemplateIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAnalysisTemplateOutput {
         let input = DeleteAnalysisTemplateInput(
             analysisTemplateIdentifier: analysisTemplateIdentifier, 
@@ -903,7 +903,7 @@ public struct CleanRooms: AWSService {
     /// Deletes a collaboration. It can only be called by the collaboration owner.
     @Sendable
     @inlinable
-    public func deleteCollaboration(_ input: DeleteCollaborationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCollaborationOutput {
+    public func deleteCollaboration(_ input: DeleteCollaborationInput, logger: Logger = .current) async throws -> DeleteCollaborationOutput {
         try await self.client.execute(
             operation: "DeleteCollaboration", 
             path: "/collaborations/{collaborationIdentifier}", 
@@ -921,7 +921,7 @@ public struct CleanRooms: AWSService {
     @inlinable
     public func deleteCollaboration(
         collaborationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCollaborationOutput {
         let input = DeleteCollaborationInput(
             collaborationIdentifier: collaborationIdentifier
@@ -932,7 +932,7 @@ public struct CleanRooms: AWSService {
     /// Provides the information necessary to delete a configured audience model association.
     @Sendable
     @inlinable
-    public func deleteConfiguredAudienceModelAssociation(_ input: DeleteConfiguredAudienceModelAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfiguredAudienceModelAssociationOutput {
+    public func deleteConfiguredAudienceModelAssociation(_ input: DeleteConfiguredAudienceModelAssociationInput, logger: Logger = .current) async throws -> DeleteConfiguredAudienceModelAssociationOutput {
         try await self.client.execute(
             operation: "DeleteConfiguredAudienceModelAssociation", 
             path: "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}", 
@@ -952,7 +952,7 @@ public struct CleanRooms: AWSService {
     public func deleteConfiguredAudienceModelAssociation(
         configuredAudienceModelAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfiguredAudienceModelAssociationOutput {
         let input = DeleteConfiguredAudienceModelAssociationInput(
             configuredAudienceModelAssociationIdentifier: configuredAudienceModelAssociationIdentifier, 
@@ -964,7 +964,7 @@ public struct CleanRooms: AWSService {
     /// Deletes a configured table.
     @Sendable
     @inlinable
-    public func deleteConfiguredTable(_ input: DeleteConfiguredTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfiguredTableOutput {
+    public func deleteConfiguredTable(_ input: DeleteConfiguredTableInput, logger: Logger = .current) async throws -> DeleteConfiguredTableOutput {
         try await self.client.execute(
             operation: "DeleteConfiguredTable", 
             path: "/configuredTables/{configuredTableIdentifier}", 
@@ -982,7 +982,7 @@ public struct CleanRooms: AWSService {
     @inlinable
     public func deleteConfiguredTable(
         configuredTableIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfiguredTableOutput {
         let input = DeleteConfiguredTableInput(
             configuredTableIdentifier: configuredTableIdentifier
@@ -993,7 +993,7 @@ public struct CleanRooms: AWSService {
     /// Deletes a configured table analysis rule.
     @Sendable
     @inlinable
-    public func deleteConfiguredTableAnalysisRule(_ input: DeleteConfiguredTableAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfiguredTableAnalysisRuleOutput {
+    public func deleteConfiguredTableAnalysisRule(_ input: DeleteConfiguredTableAnalysisRuleInput, logger: Logger = .current) async throws -> DeleteConfiguredTableAnalysisRuleOutput {
         try await self.client.execute(
             operation: "DeleteConfiguredTableAnalysisRule", 
             path: "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}", 
@@ -1013,7 +1013,7 @@ public struct CleanRooms: AWSService {
     public func deleteConfiguredTableAnalysisRule(
         analysisRuleType: ConfiguredTableAnalysisRuleType,
         configuredTableIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfiguredTableAnalysisRuleOutput {
         let input = DeleteConfiguredTableAnalysisRuleInput(
             analysisRuleType: analysisRuleType, 
@@ -1025,7 +1025,7 @@ public struct CleanRooms: AWSService {
     /// Deletes a configured table association.
     @Sendable
     @inlinable
-    public func deleteConfiguredTableAssociation(_ input: DeleteConfiguredTableAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfiguredTableAssociationOutput {
+    public func deleteConfiguredTableAssociation(_ input: DeleteConfiguredTableAssociationInput, logger: Logger = .current) async throws -> DeleteConfiguredTableAssociationOutput {
         try await self.client.execute(
             operation: "DeleteConfiguredTableAssociation", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}", 
@@ -1045,7 +1045,7 @@ public struct CleanRooms: AWSService {
     public func deleteConfiguredTableAssociation(
         configuredTableAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfiguredTableAssociationOutput {
         let input = DeleteConfiguredTableAssociationInput(
             configuredTableAssociationIdentifier: configuredTableAssociationIdentifier, 
@@ -1057,7 +1057,7 @@ public struct CleanRooms: AWSService {
     /// Deletes an analysis rule for a configured table association.
     @Sendable
     @inlinable
-    public func deleteConfiguredTableAssociationAnalysisRule(_ input: DeleteConfiguredTableAssociationAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfiguredTableAssociationAnalysisRuleOutput {
+    public func deleteConfiguredTableAssociationAnalysisRule(_ input: DeleteConfiguredTableAssociationAnalysisRuleInput, logger: Logger = .current) async throws -> DeleteConfiguredTableAssociationAnalysisRuleOutput {
         try await self.client.execute(
             operation: "DeleteConfiguredTableAssociationAnalysisRule", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}", 
@@ -1079,7 +1079,7 @@ public struct CleanRooms: AWSService {
         analysisRuleType: ConfiguredTableAssociationAnalysisRuleType,
         configuredTableAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfiguredTableAssociationAnalysisRuleOutput {
         let input = DeleteConfiguredTableAssociationAnalysisRuleInput(
             analysisRuleType: analysisRuleType, 
@@ -1092,7 +1092,7 @@ public struct CleanRooms: AWSService {
     /// Deletes an ID mapping table.
     @Sendable
     @inlinable
-    public func deleteIdMappingTable(_ input: DeleteIdMappingTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdMappingTableOutput {
+    public func deleteIdMappingTable(_ input: DeleteIdMappingTableInput, logger: Logger = .current) async throws -> DeleteIdMappingTableOutput {
         try await self.client.execute(
             operation: "DeleteIdMappingTable", 
             path: "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}", 
@@ -1112,7 +1112,7 @@ public struct CleanRooms: AWSService {
     public func deleteIdMappingTable(
         idMappingTableIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdMappingTableOutput {
         let input = DeleteIdMappingTableInput(
             idMappingTableIdentifier: idMappingTableIdentifier, 
@@ -1124,7 +1124,7 @@ public struct CleanRooms: AWSService {
     /// Deletes an ID namespace association.
     @Sendable
     @inlinable
-    public func deleteIdNamespaceAssociation(_ input: DeleteIdNamespaceAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdNamespaceAssociationOutput {
+    public func deleteIdNamespaceAssociation(_ input: DeleteIdNamespaceAssociationInput, logger: Logger = .current) async throws -> DeleteIdNamespaceAssociationOutput {
         try await self.client.execute(
             operation: "DeleteIdNamespaceAssociation", 
             path: "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}", 
@@ -1144,7 +1144,7 @@ public struct CleanRooms: AWSService {
     public func deleteIdNamespaceAssociation(
         idNamespaceAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdNamespaceAssociationOutput {
         let input = DeleteIdNamespaceAssociationInput(
             idNamespaceAssociationIdentifier: idNamespaceAssociationIdentifier, 
@@ -1156,7 +1156,7 @@ public struct CleanRooms: AWSService {
     /// Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation.
     @Sendable
     @inlinable
-    public func deleteIntermediateTable(_ input: DeleteIntermediateTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntermediateTableOutput {
+    public func deleteIntermediateTable(_ input: DeleteIntermediateTableInput, logger: Logger = .current) async throws -> DeleteIntermediateTableOutput {
         try await self.client.execute(
             operation: "DeleteIntermediateTable", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}", 
@@ -1176,7 +1176,7 @@ public struct CleanRooms: AWSService {
     public func deleteIntermediateTable(
         intermediateTableIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntermediateTableOutput {
         let input = DeleteIntermediateTableInput(
             intermediateTableIdentifier: intermediateTableIdentifier, 
@@ -1188,7 +1188,7 @@ public struct CleanRooms: AWSService {
     /// Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation.
     @Sendable
     @inlinable
-    public func deleteIntermediateTableAnalysisRule(_ input: DeleteIntermediateTableAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntermediateTableAnalysisRuleOutput {
+    public func deleteIntermediateTableAnalysisRule(_ input: DeleteIntermediateTableAnalysisRuleInput, logger: Logger = .current) async throws -> DeleteIntermediateTableAnalysisRuleOutput {
         try await self.client.execute(
             operation: "DeleteIntermediateTableAnalysisRule", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}", 
@@ -1210,7 +1210,7 @@ public struct CleanRooms: AWSService {
         analysisRuleType: IntermediateTableAnalysisRuleType,
         intermediateTableIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntermediateTableAnalysisRuleOutput {
         let input = DeleteIntermediateTableAnalysisRuleInput(
             analysisRuleType: analysisRuleType, 
@@ -1223,7 +1223,7 @@ public struct CleanRooms: AWSService {
     /// Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration.
     @Sendable
     @inlinable
-    public func deleteMember(_ input: DeleteMemberInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMemberOutput {
+    public func deleteMember(_ input: DeleteMemberInput, logger: Logger = .current) async throws -> DeleteMemberOutput {
         try await self.client.execute(
             operation: "DeleteMember", 
             path: "/collaborations/{collaborationIdentifier}/member/{accountId}", 
@@ -1243,7 +1243,7 @@ public struct CleanRooms: AWSService {
     public func deleteMember(
         accountId: String,
         collaborationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMemberOutput {
         let input = DeleteMemberInput(
             accountId: accountId, 
@@ -1255,7 +1255,7 @@ public struct CleanRooms: AWSService {
     /// Deletes a specified membership. All resources under a membership must be deleted.
     @Sendable
     @inlinable
-    public func deleteMembership(_ input: DeleteMembershipInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMembershipOutput {
+    public func deleteMembership(_ input: DeleteMembershipInput, logger: Logger = .current) async throws -> DeleteMembershipOutput {
         try await self.client.execute(
             operation: "DeleteMembership", 
             path: "/memberships/{membershipIdentifier}", 
@@ -1273,7 +1273,7 @@ public struct CleanRooms: AWSService {
     @inlinable
     public func deleteMembership(
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMembershipOutput {
         let input = DeleteMembershipInput(
             membershipIdentifier: membershipIdentifier
@@ -1284,7 +1284,7 @@ public struct CleanRooms: AWSService {
     /// Deletes a privacy budget template for a specified collaboration.
     @Sendable
     @inlinable
-    public func deletePrivacyBudgetTemplate(_ input: DeletePrivacyBudgetTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePrivacyBudgetTemplateOutput {
+    public func deletePrivacyBudgetTemplate(_ input: DeletePrivacyBudgetTemplateInput, logger: Logger = .current) async throws -> DeletePrivacyBudgetTemplateOutput {
         try await self.client.execute(
             operation: "DeletePrivacyBudgetTemplate", 
             path: "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}", 
@@ -1304,7 +1304,7 @@ public struct CleanRooms: AWSService {
     public func deletePrivacyBudgetTemplate(
         membershipIdentifier: String,
         privacyBudgetTemplateIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePrivacyBudgetTemplateOutput {
         let input = DeletePrivacyBudgetTemplateInput(
             membershipIdentifier: membershipIdentifier, 
@@ -1316,7 +1316,7 @@ public struct CleanRooms: AWSService {
     /// Marks an intermediate table as invalid when it references the caller's base table. The data provider (base table owner) calls this operation, not the intermediate table owner. By default, the operation also marks all descendant intermediate tables as invalid.
     @Sendable
     @inlinable
-    public func disallowIntermediateTable(_ input: DisallowIntermediateTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisallowIntermediateTableOutput {
+    public func disallowIntermediateTable(_ input: DisallowIntermediateTableInput, logger: Logger = .current) async throws -> DisallowIntermediateTableOutput {
         try await self.client.execute(
             operation: "DisallowIntermediateTable", 
             path: "/memberships/{membershipIdentifier}/disallowIntermediateTable", 
@@ -1338,7 +1338,7 @@ public struct CleanRooms: AWSService {
         includeDescendants: Bool? = nil,
         intermediateTableName: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisallowIntermediateTableOutput {
         let input = DisallowIntermediateTableInput(
             includeDescendants: includeDescendants, 
@@ -1351,7 +1351,7 @@ public struct CleanRooms: AWSService {
     /// Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure. Poll this operation until the status is SUCCESS or FAILED. An export can't be canceled after it starts.
     @Sendable
     @inlinable
-    public func getAnalysisLogExport(_ input: GetAnalysisLogExportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnalysisLogExportOutput {
+    public func getAnalysisLogExport(_ input: GetAnalysisLogExportInput, logger: Logger = .current) async throws -> GetAnalysisLogExportOutput {
         try await self.client.execute(
             operation: "GetAnalysisLogExport", 
             path: "/memberships/{membershipIdentifier}/analysislogexports/{analysisLogExportIdentifier}", 
@@ -1371,7 +1371,7 @@ public struct CleanRooms: AWSService {
     public func getAnalysisLogExport(
         analysisLogExportIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnalysisLogExportOutput {
         let input = GetAnalysisLogExportInput(
             analysisLogExportIdentifier: analysisLogExportIdentifier, 
@@ -1383,7 +1383,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves an analysis template.
     @Sendable
     @inlinable
-    public func getAnalysisTemplate(_ input: GetAnalysisTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnalysisTemplateOutput {
+    public func getAnalysisTemplate(_ input: GetAnalysisTemplateInput, logger: Logger = .current) async throws -> GetAnalysisTemplateOutput {
         try await self.client.execute(
             operation: "GetAnalysisTemplate", 
             path: "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}", 
@@ -1403,7 +1403,7 @@ public struct CleanRooms: AWSService {
     public func getAnalysisTemplate(
         analysisTemplateIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnalysisTemplateOutput {
         let input = GetAnalysisTemplateInput(
             analysisTemplateIdentifier: analysisTemplateIdentifier, 
@@ -1415,7 +1415,7 @@ public struct CleanRooms: AWSService {
     /// Returns metadata about a collaboration.
     @Sendable
     @inlinable
-    public func getCollaboration(_ input: GetCollaborationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationOutput {
+    public func getCollaboration(_ input: GetCollaborationInput, logger: Logger = .current) async throws -> GetCollaborationOutput {
         try await self.client.execute(
             operation: "GetCollaboration", 
             path: "/collaborations/{collaborationIdentifier}", 
@@ -1433,7 +1433,7 @@ public struct CleanRooms: AWSService {
     @inlinable
     public func getCollaboration(
         collaborationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationOutput {
         let input = GetCollaborationInput(
             collaborationIdentifier: collaborationIdentifier
@@ -1444,7 +1444,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves an analysis template within a collaboration.
     @Sendable
     @inlinable
-    public func getCollaborationAnalysisTemplate(_ input: GetCollaborationAnalysisTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationAnalysisTemplateOutput {
+    public func getCollaborationAnalysisTemplate(_ input: GetCollaborationAnalysisTemplateInput, logger: Logger = .current) async throws -> GetCollaborationAnalysisTemplateOutput {
         try await self.client.execute(
             operation: "GetCollaborationAnalysisTemplate", 
             path: "/collaborations/{collaborationIdentifier}/analysistemplates/{analysisTemplateArn}", 
@@ -1464,7 +1464,7 @@ public struct CleanRooms: AWSService {
     public func getCollaborationAnalysisTemplate(
         analysisTemplateArn: String,
         collaborationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationAnalysisTemplateOutput {
         let input = GetCollaborationAnalysisTemplateInput(
             analysisTemplateArn: analysisTemplateArn, 
@@ -1476,7 +1476,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves detailed information about a specific collaboration change request.
     @Sendable
     @inlinable
-    public func getCollaborationChangeRequest(_ input: GetCollaborationChangeRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationChangeRequestOutput {
+    public func getCollaborationChangeRequest(_ input: GetCollaborationChangeRequestInput, logger: Logger = .current) async throws -> GetCollaborationChangeRequestOutput {
         try await self.client.execute(
             operation: "GetCollaborationChangeRequest", 
             path: "/collaborations/{collaborationIdentifier}/changeRequests/{changeRequestIdentifier}", 
@@ -1496,7 +1496,7 @@ public struct CleanRooms: AWSService {
     public func getCollaborationChangeRequest(
         changeRequestIdentifier: String,
         collaborationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationChangeRequestOutput {
         let input = GetCollaborationChangeRequestInput(
             changeRequestIdentifier: changeRequestIdentifier, 
@@ -1508,7 +1508,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves a configured audience model association within a collaboration.
     @Sendable
     @inlinable
-    public func getCollaborationConfiguredAudienceModelAssociation(_ input: GetCollaborationConfiguredAudienceModelAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationConfiguredAudienceModelAssociationOutput {
+    public func getCollaborationConfiguredAudienceModelAssociation(_ input: GetCollaborationConfiguredAudienceModelAssociationInput, logger: Logger = .current) async throws -> GetCollaborationConfiguredAudienceModelAssociationOutput {
         try await self.client.execute(
             operation: "GetCollaborationConfiguredAudienceModelAssociation", 
             path: "/collaborations/{collaborationIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}", 
@@ -1528,7 +1528,7 @@ public struct CleanRooms: AWSService {
     public func getCollaborationConfiguredAudienceModelAssociation(
         collaborationIdentifier: String,
         configuredAudienceModelAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationConfiguredAudienceModelAssociationOutput {
         let input = GetCollaborationConfiguredAudienceModelAssociationInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -1540,7 +1540,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves an ID namespace association from a specific collaboration.
     @Sendable
     @inlinable
-    public func getCollaborationIdNamespaceAssociation(_ input: GetCollaborationIdNamespaceAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationIdNamespaceAssociationOutput {
+    public func getCollaborationIdNamespaceAssociation(_ input: GetCollaborationIdNamespaceAssociationInput, logger: Logger = .current) async throws -> GetCollaborationIdNamespaceAssociationOutput {
         try await self.client.execute(
             operation: "GetCollaborationIdNamespaceAssociation", 
             path: "/collaborations/{collaborationIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}", 
@@ -1560,7 +1560,7 @@ public struct CleanRooms: AWSService {
     public func getCollaborationIdNamespaceAssociation(
         collaborationIdentifier: String,
         idNamespaceAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationIdNamespaceAssociationOutput {
         let input = GetCollaborationIdNamespaceAssociationInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -1572,7 +1572,7 @@ public struct CleanRooms: AWSService {
     /// Returns details about a specified privacy budget template.
     @Sendable
     @inlinable
-    public func getCollaborationPrivacyBudgetTemplate(_ input: GetCollaborationPrivacyBudgetTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationPrivacyBudgetTemplateOutput {
+    public func getCollaborationPrivacyBudgetTemplate(_ input: GetCollaborationPrivacyBudgetTemplateInput, logger: Logger = .current) async throws -> GetCollaborationPrivacyBudgetTemplateOutput {
         try await self.client.execute(
             operation: "GetCollaborationPrivacyBudgetTemplate", 
             path: "/collaborations/{collaborationIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}", 
@@ -1592,7 +1592,7 @@ public struct CleanRooms: AWSService {
     public func getCollaborationPrivacyBudgetTemplate(
         collaborationIdentifier: String,
         privacyBudgetTemplateIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationPrivacyBudgetTemplateOutput {
         let input = GetCollaborationPrivacyBudgetTemplateInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -1604,7 +1604,7 @@ public struct CleanRooms: AWSService {
     /// Returns information about a configured audience model association.
     @Sendable
     @inlinable
-    public func getConfiguredAudienceModelAssociation(_ input: GetConfiguredAudienceModelAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredAudienceModelAssociationOutput {
+    public func getConfiguredAudienceModelAssociation(_ input: GetConfiguredAudienceModelAssociationInput, logger: Logger = .current) async throws -> GetConfiguredAudienceModelAssociationOutput {
         try await self.client.execute(
             operation: "GetConfiguredAudienceModelAssociation", 
             path: "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}", 
@@ -1624,7 +1624,7 @@ public struct CleanRooms: AWSService {
     public func getConfiguredAudienceModelAssociation(
         configuredAudienceModelAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredAudienceModelAssociationOutput {
         let input = GetConfiguredAudienceModelAssociationInput(
             configuredAudienceModelAssociationIdentifier: configuredAudienceModelAssociationIdentifier, 
@@ -1636,7 +1636,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves a configured table.
     @Sendable
     @inlinable
-    public func getConfiguredTable(_ input: GetConfiguredTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredTableOutput {
+    public func getConfiguredTable(_ input: GetConfiguredTableInput, logger: Logger = .current) async throws -> GetConfiguredTableOutput {
         try await self.client.execute(
             operation: "GetConfiguredTable", 
             path: "/configuredTables/{configuredTableIdentifier}", 
@@ -1654,7 +1654,7 @@ public struct CleanRooms: AWSService {
     @inlinable
     public func getConfiguredTable(
         configuredTableIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredTableOutput {
         let input = GetConfiguredTableInput(
             configuredTableIdentifier: configuredTableIdentifier
@@ -1665,7 +1665,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves a configured table analysis rule.
     @Sendable
     @inlinable
-    public func getConfiguredTableAnalysisRule(_ input: GetConfiguredTableAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredTableAnalysisRuleOutput {
+    public func getConfiguredTableAnalysisRule(_ input: GetConfiguredTableAnalysisRuleInput, logger: Logger = .current) async throws -> GetConfiguredTableAnalysisRuleOutput {
         try await self.client.execute(
             operation: "GetConfiguredTableAnalysisRule", 
             path: "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}", 
@@ -1685,7 +1685,7 @@ public struct CleanRooms: AWSService {
     public func getConfiguredTableAnalysisRule(
         analysisRuleType: ConfiguredTableAnalysisRuleType,
         configuredTableIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredTableAnalysisRuleOutput {
         let input = GetConfiguredTableAnalysisRuleInput(
             analysisRuleType: analysisRuleType, 
@@ -1697,7 +1697,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves a configured table association.
     @Sendable
     @inlinable
-    public func getConfiguredTableAssociation(_ input: GetConfiguredTableAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredTableAssociationOutput {
+    public func getConfiguredTableAssociation(_ input: GetConfiguredTableAssociationInput, logger: Logger = .current) async throws -> GetConfiguredTableAssociationOutput {
         try await self.client.execute(
             operation: "GetConfiguredTableAssociation", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}", 
@@ -1717,7 +1717,7 @@ public struct CleanRooms: AWSService {
     public func getConfiguredTableAssociation(
         configuredTableAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredTableAssociationOutput {
         let input = GetConfiguredTableAssociationInput(
             configuredTableAssociationIdentifier: configuredTableAssociationIdentifier, 
@@ -1729,7 +1729,7 @@ public struct CleanRooms: AWSService {
     ///  Retrieves the analysis rule for a configured table association.
     @Sendable
     @inlinable
-    public func getConfiguredTableAssociationAnalysisRule(_ input: GetConfiguredTableAssociationAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredTableAssociationAnalysisRuleOutput {
+    public func getConfiguredTableAssociationAnalysisRule(_ input: GetConfiguredTableAssociationAnalysisRuleInput, logger: Logger = .current) async throws -> GetConfiguredTableAssociationAnalysisRuleOutput {
         try await self.client.execute(
             operation: "GetConfiguredTableAssociationAnalysisRule", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}", 
@@ -1751,7 +1751,7 @@ public struct CleanRooms: AWSService {
         analysisRuleType: ConfiguredTableAssociationAnalysisRuleType,
         configuredTableAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredTableAssociationAnalysisRuleOutput {
         let input = GetConfiguredTableAssociationAnalysisRuleInput(
             analysisRuleType: analysisRuleType, 
@@ -1764,7 +1764,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves an ID mapping table.
     @Sendable
     @inlinable
-    public func getIdMappingTable(_ input: GetIdMappingTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdMappingTableOutput {
+    public func getIdMappingTable(_ input: GetIdMappingTableInput, logger: Logger = .current) async throws -> GetIdMappingTableOutput {
         try await self.client.execute(
             operation: "GetIdMappingTable", 
             path: "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}", 
@@ -1784,7 +1784,7 @@ public struct CleanRooms: AWSService {
     public func getIdMappingTable(
         idMappingTableIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdMappingTableOutput {
         let input = GetIdMappingTableInput(
             idMappingTableIdentifier: idMappingTableIdentifier, 
@@ -1796,7 +1796,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves an ID namespace association.
     @Sendable
     @inlinable
-    public func getIdNamespaceAssociation(_ input: GetIdNamespaceAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdNamespaceAssociationOutput {
+    public func getIdNamespaceAssociation(_ input: GetIdNamespaceAssociationInput, logger: Logger = .current) async throws -> GetIdNamespaceAssociationOutput {
         try await self.client.execute(
             operation: "GetIdNamespaceAssociation", 
             path: "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}", 
@@ -1816,7 +1816,7 @@ public struct CleanRooms: AWSService {
     public func getIdNamespaceAssociation(
         idNamespaceAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdNamespaceAssociationOutput {
         let input = GetIdNamespaceAssociationInput(
             idNamespaceAssociationIdentifier: idNamespaceAssociationIdentifier, 
@@ -1828,7 +1828,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves an intermediate table. Returns the full details of the intermediate table, including schema, table dependencies, inherited constraints, child resources, and status. Only the intermediate table owner can call this operation.
     @Sendable
     @inlinable
-    public func getIntermediateTable(_ input: GetIntermediateTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntermediateTableOutput {
+    public func getIntermediateTable(_ input: GetIntermediateTableInput, logger: Logger = .current) async throws -> GetIntermediateTableOutput {
         try await self.client.execute(
             operation: "GetIntermediateTable", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}", 
@@ -1848,7 +1848,7 @@ public struct CleanRooms: AWSService {
     public func getIntermediateTable(
         intermediateTableIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntermediateTableOutput {
         let input = GetIntermediateTableInput(
             intermediateTableIdentifier: intermediateTableIdentifier, 
@@ -1860,7 +1860,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves the analysis rule for an intermediate table.
     @Sendable
     @inlinable
-    public func getIntermediateTableAnalysisRule(_ input: GetIntermediateTableAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntermediateTableAnalysisRuleOutput {
+    public func getIntermediateTableAnalysisRule(_ input: GetIntermediateTableAnalysisRuleInput, logger: Logger = .current) async throws -> GetIntermediateTableAnalysisRuleOutput {
         try await self.client.execute(
             operation: "GetIntermediateTableAnalysisRule", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}", 
@@ -1882,7 +1882,7 @@ public struct CleanRooms: AWSService {
         analysisRuleType: IntermediateTableAnalysisRuleType,
         intermediateTableIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntermediateTableAnalysisRuleOutput {
         let input = GetIntermediateTableAnalysisRuleInput(
             analysisRuleType: analysisRuleType, 
@@ -1895,7 +1895,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves a specified membership for an identifier.
     @Sendable
     @inlinable
-    public func getMembership(_ input: GetMembershipInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMembershipOutput {
+    public func getMembership(_ input: GetMembershipInput, logger: Logger = .current) async throws -> GetMembershipOutput {
         try await self.client.execute(
             operation: "GetMembership", 
             path: "/memberships/{membershipIdentifier}", 
@@ -1913,7 +1913,7 @@ public struct CleanRooms: AWSService {
     @inlinable
     public func getMembership(
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMembershipOutput {
         let input = GetMembershipInput(
             membershipIdentifier: membershipIdentifier
@@ -1924,7 +1924,7 @@ public struct CleanRooms: AWSService {
     /// Returns details for a specified privacy budget template.
     @Sendable
     @inlinable
-    public func getPrivacyBudgetTemplate(_ input: GetPrivacyBudgetTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPrivacyBudgetTemplateOutput {
+    public func getPrivacyBudgetTemplate(_ input: GetPrivacyBudgetTemplateInput, logger: Logger = .current) async throws -> GetPrivacyBudgetTemplateOutput {
         try await self.client.execute(
             operation: "GetPrivacyBudgetTemplate", 
             path: "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}", 
@@ -1944,7 +1944,7 @@ public struct CleanRooms: AWSService {
     public func getPrivacyBudgetTemplate(
         membershipIdentifier: String,
         privacyBudgetTemplateIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPrivacyBudgetTemplateOutput {
         let input = GetPrivacyBudgetTemplateInput(
             membershipIdentifier: membershipIdentifier, 
@@ -1956,7 +1956,7 @@ public struct CleanRooms: AWSService {
     /// Returns job processing metadata.
     @Sendable
     @inlinable
-    public func getProtectedJob(_ input: GetProtectedJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProtectedJobOutput {
+    public func getProtectedJob(_ input: GetProtectedJobInput, logger: Logger = .current) async throws -> GetProtectedJobOutput {
         try await self.client.execute(
             operation: "GetProtectedJob", 
             path: "/memberships/{membershipIdentifier}/protectedJobs/{protectedJobIdentifier}", 
@@ -1976,7 +1976,7 @@ public struct CleanRooms: AWSService {
     public func getProtectedJob(
         membershipIdentifier: String,
         protectedJobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProtectedJobOutput {
         let input = GetProtectedJobInput(
             membershipIdentifier: membershipIdentifier, 
@@ -1988,7 +1988,7 @@ public struct CleanRooms: AWSService {
     /// Returns query processing metadata.
     @Sendable
     @inlinable
-    public func getProtectedQuery(_ input: GetProtectedQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProtectedQueryOutput {
+    public func getProtectedQuery(_ input: GetProtectedQueryInput, logger: Logger = .current) async throws -> GetProtectedQueryOutput {
         try await self.client.execute(
             operation: "GetProtectedQuery", 
             path: "/memberships/{membershipIdentifier}/protectedQueries/{protectedQueryIdentifier}", 
@@ -2008,7 +2008,7 @@ public struct CleanRooms: AWSService {
     public func getProtectedQuery(
         membershipIdentifier: String,
         protectedQueryIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProtectedQueryOutput {
         let input = GetProtectedQueryInput(
             membershipIdentifier: membershipIdentifier, 
@@ -2020,7 +2020,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves the schema for a relation within a collaboration.
     @Sendable
     @inlinable
-    public func getSchema(_ input: GetSchemaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaOutput {
+    public func getSchema(_ input: GetSchemaInput, logger: Logger = .current) async throws -> GetSchemaOutput {
         try await self.client.execute(
             operation: "GetSchema", 
             path: "/collaborations/{collaborationIdentifier}/schemas/{name}", 
@@ -2040,7 +2040,7 @@ public struct CleanRooms: AWSService {
     public func getSchema(
         collaborationIdentifier: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaOutput {
         let input = GetSchemaInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2052,7 +2052,7 @@ public struct CleanRooms: AWSService {
     /// Retrieves a schema analysis rule.
     @Sendable
     @inlinable
-    public func getSchemaAnalysisRule(_ input: GetSchemaAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaAnalysisRuleOutput {
+    public func getSchemaAnalysisRule(_ input: GetSchemaAnalysisRuleInput, logger: Logger = .current) async throws -> GetSchemaAnalysisRuleOutput {
         try await self.client.execute(
             operation: "GetSchemaAnalysisRule", 
             path: "/collaborations/{collaborationIdentifier}/schemas/{name}/analysisRule/{type}", 
@@ -2074,7 +2074,7 @@ public struct CleanRooms: AWSService {
         collaborationIdentifier: String,
         name: String,
         type: AnalysisRuleType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaAnalysisRuleOutput {
         let input = GetSchemaAnalysisRuleInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2087,7 +2087,7 @@ public struct CleanRooms: AWSService {
     /// Lists analysis log exports, sorted by the most recent export. Results are paginated. Use the nextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listAnalysisLogExports(_ input: ListAnalysisLogExportsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalysisLogExportsOutput {
+    public func listAnalysisLogExports(_ input: ListAnalysisLogExportsInput, logger: Logger = .current) async throws -> ListAnalysisLogExportsOutput {
         try await self.client.execute(
             operation: "ListAnalysisLogExports", 
             path: "/memberships/{membershipIdentifier}/analysislogexports", 
@@ -2113,7 +2113,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         nextToken: String? = nil,
         status: AnalysisLogExportStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalysisLogExportsOutput {
         let input = ListAnalysisLogExportsInput(
             analysisIdentifier: analysisIdentifier, 
@@ -2128,7 +2128,7 @@ public struct CleanRooms: AWSService {
     /// Lists analysis templates that the caller owns.
     @Sendable
     @inlinable
-    public func listAnalysisTemplates(_ input: ListAnalysisTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalysisTemplatesOutput {
+    public func listAnalysisTemplates(_ input: ListAnalysisTemplatesInput, logger: Logger = .current) async throws -> ListAnalysisTemplatesOutput {
         try await self.client.execute(
             operation: "ListAnalysisTemplates", 
             path: "/memberships/{membershipIdentifier}/analysistemplates", 
@@ -2150,7 +2150,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalysisTemplatesOutput {
         let input = ListAnalysisTemplatesInput(
             maxResults: maxResults, 
@@ -2163,7 +2163,7 @@ public struct CleanRooms: AWSService {
     /// Lists analysis templates within a collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationAnalysisTemplates(_ input: ListCollaborationAnalysisTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationAnalysisTemplatesOutput {
+    public func listCollaborationAnalysisTemplates(_ input: ListCollaborationAnalysisTemplatesInput, logger: Logger = .current) async throws -> ListCollaborationAnalysisTemplatesOutput {
         try await self.client.execute(
             operation: "ListCollaborationAnalysisTemplates", 
             path: "/collaborations/{collaborationIdentifier}/analysistemplates", 
@@ -2185,7 +2185,7 @@ public struct CleanRooms: AWSService {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationAnalysisTemplatesOutput {
         let input = ListCollaborationAnalysisTemplatesInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2198,7 +2198,7 @@ public struct CleanRooms: AWSService {
     /// Lists all change requests for a collaboration with pagination support. Returns change requests sorted by creation time.
     @Sendable
     @inlinable
-    public func listCollaborationChangeRequests(_ input: ListCollaborationChangeRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationChangeRequestsOutput {
+    public func listCollaborationChangeRequests(_ input: ListCollaborationChangeRequestsInput, logger: Logger = .current) async throws -> ListCollaborationChangeRequestsOutput {
         try await self.client.execute(
             operation: "ListCollaborationChangeRequests", 
             path: "/collaborations/{collaborationIdentifier}/changeRequests", 
@@ -2222,7 +2222,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: ChangeRequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationChangeRequestsOutput {
         let input = ListCollaborationChangeRequestsInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2236,7 +2236,7 @@ public struct CleanRooms: AWSService {
     /// Lists configured audience model associations within a collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationConfiguredAudienceModelAssociations(_ input: ListCollaborationConfiguredAudienceModelAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationConfiguredAudienceModelAssociationsOutput {
+    public func listCollaborationConfiguredAudienceModelAssociations(_ input: ListCollaborationConfiguredAudienceModelAssociationsInput, logger: Logger = .current) async throws -> ListCollaborationConfiguredAudienceModelAssociationsOutput {
         try await self.client.execute(
             operation: "ListCollaborationConfiguredAudienceModelAssociations", 
             path: "/collaborations/{collaborationIdentifier}/configuredaudiencemodelassociations", 
@@ -2258,7 +2258,7 @@ public struct CleanRooms: AWSService {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationConfiguredAudienceModelAssociationsOutput {
         let input = ListCollaborationConfiguredAudienceModelAssociationsInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2271,7 +2271,7 @@ public struct CleanRooms: AWSService {
     /// Returns a list of the ID namespace associations in a collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationIdNamespaceAssociations(_ input: ListCollaborationIdNamespaceAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationIdNamespaceAssociationsOutput {
+    public func listCollaborationIdNamespaceAssociations(_ input: ListCollaborationIdNamespaceAssociationsInput, logger: Logger = .current) async throws -> ListCollaborationIdNamespaceAssociationsOutput {
         try await self.client.execute(
             operation: "ListCollaborationIdNamespaceAssociations", 
             path: "/collaborations/{collaborationIdentifier}/idnamespaceassociations", 
@@ -2293,7 +2293,7 @@ public struct CleanRooms: AWSService {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationIdNamespaceAssociationsOutput {
         let input = ListCollaborationIdNamespaceAssociationsInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2306,7 +2306,7 @@ public struct CleanRooms: AWSService {
     /// Returns an array that summarizes each privacy budget template in a specified collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationPrivacyBudgetTemplates(_ input: ListCollaborationPrivacyBudgetTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationPrivacyBudgetTemplatesOutput {
+    public func listCollaborationPrivacyBudgetTemplates(_ input: ListCollaborationPrivacyBudgetTemplatesInput, logger: Logger = .current) async throws -> ListCollaborationPrivacyBudgetTemplatesOutput {
         try await self.client.execute(
             operation: "ListCollaborationPrivacyBudgetTemplates", 
             path: "/collaborations/{collaborationIdentifier}/privacybudgettemplates", 
@@ -2328,7 +2328,7 @@ public struct CleanRooms: AWSService {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationPrivacyBudgetTemplatesOutput {
         let input = ListCollaborationPrivacyBudgetTemplatesInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2341,7 +2341,7 @@ public struct CleanRooms: AWSService {
     /// Returns an array that summarizes each privacy budget in a specified collaboration. The summary includes the collaboration ARN, creation time, creating account, and privacy budget details.
     @Sendable
     @inlinable
-    public func listCollaborationPrivacyBudgets(_ input: ListCollaborationPrivacyBudgetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationPrivacyBudgetsOutput {
+    public func listCollaborationPrivacyBudgets(_ input: ListCollaborationPrivacyBudgetsInput, logger: Logger = .current) async throws -> ListCollaborationPrivacyBudgetsOutput {
         try await self.client.execute(
             operation: "ListCollaborationPrivacyBudgets", 
             path: "/collaborations/{collaborationIdentifier}/privacybudgets", 
@@ -2367,7 +2367,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         privacyBudgetType: PrivacyBudgetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationPrivacyBudgetsOutput {
         let input = ListCollaborationPrivacyBudgetsInput(
             accessBudgetResourceArn: accessBudgetResourceArn, 
@@ -2382,7 +2382,7 @@ public struct CleanRooms: AWSService {
     /// Lists collaborations the caller owns, is active in, or has been invited to.
     @Sendable
     @inlinable
-    public func listCollaborations(_ input: ListCollaborationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationsOutput {
+    public func listCollaborations(_ input: ListCollaborationsInput, logger: Logger = .current) async throws -> ListCollaborationsOutput {
         try await self.client.execute(
             operation: "ListCollaborations", 
             path: "/collaborations", 
@@ -2404,7 +2404,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         memberStatus: FilterableMemberStatus? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationsOutput {
         let input = ListCollaborationsInput(
             maxResults: maxResults, 
@@ -2417,7 +2417,7 @@ public struct CleanRooms: AWSService {
     /// Lists information about requested configured audience model associations.
     @Sendable
     @inlinable
-    public func listConfiguredAudienceModelAssociations(_ input: ListConfiguredAudienceModelAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfiguredAudienceModelAssociationsOutput {
+    public func listConfiguredAudienceModelAssociations(_ input: ListConfiguredAudienceModelAssociationsInput, logger: Logger = .current) async throws -> ListConfiguredAudienceModelAssociationsOutput {
         try await self.client.execute(
             operation: "ListConfiguredAudienceModelAssociations", 
             path: "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations", 
@@ -2439,7 +2439,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfiguredAudienceModelAssociationsOutput {
         let input = ListConfiguredAudienceModelAssociationsInput(
             maxResults: maxResults, 
@@ -2452,7 +2452,7 @@ public struct CleanRooms: AWSService {
     /// Lists configured table associations for a membership.
     @Sendable
     @inlinable
-    public func listConfiguredTableAssociations(_ input: ListConfiguredTableAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfiguredTableAssociationsOutput {
+    public func listConfiguredTableAssociations(_ input: ListConfiguredTableAssociationsInput, logger: Logger = .current) async throws -> ListConfiguredTableAssociationsOutput {
         try await self.client.execute(
             operation: "ListConfiguredTableAssociations", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations", 
@@ -2474,7 +2474,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfiguredTableAssociationsOutput {
         let input = ListConfiguredTableAssociationsInput(
             maxResults: maxResults, 
@@ -2487,7 +2487,7 @@ public struct CleanRooms: AWSService {
     /// Lists configured tables.
     @Sendable
     @inlinable
-    public func listConfiguredTables(_ input: ListConfiguredTablesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfiguredTablesOutput {
+    public func listConfiguredTables(_ input: ListConfiguredTablesInput, logger: Logger = .current) async throws -> ListConfiguredTablesOutput {
         try await self.client.execute(
             operation: "ListConfiguredTables", 
             path: "/configuredTables", 
@@ -2507,7 +2507,7 @@ public struct CleanRooms: AWSService {
     public func listConfiguredTables(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfiguredTablesOutput {
         let input = ListConfiguredTablesInput(
             maxResults: maxResults, 
@@ -2519,7 +2519,7 @@ public struct CleanRooms: AWSService {
     /// Returns a list of ID mapping tables.
     @Sendable
     @inlinable
-    public func listIdMappingTables(_ input: ListIdMappingTablesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdMappingTablesOutput {
+    public func listIdMappingTables(_ input: ListIdMappingTablesInput, logger: Logger = .current) async throws -> ListIdMappingTablesOutput {
         try await self.client.execute(
             operation: "ListIdMappingTables", 
             path: "/memberships/{membershipIdentifier}/idmappingtables", 
@@ -2541,7 +2541,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdMappingTablesOutput {
         let input = ListIdMappingTablesInput(
             maxResults: maxResults, 
@@ -2554,7 +2554,7 @@ public struct CleanRooms: AWSService {
     /// Returns a list of ID namespace associations.
     @Sendable
     @inlinable
-    public func listIdNamespaceAssociations(_ input: ListIdNamespaceAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdNamespaceAssociationsOutput {
+    public func listIdNamespaceAssociations(_ input: ListIdNamespaceAssociationsInput, logger: Logger = .current) async throws -> ListIdNamespaceAssociationsOutput {
         try await self.client.execute(
             operation: "ListIdNamespaceAssociations", 
             path: "/memberships/{membershipIdentifier}/idnamespaceassociations", 
@@ -2576,7 +2576,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdNamespaceAssociationsOutput {
         let input = ListIdNamespaceAssociationsInput(
             maxResults: maxResults, 
@@ -2589,7 +2589,7 @@ public struct CleanRooms: AWSService {
     /// Lists the version history of an intermediate table. Each call to PopulateIntermediateTable creates a new version. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listIntermediateTableVersions(_ input: ListIntermediateTableVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntermediateTableVersionsOutput {
+    public func listIntermediateTableVersions(_ input: ListIntermediateTableVersionsInput, logger: Logger = .current) async throws -> ListIntermediateTableVersionsOutput {
         try await self.client.execute(
             operation: "ListIntermediateTableVersions", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/versions", 
@@ -2613,7 +2613,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntermediateTableVersionsOutput {
         let input = ListIntermediateTableVersionsInput(
             intermediateTableIdentifier: intermediateTableIdentifier, 
@@ -2627,7 +2627,7 @@ public struct CleanRooms: AWSService {
     /// Lists intermediate tables owned by the caller in a membership. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listIntermediateTables(_ input: ListIntermediateTablesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntermediateTablesOutput {
+    public func listIntermediateTables(_ input: ListIntermediateTablesInput, logger: Logger = .current) async throws -> ListIntermediateTablesOutput {
         try await self.client.execute(
             operation: "ListIntermediateTables", 
             path: "/memberships/{membershipIdentifier}/intermediateTables", 
@@ -2649,7 +2649,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntermediateTablesOutput {
         let input = ListIntermediateTablesInput(
             maxResults: maxResults, 
@@ -2662,7 +2662,7 @@ public struct CleanRooms: AWSService {
     /// Lists all members within a collaboration.
     @Sendable
     @inlinable
-    public func listMembers(_ input: ListMembersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembersOutput {
+    public func listMembers(_ input: ListMembersInput, logger: Logger = .current) async throws -> ListMembersOutput {
         try await self.client.execute(
             operation: "ListMembers", 
             path: "/collaborations/{collaborationIdentifier}/members", 
@@ -2684,7 +2684,7 @@ public struct CleanRooms: AWSService {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembersOutput {
         let input = ListMembersInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2697,7 +2697,7 @@ public struct CleanRooms: AWSService {
     /// Lists all memberships resources within the caller's account.
     @Sendable
     @inlinable
-    public func listMemberships(_ input: ListMembershipsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembershipsOutput {
+    public func listMemberships(_ input: ListMembershipsInput, logger: Logger = .current) async throws -> ListMembershipsOutput {
         try await self.client.execute(
             operation: "ListMemberships", 
             path: "/memberships", 
@@ -2719,7 +2719,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: MembershipStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembershipsOutput {
         let input = ListMembershipsInput(
             maxResults: maxResults, 
@@ -2732,7 +2732,7 @@ public struct CleanRooms: AWSService {
     /// Returns detailed information about the privacy budget templates in a specified membership.
     @Sendable
     @inlinable
-    public func listPrivacyBudgetTemplates(_ input: ListPrivacyBudgetTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrivacyBudgetTemplatesOutput {
+    public func listPrivacyBudgetTemplates(_ input: ListPrivacyBudgetTemplatesInput, logger: Logger = .current) async throws -> ListPrivacyBudgetTemplatesOutput {
         try await self.client.execute(
             operation: "ListPrivacyBudgetTemplates", 
             path: "/memberships/{membershipIdentifier}/privacybudgettemplates", 
@@ -2754,7 +2754,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrivacyBudgetTemplatesOutput {
         let input = ListPrivacyBudgetTemplatesInput(
             maxResults: maxResults, 
@@ -2767,7 +2767,7 @@ public struct CleanRooms: AWSService {
     /// Returns detailed information about the privacy budgets in a specified membership.
     @Sendable
     @inlinable
-    public func listPrivacyBudgets(_ input: ListPrivacyBudgetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrivacyBudgetsOutput {
+    public func listPrivacyBudgets(_ input: ListPrivacyBudgetsInput, logger: Logger = .current) async throws -> ListPrivacyBudgetsOutput {
         try await self.client.execute(
             operation: "ListPrivacyBudgets", 
             path: "/memberships/{membershipIdentifier}/privacybudgets", 
@@ -2793,7 +2793,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         nextToken: String? = nil,
         privacyBudgetType: PrivacyBudgetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrivacyBudgetsOutput {
         let input = ListPrivacyBudgetsInput(
             accessBudgetResourceArn: accessBudgetResourceArn, 
@@ -2808,7 +2808,7 @@ public struct CleanRooms: AWSService {
     /// Lists protected jobs, sorted by most recent job.
     @Sendable
     @inlinable
-    public func listProtectedJobs(_ input: ListProtectedJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProtectedJobsOutput {
+    public func listProtectedJobs(_ input: ListProtectedJobsInput, logger: Logger = .current) async throws -> ListProtectedJobsOutput {
         try await self.client.execute(
             operation: "ListProtectedJobs", 
             path: "/memberships/{membershipIdentifier}/protectedJobs", 
@@ -2832,7 +2832,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         nextToken: String? = nil,
         status: ProtectedJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProtectedJobsOutput {
         let input = ListProtectedJobsInput(
             maxResults: maxResults, 
@@ -2846,7 +2846,7 @@ public struct CleanRooms: AWSService {
     /// Lists protected queries, sorted by the most recent query.
     @Sendable
     @inlinable
-    public func listProtectedQueries(_ input: ListProtectedQueriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProtectedQueriesOutput {
+    public func listProtectedQueries(_ input: ListProtectedQueriesInput, logger: Logger = .current) async throws -> ListProtectedQueriesOutput {
         try await self.client.execute(
             operation: "ListProtectedQueries", 
             path: "/memberships/{membershipIdentifier}/protectedQueries", 
@@ -2870,7 +2870,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         nextToken: String? = nil,
         status: ProtectedQueryStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProtectedQueriesOutput {
         let input = ListProtectedQueriesInput(
             maxResults: maxResults, 
@@ -2884,7 +2884,7 @@ public struct CleanRooms: AWSService {
     /// Lists the schemas for relations within a collaboration.
     @Sendable
     @inlinable
-    public func listSchemas(_ input: ListSchemasInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemasOutput {
+    public func listSchemas(_ input: ListSchemasInput, logger: Logger = .current) async throws -> ListSchemasOutput {
         try await self.client.execute(
             operation: "ListSchemas", 
             path: "/collaborations/{collaborationIdentifier}/schemas", 
@@ -2908,7 +2908,7 @@ public struct CleanRooms: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         schemaType: SchemaType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemasOutput {
         let input = ListSchemasInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2922,7 +2922,7 @@ public struct CleanRooms: AWSService {
     /// Lists all of the tags that have been added to a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2940,7 +2940,7 @@ public struct CleanRooms: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -2951,7 +2951,7 @@ public struct CleanRooms: AWSService {
     /// Defines the information that's necessary to populate an ID mapping table.
     @Sendable
     @inlinable
-    public func populateIdMappingTable(_ input: PopulateIdMappingTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PopulateIdMappingTableOutput {
+    public func populateIdMappingTable(_ input: PopulateIdMappingTableInput, logger: Logger = .current) async throws -> PopulateIdMappingTableOutput {
         try await self.client.execute(
             operation: "PopulateIdMappingTable", 
             path: "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}/populate", 
@@ -2973,7 +2973,7 @@ public struct CleanRooms: AWSService {
         idMappingTableIdentifier: String,
         jobType: JobType? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PopulateIdMappingTableOutput {
         let input = PopulateIdMappingTableInput(
             idMappingTableIdentifier: idMappingTableIdentifier, 
@@ -2986,7 +2986,7 @@ public struct CleanRooms: AWSService {
     /// Runs the stored query of an intermediate table and makes the results available for querying. Each call creates a new version. Use GetProtectedQuery with the returned analysis ID to track progress. Only the intermediate table owner can call this operation.
     @Sendable
     @inlinable
-    public func populateIntermediateTable(_ input: PopulateIntermediateTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PopulateIntermediateTableOutput {
+    public func populateIntermediateTable(_ input: PopulateIntermediateTableInput, logger: Logger = .current) async throws -> PopulateIntermediateTableOutput {
         try await self.client.execute(
             operation: "PopulateIntermediateTable", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/populate", 
@@ -3012,7 +3012,7 @@ public struct CleanRooms: AWSService {
         intermediateTableIdentifier: String,
         membershipIdentifier: String,
         parameters: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PopulateIntermediateTableOutput {
         let input = PopulateIntermediateTableInput(
             analysisPayerAccountId: analysisPayerAccountId, 
@@ -3027,7 +3027,7 @@ public struct CleanRooms: AWSService {
     /// An estimate of the number of aggregation functions that the member who can query can run given epsilon and noise parameters.
     @Sendable
     @inlinable
-    public func previewPrivacyImpact(_ input: PreviewPrivacyImpactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PreviewPrivacyImpactOutput {
+    public func previewPrivacyImpact(_ input: PreviewPrivacyImpactInput, logger: Logger = .current) async throws -> PreviewPrivacyImpactOutput {
         try await self.client.execute(
             operation: "PreviewPrivacyImpact", 
             path: "/memberships/{membershipIdentifier}/previewprivacyimpact", 
@@ -3047,7 +3047,7 @@ public struct CleanRooms: AWSService {
     public func previewPrivacyImpact(
         membershipIdentifier: String,
         parameters: PreviewPrivacyImpactParametersInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PreviewPrivacyImpactOutput {
         let input = PreviewPrivacyImpactInput(
             membershipIdentifier: membershipIdentifier, 
@@ -3059,7 +3059,7 @@ public struct CleanRooms: AWSService {
     /// Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected. Clean Rooms exports a redacted copy of the Spark logs instead of the raw logs. Analyze the exported logs with the tooling of your choice, such as Spark History Server. For details about what the exported logs contain, see https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html. The export runs asynchronously and returns with a status of IN_PROGRESS. Call GetAnalysisLogExport to poll for the final status.  To use this operation, you must have the CAN_EXPORT_QUERY_ANALYSIS_LOG ability for your membership. You must also be the query runner or the query payer. Having the ability alone is not sufficient. The query must have reached a terminal state, and it must have reached the execution stage. A query that failed validation or that was canceled before it started produces no Spark logs. Log export isn't supported for queries that use differential privacy, and isn't supported for PySpark jobs. The destination bucket must be in the same Amazon Web Services Region as the collaboration. Cross-Region export isn't supported.  For more information, see https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html.
     @Sendable
     @inlinable
-    public func startAnalysisLogExport(_ input: StartAnalysisLogExportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAnalysisLogExportOutput {
+    public func startAnalysisLogExport(_ input: StartAnalysisLogExportInput, logger: Logger = .current) async throws -> StartAnalysisLogExportOutput {
         try await self.client.execute(
             operation: "StartAnalysisLogExport", 
             path: "/memberships/{membershipIdentifier}/analysislogexports", 
@@ -3083,7 +3083,7 @@ public struct CleanRooms: AWSService {
         analysisType: LogExportAnalysisType,
         membershipIdentifier: String,
         resultConfiguration: AnalysisLogExportResultConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAnalysisLogExportOutput {
         let input = StartAnalysisLogExportInput(
             analysisId: analysisId, 
@@ -3097,7 +3097,7 @@ public struct CleanRooms: AWSService {
     /// Creates a protected job that is started by Clean Rooms.
     @Sendable
     @inlinable
-    public func startProtectedJob(_ input: StartProtectedJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartProtectedJobOutput {
+    public func startProtectedJob(_ input: StartProtectedJobInput, logger: Logger = .current) async throws -> StartProtectedJobOutput {
         try await self.client.execute(
             operation: "StartProtectedJob", 
             path: "/memberships/{membershipIdentifier}/protectedJobs", 
@@ -3125,7 +3125,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         resultConfiguration: ProtectedJobResultConfigurationInput? = nil,
         type: ProtectedJobType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartProtectedJobOutput {
         let input = StartProtectedJobInput(
             computeConfiguration: computeConfiguration, 
@@ -3141,7 +3141,7 @@ public struct CleanRooms: AWSService {
     /// Creates a protected query that is started by Clean Rooms.
     @Sendable
     @inlinable
-    public func startProtectedQuery(_ input: StartProtectedQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartProtectedQueryOutput {
+    public func startProtectedQuery(_ input: StartProtectedQueryInput, logger: Logger = .current) async throws -> StartProtectedQueryOutput {
         try await self.client.execute(
             operation: "StartProtectedQuery", 
             path: "/memberships/{membershipIdentifier}/protectedQueries", 
@@ -3169,7 +3169,7 @@ public struct CleanRooms: AWSService {
         resultConfiguration: ProtectedQueryResultConfiguration? = nil,
         sqlParameters: ProtectedQuerySQLParameters,
         type: ProtectedQueryType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartProtectedQueryOutput {
         let input = StartProtectedQueryInput(
             computeConfiguration: computeConfiguration, 
@@ -3185,7 +3185,7 @@ public struct CleanRooms: AWSService {
     /// Tags a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -3205,7 +3205,7 @@ public struct CleanRooms: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -3217,7 +3217,7 @@ public struct CleanRooms: AWSService {
     /// Removes a tag or list of tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -3237,7 +3237,7 @@ public struct CleanRooms: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -3249,7 +3249,7 @@ public struct CleanRooms: AWSService {
     /// Updates the analysis template metadata.
     @Sendable
     @inlinable
-    public func updateAnalysisTemplate(_ input: UpdateAnalysisTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnalysisTemplateOutput {
+    public func updateAnalysisTemplate(_ input: UpdateAnalysisTemplateInput, logger: Logger = .current) async throws -> UpdateAnalysisTemplateOutput {
         try await self.client.execute(
             operation: "UpdateAnalysisTemplate", 
             path: "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}", 
@@ -3271,7 +3271,7 @@ public struct CleanRooms: AWSService {
         analysisTemplateIdentifier: String,
         description: String? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnalysisTemplateOutput {
         let input = UpdateAnalysisTemplateInput(
             analysisTemplateIdentifier: analysisTemplateIdentifier, 
@@ -3284,7 +3284,7 @@ public struct CleanRooms: AWSService {
     /// Updates collaboration metadata and can only be called by the collaboration owner.
     @Sendable
     @inlinable
-    public func updateCollaboration(_ input: UpdateCollaborationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCollaborationOutput {
+    public func updateCollaboration(_ input: UpdateCollaborationInput, logger: Logger = .current) async throws -> UpdateCollaborationOutput {
         try await self.client.execute(
             operation: "UpdateCollaboration", 
             path: "/collaborations/{collaborationIdentifier}", 
@@ -3308,7 +3308,7 @@ public struct CleanRooms: AWSService {
         collaborationIdentifier: String,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCollaborationOutput {
         let input = UpdateCollaborationInput(
             analyticsEngine: analyticsEngine, 
@@ -3322,7 +3322,7 @@ public struct CleanRooms: AWSService {
     /// Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT). For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.
     @Sendable
     @inlinable
-    public func updateCollaborationChangeRequest(_ input: UpdateCollaborationChangeRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCollaborationChangeRequestOutput {
+    public func updateCollaborationChangeRequest(_ input: UpdateCollaborationChangeRequestInput, logger: Logger = .current) async throws -> UpdateCollaborationChangeRequestOutput {
         try await self.client.execute(
             operation: "UpdateCollaborationChangeRequest", 
             path: "/collaborations/{collaborationIdentifier}/changeRequests/{changeRequestIdentifier}", 
@@ -3344,7 +3344,7 @@ public struct CleanRooms: AWSService {
         action: ChangeRequestAction,
         changeRequestIdentifier: String,
         collaborationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCollaborationChangeRequestOutput {
         let input = UpdateCollaborationChangeRequestInput(
             action: action, 
@@ -3357,7 +3357,7 @@ public struct CleanRooms: AWSService {
     /// Provides the details necessary to update a configured audience model association.
     @Sendable
     @inlinable
-    public func updateConfiguredAudienceModelAssociation(_ input: UpdateConfiguredAudienceModelAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfiguredAudienceModelAssociationOutput {
+    public func updateConfiguredAudienceModelAssociation(_ input: UpdateConfiguredAudienceModelAssociationInput, logger: Logger = .current) async throws -> UpdateConfiguredAudienceModelAssociationOutput {
         try await self.client.execute(
             operation: "UpdateConfiguredAudienceModelAssociation", 
             path: "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}", 
@@ -3381,7 +3381,7 @@ public struct CleanRooms: AWSService {
         description: String? = nil,
         membershipIdentifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfiguredAudienceModelAssociationOutput {
         let input = UpdateConfiguredAudienceModelAssociationInput(
             configuredAudienceModelAssociationIdentifier: configuredAudienceModelAssociationIdentifier, 
@@ -3395,7 +3395,7 @@ public struct CleanRooms: AWSService {
     /// Updates a configured table.
     @Sendable
     @inlinable
-    public func updateConfiguredTable(_ input: UpdateConfiguredTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfiguredTableOutput {
+    public func updateConfiguredTable(_ input: UpdateConfiguredTableInput, logger: Logger = .current) async throws -> UpdateConfiguredTableOutput {
         try await self.client.execute(
             operation: "UpdateConfiguredTable", 
             path: "/configuredTables/{configuredTableIdentifier}", 
@@ -3425,7 +3425,7 @@ public struct CleanRooms: AWSService {
         name: String? = nil,
         selectedAnalysisMethods: [SelectedAnalysisMethod]? = nil,
         tableReference: TableReference? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfiguredTableOutput {
         let input = UpdateConfiguredTableInput(
             allowedColumns: allowedColumns, 
@@ -3442,7 +3442,7 @@ public struct CleanRooms: AWSService {
     /// Updates a configured table analysis rule.
     @Sendable
     @inlinable
-    public func updateConfiguredTableAnalysisRule(_ input: UpdateConfiguredTableAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfiguredTableAnalysisRuleOutput {
+    public func updateConfiguredTableAnalysisRule(_ input: UpdateConfiguredTableAnalysisRuleInput, logger: Logger = .current) async throws -> UpdateConfiguredTableAnalysisRuleOutput {
         try await self.client.execute(
             operation: "UpdateConfiguredTableAnalysisRule", 
             path: "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}", 
@@ -3464,7 +3464,7 @@ public struct CleanRooms: AWSService {
         analysisRulePolicy: ConfiguredTableAnalysisRulePolicy,
         analysisRuleType: ConfiguredTableAnalysisRuleType,
         configuredTableIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfiguredTableAnalysisRuleOutput {
         let input = UpdateConfiguredTableAnalysisRuleInput(
             analysisRulePolicy: analysisRulePolicy, 
@@ -3477,7 +3477,7 @@ public struct CleanRooms: AWSService {
     /// Updates a configured table association.
     @Sendable
     @inlinable
-    public func updateConfiguredTableAssociation(_ input: UpdateConfiguredTableAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfiguredTableAssociationOutput {
+    public func updateConfiguredTableAssociation(_ input: UpdateConfiguredTableAssociationInput, logger: Logger = .current) async throws -> UpdateConfiguredTableAssociationOutput {
         try await self.client.execute(
             operation: "UpdateConfiguredTableAssociation", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}", 
@@ -3501,7 +3501,7 @@ public struct CleanRooms: AWSService {
         description: String? = nil,
         membershipIdentifier: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfiguredTableAssociationOutput {
         let input = UpdateConfiguredTableAssociationInput(
             configuredTableAssociationIdentifier: configuredTableAssociationIdentifier, 
@@ -3515,7 +3515,7 @@ public struct CleanRooms: AWSService {
     ///  Updates the analysis rule for a configured table association.
     @Sendable
     @inlinable
-    public func updateConfiguredTableAssociationAnalysisRule(_ input: UpdateConfiguredTableAssociationAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfiguredTableAssociationAnalysisRuleOutput {
+    public func updateConfiguredTableAssociationAnalysisRule(_ input: UpdateConfiguredTableAssociationAnalysisRuleInput, logger: Logger = .current) async throws -> UpdateConfiguredTableAssociationAnalysisRuleOutput {
         try await self.client.execute(
             operation: "UpdateConfiguredTableAssociationAnalysisRule", 
             path: "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}", 
@@ -3539,7 +3539,7 @@ public struct CleanRooms: AWSService {
         analysisRuleType: ConfiguredTableAssociationAnalysisRuleType,
         configuredTableAssociationIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfiguredTableAssociationAnalysisRuleOutput {
         let input = UpdateConfiguredTableAssociationAnalysisRuleInput(
             analysisRulePolicy: analysisRulePolicy, 
@@ -3553,7 +3553,7 @@ public struct CleanRooms: AWSService {
     /// Provides the details that are necessary to update an ID mapping table.
     @Sendable
     @inlinable
-    public func updateIdMappingTable(_ input: UpdateIdMappingTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdMappingTableOutput {
+    public func updateIdMappingTable(_ input: UpdateIdMappingTableInput, logger: Logger = .current) async throws -> UpdateIdMappingTableOutput {
         try await self.client.execute(
             operation: "UpdateIdMappingTable", 
             path: "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}", 
@@ -3577,7 +3577,7 @@ public struct CleanRooms: AWSService {
         idMappingTableIdentifier: String,
         kmsKeyArn: String? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdMappingTableOutput {
         let input = UpdateIdMappingTableInput(
             description: description, 
@@ -3591,7 +3591,7 @@ public struct CleanRooms: AWSService {
     /// Provides the details that are necessary to update an ID namespace association.
     @Sendable
     @inlinable
-    public func updateIdNamespaceAssociation(_ input: UpdateIdNamespaceAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdNamespaceAssociationOutput {
+    public func updateIdNamespaceAssociation(_ input: UpdateIdNamespaceAssociationInput, logger: Logger = .current) async throws -> UpdateIdNamespaceAssociationOutput {
         try await self.client.execute(
             operation: "UpdateIdNamespaceAssociation", 
             path: "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}", 
@@ -3617,7 +3617,7 @@ public struct CleanRooms: AWSService {
         idNamespaceAssociationIdentifier: String,
         membershipIdentifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdNamespaceAssociationOutput {
         let input = UpdateIdNamespaceAssociationInput(
             description: description, 
@@ -3632,7 +3632,7 @@ public struct CleanRooms: AWSService {
     /// Updates an intermediate table. You can update the description, KMS key ARN, and column types of existing columns. Only the intermediate table owner can call this operation.
     @Sendable
     @inlinable
-    public func updateIntermediateTable(_ input: UpdateIntermediateTableInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIntermediateTableOutput {
+    public func updateIntermediateTable(_ input: UpdateIntermediateTableInput, logger: Logger = .current) async throws -> UpdateIntermediateTableOutput {
         try await self.client.execute(
             operation: "UpdateIntermediateTable", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}", 
@@ -3658,7 +3658,7 @@ public struct CleanRooms: AWSService {
         intermediateTableIdentifier: String,
         kmsKeyArn: String? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIntermediateTableOutput {
         let input = UpdateIntermediateTableInput(
             columns: columns, 
@@ -3673,7 +3673,7 @@ public struct CleanRooms: AWSService {
     /// Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation.
     @Sendable
     @inlinable
-    public func updateIntermediateTableAnalysisRule(_ input: UpdateIntermediateTableAnalysisRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIntermediateTableAnalysisRuleOutput {
+    public func updateIntermediateTableAnalysisRule(_ input: UpdateIntermediateTableAnalysisRuleInput, logger: Logger = .current) async throws -> UpdateIntermediateTableAnalysisRuleOutput {
         try await self.client.execute(
             operation: "UpdateIntermediateTableAnalysisRule", 
             path: "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}", 
@@ -3697,7 +3697,7 @@ public struct CleanRooms: AWSService {
         analysisRuleType: IntermediateTableAnalysisRuleType,
         intermediateTableIdentifier: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIntermediateTableAnalysisRuleOutput {
         let input = UpdateIntermediateTableAnalysisRuleInput(
             analysisRulePolicy: analysisRulePolicy, 
@@ -3711,7 +3711,7 @@ public struct CleanRooms: AWSService {
     /// Updates a membership.
     @Sendable
     @inlinable
-    public func updateMembership(_ input: UpdateMembershipInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMembershipOutput {
+    public func updateMembership(_ input: UpdateMembershipInput, logger: Logger = .current) async throws -> UpdateMembershipOutput {
         try await self.client.execute(
             operation: "UpdateMembership", 
             path: "/memberships/{membershipIdentifier}", 
@@ -3739,7 +3739,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         membershipPaymentConfiguration: UpdateMembershipPaymentConfiguration? = nil,
         queryLogStatus: MembershipQueryLogStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMembershipOutput {
         let input = UpdateMembershipInput(
             defaultJobResultConfiguration: defaultJobResultConfiguration, 
@@ -3755,7 +3755,7 @@ public struct CleanRooms: AWSService {
     /// Updates the privacy budget template for the specified collaboration.
     @Sendable
     @inlinable
-    public func updatePrivacyBudgetTemplate(_ input: UpdatePrivacyBudgetTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePrivacyBudgetTemplateOutput {
+    public func updatePrivacyBudgetTemplate(_ input: UpdatePrivacyBudgetTemplateInput, logger: Logger = .current) async throws -> UpdatePrivacyBudgetTemplateOutput {
         try await self.client.execute(
             operation: "UpdatePrivacyBudgetTemplate", 
             path: "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}", 
@@ -3779,7 +3779,7 @@ public struct CleanRooms: AWSService {
         parameters: PrivacyBudgetTemplateUpdateParameters? = nil,
         privacyBudgetTemplateIdentifier: String,
         privacyBudgetType: PrivacyBudgetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePrivacyBudgetTemplateOutput {
         let input = UpdatePrivacyBudgetTemplateInput(
             membershipIdentifier: membershipIdentifier, 
@@ -3793,7 +3793,7 @@ public struct CleanRooms: AWSService {
     /// Updates the processing of a currently running job.
     @Sendable
     @inlinable
-    public func updateProtectedJob(_ input: UpdateProtectedJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProtectedJobOutput {
+    public func updateProtectedJob(_ input: UpdateProtectedJobInput, logger: Logger = .current) async throws -> UpdateProtectedJobOutput {
         try await self.client.execute(
             operation: "UpdateProtectedJob", 
             path: "/memberships/{membershipIdentifier}/protectedJobs/{protectedJobIdentifier}", 
@@ -3815,7 +3815,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         protectedJobIdentifier: String,
         targetStatus: TargetProtectedJobStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProtectedJobOutput {
         let input = UpdateProtectedJobInput(
             membershipIdentifier: membershipIdentifier, 
@@ -3828,7 +3828,7 @@ public struct CleanRooms: AWSService {
     /// Updates the processing of a currently running query.
     @Sendable
     @inlinable
-    public func updateProtectedQuery(_ input: UpdateProtectedQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProtectedQueryOutput {
+    public func updateProtectedQuery(_ input: UpdateProtectedQueryInput, logger: Logger = .current) async throws -> UpdateProtectedQueryOutput {
         try await self.client.execute(
             operation: "UpdateProtectedQuery", 
             path: "/memberships/{membershipIdentifier}/protectedQueries/{protectedQueryIdentifier}", 
@@ -3850,7 +3850,7 @@ public struct CleanRooms: AWSService {
         membershipIdentifier: String,
         protectedQueryIdentifier: String,
         targetStatus: TargetProtectedQueryStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProtectedQueryOutput {
         let input = UpdateProtectedQueryInput(
             membershipIdentifier: membershipIdentifier, 
@@ -3882,7 +3882,7 @@ extension CleanRooms {
     @inlinable
     public func listAnalysisLogExportsPaginator(
         _ input: ListAnalysisLogExportsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnalysisLogExportsInput, ListAnalysisLogExportsOutput> {
         return .init(
             input: input,
@@ -3906,7 +3906,7 @@ extension CleanRooms {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         status: AnalysisLogExportStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnalysisLogExportsInput, ListAnalysisLogExportsOutput> {
         let input = ListAnalysisLogExportsInput(
             analysisIdentifier: analysisIdentifier, 
@@ -3925,7 +3925,7 @@ extension CleanRooms {
     @inlinable
     public func listCollaborationChangeRequestsPaginator(
         _ input: ListCollaborationChangeRequestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationChangeRequestsInput, ListCollaborationChangeRequestsOutput> {
         return .init(
             input: input,
@@ -3947,7 +3947,7 @@ extension CleanRooms {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         status: ChangeRequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationChangeRequestsInput, ListCollaborationChangeRequestsOutput> {
         let input = ListCollaborationChangeRequestsInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -3965,7 +3965,7 @@ extension CleanRooms {
     @inlinable
     public func listCollaborationConfiguredAudienceModelAssociationsPaginator(
         _ input: ListCollaborationConfiguredAudienceModelAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationConfiguredAudienceModelAssociationsInput, ListCollaborationConfiguredAudienceModelAssociationsOutput> {
         return .init(
             input: input,
@@ -3985,7 +3985,7 @@ extension CleanRooms {
     public func listCollaborationConfiguredAudienceModelAssociationsPaginator(
         collaborationIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationConfiguredAudienceModelAssociationsInput, ListCollaborationConfiguredAudienceModelAssociationsOutput> {
         let input = ListCollaborationConfiguredAudienceModelAssociationsInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -4002,7 +4002,7 @@ extension CleanRooms {
     @inlinable
     public func listCollaborationIdNamespaceAssociationsPaginator(
         _ input: ListCollaborationIdNamespaceAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationIdNamespaceAssociationsInput, ListCollaborationIdNamespaceAssociationsOutput> {
         return .init(
             input: input,
@@ -4022,7 +4022,7 @@ extension CleanRooms {
     public func listCollaborationIdNamespaceAssociationsPaginator(
         collaborationIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationIdNamespaceAssociationsInput, ListCollaborationIdNamespaceAssociationsOutput> {
         let input = ListCollaborationIdNamespaceAssociationsInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -4039,7 +4039,7 @@ extension CleanRooms {
     @inlinable
     public func listCollaborationPrivacyBudgetTemplatesPaginator(
         _ input: ListCollaborationPrivacyBudgetTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationPrivacyBudgetTemplatesInput, ListCollaborationPrivacyBudgetTemplatesOutput> {
         return .init(
             input: input,
@@ -4059,7 +4059,7 @@ extension CleanRooms {
     public func listCollaborationPrivacyBudgetTemplatesPaginator(
         collaborationIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationPrivacyBudgetTemplatesInput, ListCollaborationPrivacyBudgetTemplatesOutput> {
         let input = ListCollaborationPrivacyBudgetTemplatesInput(
             collaborationIdentifier: collaborationIdentifier, 
@@ -4076,7 +4076,7 @@ extension CleanRooms {
     @inlinable
     public func listCollaborationPrivacyBudgetsPaginator(
         _ input: ListCollaborationPrivacyBudgetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationPrivacyBudgetsInput, ListCollaborationPrivacyBudgetsOutput> {
         return .init(
             input: input,
@@ -4100,7 +4100,7 @@ extension CleanRooms {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         privacyBudgetType: PrivacyBudgetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationPrivacyBudgetsInput, ListCollaborationPrivacyBudgetsOutput> {
         let input = ListCollaborationPrivacyBudgetsInput(
             accessBudgetResourceArn: accessBudgetResourceArn, 
@@ -4119,7 +4119,7 @@ extension CleanRooms {
     @inlinable
     public func listConfiguredAudienceModelAssociationsPaginator(
         _ input: ListConfiguredAudienceModelAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfiguredAudienceModelAssociationsInput, ListConfiguredAudienceModelAssociationsOutput> {
         return .init(
             input: input,
@@ -4139,7 +4139,7 @@ extension CleanRooms {
     public func listConfiguredAudienceModelAssociationsPaginator(
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfiguredAudienceModelAssociationsInput, ListConfiguredAudienceModelAssociationsOutput> {
         let input = ListConfiguredAudienceModelAssociationsInput(
             maxResults: maxResults, 
@@ -4156,7 +4156,7 @@ extension CleanRooms {
     @inlinable
     public func listIdMappingTablesPaginator(
         _ input: ListIdMappingTablesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdMappingTablesInput, ListIdMappingTablesOutput> {
         return .init(
             input: input,
@@ -4176,7 +4176,7 @@ extension CleanRooms {
     public func listIdMappingTablesPaginator(
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdMappingTablesInput, ListIdMappingTablesOutput> {
         let input = ListIdMappingTablesInput(
             maxResults: maxResults, 
@@ -4193,7 +4193,7 @@ extension CleanRooms {
     @inlinable
     public func listIdNamespaceAssociationsPaginator(
         _ input: ListIdNamespaceAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdNamespaceAssociationsInput, ListIdNamespaceAssociationsOutput> {
         return .init(
             input: input,
@@ -4213,7 +4213,7 @@ extension CleanRooms {
     public func listIdNamespaceAssociationsPaginator(
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdNamespaceAssociationsInput, ListIdNamespaceAssociationsOutput> {
         let input = ListIdNamespaceAssociationsInput(
             maxResults: maxResults, 
@@ -4230,7 +4230,7 @@ extension CleanRooms {
     @inlinable
     public func listIntermediateTableVersionsPaginator(
         _ input: ListIntermediateTableVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntermediateTableVersionsInput, ListIntermediateTableVersionsOutput> {
         return .init(
             input: input,
@@ -4252,7 +4252,7 @@ extension CleanRooms {
         intermediateTableIdentifier: String,
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntermediateTableVersionsInput, ListIntermediateTableVersionsOutput> {
         let input = ListIntermediateTableVersionsInput(
             intermediateTableIdentifier: intermediateTableIdentifier, 
@@ -4270,7 +4270,7 @@ extension CleanRooms {
     @inlinable
     public func listIntermediateTablesPaginator(
         _ input: ListIntermediateTablesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntermediateTablesInput, ListIntermediateTablesOutput> {
         return .init(
             input: input,
@@ -4290,7 +4290,7 @@ extension CleanRooms {
     public func listIntermediateTablesPaginator(
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntermediateTablesInput, ListIntermediateTablesOutput> {
         let input = ListIntermediateTablesInput(
             maxResults: maxResults, 
@@ -4307,7 +4307,7 @@ extension CleanRooms {
     @inlinable
     public func listPrivacyBudgetTemplatesPaginator(
         _ input: ListPrivacyBudgetTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrivacyBudgetTemplatesInput, ListPrivacyBudgetTemplatesOutput> {
         return .init(
             input: input,
@@ -4327,7 +4327,7 @@ extension CleanRooms {
     public func listPrivacyBudgetTemplatesPaginator(
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrivacyBudgetTemplatesInput, ListPrivacyBudgetTemplatesOutput> {
         let input = ListPrivacyBudgetTemplatesInput(
             maxResults: maxResults, 
@@ -4344,7 +4344,7 @@ extension CleanRooms {
     @inlinable
     public func listPrivacyBudgetsPaginator(
         _ input: ListPrivacyBudgetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrivacyBudgetsInput, ListPrivacyBudgetsOutput> {
         return .init(
             input: input,
@@ -4368,7 +4368,7 @@ extension CleanRooms {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         privacyBudgetType: PrivacyBudgetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrivacyBudgetsInput, ListPrivacyBudgetsOutput> {
         let input = ListPrivacyBudgetsInput(
             accessBudgetResourceArn: accessBudgetResourceArn, 
@@ -4387,7 +4387,7 @@ extension CleanRooms {
     @inlinable
     public func listProtectedJobsPaginator(
         _ input: ListProtectedJobsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProtectedJobsInput, ListProtectedJobsOutput> {
         return .init(
             input: input,
@@ -4409,7 +4409,7 @@ extension CleanRooms {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         status: ProtectedJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProtectedJobsInput, ListProtectedJobsOutput> {
         let input = ListProtectedJobsInput(
             maxResults: maxResults, 
@@ -4427,7 +4427,7 @@ extension CleanRooms {
     @inlinable
     public func listProtectedQueriesPaginator(
         _ input: ListProtectedQueriesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProtectedQueriesInput, ListProtectedQueriesOutput> {
         return .init(
             input: input,
@@ -4449,7 +4449,7 @@ extension CleanRooms {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         status: ProtectedQueryStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProtectedQueriesInput, ListProtectedQueriesOutput> {
         let input = ListProtectedQueriesInput(
             maxResults: maxResults, 

@@ -118,7 +118,7 @@ public struct NeptuneGraph: AWSService {
     /// Cancel the specified export task.
     @Sendable
     @inlinable
-    public func cancelExportTask(_ input: CancelExportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelExportTaskOutput {
+    public func cancelExportTask(_ input: CancelExportTaskInput, logger: Logger = .current) async throws -> CancelExportTaskOutput {
         try await self.client.execute(
             operation: "CancelExportTask", 
             path: "/exporttasks/{taskIdentifier}", 
@@ -136,7 +136,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func cancelExportTask(
         taskIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelExportTaskOutput {
         let input = CancelExportTaskInput(
             taskIdentifier: taskIdentifier
@@ -147,7 +147,7 @@ public struct NeptuneGraph: AWSService {
     /// Deletes the specified import task.
     @Sendable
     @inlinable
-    public func cancelImportTask(_ input: CancelImportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelImportTaskOutput {
+    public func cancelImportTask(_ input: CancelImportTaskInput, logger: Logger = .current) async throws -> CancelImportTaskOutput {
         try await self.client.execute(
             operation: "CancelImportTask", 
             path: "/importtasks/{taskIdentifier}", 
@@ -165,7 +165,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func cancelImportTask(
         taskIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelImportTaskOutput {
         let input = CancelImportTaskInput(
             taskIdentifier: taskIdentifier
@@ -176,7 +176,7 @@ public struct NeptuneGraph: AWSService {
     /// Cancels a specified query.
     @Sendable
     @inlinable
-    public func cancelQuery(_ input: CancelQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelQuery(_ input: CancelQueryInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelQuery", 
             path: "/queries/{queryId}", 
@@ -197,7 +197,7 @@ public struct NeptuneGraph: AWSService {
     public func cancelQuery(
         graphIdentifier: String,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelQueryInput(
             graphIdentifier: graphIdentifier, 
@@ -209,7 +209,7 @@ public struct NeptuneGraph: AWSService {
     /// Creates a new Neptune Analytics graph.
     @Sendable
     @inlinable
-    public func createGraph(_ input: CreateGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGraphOutput {
+    public func createGraph(_ input: CreateGraphInput, logger: Logger = .current) async throws -> CreateGraphOutput {
         try await self.client.execute(
             operation: "CreateGraph", 
             path: "/graphs", 
@@ -241,7 +241,7 @@ public struct NeptuneGraph: AWSService {
         replicaCount: Int? = nil,
         tags: [String: String]? = nil,
         vectorSearchConfiguration: VectorSearchConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGraphOutput {
         let input = CreateGraphInput(
             deletionProtection: deletionProtection, 
@@ -259,7 +259,7 @@ public struct NeptuneGraph: AWSService {
     /// Creates a snapshot of the specific graph.
     @Sendable
     @inlinable
-    public func createGraphSnapshot(_ input: CreateGraphSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGraphSnapshotOutput {
+    public func createGraphSnapshot(_ input: CreateGraphSnapshotInput, logger: Logger = .current) async throws -> CreateGraphSnapshotOutput {
         try await self.client.execute(
             operation: "CreateGraphSnapshot", 
             path: "/snapshots", 
@@ -281,7 +281,7 @@ public struct NeptuneGraph: AWSService {
         graphIdentifier: String,
         snapshotName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGraphSnapshotOutput {
         let input = CreateGraphSnapshotInput(
             graphIdentifier: graphIdentifier, 
@@ -294,7 +294,7 @@ public struct NeptuneGraph: AWSService {
     /// Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. The data can be loaded from files in S3 that in either the Gremlin CSV format or the openCypher load format.
     @Sendable
     @inlinable
-    public func createGraphUsingImportTask(_ input: CreateGraphUsingImportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGraphUsingImportTaskOutput {
+    public func createGraphUsingImportTask(_ input: CreateGraphUsingImportTaskInput, logger: Logger = .current) async throws -> CreateGraphUsingImportTaskOutput {
         try await self.client.execute(
             operation: "CreateGraphUsingImportTask", 
             path: "/importtasks", 
@@ -342,7 +342,7 @@ public struct NeptuneGraph: AWSService {
         source: String,
         tags: [String: String]? = nil,
         vectorSearchConfiguration: VectorSearchConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGraphUsingImportTaskOutput {
         let input = CreateGraphUsingImportTaskInput(
             blankNodeHandling: blankNodeHandling, 
@@ -368,7 +368,7 @@ public struct NeptuneGraph: AWSService {
     /// Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint.  VPC endpoint charges apply.
     @Sendable
     @inlinable
-    public func createPrivateGraphEndpoint(_ input: CreatePrivateGraphEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePrivateGraphEndpointOutput {
+    public func createPrivateGraphEndpoint(_ input: CreatePrivateGraphEndpointInput, logger: Logger = .current) async throws -> CreatePrivateGraphEndpointOutput {
         try await self.client.execute(
             operation: "CreatePrivateGraphEndpoint", 
             path: "/graphs/{graphIdentifier}/endpoints/", 
@@ -392,7 +392,7 @@ public struct NeptuneGraph: AWSService {
         subnetIds: [String]? = nil,
         vpcId: String? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePrivateGraphEndpointOutput {
         let input = CreatePrivateGraphEndpointInput(
             graphIdentifier: graphIdentifier, 
@@ -406,7 +406,7 @@ public struct NeptuneGraph: AWSService {
     /// Deletes the specified graph. Graphs cannot be deleted if delete-protection is enabled.
     @Sendable
     @inlinable
-    public func deleteGraph(_ input: DeleteGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGraphOutput {
+    public func deleteGraph(_ input: DeleteGraphInput, logger: Logger = .current) async throws -> DeleteGraphOutput {
         try await self.client.execute(
             operation: "DeleteGraph", 
             path: "/graphs/{graphIdentifier}", 
@@ -426,7 +426,7 @@ public struct NeptuneGraph: AWSService {
     public func deleteGraph(
         graphIdentifier: String,
         skipSnapshot: Bool,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGraphOutput {
         let input = DeleteGraphInput(
             graphIdentifier: graphIdentifier, 
@@ -438,7 +438,7 @@ public struct NeptuneGraph: AWSService {
     /// Deletes the specified graph snapshot.
     @Sendable
     @inlinable
-    public func deleteGraphSnapshot(_ input: DeleteGraphSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGraphSnapshotOutput {
+    public func deleteGraphSnapshot(_ input: DeleteGraphSnapshotInput, logger: Logger = .current) async throws -> DeleteGraphSnapshotOutput {
         try await self.client.execute(
             operation: "DeleteGraphSnapshot", 
             path: "/snapshots/{snapshotIdentifier}", 
@@ -456,7 +456,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func deleteGraphSnapshot(
         snapshotIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGraphSnapshotOutput {
         let input = DeleteGraphSnapshotInput(
             snapshotIdentifier: snapshotIdentifier
@@ -467,7 +467,7 @@ public struct NeptuneGraph: AWSService {
     /// Deletes a private graph endpoint.
     @Sendable
     @inlinable
-    public func deletePrivateGraphEndpoint(_ input: DeletePrivateGraphEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePrivateGraphEndpointOutput {
+    public func deletePrivateGraphEndpoint(_ input: DeletePrivateGraphEndpointInput, logger: Logger = .current) async throws -> DeletePrivateGraphEndpointOutput {
         try await self.client.execute(
             operation: "DeletePrivateGraphEndpoint", 
             path: "/graphs/{graphIdentifier}/endpoints/{vpcId}", 
@@ -487,7 +487,7 @@ public struct NeptuneGraph: AWSService {
     public func deletePrivateGraphEndpoint(
         graphIdentifier: String,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePrivateGraphEndpointOutput {
         let input = DeletePrivateGraphEndpointInput(
             graphIdentifier: graphIdentifier, 
@@ -499,7 +499,7 @@ public struct NeptuneGraph: AWSService {
     /// Execute an openCypher query.  When invoking this operation in a Neptune Analytics cluster, the IAM user or role making the request must have a policy attached that allows one of the following IAM actions in that cluster, depending on the query:    neptune-graph:ReadDataViaQuery   neptune-graph:WriteDataViaQuery   neptune-graph:DeleteDataViaQuery
     @Sendable
     @inlinable
-    public func executeQuery(_ input: ExecuteQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteQueryOutput {
+    public func executeQuery(_ input: ExecuteQueryInput, logger: Logger = .current) async throws -> ExecuteQueryOutput {
         try await self.client.execute(
             operation: "ExecuteQuery", 
             path: "/queries", 
@@ -530,7 +530,7 @@ public struct NeptuneGraph: AWSService {
         planCache: PlanCacheType? = nil,
         queryString: String,
         queryTimeoutMilliseconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteQueryOutput {
         let input = ExecuteQueryInput(
             explainMode: explainMode, 
@@ -547,7 +547,7 @@ public struct NeptuneGraph: AWSService {
     /// Retrieves a specified export task.
     @Sendable
     @inlinable
-    public func getExportTask(_ input: GetExportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportTaskOutput {
+    public func getExportTask(_ input: GetExportTaskInput, logger: Logger = .current) async throws -> GetExportTaskOutput {
         try await self.client.execute(
             operation: "GetExportTask", 
             path: "/exporttasks/{taskIdentifier}", 
@@ -565,7 +565,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func getExportTask(
         taskIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportTaskOutput {
         let input = GetExportTaskInput(
             taskIdentifier: taskIdentifier
@@ -576,7 +576,7 @@ public struct NeptuneGraph: AWSService {
     /// Gets information about a specified graph.
     @Sendable
     @inlinable
-    public func getGraph(_ input: GetGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGraphOutput {
+    public func getGraph(_ input: GetGraphInput, logger: Logger = .current) async throws -> GetGraphOutput {
         try await self.client.execute(
             operation: "GetGraph", 
             path: "/graphs/{graphIdentifier}", 
@@ -594,7 +594,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func getGraph(
         graphIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGraphOutput {
         let input = GetGraphInput(
             graphIdentifier: graphIdentifier
@@ -605,7 +605,7 @@ public struct NeptuneGraph: AWSService {
     /// Retrieves a specified graph snapshot.
     @Sendable
     @inlinable
-    public func getGraphSnapshot(_ input: GetGraphSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGraphSnapshotOutput {
+    public func getGraphSnapshot(_ input: GetGraphSnapshotInput, logger: Logger = .current) async throws -> GetGraphSnapshotOutput {
         try await self.client.execute(
             operation: "GetGraphSnapshot", 
             path: "/snapshots/{snapshotIdentifier}", 
@@ -623,7 +623,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func getGraphSnapshot(
         snapshotIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGraphSnapshotOutput {
         let input = GetGraphSnapshotInput(
             snapshotIdentifier: snapshotIdentifier
@@ -634,7 +634,7 @@ public struct NeptuneGraph: AWSService {
     /// Gets a graph summary for a property graph.
     @Sendable
     @inlinable
-    public func getGraphSummary(_ input: GetGraphSummaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGraphSummaryOutput {
+    public func getGraphSummary(_ input: GetGraphSummaryInput, logger: Logger = .current) async throws -> GetGraphSummaryOutput {
         try await self.client.execute(
             operation: "GetGraphSummary", 
             path: "/summary", 
@@ -655,7 +655,7 @@ public struct NeptuneGraph: AWSService {
     public func getGraphSummary(
         graphIdentifier: String,
         mode: GraphSummaryMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGraphSummaryOutput {
         let input = GetGraphSummaryInput(
             graphIdentifier: graphIdentifier, 
@@ -667,7 +667,7 @@ public struct NeptuneGraph: AWSService {
     /// Retrieves a specified import task.
     @Sendable
     @inlinable
-    public func getImportTask(_ input: GetImportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportTaskOutput {
+    public func getImportTask(_ input: GetImportTaskInput, logger: Logger = .current) async throws -> GetImportTaskOutput {
         try await self.client.execute(
             operation: "GetImportTask", 
             path: "/importtasks/{taskIdentifier}", 
@@ -685,7 +685,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func getImportTask(
         taskIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportTaskOutput {
         let input = GetImportTaskInput(
             taskIdentifier: taskIdentifier
@@ -696,7 +696,7 @@ public struct NeptuneGraph: AWSService {
     /// Retrieves information about a specified private endpoint.
     @Sendable
     @inlinable
-    public func getPrivateGraphEndpoint(_ input: GetPrivateGraphEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPrivateGraphEndpointOutput {
+    public func getPrivateGraphEndpoint(_ input: GetPrivateGraphEndpointInput, logger: Logger = .current) async throws -> GetPrivateGraphEndpointOutput {
         try await self.client.execute(
             operation: "GetPrivateGraphEndpoint", 
             path: "/graphs/{graphIdentifier}/endpoints/{vpcId}", 
@@ -716,7 +716,7 @@ public struct NeptuneGraph: AWSService {
     public func getPrivateGraphEndpoint(
         graphIdentifier: String,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPrivateGraphEndpointOutput {
         let input = GetPrivateGraphEndpointInput(
             graphIdentifier: graphIdentifier, 
@@ -728,7 +728,7 @@ public struct NeptuneGraph: AWSService {
     /// Retrieves the status of a specified query.   When invoking this operation in a Neptune Analytics cluster, the IAM user or role making the request must have the neptune-graph:GetQueryStatus IAM action attached.
     @Sendable
     @inlinable
-    public func getQuery(_ input: GetQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryOutput {
+    public func getQuery(_ input: GetQueryInput, logger: Logger = .current) async throws -> GetQueryOutput {
         try await self.client.execute(
             operation: "GetQuery", 
             path: "/queries/{queryId}", 
@@ -749,7 +749,7 @@ public struct NeptuneGraph: AWSService {
     public func getQuery(
         graphIdentifier: String,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryOutput {
         let input = GetQueryInput(
             graphIdentifier: graphIdentifier, 
@@ -761,7 +761,7 @@ public struct NeptuneGraph: AWSService {
     /// Retrieves a list of export tasks.
     @Sendable
     @inlinable
-    public func listExportTasks(_ input: ListExportTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportTasksOutput {
+    public func listExportTasks(_ input: ListExportTasksInput, logger: Logger = .current) async throws -> ListExportTasksOutput {
         try await self.client.execute(
             operation: "ListExportTasks", 
             path: "/exporttasks", 
@@ -783,7 +783,7 @@ public struct NeptuneGraph: AWSService {
         graphIdentifier: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportTasksOutput {
         let input = ListExportTasksInput(
             graphIdentifier: graphIdentifier, 
@@ -796,7 +796,7 @@ public struct NeptuneGraph: AWSService {
     /// Lists available snapshots of a specified Neptune Analytics graph.
     @Sendable
     @inlinable
-    public func listGraphSnapshots(_ input: ListGraphSnapshotsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGraphSnapshotsOutput {
+    public func listGraphSnapshots(_ input: ListGraphSnapshotsInput, logger: Logger = .current) async throws -> ListGraphSnapshotsOutput {
         try await self.client.execute(
             operation: "ListGraphSnapshots", 
             path: "/snapshots", 
@@ -818,7 +818,7 @@ public struct NeptuneGraph: AWSService {
         graphIdentifier: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGraphSnapshotsOutput {
         let input = ListGraphSnapshotsInput(
             graphIdentifier: graphIdentifier, 
@@ -831,7 +831,7 @@ public struct NeptuneGraph: AWSService {
     /// Lists available Neptune Analytics graphs.
     @Sendable
     @inlinable
-    public func listGraphs(_ input: ListGraphsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGraphsOutput {
+    public func listGraphs(_ input: ListGraphsInput, logger: Logger = .current) async throws -> ListGraphsOutput {
         try await self.client.execute(
             operation: "ListGraphs", 
             path: "/graphs", 
@@ -851,7 +851,7 @@ public struct NeptuneGraph: AWSService {
     public func listGraphs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGraphsOutput {
         let input = ListGraphsInput(
             maxResults: maxResults, 
@@ -863,7 +863,7 @@ public struct NeptuneGraph: AWSService {
     /// Lists import tasks.
     @Sendable
     @inlinable
-    public func listImportTasks(_ input: ListImportTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportTasksOutput {
+    public func listImportTasks(_ input: ListImportTasksInput, logger: Logger = .current) async throws -> ListImportTasksOutput {
         try await self.client.execute(
             operation: "ListImportTasks", 
             path: "/importtasks", 
@@ -885,7 +885,7 @@ public struct NeptuneGraph: AWSService {
         graphIdentifier: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportTasksOutput {
         let input = ListImportTasksInput(
             graphIdentifier: graphIdentifier, 
@@ -898,7 +898,7 @@ public struct NeptuneGraph: AWSService {
     /// Lists private endpoints for a specified Neptune Analytics graph.
     @Sendable
     @inlinable
-    public func listPrivateGraphEndpoints(_ input: ListPrivateGraphEndpointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrivateGraphEndpointsOutput {
+    public func listPrivateGraphEndpoints(_ input: ListPrivateGraphEndpointsInput, logger: Logger = .current) async throws -> ListPrivateGraphEndpointsOutput {
         try await self.client.execute(
             operation: "ListPrivateGraphEndpoints", 
             path: "/graphs/{graphIdentifier}/endpoints/", 
@@ -920,7 +920,7 @@ public struct NeptuneGraph: AWSService {
         graphIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrivateGraphEndpointsOutput {
         let input = ListPrivateGraphEndpointsInput(
             graphIdentifier: graphIdentifier, 
@@ -933,7 +933,7 @@ public struct NeptuneGraph: AWSService {
     /// Lists active openCypher queries.
     @Sendable
     @inlinable
-    public func listQueries(_ input: ListQueriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueriesOutput {
+    public func listQueries(_ input: ListQueriesInput, logger: Logger = .current) async throws -> ListQueriesOutput {
         try await self.client.execute(
             operation: "ListQueries", 
             path: "/queries", 
@@ -956,7 +956,7 @@ public struct NeptuneGraph: AWSService {
         graphIdentifier: String,
         maxResults: Int,
         state: QueryStateInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueriesOutput {
         let input = ListQueriesInput(
             graphIdentifier: graphIdentifier, 
@@ -969,7 +969,7 @@ public struct NeptuneGraph: AWSService {
     /// Lists tags associated with a specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -987,7 +987,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -998,7 +998,7 @@ public struct NeptuneGraph: AWSService {
     /// Empties the data from a specified Neptune Analytics graph.
     @Sendable
     @inlinable
-    public func resetGraph(_ input: ResetGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetGraphOutput {
+    public func resetGraph(_ input: ResetGraphInput, logger: Logger = .current) async throws -> ResetGraphOutput {
         try await self.client.execute(
             operation: "ResetGraph", 
             path: "/graphs/{graphIdentifier}", 
@@ -1018,7 +1018,7 @@ public struct NeptuneGraph: AWSService {
     public func resetGraph(
         graphIdentifier: String,
         skipSnapshot: Bool,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetGraphOutput {
         let input = ResetGraphInput(
             graphIdentifier: graphIdentifier, 
@@ -1030,7 +1030,7 @@ public struct NeptuneGraph: AWSService {
     /// Restores a graph from a snapshot.
     @Sendable
     @inlinable
-    public func restoreGraphFromSnapshot(_ input: RestoreGraphFromSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreGraphFromSnapshotOutput {
+    public func restoreGraphFromSnapshot(_ input: RestoreGraphFromSnapshotInput, logger: Logger = .current) async throws -> RestoreGraphFromSnapshotOutput {
         try await self.client.execute(
             operation: "RestoreGraphFromSnapshot", 
             path: "/snapshots/{snapshotIdentifier}/restore", 
@@ -1060,7 +1060,7 @@ public struct NeptuneGraph: AWSService {
         replicaCount: Int? = nil,
         snapshotIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreGraphFromSnapshotOutput {
         let input = RestoreGraphFromSnapshotInput(
             deletionProtection: deletionProtection, 
@@ -1077,7 +1077,7 @@ public struct NeptuneGraph: AWSService {
     /// Export data from an existing Neptune Analytics graph to Amazon S3. The graph state should be AVAILABLE.
     @Sendable
     @inlinable
-    public func startExportTask(_ input: StartExportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartExportTaskOutput {
+    public func startExportTask(_ input: StartExportTaskInput, logger: Logger = .current) async throws -> StartExportTaskOutput {
         try await self.client.execute(
             operation: "StartExportTask", 
             path: "/exporttasks", 
@@ -1109,7 +1109,7 @@ public struct NeptuneGraph: AWSService {
         parquetType: ParquetType? = nil,
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartExportTaskOutput {
         let input = StartExportTaskInput(
             destination: destination, 
@@ -1127,7 +1127,7 @@ public struct NeptuneGraph: AWSService {
     /// Starts the specific graph.
     @Sendable
     @inlinable
-    public func startGraph(_ input: StartGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartGraphOutput {
+    public func startGraph(_ input: StartGraphInput, logger: Logger = .current) async throws -> StartGraphOutput {
         try await self.client.execute(
             operation: "StartGraph", 
             path: "/graphs/{graphIdentifier}/start", 
@@ -1145,7 +1145,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func startGraph(
         graphIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartGraphOutput {
         let input = StartGraphInput(
             graphIdentifier: graphIdentifier
@@ -1156,7 +1156,7 @@ public struct NeptuneGraph: AWSService {
     /// Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state.
     @Sendable
     @inlinable
-    public func startImportTask(_ input: StartImportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportTaskOutput {
+    public func startImportTask(_ input: StartImportTaskInput, logger: Logger = .current) async throws -> StartImportTaskOutput {
         try await self.client.execute(
             operation: "StartImportTask", 
             path: "/graphs/{graphIdentifier}/importtasks", 
@@ -1188,7 +1188,7 @@ public struct NeptuneGraph: AWSService {
         parquetType: ParquetType? = nil,
         roleArn: String,
         source: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportTaskOutput {
         let input = StartImportTaskInput(
             blankNodeHandling: blankNodeHandling, 
@@ -1206,7 +1206,7 @@ public struct NeptuneGraph: AWSService {
     /// Stops the specific graph.
     @Sendable
     @inlinable
-    public func stopGraph(_ input: StopGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopGraphOutput {
+    public func stopGraph(_ input: StopGraphInput, logger: Logger = .current) async throws -> StopGraphOutput {
         try await self.client.execute(
             operation: "StopGraph", 
             path: "/graphs/{graphIdentifier}/stop", 
@@ -1224,7 +1224,7 @@ public struct NeptuneGraph: AWSService {
     @inlinable
     public func stopGraph(
         graphIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopGraphOutput {
         let input = StopGraphInput(
             graphIdentifier: graphIdentifier
@@ -1235,7 +1235,7 @@ public struct NeptuneGraph: AWSService {
     /// Adds tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1255,7 +1255,7 @@ public struct NeptuneGraph: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1267,7 +1267,7 @@ public struct NeptuneGraph: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1287,7 +1287,7 @@ public struct NeptuneGraph: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1299,7 +1299,7 @@ public struct NeptuneGraph: AWSService {
     /// Updates the configuration of a specified Neptune Analytics graph
     @Sendable
     @inlinable
-    public func updateGraph(_ input: UpdateGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGraphOutput {
+    public func updateGraph(_ input: UpdateGraphInput, logger: Logger = .current) async throws -> UpdateGraphOutput {
         try await self.client.execute(
             operation: "UpdateGraph", 
             path: "/graphs/{graphIdentifier}", 
@@ -1323,7 +1323,7 @@ public struct NeptuneGraph: AWSService {
         graphIdentifier: String,
         provisionedMemory: Int? = nil,
         publicConnectivity: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGraphOutput {
         let input = UpdateGraphInput(
             deletionProtection: deletionProtection, 
@@ -1356,7 +1356,7 @@ extension NeptuneGraph {
     @inlinable
     public func listExportTasksPaginator(
         _ input: ListExportTasksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExportTasksInput, ListExportTasksOutput> {
         return .init(
             input: input,
@@ -1376,7 +1376,7 @@ extension NeptuneGraph {
     public func listExportTasksPaginator(
         graphIdentifier: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExportTasksInput, ListExportTasksOutput> {
         let input = ListExportTasksInput(
             graphIdentifier: graphIdentifier, 
@@ -1393,7 +1393,7 @@ extension NeptuneGraph {
     @inlinable
     public func listGraphSnapshotsPaginator(
         _ input: ListGraphSnapshotsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGraphSnapshotsInput, ListGraphSnapshotsOutput> {
         return .init(
             input: input,
@@ -1413,7 +1413,7 @@ extension NeptuneGraph {
     public func listGraphSnapshotsPaginator(
         graphIdentifier: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGraphSnapshotsInput, ListGraphSnapshotsOutput> {
         let input = ListGraphSnapshotsInput(
             graphIdentifier: graphIdentifier, 
@@ -1430,7 +1430,7 @@ extension NeptuneGraph {
     @inlinable
     public func listGraphsPaginator(
         _ input: ListGraphsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGraphsInput, ListGraphsOutput> {
         return .init(
             input: input,
@@ -1448,7 +1448,7 @@ extension NeptuneGraph {
     @inlinable
     public func listGraphsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGraphsInput, ListGraphsOutput> {
         let input = ListGraphsInput(
             maxResults: maxResults
@@ -1464,7 +1464,7 @@ extension NeptuneGraph {
     @inlinable
     public func listImportTasksPaginator(
         _ input: ListImportTasksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportTasksInput, ListImportTasksOutput> {
         return .init(
             input: input,
@@ -1484,7 +1484,7 @@ extension NeptuneGraph {
     public func listImportTasksPaginator(
         graphIdentifier: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportTasksInput, ListImportTasksOutput> {
         let input = ListImportTasksInput(
             graphIdentifier: graphIdentifier, 
@@ -1501,7 +1501,7 @@ extension NeptuneGraph {
     @inlinable
     public func listPrivateGraphEndpointsPaginator(
         _ input: ListPrivateGraphEndpointsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrivateGraphEndpointsInput, ListPrivateGraphEndpointsOutput> {
         return .init(
             input: input,
@@ -1521,7 +1521,7 @@ extension NeptuneGraph {
     public func listPrivateGraphEndpointsPaginator(
         graphIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrivateGraphEndpointsInput, ListPrivateGraphEndpointsOutput> {
         let input = ListPrivateGraphEndpointsInput(
             graphIdentifier: graphIdentifier, 
@@ -1598,7 +1598,7 @@ extension NeptuneGraph {
     public func waitUntilExportTaskCancelled(
         _ input: GetExportTaskInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetExportTaskInput, _>(
             acceptors: [
@@ -1619,7 +1619,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilExportTaskCancelled(
         taskIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetExportTaskInput(
             taskIdentifier: taskIdentifier
@@ -1636,7 +1636,7 @@ extension NeptuneGraph {
     public func waitUntilExportTaskSuccessful(
         _ input: GetExportTaskInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetExportTaskInput, _>(
             acceptors: [
@@ -1659,7 +1659,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilExportTaskSuccessful(
         taskIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetExportTaskInput(
             taskIdentifier: taskIdentifier
@@ -1676,7 +1676,7 @@ extension NeptuneGraph {
     public func waitUntilGraphAvailable(
         _ input: GetGraphInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetGraphInput, _>(
             acceptors: [
@@ -1698,7 +1698,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilGraphAvailable(
         graphIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetGraphInput(
             graphIdentifier: graphIdentifier
@@ -1715,7 +1715,7 @@ extension NeptuneGraph {
     public func waitUntilGraphDeleted(
         _ input: GetGraphInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetGraphInput, _>(
             acceptors: [
@@ -1736,7 +1736,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilGraphDeleted(
         graphIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetGraphInput(
             graphIdentifier: graphIdentifier
@@ -1753,7 +1753,7 @@ extension NeptuneGraph {
     public func waitUntilGraphSnapshotAvailable(
         _ input: GetGraphSnapshotInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetGraphSnapshotInput, _>(
             acceptors: [
@@ -1775,7 +1775,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilGraphSnapshotAvailable(
         snapshotIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetGraphSnapshotInput(
             snapshotIdentifier: snapshotIdentifier
@@ -1792,7 +1792,7 @@ extension NeptuneGraph {
     public func waitUntilGraphSnapshotDeleted(
         _ input: GetGraphSnapshotInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetGraphSnapshotInput, _>(
             acceptors: [
@@ -1813,7 +1813,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilGraphSnapshotDeleted(
         snapshotIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetGraphSnapshotInput(
             snapshotIdentifier: snapshotIdentifier
@@ -1830,7 +1830,7 @@ extension NeptuneGraph {
     public func waitUntilGraphStopped(
         _ input: GetGraphInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetGraphInput, _>(
             acceptors: [
@@ -1851,7 +1851,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilGraphStopped(
         graphIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetGraphInput(
             graphIdentifier: graphIdentifier
@@ -1868,7 +1868,7 @@ extension NeptuneGraph {
     public func waitUntilImportTaskCancelled(
         _ input: GetImportTaskInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetImportTaskInput, _>(
             acceptors: [
@@ -1889,7 +1889,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilImportTaskCancelled(
         taskIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetImportTaskInput(
             taskIdentifier: taskIdentifier
@@ -1906,7 +1906,7 @@ extension NeptuneGraph {
     public func waitUntilImportTaskSuccessful(
         _ input: GetImportTaskInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetImportTaskInput, _>(
             acceptors: [
@@ -1930,7 +1930,7 @@ extension NeptuneGraph {
     @inlinable
     public func waitUntilImportTaskSuccessful(
         taskIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetImportTaskInput(
             taskIdentifier: taskIdentifier
@@ -1947,7 +1947,7 @@ extension NeptuneGraph {
     public func waitUntilPrivateGraphEndpointAvailable(
         _ input: GetPrivateGraphEndpointInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPrivateGraphEndpointInput, _>(
             acceptors: [
@@ -1971,7 +1971,7 @@ extension NeptuneGraph {
     public func waitUntilPrivateGraphEndpointAvailable(
         graphIdentifier: String,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPrivateGraphEndpointInput(
             graphIdentifier: graphIdentifier, 
@@ -1989,7 +1989,7 @@ extension NeptuneGraph {
     public func waitUntilPrivateGraphEndpointDeleted(
         _ input: GetPrivateGraphEndpointInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPrivateGraphEndpointInput, _>(
             acceptors: [
@@ -2012,7 +2012,7 @@ extension NeptuneGraph {
     public func waitUntilPrivateGraphEndpointDeleted(
         graphIdentifier: String,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPrivateGraphEndpointInput(
             graphIdentifier: graphIdentifier, 

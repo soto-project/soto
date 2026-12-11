@@ -119,7 +119,7 @@ public struct RUM: AWSService {
     /// API Reference: https://docs.aws.amazon.com/rum/latest/developerguide/BatchCreateRumMetricDefinitions.html
     @Sendable
     @inlinable
-    public func batchCreateRumMetricDefinitions(_ input: BatchCreateRumMetricDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateRumMetricDefinitionsResponse {
+    public func batchCreateRumMetricDefinitions(_ input: BatchCreateRumMetricDefinitionsRequest, logger: Logger = .current) async throws -> BatchCreateRumMetricDefinitionsResponse {
         try await self.client.execute(
             operation: "BatchCreateRumMetricDefinitions", 
             path: "/rummetrics/{AppMonitorName}/metrics", 
@@ -144,7 +144,7 @@ public struct RUM: AWSService {
         destination: MetricDestination,
         destinationArn: String? = nil,
         metricDefinitions: [MetricDefinitionRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateRumMetricDefinitionsResponse {
         let input = BatchCreateRumMetricDefinitionsRequest(
             appMonitorName: appMonitorName, 
@@ -159,7 +159,7 @@ public struct RUM: AWSService {
     /// API Reference: https://docs.aws.amazon.com/rum/latest/developerguide/BatchDeleteRumMetricDefinitions.html
     @Sendable
     @inlinable
-    public func batchDeleteRumMetricDefinitions(_ input: BatchDeleteRumMetricDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteRumMetricDefinitionsResponse {
+    public func batchDeleteRumMetricDefinitions(_ input: BatchDeleteRumMetricDefinitionsRequest, logger: Logger = .current) async throws -> BatchDeleteRumMetricDefinitionsResponse {
         try await self.client.execute(
             operation: "BatchDeleteRumMetricDefinitions", 
             path: "/rummetrics/{AppMonitorName}/metrics", 
@@ -184,7 +184,7 @@ public struct RUM: AWSService {
         destination: MetricDestination,
         destinationArn: String? = nil,
         metricDefinitionIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteRumMetricDefinitionsResponse {
         let input = BatchDeleteRumMetricDefinitionsRequest(
             appMonitorName: appMonitorName, 
@@ -199,7 +199,7 @@ public struct RUM: AWSService {
     /// API Reference: https://docs.aws.amazon.com/rum/latest/developerguide/BatchGetRumMetricDefinitions.html
     @Sendable
     @inlinable
-    public func batchGetRumMetricDefinitions(_ input: BatchGetRumMetricDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetRumMetricDefinitionsResponse {
+    public func batchGetRumMetricDefinitions(_ input: BatchGetRumMetricDefinitionsRequest, logger: Logger = .current) async throws -> BatchGetRumMetricDefinitionsResponse {
         try await self.client.execute(
             operation: "BatchGetRumMetricDefinitions", 
             path: "/rummetrics/{AppMonitorName}/metrics", 
@@ -226,7 +226,7 @@ public struct RUM: AWSService {
         destinationArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetRumMetricDefinitionsResponse {
         let input = BatchGetRumMetricDefinitionsRequest(
             appMonitorName: appMonitorName, 
@@ -242,7 +242,7 @@ public struct RUM: AWSService {
     /// API Reference: https://docs.aws.amazon.com/rum/latest/developerguide/CreateAppMonitor.html
     @Sendable
     @inlinable
-    public func createAppMonitor(_ input: CreateAppMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppMonitorResponse {
+    public func createAppMonitor(_ input: CreateAppMonitorRequest, logger: Logger = .current) async throws -> CreateAppMonitorResponse {
         try await self.client.execute(
             operation: "CreateAppMonitor", 
             path: "/appmonitor", 
@@ -277,7 +277,7 @@ public struct RUM: AWSService {
         name: String,
         platform: AppMonitorPlatform? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppMonitorResponse {
         let input = CreateAppMonitorRequest(
             appMonitorConfiguration: appMonitorConfiguration, 
@@ -296,7 +296,7 @@ public struct RUM: AWSService {
     /// Deletes an existing app monitor. This immediately stops the collection of data.
     @Sendable
     @inlinable
-    public func deleteAppMonitor(_ input: DeleteAppMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppMonitorResponse {
+    public func deleteAppMonitor(_ input: DeleteAppMonitorRequest, logger: Logger = .current) async throws -> DeleteAppMonitorResponse {
         try await self.client.execute(
             operation: "DeleteAppMonitor", 
             path: "/appmonitor/{Name}", 
@@ -314,7 +314,7 @@ public struct RUM: AWSService {
     @inlinable
     public func deleteAppMonitor(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppMonitorResponse {
         let input = DeleteAppMonitorRequest(
             name: name
@@ -325,7 +325,7 @@ public struct RUM: AWSService {
     /// Removes the association of a resource-based policy from an app monitor.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/appmonitor/{Name}/policy", 
@@ -345,7 +345,7 @@ public struct RUM: AWSService {
     public func deleteResourcePolicy(
         name: String,
         policyRevisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             name: name, 
@@ -357,7 +357,7 @@ public struct RUM: AWSService {
     /// Deletes a destination for CloudWatch RUM extended metrics, so that the specified app monitor stops sending extended metrics to that destination.
     @Sendable
     @inlinable
-    public func deleteRumMetricsDestination(_ input: DeleteRumMetricsDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRumMetricsDestinationResponse {
+    public func deleteRumMetricsDestination(_ input: DeleteRumMetricsDestinationRequest, logger: Logger = .current) async throws -> DeleteRumMetricsDestinationResponse {
         try await self.client.execute(
             operation: "DeleteRumMetricsDestination", 
             path: "/rummetrics/{AppMonitorName}/metricsdestination", 
@@ -379,7 +379,7 @@ public struct RUM: AWSService {
         appMonitorName: String,
         destination: MetricDestination,
         destinationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRumMetricsDestinationResponse {
         let input = DeleteRumMetricsDestinationRequest(
             appMonitorName: appMonitorName, 
@@ -392,7 +392,7 @@ public struct RUM: AWSService {
     /// Retrieves the complete configuration information for one app monitor.
     @Sendable
     @inlinable
-    public func getAppMonitor(_ input: GetAppMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppMonitorResponse {
+    public func getAppMonitor(_ input: GetAppMonitorRequest, logger: Logger = .current) async throws -> GetAppMonitorResponse {
         try await self.client.execute(
             operation: "GetAppMonitor", 
             path: "/appmonitor/{Name}", 
@@ -410,7 +410,7 @@ public struct RUM: AWSService {
     @inlinable
     public func getAppMonitor(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppMonitorResponse {
         let input = GetAppMonitorRequest(
             name: name
@@ -421,7 +421,7 @@ public struct RUM: AWSService {
     /// Retrieves the raw performance events that RUM has collected from your web application, so that you can do your own processing or analysis of this data.
     @Sendable
     @inlinable
-    public func getAppMonitorData(_ input: GetAppMonitorDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppMonitorDataResponse {
+    public func getAppMonitorData(_ input: GetAppMonitorDataRequest, logger: Logger = .current) async throws -> GetAppMonitorDataResponse {
         try await self.client.execute(
             operation: "GetAppMonitorData", 
             path: "/appmonitor/{Name}/data", 
@@ -447,7 +447,7 @@ public struct RUM: AWSService {
         name: String,
         nextToken: String? = nil,
         timeRange: TimeRange,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppMonitorDataResponse {
         let input = GetAppMonitorDataRequest(
             filters: filters, 
@@ -462,7 +462,7 @@ public struct RUM: AWSService {
     /// Use this operation to retrieve information about a resource-based policy that is attached to an app monitor.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/appmonitor/{Name}/policy", 
@@ -480,7 +480,7 @@ public struct RUM: AWSService {
     @inlinable
     public func getResourcePolicy(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             name: name
@@ -491,7 +491,7 @@ public struct RUM: AWSService {
     /// Returns a list of the Amazon CloudWatch RUM app monitors in the account.
     @Sendable
     @inlinable
-    public func listAppMonitors(_ input: ListAppMonitorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppMonitorsResponse {
+    public func listAppMonitors(_ input: ListAppMonitorsRequest, logger: Logger = .current) async throws -> ListAppMonitorsResponse {
         try await self.client.execute(
             operation: "ListAppMonitors", 
             path: "/appmonitors", 
@@ -511,7 +511,7 @@ public struct RUM: AWSService {
     public func listAppMonitors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppMonitorsResponse {
         let input = ListAppMonitorsRequest(
             maxResults: maxResults, 
@@ -523,7 +523,7 @@ public struct RUM: AWSService {
     /// Returns a list of destinations that you have created to receive RUM extended metrics, for the specified app monitor. For more information about extended metrics, see AddRumMetrics.
     @Sendable
     @inlinable
-    public func listRumMetricsDestinations(_ input: ListRumMetricsDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRumMetricsDestinationsResponse {
+    public func listRumMetricsDestinations(_ input: ListRumMetricsDestinationsRequest, logger: Logger = .current) async throws -> ListRumMetricsDestinationsResponse {
         try await self.client.execute(
             operation: "ListRumMetricsDestinations", 
             path: "/rummetrics/{AppMonitorName}/metricsdestination", 
@@ -545,7 +545,7 @@ public struct RUM: AWSService {
         appMonitorName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRumMetricsDestinationsResponse {
         let input = ListRumMetricsDestinationsRequest(
             appMonitorName: appMonitorName, 
@@ -558,7 +558,7 @@ public struct RUM: AWSService {
     /// Displays the tags associated with a CloudWatch RUM resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -576,7 +576,7 @@ public struct RUM: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -587,7 +587,7 @@ public struct RUM: AWSService {
     /// Use this operation to assign a resource-based policy to a CloudWatch RUM app monitor to control access to it. Each app monitor can have one resource-based policy. The maximum size of the policy is 4 KB. To learn more about using resource policies with RUM, see Using resource-based policies with CloudWatch RUM.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/appmonitor/{Name}/policy", 
@@ -609,7 +609,7 @@ public struct RUM: AWSService {
         name: String,
         policyDocument: String,
         policyRevisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             name: name, 
@@ -622,7 +622,7 @@ public struct RUM: AWSService {
     /// Sends telemetry events about your application performance and user behavior to CloudWatch RUM. The code snippet that RUM generates for you to add to your application includes PutRumEvents operations to send this data to RUM. Each PutRumEvents operation can send a batch of events from one user session.
     @Sendable
     @inlinable
-    public func putRumEvents(_ input: PutRumEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRumEventsResponse {
+    public func putRumEvents(_ input: PutRumEventsRequest, logger: Logger = .current) async throws -> PutRumEventsResponse {
         try await self.client.execute(
             operation: "PutRumEvents", 
             path: "/appmonitors/{Id}/", 
@@ -651,7 +651,7 @@ public struct RUM: AWSService {
         id: String,
         rumEvents: [RumEvent],
         userDetails: UserDetails,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRumEventsResponse {
         let input = PutRumEventsRequest(
             alias: alias, 
@@ -668,7 +668,7 @@ public struct RUM: AWSService {
     /// API Reference: https://docs.aws.amazon.com/rum/latest/developerguide/PutRumMetricsDestination.html
     @Sendable
     @inlinable
-    public func putRumMetricsDestination(_ input: PutRumMetricsDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRumMetricsDestinationResponse {
+    public func putRumMetricsDestination(_ input: PutRumMetricsDestinationRequest, logger: Logger = .current) async throws -> PutRumMetricsDestinationResponse {
         try await self.client.execute(
             operation: "PutRumMetricsDestination", 
             path: "/rummetrics/{AppMonitorName}/metricsdestination", 
@@ -693,7 +693,7 @@ public struct RUM: AWSService {
         destination: MetricDestination,
         destinationArn: String? = nil,
         iamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRumMetricsDestinationResponse {
         let input = PutRumMetricsDestinationRequest(
             appMonitorName: appMonitorName, 
@@ -707,7 +707,7 @@ public struct RUM: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified CloudWatch RUM resource. Currently, the only resources that can be tagged app monitors. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a resource. For more information, see Tagging Amazon Web Services resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -727,7 +727,7 @@ public struct RUM: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -739,7 +739,7 @@ public struct RUM: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -759,7 +759,7 @@ public struct RUM: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -771,7 +771,7 @@ public struct RUM: AWSService {
     /// Updates the configuration of an existing app monitor. When you use this operation, only the parts of the app monitor configuration that you specify in this operation are changed. For any parameters that you omit, the existing values are kept. You can't use this operation to change the tags of an existing app monitor. To change the tags of an existing app monitor, use TagResource. To create a new app monitor, use CreateAppMonitor. After you update an app monitor, sign in to the CloudWatch RUM console to get the updated JavaScript code snippet to add to your web application. For more information, see How do I find a code snippet that I've already generated?
     @Sendable
     @inlinable
-    public func updateAppMonitor(_ input: UpdateAppMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppMonitorResponse {
+    public func updateAppMonitor(_ input: UpdateAppMonitorRequest, logger: Logger = .current) async throws -> UpdateAppMonitorResponse {
         try await self.client.execute(
             operation: "UpdateAppMonitor", 
             path: "/appmonitor/{Name}", 
@@ -801,7 +801,7 @@ public struct RUM: AWSService {
         domain: String? = nil,
         domainList: [String]? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppMonitorResponse {
         let input = UpdateAppMonitorRequest(
             appMonitorConfiguration: appMonitorConfiguration, 
@@ -819,7 +819,7 @@ public struct RUM: AWSService {
     /// API Reference: https://docs.aws.amazon.com/rum/latest/developerguide/UpdateRumMetricDefinitions.html
     @Sendable
     @inlinable
-    public func updateRumMetricDefinition(_ input: UpdateRumMetricDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRumMetricDefinitionResponse {
+    public func updateRumMetricDefinition(_ input: UpdateRumMetricDefinitionRequest, logger: Logger = .current) async throws -> UpdateRumMetricDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateRumMetricDefinition", 
             path: "/rummetrics/{AppMonitorName}/metrics", 
@@ -846,7 +846,7 @@ public struct RUM: AWSService {
         destinationArn: String? = nil,
         metricDefinition: MetricDefinitionRequest,
         metricDefinitionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRumMetricDefinitionResponse {
         let input = UpdateRumMetricDefinitionRequest(
             appMonitorName: appMonitorName, 
@@ -880,7 +880,7 @@ extension RUM {
     @inlinable
     public func batchGetRumMetricDefinitionsPaginator(
         _ input: BatchGetRumMetricDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<BatchGetRumMetricDefinitionsRequest, BatchGetRumMetricDefinitionsResponse> {
         return .init(
             input: input,
@@ -904,7 +904,7 @@ extension RUM {
         destination: MetricDestination,
         destinationArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<BatchGetRumMetricDefinitionsRequest, BatchGetRumMetricDefinitionsResponse> {
         let input = BatchGetRumMetricDefinitionsRequest(
             appMonitorName: appMonitorName, 
@@ -923,7 +923,7 @@ extension RUM {
     @inlinable
     public func getAppMonitorDataPaginator(
         _ input: GetAppMonitorDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAppMonitorDataRequest, GetAppMonitorDataResponse> {
         return .init(
             input: input,
@@ -947,7 +947,7 @@ extension RUM {
         maxResults: Int? = nil,
         name: String,
         timeRange: TimeRange,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAppMonitorDataRequest, GetAppMonitorDataResponse> {
         let input = GetAppMonitorDataRequest(
             filters: filters, 
@@ -966,7 +966,7 @@ extension RUM {
     @inlinable
     public func listAppMonitorsPaginator(
         _ input: ListAppMonitorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppMonitorsRequest, ListAppMonitorsResponse> {
         return .init(
             input: input,
@@ -984,7 +984,7 @@ extension RUM {
     @inlinable
     public func listAppMonitorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppMonitorsRequest, ListAppMonitorsResponse> {
         let input = ListAppMonitorsRequest(
             maxResults: maxResults
@@ -1000,7 +1000,7 @@ extension RUM {
     @inlinable
     public func listRumMetricsDestinationsPaginator(
         _ input: ListRumMetricsDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRumMetricsDestinationsRequest, ListRumMetricsDestinationsResponse> {
         return .init(
             input: input,
@@ -1020,7 +1020,7 @@ extension RUM {
     public func listRumMetricsDestinationsPaginator(
         appMonitorName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRumMetricsDestinationsRequest, ListRumMetricsDestinationsResponse> {
         let input = ListRumMetricsDestinationsRequest(
             appMonitorName: appMonitorName, 

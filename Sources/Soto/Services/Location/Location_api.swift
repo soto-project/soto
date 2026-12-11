@@ -124,7 +124,7 @@ public struct Location: AWSService {
     /// Creates an association between a geofence collection and a tracker resource. This allows the tracker resource to communicate location data to the linked geofence collection.  You can associate up to five geofence collections to each tracker resource.  Currently not supported — Cross-account configurations, such as creating associations between a tracker resource in one account and a geofence collection in another account.
     @Sendable
     @inlinable
-    public func associateTrackerConsumer(_ input: AssociateTrackerConsumerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateTrackerConsumerResponse {
+    public func associateTrackerConsumer(_ input: AssociateTrackerConsumerRequest, logger: Logger = .current) async throws -> AssociateTrackerConsumerResponse {
         try await self.client.execute(
             operation: "AssociateTrackerConsumer", 
             path: "/tracking/v0/trackers/{TrackerName}/consumers", 
@@ -145,7 +145,7 @@ public struct Location: AWSService {
     public func associateTrackerConsumer(
         consumerArn: String,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateTrackerConsumerResponse {
         let input = AssociateTrackerConsumerRequest(
             consumerArn: consumerArn, 
@@ -157,7 +157,7 @@ public struct Location: AWSService {
     /// Deletes the position history of one or more devices from a tracker resource.
     @Sendable
     @inlinable
-    public func batchDeleteDevicePositionHistory(_ input: BatchDeleteDevicePositionHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteDevicePositionHistoryResponse {
+    public func batchDeleteDevicePositionHistory(_ input: BatchDeleteDevicePositionHistoryRequest, logger: Logger = .current) async throws -> BatchDeleteDevicePositionHistoryResponse {
         try await self.client.execute(
             operation: "BatchDeleteDevicePositionHistory", 
             path: "/tracking/v0/trackers/{TrackerName}/delete-positions", 
@@ -178,7 +178,7 @@ public struct Location: AWSService {
     public func batchDeleteDevicePositionHistory(
         deviceIds: [String],
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteDevicePositionHistoryResponse {
         let input = BatchDeleteDevicePositionHistoryRequest(
             deviceIds: deviceIds, 
@@ -190,7 +190,7 @@ public struct Location: AWSService {
     /// Deletes a batch of geofences from a geofence collection.  This operation deletes the resource permanently.
     @Sendable
     @inlinable
-    public func batchDeleteGeofence(_ input: BatchDeleteGeofenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteGeofenceResponse {
+    public func batchDeleteGeofence(_ input: BatchDeleteGeofenceRequest, logger: Logger = .current) async throws -> BatchDeleteGeofenceResponse {
         try await self.client.execute(
             operation: "BatchDeleteGeofence", 
             path: "/geofencing/v0/collections/{CollectionName}/delete-geofences", 
@@ -211,7 +211,7 @@ public struct Location: AWSService {
     public func batchDeleteGeofence(
         collectionName: String,
         geofenceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteGeofenceResponse {
         let input = BatchDeleteGeofenceRequest(
             collectionName: collectionName, 
@@ -223,7 +223,7 @@ public struct Location: AWSService {
     /// Evaluates device positions against the geofence geometries from a given geofence collection. This operation always returns an empty response because geofences are asynchronously evaluated. The evaluation determines if the device has entered or exited a geofenced area, and then publishes one of the following events to Amazon EventBridge:    ENTER if Amazon Location determines that the tracked device has entered a geofenced area.    EXIT if Amazon Location determines that the tracked device has exited a geofenced area.    The last geofence that a device was observed within is tracked for 30 days after the most recent device position update.   Geofence evaluation uses the given device position. It does not account for the optional Accuracy of a DevicePositionUpdate.   The DeviceID is used as a string to represent the device. You do not need to have a Tracker associated with the DeviceID.
     @Sendable
     @inlinable
-    public func batchEvaluateGeofences(_ input: BatchEvaluateGeofencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchEvaluateGeofencesResponse {
+    public func batchEvaluateGeofences(_ input: BatchEvaluateGeofencesRequest, logger: Logger = .current) async throws -> BatchEvaluateGeofencesResponse {
         try await self.client.execute(
             operation: "BatchEvaluateGeofences", 
             path: "/geofencing/v0/collections/{CollectionName}/positions", 
@@ -244,7 +244,7 @@ public struct Location: AWSService {
     public func batchEvaluateGeofences(
         collectionName: String,
         devicePositionUpdates: [DevicePositionUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchEvaluateGeofencesResponse {
         let input = BatchEvaluateGeofencesRequest(
             collectionName: collectionName, 
@@ -256,7 +256,7 @@ public struct Location: AWSService {
     /// Lists the latest device positions for requested devices.
     @Sendable
     @inlinable
-    public func batchGetDevicePosition(_ input: BatchGetDevicePositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDevicePositionResponse {
+    public func batchGetDevicePosition(_ input: BatchGetDevicePositionRequest, logger: Logger = .current) async throws -> BatchGetDevicePositionResponse {
         try await self.client.execute(
             operation: "BatchGetDevicePosition", 
             path: "/tracking/v0/trackers/{TrackerName}/get-positions", 
@@ -277,7 +277,7 @@ public struct Location: AWSService {
     public func batchGetDevicePosition(
         deviceIds: [String],
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDevicePositionResponse {
         let input = BatchGetDevicePositionRequest(
             deviceIds: deviceIds, 
@@ -289,7 +289,7 @@ public struct Location: AWSService {
     /// A batch request for storing geofence geometries into a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request.
     @Sendable
     @inlinable
-    public func batchPutGeofence(_ input: BatchPutGeofenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutGeofenceResponse {
+    public func batchPutGeofence(_ input: BatchPutGeofenceRequest, logger: Logger = .current) async throws -> BatchPutGeofenceResponse {
         try await self.client.execute(
             operation: "BatchPutGeofence", 
             path: "/geofencing/v0/collections/{CollectionName}/put-geofences", 
@@ -310,7 +310,7 @@ public struct Location: AWSService {
     public func batchPutGeofence(
         collectionName: String,
         entries: [BatchPutGeofenceRequestEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutGeofenceResponse {
         let input = BatchPutGeofenceRequest(
             collectionName: collectionName, 
@@ -322,7 +322,7 @@ public struct Location: AWSService {
     /// Uploads position update data for one or more devices to a tracker resource (up to 10 devices per batch). Amazon Location uses the data when it reports the last known device position and position history. Amazon Location retains location data for 30 days.  Position updates are handled based on the PositionFiltering property of the tracker. When PositionFiltering is set to TimeBased, updates are evaluated against linked geofence collections, and location data is stored at a maximum of one position per 30 second interval. If your update frequency is more often than every 30 seconds, only one update per 30 seconds is stored for each unique device ID. When PositionFiltering is set to DistanceBased filtering, location data is stored and evaluated against linked geofence collections only if the device has moved more than 30 m (98.4 ft). When PositionFiltering is set to AccuracyBased filtering, location data is stored and evaluated against linked geofence collections only if the device has moved more than the measured accuracy. For example, if two consecutive updates from a device have a horizontal accuracy of 5 m and 10 m, the second update is neither stored or evaluated if the device has moved less than 15 m. If PositionFiltering is set to AccuracyBased filtering, Amazon Location uses the default value { "Horizontal": 0} when accuracy is not provided on a DevicePositionUpdate.
     @Sendable
     @inlinable
-    public func batchUpdateDevicePosition(_ input: BatchUpdateDevicePositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateDevicePositionResponse {
+    public func batchUpdateDevicePosition(_ input: BatchUpdateDevicePositionRequest, logger: Logger = .current) async throws -> BatchUpdateDevicePositionResponse {
         try await self.client.execute(
             operation: "BatchUpdateDevicePosition", 
             path: "/tracking/v0/trackers/{TrackerName}/positions", 
@@ -343,7 +343,7 @@ public struct Location: AWSService {
     public func batchUpdateDevicePosition(
         trackerName: String,
         updates: [DevicePositionUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateDevicePositionResponse {
         let input = BatchUpdateDevicePositionRequest(
             trackerName: trackerName, 
@@ -355,7 +355,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to  CalculateRoutes  or  CalculateIsolines  unless you require Grab data.    CalculateRoute is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 CalculateRoutes operation gives better results for point-to-point routing, while the version 2 CalculateIsolines operation adds support for calculating service areas and travel time envelopes.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under geo-routes or geo_routes, not under location.   Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.     Calculates a route given the following required parameters: DeparturePosition and DestinationPosition. Requires that you first create a route calculator resource. By default, a request that doesn't specify a departure time uses the best time of day to travel with the best traffic conditions when calculating the route. Additional options include:    Specifying a departure time using either DepartureTime or DepartNow. This calculates a route based on predictive traffic data at the given time.   You can't specify both DepartureTime and DepartNow in a single request. Specifying both parameters returns a validation error.     Specifying a travel mode using TravelMode sets the transportation mode used to calculate the routes. This also lets you specify additional route preferences in CarModeOptions if traveling by Car, or TruckModeOptions if traveling by Truck.  If you specify walking for the travel mode and your data provider is Esri, the start and destination must be within 40km.
     @Sendable
     @inlinable
-    public func calculateRoute(_ input: CalculateRouteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CalculateRouteResponse {
+    public func calculateRoute(_ input: CalculateRouteRequest, logger: Logger = .current) async throws -> CalculateRouteResponse {
         try await self.client.execute(
             operation: "CalculateRoute", 
             path: "/routes/v0/calculators/{CalculatorName}/calculate/route", 
@@ -400,7 +400,7 @@ public struct Location: AWSService {
         travelMode: TravelMode? = nil,
         truckModeOptions: CalculateRouteTruckModeOptions? = nil,
         waypointPositions: [[Double]]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CalculateRouteResponse {
         let input = CalculateRouteRequest(
             arrivalTime: arrivalTime, 
@@ -424,7 +424,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the V2 CalculateRouteMatrix  unless you require Grab data.   This version of CalculateRouteMatrix is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 CalculateRouteMatrix operation gives better results for matrix routing calculations.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under geo-routes or geo_routes, not under location.   Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Routes V2 API Reference or the Developer Guide.      Calculates a route matrix given the following required parameters: DeparturePositions and DestinationPositions. CalculateRouteMatrix calculates routes and returns the travel time and travel distance from each departure position to each destination position in the request. For example, given departure positions A and B, and destination positions X and Y, CalculateRouteMatrix will return time and distance for routes from A to X, A to Y, B to X, and B to Y (in that order). The number of results returned (and routes calculated) will be the number of DeparturePositions times the number of DestinationPositions.  Your account is charged for each route calculated, not the number of requests.  Requires that you first create a route calculator resource. By default, a request that doesn't specify a departure time uses the best time of day to travel with the best traffic conditions when calculating routes. Additional options include:     Specifying a departure time using either DepartureTime or DepartNow. This calculates routes based on predictive traffic data at the given time.   You can't specify both DepartureTime and DepartNow in a single request. Specifying both parameters returns a validation error.     Specifying a travel mode using TravelMode sets the transportation mode used to calculate the routes. This also lets you specify additional route preferences in CarModeOptions if traveling by Car, or TruckModeOptions if traveling by Truck.
     @Sendable
     @inlinable
-    public func calculateRouteMatrix(_ input: CalculateRouteMatrixRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CalculateRouteMatrixResponse {
+    public func calculateRouteMatrix(_ input: CalculateRouteMatrixRequest, logger: Logger = .current) async throws -> CalculateRouteMatrixResponse {
         try await self.client.execute(
             operation: "CalculateRouteMatrix", 
             path: "/routes/v0/calculators/{CalculatorName}/calculate/route-matrix", 
@@ -461,7 +461,7 @@ public struct Location: AWSService {
         key: String? = nil,
         travelMode: TravelMode? = nil,
         truckModeOptions: CalculateRouteTruckModeOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CalculateRouteMatrixResponse {
         let input = CalculateRouteMatrixRequest(
             calculatorName: calculatorName, 
@@ -481,7 +481,7 @@ public struct Location: AWSService {
     ///  CancelJob cancels a job that is currently running or pending. If the job is already in a terminal state (Completed, Failed, or Cancelled), the operation returns successfully with the current status. For more information, see Job concepts in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func cancelJob(_ input: CancelJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobResponse {
+    public func cancelJob(_ input: CancelJobRequest, logger: Logger = .current) async throws -> CancelJobResponse {
         try await self.client.execute(
             operation: "CancelJob", 
             path: "/metadata/v0/jobs/cancel-job", 
@@ -500,7 +500,7 @@ public struct Location: AWSService {
     @inlinable
     public func cancelJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobResponse {
         let input = CancelJobRequest(
             jobId: jobId
@@ -511,7 +511,7 @@ public struct Location: AWSService {
     /// Creates a geofence collection, which manages and stores geofences.
     @Sendable
     @inlinable
-    public func createGeofenceCollection(_ input: CreateGeofenceCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGeofenceCollectionResponse {
+    public func createGeofenceCollection(_ input: CreateGeofenceCollectionRequest, logger: Logger = .current) async throws -> CreateGeofenceCollectionResponse {
         try await self.client.execute(
             operation: "CreateGeofenceCollection", 
             path: "/geofencing/v0/collections", 
@@ -536,7 +536,7 @@ public struct Location: AWSService {
         description: String? = nil,
         kmsKeyId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGeofenceCollectionResponse {
         let input = CreateGeofenceCollectionRequest(
             collectionName: collectionName, 
@@ -550,7 +550,7 @@ public struct Location: AWSService {
     /// Creates an API key resource in your Amazon Web Services account, which lets you grant actions for Amazon Location resources to the API key bearer. For more information, see Use API keys to authenticate in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func createKey(_ input: CreateKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKeyResponse {
+    public func createKey(_ input: CreateKeyRequest, logger: Logger = .current) async throws -> CreateKeyResponse {
         try await self.client.execute(
             operation: "CreateKey", 
             path: "/metadata/v0/keys", 
@@ -579,7 +579,7 @@ public struct Location: AWSService {
         noExpiry: Bool? = nil,
         restrictions: ApiKeyRestrictions,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKeyResponse {
         let input = CreateKeyRequest(
             description: description, 
@@ -595,7 +595,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require Grab data.    CreateMap is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Creates a map resource in your Amazon Web Services account, which provides map tiles of different styles sourced from global location data providers.  If your application is tracking or routing assets you use in your business, such as delivery vehicles or employees, you must not use Esri as your geolocation provider. See section 82 of the Amazon Web Services service terms for more details.
     @Sendable
     @inlinable
-    public func createMap(_ input: CreateMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMapResponse {
+    public func createMap(_ input: CreateMapRequest, logger: Logger = .current) async throws -> CreateMapResponse {
         try await self.client.execute(
             operation: "CreateMap", 
             path: "/maps/v0/maps", 
@@ -620,7 +620,7 @@ public struct Location: AWSService {
         description: String? = nil,
         mapName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMapResponse {
         let input = CreateMapRequest(
             configuration: configuration, 
@@ -634,7 +634,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.    CreatePlaceIndex is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Places V2 API Reference or the Developer Guide.    Creates a place index resource in your Amazon Web Services account. Use a place index resource to geocode addresses and other text queries by using the SearchPlaceIndexForText operation, and reverse geocode coordinates by using the SearchPlaceIndexForPosition operation, and enable autosuggestions by using the SearchPlaceIndexForSuggestions operation.  If your application is tracking or routing assets you use in your business, such as delivery vehicles or employees, you must not use Esri as your geolocation provider. See section 82 of the Amazon Web Services service terms for more details.
     @Sendable
     @inlinable
-    public func createPlaceIndex(_ input: CreatePlaceIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePlaceIndexResponse {
+    public func createPlaceIndex(_ input: CreatePlaceIndexRequest, logger: Logger = .current) async throws -> CreatePlaceIndexResponse {
         try await self.client.execute(
             operation: "CreatePlaceIndex", 
             path: "/places/v0/indexes", 
@@ -661,7 +661,7 @@ public struct Location: AWSService {
         description: String? = nil,
         indexName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePlaceIndexResponse {
         let input = CreatePlaceIndexRequest(
             dataSource: dataSource, 
@@ -676,7 +676,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.    CreateRouteCalculator is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under geo-routes or geo_routes, not under location.   Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Routes V2 API Reference or the Developer Guide.    Creates a route calculator resource in your Amazon Web Services account. You can send requests to a route calculator resource to estimate travel time, distance, and get directions. A route calculator sources traffic and road network data from your chosen data provider.  If your application is tracking or routing assets you use in your business, such as delivery vehicles or employees, you must not use Esri as your geolocation provider. See section 82 of the Amazon Web Services service terms for more details.
     @Sendable
     @inlinable
-    public func createRouteCalculator(_ input: CreateRouteCalculatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRouteCalculatorResponse {
+    public func createRouteCalculator(_ input: CreateRouteCalculatorRequest, logger: Logger = .current) async throws -> CreateRouteCalculatorResponse {
         try await self.client.execute(
             operation: "CreateRouteCalculator", 
             path: "/routes/v0/calculators", 
@@ -701,7 +701,7 @@ public struct Location: AWSService {
         dataSource: String,
         description: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRouteCalculatorResponse {
         let input = CreateRouteCalculatorRequest(
             calculatorName: calculatorName, 
@@ -715,7 +715,7 @@ public struct Location: AWSService {
     /// Creates a tracker resource in your Amazon Web Services account, which lets you retrieve current and historical location of devices.
     @Sendable
     @inlinable
-    public func createTracker(_ input: CreateTrackerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrackerResponse {
+    public func createTracker(_ input: CreateTrackerRequest, logger: Logger = .current) async throws -> CreateTrackerResponse {
         try await self.client.execute(
             operation: "CreateTracker", 
             path: "/tracking/v0/trackers", 
@@ -746,7 +746,7 @@ public struct Location: AWSService {
         positionFiltering: PositionFiltering? = nil,
         tags: [String: String]? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrackerResponse {
         let input = CreateTrackerRequest(
             description: description, 
@@ -763,7 +763,7 @@ public struct Location: AWSService {
     /// Deletes a geofence collection from your Amazon Web Services account.  This operation deletes the resource permanently. If the geofence collection is the target of a tracker resource, the devices will no longer be monitored.
     @Sendable
     @inlinable
-    public func deleteGeofenceCollection(_ input: DeleteGeofenceCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGeofenceCollectionResponse {
+    public func deleteGeofenceCollection(_ input: DeleteGeofenceCollectionRequest, logger: Logger = .current) async throws -> DeleteGeofenceCollectionResponse {
         try await self.client.execute(
             operation: "DeleteGeofenceCollection", 
             path: "/geofencing/v0/collections/{CollectionName}", 
@@ -782,7 +782,7 @@ public struct Location: AWSService {
     @inlinable
     public func deleteGeofenceCollection(
         collectionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGeofenceCollectionResponse {
         let input = DeleteGeofenceCollectionRequest(
             collectionName: collectionName
@@ -793,7 +793,7 @@ public struct Location: AWSService {
     /// Deletes the specified API key. The API key must have been deactivated more than 90 days previously. For more information, see Use API keys to authenticate in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func deleteKey(_ input: DeleteKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKeyResponse {
+    public func deleteKey(_ input: DeleteKeyRequest, logger: Logger = .current) async throws -> DeleteKeyResponse {
         try await self.client.execute(
             operation: "DeleteKey", 
             path: "/metadata/v0/keys/{KeyName}", 
@@ -814,7 +814,7 @@ public struct Location: AWSService {
     public func deleteKey(
         forceDelete: Bool? = nil,
         keyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKeyResponse {
         let input = DeleteKeyRequest(
             forceDelete: forceDelete, 
@@ -826,7 +826,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require Grab data.    DeleteMap is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Deletes a map resource from your Amazon Web Services account.  This operation deletes the resource permanently. If the map is being used in an application, the map may not render.
     @Sendable
     @inlinable
-    public func deleteMap(_ input: DeleteMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMapResponse {
+    public func deleteMap(_ input: DeleteMapRequest, logger: Logger = .current) async throws -> DeleteMapResponse {
         try await self.client.execute(
             operation: "DeleteMap", 
             path: "/maps/v0/maps/{MapName}", 
@@ -845,7 +845,7 @@ public struct Location: AWSService {
     @inlinable
     public func deleteMap(
         mapName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMapResponse {
         let input = DeleteMapRequest(
             mapName: mapName
@@ -856,7 +856,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.    DeletePlaceIndex is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Places V2 API Reference or the Developer Guide.    Deletes a place index resource from your Amazon Web Services account.  This operation deletes the resource permanently.
     @Sendable
     @inlinable
-    public func deletePlaceIndex(_ input: DeletePlaceIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePlaceIndexResponse {
+    public func deletePlaceIndex(_ input: DeletePlaceIndexRequest, logger: Logger = .current) async throws -> DeletePlaceIndexResponse {
         try await self.client.execute(
             operation: "DeletePlaceIndex", 
             path: "/places/v0/indexes/{IndexName}", 
@@ -875,7 +875,7 @@ public struct Location: AWSService {
     @inlinable
     public func deletePlaceIndex(
         indexName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePlaceIndexResponse {
         let input = DeletePlaceIndexRequest(
             indexName: indexName
@@ -886,7 +886,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.    DeleteRouteCalculator is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under geo-routes or geo_routes, not under location.   Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Routes V2 API Reference or the Developer Guide.    Deletes a route calculator resource from your Amazon Web Services account.  This operation deletes the resource permanently.
     @Sendable
     @inlinable
-    public func deleteRouteCalculator(_ input: DeleteRouteCalculatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRouteCalculatorResponse {
+    public func deleteRouteCalculator(_ input: DeleteRouteCalculatorRequest, logger: Logger = .current) async throws -> DeleteRouteCalculatorResponse {
         try await self.client.execute(
             operation: "DeleteRouteCalculator", 
             path: "/routes/v0/calculators/{CalculatorName}", 
@@ -905,7 +905,7 @@ public struct Location: AWSService {
     @inlinable
     public func deleteRouteCalculator(
         calculatorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRouteCalculatorResponse {
         let input = DeleteRouteCalculatorRequest(
             calculatorName: calculatorName
@@ -916,7 +916,7 @@ public struct Location: AWSService {
     /// Deletes a tracker resource from your Amazon Web Services account.  This operation deletes the resource permanently. If the tracker resource is in use, you may encounter an error. Make sure that the target resource isn't a dependency for your applications.
     @Sendable
     @inlinable
-    public func deleteTracker(_ input: DeleteTrackerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrackerResponse {
+    public func deleteTracker(_ input: DeleteTrackerRequest, logger: Logger = .current) async throws -> DeleteTrackerResponse {
         try await self.client.execute(
             operation: "DeleteTracker", 
             path: "/tracking/v0/trackers/{TrackerName}", 
@@ -935,7 +935,7 @@ public struct Location: AWSService {
     @inlinable
     public func deleteTracker(
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrackerResponse {
         let input = DeleteTrackerRequest(
             trackerName: trackerName
@@ -946,7 +946,7 @@ public struct Location: AWSService {
     /// Retrieves the geofence collection details.
     @Sendable
     @inlinable
-    public func describeGeofenceCollection(_ input: DescribeGeofenceCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGeofenceCollectionResponse {
+    public func describeGeofenceCollection(_ input: DescribeGeofenceCollectionRequest, logger: Logger = .current) async throws -> DescribeGeofenceCollectionResponse {
         try await self.client.execute(
             operation: "DescribeGeofenceCollection", 
             path: "/geofencing/v0/collections/{CollectionName}", 
@@ -965,7 +965,7 @@ public struct Location: AWSService {
     @inlinable
     public func describeGeofenceCollection(
         collectionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGeofenceCollectionResponse {
         let input = DescribeGeofenceCollectionRequest(
             collectionName: collectionName
@@ -976,7 +976,7 @@ public struct Location: AWSService {
     /// Retrieves the API key resource details. For more information, see Use API keys to authenticate in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func describeKey(_ input: DescribeKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKeyResponse {
+    public func describeKey(_ input: DescribeKeyRequest, logger: Logger = .current) async throws -> DescribeKeyResponse {
         try await self.client.execute(
             operation: "DescribeKey", 
             path: "/metadata/v0/keys/{KeyName}", 
@@ -995,7 +995,7 @@ public struct Location: AWSService {
     @inlinable
     public func describeKey(
         keyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKeyResponse {
         let input = DescribeKeyRequest(
             keyName: keyName
@@ -1006,7 +1006,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require Grab data.    DescribeMap is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Retrieves the map resource details.
     @Sendable
     @inlinable
-    public func describeMap(_ input: DescribeMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMapResponse {
+    public func describeMap(_ input: DescribeMapRequest, logger: Logger = .current) async throws -> DescribeMapResponse {
         try await self.client.execute(
             operation: "DescribeMap", 
             path: "/maps/v0/maps/{MapName}", 
@@ -1025,7 +1025,7 @@ public struct Location: AWSService {
     @inlinable
     public func describeMap(
         mapName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMapResponse {
         let input = DescribeMapRequest(
             mapName: mapName
@@ -1036,7 +1036,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.    DescribePlaceIndex is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Places V2 API Reference or the Developer Guide.    Retrieves the place index resource details.
     @Sendable
     @inlinable
-    public func describePlaceIndex(_ input: DescribePlaceIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePlaceIndexResponse {
+    public func describePlaceIndex(_ input: DescribePlaceIndexRequest, logger: Logger = .current) async throws -> DescribePlaceIndexResponse {
         try await self.client.execute(
             operation: "DescribePlaceIndex", 
             path: "/places/v0/indexes/{IndexName}", 
@@ -1055,7 +1055,7 @@ public struct Location: AWSService {
     @inlinable
     public func describePlaceIndex(
         indexName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePlaceIndexResponse {
         let input = DescribePlaceIndexRequest(
             indexName: indexName
@@ -1066,7 +1066,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.    DescribeRouteCalculator is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under geo-routes or geo_routes, not under location.   Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Routes V2 API Reference or the Developer Guide.    Retrieves the route calculator resource details.
     @Sendable
     @inlinable
-    public func describeRouteCalculator(_ input: DescribeRouteCalculatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRouteCalculatorResponse {
+    public func describeRouteCalculator(_ input: DescribeRouteCalculatorRequest, logger: Logger = .current) async throws -> DescribeRouteCalculatorResponse {
         try await self.client.execute(
             operation: "DescribeRouteCalculator", 
             path: "/routes/v0/calculators/{CalculatorName}", 
@@ -1085,7 +1085,7 @@ public struct Location: AWSService {
     @inlinable
     public func describeRouteCalculator(
         calculatorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRouteCalculatorResponse {
         let input = DescribeRouteCalculatorRequest(
             calculatorName: calculatorName
@@ -1096,7 +1096,7 @@ public struct Location: AWSService {
     /// Retrieves the tracker resource details.
     @Sendable
     @inlinable
-    public func describeTracker(_ input: DescribeTrackerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrackerResponse {
+    public func describeTracker(_ input: DescribeTrackerRequest, logger: Logger = .current) async throws -> DescribeTrackerResponse {
         try await self.client.execute(
             operation: "DescribeTracker", 
             path: "/tracking/v0/trackers/{TrackerName}", 
@@ -1115,7 +1115,7 @@ public struct Location: AWSService {
     @inlinable
     public func describeTracker(
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrackerResponse {
         let input = DescribeTrackerRequest(
             trackerName: trackerName
@@ -1126,7 +1126,7 @@ public struct Location: AWSService {
     /// Removes the association between a tracker resource and a geofence collection.  Once you unlink a tracker resource from a geofence collection, the tracker positions will no longer be automatically evaluated against geofences.
     @Sendable
     @inlinable
-    public func disassociateTrackerConsumer(_ input: DisassociateTrackerConsumerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateTrackerConsumerResponse {
+    public func disassociateTrackerConsumer(_ input: DisassociateTrackerConsumerRequest, logger: Logger = .current) async throws -> DisassociateTrackerConsumerResponse {
         try await self.client.execute(
             operation: "DisassociateTrackerConsumer", 
             path: "/tracking/v0/trackers/{TrackerName}/consumers/{ConsumerArn}", 
@@ -1147,7 +1147,7 @@ public struct Location: AWSService {
     public func disassociateTrackerConsumer(
         consumerArn: String,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateTrackerConsumerResponse {
         let input = DisassociateTrackerConsumerRequest(
             consumerArn: consumerArn, 
@@ -1159,7 +1159,7 @@ public struct Location: AWSService {
     /// This action forecasts future geofence events that are likely to occur within a specified time horizon if a device continues moving at its current speed. Each forecasted event is associated with a geofence from a provided geofence collection. A forecast event can have one of the following states:  ENTER: The device position is outside the referenced geofence, but the device may cross into the geofence during the forecasting time horizon if it maintains its current speed.  EXIT: The device position is inside the referenced geofence, but the device may leave the geofence during the forecasted time horizon if the device maintains it's current speed.  IDLE:The device is inside the geofence, and it will remain inside the geofence through the end of the time horizon if the device maintains it's current speed.  Heading direction is not considered in the current version. The API takes a conservative approach and includes events that can occur for any heading.
     @Sendable
     @inlinable
-    public func forecastGeofenceEvents(_ input: ForecastGeofenceEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ForecastGeofenceEventsResponse {
+    public func forecastGeofenceEvents(_ input: ForecastGeofenceEventsRequest, logger: Logger = .current) async throws -> ForecastGeofenceEventsResponse {
         try await self.client.execute(
             operation: "ForecastGeofenceEvents", 
             path: "/geofencing/v0/collections/{CollectionName}/forecast-geofence-events", 
@@ -1190,7 +1190,7 @@ public struct Location: AWSService {
         nextToken: String? = nil,
         speedUnit: SpeedUnit? = nil,
         timeHorizonMinutes: Double? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ForecastGeofenceEventsResponse {
         let input = ForecastGeofenceEventsRequest(
             collectionName: collectionName, 
@@ -1207,7 +1207,7 @@ public struct Location: AWSService {
     /// Retrieves a device's most recent position according to its sample time.  Device positions are deleted after 30 days.
     @Sendable
     @inlinable
-    public func getDevicePosition(_ input: GetDevicePositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDevicePositionResponse {
+    public func getDevicePosition(_ input: GetDevicePositionRequest, logger: Logger = .current) async throws -> GetDevicePositionResponse {
         try await self.client.execute(
             operation: "GetDevicePosition", 
             path: "/tracking/v0/trackers/{TrackerName}/devices/{DeviceId}/positions/latest", 
@@ -1228,7 +1228,7 @@ public struct Location: AWSService {
     public func getDevicePosition(
         deviceId: String,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDevicePositionResponse {
         let input = GetDevicePositionRequest(
             deviceId: deviceId, 
@@ -1240,7 +1240,7 @@ public struct Location: AWSService {
     /// Retrieves the device position history from a tracker resource within a specified range of time.  Device positions are deleted after 30 days.
     @Sendable
     @inlinable
-    public func getDevicePositionHistory(_ input: GetDevicePositionHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDevicePositionHistoryResponse {
+    public func getDevicePositionHistory(_ input: GetDevicePositionHistoryRequest, logger: Logger = .current) async throws -> GetDevicePositionHistoryResponse {
         try await self.client.execute(
             operation: "GetDevicePositionHistory", 
             path: "/tracking/v0/trackers/{TrackerName}/devices/{DeviceId}/list-positions", 
@@ -1269,7 +1269,7 @@ public struct Location: AWSService {
         nextToken: String? = nil,
         startTimeInclusive: Date? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDevicePositionHistoryResponse {
         let input = GetDevicePositionHistoryRequest(
             deviceId: deviceId, 
@@ -1285,7 +1285,7 @@ public struct Location: AWSService {
     /// Retrieves the geofence details from a geofence collection.  The returned geometry will always match the geometry format used when the geofence was created.
     @Sendable
     @inlinable
-    public func getGeofence(_ input: GetGeofenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGeofenceResponse {
+    public func getGeofence(_ input: GetGeofenceRequest, logger: Logger = .current) async throws -> GetGeofenceResponse {
         try await self.client.execute(
             operation: "GetGeofence", 
             path: "/geofencing/v0/collections/{CollectionName}/geofences/{GeofenceId}", 
@@ -1306,7 +1306,7 @@ public struct Location: AWSService {
     public func getGeofence(
         collectionName: String,
         geofenceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGeofenceResponse {
         let input = GetGeofenceRequest(
             collectionName: collectionName, 
@@ -1318,7 +1318,7 @@ public struct Location: AWSService {
     ///  GetJob retrieves detailed information about a specific job, including its current status, configuration, and error information if the job failed. For more information, see Job concepts in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func getJob(_ input: GetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobResponse {
+    public func getJob(_ input: GetJobRequest, logger: Logger = .current) async throws -> GetJobResponse {
         try await self.client.execute(
             operation: "GetJob", 
             path: "/metadata/v0/jobs/{JobId}", 
@@ -1337,7 +1337,7 @@ public struct Location: AWSService {
     @inlinable
     public func getJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobResponse {
         let input = GetJobRequest(
             jobId: jobId
@@ -1348,7 +1348,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to  GetGlyphs  unless you require Grab data.    GetMapGlyphs is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 GetGlyphs operation gives a better user experience and is compatible with the remainder of the V2 Maps API.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Retrieves glyphs used to display labels on a map.
     @Sendable
     @inlinable
-    public func getMapGlyphs(_ input: GetMapGlyphsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMapGlyphsResponse {
+    public func getMapGlyphs(_ input: GetMapGlyphsRequest, logger: Logger = .current) async throws -> GetMapGlyphsResponse {
         try await self.client.execute(
             operation: "GetMapGlyphs", 
             path: "/maps/v0/maps/{MapName}/glyphs/{FontStack}/{FontUnicodeRange}", 
@@ -1373,7 +1373,7 @@ public struct Location: AWSService {
         fontUnicodeRange: String,
         key: String? = nil,
         mapName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMapGlyphsResponse {
         let input = GetMapGlyphsRequest(
             fontStack: fontStack, 
@@ -1387,7 +1387,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to  GetSprites  unless you require Grab data.    GetMapSprites is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 GetSprites operation gives a better user experience and is compatible with the remainder of the V2 Maps API.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Retrieves the sprite sheet corresponding to a map resource. The sprite sheet is a PNG image paired with a JSON document describing the offsets of individual icons that will be displayed on a rendered map.
     @Sendable
     @inlinable
-    public func getMapSprites(_ input: GetMapSpritesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMapSpritesResponse {
+    public func getMapSprites(_ input: GetMapSpritesRequest, logger: Logger = .current) async throws -> GetMapSpritesResponse {
         try await self.client.execute(
             operation: "GetMapSprites", 
             path: "/maps/v0/maps/{MapName}/sprites/{FileName}", 
@@ -1410,7 +1410,7 @@ public struct Location: AWSService {
         fileName: String,
         key: String? = nil,
         mapName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMapSpritesResponse {
         let input = GetMapSpritesRequest(
             fileName: fileName, 
@@ -1423,7 +1423,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to  GetStyleDescriptor  unless you require Grab data.    GetMapStyleDescriptor is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 GetStyleDescriptor operation gives a better user experience and is compatible with the remainder of the V2 Maps API.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Retrieves the map style descriptor from a map resource.  The style descriptor contains speciﬁcations on how features render on a map. For example, what data to display, what order to display the data in, and the style for the data. Style descriptors follow the Mapbox Style Specification.
     @Sendable
     @inlinable
-    public func getMapStyleDescriptor(_ input: GetMapStyleDescriptorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMapStyleDescriptorResponse {
+    public func getMapStyleDescriptor(_ input: GetMapStyleDescriptorRequest, logger: Logger = .current) async throws -> GetMapStyleDescriptorResponse {
         try await self.client.execute(
             operation: "GetMapStyleDescriptor", 
             path: "/maps/v0/maps/{MapName}/style-descriptor", 
@@ -1444,7 +1444,7 @@ public struct Location: AWSService {
     public func getMapStyleDescriptor(
         key: String? = nil,
         mapName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMapStyleDescriptorResponse {
         let input = GetMapStyleDescriptorRequest(
             key: key, 
@@ -1456,7 +1456,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to  GetTile  unless you require Grab data.    GetMapTile is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 GetTile operation gives a better user experience and is compatible with the remainder of the V2 Maps API.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Retrieves a vector data tile from the map resource. Map tiles are used by clients to render a map. they're addressed using a grid arrangement with an X coordinate, Y coordinate, and Z (zoom) level.  The origin (0, 0) is the top left of the map. Increasing the zoom level by 1 doubles both the X and Y dimensions, so a tile containing data for the entire world at (0/0/0) will be split into 4 tiles at zoom 1 (1/0/0, 1/0/1, 1/1/0, 1/1/1).
     @Sendable
     @inlinable
-    public func getMapTile(_ input: GetMapTileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMapTileResponse {
+    public func getMapTile(_ input: GetMapTileRequest, logger: Logger = .current) async throws -> GetMapTileResponse {
         try await self.client.execute(
             operation: "GetMapTile", 
             path: "/maps/v0/maps/{MapName}/tiles/{Z}/{X}/{Y}", 
@@ -1483,7 +1483,7 @@ public struct Location: AWSService {
         x: String,
         y: String,
         z: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMapTileResponse {
         let input = GetMapTileRequest(
             key: key, 
@@ -1498,7 +1498,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the V2 GetPlace  operation unless you require Grab data.   This version of GetPlace is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   Version 2 of the GetPlace operation interoperates with the rest of the Places V2 API, while this version does not.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Places V2 API Reference or the Developer Guide.    Finds a place by its unique ID. A PlaceId is returned by other search operations.  A PlaceId is valid only if all of the following are the same in the original search request and the call to GetPlace.   Customer Amazon Web Services account   Amazon Web Services Region   Data provider specified in the place index resource     If your Place index resource is configured with Grab as your geolocation provider and Storage as Intended use, the GetPlace operation is unavailable. For more information, see AWS service terms.
     @Sendable
     @inlinable
-    public func getPlace(_ input: GetPlaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlaceResponse {
+    public func getPlace(_ input: GetPlaceRequest, logger: Logger = .current) async throws -> GetPlaceResponse {
         try await self.client.execute(
             operation: "GetPlace", 
             path: "/places/v0/indexes/{IndexName}/places/{PlaceId}", 
@@ -1523,7 +1523,7 @@ public struct Location: AWSService {
         key: String? = nil,
         language: String? = nil,
         placeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlaceResponse {
         let input = GetPlaceRequest(
             indexName: indexName, 
@@ -1537,7 +1537,7 @@ public struct Location: AWSService {
     /// A batch request to retrieve all device positions.
     @Sendable
     @inlinable
-    public func listDevicePositions(_ input: ListDevicePositionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicePositionsResponse {
+    public func listDevicePositions(_ input: ListDevicePositionsRequest, logger: Logger = .current) async throws -> ListDevicePositionsResponse {
         try await self.client.execute(
             operation: "ListDevicePositions", 
             path: "/tracking/v0/trackers/{TrackerName}/list-positions", 
@@ -1562,7 +1562,7 @@ public struct Location: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicePositionsResponse {
         let input = ListDevicePositionsRequest(
             filterGeometry: filterGeometry, 
@@ -1576,7 +1576,7 @@ public struct Location: AWSService {
     /// Lists geofence collections in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listGeofenceCollections(_ input: ListGeofenceCollectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGeofenceCollectionsResponse {
+    public func listGeofenceCollections(_ input: ListGeofenceCollectionsRequest, logger: Logger = .current) async throws -> ListGeofenceCollectionsResponse {
         try await self.client.execute(
             operation: "ListGeofenceCollections", 
             path: "/geofencing/v0/list-collections", 
@@ -1597,7 +1597,7 @@ public struct Location: AWSService {
     public func listGeofenceCollections(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGeofenceCollectionsResponse {
         let input = ListGeofenceCollectionsRequest(
             maxResults: maxResults, 
@@ -1609,7 +1609,7 @@ public struct Location: AWSService {
     /// Lists geofences stored in a given geofence collection.
     @Sendable
     @inlinable
-    public func listGeofences(_ input: ListGeofencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGeofencesResponse {
+    public func listGeofences(_ input: ListGeofencesRequest, logger: Logger = .current) async throws -> ListGeofencesResponse {
         try await self.client.execute(
             operation: "ListGeofences", 
             path: "/geofencing/v0/collections/{CollectionName}/list-geofences", 
@@ -1632,7 +1632,7 @@ public struct Location: AWSService {
         collectionName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGeofencesResponse {
         let input = ListGeofencesRequest(
             collectionName: collectionName, 
@@ -1645,7 +1645,7 @@ public struct Location: AWSService {
     ///  ListJobs retrieves a list of jobs with optional filtering and pagination support. For more information, see Job concepts in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/metadata/v0/jobs/list-jobs", 
@@ -1668,7 +1668,7 @@ public struct Location: AWSService {
         filter: JobsFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             filter: filter, 
@@ -1681,7 +1681,7 @@ public struct Location: AWSService {
     /// Lists API key resources in your Amazon Web Services account. For more information, see Use API keys to authenticate in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func listKeys(_ input: ListKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeysResponse {
+    public func listKeys(_ input: ListKeysRequest, logger: Logger = .current) async throws -> ListKeysResponse {
         try await self.client.execute(
             operation: "ListKeys", 
             path: "/metadata/v0/list-keys", 
@@ -1704,7 +1704,7 @@ public struct Location: AWSService {
         filter: ApiKeyFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeysResponse {
         let input = ListKeysRequest(
             filter: filter, 
@@ -1717,7 +1717,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require Grab data.    ListMaps is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Lists map resources in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listMaps(_ input: ListMapsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMapsResponse {
+    public func listMaps(_ input: ListMapsRequest, logger: Logger = .current) async throws -> ListMapsResponse {
         try await self.client.execute(
             operation: "ListMaps", 
             path: "/maps/v0/list-maps", 
@@ -1738,7 +1738,7 @@ public struct Location: AWSService {
     public func listMaps(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMapsResponse {
         let input = ListMapsRequest(
             maxResults: maxResults, 
@@ -1750,7 +1750,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.    ListPlaceIndexes is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Places V2 API Reference or the Developer Guide.    Lists place index resources in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listPlaceIndexes(_ input: ListPlaceIndexesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlaceIndexesResponse {
+    public func listPlaceIndexes(_ input: ListPlaceIndexesRequest, logger: Logger = .current) async throws -> ListPlaceIndexesResponse {
         try await self.client.execute(
             operation: "ListPlaceIndexes", 
             path: "/places/v0/list-indexes", 
@@ -1771,7 +1771,7 @@ public struct Location: AWSService {
     public func listPlaceIndexes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlaceIndexesResponse {
         let input = ListPlaceIndexesRequest(
             maxResults: maxResults, 
@@ -1783,7 +1783,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.    ListRouteCalculators is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under geo-routes or geo_routes, not under location.   Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Routes V2 API Reference or the Developer Guide.    Lists route calculator resources in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listRouteCalculators(_ input: ListRouteCalculatorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRouteCalculatorsResponse {
+    public func listRouteCalculators(_ input: ListRouteCalculatorsRequest, logger: Logger = .current) async throws -> ListRouteCalculatorsResponse {
         try await self.client.execute(
             operation: "ListRouteCalculators", 
             path: "/routes/v0/list-calculators", 
@@ -1804,7 +1804,7 @@ public struct Location: AWSService {
     public func listRouteCalculators(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRouteCalculatorsResponse {
         let input = ListRouteCalculatorsRequest(
             maxResults: maxResults, 
@@ -1816,7 +1816,7 @@ public struct Location: AWSService {
     /// Returns a list of tags that are applied to the specified Amazon Location resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1835,7 +1835,7 @@ public struct Location: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1846,7 +1846,7 @@ public struct Location: AWSService {
     /// Lists geofence collections currently associated to the given tracker resource.
     @Sendable
     @inlinable
-    public func listTrackerConsumers(_ input: ListTrackerConsumersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrackerConsumersResponse {
+    public func listTrackerConsumers(_ input: ListTrackerConsumersRequest, logger: Logger = .current) async throws -> ListTrackerConsumersResponse {
         try await self.client.execute(
             operation: "ListTrackerConsumers", 
             path: "/tracking/v0/trackers/{TrackerName}/list-consumers", 
@@ -1869,7 +1869,7 @@ public struct Location: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrackerConsumersResponse {
         let input = ListTrackerConsumersRequest(
             maxResults: maxResults, 
@@ -1882,7 +1882,7 @@ public struct Location: AWSService {
     /// Lists tracker resources in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listTrackers(_ input: ListTrackersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrackersResponse {
+    public func listTrackers(_ input: ListTrackersRequest, logger: Logger = .current) async throws -> ListTrackersResponse {
         try await self.client.execute(
             operation: "ListTrackers", 
             path: "/tracking/v0/list-trackers", 
@@ -1903,7 +1903,7 @@ public struct Location: AWSService {
     public func listTrackers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrackersResponse {
         let input = ListTrackersRequest(
             maxResults: maxResults, 
@@ -1915,7 +1915,7 @@ public struct Location: AWSService {
     /// Stores a geofence geometry in a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request.
     @Sendable
     @inlinable
-    public func putGeofence(_ input: PutGeofenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutGeofenceResponse {
+    public func putGeofence(_ input: PutGeofenceRequest, logger: Logger = .current) async throws -> PutGeofenceResponse {
         try await self.client.execute(
             operation: "PutGeofence", 
             path: "/geofencing/v0/collections/{CollectionName}/geofences/{GeofenceId}", 
@@ -1940,7 +1940,7 @@ public struct Location: AWSService {
         geofenceId: String,
         geofenceProperties: [String: String]? = nil,
         geometry: GeofenceGeometry,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutGeofenceResponse {
         let input = PutGeofenceRequest(
             collectionName: collectionName, 
@@ -1954,7 +1954,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to  ReverseGeocode  or  SearchNearby  unless you require Grab data.    SearchPlaceIndexForPosition is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 ReverseGeocode operation gives better results in the address reverse-geocoding use case, while the version 2 SearchNearby operation gives better results when searching for businesses and points of interest near a specific location.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.    Reverse geocodes a given coordinate and returns a legible address. Allows you to search for Places or points of interest near a given position.
     @Sendable
     @inlinable
-    public func searchPlaceIndexForPosition(_ input: SearchPlaceIndexForPositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchPlaceIndexForPositionResponse {
+    public func searchPlaceIndexForPosition(_ input: SearchPlaceIndexForPositionRequest, logger: Logger = .current) async throws -> SearchPlaceIndexForPositionResponse {
         try await self.client.execute(
             operation: "SearchPlaceIndexForPosition", 
             path: "/places/v0/indexes/{IndexName}/search/position", 
@@ -1981,7 +1981,7 @@ public struct Location: AWSService {
         language: String? = nil,
         maxResults: Int? = nil,
         position: [Double],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchPlaceIndexForPositionResponse {
         let input = SearchPlaceIndexForPositionRequest(
             indexName: indexName, 
@@ -1996,7 +1996,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to  Suggest  or  Autocomplete  unless you require Grab data.    SearchPlaceIndexForSuggestions is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 Suggest operation gives better results for typeahead place search suggestions with fuzzy matching, while the version 2 Autocomplete operation gives better results for address completion based on partial input.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.    Generates suggestions for addresses and points of interest based on partial or misspelled free-form text. This operation is also known as autocomplete, autosuggest, or fuzzy matching. Optional parameters let you narrow your search results by bounding box or country, or bias your search toward a specific position on the globe.  You can search for suggested place names near a specified position by using BiasPosition, or filter results within a bounding box by using FilterBBox. These parameters are mutually exclusive; using both BiasPosition and FilterBBox in the same command returns an error.
     @Sendable
     @inlinable
-    public func searchPlaceIndexForSuggestions(_ input: SearchPlaceIndexForSuggestionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchPlaceIndexForSuggestionsResponse {
+    public func searchPlaceIndexForSuggestions(_ input: SearchPlaceIndexForSuggestionsRequest, logger: Logger = .current) async throws -> SearchPlaceIndexForSuggestionsResponse {
         try await self.client.execute(
             operation: "SearchPlaceIndexForSuggestions", 
             path: "/places/v0/indexes/{IndexName}/search/suggestions", 
@@ -2031,7 +2031,7 @@ public struct Location: AWSService {
         language: String? = nil,
         maxResults: Int? = nil,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchPlaceIndexForSuggestionsResponse {
         let input = SearchPlaceIndexForSuggestionsRequest(
             biasPosition: biasPosition, 
@@ -2050,7 +2050,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to  Geocode  or  SearchText  unless you require Grab data.    SearchPlaceIndexForText is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The version 2 Geocode operation gives better results in the address geocoding use case, while the version 2 SearchText operation gives better results when searching for businesses and points of interest.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.    Geocodes free-form text, such as an address, name, city, or region to allow you to search for Places or points of interest.  Optional parameters let you narrow your search results by bounding box or country, or bias your search toward a specific position on the globe.  You can search for places near a given position using BiasPosition, or filter results within a bounding box using FilterBBox. Providing both parameters simultaneously returns an error.  Search results are returned in order of highest to lowest relevance.
     @Sendable
     @inlinable
-    public func searchPlaceIndexForText(_ input: SearchPlaceIndexForTextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchPlaceIndexForTextResponse {
+    public func searchPlaceIndexForText(_ input: SearchPlaceIndexForTextRequest, logger: Logger = .current) async throws -> SearchPlaceIndexForTextResponse {
         try await self.client.execute(
             operation: "SearchPlaceIndexForText", 
             path: "/places/v0/indexes/{IndexName}/search/text", 
@@ -2085,7 +2085,7 @@ public struct Location: AWSService {
         language: String? = nil,
         maxResults: Int? = nil,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchPlaceIndexForTextResponse {
         let input = SearchPlaceIndexForTextRequest(
             biasPosition: biasPosition, 
@@ -2104,7 +2104,7 @@ public struct Location: AWSService {
     ///  StartJob starts a new asynchronous bulk processing job. You specify the input data location in Amazon S3, the action to perform, and the output location where results are written. For more information, see Job concepts in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func startJob(_ input: StartJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartJobResponse {
+    public func startJob(_ input: StartJobRequest, logger: Logger = .current) async throws -> StartJobResponse {
         try await self.client.execute(
             operation: "StartJob", 
             path: "/metadata/v0/jobs", 
@@ -2137,7 +2137,7 @@ public struct Location: AWSService {
         name: String? = nil,
         outputOptions: JobOutputOptions,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartJobResponse {
         let input = StartJobRequest(
             action: action, 
@@ -2155,7 +2155,7 @@ public struct Location: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified Amazon Location Service resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values. You can use the TagResource operation with an Amazon Location Service resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the tags already associated with the resource. If you specify a tag key that's already associated with the resource, the new tag value that you specify replaces the previous value for that tag.  You can associate up to 50 tags with a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -2176,7 +2176,7 @@ public struct Location: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2188,7 +2188,7 @@ public struct Location: AWSService {
     /// Removes one or more tags from the specified Amazon Location resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -2209,7 +2209,7 @@ public struct Location: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2221,7 +2221,7 @@ public struct Location: AWSService {
     /// Updates the specified properties of a given geofence collection.
     @Sendable
     @inlinable
-    public func updateGeofenceCollection(_ input: UpdateGeofenceCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGeofenceCollectionResponse {
+    public func updateGeofenceCollection(_ input: UpdateGeofenceCollectionRequest, logger: Logger = .current) async throws -> UpdateGeofenceCollectionResponse {
         try await self.client.execute(
             operation: "UpdateGeofenceCollection", 
             path: "/geofencing/v0/collections/{CollectionName}", 
@@ -2242,7 +2242,7 @@ public struct Location: AWSService {
     public func updateGeofenceCollection(
         collectionName: String,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGeofenceCollectionResponse {
         let input = UpdateGeofenceCollectionRequest(
             collectionName: collectionName, 
@@ -2254,7 +2254,7 @@ public struct Location: AWSService {
     /// Updates the specified properties of a given API key resource.
     @Sendable
     @inlinable
-    public func updateKey(_ input: UpdateKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKeyResponse {
+    public func updateKey(_ input: UpdateKeyRequest, logger: Logger = .current) async throws -> UpdateKeyResponse {
         try await self.client.execute(
             operation: "UpdateKey", 
             path: "/metadata/v0/keys/{KeyName}", 
@@ -2283,7 +2283,7 @@ public struct Location: AWSService {
         keyName: String,
         noExpiry: Bool? = nil,
         restrictions: ApiKeyRestrictions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKeyResponse {
         let input = UpdateKeyRequest(
             description: description, 
@@ -2299,7 +2299,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require Grab data.    UpdateMap is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.   If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under geo-maps or geo_maps, not under location.   Since Grab is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Maps V2 API Reference or the Developer Guide.    Updates the specified properties of a given map resource.
     @Sendable
     @inlinable
-    public func updateMap(_ input: UpdateMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMapResponse {
+    public func updateMap(_ input: UpdateMapRequest, logger: Logger = .current) async throws -> UpdateMapResponse {
         try await self.client.execute(
             operation: "UpdateMap", 
             path: "/maps/v0/maps/{MapName}", 
@@ -2322,7 +2322,7 @@ public struct Location: AWSService {
         configurationUpdate: MapConfigurationUpdate? = nil,
         description: String? = nil,
         mapName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMapResponse {
         let input = UpdateMapRequest(
             configurationUpdate: configurationUpdate, 
@@ -2335,7 +2335,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.    UpdatePlaceIndex is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under geo-places or geo_places, not under location.   Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Places V2 API Reference or the Developer Guide.    Updates the specified properties of a given place index resource.
     @Sendable
     @inlinable
-    public func updatePlaceIndex(_ input: UpdatePlaceIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePlaceIndexResponse {
+    public func updatePlaceIndex(_ input: UpdatePlaceIndexRequest, logger: Logger = .current) async throws -> UpdatePlaceIndexResponse {
         try await self.client.execute(
             operation: "UpdatePlaceIndex", 
             path: "/places/v0/indexes/{IndexName}", 
@@ -2358,7 +2358,7 @@ public struct Location: AWSService {
         dataSourceConfiguration: DataSourceConfiguration? = nil,
         description: String? = nil,
         indexName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePlaceIndexResponse {
         let input = UpdatePlaceIndexRequest(
             dataSourceConfiguration: dataSourceConfiguration, 
@@ -2371,7 +2371,7 @@ public struct Location: AWSService {
     ///  This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.    UpdateRouteCalculator is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).   The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.   If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under geo-routes or geo_routes, not under location.   Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.   Start your version 2 API journey with the Routes V2 API Reference or the Developer Guide.    Updates the specified properties for a given route calculator resource.
     @Sendable
     @inlinable
-    public func updateRouteCalculator(_ input: UpdateRouteCalculatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRouteCalculatorResponse {
+    public func updateRouteCalculator(_ input: UpdateRouteCalculatorRequest, logger: Logger = .current) async throws -> UpdateRouteCalculatorResponse {
         try await self.client.execute(
             operation: "UpdateRouteCalculator", 
             path: "/routes/v0/calculators/{CalculatorName}", 
@@ -2392,7 +2392,7 @@ public struct Location: AWSService {
     public func updateRouteCalculator(
         calculatorName: String,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRouteCalculatorResponse {
         let input = UpdateRouteCalculatorRequest(
             calculatorName: calculatorName, 
@@ -2404,7 +2404,7 @@ public struct Location: AWSService {
     /// Updates the specified properties of a given tracker resource.
     @Sendable
     @inlinable
-    public func updateTracker(_ input: UpdateTrackerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrackerResponse {
+    public func updateTracker(_ input: UpdateTrackerRequest, logger: Logger = .current) async throws -> UpdateTrackerResponse {
         try await self.client.execute(
             operation: "UpdateTracker", 
             path: "/tracking/v0/trackers/{TrackerName}", 
@@ -2431,7 +2431,7 @@ public struct Location: AWSService {
         kmsKeyEnableGeospatialQueries: Bool? = nil,
         positionFiltering: PositionFiltering? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrackerResponse {
         let input = UpdateTrackerRequest(
             description: description, 
@@ -2446,7 +2446,7 @@ public struct Location: AWSService {
     /// Verifies the integrity of the device's position by determining if it was reported behind a proxy, and by comparing it to an inferred position estimated based on the device's state.  The Location Integrity SDK provides enhanced features related to device verification, and it is available for use by request. To get access to the SDK, contact Sales Support.
     @Sendable
     @inlinable
-    public func verifyDevicePosition(_ input: VerifyDevicePositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyDevicePositionResponse {
+    public func verifyDevicePosition(_ input: VerifyDevicePositionRequest, logger: Logger = .current) async throws -> VerifyDevicePositionResponse {
         try await self.client.execute(
             operation: "VerifyDevicePosition", 
             path: "/tracking/v0/trackers/{TrackerName}/positions/verify", 
@@ -2469,7 +2469,7 @@ public struct Location: AWSService {
         deviceState: DeviceState,
         distanceUnit: DistanceUnit? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyDevicePositionResponse {
         let input = VerifyDevicePositionRequest(
             deviceState: deviceState, 
@@ -2501,7 +2501,7 @@ extension Location {
     @inlinable
     public func forecastGeofenceEventsPaginator(
         _ input: ForecastGeofenceEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ForecastGeofenceEventsRequest, ForecastGeofenceEventsResponse> {
         return .init(
             input: input,
@@ -2529,7 +2529,7 @@ extension Location {
         maxResults: Int? = nil,
         speedUnit: SpeedUnit? = nil,
         timeHorizonMinutes: Double? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ForecastGeofenceEventsRequest, ForecastGeofenceEventsResponse> {
         let input = ForecastGeofenceEventsRequest(
             collectionName: collectionName, 
@@ -2550,7 +2550,7 @@ extension Location {
     @inlinable
     public func getDevicePositionHistoryPaginator(
         _ input: GetDevicePositionHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDevicePositionHistoryRequest, GetDevicePositionHistoryResponse> {
         return .init(
             input: input,
@@ -2576,7 +2576,7 @@ extension Location {
         maxResults: Int? = nil,
         startTimeInclusive: Date? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDevicePositionHistoryRequest, GetDevicePositionHistoryResponse> {
         let input = GetDevicePositionHistoryRequest(
             deviceId: deviceId, 
@@ -2596,7 +2596,7 @@ extension Location {
     @inlinable
     public func listDevicePositionsPaginator(
         _ input: ListDevicePositionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevicePositionsRequest, ListDevicePositionsResponse> {
         return .init(
             input: input,
@@ -2618,7 +2618,7 @@ extension Location {
         filterGeometry: TrackingFilterGeometry? = nil,
         maxResults: Int? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevicePositionsRequest, ListDevicePositionsResponse> {
         let input = ListDevicePositionsRequest(
             filterGeometry: filterGeometry, 
@@ -2636,7 +2636,7 @@ extension Location {
     @inlinable
     public func listGeofenceCollectionsPaginator(
         _ input: ListGeofenceCollectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGeofenceCollectionsRequest, ListGeofenceCollectionsResponse> {
         return .init(
             input: input,
@@ -2654,7 +2654,7 @@ extension Location {
     @inlinable
     public func listGeofenceCollectionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGeofenceCollectionsRequest, ListGeofenceCollectionsResponse> {
         let input = ListGeofenceCollectionsRequest(
             maxResults: maxResults
@@ -2670,7 +2670,7 @@ extension Location {
     @inlinable
     public func listGeofencesPaginator(
         _ input: ListGeofencesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGeofencesRequest, ListGeofencesResponse> {
         return .init(
             input: input,
@@ -2690,7 +2690,7 @@ extension Location {
     public func listGeofencesPaginator(
         collectionName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGeofencesRequest, ListGeofencesResponse> {
         let input = ListGeofencesRequest(
             collectionName: collectionName, 
@@ -2707,7 +2707,7 @@ extension Location {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -2727,7 +2727,7 @@ extension Location {
     public func listJobsPaginator(
         filter: JobsFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             filter: filter, 
@@ -2744,7 +2744,7 @@ extension Location {
     @inlinable
     public func listKeysPaginator(
         _ input: ListKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKeysRequest, ListKeysResponse> {
         return .init(
             input: input,
@@ -2764,7 +2764,7 @@ extension Location {
     public func listKeysPaginator(
         filter: ApiKeyFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKeysRequest, ListKeysResponse> {
         let input = ListKeysRequest(
             filter: filter, 
@@ -2781,7 +2781,7 @@ extension Location {
     @inlinable
     public func listMapsPaginator(
         _ input: ListMapsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMapsRequest, ListMapsResponse> {
         return .init(
             input: input,
@@ -2799,7 +2799,7 @@ extension Location {
     @inlinable
     public func listMapsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMapsRequest, ListMapsResponse> {
         let input = ListMapsRequest(
             maxResults: maxResults
@@ -2815,7 +2815,7 @@ extension Location {
     @inlinable
     public func listPlaceIndexesPaginator(
         _ input: ListPlaceIndexesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlaceIndexesRequest, ListPlaceIndexesResponse> {
         return .init(
             input: input,
@@ -2833,7 +2833,7 @@ extension Location {
     @inlinable
     public func listPlaceIndexesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlaceIndexesRequest, ListPlaceIndexesResponse> {
         let input = ListPlaceIndexesRequest(
             maxResults: maxResults
@@ -2849,7 +2849,7 @@ extension Location {
     @inlinable
     public func listRouteCalculatorsPaginator(
         _ input: ListRouteCalculatorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRouteCalculatorsRequest, ListRouteCalculatorsResponse> {
         return .init(
             input: input,
@@ -2867,7 +2867,7 @@ extension Location {
     @inlinable
     public func listRouteCalculatorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRouteCalculatorsRequest, ListRouteCalculatorsResponse> {
         let input = ListRouteCalculatorsRequest(
             maxResults: maxResults
@@ -2883,7 +2883,7 @@ extension Location {
     @inlinable
     public func listTrackerConsumersPaginator(
         _ input: ListTrackerConsumersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrackerConsumersRequest, ListTrackerConsumersResponse> {
         return .init(
             input: input,
@@ -2903,7 +2903,7 @@ extension Location {
     public func listTrackerConsumersPaginator(
         maxResults: Int? = nil,
         trackerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrackerConsumersRequest, ListTrackerConsumersResponse> {
         let input = ListTrackerConsumersRequest(
             maxResults: maxResults, 
@@ -2920,7 +2920,7 @@ extension Location {
     @inlinable
     public func listTrackersPaginator(
         _ input: ListTrackersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrackersRequest, ListTrackersResponse> {
         return .init(
             input: input,
@@ -2938,7 +2938,7 @@ extension Location {
     @inlinable
     public func listTrackersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrackersRequest, ListTrackersResponse> {
         let input = ListTrackersRequest(
             maxResults: maxResults
@@ -3095,7 +3095,7 @@ extension Location {
     public func waitUntilJobCompleted(
         _ input: GetJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetJobRequest, _>(
             acceptors: [
@@ -3116,7 +3116,7 @@ extension Location {
     @inlinable
     public func waitUntilJobCompleted(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetJobRequest(
             jobId: jobId

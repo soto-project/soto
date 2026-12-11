@@ -224,7 +224,7 @@ public struct ECR: AWSService {
     /// Checks the availability of one or more image layers in a repository. When an image is pushed to a repository, each image layer is checked to verify if it has been uploaded before. If it has been uploaded, then the image layer is skipped.  This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the docker CLI to pull, tag, and push images.
     @Sendable
     @inlinable
-    public func batchCheckLayerAvailability(_ input: BatchCheckLayerAvailabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCheckLayerAvailabilityResponse {
+    public func batchCheckLayerAvailability(_ input: BatchCheckLayerAvailabilityRequest, logger: Logger = .current) async throws -> BatchCheckLayerAvailabilityResponse {
         try await self.client.execute(
             operation: "BatchCheckLayerAvailability", 
             path: "/", 
@@ -246,7 +246,7 @@ public struct ECR: AWSService {
         layerDigests: [String],
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCheckLayerAvailabilityResponse {
         let input = BatchCheckLayerAvailabilityRequest(
             layerDigests: layerDigests, 
@@ -259,7 +259,7 @@ public struct ECR: AWSService {
     /// Deletes a list of specified images within a repository. Images are specified with either an imageTag or imageDigest. You can remove a tag from an image by specifying the image's tag in your request. When you remove the last tag from an image, the image is deleted from your repository. You can completely delete an image (and all of its tags) by specifying the image's digest in your request.
     @Sendable
     @inlinable
-    public func batchDeleteImage(_ input: BatchDeleteImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteImageResponse {
+    public func batchDeleteImage(_ input: BatchDeleteImageRequest, logger: Logger = .current) async throws -> BatchDeleteImageResponse {
         try await self.client.execute(
             operation: "BatchDeleteImage", 
             path: "/", 
@@ -281,7 +281,7 @@ public struct ECR: AWSService {
         imageIds: [ImageIdentifier],
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteImageResponse {
         let input = BatchDeleteImageRequest(
             imageIds: imageIds, 
@@ -294,7 +294,7 @@ public struct ECR: AWSService {
     /// Gets detailed information for an image. Images are specified with either an imageTag or imageDigest. When an image is pulled, the BatchGetImage API is called once to retrieve the image manifest.
     @Sendable
     @inlinable
-    public func batchGetImage(_ input: BatchGetImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetImageResponse {
+    public func batchGetImage(_ input: BatchGetImageRequest, logger: Logger = .current) async throws -> BatchGetImageResponse {
         try await self.client.execute(
             operation: "BatchGetImage", 
             path: "/", 
@@ -318,7 +318,7 @@ public struct ECR: AWSService {
         imageIds: [ImageIdentifier],
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetImageResponse {
         let input = BatchGetImageRequest(
             acceptedMediaTypes: acceptedMediaTypes, 
@@ -332,7 +332,7 @@ public struct ECR: AWSService {
     /// Gets the scanning configuration for one or more repositories.
     @Sendable
     @inlinable
-    public func batchGetRepositoryScanningConfiguration(_ input: BatchGetRepositoryScanningConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetRepositoryScanningConfigurationResponse {
+    public func batchGetRepositoryScanningConfiguration(_ input: BatchGetRepositoryScanningConfigurationRequest, logger: Logger = .current) async throws -> BatchGetRepositoryScanningConfigurationResponse {
         try await self.client.execute(
             operation: "BatchGetRepositoryScanningConfiguration", 
             path: "/", 
@@ -350,7 +350,7 @@ public struct ECR: AWSService {
     @inlinable
     public func batchGetRepositoryScanningConfiguration(
         repositoryNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetRepositoryScanningConfigurationResponse {
         let input = BatchGetRepositoryScanningConfigurationRequest(
             repositoryNames: repositoryNames
@@ -361,7 +361,7 @@ public struct ECR: AWSService {
     /// Informs Amazon ECR that the image layer upload has completed for a specified registry, repository name, and upload ID. You can optionally provide a sha256 digest of the image layer for data validation purposes. When an image is pushed, the CompleteLayerUpload API is called once per each new image layer to verify that the upload has completed.  This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the docker CLI to pull, tag, and push images.
     @Sendable
     @inlinable
-    public func completeLayerUpload(_ input: CompleteLayerUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteLayerUploadResponse {
+    public func completeLayerUpload(_ input: CompleteLayerUploadRequest, logger: Logger = .current) async throws -> CompleteLayerUploadResponse {
         try await self.client.execute(
             operation: "CompleteLayerUpload", 
             path: "/", 
@@ -385,7 +385,7 @@ public struct ECR: AWSService {
         registryId: String? = nil,
         repositoryName: String,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteLayerUploadResponse {
         let input = CompleteLayerUploadRequest(
             layerDigests: layerDigests, 
@@ -399,7 +399,7 @@ public struct ECR: AWSService {
     /// Creates a pull through cache rule. A pull through cache rule provides a way to cache images from an upstream registry source in your Amazon ECR private registry. For more information, see Using pull through cache rules in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func createPullThroughCacheRule(_ input: CreatePullThroughCacheRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePullThroughCacheRuleResponse {
+    public func createPullThroughCacheRule(_ input: CreatePullThroughCacheRuleRequest, logger: Logger = .current) async throws -> CreatePullThroughCacheRuleResponse {
         try await self.client.execute(
             operation: "CreatePullThroughCacheRule", 
             path: "/", 
@@ -429,7 +429,7 @@ public struct ECR: AWSService {
         upstreamRegistry: UpstreamRegistry? = nil,
         upstreamRegistryUrl: String,
         upstreamRepositoryPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePullThroughCacheRuleResponse {
         let input = CreatePullThroughCacheRuleRequest(
             credentialArn: credentialArn, 
@@ -446,7 +446,7 @@ public struct ECR: AWSService {
     /// Creates a repository. For more information, see Amazon ECR repositories in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func createRepository(_ input: CreateRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRepositoryResponse {
+    public func createRepository(_ input: CreateRepositoryRequest, logger: Logger = .current) async throws -> CreateRepositoryResponse {
         try await self.client.execute(
             operation: "CreateRepository", 
             path: "/", 
@@ -476,7 +476,7 @@ public struct ECR: AWSService {
         registryId: String? = nil,
         repositoryName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRepositoryResponse {
         let input = CreateRepositoryRequest(
             encryptionConfiguration: encryptionConfiguration, 
@@ -493,7 +493,7 @@ public struct ECR: AWSService {
     /// Creates a repository creation template. This template is used to define the settings for repositories created by Amazon ECR on your behalf. For example, repositories created through pull through cache actions. For more information, see Private repository creation templates in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func createRepositoryCreationTemplate(_ input: CreateRepositoryCreationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRepositoryCreationTemplateResponse {
+    public func createRepositoryCreationTemplate(_ input: CreateRepositoryCreationTemplateRequest, logger: Logger = .current) async throws -> CreateRepositoryCreationTemplateResponse {
         try await self.client.execute(
             operation: "CreateRepositoryCreationTemplate", 
             path: "/", 
@@ -529,7 +529,7 @@ public struct ECR: AWSService {
         prefix: String,
         repositoryPolicy: String? = nil,
         resourceTags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRepositoryCreationTemplateResponse {
         let input = CreateRepositoryCreationTemplateRequest(
             appliedFor: appliedFor, 
@@ -549,7 +549,7 @@ public struct ECR: AWSService {
     /// Deletes the lifecycle policy associated with the specified repository.
     @Sendable
     @inlinable
-    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLifecyclePolicyResponse {
+    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyRequest, logger: Logger = .current) async throws -> DeleteLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "DeleteLifecyclePolicy", 
             path: "/", 
@@ -569,7 +569,7 @@ public struct ECR: AWSService {
     public func deleteLifecyclePolicy(
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLifecyclePolicyResponse {
         let input = DeleteLifecyclePolicyRequest(
             registryId: registryId, 
@@ -581,7 +581,7 @@ public struct ECR: AWSService {
     /// Deletes a pull through cache rule.
     @Sendable
     @inlinable
-    public func deletePullThroughCacheRule(_ input: DeletePullThroughCacheRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePullThroughCacheRuleResponse {
+    public func deletePullThroughCacheRule(_ input: DeletePullThroughCacheRuleRequest, logger: Logger = .current) async throws -> DeletePullThroughCacheRuleResponse {
         try await self.client.execute(
             operation: "DeletePullThroughCacheRule", 
             path: "/", 
@@ -601,7 +601,7 @@ public struct ECR: AWSService {
     public func deletePullThroughCacheRule(
         ecrRepositoryPrefix: String,
         registryId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePullThroughCacheRuleResponse {
         let input = DeletePullThroughCacheRuleRequest(
             ecrRepositoryPrefix: ecrRepositoryPrefix, 
@@ -613,7 +613,7 @@ public struct ECR: AWSService {
     /// Deletes the registry permissions policy.
     @Sendable
     @inlinable
-    public func deleteRegistryPolicy(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistryPolicyResponse {
+    public func deleteRegistryPolicy(logger: Logger = .current) async throws -> DeleteRegistryPolicyResponse {
         try await self.client.execute(
             operation: "DeleteRegistryPolicy", 
             path: "/", 
@@ -626,7 +626,7 @@ public struct ECR: AWSService {
     /// Deletes a repository. If the repository isn't empty, you must either delete the contents of the repository or use the force option to delete the repository and have Amazon ECR delete all of its contents on your behalf.
     @Sendable
     @inlinable
-    public func deleteRepository(_ input: DeleteRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRepositoryResponse {
+    public func deleteRepository(_ input: DeleteRepositoryRequest, logger: Logger = .current) async throws -> DeleteRepositoryResponse {
         try await self.client.execute(
             operation: "DeleteRepository", 
             path: "/", 
@@ -648,7 +648,7 @@ public struct ECR: AWSService {
         force: Bool? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRepositoryResponse {
         let input = DeleteRepositoryRequest(
             force: force, 
@@ -661,7 +661,7 @@ public struct ECR: AWSService {
     /// Deletes a repository creation template.
     @Sendable
     @inlinable
-    public func deleteRepositoryCreationTemplate(_ input: DeleteRepositoryCreationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRepositoryCreationTemplateResponse {
+    public func deleteRepositoryCreationTemplate(_ input: DeleteRepositoryCreationTemplateRequest, logger: Logger = .current) async throws -> DeleteRepositoryCreationTemplateResponse {
         try await self.client.execute(
             operation: "DeleteRepositoryCreationTemplate", 
             path: "/", 
@@ -679,7 +679,7 @@ public struct ECR: AWSService {
     @inlinable
     public func deleteRepositoryCreationTemplate(
         prefix: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRepositoryCreationTemplateResponse {
         let input = DeleteRepositoryCreationTemplateRequest(
             prefix: prefix
@@ -690,7 +690,7 @@ public struct ECR: AWSService {
     /// Deletes the repository policy associated with the specified repository.
     @Sendable
     @inlinable
-    public func deleteRepositoryPolicy(_ input: DeleteRepositoryPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRepositoryPolicyResponse {
+    public func deleteRepositoryPolicy(_ input: DeleteRepositoryPolicyRequest, logger: Logger = .current) async throws -> DeleteRepositoryPolicyResponse {
         try await self.client.execute(
             operation: "DeleteRepositoryPolicy", 
             path: "/", 
@@ -710,7 +710,7 @@ public struct ECR: AWSService {
     public func deleteRepositoryPolicy(
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRepositoryPolicyResponse {
         let input = DeleteRepositoryPolicyRequest(
             registryId: registryId, 
@@ -722,7 +722,7 @@ public struct ECR: AWSService {
     /// Deletes the registry's signing configuration. Images pushed after deletion of the signing configuration will no longer be automatically signed. For more information, see Managed signing in the Amazon Elastic Container Registry User Guide.  Deleting the signing configuration does not affect existing image signatures.
     @Sendable
     @inlinable
-    public func deleteSigningConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSigningConfigurationResponse {
+    public func deleteSigningConfiguration(logger: Logger = .current) async throws -> DeleteSigningConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteSigningConfiguration", 
             path: "/", 
@@ -735,7 +735,7 @@ public struct ECR: AWSService {
     /// Removes a principal from the pull time update exclusion list for a registry. Once removed, Amazon ECR will resume updating the pull time if the specified principal pulls an image.
     @Sendable
     @inlinable
-    public func deregisterPullTimeUpdateExclusion(_ input: DeregisterPullTimeUpdateExclusionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterPullTimeUpdateExclusionResponse {
+    public func deregisterPullTimeUpdateExclusion(_ input: DeregisterPullTimeUpdateExclusionRequest, logger: Logger = .current) async throws -> DeregisterPullTimeUpdateExclusionResponse {
         try await self.client.execute(
             operation: "DeregisterPullTimeUpdateExclusion", 
             path: "/", 
@@ -753,7 +753,7 @@ public struct ECR: AWSService {
     @inlinable
     public func deregisterPullTimeUpdateExclusion(
         principalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterPullTimeUpdateExclusionResponse {
         let input = DeregisterPullTimeUpdateExclusionRequest(
             principalArn: principalArn
@@ -764,7 +764,7 @@ public struct ECR: AWSService {
     /// Returns the replication status for a specified image.
     @Sendable
     @inlinable
-    public func describeImageReplicationStatus(_ input: DescribeImageReplicationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageReplicationStatusResponse {
+    public func describeImageReplicationStatus(_ input: DescribeImageReplicationStatusRequest, logger: Logger = .current) async throws -> DescribeImageReplicationStatusResponse {
         try await self.client.execute(
             operation: "DescribeImageReplicationStatus", 
             path: "/", 
@@ -786,7 +786,7 @@ public struct ECR: AWSService {
         imageId: ImageIdentifier,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImageReplicationStatusResponse {
         let input = DescribeImageReplicationStatusRequest(
             imageId: imageId, 
@@ -799,7 +799,7 @@ public struct ECR: AWSService {
     /// Returns the scan findings for the specified image.
     @Sendable
     @inlinable
-    public func describeImageScanFindings(_ input: DescribeImageScanFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageScanFindingsResponse {
+    public func describeImageScanFindings(_ input: DescribeImageScanFindingsRequest, logger: Logger = .current) async throws -> DescribeImageScanFindingsResponse {
         try await self.client.execute(
             operation: "DescribeImageScanFindings", 
             path: "/", 
@@ -825,7 +825,7 @@ public struct ECR: AWSService {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImageScanFindingsResponse {
         let input = DescribeImageScanFindingsRequest(
             imageId: imageId, 
@@ -840,7 +840,7 @@ public struct ECR: AWSService {
     /// Returns the signing status for a specified image. If the image matched signing rules that reference different signing profiles, a status is returned for each profile. For more information, see Managed signing in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func describeImageSigningStatus(_ input: DescribeImageSigningStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageSigningStatusResponse {
+    public func describeImageSigningStatus(_ input: DescribeImageSigningStatusRequest, logger: Logger = .current) async throws -> DescribeImageSigningStatusResponse {
         try await self.client.execute(
             operation: "DescribeImageSigningStatus", 
             path: "/", 
@@ -862,7 +862,7 @@ public struct ECR: AWSService {
         imageId: ImageIdentifier,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImageSigningStatusResponse {
         let input = DescribeImageSigningStatusRequest(
             imageId: imageId, 
@@ -875,7 +875,7 @@ public struct ECR: AWSService {
     /// Returns metadata about the images in a repository.  Starting with Docker version 1.9, the Docker client compresses image layers before pushing them to a V2 Docker registry. The output of the docker images command shows the uncompressed image size. Therefore, Docker might return a larger image than the image shown in the Amazon Web Services Management Console.   The new version of Amazon ECR Basic Scanning doesn't use the ImageDetail$imageScanFindingsSummary and ImageDetail$imageScanStatus attributes from the API response to return scan results. Use the DescribeImageScanFindings API instead. For more information about Amazon Web Services native basic scanning, see  Scan images for software vulnerabilities in Amazon ECR.
     @Sendable
     @inlinable
-    public func describeImages(_ input: DescribeImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImagesResponse {
+    public func describeImages(_ input: DescribeImagesRequest, logger: Logger = .current) async throws -> DescribeImagesResponse {
         try await self.client.execute(
             operation: "DescribeImages", 
             path: "/", 
@@ -903,7 +903,7 @@ public struct ECR: AWSService {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImagesResponse {
         let input = DescribeImagesRequest(
             filter: filter, 
@@ -919,7 +919,7 @@ public struct ECR: AWSService {
     /// Returns the pull through cache rules for a registry.
     @Sendable
     @inlinable
-    public func describePullThroughCacheRules(_ input: DescribePullThroughCacheRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePullThroughCacheRulesResponse {
+    public func describePullThroughCacheRules(_ input: DescribePullThroughCacheRulesRequest, logger: Logger = .current) async throws -> DescribePullThroughCacheRulesResponse {
         try await self.client.execute(
             operation: "DescribePullThroughCacheRules", 
             path: "/", 
@@ -943,7 +943,7 @@ public struct ECR: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         registryId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePullThroughCacheRulesResponse {
         let input = DescribePullThroughCacheRulesRequest(
             ecrRepositoryPrefixes: ecrRepositoryPrefixes, 
@@ -957,7 +957,7 @@ public struct ECR: AWSService {
     /// Describes the settings for a registry. The replication configuration for a repository can be created or updated with the PutReplicationConfiguration API action.
     @Sendable
     @inlinable
-    public func describeRegistry(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistryResponse {
+    public func describeRegistry(logger: Logger = .current) async throws -> DescribeRegistryResponse {
         try await self.client.execute(
             operation: "DescribeRegistry", 
             path: "/", 
@@ -970,7 +970,7 @@ public struct ECR: AWSService {
     /// Describes image repositories in a registry.
     @Sendable
     @inlinable
-    public func describeRepositories(_ input: DescribeRepositoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRepositoriesResponse {
+    public func describeRepositories(_ input: DescribeRepositoriesRequest, logger: Logger = .current) async throws -> DescribeRepositoriesResponse {
         try await self.client.execute(
             operation: "DescribeRepositories", 
             path: "/", 
@@ -994,7 +994,7 @@ public struct ECR: AWSService {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRepositoriesResponse {
         let input = DescribeRepositoriesRequest(
             maxResults: maxResults, 
@@ -1008,7 +1008,7 @@ public struct ECR: AWSService {
     /// Returns details about the repository creation templates in a registry. The prefixes request parameter can be used to return the details for a specific repository creation template.
     @Sendable
     @inlinable
-    public func describeRepositoryCreationTemplates(_ input: DescribeRepositoryCreationTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRepositoryCreationTemplatesResponse {
+    public func describeRepositoryCreationTemplates(_ input: DescribeRepositoryCreationTemplatesRequest, logger: Logger = .current) async throws -> DescribeRepositoryCreationTemplatesResponse {
         try await self.client.execute(
             operation: "DescribeRepositoryCreationTemplates", 
             path: "/", 
@@ -1030,7 +1030,7 @@ public struct ECR: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         prefixes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRepositoryCreationTemplatesResponse {
         let input = DescribeRepositoryCreationTemplatesRequest(
             maxResults: maxResults, 
@@ -1043,7 +1043,7 @@ public struct ECR: AWSService {
     /// Retrieves the account setting value for the specified setting name.
     @Sendable
     @inlinable
-    public func getAccountSetting(_ input: GetAccountSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingResponse {
+    public func getAccountSetting(_ input: GetAccountSettingRequest, logger: Logger = .current) async throws -> GetAccountSettingResponse {
         try await self.client.execute(
             operation: "GetAccountSetting", 
             path: "/", 
@@ -1061,7 +1061,7 @@ public struct ECR: AWSService {
     @inlinable
     public func getAccountSetting(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountSettingResponse {
         let input = GetAccountSettingRequest(
             name: name
@@ -1072,7 +1072,7 @@ public struct ECR: AWSService {
     /// Retrieves an authorization token. An authorization token represents your IAM authentication credentials and can be used to access any Amazon ECR registry that your IAM principal has access to. The authorization token is valid for 12 hours. The authorizationToken returned is a base64 encoded string that can be decoded and used in a docker login command to authenticate to a registry. The CLI offers an get-login-password command that simplifies the login process. For more information, see Registry authentication in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func getAuthorizationToken(_ input: GetAuthorizationTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAuthorizationTokenResponse {
+    public func getAuthorizationToken(_ input: GetAuthorizationTokenRequest, logger: Logger = .current) async throws -> GetAuthorizationTokenResponse {
         try await self.client.execute(
             operation: "GetAuthorizationToken", 
             path: "/", 
@@ -1088,7 +1088,7 @@ public struct ECR: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func getAuthorizationToken(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAuthorizationTokenResponse {
         let input = GetAuthorizationTokenRequest(
         )
@@ -1098,7 +1098,7 @@ public struct ECR: AWSService {
     /// Retrieves the pre-signed Amazon S3 download URL corresponding to an image layer. You can only get URLs for image layers that are referenced in an image. When an image is pulled, the GetDownloadUrlForLayer API is called once per image layer that is not already cached.  This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the docker CLI to pull, tag, and push images.
     @Sendable
     @inlinable
-    public func getDownloadUrlForLayer(_ input: GetDownloadUrlForLayerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDownloadUrlForLayerResponse {
+    public func getDownloadUrlForLayer(_ input: GetDownloadUrlForLayerRequest, logger: Logger = .current) async throws -> GetDownloadUrlForLayerResponse {
         try await self.client.execute(
             operation: "GetDownloadUrlForLayer", 
             path: "/", 
@@ -1120,7 +1120,7 @@ public struct ECR: AWSService {
         layerDigest: String,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDownloadUrlForLayerResponse {
         let input = GetDownloadUrlForLayerRequest(
             layerDigest: layerDigest, 
@@ -1133,7 +1133,7 @@ public struct ECR: AWSService {
     /// Retrieves the lifecycle policy for the specified repository.
     @Sendable
     @inlinable
-    public func getLifecyclePolicy(_ input: GetLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLifecyclePolicyResponse {
+    public func getLifecyclePolicy(_ input: GetLifecyclePolicyRequest, logger: Logger = .current) async throws -> GetLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "GetLifecyclePolicy", 
             path: "/", 
@@ -1153,7 +1153,7 @@ public struct ECR: AWSService {
     public func getLifecyclePolicy(
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLifecyclePolicyResponse {
         let input = GetLifecyclePolicyRequest(
             registryId: registryId, 
@@ -1165,7 +1165,7 @@ public struct ECR: AWSService {
     /// Retrieves the results of the lifecycle policy preview request for the specified repository.
     @Sendable
     @inlinable
-    public func getLifecyclePolicyPreview(_ input: GetLifecyclePolicyPreviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLifecyclePolicyPreviewResponse {
+    public func getLifecyclePolicyPreview(_ input: GetLifecyclePolicyPreviewRequest, logger: Logger = .current) async throws -> GetLifecyclePolicyPreviewResponse {
         try await self.client.execute(
             operation: "GetLifecyclePolicyPreview", 
             path: "/", 
@@ -1193,7 +1193,7 @@ public struct ECR: AWSService {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLifecyclePolicyPreviewResponse {
         let input = GetLifecyclePolicyPreviewRequest(
             filter: filter, 
@@ -1209,7 +1209,7 @@ public struct ECR: AWSService {
     /// Retrieves the permissions policy for a registry.
     @Sendable
     @inlinable
-    public func getRegistryPolicy(logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistryPolicyResponse {
+    public func getRegistryPolicy(logger: Logger = .current) async throws -> GetRegistryPolicyResponse {
         try await self.client.execute(
             operation: "GetRegistryPolicy", 
             path: "/", 
@@ -1222,7 +1222,7 @@ public struct ECR: AWSService {
     /// Retrieves the scanning configuration for a registry.
     @Sendable
     @inlinable
-    public func getRegistryScanningConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistryScanningConfigurationResponse {
+    public func getRegistryScanningConfiguration(logger: Logger = .current) async throws -> GetRegistryScanningConfigurationResponse {
         try await self.client.execute(
             operation: "GetRegistryScanningConfiguration", 
             path: "/", 
@@ -1235,7 +1235,7 @@ public struct ECR: AWSService {
     /// Retrieves the repository policy for the specified repository.
     @Sendable
     @inlinable
-    public func getRepositoryPolicy(_ input: GetRepositoryPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositoryPolicyResponse {
+    public func getRepositoryPolicy(_ input: GetRepositoryPolicyRequest, logger: Logger = .current) async throws -> GetRepositoryPolicyResponse {
         try await self.client.execute(
             operation: "GetRepositoryPolicy", 
             path: "/", 
@@ -1255,7 +1255,7 @@ public struct ECR: AWSService {
     public func getRepositoryPolicy(
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositoryPolicyResponse {
         let input = GetRepositoryPolicyRequest(
             registryId: registryId, 
@@ -1267,7 +1267,7 @@ public struct ECR: AWSService {
     /// Retrieves the registry's signing configuration, which defines rules for automatically signing images using Amazon Web Services Signer. For more information, see Managed signing in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func getSigningConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetSigningConfigurationResponse {
+    public func getSigningConfiguration(logger: Logger = .current) async throws -> GetSigningConfigurationResponse {
         try await self.client.execute(
             operation: "GetSigningConfiguration", 
             path: "/", 
@@ -1280,7 +1280,7 @@ public struct ECR: AWSService {
     /// Notifies Amazon ECR that you intend to upload an image layer. When an image is pushed, the InitiateLayerUpload API is called once per image layer that has not already been uploaded. Whether or not an image layer has been uploaded is determined by the BatchCheckLayerAvailability API action.  This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the docker CLI to pull, tag, and push images.
     @Sendable
     @inlinable
-    public func initiateLayerUpload(_ input: InitiateLayerUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InitiateLayerUploadResponse {
+    public func initiateLayerUpload(_ input: InitiateLayerUploadRequest, logger: Logger = .current) async throws -> InitiateLayerUploadResponse {
         try await self.client.execute(
             operation: "InitiateLayerUpload", 
             path: "/", 
@@ -1300,7 +1300,7 @@ public struct ECR: AWSService {
     public func initiateLayerUpload(
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitiateLayerUploadResponse {
         let input = InitiateLayerUploadRequest(
             registryId: registryId, 
@@ -1312,7 +1312,7 @@ public struct ECR: AWSService {
     /// Lists the artifacts associated with a specified subject image.  The IAM principal invoking this operation must have the ecr:BatchGetImage permission.
     @Sendable
     @inlinable
-    public func listImageReferrers(_ input: ListImageReferrersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImageReferrersResponse {
+    public func listImageReferrers(_ input: ListImageReferrersRequest, logger: Logger = .current) async throws -> ListImageReferrersResponse {
         try await self.client.execute(
             operation: "ListImageReferrers", 
             path: "/", 
@@ -1340,7 +1340,7 @@ public struct ECR: AWSService {
         registryId: String? = nil,
         repositoryName: String,
         subjectId: SubjectIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImageReferrersResponse {
         let input = ListImageReferrersRequest(
             filter: filter, 
@@ -1356,7 +1356,7 @@ public struct ECR: AWSService {
     /// Lists all the image IDs for the specified repository. You can filter images based on whether or not they are tagged by using the tagStatus filter and specifying either TAGGED, UNTAGGED or ANY. For example, you can filter your results to return only UNTAGGED images and then pipe that result to a BatchDeleteImage operation to delete them. Or, you can filter your results to return only TAGGED images to list all of the tags in your repository.
     @Sendable
     @inlinable
-    public func listImages(_ input: ListImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImagesResponse {
+    public func listImages(_ input: ListImagesRequest, logger: Logger = .current) async throws -> ListImagesResponse {
         try await self.client.execute(
             operation: "ListImages", 
             path: "/", 
@@ -1382,7 +1382,7 @@ public struct ECR: AWSService {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImagesResponse {
         let input = ListImagesRequest(
             filter: filter, 
@@ -1397,7 +1397,7 @@ public struct ECR: AWSService {
     /// Lists the IAM principals that are excluded from having their image pull times recorded.
     @Sendable
     @inlinable
-    public func listPullTimeUpdateExclusions(_ input: ListPullTimeUpdateExclusionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPullTimeUpdateExclusionsResponse {
+    public func listPullTimeUpdateExclusions(_ input: ListPullTimeUpdateExclusionsRequest, logger: Logger = .current) async throws -> ListPullTimeUpdateExclusionsResponse {
         try await self.client.execute(
             operation: "ListPullTimeUpdateExclusions", 
             path: "/", 
@@ -1417,7 +1417,7 @@ public struct ECR: AWSService {
     public func listPullTimeUpdateExclusions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPullTimeUpdateExclusionsResponse {
         let input = ListPullTimeUpdateExclusionsRequest(
             maxResults: maxResults, 
@@ -1429,7 +1429,7 @@ public struct ECR: AWSService {
     /// List the tags for an Amazon ECR resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1447,7 +1447,7 @@ public struct ECR: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1458,7 +1458,7 @@ public struct ECR: AWSService {
     /// Allows you to change the basic scan type version or registry policy scope.
     @Sendable
     @inlinable
-    public func putAccountSetting(_ input: PutAccountSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountSettingResponse {
+    public func putAccountSetting(_ input: PutAccountSettingRequest, logger: Logger = .current) async throws -> PutAccountSettingResponse {
         try await self.client.execute(
             operation: "PutAccountSetting", 
             path: "/", 
@@ -1478,7 +1478,7 @@ public struct ECR: AWSService {
     public func putAccountSetting(
         name: String,
         value: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountSettingResponse {
         let input = PutAccountSettingRequest(
             name: name, 
@@ -1490,7 +1490,7 @@ public struct ECR: AWSService {
     /// Creates or updates the image manifest and tags associated with an image. When an image is pushed and all new image layers have been uploaded, the PutImage API is called once to create or update the image manifest and the tags associated with the image.  This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the docker CLI to pull, tag, and push images.
     @Sendable
     @inlinable
-    public func putImage(_ input: PutImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutImageResponse {
+    public func putImage(_ input: PutImageRequest, logger: Logger = .current) async throws -> PutImageResponse {
         try await self.client.execute(
             operation: "PutImage", 
             path: "/", 
@@ -1518,7 +1518,7 @@ public struct ECR: AWSService {
         imageTag: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutImageResponse {
         let input = PutImageRequest(
             imageDigest: imageDigest, 
@@ -1534,7 +1534,7 @@ public struct ECR: AWSService {
     ///  The PutImageScanningConfiguration API is being deprecated, in favor of specifying the image scanning configuration at the registry level. For more information, see PutRegistryScanningConfiguration.  Updates the image scanning configuration for the specified repository.
     @Sendable
     @inlinable
-    public func putImageScanningConfiguration(_ input: PutImageScanningConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutImageScanningConfigurationResponse {
+    public func putImageScanningConfiguration(_ input: PutImageScanningConfigurationRequest, logger: Logger = .current) async throws -> PutImageScanningConfigurationResponse {
         try await self.client.execute(
             operation: "PutImageScanningConfiguration", 
             path: "/", 
@@ -1556,7 +1556,7 @@ public struct ECR: AWSService {
         imageScanningConfiguration: ImageScanningConfiguration,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutImageScanningConfigurationResponse {
         let input = PutImageScanningConfigurationRequest(
             imageScanningConfiguration: imageScanningConfiguration, 
@@ -1569,7 +1569,7 @@ public struct ECR: AWSService {
     /// Updates the image tag mutability settings for the specified repository. For more information, see Image tag mutability in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func putImageTagMutability(_ input: PutImageTagMutabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutImageTagMutabilityResponse {
+    public func putImageTagMutability(_ input: PutImageTagMutabilityRequest, logger: Logger = .current) async throws -> PutImageTagMutabilityResponse {
         try await self.client.execute(
             operation: "PutImageTagMutability", 
             path: "/", 
@@ -1593,7 +1593,7 @@ public struct ECR: AWSService {
         imageTagMutabilityExclusionFilters: [ImageTagMutabilityExclusionFilter]? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutImageTagMutabilityResponse {
         let input = PutImageTagMutabilityRequest(
             imageTagMutability: imageTagMutability, 
@@ -1607,7 +1607,7 @@ public struct ECR: AWSService {
     /// Creates or updates the lifecycle policy for the specified repository. For more information, see Lifecycle policy template.
     @Sendable
     @inlinable
-    public func putLifecyclePolicy(_ input: PutLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLifecyclePolicyResponse {
+    public func putLifecyclePolicy(_ input: PutLifecyclePolicyRequest, logger: Logger = .current) async throws -> PutLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "PutLifecyclePolicy", 
             path: "/", 
@@ -1629,7 +1629,7 @@ public struct ECR: AWSService {
         lifecyclePolicyText: String,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLifecyclePolicyResponse {
         let input = PutLifecyclePolicyRequest(
             lifecyclePolicyText: lifecyclePolicyText, 
@@ -1642,7 +1642,7 @@ public struct ECR: AWSService {
     /// Creates or updates the permissions policy for your registry. A registry policy is used to specify permissions for another Amazon Web Services account and is used when configuring cross-account replication. For more information, see Registry permissions in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func putRegistryPolicy(_ input: PutRegistryPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRegistryPolicyResponse {
+    public func putRegistryPolicy(_ input: PutRegistryPolicyRequest, logger: Logger = .current) async throws -> PutRegistryPolicyResponse {
         try await self.client.execute(
             operation: "PutRegistryPolicy", 
             path: "/", 
@@ -1660,7 +1660,7 @@ public struct ECR: AWSService {
     @inlinable
     public func putRegistryPolicy(
         policyText: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRegistryPolicyResponse {
         let input = PutRegistryPolicyRequest(
             policyText: policyText
@@ -1671,7 +1671,7 @@ public struct ECR: AWSService {
     /// Creates or updates the scanning configuration for your private registry.
     @Sendable
     @inlinable
-    public func putRegistryScanningConfiguration(_ input: PutRegistryScanningConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRegistryScanningConfigurationResponse {
+    public func putRegistryScanningConfiguration(_ input: PutRegistryScanningConfigurationRequest, logger: Logger = .current) async throws -> PutRegistryScanningConfigurationResponse {
         try await self.client.execute(
             operation: "PutRegistryScanningConfiguration", 
             path: "/", 
@@ -1691,7 +1691,7 @@ public struct ECR: AWSService {
     public func putRegistryScanningConfiguration(
         rules: [RegistryScanningRule]? = nil,
         scanType: ScanType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRegistryScanningConfigurationResponse {
         let input = PutRegistryScanningConfigurationRequest(
             rules: rules, 
@@ -1703,7 +1703,7 @@ public struct ECR: AWSService {
     /// Creates or updates the replication configuration for a registry. The existing replication configuration for a repository can be retrieved with the DescribeRegistry API action. The first time the PutReplicationConfiguration API is called, a service-linked IAM role is created in your account for the replication process. For more information, see Using service-linked roles for Amazon ECR in the Amazon Elastic Container Registry User Guide. For more information on the custom role for replication, see Creating an IAM role for replication.  When configuring cross-account replication, the destination account must grant the source account permission to replicate. This permission is controlled using a registry permissions policy. For more information, see PutRegistryPolicy.
     @Sendable
     @inlinable
-    public func putReplicationConfiguration(_ input: PutReplicationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutReplicationConfigurationResponse {
+    public func putReplicationConfiguration(_ input: PutReplicationConfigurationRequest, logger: Logger = .current) async throws -> PutReplicationConfigurationResponse {
         try await self.client.execute(
             operation: "PutReplicationConfiguration", 
             path: "/", 
@@ -1721,7 +1721,7 @@ public struct ECR: AWSService {
     @inlinable
     public func putReplicationConfiguration(
         replicationConfiguration: ReplicationConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutReplicationConfigurationResponse {
         let input = PutReplicationConfigurationRequest(
             replicationConfiguration: replicationConfiguration
@@ -1732,7 +1732,7 @@ public struct ECR: AWSService {
     /// Creates or updates the registry's signing configuration, which defines rules for automatically signing images with Amazon Web Services Signer. For more information, see Managed signing in the Amazon Elastic Container Registry User Guide.  To successfully generate a signature, the IAM principal pushing images must have permission to sign payloads with the Amazon Web Services Signer signing profile referenced in the signing configuration.
     @Sendable
     @inlinable
-    public func putSigningConfiguration(_ input: PutSigningConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSigningConfigurationResponse {
+    public func putSigningConfiguration(_ input: PutSigningConfigurationRequest, logger: Logger = .current) async throws -> PutSigningConfigurationResponse {
         try await self.client.execute(
             operation: "PutSigningConfiguration", 
             path: "/", 
@@ -1750,7 +1750,7 @@ public struct ECR: AWSService {
     @inlinable
     public func putSigningConfiguration(
         signingConfiguration: SigningConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSigningConfigurationResponse {
         let input = PutSigningConfigurationRequest(
             signingConfiguration: signingConfiguration
@@ -1761,7 +1761,7 @@ public struct ECR: AWSService {
     /// Adds an IAM principal to the pull time update exclusion list for a registry. Amazon ECR will not record the pull time if an excluded principal pulls an image.
     @Sendable
     @inlinable
-    public func registerPullTimeUpdateExclusion(_ input: RegisterPullTimeUpdateExclusionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterPullTimeUpdateExclusionResponse {
+    public func registerPullTimeUpdateExclusion(_ input: RegisterPullTimeUpdateExclusionRequest, logger: Logger = .current) async throws -> RegisterPullTimeUpdateExclusionResponse {
         try await self.client.execute(
             operation: "RegisterPullTimeUpdateExclusion", 
             path: "/", 
@@ -1779,7 +1779,7 @@ public struct ECR: AWSService {
     @inlinable
     public func registerPullTimeUpdateExclusion(
         principalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterPullTimeUpdateExclusionResponse {
         let input = RegisterPullTimeUpdateExclusionRequest(
             principalArn: principalArn
@@ -1790,7 +1790,7 @@ public struct ECR: AWSService {
     /// Applies a repository policy to the specified repository to control access permissions. For more information, see Amazon ECR Repository policies in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func setRepositoryPolicy(_ input: SetRepositoryPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetRepositoryPolicyResponse {
+    public func setRepositoryPolicy(_ input: SetRepositoryPolicyRequest, logger: Logger = .current) async throws -> SetRepositoryPolicyResponse {
         try await self.client.execute(
             operation: "SetRepositoryPolicy", 
             path: "/", 
@@ -1814,7 +1814,7 @@ public struct ECR: AWSService {
         policyText: String,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetRepositoryPolicyResponse {
         let input = SetRepositoryPolicyRequest(
             force: force, 
@@ -1828,7 +1828,7 @@ public struct ECR: AWSService {
     /// Starts a basic image vulnerability scan. A basic image scan can only be started once per 24 hours on an individual image. This limit includes if an image was scanned on initial push. You can start up to 100,000 basic scans per 24 hours. This limit includes both scans on initial push and scans initiated by the StartImageScan API. For more information, see Basic scanning in the Amazon Elastic Container Registry User Guide.
     @Sendable
     @inlinable
-    public func startImageScan(_ input: StartImageScanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImageScanResponse {
+    public func startImageScan(_ input: StartImageScanRequest, logger: Logger = .current) async throws -> StartImageScanResponse {
         try await self.client.execute(
             operation: "StartImageScan", 
             path: "/", 
@@ -1850,7 +1850,7 @@ public struct ECR: AWSService {
         imageId: ImageIdentifier,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImageScanResponse {
         let input = StartImageScanRequest(
             imageId: imageId, 
@@ -1863,7 +1863,7 @@ public struct ECR: AWSService {
     /// Starts a preview of a lifecycle policy for the specified repository. This allows you to see the results before associating the lifecycle policy with the repository.
     @Sendable
     @inlinable
-    public func startLifecyclePolicyPreview(_ input: StartLifecyclePolicyPreviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartLifecyclePolicyPreviewResponse {
+    public func startLifecyclePolicyPreview(_ input: StartLifecyclePolicyPreviewRequest, logger: Logger = .current) async throws -> StartLifecyclePolicyPreviewResponse {
         try await self.client.execute(
             operation: "StartLifecyclePolicyPreview", 
             path: "/", 
@@ -1885,7 +1885,7 @@ public struct ECR: AWSService {
         lifecyclePolicyText: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartLifecyclePolicyPreviewResponse {
         let input = StartLifecyclePolicyPreviewRequest(
             lifecyclePolicyText: lifecyclePolicyText, 
@@ -1898,7 +1898,7 @@ public struct ECR: AWSService {
     /// Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1918,7 +1918,7 @@ public struct ECR: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1930,7 +1930,7 @@ public struct ECR: AWSService {
     /// Deletes specified tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1950,7 +1950,7 @@ public struct ECR: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1962,7 +1962,7 @@ public struct ECR: AWSService {
     /// Transitions an image between storage classes. You can transition images from Amazon ECR standard storage class to Amazon ECR archival storage class for long-term storage, or restore archived images back to Amazon ECR standard.
     @Sendable
     @inlinable
-    public func updateImageStorageClass(_ input: UpdateImageStorageClassRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateImageStorageClassResponse {
+    public func updateImageStorageClass(_ input: UpdateImageStorageClassRequest, logger: Logger = .current) async throws -> UpdateImageStorageClassResponse {
         try await self.client.execute(
             operation: "UpdateImageStorageClass", 
             path: "/", 
@@ -1986,7 +1986,7 @@ public struct ECR: AWSService {
         registryId: String? = nil,
         repositoryName: String,
         targetStorageClass: TargetStorageClass,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateImageStorageClassResponse {
         let input = UpdateImageStorageClassRequest(
             imageId: imageId, 
@@ -2000,7 +2000,7 @@ public struct ECR: AWSService {
     /// Updates an existing pull through cache rule.
     @Sendable
     @inlinable
-    public func updatePullThroughCacheRule(_ input: UpdatePullThroughCacheRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePullThroughCacheRuleResponse {
+    public func updatePullThroughCacheRule(_ input: UpdatePullThroughCacheRuleRequest, logger: Logger = .current) async throws -> UpdatePullThroughCacheRuleResponse {
         try await self.client.execute(
             operation: "UpdatePullThroughCacheRule", 
             path: "/", 
@@ -2024,7 +2024,7 @@ public struct ECR: AWSService {
         customRoleArn: String? = nil,
         ecrRepositoryPrefix: String,
         registryId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePullThroughCacheRuleResponse {
         let input = UpdatePullThroughCacheRuleRequest(
             credentialArn: credentialArn, 
@@ -2038,7 +2038,7 @@ public struct ECR: AWSService {
     /// Updates an existing repository creation template.
     @Sendable
     @inlinable
-    public func updateRepositoryCreationTemplate(_ input: UpdateRepositoryCreationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRepositoryCreationTemplateResponse {
+    public func updateRepositoryCreationTemplate(_ input: UpdateRepositoryCreationTemplateRequest, logger: Logger = .current) async throws -> UpdateRepositoryCreationTemplateResponse {
         try await self.client.execute(
             operation: "UpdateRepositoryCreationTemplate", 
             path: "/", 
@@ -2074,7 +2074,7 @@ public struct ECR: AWSService {
         prefix: String,
         repositoryPolicy: String? = nil,
         resourceTags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRepositoryCreationTemplateResponse {
         let input = UpdateRepositoryCreationTemplateRequest(
             appliedFor: appliedFor, 
@@ -2094,7 +2094,7 @@ public struct ECR: AWSService {
     /// Uploads an image layer part to Amazon ECR. When an image is pushed, each new image layer is uploaded in parts. The maximum size of each image layer part can be 20971520 bytes (or about 20MB). The UploadLayerPart API is called once per each new image layer part.  This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the docker CLI to pull, tag, and push images.
     @Sendable
     @inlinable
-    public func uploadLayerPart(_ input: UploadLayerPartRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UploadLayerPartResponse {
+    public func uploadLayerPart(_ input: UploadLayerPartRequest, logger: Logger = .current) async throws -> UploadLayerPartResponse {
         try await self.client.execute(
             operation: "UploadLayerPart", 
             path: "/", 
@@ -2122,7 +2122,7 @@ public struct ECR: AWSService {
         registryId: String? = nil,
         repositoryName: String,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UploadLayerPartResponse {
         let input = UploadLayerPartRequest(
             layerPartBlob: layerPartBlob, 
@@ -2138,7 +2138,7 @@ public struct ECR: AWSService {
     /// Validates an existing pull through cache rule for an upstream registry that requires authentication. This will retrieve the contents of the Amazon Web Services Secrets Manager secret, verify the syntax, and then validate that authentication to the upstream registry is successful.
     @Sendable
     @inlinable
-    public func validatePullThroughCacheRule(_ input: ValidatePullThroughCacheRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidatePullThroughCacheRuleResponse {
+    public func validatePullThroughCacheRule(_ input: ValidatePullThroughCacheRuleRequest, logger: Logger = .current) async throws -> ValidatePullThroughCacheRuleResponse {
         try await self.client.execute(
             operation: "ValidatePullThroughCacheRule", 
             path: "/", 
@@ -2158,7 +2158,7 @@ public struct ECR: AWSService {
     public func validatePullThroughCacheRule(
         ecrRepositoryPrefix: String,
         registryId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidatePullThroughCacheRuleResponse {
         let input = ValidatePullThroughCacheRuleRequest(
             ecrRepositoryPrefix: ecrRepositoryPrefix, 
@@ -2189,7 +2189,7 @@ extension ECR {
     @inlinable
     public func describeImageScanFindingsPaginator(
         _ input: DescribeImageScanFindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeImageScanFindingsRequest, DescribeImageScanFindingsResponse> {
         return .init(
             input: input,
@@ -2213,7 +2213,7 @@ extension ECR {
         maxResults: Int? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeImageScanFindingsRequest, DescribeImageScanFindingsResponse> {
         let input = DescribeImageScanFindingsRequest(
             imageId: imageId, 
@@ -2232,7 +2232,7 @@ extension ECR {
     @inlinable
     public func describeImagesPaginator(
         _ input: DescribeImagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeImagesRequest, DescribeImagesResponse> {
         return .init(
             input: input,
@@ -2258,7 +2258,7 @@ extension ECR {
         maxResults: Int? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeImagesRequest, DescribeImagesResponse> {
         let input = DescribeImagesRequest(
             filter: filter, 
@@ -2278,7 +2278,7 @@ extension ECR {
     @inlinable
     public func describePullThroughCacheRulesPaginator(
         _ input: DescribePullThroughCacheRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePullThroughCacheRulesRequest, DescribePullThroughCacheRulesResponse> {
         return .init(
             input: input,
@@ -2300,7 +2300,7 @@ extension ECR {
         ecrRepositoryPrefixes: [String]? = nil,
         maxResults: Int? = nil,
         registryId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePullThroughCacheRulesRequest, DescribePullThroughCacheRulesResponse> {
         let input = DescribePullThroughCacheRulesRequest(
             ecrRepositoryPrefixes: ecrRepositoryPrefixes, 
@@ -2318,7 +2318,7 @@ extension ECR {
     @inlinable
     public func describeRepositoriesPaginator(
         _ input: DescribeRepositoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRepositoriesRequest, DescribeRepositoriesResponse> {
         return .init(
             input: input,
@@ -2340,7 +2340,7 @@ extension ECR {
         maxResults: Int? = nil,
         registryId: String? = nil,
         repositoryNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRepositoriesRequest, DescribeRepositoriesResponse> {
         let input = DescribeRepositoriesRequest(
             maxResults: maxResults, 
@@ -2358,7 +2358,7 @@ extension ECR {
     @inlinable
     public func describeRepositoryCreationTemplatesPaginator(
         _ input: DescribeRepositoryCreationTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRepositoryCreationTemplatesRequest, DescribeRepositoryCreationTemplatesResponse> {
         return .init(
             input: input,
@@ -2378,7 +2378,7 @@ extension ECR {
     public func describeRepositoryCreationTemplatesPaginator(
         maxResults: Int? = nil,
         prefixes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRepositoryCreationTemplatesRequest, DescribeRepositoryCreationTemplatesResponse> {
         let input = DescribeRepositoryCreationTemplatesRequest(
             maxResults: maxResults, 
@@ -2395,7 +2395,7 @@ extension ECR {
     @inlinable
     public func getLifecyclePolicyPreviewPaginator(
         _ input: GetLifecyclePolicyPreviewRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetLifecyclePolicyPreviewRequest, GetLifecyclePolicyPreviewResponse> {
         return .init(
             input: input,
@@ -2421,7 +2421,7 @@ extension ECR {
         maxResults: Int? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetLifecyclePolicyPreviewRequest, GetLifecyclePolicyPreviewResponse> {
         let input = GetLifecyclePolicyPreviewRequest(
             filter: filter, 
@@ -2441,7 +2441,7 @@ extension ECR {
     @inlinable
     public func listImagesPaginator(
         _ input: ListImagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImagesRequest, ListImagesResponse> {
         return .init(
             input: input,
@@ -2465,7 +2465,7 @@ extension ECR {
         maxResults: Int? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImagesRequest, ListImagesResponse> {
         let input = ListImagesRequest(
             filter: filter, 
@@ -2579,7 +2579,7 @@ extension ECR {
     public func waitUntilImageScanComplete(
         _ input: DescribeImageScanFindingsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImageScanFindingsRequest, _>(
             acceptors: [
@@ -2607,7 +2607,7 @@ extension ECR {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeImageScanFindingsRequest(
             imageId: imageId, 
@@ -2628,7 +2628,7 @@ extension ECR {
     public func waitUntilLifecyclePolicyPreviewComplete(
         _ input: GetLifecyclePolicyPreviewRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetLifecyclePolicyPreviewRequest, _>(
             acceptors: [
@@ -2658,7 +2658,7 @@ extension ECR {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetLifecyclePolicyPreviewRequest(
             filter: filter, 

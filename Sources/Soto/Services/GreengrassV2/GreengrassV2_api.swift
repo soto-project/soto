@@ -133,7 +133,7 @@ public struct GreengrassV2: AWSService {
     /// Associates a Greengrass service role with IoT Greengrass for your Amazon Web Services account in this Amazon Web Services Region. IoT Greengrass uses this role to verify the identity of client devices and manage core device connectivity information. The role must include the AWSGreengrassResourceAccessRolePolicy managed policy or a custom policy that defines equivalent permissions for the IoT Greengrass features that you use. For more information, see Greengrass service role in the IoT Greengrass Version 2 Developer Guide.
     @Sendable
     @inlinable
-    public func associateServiceRoleToAccount(_ input: AssociateServiceRoleToAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateServiceRoleToAccountResponse {
+    public func associateServiceRoleToAccount(_ input: AssociateServiceRoleToAccountRequest, logger: Logger = .current) async throws -> AssociateServiceRoleToAccountResponse {
         try await self.client.execute(
             operation: "AssociateServiceRoleToAccount", 
             path: "/greengrass/servicerole", 
@@ -151,7 +151,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func associateServiceRoleToAccount(
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateServiceRoleToAccountResponse {
         let input = AssociateServiceRoleToAccountRequest(
             roleArn: roleArn
@@ -162,7 +162,7 @@ public struct GreengrassV2: AWSService {
     /// Associates a list of client devices with a core device. Use this API operation to specify which client devices can discover a core device through cloud discovery. With cloud discovery, client devices connect to IoT Greengrass to retrieve associated core devices' connectivity information and certificates. For more information, see Configure cloud discovery in the IoT Greengrass V2 Developer Guide.  Client devices are local IoT devices that connect to and communicate with an IoT Greengrass core device over MQTT. You can connect client devices to a core device to sync MQTT messages and data to Amazon Web Services IoT Core and interact with client devices in Greengrass components. For more information, see Interact with local IoT devices in the IoT Greengrass V2 Developer Guide.
     @Sendable
     @inlinable
-    public func batchAssociateClientDeviceWithCoreDevice(_ input: BatchAssociateClientDeviceWithCoreDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateClientDeviceWithCoreDeviceResponse {
+    public func batchAssociateClientDeviceWithCoreDevice(_ input: BatchAssociateClientDeviceWithCoreDeviceRequest, logger: Logger = .current) async throws -> BatchAssociateClientDeviceWithCoreDeviceResponse {
         try await self.client.execute(
             operation: "BatchAssociateClientDeviceWithCoreDevice", 
             path: "/greengrass/v2/coreDevices/{coreDeviceThingName}/associateClientDevices", 
@@ -182,7 +182,7 @@ public struct GreengrassV2: AWSService {
     public func batchAssociateClientDeviceWithCoreDevice(
         coreDeviceThingName: String,
         entries: [AssociateClientDeviceWithCoreDeviceEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateClientDeviceWithCoreDeviceResponse {
         let input = BatchAssociateClientDeviceWithCoreDeviceRequest(
             coreDeviceThingName: coreDeviceThingName, 
@@ -194,7 +194,7 @@ public struct GreengrassV2: AWSService {
     /// Disassociates a list of client devices from a core device. After you disassociate a client device from a core device, the client device won't be able to use cloud discovery to retrieve the core device's connectivity information and certificates.
     @Sendable
     @inlinable
-    public func batchDisassociateClientDeviceFromCoreDevice(_ input: BatchDisassociateClientDeviceFromCoreDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateClientDeviceFromCoreDeviceResponse {
+    public func batchDisassociateClientDeviceFromCoreDevice(_ input: BatchDisassociateClientDeviceFromCoreDeviceRequest, logger: Logger = .current) async throws -> BatchDisassociateClientDeviceFromCoreDeviceResponse {
         try await self.client.execute(
             operation: "BatchDisassociateClientDeviceFromCoreDevice", 
             path: "/greengrass/v2/coreDevices/{coreDeviceThingName}/disassociateClientDevices", 
@@ -214,7 +214,7 @@ public struct GreengrassV2: AWSService {
     public func batchDisassociateClientDeviceFromCoreDevice(
         coreDeviceThingName: String,
         entries: [DisassociateClientDeviceFromCoreDeviceEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateClientDeviceFromCoreDeviceResponse {
         let input = BatchDisassociateClientDeviceFromCoreDeviceRequest(
             coreDeviceThingName: coreDeviceThingName, 
@@ -226,7 +226,7 @@ public struct GreengrassV2: AWSService {
     /// Cancels a deployment. This operation cancels the deployment for devices that haven't yet received it. If a device already received the deployment, this operation doesn't change anything for that device.
     @Sendable
     @inlinable
-    public func cancelDeployment(_ input: CancelDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDeploymentResponse {
+    public func cancelDeployment(_ input: CancelDeploymentRequest, logger: Logger = .current) async throws -> CancelDeploymentResponse {
         try await self.client.execute(
             operation: "CancelDeployment", 
             path: "/greengrass/v2/deployments/{deploymentId}/cancel", 
@@ -244,7 +244,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func cancelDeployment(
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelDeploymentResponse {
         let input = CancelDeploymentRequest(
             deploymentId: deploymentId
@@ -255,7 +255,7 @@ public struct GreengrassV2: AWSService {
     /// Creates a component. Components are software that run on Greengrass core devices. After you develop and test a component on your core device, you can use this operation to upload your component to IoT Greengrass. Then, you can deploy the component to other core devices. You can use this operation to do the following:    Create components from recipes  Create a component from a recipe, which is a file that defines the component's metadata, parameters, dependencies, lifecycle, artifacts, and platform capability. For more information, see IoT Greengrass component recipe reference in the IoT Greengrass V2 Developer Guide. To create a component from a recipe, specify inlineRecipe when you call this operation.    Create components from Lambda functions  Create a component from an Lambda function that runs on IoT Greengrass. This creates a recipe and artifacts from the Lambda function's deployment package. You can use this operation to migrate Lambda functions from IoT Greengrass V1 to IoT Greengrass V2. This function accepts Lambda functions in all supported versions of Python, Node.js, and Java runtimes. IoT Greengrass doesn't apply any additional restrictions on deprecated Lambda runtime versions. To create a component from a Lambda function, specify lambdaFunction when you call this operation.  IoT Greengrass currently supports Lambda functions on only Linux core devices.
     @Sendable
     @inlinable
-    public func createComponentVersion(_ input: CreateComponentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComponentVersionResponse {
+    public func createComponentVersion(_ input: CreateComponentVersionRequest, logger: Logger = .current) async throws -> CreateComponentVersionResponse {
         try await self.client.execute(
             operation: "CreateComponentVersion", 
             path: "/greengrass/v2/createComponentVersion", 
@@ -279,7 +279,7 @@ public struct GreengrassV2: AWSService {
         inlineRecipe: AWSBase64Data? = nil,
         lambdaFunction: LambdaFunctionRecipeSource? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComponentVersionResponse {
         let input = CreateComponentVersionRequest(
             clientToken: clientToken, 
@@ -293,7 +293,7 @@ public struct GreengrassV2: AWSService {
     /// Creates a continuous deployment for a target, which is a Greengrass core device or group of core devices. When you add a new core device to a group of core devices that has a deployment, IoT Greengrass deploys that group's deployment to the new device. You can define one deployment for each target. When you create a new deployment for a target that has an existing deployment, you replace the previous deployment. IoT Greengrass applies the new deployment to the target devices. Every deployment has a revision number that indicates how many deployment revisions you define for a target. Use this operation to create a new revision of an existing deployment. For more information, see the Create deployments in the IoT Greengrass V2 Developer Guide.
     @Sendable
     @inlinable
-    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentResponse {
+    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logger = .current) async throws -> CreateDeploymentResponse {
         try await self.client.execute(
             operation: "CreateDeployment", 
             path: "/greengrass/v2/deployments", 
@@ -325,7 +325,7 @@ public struct GreengrassV2: AWSService {
         parentTargetArn: String? = nil,
         tags: [String: String]? = nil,
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentResponse {
         let input = CreateDeploymentRequest(
             clientToken: clientToken, 
@@ -343,7 +343,7 @@ public struct GreengrassV2: AWSService {
     /// Deletes a version of a component from IoT Greengrass.  This operation deletes the component's recipe and artifacts. As a result, deployments that refer to this component version will fail. If you have deployments that use this component version, you can remove the component from the deployment or update the deployment to use a valid version.
     @Sendable
     @inlinable
-    public func deleteComponent(_ input: DeleteComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteComponent(_ input: DeleteComponentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteComponent", 
             path: "/greengrass/v2/components/{arn}", 
@@ -361,7 +361,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func deleteComponent(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteComponentRequest(
             arn: arn
@@ -372,7 +372,7 @@ public struct GreengrassV2: AWSService {
     /// Deletes a Greengrass core device, which is an IoT thing. This operation removes the core device from the list of core devices. This operation doesn't delete the IoT thing. For more information about how to delete the IoT thing, see DeleteThing in the IoT API Reference.
     @Sendable
     @inlinable
-    public func deleteCoreDevice(_ input: DeleteCoreDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCoreDevice(_ input: DeleteCoreDeviceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCoreDevice", 
             path: "/greengrass/v2/coreDevices/{coreDeviceThingName}", 
@@ -390,7 +390,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func deleteCoreDevice(
         coreDeviceThingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCoreDeviceRequest(
             coreDeviceThingName: coreDeviceThingName
@@ -401,7 +401,7 @@ public struct GreengrassV2: AWSService {
     /// Deletes a deployment. To delete an active deployment, you must first cancel it. For more information, see CancelDeployment. Deleting a deployment doesn't affect core devices that run that deployment, because core devices store the deployment's configuration on the device. Additionally, core devices can roll back to a previous deployment that has been deleted.
     @Sendable
     @inlinable
-    public func deleteDeployment(_ input: DeleteDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeployment(_ input: DeleteDeploymentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeployment", 
             path: "/greengrass/v2/deployments/{deploymentId}", 
@@ -419,7 +419,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func deleteDeployment(
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeploymentRequest(
             deploymentId: deploymentId
@@ -430,7 +430,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves metadata for a version of a component.
     @Sendable
     @inlinable
-    public func describeComponent(_ input: DescribeComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComponentResponse {
+    public func describeComponent(_ input: DescribeComponentRequest, logger: Logger = .current) async throws -> DescribeComponentResponse {
         try await self.client.execute(
             operation: "DescribeComponent", 
             path: "/greengrass/v2/components/{arn}/metadata", 
@@ -448,7 +448,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func describeComponent(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComponentResponse {
         let input = DescribeComponentRequest(
             arn: arn
@@ -459,7 +459,7 @@ public struct GreengrassV2: AWSService {
     /// Disassociates the Greengrass service role from IoT Greengrass for your Amazon Web Services account in this Amazon Web Services Region. Without a service role, IoT Greengrass can't verify the identity of client devices or manage core device connectivity information. For more information, see Greengrass service role in the IoT Greengrass Version 2 Developer Guide.
     @Sendable
     @inlinable
-    public func disassociateServiceRoleFromAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateServiceRoleFromAccountResponse {
+    public func disassociateServiceRoleFromAccount(logger: Logger = .current) async throws -> DisassociateServiceRoleFromAccountResponse {
         try await self.client.execute(
             operation: "DisassociateServiceRoleFromAccount", 
             path: "/greengrass/servicerole", 
@@ -472,7 +472,7 @@ public struct GreengrassV2: AWSService {
     /// Gets the recipe for a version of a component.
     @Sendable
     @inlinable
-    public func getComponent(_ input: GetComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComponentResponse {
+    public func getComponent(_ input: GetComponentRequest, logger: Logger = .current) async throws -> GetComponentResponse {
         try await self.client.execute(
             operation: "GetComponent", 
             path: "/greengrass/v2/components/{arn}", 
@@ -492,7 +492,7 @@ public struct GreengrassV2: AWSService {
     public func getComponent(
         arn: String,
         recipeOutputFormat: RecipeOutputFormat? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComponentResponse {
         let input = GetComponentRequest(
             arn: arn, 
@@ -504,7 +504,7 @@ public struct GreengrassV2: AWSService {
     /// Gets the pre-signed URL to download a public or a Lambda component artifact. Core devices call this operation to identify the URL that they can use to download an artifact to install.
     @Sendable
     @inlinable
-    public func getComponentVersionArtifact(_ input: GetComponentVersionArtifactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComponentVersionArtifactResponse {
+    public func getComponentVersionArtifact(_ input: GetComponentVersionArtifactRequest, logger: Logger = .current) async throws -> GetComponentVersionArtifactResponse {
         try await self.client.execute(
             operation: "GetComponentVersionArtifact", 
             path: "/greengrass/v2/components/{arn}/artifacts/{artifactName+}", 
@@ -528,7 +528,7 @@ public struct GreengrassV2: AWSService {
         artifactName: String,
         iotEndpointType: IotEndpointType? = nil,
         s3EndpointType: S3EndpointType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComponentVersionArtifactResponse {
         let input = GetComponentVersionArtifactRequest(
             arn: arn, 
@@ -542,7 +542,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves connectivity information for a Greengrass core device. Connectivity information includes endpoints and ports where client devices can connect to an MQTT broker on the core device. When a client device calls the IoT Greengrass discovery API, IoT Greengrass returns connectivity information for all of the core devices where the client device can connect. For more information, see Connect client devices to core devices in the IoT Greengrass Version 2 Developer Guide.
     @Sendable
     @inlinable
-    public func getConnectivityInfo(_ input: GetConnectivityInfoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectivityInfoResponse {
+    public func getConnectivityInfo(_ input: GetConnectivityInfoRequest, logger: Logger = .current) async throws -> GetConnectivityInfoResponse {
         try await self.client.execute(
             operation: "GetConnectivityInfo", 
             path: "/greengrass/things/{thingName}/connectivityInfo", 
@@ -560,7 +560,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func getConnectivityInfo(
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectivityInfoResponse {
         let input = GetConnectivityInfoRequest(
             thingName: thingName
@@ -571,7 +571,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves metadata for a Greengrass core device.  IoT Greengrass relies on individual devices to send status updates to the Amazon Web Services Cloud. If the IoT Greengrass Core software isn't running on the device, or if device isn't connected to the Amazon Web Services Cloud, then the reported status of that device might not reflect its current status. The status timestamp indicates when the device status was last updated. Core devices send status updates at the following times:   When the IoT Greengrass Core software starts   When the core device receives a deployment from the Amazon Web Services Cloud   When the status of any component on the core device becomes BROKEN    At a regular interval that you can configure, which defaults to 24 hours   For IoT Greengrass Core v2.7.0, the core device sends status updates upon local deployment and cloud deployment
     @Sendable
     @inlinable
-    public func getCoreDevice(_ input: GetCoreDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCoreDeviceResponse {
+    public func getCoreDevice(_ input: GetCoreDeviceRequest, logger: Logger = .current) async throws -> GetCoreDeviceResponse {
         try await self.client.execute(
             operation: "GetCoreDevice", 
             path: "/greengrass/v2/coreDevices/{coreDeviceThingName}", 
@@ -589,7 +589,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func getCoreDevice(
         coreDeviceThingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCoreDeviceResponse {
         let input = GetCoreDeviceRequest(
             coreDeviceThingName: coreDeviceThingName
@@ -600,7 +600,7 @@ public struct GreengrassV2: AWSService {
     /// Gets a deployment. Deployments define the components that run on Greengrass core devices.
     @Sendable
     @inlinable
-    public func getDeployment(_ input: GetDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentResponse {
+    public func getDeployment(_ input: GetDeploymentRequest, logger: Logger = .current) async throws -> GetDeploymentResponse {
         try await self.client.execute(
             operation: "GetDeployment", 
             path: "/greengrass/v2/deployments/{deploymentId}", 
@@ -618,7 +618,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func getDeployment(
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentResponse {
         let input = GetDeploymentRequest(
             deploymentId: deploymentId
@@ -629,7 +629,7 @@ public struct GreengrassV2: AWSService {
     /// Gets the service role associated with IoT Greengrass for your Amazon Web Services account in this Amazon Web Services Region. IoT Greengrass uses this role to verify the identity of client devices and manage core device connectivity information. For more information, see Greengrass service role in the IoT Greengrass Version 2 Developer Guide.
     @Sendable
     @inlinable
-    public func getServiceRoleForAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceRoleForAccountResponse {
+    public func getServiceRoleForAccount(logger: Logger = .current) async throws -> GetServiceRoleForAccountResponse {
         try await self.client.execute(
             operation: "GetServiceRoleForAccount", 
             path: "/greengrass/servicerole", 
@@ -642,7 +642,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves a paginated list of client devices that are associated with a core device.
     @Sendable
     @inlinable
-    public func listClientDevicesAssociatedWithCoreDevice(_ input: ListClientDevicesAssociatedWithCoreDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClientDevicesAssociatedWithCoreDeviceResponse {
+    public func listClientDevicesAssociatedWithCoreDevice(_ input: ListClientDevicesAssociatedWithCoreDeviceRequest, logger: Logger = .current) async throws -> ListClientDevicesAssociatedWithCoreDeviceResponse {
         try await self.client.execute(
             operation: "ListClientDevicesAssociatedWithCoreDevice", 
             path: "/greengrass/v2/coreDevices/{coreDeviceThingName}/associatedClientDevices", 
@@ -664,7 +664,7 @@ public struct GreengrassV2: AWSService {
         coreDeviceThingName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClientDevicesAssociatedWithCoreDeviceResponse {
         let input = ListClientDevicesAssociatedWithCoreDeviceRequest(
             coreDeviceThingName: coreDeviceThingName, 
@@ -677,7 +677,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves a paginated list of all versions for a component. Greater versions are listed first.
     @Sendable
     @inlinable
-    public func listComponentVersions(_ input: ListComponentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentVersionsResponse {
+    public func listComponentVersions(_ input: ListComponentVersionsRequest, logger: Logger = .current) async throws -> ListComponentVersionsResponse {
         try await self.client.execute(
             operation: "ListComponentVersions", 
             path: "/greengrass/v2/components/{arn}/versions", 
@@ -699,7 +699,7 @@ public struct GreengrassV2: AWSService {
         arn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentVersionsResponse {
         let input = ListComponentVersionsRequest(
             arn: arn, 
@@ -712,7 +712,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves a paginated list of component summaries. This list includes components that you have permission to view.
     @Sendable
     @inlinable
-    public func listComponents(_ input: ListComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentsResponse {
+    public func listComponents(_ input: ListComponentsRequest, logger: Logger = .current) async throws -> ListComponentsResponse {
         try await self.client.execute(
             operation: "ListComponents", 
             path: "/greengrass/v2/components", 
@@ -734,7 +734,7 @@ public struct GreengrassV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         scope: ComponentVisibilityScope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentsResponse {
         let input = ListComponentsRequest(
             maxResults: maxResults, 
@@ -747,7 +747,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves a paginated list of Greengrass core devices.  IoT Greengrass relies on individual devices to send status updates to the Amazon Web Services Cloud. If the IoT Greengrass Core software isn't running on the device, or if device isn't connected to the Amazon Web Services Cloud, then the reported status of that device might not reflect its current status. The status timestamp indicates when the device status was last updated. Core devices send status updates at the following times:   When the IoT Greengrass Core software starts   When the core device receives a deployment from the Amazon Web Services Cloud   For Greengrass nucleus 2.12.2 and earlier, the core device sends status updates when the status of any component on the core device becomes ERRORED or BROKEN.   For Greengrass nucleus 2.12.3 and later, the core device sends status updates when the status of any component on the core device becomes ERRORED, BROKEN, RUNNING, or FINISHED.   At a regular interval that you can configure, which defaults to 24 hours   For IoT Greengrass Core v2.7.0, the core device sends status updates upon local deployment and cloud deployment
     @Sendable
     @inlinable
-    public func listCoreDevices(_ input: ListCoreDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoreDevicesResponse {
+    public func listCoreDevices(_ input: ListCoreDevicesRequest, logger: Logger = .current) async throws -> ListCoreDevicesResponse {
         try await self.client.execute(
             operation: "ListCoreDevices", 
             path: "/greengrass/v2/coreDevices", 
@@ -773,7 +773,7 @@ public struct GreengrassV2: AWSService {
         runtime: String? = nil,
         status: CoreDeviceStatus? = nil,
         thingGroupArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCoreDevicesResponse {
         let input = ListCoreDevicesRequest(
             maxResults: maxResults, 
@@ -788,7 +788,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves a paginated list of deployments.
     @Sendable
     @inlinable
-    public func listDeployments(_ input: ListDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentsResponse {
+    public func listDeployments(_ input: ListDeploymentsRequest, logger: Logger = .current) async throws -> ListDeploymentsResponse {
         try await self.client.execute(
             operation: "ListDeployments", 
             path: "/greengrass/v2/deployments", 
@@ -814,7 +814,7 @@ public struct GreengrassV2: AWSService {
         nextToken: String? = nil,
         parentTargetArn: String? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentsResponse {
         let input = ListDeploymentsRequest(
             historyFilter: historyFilter, 
@@ -829,7 +829,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves a paginated list of deployment jobs that IoT Greengrass sends to Greengrass core devices.
     @Sendable
     @inlinable
-    public func listEffectiveDeployments(_ input: ListEffectiveDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEffectiveDeploymentsResponse {
+    public func listEffectiveDeployments(_ input: ListEffectiveDeploymentsRequest, logger: Logger = .current) async throws -> ListEffectiveDeploymentsResponse {
         try await self.client.execute(
             operation: "ListEffectiveDeployments", 
             path: "/greengrass/v2/coreDevices/{coreDeviceThingName}/effectiveDeployments", 
@@ -851,7 +851,7 @@ public struct GreengrassV2: AWSService {
         coreDeviceThingName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEffectiveDeploymentsResponse {
         let input = ListEffectiveDeploymentsRequest(
             coreDeviceThingName: coreDeviceThingName, 
@@ -864,7 +864,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves a paginated list of the components that a Greengrass core device runs. By default, this list doesn't include components that are deployed as dependencies of other components. To include dependencies in the response, set the topologyFilter parameter to ALL.  IoT Greengrass relies on individual devices to send status updates to the Amazon Web Services Cloud. If the IoT Greengrass Core software isn't running on the device, or if device isn't connected to the Amazon Web Services Cloud, then the reported status of that device might not reflect its current status. The status timestamp indicates when the device status was last updated. Core devices send status updates at the following times:   When the IoT Greengrass Core software starts   When the core device receives a deployment from the Amazon Web Services Cloud   When the status of any component on the core device becomes BROKEN    At a regular interval that you can configure, which defaults to 24 hours   For IoT Greengrass Core v2.7.0, the core device sends status updates upon local deployment and cloud deployment
     @Sendable
     @inlinable
-    public func listInstalledComponents(_ input: ListInstalledComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstalledComponentsResponse {
+    public func listInstalledComponents(_ input: ListInstalledComponentsRequest, logger: Logger = .current) async throws -> ListInstalledComponentsResponse {
         try await self.client.execute(
             operation: "ListInstalledComponents", 
             path: "/greengrass/v2/coreDevices/{coreDeviceThingName}/installedComponents", 
@@ -888,7 +888,7 @@ public struct GreengrassV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         topologyFilter: InstalledComponentTopologyFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstalledComponentsResponse {
         let input = ListInstalledComponentsRequest(
             coreDeviceThingName: coreDeviceThingName, 
@@ -902,7 +902,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves the list of tags for an IoT Greengrass resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -920,7 +920,7 @@ public struct GreengrassV2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -931,7 +931,7 @@ public struct GreengrassV2: AWSService {
     /// Retrieves a list of components that meet the component, version, and platform requirements of a deployment. Greengrass core devices call this operation when they receive a deployment to identify the components to install. This operation identifies components that meet all dependency requirements for a deployment. If the requirements conflict, then this operation returns an error and the deployment fails. For example, this occurs if component A requires version >2.0.0 and component B requires version  of a component dependency. When you specify the component candidates to resolve, IoT Greengrass compares each component's digest from the core device with the component's digest in the Amazon Web Services Cloud. If the digests don't match, then IoT Greengrass specifies to use the version from the Amazon Web Services Cloud.  To use this operation, you must use the data plane API endpoint and authenticate with an IoT device certificate. For more information, see IoT Greengrass endpoints and quotas.
     @Sendable
     @inlinable
-    public func resolveComponentCandidates(_ input: ResolveComponentCandidatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResolveComponentCandidatesResponse {
+    public func resolveComponentCandidates(_ input: ResolveComponentCandidatesRequest, logger: Logger = .current) async throws -> ResolveComponentCandidatesResponse {
         try await self.client.execute(
             operation: "ResolveComponentCandidates", 
             path: "/greengrass/v2/resolveComponentCandidates", 
@@ -951,7 +951,7 @@ public struct GreengrassV2: AWSService {
     public func resolveComponentCandidates(
         componentCandidates: [ComponentCandidate]? = nil,
         platform: ComponentPlatform? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResolveComponentCandidatesResponse {
         let input = ResolveComponentCandidatesRequest(
             componentCandidates: componentCandidates, 
@@ -963,7 +963,7 @@ public struct GreengrassV2: AWSService {
     /// Adds tags to an IoT Greengrass resource. If a tag already exists for the resource, this operation updates the tag's value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -983,7 +983,7 @@ public struct GreengrassV2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -995,7 +995,7 @@ public struct GreengrassV2: AWSService {
     /// Removes a tag from an IoT Greengrass resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1015,7 +1015,7 @@ public struct GreengrassV2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1027,7 +1027,7 @@ public struct GreengrassV2: AWSService {
     /// Updates connectivity information for a Greengrass core device. Connectivity information includes endpoints and ports where client devices can connect to an MQTT broker on the core device. When a client device calls the IoT Greengrass discovery API, IoT Greengrass returns connectivity information for all of the core devices where the client device can connect. For more information, see Connect client devices to core devices in the IoT Greengrass Version 2 Developer Guide.
     @Sendable
     @inlinable
-    public func updateConnectivityInfo(_ input: UpdateConnectivityInfoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectivityInfoResponse {
+    public func updateConnectivityInfo(_ input: UpdateConnectivityInfoRequest, logger: Logger = .current) async throws -> UpdateConnectivityInfoResponse {
         try await self.client.execute(
             operation: "UpdateConnectivityInfo", 
             path: "/greengrass/things/{thingName}/connectivityInfo", 
@@ -1047,7 +1047,7 @@ public struct GreengrassV2: AWSService {
     public func updateConnectivityInfo(
         connectivityInfo: [ConnectivityInfo],
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectivityInfoResponse {
         let input = UpdateConnectivityInfoRequest(
             connectivityInfo: connectivityInfo, 
@@ -1078,7 +1078,7 @@ extension GreengrassV2 {
     @inlinable
     public func listClientDevicesAssociatedWithCoreDevicePaginator(
         _ input: ListClientDevicesAssociatedWithCoreDeviceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClientDevicesAssociatedWithCoreDeviceRequest, ListClientDevicesAssociatedWithCoreDeviceResponse> {
         return .init(
             input: input,
@@ -1098,7 +1098,7 @@ extension GreengrassV2 {
     public func listClientDevicesAssociatedWithCoreDevicePaginator(
         coreDeviceThingName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClientDevicesAssociatedWithCoreDeviceRequest, ListClientDevicesAssociatedWithCoreDeviceResponse> {
         let input = ListClientDevicesAssociatedWithCoreDeviceRequest(
             coreDeviceThingName: coreDeviceThingName, 
@@ -1115,7 +1115,7 @@ extension GreengrassV2 {
     @inlinable
     public func listComponentVersionsPaginator(
         _ input: ListComponentVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentVersionsRequest, ListComponentVersionsResponse> {
         return .init(
             input: input,
@@ -1135,7 +1135,7 @@ extension GreengrassV2 {
     public func listComponentVersionsPaginator(
         arn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentVersionsRequest, ListComponentVersionsResponse> {
         let input = ListComponentVersionsRequest(
             arn: arn, 
@@ -1152,7 +1152,7 @@ extension GreengrassV2 {
     @inlinable
     public func listComponentsPaginator(
         _ input: ListComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         return .init(
             input: input,
@@ -1172,7 +1172,7 @@ extension GreengrassV2 {
     public func listComponentsPaginator(
         maxResults: Int? = nil,
         scope: ComponentVisibilityScope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         let input = ListComponentsRequest(
             maxResults: maxResults, 
@@ -1189,7 +1189,7 @@ extension GreengrassV2 {
     @inlinable
     public func listCoreDevicesPaginator(
         _ input: ListCoreDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCoreDevicesRequest, ListCoreDevicesResponse> {
         return .init(
             input: input,
@@ -1213,7 +1213,7 @@ extension GreengrassV2 {
         runtime: String? = nil,
         status: CoreDeviceStatus? = nil,
         thingGroupArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCoreDevicesRequest, ListCoreDevicesResponse> {
         let input = ListCoreDevicesRequest(
             maxResults: maxResults, 
@@ -1232,7 +1232,7 @@ extension GreengrassV2 {
     @inlinable
     public func listDeploymentsPaginator(
         _ input: ListDeploymentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentsRequest, ListDeploymentsResponse> {
         return .init(
             input: input,
@@ -1256,7 +1256,7 @@ extension GreengrassV2 {
         maxResults: Int? = nil,
         parentTargetArn: String? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentsRequest, ListDeploymentsResponse> {
         let input = ListDeploymentsRequest(
             historyFilter: historyFilter, 
@@ -1275,7 +1275,7 @@ extension GreengrassV2 {
     @inlinable
     public func listEffectiveDeploymentsPaginator(
         _ input: ListEffectiveDeploymentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEffectiveDeploymentsRequest, ListEffectiveDeploymentsResponse> {
         return .init(
             input: input,
@@ -1295,7 +1295,7 @@ extension GreengrassV2 {
     public func listEffectiveDeploymentsPaginator(
         coreDeviceThingName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEffectiveDeploymentsRequest, ListEffectiveDeploymentsResponse> {
         let input = ListEffectiveDeploymentsRequest(
             coreDeviceThingName: coreDeviceThingName, 
@@ -1312,7 +1312,7 @@ extension GreengrassV2 {
     @inlinable
     public func listInstalledComponentsPaginator(
         _ input: ListInstalledComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstalledComponentsRequest, ListInstalledComponentsResponse> {
         return .init(
             input: input,
@@ -1334,7 +1334,7 @@ extension GreengrassV2 {
         coreDeviceThingName: String,
         maxResults: Int? = nil,
         topologyFilter: InstalledComponentTopologyFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstalledComponentsRequest, ListInstalledComponentsResponse> {
         let input = ListInstalledComponentsRequest(
             coreDeviceThingName: coreDeviceThingName, 

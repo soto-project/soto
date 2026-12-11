@@ -125,7 +125,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Associates a browser settings resource with a web portal.
     @Sendable
     @inlinable
-    public func associateBrowserSettings(_ input: AssociateBrowserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateBrowserSettingsResponse {
+    public func associateBrowserSettings(_ input: AssociateBrowserSettingsRequest, logger: Logger = .current) async throws -> AssociateBrowserSettingsResponse {
         try await self.client.execute(
             operation: "AssociateBrowserSettings", 
             path: "/portals/{portalArn+}/browserSettings", 
@@ -145,7 +145,7 @@ public struct WorkSpacesWeb: AWSService {
     public func associateBrowserSettings(
         browserSettingsArn: String,
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateBrowserSettingsResponse {
         let input = AssociateBrowserSettingsRequest(
             browserSettingsArn: browserSettingsArn, 
@@ -157,7 +157,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Associates a data protection settings resource with a web portal.
     @Sendable
     @inlinable
-    public func associateDataProtectionSettings(_ input: AssociateDataProtectionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDataProtectionSettingsResponse {
+    public func associateDataProtectionSettings(_ input: AssociateDataProtectionSettingsRequest, logger: Logger = .current) async throws -> AssociateDataProtectionSettingsResponse {
         try await self.client.execute(
             operation: "AssociateDataProtectionSettings", 
             path: "/portals/{portalArn+}/dataProtectionSettings", 
@@ -177,7 +177,7 @@ public struct WorkSpacesWeb: AWSService {
     public func associateDataProtectionSettings(
         dataProtectionSettingsArn: String,
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDataProtectionSettingsResponse {
         let input = AssociateDataProtectionSettingsRequest(
             dataProtectionSettingsArn: dataProtectionSettingsArn, 
@@ -189,7 +189,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Associates an IP access settings resource with a web portal.
     @Sendable
     @inlinable
-    public func associateIpAccessSettings(_ input: AssociateIpAccessSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateIpAccessSettingsResponse {
+    public func associateIpAccessSettings(_ input: AssociateIpAccessSettingsRequest, logger: Logger = .current) async throws -> AssociateIpAccessSettingsResponse {
         try await self.client.execute(
             operation: "AssociateIpAccessSettings", 
             path: "/portals/{portalArn+}/ipAccessSettings", 
@@ -209,7 +209,7 @@ public struct WorkSpacesWeb: AWSService {
     public func associateIpAccessSettings(
         ipAccessSettingsArn: String,
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateIpAccessSettingsResponse {
         let input = AssociateIpAccessSettingsRequest(
             ipAccessSettingsArn: ipAccessSettingsArn, 
@@ -221,7 +221,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Associates a network settings resource with a web portal.
     @Sendable
     @inlinable
-    public func associateNetworkSettings(_ input: AssociateNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateNetworkSettingsResponse {
+    public func associateNetworkSettings(_ input: AssociateNetworkSettingsRequest, logger: Logger = .current) async throws -> AssociateNetworkSettingsResponse {
         try await self.client.execute(
             operation: "AssociateNetworkSettings", 
             path: "/portals/{portalArn+}/networkSettings", 
@@ -241,7 +241,7 @@ public struct WorkSpacesWeb: AWSService {
     public func associateNetworkSettings(
         networkSettingsArn: String,
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateNetworkSettingsResponse {
         let input = AssociateNetworkSettingsRequest(
             networkSettingsArn: networkSettingsArn, 
@@ -253,7 +253,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Associates a session logger with a portal.
     @Sendable
     @inlinable
-    public func associateSessionLogger(_ input: AssociateSessionLoggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSessionLoggerResponse {
+    public func associateSessionLogger(_ input: AssociateSessionLoggerRequest, logger: Logger = .current) async throws -> AssociateSessionLoggerResponse {
         try await self.client.execute(
             operation: "AssociateSessionLogger", 
             path: "/portals/{portalArn+}/sessionLogger", 
@@ -273,7 +273,7 @@ public struct WorkSpacesWeb: AWSService {
     public func associateSessionLogger(
         portalArn: String,
         sessionLoggerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSessionLoggerResponse {
         let input = AssociateSessionLoggerRequest(
             portalArn: portalArn, 
@@ -285,7 +285,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Associates a trust store with a web portal.
     @Sendable
     @inlinable
-    public func associateTrustStore(_ input: AssociateTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateTrustStoreResponse {
+    public func associateTrustStore(_ input: AssociateTrustStoreRequest, logger: Logger = .current) async throws -> AssociateTrustStoreResponse {
         try await self.client.execute(
             operation: "AssociateTrustStore", 
             path: "/portals/{portalArn+}/trustStores", 
@@ -305,7 +305,7 @@ public struct WorkSpacesWeb: AWSService {
     public func associateTrustStore(
         portalArn: String,
         trustStoreArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateTrustStoreResponse {
         let input = AssociateTrustStoreRequest(
             portalArn: portalArn, 
@@ -317,7 +317,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Associates a user access logging settings resource with a web portal.
     @Sendable
     @inlinable
-    public func associateUserAccessLoggingSettings(_ input: AssociateUserAccessLoggingSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateUserAccessLoggingSettingsResponse {
+    public func associateUserAccessLoggingSettings(_ input: AssociateUserAccessLoggingSettingsRequest, logger: Logger = .current) async throws -> AssociateUserAccessLoggingSettingsResponse {
         try await self.client.execute(
             operation: "AssociateUserAccessLoggingSettings", 
             path: "/portals/{portalArn+}/userAccessLoggingSettings", 
@@ -337,7 +337,7 @@ public struct WorkSpacesWeb: AWSService {
     public func associateUserAccessLoggingSettings(
         portalArn: String,
         userAccessLoggingSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateUserAccessLoggingSettingsResponse {
         let input = AssociateUserAccessLoggingSettingsRequest(
             portalArn: portalArn, 
@@ -349,7 +349,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Associates a user settings resource with a web portal.
     @Sendable
     @inlinable
-    public func associateUserSettings(_ input: AssociateUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateUserSettingsResponse {
+    public func associateUserSettings(_ input: AssociateUserSettingsRequest, logger: Logger = .current) async throws -> AssociateUserSettingsResponse {
         try await self.client.execute(
             operation: "AssociateUserSettings", 
             path: "/portals/{portalArn+}/userSettings", 
@@ -369,7 +369,7 @@ public struct WorkSpacesWeb: AWSService {
     public func associateUserSettings(
         portalArn: String,
         userSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateUserSettingsResponse {
         let input = AssociateUserSettingsRequest(
             portalArn: portalArn, 
@@ -381,7 +381,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates a browser settings resource that can be associated with a web portal. Once associated with a web portal, browser settings control how the browser will behave once a user starts a streaming session for the web portal.
     @Sendable
     @inlinable
-    public func createBrowserSettings(_ input: CreateBrowserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBrowserSettingsResponse {
+    public func createBrowserSettings(_ input: CreateBrowserSettingsRequest, logger: Logger = .current) async throws -> CreateBrowserSettingsResponse {
         try await self.client.execute(
             operation: "CreateBrowserSettings", 
             path: "/browserSettings", 
@@ -409,7 +409,7 @@ public struct WorkSpacesWeb: AWSService {
         customerManagedKey: String? = nil,
         tags: [Tag]? = nil,
         webContentFilteringPolicy: WebContentFilteringPolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBrowserSettingsResponse {
         let input = CreateBrowserSettingsRequest(
             additionalEncryptionContext: additionalEncryptionContext, 
@@ -425,7 +425,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates a data protection settings resource that can be associated with a web portal.
     @Sendable
     @inlinable
-    public func createDataProtectionSettings(_ input: CreateDataProtectionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataProtectionSettingsResponse {
+    public func createDataProtectionSettings(_ input: CreateDataProtectionSettingsRequest, logger: Logger = .current) async throws -> CreateDataProtectionSettingsResponse {
         try await self.client.execute(
             operation: "CreateDataProtectionSettings", 
             path: "/dataProtectionSettings", 
@@ -455,7 +455,7 @@ public struct WorkSpacesWeb: AWSService {
         displayName: String? = nil,
         inlineRedactionConfiguration: InlineRedactionConfiguration? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataProtectionSettingsResponse {
         let input = CreateDataProtectionSettingsRequest(
             additionalEncryptionContext: additionalEncryptionContext, 
@@ -472,7 +472,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates an identity provider resource that is then associated with a web portal.
     @Sendable
     @inlinable
-    public func createIdentityProvider(_ input: CreateIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdentityProviderResponse {
+    public func createIdentityProvider(_ input: CreateIdentityProviderRequest, logger: Logger = .current) async throws -> CreateIdentityProviderResponse {
         try await self.client.execute(
             operation: "CreateIdentityProvider", 
             path: "/identityProviders", 
@@ -500,7 +500,7 @@ public struct WorkSpacesWeb: AWSService {
         identityProviderType: IdentityProviderType,
         portalArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdentityProviderResponse {
         let input = CreateIdentityProviderRequest(
             clientToken: clientToken, 
@@ -516,7 +516,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates an IP access settings resource that can be associated with a web portal.
     @Sendable
     @inlinable
-    public func createIpAccessSettings(_ input: CreateIpAccessSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIpAccessSettingsResponse {
+    public func createIpAccessSettings(_ input: CreateIpAccessSettingsRequest, logger: Logger = .current) async throws -> CreateIpAccessSettingsResponse {
         try await self.client.execute(
             operation: "CreateIpAccessSettings", 
             path: "/ipAccessSettings", 
@@ -546,7 +546,7 @@ public struct WorkSpacesWeb: AWSService {
         displayName: String? = nil,
         ipRules: [IpRule],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIpAccessSettingsResponse {
         let input = CreateIpAccessSettingsRequest(
             additionalEncryptionContext: additionalEncryptionContext, 
@@ -563,7 +563,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates a network settings resource that can be associated with a web portal. Once associated with a web portal, network settings define how streaming instances will connect with your specified VPC.
     @Sendable
     @inlinable
-    public func createNetworkSettings(_ input: CreateNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkSettingsResponse {
+    public func createNetworkSettings(_ input: CreateNetworkSettingsRequest, logger: Logger = .current) async throws -> CreateNetworkSettingsResponse {
         try await self.client.execute(
             operation: "CreateNetworkSettings", 
             path: "/networkSettings", 
@@ -589,7 +589,7 @@ public struct WorkSpacesWeb: AWSService {
         subnetIds: [String],
         tags: [Tag]? = nil,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNetworkSettingsResponse {
         let input = CreateNetworkSettingsRequest(
             clientToken: clientToken, 
@@ -604,7 +604,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates a web portal.
     @Sendable
     @inlinable
-    public func createPortal(_ input: CreatePortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePortalResponse {
+    public func createPortal(_ input: CreatePortalRequest, logger: Logger = .current) async throws -> CreatePortalResponse {
         try await self.client.execute(
             operation: "CreatePortal", 
             path: "/portals", 
@@ -638,7 +638,7 @@ public struct WorkSpacesWeb: AWSService {
         maxConcurrentSessions: Int? = nil,
         portalCustomDomain: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePortalResponse {
         let input = CreatePortalRequest(
             additionalEncryptionContext: additionalEncryptionContext, 
@@ -657,7 +657,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates a session logger.
     @Sendable
     @inlinable
-    public func createSessionLogger(_ input: CreateSessionLoggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSessionLoggerResponse {
+    public func createSessionLogger(_ input: CreateSessionLoggerRequest, logger: Logger = .current) async throws -> CreateSessionLoggerResponse {
         try await self.client.execute(
             operation: "CreateSessionLogger", 
             path: "/sessionLoggers", 
@@ -687,7 +687,7 @@ public struct WorkSpacesWeb: AWSService {
         eventFilter: EventFilter,
         logConfiguration: LogConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSessionLoggerResponse {
         let input = CreateSessionLoggerRequest(
             additionalEncryptionContext: additionalEncryptionContext, 
@@ -704,7 +704,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates a trust store that can be associated with a web portal. A trust store contains certificate authority (CA) certificates. Once associated with a web portal, the browser in a streaming session will recognize certificates that have been issued using any of the CAs in the trust store. If your organization has internal websites that use certificates issued by private CAs, you should add the private CA certificate to the trust store.
     @Sendable
     @inlinable
-    public func createTrustStore(_ input: CreateTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrustStoreResponse {
+    public func createTrustStore(_ input: CreateTrustStoreRequest, logger: Logger = .current) async throws -> CreateTrustStoreResponse {
         try await self.client.execute(
             operation: "CreateTrustStore", 
             path: "/trustStores", 
@@ -726,7 +726,7 @@ public struct WorkSpacesWeb: AWSService {
         certificateList: [AWSBase64Data],
         clientToken: String? = CreateTrustStoreRequest.idempotencyToken(),
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrustStoreResponse {
         let input = CreateTrustStoreRequest(
             certificateList: certificateList, 
@@ -739,7 +739,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates a user access logging settings resource that can be associated with a web portal.
     @Sendable
     @inlinable
-    public func createUserAccessLoggingSettings(_ input: CreateUserAccessLoggingSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserAccessLoggingSettingsResponse {
+    public func createUserAccessLoggingSettings(_ input: CreateUserAccessLoggingSettingsRequest, logger: Logger = .current) async throws -> CreateUserAccessLoggingSettingsResponse {
         try await self.client.execute(
             operation: "CreateUserAccessLoggingSettings", 
             path: "/userAccessLoggingSettings", 
@@ -761,7 +761,7 @@ public struct WorkSpacesWeb: AWSService {
         clientToken: String? = CreateUserAccessLoggingSettingsRequest.idempotencyToken(),
         kinesisStreamArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserAccessLoggingSettingsResponse {
         let input = CreateUserAccessLoggingSettingsRequest(
             clientToken: clientToken, 
@@ -774,7 +774,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Creates a user settings resource that can be associated with a web portal. Once associated with a web portal, user settings control how users can transfer data between a streaming session and the their local devices.
     @Sendable
     @inlinable
-    public func createUserSettings(_ input: CreateUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserSettingsResponse {
+    public func createUserSettings(_ input: CreateUserSettingsRequest, logger: Logger = .current) async throws -> CreateUserSettingsResponse {
         try await self.client.execute(
             operation: "CreateUserSettings", 
             path: "/userSettings", 
@@ -822,7 +822,7 @@ public struct WorkSpacesWeb: AWSService {
         toolbarConfiguration: ToolbarConfiguration? = nil,
         uploadAllowed: EnabledType,
         webAuthnAllowed: EnabledType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserSettingsResponse {
         let input = CreateUserSettingsRequest(
             additionalEncryptionContext: additionalEncryptionContext, 
@@ -848,7 +848,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes browser settings.
     @Sendable
     @inlinable
-    public func deleteBrowserSettings(_ input: DeleteBrowserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBrowserSettingsResponse {
+    public func deleteBrowserSettings(_ input: DeleteBrowserSettingsRequest, logger: Logger = .current) async throws -> DeleteBrowserSettingsResponse {
         try await self.client.execute(
             operation: "DeleteBrowserSettings", 
             path: "/browserSettings/{browserSettingsArn+}", 
@@ -866,7 +866,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteBrowserSettings(
         browserSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBrowserSettingsResponse {
         let input = DeleteBrowserSettingsRequest(
             browserSettingsArn: browserSettingsArn
@@ -877,7 +877,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes data protection settings.
     @Sendable
     @inlinable
-    public func deleteDataProtectionSettings(_ input: DeleteDataProtectionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataProtectionSettingsResponse {
+    public func deleteDataProtectionSettings(_ input: DeleteDataProtectionSettingsRequest, logger: Logger = .current) async throws -> DeleteDataProtectionSettingsResponse {
         try await self.client.execute(
             operation: "DeleteDataProtectionSettings", 
             path: "/dataProtectionSettings/{dataProtectionSettingsArn+}", 
@@ -895,7 +895,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteDataProtectionSettings(
         dataProtectionSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataProtectionSettingsResponse {
         let input = DeleteDataProtectionSettingsRequest(
             dataProtectionSettingsArn: dataProtectionSettingsArn
@@ -906,7 +906,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes the identity provider.
     @Sendable
     @inlinable
-    public func deleteIdentityProvider(_ input: DeleteIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdentityProviderResponse {
+    public func deleteIdentityProvider(_ input: DeleteIdentityProviderRequest, logger: Logger = .current) async throws -> DeleteIdentityProviderResponse {
         try await self.client.execute(
             operation: "DeleteIdentityProvider", 
             path: "/identityProviders/{identityProviderArn+}", 
@@ -924,7 +924,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteIdentityProvider(
         identityProviderArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdentityProviderResponse {
         let input = DeleteIdentityProviderRequest(
             identityProviderArn: identityProviderArn
@@ -935,7 +935,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes IP access settings.
     @Sendable
     @inlinable
-    public func deleteIpAccessSettings(_ input: DeleteIpAccessSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIpAccessSettingsResponse {
+    public func deleteIpAccessSettings(_ input: DeleteIpAccessSettingsRequest, logger: Logger = .current) async throws -> DeleteIpAccessSettingsResponse {
         try await self.client.execute(
             operation: "DeleteIpAccessSettings", 
             path: "/ipAccessSettings/{ipAccessSettingsArn+}", 
@@ -953,7 +953,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteIpAccessSettings(
         ipAccessSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIpAccessSettingsResponse {
         let input = DeleteIpAccessSettingsRequest(
             ipAccessSettingsArn: ipAccessSettingsArn
@@ -964,7 +964,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes network settings.
     @Sendable
     @inlinable
-    public func deleteNetworkSettings(_ input: DeleteNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkSettingsResponse {
+    public func deleteNetworkSettings(_ input: DeleteNetworkSettingsRequest, logger: Logger = .current) async throws -> DeleteNetworkSettingsResponse {
         try await self.client.execute(
             operation: "DeleteNetworkSettings", 
             path: "/networkSettings/{networkSettingsArn+}", 
@@ -982,7 +982,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteNetworkSettings(
         networkSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNetworkSettingsResponse {
         let input = DeleteNetworkSettingsRequest(
             networkSettingsArn: networkSettingsArn
@@ -993,7 +993,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes a web portal.
     @Sendable
     @inlinable
-    public func deletePortal(_ input: DeletePortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePortalResponse {
+    public func deletePortal(_ input: DeletePortalRequest, logger: Logger = .current) async throws -> DeletePortalResponse {
         try await self.client.execute(
             operation: "DeletePortal", 
             path: "/portals/{portalArn+}", 
@@ -1011,7 +1011,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deletePortal(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePortalResponse {
         let input = DeletePortalRequest(
             portalArn: portalArn
@@ -1022,7 +1022,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes a session logger resource.
     @Sendable
     @inlinable
-    public func deleteSessionLogger(_ input: DeleteSessionLoggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSessionLoggerResponse {
+    public func deleteSessionLogger(_ input: DeleteSessionLoggerRequest, logger: Logger = .current) async throws -> DeleteSessionLoggerResponse {
         try await self.client.execute(
             operation: "DeleteSessionLogger", 
             path: "/sessionLoggers/{sessionLoggerArn+}", 
@@ -1040,7 +1040,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteSessionLogger(
         sessionLoggerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSessionLoggerResponse {
         let input = DeleteSessionLoggerRequest(
             sessionLoggerArn: sessionLoggerArn
@@ -1051,7 +1051,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes the trust store.
     @Sendable
     @inlinable
-    public func deleteTrustStore(_ input: DeleteTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrustStoreResponse {
+    public func deleteTrustStore(_ input: DeleteTrustStoreRequest, logger: Logger = .current) async throws -> DeleteTrustStoreResponse {
         try await self.client.execute(
             operation: "DeleteTrustStore", 
             path: "/trustStores/{trustStoreArn+}", 
@@ -1069,7 +1069,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteTrustStore(
         trustStoreArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrustStoreResponse {
         let input = DeleteTrustStoreRequest(
             trustStoreArn: trustStoreArn
@@ -1080,7 +1080,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes user access logging settings.
     @Sendable
     @inlinable
-    public func deleteUserAccessLoggingSettings(_ input: DeleteUserAccessLoggingSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserAccessLoggingSettingsResponse {
+    public func deleteUserAccessLoggingSettings(_ input: DeleteUserAccessLoggingSettingsRequest, logger: Logger = .current) async throws -> DeleteUserAccessLoggingSettingsResponse {
         try await self.client.execute(
             operation: "DeleteUserAccessLoggingSettings", 
             path: "/userAccessLoggingSettings/{userAccessLoggingSettingsArn+}", 
@@ -1098,7 +1098,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteUserAccessLoggingSettings(
         userAccessLoggingSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserAccessLoggingSettingsResponse {
         let input = DeleteUserAccessLoggingSettingsRequest(
             userAccessLoggingSettingsArn: userAccessLoggingSettingsArn
@@ -1109,7 +1109,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Deletes user settings.
     @Sendable
     @inlinable
-    public func deleteUserSettings(_ input: DeleteUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserSettingsResponse {
+    public func deleteUserSettings(_ input: DeleteUserSettingsRequest, logger: Logger = .current) async throws -> DeleteUserSettingsResponse {
         try await self.client.execute(
             operation: "DeleteUserSettings", 
             path: "/userSettings/{userSettingsArn+}", 
@@ -1127,7 +1127,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func deleteUserSettings(
         userSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserSettingsResponse {
         let input = DeleteUserSettingsRequest(
             userSettingsArn: userSettingsArn
@@ -1138,7 +1138,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Disassociates browser settings from a web portal.
     @Sendable
     @inlinable
-    public func disassociateBrowserSettings(_ input: DisassociateBrowserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateBrowserSettingsResponse {
+    public func disassociateBrowserSettings(_ input: DisassociateBrowserSettingsRequest, logger: Logger = .current) async throws -> DisassociateBrowserSettingsResponse {
         try await self.client.execute(
             operation: "DisassociateBrowserSettings", 
             path: "/portals/{portalArn+}/browserSettings", 
@@ -1156,7 +1156,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func disassociateBrowserSettings(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateBrowserSettingsResponse {
         let input = DisassociateBrowserSettingsRequest(
             portalArn: portalArn
@@ -1167,7 +1167,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Disassociates data protection settings from a web portal.
     @Sendable
     @inlinable
-    public func disassociateDataProtectionSettings(_ input: DisassociateDataProtectionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateDataProtectionSettingsResponse {
+    public func disassociateDataProtectionSettings(_ input: DisassociateDataProtectionSettingsRequest, logger: Logger = .current) async throws -> DisassociateDataProtectionSettingsResponse {
         try await self.client.execute(
             operation: "DisassociateDataProtectionSettings", 
             path: "/portals/{portalArn+}/dataProtectionSettings", 
@@ -1185,7 +1185,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func disassociateDataProtectionSettings(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateDataProtectionSettingsResponse {
         let input = DisassociateDataProtectionSettingsRequest(
             portalArn: portalArn
@@ -1196,7 +1196,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Disassociates IP access settings from a web portal.
     @Sendable
     @inlinable
-    public func disassociateIpAccessSettings(_ input: DisassociateIpAccessSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateIpAccessSettingsResponse {
+    public func disassociateIpAccessSettings(_ input: DisassociateIpAccessSettingsRequest, logger: Logger = .current) async throws -> DisassociateIpAccessSettingsResponse {
         try await self.client.execute(
             operation: "DisassociateIpAccessSettings", 
             path: "/portals/{portalArn+}/ipAccessSettings", 
@@ -1214,7 +1214,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func disassociateIpAccessSettings(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateIpAccessSettingsResponse {
         let input = DisassociateIpAccessSettingsRequest(
             portalArn: portalArn
@@ -1225,7 +1225,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Disassociates network settings from a web portal.
     @Sendable
     @inlinable
-    public func disassociateNetworkSettings(_ input: DisassociateNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateNetworkSettingsResponse {
+    public func disassociateNetworkSettings(_ input: DisassociateNetworkSettingsRequest, logger: Logger = .current) async throws -> DisassociateNetworkSettingsResponse {
         try await self.client.execute(
             operation: "DisassociateNetworkSettings", 
             path: "/portals/{portalArn+}/networkSettings", 
@@ -1243,7 +1243,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func disassociateNetworkSettings(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateNetworkSettingsResponse {
         let input = DisassociateNetworkSettingsRequest(
             portalArn: portalArn
@@ -1254,7 +1254,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Disassociates a session logger from a portal.
     @Sendable
     @inlinable
-    public func disassociateSessionLogger(_ input: DisassociateSessionLoggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSessionLoggerResponse {
+    public func disassociateSessionLogger(_ input: DisassociateSessionLoggerRequest, logger: Logger = .current) async throws -> DisassociateSessionLoggerResponse {
         try await self.client.execute(
             operation: "DisassociateSessionLogger", 
             path: "/portals/{portalArn+}/sessionLogger", 
@@ -1272,7 +1272,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func disassociateSessionLogger(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSessionLoggerResponse {
         let input = DisassociateSessionLoggerRequest(
             portalArn: portalArn
@@ -1283,7 +1283,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Disassociates a trust store from a web portal.
     @Sendable
     @inlinable
-    public func disassociateTrustStore(_ input: DisassociateTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateTrustStoreResponse {
+    public func disassociateTrustStore(_ input: DisassociateTrustStoreRequest, logger: Logger = .current) async throws -> DisassociateTrustStoreResponse {
         try await self.client.execute(
             operation: "DisassociateTrustStore", 
             path: "/portals/{portalArn+}/trustStores", 
@@ -1301,7 +1301,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func disassociateTrustStore(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateTrustStoreResponse {
         let input = DisassociateTrustStoreRequest(
             portalArn: portalArn
@@ -1312,7 +1312,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Disassociates user access logging settings from a web portal.
     @Sendable
     @inlinable
-    public func disassociateUserAccessLoggingSettings(_ input: DisassociateUserAccessLoggingSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateUserAccessLoggingSettingsResponse {
+    public func disassociateUserAccessLoggingSettings(_ input: DisassociateUserAccessLoggingSettingsRequest, logger: Logger = .current) async throws -> DisassociateUserAccessLoggingSettingsResponse {
         try await self.client.execute(
             operation: "DisassociateUserAccessLoggingSettings", 
             path: "/portals/{portalArn+}/userAccessLoggingSettings", 
@@ -1330,7 +1330,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func disassociateUserAccessLoggingSettings(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateUserAccessLoggingSettingsResponse {
         let input = DisassociateUserAccessLoggingSettingsRequest(
             portalArn: portalArn
@@ -1341,7 +1341,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Disassociates user settings from a web portal.
     @Sendable
     @inlinable
-    public func disassociateUserSettings(_ input: DisassociateUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateUserSettingsResponse {
+    public func disassociateUserSettings(_ input: DisassociateUserSettingsRequest, logger: Logger = .current) async throws -> DisassociateUserSettingsResponse {
         try await self.client.execute(
             operation: "DisassociateUserSettings", 
             path: "/portals/{portalArn+}/userSettings", 
@@ -1359,7 +1359,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func disassociateUserSettings(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateUserSettingsResponse {
         let input = DisassociateUserSettingsRequest(
             portalArn: portalArn
@@ -1370,7 +1370,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Expires an active secure browser session.
     @Sendable
     @inlinable
-    public func expireSession(_ input: ExpireSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExpireSessionResponse {
+    public func expireSession(_ input: ExpireSessionRequest, logger: Logger = .current) async throws -> ExpireSessionResponse {
         try await self.client.execute(
             operation: "ExpireSession", 
             path: "/portals/{portalId}/sessions/{sessionId}", 
@@ -1390,7 +1390,7 @@ public struct WorkSpacesWeb: AWSService {
     public func expireSession(
         portalId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExpireSessionResponse {
         let input = ExpireSessionRequest(
             portalId: portalId, 
@@ -1402,7 +1402,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets browser settings.
     @Sendable
     @inlinable
-    public func getBrowserSettings(_ input: GetBrowserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBrowserSettingsResponse {
+    public func getBrowserSettings(_ input: GetBrowserSettingsRequest, logger: Logger = .current) async throws -> GetBrowserSettingsResponse {
         try await self.client.execute(
             operation: "GetBrowserSettings", 
             path: "/browserSettings/{browserSettingsArn+}", 
@@ -1420,7 +1420,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getBrowserSettings(
         browserSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBrowserSettingsResponse {
         let input = GetBrowserSettingsRequest(
             browserSettingsArn: browserSettingsArn
@@ -1431,7 +1431,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets the data protection settings.
     @Sendable
     @inlinable
-    public func getDataProtectionSettings(_ input: GetDataProtectionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataProtectionSettingsResponse {
+    public func getDataProtectionSettings(_ input: GetDataProtectionSettingsRequest, logger: Logger = .current) async throws -> GetDataProtectionSettingsResponse {
         try await self.client.execute(
             operation: "GetDataProtectionSettings", 
             path: "/dataProtectionSettings/{dataProtectionSettingsArn+}", 
@@ -1449,7 +1449,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getDataProtectionSettings(
         dataProtectionSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataProtectionSettingsResponse {
         let input = GetDataProtectionSettingsRequest(
             dataProtectionSettingsArn: dataProtectionSettingsArn
@@ -1460,7 +1460,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets the identity provider.
     @Sendable
     @inlinable
-    public func getIdentityProvider(_ input: GetIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityProviderResponse {
+    public func getIdentityProvider(_ input: GetIdentityProviderRequest, logger: Logger = .current) async throws -> GetIdentityProviderResponse {
         try await self.client.execute(
             operation: "GetIdentityProvider", 
             path: "/identityProviders/{identityProviderArn+}", 
@@ -1478,7 +1478,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getIdentityProvider(
         identityProviderArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityProviderResponse {
         let input = GetIdentityProviderRequest(
             identityProviderArn: identityProviderArn
@@ -1489,7 +1489,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets the IP access settings.
     @Sendable
     @inlinable
-    public func getIpAccessSettings(_ input: GetIpAccessSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIpAccessSettingsResponse {
+    public func getIpAccessSettings(_ input: GetIpAccessSettingsRequest, logger: Logger = .current) async throws -> GetIpAccessSettingsResponse {
         try await self.client.execute(
             operation: "GetIpAccessSettings", 
             path: "/ipAccessSettings/{ipAccessSettingsArn+}", 
@@ -1507,7 +1507,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getIpAccessSettings(
         ipAccessSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIpAccessSettingsResponse {
         let input = GetIpAccessSettingsRequest(
             ipAccessSettingsArn: ipAccessSettingsArn
@@ -1518,7 +1518,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets the network settings.
     @Sendable
     @inlinable
-    public func getNetworkSettings(_ input: GetNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkSettingsResponse {
+    public func getNetworkSettings(_ input: GetNetworkSettingsRequest, logger: Logger = .current) async throws -> GetNetworkSettingsResponse {
         try await self.client.execute(
             operation: "GetNetworkSettings", 
             path: "/networkSettings/{networkSettingsArn+}", 
@@ -1536,7 +1536,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getNetworkSettings(
         networkSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkSettingsResponse {
         let input = GetNetworkSettingsRequest(
             networkSettingsArn: networkSettingsArn
@@ -1547,7 +1547,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets the web portal.
     @Sendable
     @inlinable
-    public func getPortal(_ input: GetPortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPortalResponse {
+    public func getPortal(_ input: GetPortalRequest, logger: Logger = .current) async throws -> GetPortalResponse {
         try await self.client.execute(
             operation: "GetPortal", 
             path: "/portals/{portalArn+}", 
@@ -1565,7 +1565,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getPortal(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPortalResponse {
         let input = GetPortalRequest(
             portalArn: portalArn
@@ -1576,7 +1576,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets the service provider metadata.
     @Sendable
     @inlinable
-    public func getPortalServiceProviderMetadata(_ input: GetPortalServiceProviderMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPortalServiceProviderMetadataResponse {
+    public func getPortalServiceProviderMetadata(_ input: GetPortalServiceProviderMetadataRequest, logger: Logger = .current) async throws -> GetPortalServiceProviderMetadataResponse {
         try await self.client.execute(
             operation: "GetPortalServiceProviderMetadata", 
             path: "/portalIdp/{portalArn+}", 
@@ -1594,7 +1594,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getPortalServiceProviderMetadata(
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPortalServiceProviderMetadataResponse {
         let input = GetPortalServiceProviderMetadataRequest(
             portalArn: portalArn
@@ -1605,7 +1605,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets information for a secure browser session.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/portals/{portalId}/sessions/{sessionId}", 
@@ -1625,7 +1625,7 @@ public struct WorkSpacesWeb: AWSService {
     public func getSession(
         portalId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             portalId: portalId, 
@@ -1637,7 +1637,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets details about a specific session logger resource.
     @Sendable
     @inlinable
-    public func getSessionLogger(_ input: GetSessionLoggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionLoggerResponse {
+    public func getSessionLogger(_ input: GetSessionLoggerRequest, logger: Logger = .current) async throws -> GetSessionLoggerResponse {
         try await self.client.execute(
             operation: "GetSessionLogger", 
             path: "/sessionLoggers/{sessionLoggerArn+}", 
@@ -1655,7 +1655,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getSessionLogger(
         sessionLoggerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionLoggerResponse {
         let input = GetSessionLoggerRequest(
             sessionLoggerArn: sessionLoggerArn
@@ -1666,7 +1666,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets the trust store.
     @Sendable
     @inlinable
-    public func getTrustStore(_ input: GetTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustStoreResponse {
+    public func getTrustStore(_ input: GetTrustStoreRequest, logger: Logger = .current) async throws -> GetTrustStoreResponse {
         try await self.client.execute(
             operation: "GetTrustStore", 
             path: "/trustStores/{trustStoreArn+}", 
@@ -1684,7 +1684,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getTrustStore(
         trustStoreArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrustStoreResponse {
         let input = GetTrustStoreRequest(
             trustStoreArn: trustStoreArn
@@ -1695,7 +1695,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets the trust store certificate.
     @Sendable
     @inlinable
-    public func getTrustStoreCertificate(_ input: GetTrustStoreCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustStoreCertificateResponse {
+    public func getTrustStoreCertificate(_ input: GetTrustStoreCertificateRequest, logger: Logger = .current) async throws -> GetTrustStoreCertificateResponse {
         try await self.client.execute(
             operation: "GetTrustStoreCertificate", 
             path: "/trustStores/{trustStoreArn+}/certificate", 
@@ -1715,7 +1715,7 @@ public struct WorkSpacesWeb: AWSService {
     public func getTrustStoreCertificate(
         thumbprint: String,
         trustStoreArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrustStoreCertificateResponse {
         let input = GetTrustStoreCertificateRequest(
             thumbprint: thumbprint, 
@@ -1727,7 +1727,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets user access logging settings.
     @Sendable
     @inlinable
-    public func getUserAccessLoggingSettings(_ input: GetUserAccessLoggingSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserAccessLoggingSettingsResponse {
+    public func getUserAccessLoggingSettings(_ input: GetUserAccessLoggingSettingsRequest, logger: Logger = .current) async throws -> GetUserAccessLoggingSettingsResponse {
         try await self.client.execute(
             operation: "GetUserAccessLoggingSettings", 
             path: "/userAccessLoggingSettings/{userAccessLoggingSettingsArn+}", 
@@ -1745,7 +1745,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getUserAccessLoggingSettings(
         userAccessLoggingSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserAccessLoggingSettingsResponse {
         let input = GetUserAccessLoggingSettingsRequest(
             userAccessLoggingSettingsArn: userAccessLoggingSettingsArn
@@ -1756,7 +1756,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Gets user settings.
     @Sendable
     @inlinable
-    public func getUserSettings(_ input: GetUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserSettingsResponse {
+    public func getUserSettings(_ input: GetUserSettingsRequest, logger: Logger = .current) async throws -> GetUserSettingsResponse {
         try await self.client.execute(
             operation: "GetUserSettings", 
             path: "/userSettings/{userSettingsArn+}", 
@@ -1774,7 +1774,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func getUserSettings(
         userSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserSettingsResponse {
         let input = GetUserSettingsRequest(
             userSettingsArn: userSettingsArn
@@ -1785,7 +1785,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of browser settings.
     @Sendable
     @inlinable
-    public func listBrowserSettings(_ input: ListBrowserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBrowserSettingsResponse {
+    public func listBrowserSettings(_ input: ListBrowserSettingsRequest, logger: Logger = .current) async throws -> ListBrowserSettingsResponse {
         try await self.client.execute(
             operation: "ListBrowserSettings", 
             path: "/browserSettings", 
@@ -1805,7 +1805,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listBrowserSettings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBrowserSettingsResponse {
         let input = ListBrowserSettingsRequest(
             maxResults: maxResults, 
@@ -1817,7 +1817,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of data protection settings.
     @Sendable
     @inlinable
-    public func listDataProtectionSettings(_ input: ListDataProtectionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataProtectionSettingsResponse {
+    public func listDataProtectionSettings(_ input: ListDataProtectionSettingsRequest, logger: Logger = .current) async throws -> ListDataProtectionSettingsResponse {
         try await self.client.execute(
             operation: "ListDataProtectionSettings", 
             path: "/dataProtectionSettings", 
@@ -1837,7 +1837,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listDataProtectionSettings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataProtectionSettingsResponse {
         let input = ListDataProtectionSettingsRequest(
             maxResults: maxResults, 
@@ -1849,7 +1849,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of identity providers for a specific web portal.
     @Sendable
     @inlinable
-    public func listIdentityProviders(_ input: ListIdentityProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentityProvidersResponse {
+    public func listIdentityProviders(_ input: ListIdentityProvidersRequest, logger: Logger = .current) async throws -> ListIdentityProvidersResponse {
         try await self.client.execute(
             operation: "ListIdentityProviders", 
             path: "/portals/{portalArn+}/identityProviders", 
@@ -1871,7 +1871,7 @@ public struct WorkSpacesWeb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentityProvidersResponse {
         let input = ListIdentityProvidersRequest(
             maxResults: maxResults, 
@@ -1884,7 +1884,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of IP access settings.
     @Sendable
     @inlinable
-    public func listIpAccessSettings(_ input: ListIpAccessSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIpAccessSettingsResponse {
+    public func listIpAccessSettings(_ input: ListIpAccessSettingsRequest, logger: Logger = .current) async throws -> ListIpAccessSettingsResponse {
         try await self.client.execute(
             operation: "ListIpAccessSettings", 
             path: "/ipAccessSettings", 
@@ -1904,7 +1904,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listIpAccessSettings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIpAccessSettingsResponse {
         let input = ListIpAccessSettingsRequest(
             maxResults: maxResults, 
@@ -1916,7 +1916,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of network settings.
     @Sendable
     @inlinable
-    public func listNetworkSettings(_ input: ListNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkSettingsResponse {
+    public func listNetworkSettings(_ input: ListNetworkSettingsRequest, logger: Logger = .current) async throws -> ListNetworkSettingsResponse {
         try await self.client.execute(
             operation: "ListNetworkSettings", 
             path: "/networkSettings", 
@@ -1936,7 +1936,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listNetworkSettings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkSettingsResponse {
         let input = ListNetworkSettingsRequest(
             maxResults: maxResults, 
@@ -1948,7 +1948,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list or web portals.
     @Sendable
     @inlinable
-    public func listPortals(_ input: ListPortalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPortalsResponse {
+    public func listPortals(_ input: ListPortalsRequest, logger: Logger = .current) async throws -> ListPortalsResponse {
         try await self.client.execute(
             operation: "ListPortals", 
             path: "/portals", 
@@ -1968,7 +1968,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listPortals(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPortalsResponse {
         let input = ListPortalsRequest(
             maxResults: maxResults, 
@@ -1980,7 +1980,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Lists all available session logger resources.
     @Sendable
     @inlinable
-    public func listSessionLoggers(_ input: ListSessionLoggersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionLoggersResponse {
+    public func listSessionLoggers(_ input: ListSessionLoggersRequest, logger: Logger = .current) async throws -> ListSessionLoggersResponse {
         try await self.client.execute(
             operation: "ListSessionLoggers", 
             path: "/sessionLoggers", 
@@ -2000,7 +2000,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listSessionLoggers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionLoggersResponse {
         let input = ListSessionLoggersRequest(
             maxResults: maxResults, 
@@ -2012,7 +2012,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Lists information for multiple secure browser sessions from a specific portal.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/portals/{portalId}/sessions", 
@@ -2042,7 +2042,7 @@ public struct WorkSpacesWeb: AWSService {
         sortBy: SessionSortBy? = nil,
         status: SessionStatus? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -2059,7 +2059,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn+}", 
@@ -2077,7 +2077,7 @@ public struct WorkSpacesWeb: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2088,7 +2088,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of trust store certificates.
     @Sendable
     @inlinable
-    public func listTrustStoreCertificates(_ input: ListTrustStoreCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrustStoreCertificatesResponse {
+    public func listTrustStoreCertificates(_ input: ListTrustStoreCertificatesRequest, logger: Logger = .current) async throws -> ListTrustStoreCertificatesResponse {
         try await self.client.execute(
             operation: "ListTrustStoreCertificates", 
             path: "/trustStores/{trustStoreArn+}/certificates", 
@@ -2110,7 +2110,7 @@ public struct WorkSpacesWeb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         trustStoreArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrustStoreCertificatesResponse {
         let input = ListTrustStoreCertificatesRequest(
             maxResults: maxResults, 
@@ -2123,7 +2123,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of trust stores.
     @Sendable
     @inlinable
-    public func listTrustStores(_ input: ListTrustStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrustStoresResponse {
+    public func listTrustStores(_ input: ListTrustStoresRequest, logger: Logger = .current) async throws -> ListTrustStoresResponse {
         try await self.client.execute(
             operation: "ListTrustStores", 
             path: "/trustStores", 
@@ -2143,7 +2143,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listTrustStores(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrustStoresResponse {
         let input = ListTrustStoresRequest(
             maxResults: maxResults, 
@@ -2155,7 +2155,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of user access logging settings.
     @Sendable
     @inlinable
-    public func listUserAccessLoggingSettings(_ input: ListUserAccessLoggingSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserAccessLoggingSettingsResponse {
+    public func listUserAccessLoggingSettings(_ input: ListUserAccessLoggingSettingsRequest, logger: Logger = .current) async throws -> ListUserAccessLoggingSettingsResponse {
         try await self.client.execute(
             operation: "ListUserAccessLoggingSettings", 
             path: "/userAccessLoggingSettings", 
@@ -2175,7 +2175,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listUserAccessLoggingSettings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserAccessLoggingSettingsResponse {
         let input = ListUserAccessLoggingSettingsRequest(
             maxResults: maxResults, 
@@ -2187,7 +2187,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Retrieves a list of user settings.
     @Sendable
     @inlinable
-    public func listUserSettings(_ input: ListUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserSettingsResponse {
+    public func listUserSettings(_ input: ListUserSettingsRequest, logger: Logger = .current) async throws -> ListUserSettingsResponse {
         try await self.client.execute(
             operation: "ListUserSettings", 
             path: "/userSettings", 
@@ -2207,7 +2207,7 @@ public struct WorkSpacesWeb: AWSService {
     public func listUserSettings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserSettingsResponse {
         let input = ListUserSettingsRequest(
             maxResults: maxResults, 
@@ -2219,7 +2219,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Adds or overwrites one or more tags for the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn+}", 
@@ -2241,7 +2241,7 @@ public struct WorkSpacesWeb: AWSService {
         clientToken: String? = TagResourceRequest.idempotencyToken(),
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             clientToken: clientToken, 
@@ -2254,7 +2254,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn+}", 
@@ -2274,7 +2274,7 @@ public struct WorkSpacesWeb: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2286,7 +2286,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates browser settings.
     @Sendable
     @inlinable
-    public func updateBrowserSettings(_ input: UpdateBrowserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBrowserSettingsResponse {
+    public func updateBrowserSettings(_ input: UpdateBrowserSettingsRequest, logger: Logger = .current) async throws -> UpdateBrowserSettingsResponse {
         try await self.client.execute(
             operation: "UpdateBrowserSettings", 
             path: "/browserSettings/{browserSettingsArn+}", 
@@ -2310,7 +2310,7 @@ public struct WorkSpacesWeb: AWSService {
         browserSettingsArn: String,
         clientToken: String? = UpdateBrowserSettingsRequest.idempotencyToken(),
         webContentFilteringPolicy: WebContentFilteringPolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBrowserSettingsResponse {
         let input = UpdateBrowserSettingsRequest(
             browserPolicy: browserPolicy, 
@@ -2324,7 +2324,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates data protection settings.
     @Sendable
     @inlinable
-    public func updateDataProtectionSettings(_ input: UpdateDataProtectionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataProtectionSettingsResponse {
+    public func updateDataProtectionSettings(_ input: UpdateDataProtectionSettingsRequest, logger: Logger = .current) async throws -> UpdateDataProtectionSettingsResponse {
         try await self.client.execute(
             operation: "UpdateDataProtectionSettings", 
             path: "/dataProtectionSettings/{dataProtectionSettingsArn+}", 
@@ -2350,7 +2350,7 @@ public struct WorkSpacesWeb: AWSService {
         description: String? = nil,
         displayName: String? = nil,
         inlineRedactionConfiguration: InlineRedactionConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataProtectionSettingsResponse {
         let input = UpdateDataProtectionSettingsRequest(
             clientToken: clientToken, 
@@ -2365,7 +2365,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates the identity provider.
     @Sendable
     @inlinable
-    public func updateIdentityProvider(_ input: UpdateIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdentityProviderResponse {
+    public func updateIdentityProvider(_ input: UpdateIdentityProviderRequest, logger: Logger = .current) async throws -> UpdateIdentityProviderResponse {
         try await self.client.execute(
             operation: "UpdateIdentityProvider", 
             path: "/identityProviders/{identityProviderArn+}", 
@@ -2391,7 +2391,7 @@ public struct WorkSpacesWeb: AWSService {
         identityProviderDetails: [String: String]? = nil,
         identityProviderName: String? = nil,
         identityProviderType: IdentityProviderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdentityProviderResponse {
         let input = UpdateIdentityProviderRequest(
             clientToken: clientToken, 
@@ -2406,7 +2406,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates IP access settings.
     @Sendable
     @inlinable
-    public func updateIpAccessSettings(_ input: UpdateIpAccessSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIpAccessSettingsResponse {
+    public func updateIpAccessSettings(_ input: UpdateIpAccessSettingsRequest, logger: Logger = .current) async throws -> UpdateIpAccessSettingsResponse {
         try await self.client.execute(
             operation: "UpdateIpAccessSettings", 
             path: "/ipAccessSettings/{ipAccessSettingsArn+}", 
@@ -2432,7 +2432,7 @@ public struct WorkSpacesWeb: AWSService {
         displayName: String? = nil,
         ipAccessSettingsArn: String,
         ipRules: [IpRule]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIpAccessSettingsResponse {
         let input = UpdateIpAccessSettingsRequest(
             clientToken: clientToken, 
@@ -2447,7 +2447,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates network settings.
     @Sendable
     @inlinable
-    public func updateNetworkSettings(_ input: UpdateNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkSettingsResponse {
+    public func updateNetworkSettings(_ input: UpdateNetworkSettingsRequest, logger: Logger = .current) async throws -> UpdateNetworkSettingsResponse {
         try await self.client.execute(
             operation: "UpdateNetworkSettings", 
             path: "/networkSettings/{networkSettingsArn+}", 
@@ -2473,7 +2473,7 @@ public struct WorkSpacesWeb: AWSService {
         securityGroupIds: [String]? = nil,
         subnetIds: [String]? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNetworkSettingsResponse {
         let input = UpdateNetworkSettingsRequest(
             clientToken: clientToken, 
@@ -2488,7 +2488,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates a web portal.
     @Sendable
     @inlinable
-    public func updatePortal(_ input: UpdatePortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePortalResponse {
+    public func updatePortal(_ input: UpdatePortalRequest, logger: Logger = .current) async throws -> UpdatePortalResponse {
         try await self.client.execute(
             operation: "UpdatePortal", 
             path: "/portals/{portalArn+}", 
@@ -2516,7 +2516,7 @@ public struct WorkSpacesWeb: AWSService {
         maxConcurrentSessions: Int? = nil,
         portalArn: String,
         portalCustomDomain: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePortalResponse {
         let input = UpdatePortalRequest(
             authenticationType: authenticationType, 
@@ -2532,7 +2532,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates the details of a session logger.
     @Sendable
     @inlinable
-    public func updateSessionLogger(_ input: UpdateSessionLoggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSessionLoggerResponse {
+    public func updateSessionLogger(_ input: UpdateSessionLoggerRequest, logger: Logger = .current) async throws -> UpdateSessionLoggerResponse {
         try await self.client.execute(
             operation: "UpdateSessionLogger", 
             path: "/sessionLoggers/{sessionLoggerArn+}", 
@@ -2556,7 +2556,7 @@ public struct WorkSpacesWeb: AWSService {
         eventFilter: EventFilter? = nil,
         logConfiguration: LogConfiguration? = nil,
         sessionLoggerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSessionLoggerResponse {
         let input = UpdateSessionLoggerRequest(
             displayName: displayName, 
@@ -2570,7 +2570,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates the trust store.
     @Sendable
     @inlinable
-    public func updateTrustStore(_ input: UpdateTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrustStoreResponse {
+    public func updateTrustStore(_ input: UpdateTrustStoreRequest, logger: Logger = .current) async throws -> UpdateTrustStoreResponse {
         try await self.client.execute(
             operation: "UpdateTrustStore", 
             path: "/trustStores/{trustStoreArn+}", 
@@ -2594,7 +2594,7 @@ public struct WorkSpacesWeb: AWSService {
         certificatesToDelete: [String]? = nil,
         clientToken: String? = UpdateTrustStoreRequest.idempotencyToken(),
         trustStoreArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrustStoreResponse {
         let input = UpdateTrustStoreRequest(
             certificatesToAdd: certificatesToAdd, 
@@ -2608,7 +2608,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates the user access logging settings.
     @Sendable
     @inlinable
-    public func updateUserAccessLoggingSettings(_ input: UpdateUserAccessLoggingSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserAccessLoggingSettingsResponse {
+    public func updateUserAccessLoggingSettings(_ input: UpdateUserAccessLoggingSettingsRequest, logger: Logger = .current) async throws -> UpdateUserAccessLoggingSettingsResponse {
         try await self.client.execute(
             operation: "UpdateUserAccessLoggingSettings", 
             path: "/userAccessLoggingSettings/{userAccessLoggingSettingsArn+}", 
@@ -2630,7 +2630,7 @@ public struct WorkSpacesWeb: AWSService {
         clientToken: String? = UpdateUserAccessLoggingSettingsRequest.idempotencyToken(),
         kinesisStreamArn: String? = nil,
         userAccessLoggingSettingsArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserAccessLoggingSettingsResponse {
         let input = UpdateUserAccessLoggingSettingsRequest(
             clientToken: clientToken, 
@@ -2643,7 +2643,7 @@ public struct WorkSpacesWeb: AWSService {
     /// Updates the user settings.
     @Sendable
     @inlinable
-    public func updateUserSettings(_ input: UpdateUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserSettingsResponse {
+    public func updateUserSettings(_ input: UpdateUserSettingsRequest, logger: Logger = .current) async throws -> UpdateUserSettingsResponse {
         try await self.client.execute(
             operation: "UpdateUserSettings", 
             path: "/userSettings/{userSettingsArn+}", 
@@ -2687,7 +2687,7 @@ public struct WorkSpacesWeb: AWSService {
         uploadAllowed: EnabledType? = nil,
         userSettingsArn: String,
         webAuthnAllowed: EnabledType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserSettingsResponse {
         let input = UpdateUserSettingsRequest(
             brandingConfigurationInput: brandingConfigurationInput, 
@@ -2730,7 +2730,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listBrowserSettingsPaginator(
         _ input: ListBrowserSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBrowserSettingsRequest, ListBrowserSettingsResponse> {
         return .init(
             input: input,
@@ -2748,7 +2748,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listBrowserSettingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBrowserSettingsRequest, ListBrowserSettingsResponse> {
         let input = ListBrowserSettingsRequest(
             maxResults: maxResults
@@ -2764,7 +2764,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listDataProtectionSettingsPaginator(
         _ input: ListDataProtectionSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataProtectionSettingsRequest, ListDataProtectionSettingsResponse> {
         return .init(
             input: input,
@@ -2782,7 +2782,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listDataProtectionSettingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataProtectionSettingsRequest, ListDataProtectionSettingsResponse> {
         let input = ListDataProtectionSettingsRequest(
             maxResults: maxResults
@@ -2798,7 +2798,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listIdentityProvidersPaginator(
         _ input: ListIdentityProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdentityProvidersRequest, ListIdentityProvidersResponse> {
         return .init(
             input: input,
@@ -2818,7 +2818,7 @@ extension WorkSpacesWeb {
     public func listIdentityProvidersPaginator(
         maxResults: Int? = nil,
         portalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdentityProvidersRequest, ListIdentityProvidersResponse> {
         let input = ListIdentityProvidersRequest(
             maxResults: maxResults, 
@@ -2835,7 +2835,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listIpAccessSettingsPaginator(
         _ input: ListIpAccessSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIpAccessSettingsRequest, ListIpAccessSettingsResponse> {
         return .init(
             input: input,
@@ -2853,7 +2853,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listIpAccessSettingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIpAccessSettingsRequest, ListIpAccessSettingsResponse> {
         let input = ListIpAccessSettingsRequest(
             maxResults: maxResults
@@ -2869,7 +2869,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listNetworkSettingsPaginator(
         _ input: ListNetworkSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkSettingsRequest, ListNetworkSettingsResponse> {
         return .init(
             input: input,
@@ -2887,7 +2887,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listNetworkSettingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkSettingsRequest, ListNetworkSettingsResponse> {
         let input = ListNetworkSettingsRequest(
             maxResults: maxResults
@@ -2903,7 +2903,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listPortalsPaginator(
         _ input: ListPortalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPortalsRequest, ListPortalsResponse> {
         return .init(
             input: input,
@@ -2921,7 +2921,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listPortalsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPortalsRequest, ListPortalsResponse> {
         let input = ListPortalsRequest(
             maxResults: maxResults
@@ -2937,7 +2937,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listSessionLoggersPaginator(
         _ input: ListSessionLoggersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionLoggersRequest, ListSessionLoggersResponse> {
         return .init(
             input: input,
@@ -2955,7 +2955,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listSessionLoggersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionLoggersRequest, ListSessionLoggersResponse> {
         let input = ListSessionLoggersRequest(
             maxResults: maxResults
@@ -2971,7 +2971,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -2999,7 +2999,7 @@ extension WorkSpacesWeb {
         sortBy: SessionSortBy? = nil,
         status: SessionStatus? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -3020,7 +3020,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listTrustStoreCertificatesPaginator(
         _ input: ListTrustStoreCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrustStoreCertificatesRequest, ListTrustStoreCertificatesResponse> {
         return .init(
             input: input,
@@ -3040,7 +3040,7 @@ extension WorkSpacesWeb {
     public func listTrustStoreCertificatesPaginator(
         maxResults: Int? = nil,
         trustStoreArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrustStoreCertificatesRequest, ListTrustStoreCertificatesResponse> {
         let input = ListTrustStoreCertificatesRequest(
             maxResults: maxResults, 
@@ -3057,7 +3057,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listTrustStoresPaginator(
         _ input: ListTrustStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrustStoresRequest, ListTrustStoresResponse> {
         return .init(
             input: input,
@@ -3075,7 +3075,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listTrustStoresPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrustStoresRequest, ListTrustStoresResponse> {
         let input = ListTrustStoresRequest(
             maxResults: maxResults
@@ -3091,7 +3091,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listUserAccessLoggingSettingsPaginator(
         _ input: ListUserAccessLoggingSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserAccessLoggingSettingsRequest, ListUserAccessLoggingSettingsResponse> {
         return .init(
             input: input,
@@ -3109,7 +3109,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listUserAccessLoggingSettingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserAccessLoggingSettingsRequest, ListUserAccessLoggingSettingsResponse> {
         let input = ListUserAccessLoggingSettingsRequest(
             maxResults: maxResults
@@ -3125,7 +3125,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listUserSettingsPaginator(
         _ input: ListUserSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserSettingsRequest, ListUserSettingsResponse> {
         return .init(
             input: input,
@@ -3143,7 +3143,7 @@ extension WorkSpacesWeb {
     @inlinable
     public func listUserSettingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserSettingsRequest, ListUserSettingsResponse> {
         let input = ListUserSettingsRequest(
             maxResults: maxResults

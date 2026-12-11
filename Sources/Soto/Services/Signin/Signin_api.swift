@@ -151,7 +151,7 @@ public struct Signin: AWSService {
     /// (token refresh) and non-idempotent (auth code redemption) flows in a single endpoint.
     @Sendable
     @inlinable
-    public func createOAuth2Token(_ input: CreateOAuth2TokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOAuth2TokenResponse {
+    public func createOAuth2Token(_ input: CreateOAuth2TokenRequest, logger: Logger = .current) async throws -> CreateOAuth2TokenResponse {
         try await self.client.execute(
             operation: "CreateOAuth2Token", 
             path: "/v1/token", 
@@ -189,7 +189,7 @@ public struct Signin: AWSService {
     @inlinable
     public func createOAuth2Token(
         tokenInput: CreateOAuth2TokenRequestBody,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOAuth2TokenResponse {
         let input = CreateOAuth2TokenRequest(
             tokenInput: tokenInput
@@ -201,7 +201,7 @@ public struct Signin: AWSService {
     /// scoped to a resource that can be used to access AWS services from applications
     @Sendable
     @inlinable
-    public func createOAuth2TokenWithIAM(_ input: CreateOAuth2TokenWithIAMRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOAuth2TokenWithIAMResponse {
+    public func createOAuth2TokenWithIAM(_ input: CreateOAuth2TokenWithIAMRequest, logger: Logger = .current) async throws -> CreateOAuth2TokenWithIAMResponse {
         try await self.client.execute(
             operation: "CreateOAuth2TokenWithIAM", 
             path: "/v1/token?x-amz-client-auth-method=iam", 
@@ -222,7 +222,7 @@ public struct Signin: AWSService {
     public func createOAuth2TokenWithIAM(
         grantType: String,
         resource: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOAuth2TokenWithIAMResponse {
         let input = CreateOAuth2TokenWithIAMRequest(
             grantType: grantType, 
@@ -234,7 +234,7 @@ public struct Signin: AWSService {
     /// Delete console authorization configuration with automatic scope detection
     @Sendable
     @inlinable
-    public func deleteConsoleAuthorizationConfiguration(_ input: DeleteConsoleAuthorizationConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConsoleAuthorizationConfigurationOutput {
+    public func deleteConsoleAuthorizationConfiguration(_ input: DeleteConsoleAuthorizationConfigurationInput, logger: Logger = .current) async throws -> DeleteConsoleAuthorizationConfigurationOutput {
         try await self.client.execute(
             operation: "DeleteConsoleAuthorizationConfiguration", 
             path: "/delete-console-authorization-configuration", 
@@ -252,7 +252,7 @@ public struct Signin: AWSService {
     @inlinable
     public func deleteConsoleAuthorizationConfiguration(
         targetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConsoleAuthorizationConfigurationOutput {
         let input = DeleteConsoleAuthorizationConfigurationInput(
             targetId: targetId
@@ -263,7 +263,7 @@ public struct Signin: AWSService {
     /// Remove a permission statement from the account's SignIn resource-based policy
     @Sendable
     @inlinable
-    public func deleteResourcePermissionStatement(_ input: DeleteResourcePermissionStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePermissionStatementOutput {
+    public func deleteResourcePermissionStatement(_ input: DeleteResourcePermissionStatementInput, logger: Logger = .current) async throws -> DeleteResourcePermissionStatementOutput {
         try await self.client.execute(
             operation: "DeleteResourcePermissionStatement", 
             path: "/delete-resource-permission-statement", 
@@ -283,7 +283,7 @@ public struct Signin: AWSService {
     public func deleteResourcePermissionStatement(
         clientToken: String? = DeleteResourcePermissionStatementInput.idempotencyToken(),
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePermissionStatementOutput {
         let input = DeleteResourcePermissionStatementInput(
             clientToken: clientToken, 
@@ -295,7 +295,7 @@ public struct Signin: AWSService {
     /// Get console authorization configuration with automatic scope detection
     @Sendable
     @inlinable
-    public func getConsoleAuthorizationConfiguration(_ input: GetConsoleAuthorizationConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConsoleAuthorizationConfigurationOutput {
+    public func getConsoleAuthorizationConfiguration(_ input: GetConsoleAuthorizationConfigurationInput, logger: Logger = .current) async throws -> GetConsoleAuthorizationConfigurationOutput {
         try await self.client.execute(
             operation: "GetConsoleAuthorizationConfiguration", 
             path: "/get-console-authorization-configuration", 
@@ -313,7 +313,7 @@ public struct Signin: AWSService {
     @inlinable
     public func getConsoleAuthorizationConfiguration(
         targetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConsoleAuthorizationConfigurationOutput {
         let input = GetConsoleAuthorizationConfigurationInput(
             targetId: targetId
@@ -324,7 +324,7 @@ public struct Signin: AWSService {
     /// Retrieve the account's consolidated SignIn resource-based policy
     @Sendable
     @inlinable
-    public func getResourcePolicy(logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyOutput {
+    public func getResourcePolicy(logger: Logger = .current) async throws -> GetResourcePolicyOutput {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/get-resource-policy", 
@@ -345,7 +345,7 @@ public struct Signin: AWSService {
     /// omitted.
     @Sendable
     @inlinable
-    public func introspectOAuth2TokenWithIAM(_ input: IntrospectOAuth2TokenWithIAMRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IntrospectOAuth2TokenWithIAMResponse {
+    public func introspectOAuth2TokenWithIAM(_ input: IntrospectOAuth2TokenWithIAMRequest, logger: Logger = .current) async throws -> IntrospectOAuth2TokenWithIAMResponse {
         try await self.client.execute(
             operation: "IntrospectOAuth2TokenWithIAM", 
             path: "/v1/introspect?x-amz-client-auth-method=iam", 
@@ -373,7 +373,7 @@ public struct Signin: AWSService {
     public func introspectOAuth2TokenWithIAM(
         token: String,
         tokenTypeHint: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IntrospectOAuth2TokenWithIAMResponse {
         let input = IntrospectOAuth2TokenWithIAMRequest(
             token: token, 
@@ -385,7 +385,7 @@ public struct Signin: AWSService {
     /// Retrieve all permission statements in the account's SignIn resource-based policy
     @Sendable
     @inlinable
-    public func listResourcePermissionStatements(_ input: ListResourcePermissionStatementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcePermissionStatementsOutput {
+    public func listResourcePermissionStatements(_ input: ListResourcePermissionStatementsInput, logger: Logger = .current) async throws -> ListResourcePermissionStatementsOutput {
         try await self.client.execute(
             operation: "ListResourcePermissionStatements", 
             path: "/list-resource-permission-statements", 
@@ -405,7 +405,7 @@ public struct Signin: AWSService {
     public func listResourcePermissionStatements(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcePermissionStatementsOutput {
         let input = ListResourcePermissionStatementsInput(
             maxResults: maxResults, 
@@ -417,7 +417,7 @@ public struct Signin: AWSService {
     /// Enable console authorization configuration with automatic scope detection
     @Sendable
     @inlinable
-    public func putConsoleAuthorizationConfiguration(_ input: PutConsoleAuthorizationConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConsoleAuthorizationConfigurationOutput {
+    public func putConsoleAuthorizationConfiguration(_ input: PutConsoleAuthorizationConfigurationInput, logger: Logger = .current) async throws -> PutConsoleAuthorizationConfigurationOutput {
         try await self.client.execute(
             operation: "PutConsoleAuthorizationConfiguration", 
             path: "/put-console-authorization-configuration", 
@@ -435,7 +435,7 @@ public struct Signin: AWSService {
     @inlinable
     public func putConsoleAuthorizationConfiguration(
         targetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConsoleAuthorizationConfigurationOutput {
         let input = PutConsoleAuthorizationConfigurationInput(
             targetId: targetId
@@ -446,7 +446,7 @@ public struct Signin: AWSService {
     /// Create a permission statement in the account's SignIn resource-based policy
     @Sendable
     @inlinable
-    public func putResourcePermissionStatement(_ input: PutResourcePermissionStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePermissionStatementOutput {
+    public func putResourcePermissionStatement(_ input: PutResourcePermissionStatementInput, logger: Logger = .current) async throws -> PutResourcePermissionStatementOutput {
         try await self.client.execute(
             operation: "PutResourcePermissionStatement", 
             path: "/put-resource-permission-statement", 
@@ -478,7 +478,7 @@ public struct Signin: AWSService {
         sourceIp: String? = nil,
         sourceVpc: String? = nil,
         vpcSourceIp: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePermissionStatementOutput {
         let input = PutResourcePermissionStatementInput(
             clientToken: clientToken, 
@@ -500,7 +500,7 @@ public struct Signin: AWSService {
     /// still returns 200 OK with an empty body. Only the refresh_token type is accepted.
     @Sendable
     @inlinable
-    public func revokeOAuth2TokenWithIAM(_ input: RevokeOAuth2TokenWithIAMRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeOAuth2TokenWithIAMResponse {
+    public func revokeOAuth2TokenWithIAM(_ input: RevokeOAuth2TokenWithIAMRequest, logger: Logger = .current) async throws -> RevokeOAuth2TokenWithIAMResponse {
         try await self.client.execute(
             operation: "RevokeOAuth2TokenWithIAM", 
             path: "/v1/revoke?x-amz-client-auth-method=iam", 
@@ -522,7 +522,7 @@ public struct Signin: AWSService {
     @inlinable
     public func revokeOAuth2TokenWithIAM(
         token: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeOAuth2TokenWithIAMResponse {
         let input = RevokeOAuth2TokenWithIAMRequest(
             token: token
@@ -552,7 +552,7 @@ extension Signin {
     @inlinable
     public func listResourcePermissionStatementsPaginator(
         _ input: ListResourcePermissionStatementsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcePermissionStatementsInput, ListResourcePermissionStatementsOutput> {
         return .init(
             input: input,
@@ -570,7 +570,7 @@ extension Signin {
     @inlinable
     public func listResourcePermissionStatementsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcePermissionStatementsInput, ListResourcePermissionStatementsOutput> {
         let input = ListResourcePermissionStatementsInput(
             maxResults: maxResults

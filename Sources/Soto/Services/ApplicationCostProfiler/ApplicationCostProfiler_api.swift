@@ -118,7 +118,7 @@ public struct ApplicationCostProfiler: AWSService {
     /// Deletes the specified report definition in AWS Application Cost Profiler. This stops the report from being generated.
     @Sendable
     @inlinable
-    public func deleteReportDefinition(_ input: DeleteReportDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReportDefinitionResult {
+    public func deleteReportDefinition(_ input: DeleteReportDefinitionRequest, logger: Logger = .current) async throws -> DeleteReportDefinitionResult {
         try await self.client.execute(
             operation: "DeleteReportDefinition", 
             path: "/reportDefinition/{reportId}", 
@@ -136,7 +136,7 @@ public struct ApplicationCostProfiler: AWSService {
     @inlinable
     public func deleteReportDefinition(
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReportDefinitionResult {
         let input = DeleteReportDefinitionRequest(
             reportId: reportId
@@ -147,7 +147,7 @@ public struct ApplicationCostProfiler: AWSService {
     /// Retrieves the definition of a report already configured in AWS Application Cost Profiler.
     @Sendable
     @inlinable
-    public func getReportDefinition(_ input: GetReportDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReportDefinitionResult {
+    public func getReportDefinition(_ input: GetReportDefinitionRequest, logger: Logger = .current) async throws -> GetReportDefinitionResult {
         try await self.client.execute(
             operation: "GetReportDefinition", 
             path: "/reportDefinition/{reportId}", 
@@ -165,7 +165,7 @@ public struct ApplicationCostProfiler: AWSService {
     @inlinable
     public func getReportDefinition(
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReportDefinitionResult {
         let input = GetReportDefinitionRequest(
             reportId: reportId
@@ -176,7 +176,7 @@ public struct ApplicationCostProfiler: AWSService {
     /// Ingests application usage data from Amazon Simple Storage Service (Amazon S3). The data must already exist in the S3 location. As part of the action, AWS Application Cost Profiler copies the object from your S3 bucket to an S3 bucket owned by Amazon for processing asynchronously.
     @Sendable
     @inlinable
-    public func importApplicationUsage(_ input: ImportApplicationUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportApplicationUsageResult {
+    public func importApplicationUsage(_ input: ImportApplicationUsageRequest, logger: Logger = .current) async throws -> ImportApplicationUsageResult {
         try await self.client.execute(
             operation: "ImportApplicationUsage", 
             path: "/importApplicationUsage", 
@@ -194,7 +194,7 @@ public struct ApplicationCostProfiler: AWSService {
     @inlinable
     public func importApplicationUsage(
         sourceS3Location: SourceS3Location,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportApplicationUsageResult {
         let input = ImportApplicationUsageRequest(
             sourceS3Location: sourceS3Location
@@ -205,7 +205,7 @@ public struct ApplicationCostProfiler: AWSService {
     /// Retrieves a list of all reports and their configurations for your AWS account. The maximum number of reports is one.
     @Sendable
     @inlinable
-    public func listReportDefinitions(_ input: ListReportDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReportDefinitionsResult {
+    public func listReportDefinitions(_ input: ListReportDefinitionsRequest, logger: Logger = .current) async throws -> ListReportDefinitionsResult {
         try await self.client.execute(
             operation: "ListReportDefinitions", 
             path: "/reportDefinition", 
@@ -225,7 +225,7 @@ public struct ApplicationCostProfiler: AWSService {
     public func listReportDefinitions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReportDefinitionsResult {
         let input = ListReportDefinitionsRequest(
             maxResults: maxResults, 
@@ -237,7 +237,7 @@ public struct ApplicationCostProfiler: AWSService {
     /// Creates the report definition for a report in Application Cost Profiler.
     @Sendable
     @inlinable
-    public func putReportDefinition(_ input: PutReportDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutReportDefinitionResult {
+    public func putReportDefinition(_ input: PutReportDefinitionRequest, logger: Logger = .current) async throws -> PutReportDefinitionResult {
         try await self.client.execute(
             operation: "PutReportDefinition", 
             path: "/reportDefinition", 
@@ -263,7 +263,7 @@ public struct ApplicationCostProfiler: AWSService {
         reportDescription: String,
         reportFrequency: ReportFrequency,
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutReportDefinitionResult {
         let input = PutReportDefinitionRequest(
             destinationS3Location: destinationS3Location, 
@@ -278,7 +278,7 @@ public struct ApplicationCostProfiler: AWSService {
     /// Updates existing report in AWS Application Cost Profiler.
     @Sendable
     @inlinable
-    public func updateReportDefinition(_ input: UpdateReportDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReportDefinitionResult {
+    public func updateReportDefinition(_ input: UpdateReportDefinitionRequest, logger: Logger = .current) async throws -> UpdateReportDefinitionResult {
         try await self.client.execute(
             operation: "UpdateReportDefinition", 
             path: "/reportDefinition/{reportId}", 
@@ -304,7 +304,7 @@ public struct ApplicationCostProfiler: AWSService {
         reportDescription: String,
         reportFrequency: ReportFrequency,
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReportDefinitionResult {
         let input = UpdateReportDefinitionRequest(
             destinationS3Location: destinationS3Location, 
@@ -338,7 +338,7 @@ extension ApplicationCostProfiler {
     @inlinable
     public func listReportDefinitionsPaginator(
         _ input: ListReportDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReportDefinitionsRequest, ListReportDefinitionsResult> {
         return .init(
             input: input,
@@ -356,7 +356,7 @@ extension ApplicationCostProfiler {
     @inlinable
     public func listReportDefinitionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReportDefinitionsRequest, ListReportDefinitionsResult> {
         let input = ListReportDefinitionsRequest(
             maxResults: maxResults

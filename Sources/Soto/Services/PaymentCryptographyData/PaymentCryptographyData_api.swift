@@ -119,7 +119,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see Decrypt data in the Amazon Web Services Payment Cryptography User Guide. You can use an decryption key generated within Amazon Web Services Payment Cryptography, or you can import your own decryption key by calling ImportKey. For this operation, the key must have KeyModesOfUse set to Decrypt. In asymmetric decryption, Amazon Web Services Payment Cryptography decrypts the ciphertext using the private component of the asymmetric encryption key pair. For data encryption outside of Amazon Web Services Payment Cryptography, you can export the public component of the asymmetric key pair by calling GetPublicCertificate. This operation also supports dynamic keys, allowing you to pass a dynamic decryption key as a TR-31 WrappedKeyBlock. This can be used when key material is frequently rotated, such as during every card transaction, and there is need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. To decrypt using dynamic keys, the keyARN is the Key Encryption Key (KEK) of the TR-31 wrapped decryption key material. The incoming wrapped key shall have a key purpose of D0 with a mode of use of B or D. For more information, see Using Dynamic Keys in the Amazon Web Services Payment Cryptography User Guide. For symmetric and DUKPT decryption, Amazon Web Services Payment Cryptography supports TDES and AES algorithms. For EMV decryption, Amazon Web Services Payment Cryptography supports TDES algorithms. For asymmetric decryption, Amazon Web Services Payment Cryptography supports RSA.  When you use TDES or TDES DUKPT, the ciphertext data length must be a multiple of 8 bytes. For AES or AES DUKPT, the ciphertext data length must be a multiple of 16 bytes. For RSA, it sould be equal to the key size unless padding is enabled. For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     EncryptData     GetPublicCertificate     ImportKey
     @Sendable
     @inlinable
-    public func decryptData(_ input: DecryptDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DecryptDataOutput {
+    public func decryptData(_ input: DecryptDataInput, logger: Logger = .current) async throws -> DecryptDataOutput {
         try await self.client.execute(
             operation: "DecryptData", 
             path: "/keys/{KeyIdentifier}/decrypt", 
@@ -143,7 +143,7 @@ public struct PaymentCryptographyData: AWSService {
         decryptionAttributes: EncryptionDecryptionAttributes,
         keyIdentifier: String,
         wrappedKey: WrappedKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DecryptDataOutput {
         let input = DecryptDataInput(
             cipherText: cipherText, 
@@ -157,7 +157,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see Encrypt data in the Amazon Web Services Payment Cryptography User Guide. You can generate an encryption key within Amazon Web Services Payment Cryptography by calling CreateKey. You can import your own encryption key by calling ImportKey. For this operation, the key must have KeyModesOfUse set to Encrypt. In asymmetric encryption, plaintext is encrypted using public component. You can import the public component of an asymmetric key pair created outside Amazon Web Services Payment Cryptography by calling ImportKey.  This operation also supports dynamic keys, allowing you to pass a dynamic encryption key as a TR-31 WrappedKeyBlock. This can be used when key material is frequently rotated, such as during every card transaction, and there is need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. To encrypt using dynamic keys, the keyARN is the Key Encryption Key (KEK) of the TR-31 wrapped encryption key material. The incoming wrapped key shall have a key purpose of D0 with a mode of use of B or D. For more information, see Using Dynamic Keys in the Amazon Web Services Payment Cryptography User Guide. For symmetric and DUKPT encryption, Amazon Web Services Payment Cryptography supports TDES and AES algorithms. For EMV encryption, Amazon Web Services Payment Cryptography supports TDES algorithms.For asymmetric encryption, Amazon Web Services Payment Cryptography supports RSA.  When you use TDES or TDES DUKPT, the plaintext data length must be a multiple of 8 bytes. For AES or AES DUKPT, the plaintext data length must be a multiple of 16 bytes. For RSA, it sould be equal to the key size unless padding is enabled. To encrypt using DUKPT, you must already have a BDK (Base Derivation Key) key in your account with KeyModesOfUse set to DeriveKey, or you can generate a new DUKPT key by calling CreateKey. To encrypt using EMV, you must already have an IMK (Issuer Master Key) key in your account with KeyModesOfUse set to DeriveKey. For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.  Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     DecryptData     GetPublicCertificate     ImportKey     ReEncryptData
     @Sendable
     @inlinable
-    public func encryptData(_ input: EncryptDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EncryptDataOutput {
+    public func encryptData(_ input: EncryptDataInput, logger: Logger = .current) async throws -> EncryptDataOutput {
         try await self.client.execute(
             operation: "EncryptData", 
             path: "/keys/{KeyIdentifier}/encrypt", 
@@ -181,7 +181,7 @@ public struct PaymentCryptographyData: AWSService {
         keyIdentifier: String,
         plainText: String,
         wrappedKey: WrappedKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EncryptDataOutput {
         let input = EncryptDataInput(
             encryptionAttributes: encryptionAttributes, 
@@ -195,7 +195,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Generates a KekValidationRequest or a KekValidationResponse for node-to-node initialization between payment processing nodes using Australian Standard 2805 (AS2805). During node-to-node initialization, both communicating nodes must validate that they possess the correct Key Encrypting Keys (KEKs) before proceeding with session key exchange. In AS2805, the sending KEK (KEKs) of one node corresponds to the receiving KEK (KEKr) of its partner node. Each node uses its KEK to encrypt and decrypt session keys exchanged between the nodes. A KEK can be created or imported into Amazon Web Services Payment Cryptography using either the CreateKey or ImportKey operations. To use GenerateAs2805KekValidation to generate a KEK validation request, set KekValidationType to KekValidationRequest. This operation returns both RandomKeySend (KRs) and RandomKeyReceive (KRr) as response values. The partnering node receives the KRs, uses its KEKr to decrypt it, and generates a KRr which is an inverted value of KRs. The node receiving the KRr validates it against its own KRr generated during KEK validation request outside of Amazon Web Services Payment Cryptography. You can also use this operation to generate a KEK validation response, by setting KekValidationType to KekValidationResponse and providing the incoming KRs. This operation then calculates a KRr. To learn more about more about node-to-node initialization, see Validation of KEK in the Amazon Web Services Payment Cryptography User Guide. For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.
     @Sendable
     @inlinable
-    public func generateAs2805KekValidation(_ input: GenerateAs2805KekValidationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateAs2805KekValidationOutput {
+    public func generateAs2805KekValidation(_ input: GenerateAs2805KekValidationInput, logger: Logger = .current) async throws -> GenerateAs2805KekValidationOutput {
         try await self.client.execute(
             operation: "GenerateAs2805KekValidation", 
             path: "/as2805kekvalidation/generate", 
@@ -217,7 +217,7 @@ public struct PaymentCryptographyData: AWSService {
         kekValidationType: As2805KekValidationType,
         keyIdentifier: String,
         randomKeySendVariantMask: RandomKeySendVariantMask,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateAs2805KekValidationOutput {
         let input = GenerateAs2805KekValidationInput(
             kekValidationType: kekValidationType, 
@@ -230,7 +230,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Generates an Authorization Request Cryptogram (ARQC) for an EMV chip payment card authorization. For more information, see Generate auth request cryptogram in the Amazon Web Services Payment Cryptography User Guide. ARQC generation uses an Issuer Master Key (IMK) for application cryptograms (TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS) to derive a session key, which is then used to generate the cryptogram from the provided transaction data (when applicable). To use this operation, you must first create or import an IMK-AC key by calling CreateKey or ImportKey. The KeyModesOfUse should be set to DeriveKey for the IMK-AC encryption key.  This operation is intended for development and testing scenarios only. It is not recommended to use this operation as a substitute for card-based cryptogram generation in production payment flows.  For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     VerifyAuthRequestCryptogram
     @Sendable
     @inlinable
-    public func generateAuthRequestCryptogram(_ input: GenerateAuthRequestCryptogramInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateAuthRequestCryptogramOutput {
+    public func generateAuthRequestCryptogram(_ input: GenerateAuthRequestCryptogramInput, logger: Logger = .current) async throws -> GenerateAuthRequestCryptogramOutput {
         try await self.client.execute(
             operation: "GenerateAuthRequestCryptogram", 
             path: "/cryptogram/generate", 
@@ -254,7 +254,7 @@ public struct PaymentCryptographyData: AWSService {
         majorKeyDerivationMode: MajorKeyDerivationMode,
         sessionKeyDerivationAttributes: SessionKeyDerivation,
         transactionData: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateAuthRequestCryptogramOutput {
         let input = GenerateAuthRequestCryptogramInput(
             keyIdentifier: keyIdentifier, 
@@ -268,7 +268,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Generates card-related validation data using algorithms such as Card Verification Values (CVV/CVV2), Dynamic Card Verification Values (dCVV/dCVV2), or Card Security Codes (CSC). For more information, see Generate card data in the Amazon Web Services Payment Cryptography User Guide. This operation generates a CVV or CSC value that is printed on a payment credit or debit card during card production. The CVV or CSC, PAN (Primary Account Number) and expiration date of the card are required to check its validity during transaction processing. To begin this operation, a CVK (Card Verification Key) encryption key is required. You can use CreateKey or ImportKey to establish a CVK within Amazon Web Services Payment Cryptography. The KeyModesOfUse should be set to Generate and Verify for a CVK encryption key.  For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     ImportKey     VerifyCardValidationData
     @Sendable
     @inlinable
-    public func generateCardValidationData(_ input: GenerateCardValidationDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateCardValidationDataOutput {
+    public func generateCardValidationData(_ input: GenerateCardValidationDataInput, logger: Logger = .current) async throws -> GenerateCardValidationDataOutput {
         try await self.client.execute(
             operation: "GenerateCardValidationData", 
             path: "/cardvalidationdata/generate", 
@@ -292,7 +292,7 @@ public struct PaymentCryptographyData: AWSService {
         keyIdentifier: String,
         primaryAccountNumber: String,
         validationDataLength: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateCardValidationDataOutput {
         let input = GenerateCardValidationDataInput(
             generationAttributes: generationAttributes, 
@@ -306,7 +306,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Generates a Message Authentication Code (MAC) cryptogram within Amazon Web Services Payment Cryptography.  You can use this operation to authenticate card-related data by using known data values to generate MAC for data validation between the sending and receiving parties. This operation uses message data, a secret encryption key and MAC algorithm to generate a unique MAC value for transmission. The receiving party of the MAC must use the same message data, secret encryption key and MAC algorithm to reproduce another MAC value for comparision. You can use this operation to generate a DUPKT, CMAC, HMAC or EMV MAC by setting generation attributes and algorithm to the associated values. The MAC generation encryption key must have valid values for KeyUsage such as TR31_M7_HMAC_KEY for HMAC generation, and the key must have KeyModesOfUse set to Generate. For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     VerifyMac
     @Sendable
     @inlinable
-    public func generateMac(_ input: GenerateMacInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateMacOutput {
+    public func generateMac(_ input: GenerateMacInput, logger: Logger = .current) async throws -> GenerateMacOutput {
         try await self.client.execute(
             operation: "GenerateMac", 
             path: "/mac/generate", 
@@ -330,7 +330,7 @@ public struct PaymentCryptographyData: AWSService {
         keyIdentifier: String,
         macLength: Int? = nil,
         messageData: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateMacOutput {
         let input = GenerateMacInput(
             generationAttributes: generationAttributes, 
@@ -344,7 +344,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Generates an issuer script mac for EMV payment cards that use offline PINs as the cardholder verification method (CVM). This operation generates an authenticated issuer script response by appending the incoming message data (APDU command) with the target encrypted PIN block in ISO2 format. The command structure and method to send the issuer script update to the card is not defined by this operation and is typically determined by the applicable payment card scheme. The primary inputs to this operation include the incoming new encrypted pinblock, PIN encryption key (PEK), issuer master key (IMK), primary account number (PAN), and the payment card derivation method. The operation uses two issuer master keys - secure messaging for confidentiality (IMK-SMC) and secure messaging for integrity (IMK-SMI). The SMC key is used to internally derive a key to secure the pin, while SMI key is used to internally derive a key to authenticate the script reponse as per the EMV 4.4 - Book 2 - Security and Key Management specification.  This operation supports Amex, EMV2000, EMVCommon, Mastercard and Visa derivation methods, each requiring specific input parameters. Users must follow the specific derivation method and input parameters defined by the respective payment card scheme.  Use GenerateMac operation when sending a script update to an EMV card that does not involve PIN change. When assigning IAM permissions, it is important to understand that EncryptData using EMV keys and GenerateMac perform similar functions to this command.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     EncryptData     GenerateMac
     @Sendable
     @inlinable
-    public func generateMacEmvPinChange(_ input: GenerateMacEmvPinChangeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateMacEmvPinChangeOutput {
+    public func generateMacEmvPinChange(_ input: GenerateMacEmvPinChangeInput, logger: Logger = .current) async throws -> GenerateMacEmvPinChangeOutput {
         try await self.client.execute(
             operation: "GenerateMacEmvPinChange", 
             path: "/macemvpinchange/generate", 
@@ -374,7 +374,7 @@ public struct PaymentCryptographyData: AWSService {
         pinBlockFormat: PinBlockFormatForEmvPinChange,
         secureMessagingConfidentialityKeyIdentifier: String,
         secureMessagingIntegrityKeyIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateMacEmvPinChangeOutput {
         let input = GenerateMacEmvPinChangeInput(
             derivationMethodAttributes: derivationMethodAttributes, 
@@ -391,7 +391,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Generates pin-related data such as PIN, PIN Verification Value (PVV), PIN Block, and PIN Offset during new card issuance or reissuance. For more information, see Generate PIN data in the Amazon Web Services Payment Cryptography User Guide. PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation generates PIN, PVV, or PIN Offset and then encrypts it using Pin Encryption Key (PEK) to create an EncryptedPinBlock for transmission from Amazon Web Services Payment Cryptography. This operation uses a separate Pin Verification Key (PVK) for VISA PVV generation.  Using ECDH key exchange, you can receive cardholder selectable PINs into Amazon Web Services Payment Cryptography. The ECDH derived key protects the incoming PIN block. You can also use it for reveal PIN, wherein the generated PIN block is protected by the ECDH derived key before transmission from Amazon Web Services Payment Cryptography. For more information on establishing ECDH derived keys, see the Generating keys in the Amazon Web Services Payment Cryptography User Guide. For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.  Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     GenerateCardValidationData     TranslatePinData     VerifyPinData
     @Sendable
     @inlinable
-    public func generatePinData(_ input: GeneratePinDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GeneratePinDataOutput {
+    public func generatePinData(_ input: GeneratePinDataInput, logger: Logger = .current) async throws -> GeneratePinDataOutput {
         try await self.client.execute(
             operation: "GeneratePinData", 
             path: "/pindata/generate", 
@@ -421,7 +421,7 @@ public struct PaymentCryptographyData: AWSService {
         pinBlockFormat: PinBlockFormatForPinData,
         pinDataLength: Int? = nil,
         primaryAccountNumber: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GeneratePinDataOutput {
         let input = GeneratePinDataInput(
             encryptionKeyIdentifier: encryptionKeyIdentifier, 
@@ -438,7 +438,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Re-encrypts ciphertext using DUKPT, symmetric, or asymmetric data encryption keys.  You can either generate an encryption key within Amazon Web Services Payment Cryptography by calling CreateKey or import your own encryption key by calling ImportKey. The KeyArn for use with this operation must be in a compatible key state with KeyModesOfUse set to Encrypt.  This operation also supports dynamic keys, allowing you to pass a dynamic encryption key as a TR-31 WrappedKeyBlock. This can be used when key material is frequently rotated, such as during every card transaction, and there is need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. To re-encrypt using dynamic keys, the keyARN is the Key Encryption Key (KEK) of the TR-31 wrapped encryption key material. The incoming wrapped key shall have a key purpose of D0 with a mode of use of B or D. For more information, see Using Dynamic Keys in the Amazon Web Services Payment Cryptography User Guide. Amazon Web Services Payment Cryptography supports the following encryption key schemes:    DUKPT: TDES and AES algorithms. To encrypt using DUKPT, a DUKPT key must already exist within your account with KeyModesOfUse set to DeriveKey or a new DUKPT can be generated by calling CreateKey.    Symmetric: TDES and AES algorithms.    Asymmetric: RSA. You can use an RSA key on either the incoming or the outgoing side, paired with a symmetric key on the other side.   For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     DecryptData     EncryptData     GetPublicCertificate     ImportKey
     @Sendable
     @inlinable
-    public func reEncryptData(_ input: ReEncryptDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ReEncryptDataOutput {
+    public func reEncryptData(_ input: ReEncryptDataInput, logger: Logger = .current) async throws -> ReEncryptDataOutput {
         try await self.client.execute(
             operation: "ReEncryptData", 
             path: "/keys/{IncomingKeyIdentifier}/reencrypt", 
@@ -468,7 +468,7 @@ public struct PaymentCryptographyData: AWSService {
         outgoingEncryptionAttributes: ReEncryptionAttributes,
         outgoingKeyIdentifier: String,
         outgoingWrappedKey: WrappedKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReEncryptDataOutput {
         let input = ReEncryptDataInput(
             cipherText: cipherText, 
@@ -485,7 +485,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Translates an cryptographic key between different wrapping keys without importing the key into Amazon Web Services Payment Cryptography. This operation can be used when key material is frequently rotated, such as during every card transaction, and there is a need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. It translates short-lived transaction keys such as PEK generated for each transaction and wrapped with an ECDH derived wrapping key to another KEK wrapping key.  Before using this operation, you must first request the public key certificate of the ECC key pair generated within Amazon Web Services Payment Cryptography to establish an ECDH key agreement. In TranslateKeyData, the service uses its own ECC key pair, public certificate of receiving ECC key pair, and the key derivation parameters to generate a derived key. The service uses this derived key to unwrap the incoming transaction key received as a TR31WrappedKeyBlock and re-wrap using a user provided KEK to generate an outgoing Tr31WrappedKeyBlock. For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     CreateKey     GetPublicCertificate     ImportKey
     @Sendable
     @inlinable
-    public func translateKeyMaterial(_ input: TranslateKeyMaterialInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TranslateKeyMaterialOutput {
+    public func translateKeyMaterial(_ input: TranslateKeyMaterialInput, logger: Logger = .current) async throws -> TranslateKeyMaterialOutput {
         try await self.client.execute(
             operation: "TranslateKeyMaterial", 
             path: "/keymaterial/translate", 
@@ -507,7 +507,7 @@ public struct PaymentCryptographyData: AWSService {
         incomingKeyMaterial: IncomingKeyMaterial,
         keyCheckValueAlgorithm: KeyCheckValueAlgorithm? = nil,
         outgoingKeyMaterial: OutgoingKeyMaterial,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TranslateKeyMaterialOutput {
         let input = TranslateKeyMaterialInput(
             incomingKeyMaterial: incomingKeyMaterial, 
@@ -520,7 +520,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Translates encrypted PIN block from and to ISO 9564 formats 0,1,3,4. For more information, see Translate PIN data in the Amazon Web Services Payment Cryptography User Guide. PIN block translation involves changing a PIN block from one encryption key to another and optionally change its format. PIN block translation occurs entirely within the HSM boundary and PIN data never enters or leaves Amazon Web Services Payment Cryptography in clear text. The encryption key transformation can be from PEK (Pin Encryption Key) to BDK (Base Derivation Key) for DUKPT or from BDK for DUKPT to PEK. Amazon Web Services Payment Cryptography also supports use of dynamic keys and ECDH (Elliptic Curve Diffie-Hellman) based key exchange for this operation. Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They can be used when key material is frequently rotated, such as during every card transaction, and there is need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. To translate PIN block using dynamic keys, the keyARN is the Key Encryption Key (KEK) of the TR-31 wrapped PEK. The incoming wrapped key shall have a key purpose of P0 with a mode of use of B or D. For more information, see Using Dynamic Keys in the Amazon Web Services Payment Cryptography User Guide. Using ECDH key exchange, you can receive cardholder selectable PINs into Amazon Web Services Payment Cryptography. The ECDH derived key protects the incoming PIN block, which is translated to a PEK encrypted PIN block for use within the service. You can also use ECDH for reveal PIN, wherein the service translates the PIN block from PEK to a ECDH derived encryption key. For more information on establishing ECDH derived keys, see the Creating keys in the Amazon Web Services Payment Cryptography User Guide. The allowed combinations of PIN block format translations are guided by PCI. It is important to note that not all encrypted PIN block formats (example, format 1) require PAN (Primary Account Number) as input. And as such, PIN block format that requires PAN (example, formats 0,3,4) cannot be translated to a format (format 1) that does not require a PAN for generation.  For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.  Amazon Web Services Payment Cryptography currently supports ISO PIN block 4 translation for PIN block built using legacy PAN length. That is, PAN is the right most 12 digits excluding the check digits.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     GeneratePinData     VerifyPinData
     @Sendable
     @inlinable
-    public func translatePinData(_ input: TranslatePinDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TranslatePinDataOutput {
+    public func translatePinData(_ input: TranslatePinDataInput, logger: Logger = .current) async throws -> TranslatePinDataOutput {
         try await self.client.execute(
             operation: "TranslatePinData", 
             path: "/pindata/translate", 
@@ -556,7 +556,7 @@ public struct PaymentCryptographyData: AWSService {
         outgoingKeyIdentifier: String,
         outgoingTranslationAttributes: TranslationIsoFormats,
         outgoingWrappedKey: WrappedKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TranslatePinDataOutput {
         let input = TranslatePinDataInput(
             encryptedPinBlock: encryptedPinBlock, 
@@ -576,7 +576,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Verifies Authorization Request Cryptogram (ARQC) for a EMV chip payment card authorization. For more information, see Verify auth request cryptogram in the Amazon Web Services Payment Cryptography User Guide. ARQC generation is done outside of Amazon Web Services Payment Cryptography and is typically generated on a point of sale terminal for an EMV chip card to obtain payment authorization during transaction time. For ARQC verification, you must first import the ARQC generated outside of Amazon Web Services Payment Cryptography by calling ImportKey. This operation uses the imported ARQC and an major encryption key (DUKPT) created by calling CreateKey to either provide a boolean ARQC verification result or provide an APRC (Authorization Response Cryptogram) response using Method 1 or Method 2. The ARPC_METHOD_1 uses AuthResponseCode to generate ARPC and ARPC_METHOD_2 uses CardStatusUpdate to generate ARPC.  For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.  Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     VerifyCardValidationData     VerifyPinData
     @Sendable
     @inlinable
-    public func verifyAuthRequestCryptogram(_ input: VerifyAuthRequestCryptogramInput, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyAuthRequestCryptogramOutput {
+    public func verifyAuthRequestCryptogram(_ input: VerifyAuthRequestCryptogramInput, logger: Logger = .current) async throws -> VerifyAuthRequestCryptogramOutput {
         try await self.client.execute(
             operation: "VerifyAuthRequestCryptogram", 
             path: "/cryptogram/verify", 
@@ -604,7 +604,7 @@ public struct PaymentCryptographyData: AWSService {
         majorKeyDerivationMode: MajorKeyDerivationMode,
         sessionKeyDerivationAttributes: SessionKeyDerivation,
         transactionData: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyAuthRequestCryptogramOutput {
         let input = VerifyAuthRequestCryptogramInput(
             authRequestCryptogram: authRequestCryptogram, 
@@ -620,7 +620,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Verifies card-related validation data using algorithms such as Card Verification Values (CVV/CVV2), Dynamic Card Verification Values (dCVV/dCVV2) and Card Security Codes (CSC). For more information, see Verify card data in the Amazon Web Services Payment Cryptography User Guide. This operation validates the CVV or CSC codes that is printed on a payment credit or debit card during card payment transaction. The input values are typically provided as part of an inbound transaction to an issuer or supporting platform partner. Amazon Web Services Payment Cryptography uses CVV or CSC, PAN (Primary Account Number) and expiration date of the card to check its validity during transaction processing. In this operation, the CVK (Card Verification Key) encryption key for use with card data verification is same as the one in used for GenerateCardValidationData.  For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     GenerateCardValidationData     VerifyAuthRequestCryptogram     VerifyPinData
     @Sendable
     @inlinable
-    public func verifyCardValidationData(_ input: VerifyCardValidationDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyCardValidationDataOutput {
+    public func verifyCardValidationData(_ input: VerifyCardValidationDataInput, logger: Logger = .current) async throws -> VerifyCardValidationDataOutput {
         try await self.client.execute(
             operation: "VerifyCardValidationData", 
             path: "/cardvalidationdata/verify", 
@@ -644,7 +644,7 @@ public struct PaymentCryptographyData: AWSService {
         primaryAccountNumber: String,
         validationData: String,
         verificationAttributes: CardVerificationAttributes,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyCardValidationDataOutput {
         let input = VerifyCardValidationDataInput(
             keyIdentifier: keyIdentifier, 
@@ -658,7 +658,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Verifies a Message Authentication Code (MAC).  You can use this operation to verify MAC for message data authentication such as . In this operation, you must use the same message data, secret encryption key and MAC algorithm that was used to generate MAC. You can use this operation to verify a DUPKT, CMAC, HMAC or EMV MAC by setting generation attributes and algorithm to the associated values.  For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     GenerateMac
     @Sendable
     @inlinable
-    public func verifyMac(_ input: VerifyMacInput, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyMacOutput {
+    public func verifyMac(_ input: VerifyMacInput, logger: Logger = .current) async throws -> VerifyMacOutput {
         try await self.client.execute(
             operation: "VerifyMac", 
             path: "/mac/verify", 
@@ -684,7 +684,7 @@ public struct PaymentCryptographyData: AWSService {
         macLength: Int? = nil,
         messageData: String,
         verificationAttributes: MacAttributes,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyMacOutput {
         let input = VerifyMacInput(
             keyIdentifier: keyIdentifier, 
@@ -699,7 +699,7 @@ public struct PaymentCryptographyData: AWSService {
     /// Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see Verify PIN data in the Amazon Web Services Payment Cryptography User Guide. This operation verifies PIN data for user payment card. A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses PIN Verification Key (PVK) for PIN or PIN Offset generation and then encrypts it using PIN Encryption Key (PEK) to create an EncryptedPinBlock for transmission from Amazon Web Services Payment Cryptography.  For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the Amazon Web Services Payment Cryptography User Guide.   Cross-account use: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.  Related operations:     GeneratePinData     TranslatePinData
     @Sendable
     @inlinable
-    public func verifyPinData(_ input: VerifyPinDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyPinDataOutput {
+    public func verifyPinData(_ input: VerifyPinDataInput, logger: Logger = .current) async throws -> VerifyPinDataOutput {
         try await self.client.execute(
             operation: "VerifyPinData", 
             path: "/pindata/verify", 
@@ -733,7 +733,7 @@ public struct PaymentCryptographyData: AWSService {
         primaryAccountNumber: String? = nil,
         verificationAttributes: PinVerificationAttributes,
         verificationKeyIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyPinDataOutput {
         let input = VerifyPinDataInput(
             dukptAttributes: dukptAttributes, 

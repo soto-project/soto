@@ -119,7 +119,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Approves a step in a plan execution that requires manual approval. When you create a plan, you can include approval steps that require manual intervention before the execution can proceed. This operation allows you to provide that approval. You must specify the plan ARN, execution ID, step name, and approval status. You can also provide an optional comment explaining the approval decision.
     @Sendable
     @inlinable
-    public func approvePlanExecutionStep(_ input: ApprovePlanExecutionStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApprovePlanExecutionStepResponse {
+    public func approvePlanExecutionStep(_ input: ApprovePlanExecutionStepRequest, logger: Logger = .current) async throws -> ApprovePlanExecutionStepResponse {
         try await self.client.execute(
             operation: "ApprovePlanExecutionStep", 
             path: "/", 
@@ -145,7 +145,7 @@ public struct ARCRegionSwitch: AWSService {
         executionId: String,
         planArn: String,
         stepName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApprovePlanExecutionStepResponse {
         let input = ApprovePlanExecutionStepRequest(
             approval: approval, 
@@ -160,7 +160,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Cancels an in-progress plan execution. This operation stops the execution of the plan and prevents any further steps from being processed. You must specify the plan ARN and execution ID. You can also provide an optional comment explaining why the execution was canceled.
     @Sendable
     @inlinable
-    public func cancelPlanExecution(_ input: CancelPlanExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelPlanExecutionResponse {
+    public func cancelPlanExecution(_ input: CancelPlanExecutionRequest, logger: Logger = .current) async throws -> CancelPlanExecutionResponse {
         try await self.client.execute(
             operation: "CancelPlanExecution", 
             path: "/", 
@@ -182,7 +182,7 @@ public struct ARCRegionSwitch: AWSService {
         comment: String? = nil,
         executionId: String,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelPlanExecutionResponse {
         let input = CancelPlanExecutionRequest(
             comment: comment, 
@@ -195,7 +195,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Creates a new Region switch plan. A plan defines the steps required to shift traffic from one Amazon Web Services Region to another. You must specify a name for the plan, the primary Region, and at least one additional Region. You can also provide a description, execution role, recovery time objective, associated alarms, triggers, and workflows that define the steps to execute during a Region switch.
     @Sendable
     @inlinable
-    public func createPlan(_ input: CreatePlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePlanResponse {
+    public func createPlan(_ input: CreatePlanRequest, logger: Logger = .current) async throws -> CreatePlanResponse {
         try await self.client.execute(
             operation: "CreatePlan", 
             path: "/", 
@@ -237,7 +237,7 @@ public struct ARCRegionSwitch: AWSService {
         tags: [String: String]? = nil,
         triggers: [Trigger]? = nil,
         workflows: [Workflow],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePlanResponse {
         let input = CreatePlanRequest(
             associatedAlarms: associatedAlarms, 
@@ -260,7 +260,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Deletes a Region switch plan. You must specify the ARN of the plan to delete. You cannot delete a plan that has an active execution in progress.
     @Sendable
     @inlinable
-    public func deletePlan(_ input: DeletePlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePlanResponse {
+    public func deletePlan(_ input: DeletePlanRequest, logger: Logger = .current) async throws -> DeletePlanResponse {
         try await self.client.execute(
             operation: "DeletePlan", 
             path: "/", 
@@ -278,7 +278,7 @@ public struct ARCRegionSwitch: AWSService {
     @inlinable
     public func deletePlan(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePlanResponse {
         let input = DeletePlanRequest(
             arn: arn
@@ -289,7 +289,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan.
     @Sendable
     @inlinable
-    public func getPlan(_ input: GetPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlanResponse {
+    public func getPlan(_ input: GetPlanRequest, logger: Logger = .current) async throws -> GetPlanResponse {
         try await self.client.execute(
             operation: "GetPlan", 
             path: "/", 
@@ -307,7 +307,7 @@ public struct ARCRegionSwitch: AWSService {
     @inlinable
     public func getPlan(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlanResponse {
         let input = GetPlanRequest(
             arn: arn
@@ -318,7 +318,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Retrieves the evaluation status of a Region switch plan. The evaluation status provides information about the last time the plan was evaluated and any warnings or issues detected.
     @Sendable
     @inlinable
-    public func getPlanEvaluationStatus(_ input: GetPlanEvaluationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlanEvaluationStatusResponse {
+    public func getPlanEvaluationStatus(_ input: GetPlanEvaluationStatusRequest, logger: Logger = .current) async throws -> GetPlanEvaluationStatusResponse {
         try await self.client.execute(
             operation: "GetPlanEvaluationStatus", 
             path: "/", 
@@ -340,7 +340,7 @@ public struct ARCRegionSwitch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlanEvaluationStatusResponse {
         let input = GetPlanEvaluationStatusRequest(
             maxResults: maxResults, 
@@ -353,7 +353,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Retrieves detailed information about a specific plan execution. You must specify the plan ARN and execution ID.
     @Sendable
     @inlinable
-    public func getPlanExecution(_ input: GetPlanExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlanExecutionResponse {
+    public func getPlanExecution(_ input: GetPlanExecutionRequest, logger: Logger = .current) async throws -> GetPlanExecutionResponse {
         try await self.client.execute(
             operation: "GetPlanExecution", 
             path: "/", 
@@ -377,7 +377,7 @@ public struct ARCRegionSwitch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlanExecutionResponse {
         let input = GetPlanExecutionRequest(
             executionId: executionId, 
@@ -391,7 +391,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Retrieves information about a Region switch plan in a specific Amazon Web Services Region. This operation is useful for getting Region-specific information about a plan.
     @Sendable
     @inlinable
-    public func getPlanInRegion(_ input: GetPlanInRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlanInRegionResponse {
+    public func getPlanInRegion(_ input: GetPlanInRegionRequest, logger: Logger = .current) async throws -> GetPlanInRegionResponse {
         try await self.client.execute(
             operation: "GetPlanInRegion", 
             path: "/", 
@@ -409,7 +409,7 @@ public struct ARCRegionSwitch: AWSService {
     @inlinable
     public func getPlanInRegion(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlanInRegionResponse {
         let input = GetPlanInRegionRequest(
             arn: arn
@@ -420,7 +420,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Lists the events that occurred during a plan execution. These events provide a detailed timeline of the execution process.
     @Sendable
     @inlinable
-    public func listPlanExecutionEvents(_ input: ListPlanExecutionEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlanExecutionEventsResponse {
+    public func listPlanExecutionEvents(_ input: ListPlanExecutionEventsRequest, logger: Logger = .current) async throws -> ListPlanExecutionEventsResponse {
         try await self.client.execute(
             operation: "ListPlanExecutionEvents", 
             path: "/", 
@@ -446,7 +446,7 @@ public struct ARCRegionSwitch: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlanExecutionEventsResponse {
         let input = ListPlanExecutionEventsRequest(
             executionId: executionId, 
@@ -461,7 +461,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Lists the executions of a Region switch plan. This operation returns information about both current and historical executions.
     @Sendable
     @inlinable
-    public func listPlanExecutions(_ input: ListPlanExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlanExecutionsResponse {
+    public func listPlanExecutions(_ input: ListPlanExecutionsRequest, logger: Logger = .current) async throws -> ListPlanExecutionsResponse {
         try await self.client.execute(
             operation: "ListPlanExecutions", 
             path: "/", 
@@ -485,7 +485,7 @@ public struct ARCRegionSwitch: AWSService {
         nextToken: String? = nil,
         planArn: String,
         state: ExecutionState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlanExecutionsResponse {
         let input = ListPlanExecutionsRequest(
             maxResults: maxResults, 
@@ -499,7 +499,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Lists all Region switch plans in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listPlans(_ input: ListPlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlansResponse {
+    public func listPlans(_ input: ListPlansRequest, logger: Logger = .current) async throws -> ListPlansResponse {
         try await self.client.execute(
             operation: "ListPlans", 
             path: "/", 
@@ -519,7 +519,7 @@ public struct ARCRegionSwitch: AWSService {
     public func listPlans(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlansResponse {
         let input = ListPlansRequest(
             maxResults: maxResults, 
@@ -531,7 +531,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Lists all Region switch plans in your Amazon Web Services account that are available in the current Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listPlansInRegion(_ input: ListPlansInRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlansInRegionResponse {
+    public func listPlansInRegion(_ input: ListPlansInRegionRequest, logger: Logger = .current) async throws -> ListPlansInRegionResponse {
         try await self.client.execute(
             operation: "ListPlansInRegion", 
             path: "/", 
@@ -551,7 +551,7 @@ public struct ARCRegionSwitch: AWSService {
     public func listPlansInRegion(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlansInRegionResponse {
         let input = ListPlansInRegionRequest(
             maxResults: maxResults, 
@@ -563,7 +563,7 @@ public struct ARCRegionSwitch: AWSService {
     /// List the Amazon Route 53 health checks.
     @Sendable
     @inlinable
-    public func listRoute53HealthChecks(_ input: ListRoute53HealthChecksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoute53HealthChecksResponse {
+    public func listRoute53HealthChecks(_ input: ListRoute53HealthChecksRequest, logger: Logger = .current) async throws -> ListRoute53HealthChecksResponse {
         try await self.client.execute(
             operation: "ListRoute53HealthChecks", 
             path: "/", 
@@ -589,7 +589,7 @@ public struct ARCRegionSwitch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recordName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoute53HealthChecksResponse {
         let input = ListRoute53HealthChecksRequest(
             arn: arn, 
@@ -604,7 +604,7 @@ public struct ARCRegionSwitch: AWSService {
     /// List the Amazon Route 53 health checks in a specific Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listRoute53HealthChecksInRegion(_ input: ListRoute53HealthChecksInRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoute53HealthChecksInRegionResponse {
+    public func listRoute53HealthChecksInRegion(_ input: ListRoute53HealthChecksInRegionRequest, logger: Logger = .current) async throws -> ListRoute53HealthChecksInRegionResponse {
         try await self.client.execute(
             operation: "ListRoute53HealthChecksInRegion", 
             path: "/", 
@@ -630,7 +630,7 @@ public struct ARCRegionSwitch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recordName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoute53HealthChecksInRegionResponse {
         let input = ListRoute53HealthChecksInRegionRequest(
             arn: arn, 
@@ -645,7 +645,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Lists the service quota warnings for the plans that you can access. Region switch creates a warning when the applied quota value in one Region of a plan is lower than the value required for the matching resource in another Region or account in the plan. Returns the warnings for the plans that you own and for plans that are shared with your account through AWS Resource Access Manager (AWS RAM). To return warnings for specific plans, provide a list of plan Amazon Resource Names (ARNs). Region switch ignores any plan ARN that you can't access. If you don't provide any plan ARNs, Region switch returns the warnings for all of your accessible plans.
     @Sendable
     @inlinable
-    public func listServiceQuotaWarnings(_ input: ListServiceQuotaWarningsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceQuotaWarningsResponse {
+    public func listServiceQuotaWarnings(_ input: ListServiceQuotaWarningsRequest, logger: Logger = .current) async throws -> ListServiceQuotaWarningsResponse {
         try await self.client.execute(
             operation: "ListServiceQuotaWarnings", 
             path: "/", 
@@ -667,7 +667,7 @@ public struct ARCRegionSwitch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         planArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceQuotaWarningsResponse {
         let input = ListServiceQuotaWarningsRequest(
             maxResults: maxResults, 
@@ -680,7 +680,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Lists the tags attached to a Region switch resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -698,7 +698,7 @@ public struct ARCRegionSwitch: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -709,7 +709,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Starts the execution of a Region switch plan. You can execute a plan in either graceful or ungraceful mode. Specifing ungraceful mode either changes the behavior of the execution blocks in a workflow or skips specific execution blocks.
     @Sendable
     @inlinable
-    public func startPlanExecution(_ input: StartPlanExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPlanExecutionResponse {
+    public func startPlanExecution(_ input: StartPlanExecutionRequest, logger: Logger = .current) async throws -> StartPlanExecutionResponse {
         try await self.client.execute(
             operation: "StartPlanExecution", 
             path: "/", 
@@ -741,7 +741,7 @@ public struct ARCRegionSwitch: AWSService {
         planArn: String,
         recoveryExecutionId: String? = nil,
         targetRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPlanExecutionResponse {
         let input = StartPlanExecutionRequest(
             action: action, 
@@ -759,7 +759,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Adds or updates tags for a Region switch resource. You can assign metadata to your resources in the form of tags, which are key-value pairs.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -779,7 +779,7 @@ public struct ARCRegionSwitch: AWSService {
     public func tagResource(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             arn: arn, 
@@ -791,7 +791,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Removes tags from a Region switch resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -811,7 +811,7 @@ public struct ARCRegionSwitch: AWSService {
     public func untagResource(
         arn: String,
         resourceTagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -823,7 +823,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Updates an existing Region switch plan. You can modify the plan's description, workflows, execution role, recovery time objective, associated alarms, and triggers.
     @Sendable
     @inlinable
-    public func updatePlan(_ input: UpdatePlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePlanResponse {
+    public func updatePlan(_ input: UpdatePlanRequest, logger: Logger = .current) async throws -> UpdatePlanResponse {
         try await self.client.execute(
             operation: "UpdatePlan", 
             path: "/", 
@@ -857,7 +857,7 @@ public struct ARCRegionSwitch: AWSService {
         serviceQuotaChecksEnabled: Bool? = nil,
         triggers: [Trigger]? = nil,
         workflows: [Workflow],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePlanResponse {
         let input = UpdatePlanRequest(
             arn: arn, 
@@ -876,7 +876,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Updates an in-progress plan execution. This operation allows you to modify certain aspects of the execution, such as adding a comment or changing the action.
     @Sendable
     @inlinable
-    public func updatePlanExecution(_ input: UpdatePlanExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePlanExecutionResponse {
+    public func updatePlanExecution(_ input: UpdatePlanExecutionRequest, logger: Logger = .current) async throws -> UpdatePlanExecutionResponse {
         try await self.client.execute(
             operation: "UpdatePlanExecution", 
             path: "/", 
@@ -900,7 +900,7 @@ public struct ARCRegionSwitch: AWSService {
         comment: String? = nil,
         executionId: String,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePlanExecutionResponse {
         let input = UpdatePlanExecutionRequest(
             action: action, 
@@ -914,7 +914,7 @@ public struct ARCRegionSwitch: AWSService {
     /// Updates a specific step in an in-progress plan execution. This operation allows you to modify the step's comment or action.
     @Sendable
     @inlinable
-    public func updatePlanExecutionStep(_ input: UpdatePlanExecutionStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePlanExecutionStepResponse {
+    public func updatePlanExecutionStep(_ input: UpdatePlanExecutionStepRequest, logger: Logger = .current) async throws -> UpdatePlanExecutionStepResponse {
         try await self.client.execute(
             operation: "UpdatePlanExecutionStep", 
             path: "/", 
@@ -940,7 +940,7 @@ public struct ARCRegionSwitch: AWSService {
         executionId: String,
         planArn: String,
         stepName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePlanExecutionStepResponse {
         let input = UpdatePlanExecutionStepRequest(
             actionToTake: actionToTake, 
@@ -974,7 +974,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func getPlanEvaluationStatusPaginator(
         _ input: GetPlanEvaluationStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPlanEvaluationStatusRequest, GetPlanEvaluationStatusResponse> {
         return .init(
             input: input,
@@ -994,7 +994,7 @@ extension ARCRegionSwitch {
     public func getPlanEvaluationStatusPaginator(
         maxResults: Int? = nil,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPlanEvaluationStatusRequest, GetPlanEvaluationStatusResponse> {
         let input = GetPlanEvaluationStatusRequest(
             maxResults: maxResults, 
@@ -1011,7 +1011,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func getPlanExecutionPaginator(
         _ input: GetPlanExecutionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPlanExecutionRequest, GetPlanExecutionResponse> {
         return .init(
             input: input,
@@ -1033,7 +1033,7 @@ extension ARCRegionSwitch {
         executionId: String,
         maxResults: Int? = nil,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPlanExecutionRequest, GetPlanExecutionResponse> {
         let input = GetPlanExecutionRequest(
             executionId: executionId, 
@@ -1051,7 +1051,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listPlanExecutionEventsPaginator(
         _ input: ListPlanExecutionEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlanExecutionEventsRequest, ListPlanExecutionEventsResponse> {
         return .init(
             input: input,
@@ -1075,7 +1075,7 @@ extension ARCRegionSwitch {
         maxResults: Int? = nil,
         name: String? = nil,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlanExecutionEventsRequest, ListPlanExecutionEventsResponse> {
         let input = ListPlanExecutionEventsRequest(
             executionId: executionId, 
@@ -1094,7 +1094,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listPlanExecutionsPaginator(
         _ input: ListPlanExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlanExecutionsRequest, ListPlanExecutionsResponse> {
         return .init(
             input: input,
@@ -1116,7 +1116,7 @@ extension ARCRegionSwitch {
         maxResults: Int? = nil,
         planArn: String,
         state: ExecutionState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlanExecutionsRequest, ListPlanExecutionsResponse> {
         let input = ListPlanExecutionsRequest(
             maxResults: maxResults, 
@@ -1134,7 +1134,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listPlansPaginator(
         _ input: ListPlansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlansRequest, ListPlansResponse> {
         return .init(
             input: input,
@@ -1152,7 +1152,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listPlansPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlansRequest, ListPlansResponse> {
         let input = ListPlansRequest(
             maxResults: maxResults
@@ -1168,7 +1168,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listPlansInRegionPaginator(
         _ input: ListPlansInRegionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlansInRegionRequest, ListPlansInRegionResponse> {
         return .init(
             input: input,
@@ -1186,7 +1186,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listPlansInRegionPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlansInRegionRequest, ListPlansInRegionResponse> {
         let input = ListPlansInRegionRequest(
             maxResults: maxResults
@@ -1202,7 +1202,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listRoute53HealthChecksPaginator(
         _ input: ListRoute53HealthChecksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoute53HealthChecksRequest, ListRoute53HealthChecksResponse> {
         return .init(
             input: input,
@@ -1226,7 +1226,7 @@ extension ARCRegionSwitch {
         hostedZoneId: String? = nil,
         maxResults: Int? = nil,
         recordName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoute53HealthChecksRequest, ListRoute53HealthChecksResponse> {
         let input = ListRoute53HealthChecksRequest(
             arn: arn, 
@@ -1245,7 +1245,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listRoute53HealthChecksInRegionPaginator(
         _ input: ListRoute53HealthChecksInRegionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoute53HealthChecksInRegionRequest, ListRoute53HealthChecksInRegionResponse> {
         return .init(
             input: input,
@@ -1269,7 +1269,7 @@ extension ARCRegionSwitch {
         hostedZoneId: String? = nil,
         maxResults: Int? = nil,
         recordName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoute53HealthChecksInRegionRequest, ListRoute53HealthChecksInRegionResponse> {
         let input = ListRoute53HealthChecksInRegionRequest(
             arn: arn, 
@@ -1288,7 +1288,7 @@ extension ARCRegionSwitch {
     @inlinable
     public func listServiceQuotaWarningsPaginator(
         _ input: ListServiceQuotaWarningsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceQuotaWarningsRequest, ListServiceQuotaWarningsResponse> {
         return .init(
             input: input,
@@ -1308,7 +1308,7 @@ extension ARCRegionSwitch {
     public func listServiceQuotaWarningsPaginator(
         maxResults: Int? = nil,
         planArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceQuotaWarningsRequest, ListServiceQuotaWarningsResponse> {
         let input = ListServiceQuotaWarningsRequest(
             maxResults: maxResults, 
@@ -1436,7 +1436,7 @@ extension ARCRegionSwitch {
     public func waitUntilPlanEvaluationStatusPassed(
         _ input: GetPlanEvaluationStatusRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPlanEvaluationStatusRequest, _>(
             acceptors: [
@@ -1461,7 +1461,7 @@ extension ARCRegionSwitch {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPlanEvaluationStatusRequest(
             maxResults: maxResults, 
@@ -1480,7 +1480,7 @@ extension ARCRegionSwitch {
     public func waitUntilPlanExecutionCompleted(
         _ input: GetPlanExecutionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPlanExecutionRequest, _>(
             acceptors: [
@@ -1509,7 +1509,7 @@ extension ARCRegionSwitch {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         planArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPlanExecutionRequest(
             executionId: executionId, 

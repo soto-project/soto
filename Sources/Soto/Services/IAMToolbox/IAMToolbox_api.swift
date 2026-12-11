@@ -119,7 +119,7 @@ public struct IAMToolbox: AWSService {
     /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
     @Sendable
     @inlinable
-    public func getRequestAuthorizationDetails(_ input: GetRequestAuthorizationDetailsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRequestAuthorizationDetailsOutput {
+    public func getRequestAuthorizationDetails(_ input: GetRequestAuthorizationDetailsInput, logger: Logger = .current) async throws -> GetRequestAuthorizationDetailsOutput {
         try await self.client.execute(
             operation: "GetRequestAuthorizationDetails", 
             path: "/authorization-details/{authorizationId}", 
@@ -139,7 +139,7 @@ public struct IAMToolbox: AWSService {
     public func getRequestAuthorizationDetails(
         authorizationId: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRequestAuthorizationDetailsOutput {
         let input = GetRequestAuthorizationDetailsInput(
             authorizationId: authorizationId, 
@@ -170,7 +170,7 @@ extension IAMToolbox {
     @inlinable
     public func getRequestAuthorizationDetailsPaginator(
         _ input: GetRequestAuthorizationDetailsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetRequestAuthorizationDetailsInput, GetRequestAuthorizationDetailsOutput> {
         return .init(
             input: input,
@@ -188,7 +188,7 @@ extension IAMToolbox {
     @inlinable
     public func getRequestAuthorizationDetailsPaginator(
         authorizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetRequestAuthorizationDetailsInput, GetRequestAuthorizationDetailsOutput> {
         let input = GetRequestAuthorizationDetailsInput(
             authorizationId: authorizationId

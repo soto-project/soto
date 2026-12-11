@@ -118,7 +118,7 @@ public struct SupportApp: AWSService {
     /// Creates a Slack channel configuration for your Amazon Web Services account.    You can add up to 5 Slack workspaces for your account.   You can add up to 20 Slack channels for your account.    A Slack channel can have up to 100 Amazon Web Services accounts. This means that only 100 accounts can add the same Slack channel to the Amazon Web Services Support App. We recommend that you only add the accounts that you need to manage support cases for your organization. This can reduce the notifications about case updates that you receive in the Slack channel.  We recommend that you choose a private Slack channel so that only members in that channel have read and write access to your support cases. Anyone in your Slack channel can create, update, or resolve support cases for your account. Users require an invitation to join private channels.
     @Sendable
     @inlinable
-    public func createSlackChannelConfiguration(_ input: CreateSlackChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSlackChannelConfigurationResult {
+    public func createSlackChannelConfiguration(_ input: CreateSlackChannelConfigurationRequest, logger: Logger = .current) async throws -> CreateSlackChannelConfigurationResult {
         try await self.client.execute(
             operation: "CreateSlackChannelConfiguration", 
             path: "/control/create-slack-channel-configuration", 
@@ -150,7 +150,7 @@ public struct SupportApp: AWSService {
         notifyOnCreateOrReopenCase: Bool? = nil,
         notifyOnResolveCase: Bool? = nil,
         teamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSlackChannelConfigurationResult {
         let input = CreateSlackChannelConfigurationRequest(
             channelId: channelId, 
@@ -168,7 +168,7 @@ public struct SupportApp: AWSService {
     /// Deletes an alias for an Amazon Web Services account ID. The alias appears in the Amazon Web Services Support App page of the Amazon Web Services Support Center. The alias also appears in Slack messages from the Amazon Web Services Support App.
     @Sendable
     @inlinable
-    public func deleteAccountAlias(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountAliasResult {
+    public func deleteAccountAlias(logger: Logger = .current) async throws -> DeleteAccountAliasResult {
         try await self.client.execute(
             operation: "DeleteAccountAlias", 
             path: "/control/delete-account-alias", 
@@ -181,7 +181,7 @@ public struct SupportApp: AWSService {
     /// Deletes a Slack channel configuration from your Amazon Web Services account. This operation doesn't delete your Slack channel.
     @Sendable
     @inlinable
-    public func deleteSlackChannelConfiguration(_ input: DeleteSlackChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSlackChannelConfigurationResult {
+    public func deleteSlackChannelConfiguration(_ input: DeleteSlackChannelConfigurationRequest, logger: Logger = .current) async throws -> DeleteSlackChannelConfigurationResult {
         try await self.client.execute(
             operation: "DeleteSlackChannelConfiguration", 
             path: "/control/delete-slack-channel-configuration", 
@@ -201,7 +201,7 @@ public struct SupportApp: AWSService {
     public func deleteSlackChannelConfiguration(
         channelId: String,
         teamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSlackChannelConfigurationResult {
         let input = DeleteSlackChannelConfigurationRequest(
             channelId: channelId, 
@@ -213,7 +213,7 @@ public struct SupportApp: AWSService {
     /// Deletes a Slack workspace configuration from your Amazon Web Services account. This operation doesn't delete your Slack workspace.
     @Sendable
     @inlinable
-    public func deleteSlackWorkspaceConfiguration(_ input: DeleteSlackWorkspaceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSlackWorkspaceConfigurationResult {
+    public func deleteSlackWorkspaceConfiguration(_ input: DeleteSlackWorkspaceConfigurationRequest, logger: Logger = .current) async throws -> DeleteSlackWorkspaceConfigurationResult {
         try await self.client.execute(
             operation: "DeleteSlackWorkspaceConfiguration", 
             path: "/control/delete-slack-workspace-configuration", 
@@ -231,7 +231,7 @@ public struct SupportApp: AWSService {
     @inlinable
     public func deleteSlackWorkspaceConfiguration(
         teamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSlackWorkspaceConfigurationResult {
         let input = DeleteSlackWorkspaceConfigurationRequest(
             teamId: teamId
@@ -242,7 +242,7 @@ public struct SupportApp: AWSService {
     /// Retrieves the alias from an Amazon Web Services account ID. The alias appears in the Amazon Web Services Support App page of the Amazon Web Services Support Center. The alias also appears in Slack messages from the Amazon Web Services Support App.
     @Sendable
     @inlinable
-    public func getAccountAlias(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountAliasResult {
+    public func getAccountAlias(logger: Logger = .current) async throws -> GetAccountAliasResult {
         try await self.client.execute(
             operation: "GetAccountAlias", 
             path: "/control/get-account-alias", 
@@ -255,7 +255,7 @@ public struct SupportApp: AWSService {
     /// Lists the Slack channel configurations for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listSlackChannelConfigurations(_ input: ListSlackChannelConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSlackChannelConfigurationsResult {
+    public func listSlackChannelConfigurations(_ input: ListSlackChannelConfigurationsRequest, logger: Logger = .current) async throws -> ListSlackChannelConfigurationsResult {
         try await self.client.execute(
             operation: "ListSlackChannelConfigurations", 
             path: "/control/list-slack-channel-configurations", 
@@ -273,7 +273,7 @@ public struct SupportApp: AWSService {
     @inlinable
     public func listSlackChannelConfigurations(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSlackChannelConfigurationsResult {
         let input = ListSlackChannelConfigurationsRequest(
             nextToken: nextToken
@@ -284,7 +284,7 @@ public struct SupportApp: AWSService {
     /// Lists the Slack workspace configurations for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listSlackWorkspaceConfigurations(_ input: ListSlackWorkspaceConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSlackWorkspaceConfigurationsResult {
+    public func listSlackWorkspaceConfigurations(_ input: ListSlackWorkspaceConfigurationsRequest, logger: Logger = .current) async throws -> ListSlackWorkspaceConfigurationsResult {
         try await self.client.execute(
             operation: "ListSlackWorkspaceConfigurations", 
             path: "/control/list-slack-workspace-configurations", 
@@ -302,7 +302,7 @@ public struct SupportApp: AWSService {
     @inlinable
     public func listSlackWorkspaceConfigurations(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSlackWorkspaceConfigurationsResult {
         let input = ListSlackWorkspaceConfigurationsRequest(
             nextToken: nextToken
@@ -313,7 +313,7 @@ public struct SupportApp: AWSService {
     /// Creates or updates an individual alias for each Amazon Web Services account ID. The alias appears in the Amazon Web Services Support App page of the Amazon Web Services Support Center. The alias also appears in Slack messages from the Amazon Web Services Support App.
     @Sendable
     @inlinable
-    public func putAccountAlias(_ input: PutAccountAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountAliasResult {
+    public func putAccountAlias(_ input: PutAccountAliasRequest, logger: Logger = .current) async throws -> PutAccountAliasResult {
         try await self.client.execute(
             operation: "PutAccountAlias", 
             path: "/control/put-account-alias", 
@@ -331,7 +331,7 @@ public struct SupportApp: AWSService {
     @inlinable
     public func putAccountAlias(
         accountAlias: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountAliasResult {
         let input = PutAccountAliasRequest(
             accountAlias: accountAlias
@@ -342,7 +342,7 @@ public struct SupportApp: AWSService {
     /// Registers a Slack workspace for your Amazon Web Services account. To call this API, your account must be part of an organization in Organizations. If you're the management account and you want to register Slack workspaces for your organization, you must complete the following tasks:   Sign in to the Amazon Web Services Support Center and authorize the Slack workspaces where you want your organization to have access to. See Authorize a Slack workspace in the Amazon Web Services Support User Guide.   Call the RegisterSlackWorkspaceForOrganization API to authorize each Slack workspace for the organization.   After the management account authorizes the Slack workspace, member accounts can call this API to authorize the same Slack workspace for their individual accounts. Member accounts don't need to authorize the Slack workspace manually through the Amazon Web Services Support Center. To use the Amazon Web Services Support App, each account must then complete the following tasks:   Create an Identity and Access Management (IAM) role with the required permission. For more information, see Managing access to the Amazon Web Services Support App.   Configure a Slack channel to use the Amazon Web Services Support App for support cases for that account. For more information, see Configuring a Slack channel.
     @Sendable
     @inlinable
-    public func registerSlackWorkspaceForOrganization(_ input: RegisterSlackWorkspaceForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterSlackWorkspaceForOrganizationResult {
+    public func registerSlackWorkspaceForOrganization(_ input: RegisterSlackWorkspaceForOrganizationRequest, logger: Logger = .current) async throws -> RegisterSlackWorkspaceForOrganizationResult {
         try await self.client.execute(
             operation: "RegisterSlackWorkspaceForOrganization", 
             path: "/control/register-slack-workspace-for-organization", 
@@ -360,7 +360,7 @@ public struct SupportApp: AWSService {
     @inlinable
     public func registerSlackWorkspaceForOrganization(
         teamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterSlackWorkspaceForOrganizationResult {
         let input = RegisterSlackWorkspaceForOrganizationRequest(
             teamId: teamId
@@ -371,7 +371,7 @@ public struct SupportApp: AWSService {
     /// Updates the configuration for a Slack channel, such as case update notifications.
     @Sendable
     @inlinable
-    public func updateSlackChannelConfiguration(_ input: UpdateSlackChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSlackChannelConfigurationResult {
+    public func updateSlackChannelConfiguration(_ input: UpdateSlackChannelConfigurationRequest, logger: Logger = .current) async throws -> UpdateSlackChannelConfigurationResult {
         try await self.client.execute(
             operation: "UpdateSlackChannelConfiguration", 
             path: "/control/update-slack-channel-configuration", 
@@ -403,7 +403,7 @@ public struct SupportApp: AWSService {
         notifyOnCreateOrReopenCase: Bool? = nil,
         notifyOnResolveCase: Bool? = nil,
         teamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSlackChannelConfigurationResult {
         let input = UpdateSlackChannelConfigurationRequest(
             channelId: channelId, 
@@ -440,7 +440,7 @@ extension SupportApp {
     @inlinable
     public func listSlackChannelConfigurationsPaginator(
         _ input: ListSlackChannelConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSlackChannelConfigurationsRequest, ListSlackChannelConfigurationsResult> {
         return .init(
             input: input,
@@ -456,7 +456,7 @@ extension SupportApp {
     ///   - logger: Logger used for logging
     @inlinable
     public func listSlackChannelConfigurationsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSlackChannelConfigurationsRequest, ListSlackChannelConfigurationsResult> {
         let input = ListSlackChannelConfigurationsRequest(
         )
@@ -471,7 +471,7 @@ extension SupportApp {
     @inlinable
     public func listSlackWorkspaceConfigurationsPaginator(
         _ input: ListSlackWorkspaceConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSlackWorkspaceConfigurationsRequest, ListSlackWorkspaceConfigurationsResult> {
         return .init(
             input: input,
@@ -487,7 +487,7 @@ extension SupportApp {
     ///   - logger: Logger used for logging
     @inlinable
     public func listSlackWorkspaceConfigurationsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSlackWorkspaceConfigurationsRequest, ListSlackWorkspaceConfigurationsResult> {
         let input = ListSlackWorkspaceConfigurationsRequest(
         )

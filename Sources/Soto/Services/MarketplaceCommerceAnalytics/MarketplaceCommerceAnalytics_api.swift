@@ -119,7 +119,7 @@ public struct MarketplaceCommerceAnalytics: AWSService {
     /// Given a data set type and data set publication date, asynchronously publishes the requested data set to the specified S3 bucket and notifies the specified SNS topic once the data is available. Returns a unique request identifier that can be used to correlate requests with notifications from the SNS topic. Data sets will be published in comma-separated values (CSV) format with the file name {data_set_type}_YYYY-MM-DD.csv. If a file with the same name already exists (e.g. if the same data set is requested twice), the original file will be overwritten by the new file. Requires a Role with an attached permissions policy providing Allow permissions for the following actions: s3:PutObject, s3:GetBucketLocation, sns:GetTopicAttributes, sns:Publish, iam:GetRolePolicy.
     @Sendable
     @inlinable
-    public func generateDataSet(_ input: GenerateDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateDataSetResult {
+    public func generateDataSet(_ input: GenerateDataSetRequest, logger: Logger = .current) async throws -> GenerateDataSetResult {
         try await self.client.execute(
             operation: "GenerateDataSet", 
             path: "/", 
@@ -149,7 +149,7 @@ public struct MarketplaceCommerceAnalytics: AWSService {
         destinationS3Prefix: String? = nil,
         roleNameArn: String,
         snsTopicArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateDataSetResult {
         let input = GenerateDataSetRequest(
             customerDefinedValues: customerDefinedValues, 
@@ -167,7 +167,7 @@ public struct MarketplaceCommerceAnalytics: AWSService {
     @available(*, deprecated, message: "This target has been deprecated. As of December 2022 Product Support Connection is no longer supported.")
     @Sendable
     @inlinable
-    public func startSupportDataExport(_ input: StartSupportDataExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSupportDataExportResult {
+    public func startSupportDataExport(_ input: StartSupportDataExportRequest, logger: Logger = .current) async throws -> StartSupportDataExportResult {
         try await self.client.execute(
             operation: "StartSupportDataExport", 
             path: "/", 
@@ -198,7 +198,7 @@ public struct MarketplaceCommerceAnalytics: AWSService {
         fromDate: Date,
         roleNameArn: String,
         snsTopicArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSupportDataExportResult {
         let input = StartSupportDataExportRequest(
             customerDefinedValues: customerDefinedValues, 

@@ -127,7 +127,7 @@ public struct AuditManager: AWSService {
     ///  Associates an evidence folder to an assessment report in an Audit Manager assessment.
     @Sendable
     @inlinable
-    public func associateAssessmentReportEvidenceFolder(_ input: AssociateAssessmentReportEvidenceFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAssessmentReportEvidenceFolderResponse {
+    public func associateAssessmentReportEvidenceFolder(_ input: AssociateAssessmentReportEvidenceFolderRequest, logger: Logger = .current) async throws -> AssociateAssessmentReportEvidenceFolderResponse {
         try await self.client.execute(
             operation: "AssociateAssessmentReportEvidenceFolder", 
             path: "/assessments/{assessmentId}/associateToAssessmentReport", 
@@ -147,7 +147,7 @@ public struct AuditManager: AWSService {
     public func associateAssessmentReportEvidenceFolder(
         assessmentId: String,
         evidenceFolderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAssessmentReportEvidenceFolderResponse {
         let input = AssociateAssessmentReportEvidenceFolderRequest(
             assessmentId: assessmentId, 
@@ -159,7 +159,7 @@ public struct AuditManager: AWSService {
     ///  Associates a list of evidence to an assessment report in an Audit Manager assessment.
     @Sendable
     @inlinable
-    public func batchAssociateAssessmentReportEvidence(_ input: BatchAssociateAssessmentReportEvidenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateAssessmentReportEvidenceResponse {
+    public func batchAssociateAssessmentReportEvidence(_ input: BatchAssociateAssessmentReportEvidenceRequest, logger: Logger = .current) async throws -> BatchAssociateAssessmentReportEvidenceResponse {
         try await self.client.execute(
             operation: "BatchAssociateAssessmentReportEvidence", 
             path: "/assessments/{assessmentId}/batchAssociateToAssessmentReport", 
@@ -181,7 +181,7 @@ public struct AuditManager: AWSService {
         assessmentId: String,
         evidenceFolderId: String,
         evidenceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateAssessmentReportEvidenceResponse {
         let input = BatchAssociateAssessmentReportEvidenceRequest(
             assessmentId: assessmentId, 
@@ -194,7 +194,7 @@ public struct AuditManager: AWSService {
     ///  Creates a batch of delegations for an assessment in Audit Manager.
     @Sendable
     @inlinable
-    public func batchCreateDelegationByAssessment(_ input: BatchCreateDelegationByAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateDelegationByAssessmentResponse {
+    public func batchCreateDelegationByAssessment(_ input: BatchCreateDelegationByAssessmentRequest, logger: Logger = .current) async throws -> BatchCreateDelegationByAssessmentResponse {
         try await self.client.execute(
             operation: "BatchCreateDelegationByAssessment", 
             path: "/assessments/{assessmentId}/delegations", 
@@ -214,7 +214,7 @@ public struct AuditManager: AWSService {
     public func batchCreateDelegationByAssessment(
         assessmentId: String,
         createDelegationRequests: [CreateDelegationRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateDelegationByAssessmentResponse {
         let input = BatchCreateDelegationByAssessmentRequest(
             assessmentId: assessmentId, 
@@ -226,7 +226,7 @@ public struct AuditManager: AWSService {
     ///  Deletes a batch of delegations for an assessment in Audit Manager.
     @Sendable
     @inlinable
-    public func batchDeleteDelegationByAssessment(_ input: BatchDeleteDelegationByAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteDelegationByAssessmentResponse {
+    public func batchDeleteDelegationByAssessment(_ input: BatchDeleteDelegationByAssessmentRequest, logger: Logger = .current) async throws -> BatchDeleteDelegationByAssessmentResponse {
         try await self.client.execute(
             operation: "BatchDeleteDelegationByAssessment", 
             path: "/assessments/{assessmentId}/delegations", 
@@ -246,7 +246,7 @@ public struct AuditManager: AWSService {
     public func batchDeleteDelegationByAssessment(
         assessmentId: String,
         delegationIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteDelegationByAssessmentResponse {
         let input = BatchDeleteDelegationByAssessmentRequest(
             assessmentId: assessmentId, 
@@ -258,7 +258,7 @@ public struct AuditManager: AWSService {
     ///  Disassociates a list of evidence from an assessment report in Audit Manager.
     @Sendable
     @inlinable
-    public func batchDisassociateAssessmentReportEvidence(_ input: BatchDisassociateAssessmentReportEvidenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateAssessmentReportEvidenceResponse {
+    public func batchDisassociateAssessmentReportEvidence(_ input: BatchDisassociateAssessmentReportEvidenceRequest, logger: Logger = .current) async throws -> BatchDisassociateAssessmentReportEvidenceResponse {
         try await self.client.execute(
             operation: "BatchDisassociateAssessmentReportEvidence", 
             path: "/assessments/{assessmentId}/batchDisassociateFromAssessmentReport", 
@@ -280,7 +280,7 @@ public struct AuditManager: AWSService {
         assessmentId: String,
         evidenceFolderId: String,
         evidenceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateAssessmentReportEvidenceResponse {
         let input = BatchDisassociateAssessmentReportEvidenceRequest(
             assessmentId: assessmentId, 
@@ -293,7 +293,7 @@ public struct AuditManager: AWSService {
     /// Adds one or more pieces of evidence to a control in an Audit Manager assessment.  You can import manual evidence from any S3 bucket by specifying the S3 URI of the object. You can also upload a file from your browser, or enter plain text in response to a risk assessment question.  The following restrictions apply to this action:    manualEvidence can be only one of the following: evidenceFileName, s3ResourcePath, or textResponse    Maximum size of an individual evidence file: 100 MB   Number of daily manual evidence uploads per control: 100   Supported file formats: See Supported file types for manual evidence in the Audit Manager User Guide    For more information about Audit Manager service restrictions, see Quotas and restrictions for Audit Manager.
     @Sendable
     @inlinable
-    public func batchImportEvidenceToAssessmentControl(_ input: BatchImportEvidenceToAssessmentControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchImportEvidenceToAssessmentControlResponse {
+    public func batchImportEvidenceToAssessmentControl(_ input: BatchImportEvidenceToAssessmentControlRequest, logger: Logger = .current) async throws -> BatchImportEvidenceToAssessmentControlResponse {
         try await self.client.execute(
             operation: "BatchImportEvidenceToAssessmentControl", 
             path: "/assessments/{assessmentId}/controlSets/{controlSetId}/controls/{controlId}/evidence", 
@@ -317,7 +317,7 @@ public struct AuditManager: AWSService {
         controlId: String,
         controlSetId: String,
         manualEvidence: [ManualEvidence],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchImportEvidenceToAssessmentControlResponse {
         let input = BatchImportEvidenceToAssessmentControlRequest(
             assessmentId: assessmentId, 
@@ -331,7 +331,7 @@ public struct AuditManager: AWSService {
     ///  Creates an assessment in Audit Manager.
     @Sendable
     @inlinable
-    public func createAssessment(_ input: CreateAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssessmentResponse {
+    public func createAssessment(_ input: CreateAssessmentRequest, logger: Logger = .current) async throws -> CreateAssessmentResponse {
         try await self.client.execute(
             operation: "CreateAssessment", 
             path: "/assessments", 
@@ -361,7 +361,7 @@ public struct AuditManager: AWSService {
         roles: [Role],
         scope: Scope,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssessmentResponse {
         let input = CreateAssessmentRequest(
             assessmentReportsDestination: assessmentReportsDestination, 
@@ -378,7 +378,7 @@ public struct AuditManager: AWSService {
     ///  Creates a custom framework in Audit Manager.
     @Sendable
     @inlinable
-    public func createAssessmentFramework(_ input: CreateAssessmentFrameworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssessmentFrameworkResponse {
+    public func createAssessmentFramework(_ input: CreateAssessmentFrameworkRequest, logger: Logger = .current) async throws -> CreateAssessmentFrameworkResponse {
         try await self.client.execute(
             operation: "CreateAssessmentFramework", 
             path: "/assessmentFrameworks", 
@@ -404,7 +404,7 @@ public struct AuditManager: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssessmentFrameworkResponse {
         let input = CreateAssessmentFrameworkRequest(
             complianceType: complianceType, 
@@ -419,7 +419,7 @@ public struct AuditManager: AWSService {
     ///  Creates an assessment report for the specified assessment.
     @Sendable
     @inlinable
-    public func createAssessmentReport(_ input: CreateAssessmentReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssessmentReportResponse {
+    public func createAssessmentReport(_ input: CreateAssessmentReportRequest, logger: Logger = .current) async throws -> CreateAssessmentReportResponse {
         try await self.client.execute(
             operation: "CreateAssessmentReport", 
             path: "/assessments/{assessmentId}/reports", 
@@ -443,7 +443,7 @@ public struct AuditManager: AWSService {
         description: String? = nil,
         name: String,
         queryStatement: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssessmentReportResponse {
         let input = CreateAssessmentReportRequest(
             assessmentId: assessmentId, 
@@ -457,7 +457,7 @@ public struct AuditManager: AWSService {
     ///  Creates a new custom control in Audit Manager.
     @Sendable
     @inlinable
-    public func createControl(_ input: CreateControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateControlResponse {
+    public func createControl(_ input: CreateControlRequest, logger: Logger = .current) async throws -> CreateControlResponse {
         try await self.client.execute(
             operation: "CreateControl", 
             path: "/controls", 
@@ -487,7 +487,7 @@ public struct AuditManager: AWSService {
         name: String,
         tags: [String: String]? = nil,
         testingInformation: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateControlResponse {
         let input = CreateControlRequest(
             actionPlanInstructions: actionPlanInstructions, 
@@ -504,7 +504,7 @@ public struct AuditManager: AWSService {
     ///  Deletes an assessment in Audit Manager.
     @Sendable
     @inlinable
-    public func deleteAssessment(_ input: DeleteAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssessmentResponse {
+    public func deleteAssessment(_ input: DeleteAssessmentRequest, logger: Logger = .current) async throws -> DeleteAssessmentResponse {
         try await self.client.execute(
             operation: "DeleteAssessment", 
             path: "/assessments/{assessmentId}", 
@@ -522,7 +522,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func deleteAssessment(
         assessmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssessmentResponse {
         let input = DeleteAssessmentRequest(
             assessmentId: assessmentId
@@ -533,7 +533,7 @@ public struct AuditManager: AWSService {
     ///  Deletes a custom framework in Audit Manager.
     @Sendable
     @inlinable
-    public func deleteAssessmentFramework(_ input: DeleteAssessmentFrameworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssessmentFrameworkResponse {
+    public func deleteAssessmentFramework(_ input: DeleteAssessmentFrameworkRequest, logger: Logger = .current) async throws -> DeleteAssessmentFrameworkResponse {
         try await self.client.execute(
             operation: "DeleteAssessmentFramework", 
             path: "/assessmentFrameworks/{frameworkId}", 
@@ -551,7 +551,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func deleteAssessmentFramework(
         frameworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssessmentFrameworkResponse {
         let input = DeleteAssessmentFrameworkRequest(
             frameworkId: frameworkId
@@ -562,7 +562,7 @@ public struct AuditManager: AWSService {
     ///  Deletes a share request for a custom framework in Audit Manager.
     @Sendable
     @inlinable
-    public func deleteAssessmentFrameworkShare(_ input: DeleteAssessmentFrameworkShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssessmentFrameworkShareResponse {
+    public func deleteAssessmentFrameworkShare(_ input: DeleteAssessmentFrameworkShareRequest, logger: Logger = .current) async throws -> DeleteAssessmentFrameworkShareResponse {
         try await self.client.execute(
             operation: "DeleteAssessmentFrameworkShare", 
             path: "/assessmentFrameworkShareRequests/{requestId}", 
@@ -582,7 +582,7 @@ public struct AuditManager: AWSService {
     public func deleteAssessmentFrameworkShare(
         requestId: String,
         requestType: ShareRequestType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssessmentFrameworkShareResponse {
         let input = DeleteAssessmentFrameworkShareRequest(
             requestId: requestId, 
@@ -594,7 +594,7 @@ public struct AuditManager: AWSService {
     /// Deletes an assessment report in Audit Manager.  When you run the DeleteAssessmentReport operation, Audit Manager attempts to delete the following data:   The specified assessment report that’s stored in your S3 bucket   The associated metadata that’s stored in Audit Manager   If Audit Manager can’t access the assessment report in your S3 bucket, the report isn’t deleted. In this event, the DeleteAssessmentReport operation doesn’t fail. Instead, it proceeds to delete the associated metadata only. You must then delete the assessment report from the S3 bucket yourself.  This scenario happens when Audit Manager receives a 403 (Forbidden) or 404 (Not Found) error from Amazon S3. To avoid this, make sure that your S3 bucket is available, and that you configured the correct permissions for Audit Manager to delete resources in your S3 bucket. For an example permissions policy that you can use, see Assessment report destination permissions in the Audit Manager User Guide. For information about the issues that could cause a 403 (Forbidden) or 404 (Not Found) error from Amazon S3, see List of Error Codes in the Amazon Simple Storage Service API Reference.
     @Sendable
     @inlinable
-    public func deleteAssessmentReport(_ input: DeleteAssessmentReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssessmentReportResponse {
+    public func deleteAssessmentReport(_ input: DeleteAssessmentReportRequest, logger: Logger = .current) async throws -> DeleteAssessmentReportResponse {
         try await self.client.execute(
             operation: "DeleteAssessmentReport", 
             path: "/assessments/{assessmentId}/reports/{assessmentReportId}", 
@@ -614,7 +614,7 @@ public struct AuditManager: AWSService {
     public func deleteAssessmentReport(
         assessmentId: String,
         assessmentReportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssessmentReportResponse {
         let input = DeleteAssessmentReportRequest(
             assessmentId: assessmentId, 
@@ -626,7 +626,7 @@ public struct AuditManager: AWSService {
     ///  Deletes a custom control in Audit Manager.   When you invoke this operation, the custom control is deleted from any frameworks or assessments that it’s currently part of. As a result, Audit Manager will stop collecting evidence for that custom control in all of your assessments. This includes assessments that you previously created before you deleted the custom control.
     @Sendable
     @inlinable
-    public func deleteControl(_ input: DeleteControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteControlResponse {
+    public func deleteControl(_ input: DeleteControlRequest, logger: Logger = .current) async throws -> DeleteControlResponse {
         try await self.client.execute(
             operation: "DeleteControl", 
             path: "/controls/{controlId}", 
@@ -644,7 +644,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func deleteControl(
         controlId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteControlResponse {
         let input = DeleteControlRequest(
             controlId: controlId
@@ -655,7 +655,7 @@ public struct AuditManager: AWSService {
     ///  Deregisters an account in Audit Manager.   Before you deregister, you can use the UpdateSettings API operation to set your preferred data retention policy. By default, Audit Manager retains your data. If you want to delete your data, you can use the DeregistrationPolicy attribute to request the deletion of your data.  For more information about data retention, see Data Protection in the Audit Manager User Guide.
     @Sendable
     @inlinable
-    public func deregisterAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterAccountResponse {
+    public func deregisterAccount(logger: Logger = .current) async throws -> DeregisterAccountResponse {
         try await self.client.execute(
             operation: "DeregisterAccount", 
             path: "/account/deregisterAccount", 
@@ -668,7 +668,7 @@ public struct AuditManager: AWSService {
     /// Removes the specified Amazon Web Services account as a delegated administrator for Audit Manager.  When you remove a delegated administrator from your Audit Manager settings, you continue to have access to the evidence that you previously collected under that account. This is also the case when you deregister a delegated administrator from Organizations. However, Audit Manager stops collecting and attaching evidence to that delegated administrator account moving forward.  Keep in mind the following cleanup task if you use evidence finder: Before you use your management account to remove a delegated administrator, make sure that the current delegated administrator account signs in to Audit Manager and disables evidence finder first. Disabling evidence finder automatically deletes the event data store that was created in their account when they enabled evidence finder. If this task isn’t completed, the event data store remains in their account. In this case, we recommend that the original delegated administrator goes to CloudTrail Lake and manually deletes the event data store. This cleanup task is necessary to ensure that you don't end up with multiple event data stores. Audit Manager ignores an unused event data store after you remove or change a delegated administrator account. However, the unused event data store continues to incur storage costs from CloudTrail Lake if you don't delete it.  When you deregister a delegated administrator account for Audit Manager, the data for that account isn’t deleted. If you want to delete resource data for a delegated administrator account, you must perform that task separately before you deregister the account. Either, you can do this in the Audit Manager console. Or, you can use one of the delete API operations that are provided by Audit Manager.  To delete your Audit Manager resource data, see the following instructions:     DeleteAssessment (see also: Deleting an assessment in the Audit Manager User Guide)    DeleteAssessmentFramework (see also: Deleting a custom framework in the Audit Manager User Guide)    DeleteAssessmentFrameworkShare (see also: Deleting a share request in the Audit Manager User Guide)    DeleteAssessmentReport (see also: Deleting an assessment report in the Audit Manager User Guide)    DeleteControl (see also: Deleting a custom control in the Audit Manager User Guide)   At this time, Audit Manager doesn't provide an option to delete evidence for a specific delegated administrator. Instead, when your management account deregisters Audit Manager, we perform a cleanup for the current delegated administrator account at the time of deregistration.
     @Sendable
     @inlinable
-    public func deregisterOrganizationAdminAccount(_ input: DeregisterOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterOrganizationAdminAccountResponse {
+    public func deregisterOrganizationAdminAccount(_ input: DeregisterOrganizationAdminAccountRequest, logger: Logger = .current) async throws -> DeregisterOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "DeregisterOrganizationAdminAccount", 
             path: "/account/deregisterOrganizationAdminAccount", 
@@ -686,7 +686,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func deregisterOrganizationAdminAccount(
         adminAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterOrganizationAdminAccountResponse {
         let input = DeregisterOrganizationAdminAccountRequest(
             adminAccountId: adminAccountId
@@ -697,7 +697,7 @@ public struct AuditManager: AWSService {
     ///  Disassociates an evidence folder from the specified assessment report in Audit Manager.
     @Sendable
     @inlinable
-    public func disassociateAssessmentReportEvidenceFolder(_ input: DisassociateAssessmentReportEvidenceFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAssessmentReportEvidenceFolderResponse {
+    public func disassociateAssessmentReportEvidenceFolder(_ input: DisassociateAssessmentReportEvidenceFolderRequest, logger: Logger = .current) async throws -> DisassociateAssessmentReportEvidenceFolderResponse {
         try await self.client.execute(
             operation: "DisassociateAssessmentReportEvidenceFolder", 
             path: "/assessments/{assessmentId}/disassociateFromAssessmentReport", 
@@ -717,7 +717,7 @@ public struct AuditManager: AWSService {
     public func disassociateAssessmentReportEvidenceFolder(
         assessmentId: String,
         evidenceFolderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAssessmentReportEvidenceFolderResponse {
         let input = DisassociateAssessmentReportEvidenceFolderRequest(
             assessmentId: assessmentId, 
@@ -729,7 +729,7 @@ public struct AuditManager: AWSService {
     ///  Gets the registration status of an account in Audit Manager.
     @Sendable
     @inlinable
-    public func getAccountStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountStatusResponse {
+    public func getAccountStatus(logger: Logger = .current) async throws -> GetAccountStatusResponse {
         try await self.client.execute(
             operation: "GetAccountStatus", 
             path: "/account/status", 
@@ -742,7 +742,7 @@ public struct AuditManager: AWSService {
     /// Gets information about a specified assessment.
     @Sendable
     @inlinable
-    public func getAssessment(_ input: GetAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssessmentResponse {
+    public func getAssessment(_ input: GetAssessmentRequest, logger: Logger = .current) async throws -> GetAssessmentResponse {
         try await self.client.execute(
             operation: "GetAssessment", 
             path: "/assessments/{assessmentId}", 
@@ -760,7 +760,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func getAssessment(
         assessmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssessmentResponse {
         let input = GetAssessmentRequest(
             assessmentId: assessmentId
@@ -771,7 +771,7 @@ public struct AuditManager: AWSService {
     /// Gets information about a specified framework.
     @Sendable
     @inlinable
-    public func getAssessmentFramework(_ input: GetAssessmentFrameworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssessmentFrameworkResponse {
+    public func getAssessmentFramework(_ input: GetAssessmentFrameworkRequest, logger: Logger = .current) async throws -> GetAssessmentFrameworkResponse {
         try await self.client.execute(
             operation: "GetAssessmentFramework", 
             path: "/assessmentFrameworks/{frameworkId}", 
@@ -789,7 +789,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func getAssessmentFramework(
         frameworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssessmentFrameworkResponse {
         let input = GetAssessmentFrameworkRequest(
             frameworkId: frameworkId
@@ -800,7 +800,7 @@ public struct AuditManager: AWSService {
     ///  Gets the URL of an assessment report in Audit Manager.
     @Sendable
     @inlinable
-    public func getAssessmentReportUrl(_ input: GetAssessmentReportUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssessmentReportUrlResponse {
+    public func getAssessmentReportUrl(_ input: GetAssessmentReportUrlRequest, logger: Logger = .current) async throws -> GetAssessmentReportUrlResponse {
         try await self.client.execute(
             operation: "GetAssessmentReportUrl", 
             path: "/assessments/{assessmentId}/reports/{assessmentReportId}/url", 
@@ -820,7 +820,7 @@ public struct AuditManager: AWSService {
     public func getAssessmentReportUrl(
         assessmentId: String,
         assessmentReportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssessmentReportUrlResponse {
         let input = GetAssessmentReportUrlRequest(
             assessmentId: assessmentId, 
@@ -832,7 +832,7 @@ public struct AuditManager: AWSService {
     ///  Gets a list of changelogs from Audit Manager.
     @Sendable
     @inlinable
-    public func getChangeLogs(_ input: GetChangeLogsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChangeLogsResponse {
+    public func getChangeLogs(_ input: GetChangeLogsRequest, logger: Logger = .current) async throws -> GetChangeLogsResponse {
         try await self.client.execute(
             operation: "GetChangeLogs", 
             path: "/assessments/{assessmentId}/changelogs", 
@@ -858,7 +858,7 @@ public struct AuditManager: AWSService {
         controlSetId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChangeLogsResponse {
         let input = GetChangeLogsRequest(
             assessmentId: assessmentId, 
@@ -873,7 +873,7 @@ public struct AuditManager: AWSService {
     ///  Gets information about a specified control.
     @Sendable
     @inlinable
-    public func getControl(_ input: GetControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetControlResponse {
+    public func getControl(_ input: GetControlRequest, logger: Logger = .current) async throws -> GetControlResponse {
         try await self.client.execute(
             operation: "GetControl", 
             path: "/controls/{controlId}", 
@@ -891,7 +891,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func getControl(
         controlId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetControlResponse {
         let input = GetControlRequest(
             controlId: controlId
@@ -902,7 +902,7 @@ public struct AuditManager: AWSService {
     ///  Gets a list of delegations from an audit owner to a delegate.
     @Sendable
     @inlinable
-    public func getDelegations(_ input: GetDelegationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDelegationsResponse {
+    public func getDelegations(_ input: GetDelegationsRequest, logger: Logger = .current) async throws -> GetDelegationsResponse {
         try await self.client.execute(
             operation: "GetDelegations", 
             path: "/delegations", 
@@ -922,7 +922,7 @@ public struct AuditManager: AWSService {
     public func getDelegations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDelegationsResponse {
         let input = GetDelegationsRequest(
             maxResults: maxResults, 
@@ -934,7 +934,7 @@ public struct AuditManager: AWSService {
     ///  Gets information about a specified evidence item.
     @Sendable
     @inlinable
-    public func getEvidence(_ input: GetEvidenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvidenceResponse {
+    public func getEvidence(_ input: GetEvidenceRequest, logger: Logger = .current) async throws -> GetEvidenceResponse {
         try await self.client.execute(
             operation: "GetEvidence", 
             path: "/assessments/{assessmentId}/controlSets/{controlSetId}/evidenceFolders/{evidenceFolderId}/evidence/{evidenceId}", 
@@ -958,7 +958,7 @@ public struct AuditManager: AWSService {
         controlSetId: String,
         evidenceFolderId: String,
         evidenceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvidenceResponse {
         let input = GetEvidenceRequest(
             assessmentId: assessmentId, 
@@ -972,7 +972,7 @@ public struct AuditManager: AWSService {
     ///  Gets all evidence from a specified evidence folder in Audit Manager.
     @Sendable
     @inlinable
-    public func getEvidenceByEvidenceFolder(_ input: GetEvidenceByEvidenceFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvidenceByEvidenceFolderResponse {
+    public func getEvidenceByEvidenceFolder(_ input: GetEvidenceByEvidenceFolderRequest, logger: Logger = .current) async throws -> GetEvidenceByEvidenceFolderResponse {
         try await self.client.execute(
             operation: "GetEvidenceByEvidenceFolder", 
             path: "/assessments/{assessmentId}/controlSets/{controlSetId}/evidenceFolders/{evidenceFolderId}/evidence", 
@@ -998,7 +998,7 @@ public struct AuditManager: AWSService {
         evidenceFolderId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvidenceByEvidenceFolderResponse {
         let input = GetEvidenceByEvidenceFolderRequest(
             assessmentId: assessmentId, 
@@ -1013,7 +1013,7 @@ public struct AuditManager: AWSService {
     /// Creates a presigned Amazon S3 URL that can be used to upload a file as manual evidence. For instructions on how to use this operation, see Upload a file from your browser  in the Audit Manager User Guide. The following restrictions apply to this operation:   Maximum size of an individual evidence file: 100 MB   Number of daily manual evidence uploads per control: 100   Supported file formats: See Supported file types for manual evidence in the Audit Manager User Guide    For more information about Audit Manager service restrictions, see Quotas and restrictions for Audit Manager.
     @Sendable
     @inlinable
-    public func getEvidenceFileUploadUrl(_ input: GetEvidenceFileUploadUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvidenceFileUploadUrlResponse {
+    public func getEvidenceFileUploadUrl(_ input: GetEvidenceFileUploadUrlRequest, logger: Logger = .current) async throws -> GetEvidenceFileUploadUrlResponse {
         try await self.client.execute(
             operation: "GetEvidenceFileUploadUrl", 
             path: "/evidenceFileUploadUrl", 
@@ -1031,7 +1031,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func getEvidenceFileUploadUrl(
         fileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvidenceFileUploadUrlResponse {
         let input = GetEvidenceFileUploadUrlRequest(
             fileName: fileName
@@ -1042,7 +1042,7 @@ public struct AuditManager: AWSService {
     ///  Gets an evidence folder from a specified assessment in Audit Manager.
     @Sendable
     @inlinable
-    public func getEvidenceFolder(_ input: GetEvidenceFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvidenceFolderResponse {
+    public func getEvidenceFolder(_ input: GetEvidenceFolderRequest, logger: Logger = .current) async throws -> GetEvidenceFolderResponse {
         try await self.client.execute(
             operation: "GetEvidenceFolder", 
             path: "/assessments/{assessmentId}/controlSets/{controlSetId}/evidenceFolders/{evidenceFolderId}", 
@@ -1064,7 +1064,7 @@ public struct AuditManager: AWSService {
         assessmentId: String,
         controlSetId: String,
         evidenceFolderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvidenceFolderResponse {
         let input = GetEvidenceFolderRequest(
             assessmentId: assessmentId, 
@@ -1077,7 +1077,7 @@ public struct AuditManager: AWSService {
     ///  Gets the evidence folders from a specified assessment in Audit Manager.
     @Sendable
     @inlinable
-    public func getEvidenceFoldersByAssessment(_ input: GetEvidenceFoldersByAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvidenceFoldersByAssessmentResponse {
+    public func getEvidenceFoldersByAssessment(_ input: GetEvidenceFoldersByAssessmentRequest, logger: Logger = .current) async throws -> GetEvidenceFoldersByAssessmentResponse {
         try await self.client.execute(
             operation: "GetEvidenceFoldersByAssessment", 
             path: "/assessments/{assessmentId}/evidenceFolders", 
@@ -1099,7 +1099,7 @@ public struct AuditManager: AWSService {
         assessmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvidenceFoldersByAssessmentResponse {
         let input = GetEvidenceFoldersByAssessmentRequest(
             assessmentId: assessmentId, 
@@ -1112,7 +1112,7 @@ public struct AuditManager: AWSService {
     ///  Gets a list of evidence folders that are associated with a specified control in an Audit Manager assessment.
     @Sendable
     @inlinable
-    public func getEvidenceFoldersByAssessmentControl(_ input: GetEvidenceFoldersByAssessmentControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvidenceFoldersByAssessmentControlResponse {
+    public func getEvidenceFoldersByAssessmentControl(_ input: GetEvidenceFoldersByAssessmentControlRequest, logger: Logger = .current) async throws -> GetEvidenceFoldersByAssessmentControlResponse {
         try await self.client.execute(
             operation: "GetEvidenceFoldersByAssessmentControl", 
             path: "/assessments/{assessmentId}/evidenceFolders-by-assessment-control/{controlSetId}/{controlId}", 
@@ -1138,7 +1138,7 @@ public struct AuditManager: AWSService {
         controlSetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvidenceFoldersByAssessmentControlResponse {
         let input = GetEvidenceFoldersByAssessmentControlRequest(
             assessmentId: assessmentId, 
@@ -1153,7 +1153,7 @@ public struct AuditManager: AWSService {
     /// Gets the latest analytics data for all your current active assessments.
     @Sendable
     @inlinable
-    public func getInsights(logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightsResponse {
+    public func getInsights(logger: Logger = .current) async throws -> GetInsightsResponse {
         try await self.client.execute(
             operation: "GetInsights", 
             path: "/insights", 
@@ -1166,7 +1166,7 @@ public struct AuditManager: AWSService {
     /// Gets the latest analytics data for a specific active assessment.
     @Sendable
     @inlinable
-    public func getInsightsByAssessment(_ input: GetInsightsByAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightsByAssessmentResponse {
+    public func getInsightsByAssessment(_ input: GetInsightsByAssessmentRequest, logger: Logger = .current) async throws -> GetInsightsByAssessmentResponse {
         try await self.client.execute(
             operation: "GetInsightsByAssessment", 
             path: "/insights/assessments/{assessmentId}", 
@@ -1184,7 +1184,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func getInsightsByAssessment(
         assessmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightsByAssessmentResponse {
         let input = GetInsightsByAssessmentRequest(
             assessmentId: assessmentId
@@ -1195,7 +1195,7 @@ public struct AuditManager: AWSService {
     ///  Gets the name of the delegated Amazon Web Services administrator account for a specified organization.
     @Sendable
     @inlinable
-    public func getOrganizationAdminAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetOrganizationAdminAccountResponse {
+    public func getOrganizationAdminAccount(logger: Logger = .current) async throws -> GetOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "GetOrganizationAdminAccount", 
             path: "/account/organizationAdminAccount", 
@@ -1208,7 +1208,7 @@ public struct AuditManager: AWSService {
     /// Gets a list of the Amazon Web Services services from which Audit Manager can collect evidence.  Audit Manager defines which Amazon Web Services services are in scope for an assessment. Audit Manager infers this scope by examining the assessment’s controls and their data sources, and then mapping this information to one or more of the corresponding Amazon Web Services services that are in this list.  For information about why it's no longer possible to specify services in scope manually, see I can't edit the services in scope for my assessment in the Troubleshooting section of the Audit Manager user guide.
     @Sendable
     @inlinable
-    public func getServicesInScope(logger: Logger = AWSClient.loggingDisabled) async throws -> GetServicesInScopeResponse {
+    public func getServicesInScope(logger: Logger = .current) async throws -> GetServicesInScopeResponse {
         try await self.client.execute(
             operation: "GetServicesInScope", 
             path: "/services", 
@@ -1221,7 +1221,7 @@ public struct AuditManager: AWSService {
     ///  Gets the settings for a specified Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getSettings(_ input: GetSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSettingsResponse {
+    public func getSettings(_ input: GetSettingsRequest, logger: Logger = .current) async throws -> GetSettingsResponse {
         try await self.client.execute(
             operation: "GetSettings", 
             path: "/settings/{attribute}", 
@@ -1239,7 +1239,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func getSettings(
         attribute: SettingAttribute,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSettingsResponse {
         let input = GetSettingsRequest(
             attribute: attribute
@@ -1250,7 +1250,7 @@ public struct AuditManager: AWSService {
     /// Lists the latest analytics data for controls within a specific control domain and a specific active assessment.  Control insights are listed only if the control belongs to the control domain and assessment that was specified. Moreover, the control must have collected evidence on the lastUpdated date of controlInsightsByAssessment. If neither of these conditions are met, no data is listed for that control.
     @Sendable
     @inlinable
-    public func listAssessmentControlInsightsByControlDomain(_ input: ListAssessmentControlInsightsByControlDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssessmentControlInsightsByControlDomainResponse {
+    public func listAssessmentControlInsightsByControlDomain(_ input: ListAssessmentControlInsightsByControlDomainRequest, logger: Logger = .current) async throws -> ListAssessmentControlInsightsByControlDomainResponse {
         try await self.client.execute(
             operation: "ListAssessmentControlInsightsByControlDomain", 
             path: "/insights/controls-by-assessment", 
@@ -1274,7 +1274,7 @@ public struct AuditManager: AWSService {
         controlDomainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssessmentControlInsightsByControlDomainResponse {
         let input = ListAssessmentControlInsightsByControlDomainRequest(
             assessmentId: assessmentId, 
@@ -1288,7 +1288,7 @@ public struct AuditManager: AWSService {
     ///  Returns a list of sent or received share requests for custom frameworks in Audit Manager.
     @Sendable
     @inlinable
-    public func listAssessmentFrameworkShareRequests(_ input: ListAssessmentFrameworkShareRequestsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssessmentFrameworkShareRequestsResponse {
+    public func listAssessmentFrameworkShareRequests(_ input: ListAssessmentFrameworkShareRequestsRequest, logger: Logger = .current) async throws -> ListAssessmentFrameworkShareRequestsResponse {
         try await self.client.execute(
             operation: "ListAssessmentFrameworkShareRequests", 
             path: "/assessmentFrameworkShareRequests", 
@@ -1310,7 +1310,7 @@ public struct AuditManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         requestType: ShareRequestType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssessmentFrameworkShareRequestsResponse {
         let input = ListAssessmentFrameworkShareRequestsRequest(
             maxResults: maxResults, 
@@ -1323,7 +1323,7 @@ public struct AuditManager: AWSService {
     ///  Returns a list of the frameworks that are available in the Audit Manager framework library.
     @Sendable
     @inlinable
-    public func listAssessmentFrameworks(_ input: ListAssessmentFrameworksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssessmentFrameworksResponse {
+    public func listAssessmentFrameworks(_ input: ListAssessmentFrameworksRequest, logger: Logger = .current) async throws -> ListAssessmentFrameworksResponse {
         try await self.client.execute(
             operation: "ListAssessmentFrameworks", 
             path: "/assessmentFrameworks", 
@@ -1345,7 +1345,7 @@ public struct AuditManager: AWSService {
         frameworkType: FrameworkType,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssessmentFrameworksResponse {
         let input = ListAssessmentFrameworksRequest(
             frameworkType: frameworkType, 
@@ -1358,7 +1358,7 @@ public struct AuditManager: AWSService {
     ///  Returns a list of assessment reports created in Audit Manager.
     @Sendable
     @inlinable
-    public func listAssessmentReports(_ input: ListAssessmentReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssessmentReportsResponse {
+    public func listAssessmentReports(_ input: ListAssessmentReportsRequest, logger: Logger = .current) async throws -> ListAssessmentReportsResponse {
         try await self.client.execute(
             operation: "ListAssessmentReports", 
             path: "/assessmentReports", 
@@ -1378,7 +1378,7 @@ public struct AuditManager: AWSService {
     public func listAssessmentReports(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssessmentReportsResponse {
         let input = ListAssessmentReportsRequest(
             maxResults: maxResults, 
@@ -1390,7 +1390,7 @@ public struct AuditManager: AWSService {
     ///  Returns a list of current and past assessments from Audit Manager.
     @Sendable
     @inlinable
-    public func listAssessments(_ input: ListAssessmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssessmentsResponse {
+    public func listAssessments(_ input: ListAssessmentsRequest, logger: Logger = .current) async throws -> ListAssessmentsResponse {
         try await self.client.execute(
             operation: "ListAssessments", 
             path: "/assessments", 
@@ -1412,7 +1412,7 @@ public struct AuditManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: AssessmentStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssessmentsResponse {
         let input = ListAssessmentsRequest(
             maxResults: maxResults, 
@@ -1425,7 +1425,7 @@ public struct AuditManager: AWSService {
     /// Lists the latest analytics data for control domains across all of your active assessments.  Audit Manager supports the control domains that are provided by Amazon Web Services Control Catalog. For information about how to find a list of available control domains, see  ListDomains in the Amazon Web Services Control Catalog API Reference.  A control domain is listed only if at least one of the controls within that domain collected evidence on the lastUpdated date of controlDomainInsights. If this condition isn’t met, no data is listed for that control domain.
     @Sendable
     @inlinable
-    public func listControlDomainInsights(_ input: ListControlDomainInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListControlDomainInsightsResponse {
+    public func listControlDomainInsights(_ input: ListControlDomainInsightsRequest, logger: Logger = .current) async throws -> ListControlDomainInsightsResponse {
         try await self.client.execute(
             operation: "ListControlDomainInsights", 
             path: "/insights/control-domains", 
@@ -1445,7 +1445,7 @@ public struct AuditManager: AWSService {
     public func listControlDomainInsights(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListControlDomainInsightsResponse {
         let input = ListControlDomainInsightsRequest(
             maxResults: maxResults, 
@@ -1457,7 +1457,7 @@ public struct AuditManager: AWSService {
     /// Lists analytics data for control domains within a specified active assessment. Audit Manager supports the control domains that are provided by Amazon Web Services Control Catalog. For information about how to find a list of available control domains, see  ListDomains in the Amazon Web Services Control Catalog API Reference.  A control domain is listed only if at least one of the controls within that domain collected evidence on the lastUpdated date of controlDomainInsights. If this condition isn’t met, no data is listed for that domain.
     @Sendable
     @inlinable
-    public func listControlDomainInsightsByAssessment(_ input: ListControlDomainInsightsByAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListControlDomainInsightsByAssessmentResponse {
+    public func listControlDomainInsightsByAssessment(_ input: ListControlDomainInsightsByAssessmentRequest, logger: Logger = .current) async throws -> ListControlDomainInsightsByAssessmentResponse {
         try await self.client.execute(
             operation: "ListControlDomainInsightsByAssessment", 
             path: "/insights/control-domains-by-assessment", 
@@ -1479,7 +1479,7 @@ public struct AuditManager: AWSService {
         assessmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListControlDomainInsightsByAssessmentResponse {
         let input = ListControlDomainInsightsByAssessmentRequest(
             assessmentId: assessmentId, 
@@ -1492,7 +1492,7 @@ public struct AuditManager: AWSService {
     /// Lists the latest analytics data for controls within a specific control domain across all active assessments.  Control insights are listed only if the control belongs to the control domain that was specified and the control collected evidence on the lastUpdated date of controlInsightsMetadata. If neither of these conditions are met, no data is listed for that control.
     @Sendable
     @inlinable
-    public func listControlInsightsByControlDomain(_ input: ListControlInsightsByControlDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListControlInsightsByControlDomainResponse {
+    public func listControlInsightsByControlDomain(_ input: ListControlInsightsByControlDomainRequest, logger: Logger = .current) async throws -> ListControlInsightsByControlDomainResponse {
         try await self.client.execute(
             operation: "ListControlInsightsByControlDomain", 
             path: "/insights/controls", 
@@ -1514,7 +1514,7 @@ public struct AuditManager: AWSService {
         controlDomainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListControlInsightsByControlDomainResponse {
         let input = ListControlInsightsByControlDomainRequest(
             controlDomainId: controlDomainId, 
@@ -1527,7 +1527,7 @@ public struct AuditManager: AWSService {
     ///  Returns a list of controls from Audit Manager.
     @Sendable
     @inlinable
-    public func listControls(_ input: ListControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListControlsResponse {
+    public func listControls(_ input: ListControlsRequest, logger: Logger = .current) async throws -> ListControlsResponse {
         try await self.client.execute(
             operation: "ListControls", 
             path: "/controls", 
@@ -1551,7 +1551,7 @@ public struct AuditManager: AWSService {
         controlType: ControlType,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListControlsResponse {
         let input = ListControlsRequest(
             controlCatalogId: controlCatalogId, 
@@ -1565,7 +1565,7 @@ public struct AuditManager: AWSService {
     /// Returns a list of keywords that are pre-mapped to the specified control data source.
     @Sendable
     @inlinable
-    public func listKeywordsForDataSource(_ input: ListKeywordsForDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeywordsForDataSourceResponse {
+    public func listKeywordsForDataSource(_ input: ListKeywordsForDataSourceRequest, logger: Logger = .current) async throws -> ListKeywordsForDataSourceResponse {
         try await self.client.execute(
             operation: "ListKeywordsForDataSource", 
             path: "/dataSourceKeywords", 
@@ -1587,7 +1587,7 @@ public struct AuditManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         source: DataSourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeywordsForDataSourceResponse {
         let input = ListKeywordsForDataSourceRequest(
             maxResults: maxResults, 
@@ -1600,7 +1600,7 @@ public struct AuditManager: AWSService {
     ///  Returns a list of all Audit Manager notifications.
     @Sendable
     @inlinable
-    public func listNotifications(_ input: ListNotificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationsResponse {
+    public func listNotifications(_ input: ListNotificationsRequest, logger: Logger = .current) async throws -> ListNotificationsResponse {
         try await self.client.execute(
             operation: "ListNotifications", 
             path: "/notifications", 
@@ -1620,7 +1620,7 @@ public struct AuditManager: AWSService {
     public func listNotifications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationsResponse {
         let input = ListNotificationsRequest(
             maxResults: maxResults, 
@@ -1632,7 +1632,7 @@ public struct AuditManager: AWSService {
     ///  Returns a list of tags for the specified resource in Audit Manager.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1650,7 +1650,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1661,7 +1661,7 @@ public struct AuditManager: AWSService {
     ///  Enables Audit Manager for the specified Amazon Web Services account.
     @Sendable
     @inlinable
-    public func registerAccount(_ input: RegisterAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterAccountResponse {
+    public func registerAccount(_ input: RegisterAccountRequest, logger: Logger = .current) async throws -> RegisterAccountResponse {
         try await self.client.execute(
             operation: "RegisterAccount", 
             path: "/account/registerAccount", 
@@ -1681,7 +1681,7 @@ public struct AuditManager: AWSService {
     public func registerAccount(
         delegatedAdminAccount: String? = nil,
         kmsKey: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterAccountResponse {
         let input = RegisterAccountRequest(
             delegatedAdminAccount: delegatedAdminAccount, 
@@ -1693,7 +1693,7 @@ public struct AuditManager: AWSService {
     ///  Enables an Amazon Web Services account within the organization as the delegated administrator for Audit Manager.
     @Sendable
     @inlinable
-    public func registerOrganizationAdminAccount(_ input: RegisterOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterOrganizationAdminAccountResponse {
+    public func registerOrganizationAdminAccount(_ input: RegisterOrganizationAdminAccountRequest, logger: Logger = .current) async throws -> RegisterOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "RegisterOrganizationAdminAccount", 
             path: "/account/registerOrganizationAdminAccount", 
@@ -1711,7 +1711,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func registerOrganizationAdminAccount(
         adminAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterOrganizationAdminAccountResponse {
         let input = RegisterOrganizationAdminAccountRequest(
             adminAccountId: adminAccountId
@@ -1722,7 +1722,7 @@ public struct AuditManager: AWSService {
     ///  Creates a share request for a custom framework in Audit Manager.  The share request specifies a recipient and notifies them that a custom framework is available. Recipients have 120 days to accept or decline the request. If no action is taken, the share request expires. When you create a share request, Audit Manager stores a snapshot of your custom framework in the US East (N. Virginia) Amazon Web Services Region. Audit Manager also stores a backup of the same snapshot in the US West (Oregon) Amazon Web Services Region. Audit Manager deletes the snapshot and the backup snapshot when one of the following events occurs:   The sender revokes the share request.   The recipient declines the share request.   The recipient encounters an error and doesn't successfully accept the share request.   The share request expires before the recipient responds to the request.   When a sender resends a share request, the snapshot is replaced with an updated version that corresponds with the latest version of the custom framework.  When a recipient accepts a share request, the snapshot is replicated into their Amazon Web Services account under the Amazon Web Services Region that was specified in the share request.   When you invoke the StartAssessmentFrameworkShare API, you are about to share a custom framework with another Amazon Web Services account. You may not share a custom framework that is derived from a standard framework if the standard framework is designated as not eligible for sharing by Amazon Web Services, unless you have obtained permission to do so from the owner of the standard framework. To learn more about which standard frameworks are eligible for sharing, see Framework sharing eligibility in the Audit Manager User Guide.
     @Sendable
     @inlinable
-    public func startAssessmentFrameworkShare(_ input: StartAssessmentFrameworkShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAssessmentFrameworkShareResponse {
+    public func startAssessmentFrameworkShare(_ input: StartAssessmentFrameworkShareRequest, logger: Logger = .current) async throws -> StartAssessmentFrameworkShareResponse {
         try await self.client.execute(
             operation: "StartAssessmentFrameworkShare", 
             path: "/assessmentFrameworks/{frameworkId}/shareRequests", 
@@ -1746,7 +1746,7 @@ public struct AuditManager: AWSService {
         destinationAccount: String,
         destinationRegion: String,
         frameworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAssessmentFrameworkShareResponse {
         let input = StartAssessmentFrameworkShareRequest(
             comment: comment, 
@@ -1760,7 +1760,7 @@ public struct AuditManager: AWSService {
     ///  Tags the specified resource in Audit Manager.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1780,7 +1780,7 @@ public struct AuditManager: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1792,7 +1792,7 @@ public struct AuditManager: AWSService {
     ///  Removes a tag from a resource in Audit Manager.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1812,7 +1812,7 @@ public struct AuditManager: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1824,7 +1824,7 @@ public struct AuditManager: AWSService {
     ///  Edits an Audit Manager assessment.
     @Sendable
     @inlinable
-    public func updateAssessment(_ input: UpdateAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssessmentResponse {
+    public func updateAssessment(_ input: UpdateAssessmentRequest, logger: Logger = .current) async throws -> UpdateAssessmentResponse {
         try await self.client.execute(
             operation: "UpdateAssessment", 
             path: "/assessments/{assessmentId}", 
@@ -1852,7 +1852,7 @@ public struct AuditManager: AWSService {
         assessmentReportsDestination: AssessmentReportsDestination? = nil,
         roles: [Role]? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssessmentResponse {
         let input = UpdateAssessmentRequest(
             assessmentDescription: assessmentDescription, 
@@ -1868,7 +1868,7 @@ public struct AuditManager: AWSService {
     ///  Updates a control within an assessment in Audit Manager.
     @Sendable
     @inlinable
-    public func updateAssessmentControl(_ input: UpdateAssessmentControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssessmentControlResponse {
+    public func updateAssessmentControl(_ input: UpdateAssessmentControlRequest, logger: Logger = .current) async throws -> UpdateAssessmentControlResponse {
         try await self.client.execute(
             operation: "UpdateAssessmentControl", 
             path: "/assessments/{assessmentId}/controlSets/{controlSetId}/controls/{controlId}", 
@@ -1894,7 +1894,7 @@ public struct AuditManager: AWSService {
         controlId: String,
         controlSetId: String,
         controlStatus: ControlStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssessmentControlResponse {
         let input = UpdateAssessmentControlRequest(
             assessmentId: assessmentId, 
@@ -1909,7 +1909,7 @@ public struct AuditManager: AWSService {
     ///  Updates the status of a control set in an Audit Manager assessment.
     @Sendable
     @inlinable
-    public func updateAssessmentControlSetStatus(_ input: UpdateAssessmentControlSetStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssessmentControlSetStatusResponse {
+    public func updateAssessmentControlSetStatus(_ input: UpdateAssessmentControlSetStatusRequest, logger: Logger = .current) async throws -> UpdateAssessmentControlSetStatusResponse {
         try await self.client.execute(
             operation: "UpdateAssessmentControlSetStatus", 
             path: "/assessments/{assessmentId}/controlSets/{controlSetId}/status", 
@@ -1933,7 +1933,7 @@ public struct AuditManager: AWSService {
         comment: String,
         controlSetId: String,
         status: ControlSetStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssessmentControlSetStatusResponse {
         let input = UpdateAssessmentControlSetStatusRequest(
             assessmentId: assessmentId, 
@@ -1947,7 +1947,7 @@ public struct AuditManager: AWSService {
     ///  Updates a custom framework in Audit Manager.
     @Sendable
     @inlinable
-    public func updateAssessmentFramework(_ input: UpdateAssessmentFrameworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssessmentFrameworkResponse {
+    public func updateAssessmentFramework(_ input: UpdateAssessmentFrameworkRequest, logger: Logger = .current) async throws -> UpdateAssessmentFrameworkResponse {
         try await self.client.execute(
             operation: "UpdateAssessmentFramework", 
             path: "/assessmentFrameworks/{frameworkId}", 
@@ -1973,7 +1973,7 @@ public struct AuditManager: AWSService {
         description: String? = nil,
         frameworkId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssessmentFrameworkResponse {
         let input = UpdateAssessmentFrameworkRequest(
             complianceType: complianceType, 
@@ -1988,7 +1988,7 @@ public struct AuditManager: AWSService {
     ///  Updates a share request for a custom framework in Audit Manager.
     @Sendable
     @inlinable
-    public func updateAssessmentFrameworkShare(_ input: UpdateAssessmentFrameworkShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssessmentFrameworkShareResponse {
+    public func updateAssessmentFrameworkShare(_ input: UpdateAssessmentFrameworkShareRequest, logger: Logger = .current) async throws -> UpdateAssessmentFrameworkShareResponse {
         try await self.client.execute(
             operation: "UpdateAssessmentFrameworkShare", 
             path: "/assessmentFrameworkShareRequests/{requestId}", 
@@ -2010,7 +2010,7 @@ public struct AuditManager: AWSService {
         action: ShareRequestAction,
         requestId: String,
         requestType: ShareRequestType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssessmentFrameworkShareResponse {
         let input = UpdateAssessmentFrameworkShareRequest(
             action: action, 
@@ -2023,7 +2023,7 @@ public struct AuditManager: AWSService {
     ///  Updates the status of an assessment in Audit Manager.
     @Sendable
     @inlinable
-    public func updateAssessmentStatus(_ input: UpdateAssessmentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssessmentStatusResponse {
+    public func updateAssessmentStatus(_ input: UpdateAssessmentStatusRequest, logger: Logger = .current) async throws -> UpdateAssessmentStatusResponse {
         try await self.client.execute(
             operation: "UpdateAssessmentStatus", 
             path: "/assessments/{assessmentId}/status", 
@@ -2043,7 +2043,7 @@ public struct AuditManager: AWSService {
     public func updateAssessmentStatus(
         assessmentId: String,
         status: AssessmentStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssessmentStatusResponse {
         let input = UpdateAssessmentStatusRequest(
             assessmentId: assessmentId, 
@@ -2055,7 +2055,7 @@ public struct AuditManager: AWSService {
     ///  Updates a custom control in Audit Manager.
     @Sendable
     @inlinable
-    public func updateControl(_ input: UpdateControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateControlResponse {
+    public func updateControl(_ input: UpdateControlRequest, logger: Logger = .current) async throws -> UpdateControlResponse {
         try await self.client.execute(
             operation: "UpdateControl", 
             path: "/controls/{controlId}", 
@@ -2085,7 +2085,7 @@ public struct AuditManager: AWSService {
         description: String? = nil,
         name: String,
         testingInformation: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateControlResponse {
         let input = UpdateControlRequest(
             actionPlanInstructions: actionPlanInstructions, 
@@ -2102,7 +2102,7 @@ public struct AuditManager: AWSService {
     ///  Updates Audit Manager settings for the current account.
     @Sendable
     @inlinable
-    public func updateSettings(_ input: UpdateSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSettingsResponse {
+    public func updateSettings(_ input: UpdateSettingsRequest, logger: Logger = .current) async throws -> UpdateSettingsResponse {
         try await self.client.execute(
             operation: "UpdateSettings", 
             path: "/settings", 
@@ -2132,7 +2132,7 @@ public struct AuditManager: AWSService {
         evidenceFinderEnabled: Bool? = nil,
         kmsKey: String? = nil,
         snsTopic: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSettingsResponse {
         let input = UpdateSettingsRequest(
             defaultAssessmentReportsDestination: defaultAssessmentReportsDestination, 
@@ -2149,7 +2149,7 @@ public struct AuditManager: AWSService {
     ///  Validates the integrity of an assessment report in Audit Manager.
     @Sendable
     @inlinable
-    public func validateAssessmentReportIntegrity(_ input: ValidateAssessmentReportIntegrityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateAssessmentReportIntegrityResponse {
+    public func validateAssessmentReportIntegrity(_ input: ValidateAssessmentReportIntegrityRequest, logger: Logger = .current) async throws -> ValidateAssessmentReportIntegrityResponse {
         try await self.client.execute(
             operation: "ValidateAssessmentReportIntegrity", 
             path: "/assessmentReports/integrity", 
@@ -2167,7 +2167,7 @@ public struct AuditManager: AWSService {
     @inlinable
     public func validateAssessmentReportIntegrity(
         s3RelativePath: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateAssessmentReportIntegrityResponse {
         let input = ValidateAssessmentReportIntegrityRequest(
             s3RelativePath: s3RelativePath
@@ -2197,7 +2197,7 @@ extension AuditManager {
     @inlinable
     public func getChangeLogsPaginator(
         _ input: GetChangeLogsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetChangeLogsRequest, GetChangeLogsResponse> {
         return .init(
             input: input,
@@ -2221,7 +2221,7 @@ extension AuditManager {
         controlId: String? = nil,
         controlSetId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetChangeLogsRequest, GetChangeLogsResponse> {
         let input = GetChangeLogsRequest(
             assessmentId: assessmentId, 
@@ -2240,7 +2240,7 @@ extension AuditManager {
     @inlinable
     public func getDelegationsPaginator(
         _ input: GetDelegationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDelegationsRequest, GetDelegationsResponse> {
         return .init(
             input: input,
@@ -2258,7 +2258,7 @@ extension AuditManager {
     @inlinable
     public func getDelegationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDelegationsRequest, GetDelegationsResponse> {
         let input = GetDelegationsRequest(
             maxResults: maxResults
@@ -2274,7 +2274,7 @@ extension AuditManager {
     @inlinable
     public func getEvidenceByEvidenceFolderPaginator(
         _ input: GetEvidenceByEvidenceFolderRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEvidenceByEvidenceFolderRequest, GetEvidenceByEvidenceFolderResponse> {
         return .init(
             input: input,
@@ -2298,7 +2298,7 @@ extension AuditManager {
         controlSetId: String,
         evidenceFolderId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEvidenceByEvidenceFolderRequest, GetEvidenceByEvidenceFolderResponse> {
         let input = GetEvidenceByEvidenceFolderRequest(
             assessmentId: assessmentId, 
@@ -2317,7 +2317,7 @@ extension AuditManager {
     @inlinable
     public func getEvidenceFoldersByAssessmentPaginator(
         _ input: GetEvidenceFoldersByAssessmentRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEvidenceFoldersByAssessmentRequest, GetEvidenceFoldersByAssessmentResponse> {
         return .init(
             input: input,
@@ -2337,7 +2337,7 @@ extension AuditManager {
     public func getEvidenceFoldersByAssessmentPaginator(
         assessmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEvidenceFoldersByAssessmentRequest, GetEvidenceFoldersByAssessmentResponse> {
         let input = GetEvidenceFoldersByAssessmentRequest(
             assessmentId: assessmentId, 
@@ -2354,7 +2354,7 @@ extension AuditManager {
     @inlinable
     public func getEvidenceFoldersByAssessmentControlPaginator(
         _ input: GetEvidenceFoldersByAssessmentControlRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEvidenceFoldersByAssessmentControlRequest, GetEvidenceFoldersByAssessmentControlResponse> {
         return .init(
             input: input,
@@ -2378,7 +2378,7 @@ extension AuditManager {
         controlId: String,
         controlSetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEvidenceFoldersByAssessmentControlRequest, GetEvidenceFoldersByAssessmentControlResponse> {
         let input = GetEvidenceFoldersByAssessmentControlRequest(
             assessmentId: assessmentId, 
@@ -2397,7 +2397,7 @@ extension AuditManager {
     @inlinable
     public func listAssessmentControlInsightsByControlDomainPaginator(
         _ input: ListAssessmentControlInsightsByControlDomainRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssessmentControlInsightsByControlDomainRequest, ListAssessmentControlInsightsByControlDomainResponse> {
         return .init(
             input: input,
@@ -2419,7 +2419,7 @@ extension AuditManager {
         assessmentId: String,
         controlDomainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssessmentControlInsightsByControlDomainRequest, ListAssessmentControlInsightsByControlDomainResponse> {
         let input = ListAssessmentControlInsightsByControlDomainRequest(
             assessmentId: assessmentId, 
@@ -2437,7 +2437,7 @@ extension AuditManager {
     @inlinable
     public func listAssessmentFrameworkShareRequestsPaginator(
         _ input: ListAssessmentFrameworkShareRequestsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssessmentFrameworkShareRequestsRequest, ListAssessmentFrameworkShareRequestsResponse> {
         return .init(
             input: input,
@@ -2457,7 +2457,7 @@ extension AuditManager {
     public func listAssessmentFrameworkShareRequestsPaginator(
         maxResults: Int? = nil,
         requestType: ShareRequestType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssessmentFrameworkShareRequestsRequest, ListAssessmentFrameworkShareRequestsResponse> {
         let input = ListAssessmentFrameworkShareRequestsRequest(
             maxResults: maxResults, 
@@ -2474,7 +2474,7 @@ extension AuditManager {
     @inlinable
     public func listAssessmentFrameworksPaginator(
         _ input: ListAssessmentFrameworksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssessmentFrameworksRequest, ListAssessmentFrameworksResponse> {
         return .init(
             input: input,
@@ -2494,7 +2494,7 @@ extension AuditManager {
     public func listAssessmentFrameworksPaginator(
         frameworkType: FrameworkType,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssessmentFrameworksRequest, ListAssessmentFrameworksResponse> {
         let input = ListAssessmentFrameworksRequest(
             frameworkType: frameworkType, 
@@ -2511,7 +2511,7 @@ extension AuditManager {
     @inlinable
     public func listAssessmentReportsPaginator(
         _ input: ListAssessmentReportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssessmentReportsRequest, ListAssessmentReportsResponse> {
         return .init(
             input: input,
@@ -2529,7 +2529,7 @@ extension AuditManager {
     @inlinable
     public func listAssessmentReportsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssessmentReportsRequest, ListAssessmentReportsResponse> {
         let input = ListAssessmentReportsRequest(
             maxResults: maxResults
@@ -2545,7 +2545,7 @@ extension AuditManager {
     @inlinable
     public func listAssessmentsPaginator(
         _ input: ListAssessmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssessmentsRequest, ListAssessmentsResponse> {
         return .init(
             input: input,
@@ -2565,7 +2565,7 @@ extension AuditManager {
     public func listAssessmentsPaginator(
         maxResults: Int? = nil,
         status: AssessmentStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssessmentsRequest, ListAssessmentsResponse> {
         let input = ListAssessmentsRequest(
             maxResults: maxResults, 
@@ -2582,7 +2582,7 @@ extension AuditManager {
     @inlinable
     public func listControlDomainInsightsPaginator(
         _ input: ListControlDomainInsightsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListControlDomainInsightsRequest, ListControlDomainInsightsResponse> {
         return .init(
             input: input,
@@ -2600,7 +2600,7 @@ extension AuditManager {
     @inlinable
     public func listControlDomainInsightsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListControlDomainInsightsRequest, ListControlDomainInsightsResponse> {
         let input = ListControlDomainInsightsRequest(
             maxResults: maxResults
@@ -2616,7 +2616,7 @@ extension AuditManager {
     @inlinable
     public func listControlDomainInsightsByAssessmentPaginator(
         _ input: ListControlDomainInsightsByAssessmentRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListControlDomainInsightsByAssessmentRequest, ListControlDomainInsightsByAssessmentResponse> {
         return .init(
             input: input,
@@ -2636,7 +2636,7 @@ extension AuditManager {
     public func listControlDomainInsightsByAssessmentPaginator(
         assessmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListControlDomainInsightsByAssessmentRequest, ListControlDomainInsightsByAssessmentResponse> {
         let input = ListControlDomainInsightsByAssessmentRequest(
             assessmentId: assessmentId, 
@@ -2653,7 +2653,7 @@ extension AuditManager {
     @inlinable
     public func listControlInsightsByControlDomainPaginator(
         _ input: ListControlInsightsByControlDomainRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListControlInsightsByControlDomainRequest, ListControlInsightsByControlDomainResponse> {
         return .init(
             input: input,
@@ -2673,7 +2673,7 @@ extension AuditManager {
     public func listControlInsightsByControlDomainPaginator(
         controlDomainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListControlInsightsByControlDomainRequest, ListControlInsightsByControlDomainResponse> {
         let input = ListControlInsightsByControlDomainRequest(
             controlDomainId: controlDomainId, 
@@ -2690,7 +2690,7 @@ extension AuditManager {
     @inlinable
     public func listControlsPaginator(
         _ input: ListControlsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListControlsRequest, ListControlsResponse> {
         return .init(
             input: input,
@@ -2712,7 +2712,7 @@ extension AuditManager {
         controlCatalogId: String? = nil,
         controlType: ControlType,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListControlsRequest, ListControlsResponse> {
         let input = ListControlsRequest(
             controlCatalogId: controlCatalogId, 
@@ -2730,7 +2730,7 @@ extension AuditManager {
     @inlinable
     public func listKeywordsForDataSourcePaginator(
         _ input: ListKeywordsForDataSourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKeywordsForDataSourceRequest, ListKeywordsForDataSourceResponse> {
         return .init(
             input: input,
@@ -2750,7 +2750,7 @@ extension AuditManager {
     public func listKeywordsForDataSourcePaginator(
         maxResults: Int? = nil,
         source: DataSourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKeywordsForDataSourceRequest, ListKeywordsForDataSourceResponse> {
         let input = ListKeywordsForDataSourceRequest(
             maxResults: maxResults, 
@@ -2767,7 +2767,7 @@ extension AuditManager {
     @inlinable
     public func listNotificationsPaginator(
         _ input: ListNotificationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationsRequest, ListNotificationsResponse> {
         return .init(
             input: input,
@@ -2785,7 +2785,7 @@ extension AuditManager {
     @inlinable
     public func listNotificationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationsRequest, ListNotificationsResponse> {
         let input = ListNotificationsRequest(
             maxResults: maxResults

@@ -173,7 +173,7 @@ public struct Signer: AWSService {
     /// Adds cross-account permissions to a signing profile.
     @Sendable
     @inlinable
-    public func addProfilePermission(_ input: AddProfilePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddProfilePermissionResponse {
+    public func addProfilePermission(_ input: AddProfilePermissionRequest, logger: Logger = .current) async throws -> AddProfilePermissionResponse {
         try await self.client.execute(
             operation: "AddProfilePermission", 
             path: "/signing-profiles/{profileName}/permissions", 
@@ -201,7 +201,7 @@ public struct Signer: AWSService {
         profileVersion: String? = nil,
         revisionId: String? = nil,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddProfilePermissionResponse {
         let input = AddProfilePermissionRequest(
             action: action, 
@@ -219,7 +219,7 @@ public struct Signer: AWSService {
     /// 				operation, but it cannot perform new signing jobs. See Data Retention for more information on scheduled deletion of a canceled signing profile.
     @Sendable
     @inlinable
-    public func cancelSigningProfile(_ input: CancelSigningProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelSigningProfile(_ input: CancelSigningProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelSigningProfile", 
             path: "/signing-profiles/{profileName}", 
@@ -239,7 +239,7 @@ public struct Signer: AWSService {
     @inlinable
     public func cancelSigningProfile(
         profileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelSigningProfileRequest(
             profileName: profileName
@@ -252,7 +252,7 @@ public struct Signer: AWSService {
     /// 			operation.
     @Sendable
     @inlinable
-    public func describeSigningJob(_ input: DescribeSigningJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSigningJobResponse {
+    public func describeSigningJob(_ input: DescribeSigningJobRequest, logger: Logger = .current) async throws -> DescribeSigningJobResponse {
         try await self.client.execute(
             operation: "DescribeSigningJob", 
             path: "/signing-jobs/{jobId}", 
@@ -272,7 +272,7 @@ public struct Signer: AWSService {
     @inlinable
     public func describeSigningJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSigningJobResponse {
         let input = DescribeSigningJobRequest(
             jobId: jobId
@@ -284,7 +284,7 @@ public struct Signer: AWSService {
     /// 			and signing certificate.
     @Sendable
     @inlinable
-    public func getRevocationStatus(_ input: GetRevocationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevocationStatusResponse {
+    public func getRevocationStatus(_ input: GetRevocationStatusRequest, logger: Logger = .current) async throws -> GetRevocationStatusResponse {
         try await self.client.execute(
             operation: "GetRevocationStatus", 
             path: "/revocations", 
@@ -312,7 +312,7 @@ public struct Signer: AWSService {
         platformId: String,
         profileVersionArn: String,
         signatureTimestamp: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevocationStatusResponse {
         let input = GetRevocationStatusRequest(
             certificateHashes: certificateHashes, 
@@ -327,7 +327,7 @@ public struct Signer: AWSService {
     /// Returns information on a specific signing platform.
     @Sendable
     @inlinable
-    public func getSigningPlatform(_ input: GetSigningPlatformRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSigningPlatformResponse {
+    public func getSigningPlatform(_ input: GetSigningPlatformRequest, logger: Logger = .current) async throws -> GetSigningPlatformResponse {
         try await self.client.execute(
             operation: "GetSigningPlatform", 
             path: "/signing-platforms/{platformId}", 
@@ -345,7 +345,7 @@ public struct Signer: AWSService {
     @inlinable
     public func getSigningPlatform(
         platformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSigningPlatformResponse {
         let input = GetSigningPlatformRequest(
             platformId: platformId
@@ -356,7 +356,7 @@ public struct Signer: AWSService {
     /// Returns information on a specific signing profile.
     @Sendable
     @inlinable
-    public func getSigningProfile(_ input: GetSigningProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSigningProfileResponse {
+    public func getSigningProfile(_ input: GetSigningProfileRequest, logger: Logger = .current) async throws -> GetSigningProfileResponse {
         try await self.client.execute(
             operation: "GetSigningProfile", 
             path: "/signing-profiles/{profileName}", 
@@ -376,7 +376,7 @@ public struct Signer: AWSService {
     public func getSigningProfile(
         profileName: String,
         profileOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSigningProfileResponse {
         let input = GetSigningProfileRequest(
             profileName: profileName, 
@@ -388,7 +388,7 @@ public struct Signer: AWSService {
     /// Lists the cross-account permissions associated with a signing profile.
     @Sendable
     @inlinable
-    public func listProfilePermissions(_ input: ListProfilePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfilePermissionsResponse {
+    public func listProfilePermissions(_ input: ListProfilePermissionsRequest, logger: Logger = .current) async throws -> ListProfilePermissionsResponse {
         try await self.client.execute(
             operation: "ListProfilePermissions", 
             path: "/signing-profiles/{profileName}/permissions", 
@@ -408,7 +408,7 @@ public struct Signer: AWSService {
     public func listProfilePermissions(
         nextToken: String? = nil,
         profileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfilePermissionsResponse {
         let input = ListProfilePermissionsRequest(
             nextToken: nextToken, 
@@ -426,7 +426,7 @@ public struct Signer: AWSService {
     /// 			parameter until all of your signing jobs have been returned.
     @Sendable
     @inlinable
-    public func listSigningJobs(_ input: ListSigningJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSigningJobsResponse {
+    public func listSigningJobs(_ input: ListSigningJobsRequest, logger: Logger = .current) async throws -> ListSigningJobsResponse {
         try await self.client.execute(
             operation: "ListSigningJobs", 
             path: "/signing-jobs", 
@@ -466,7 +466,7 @@ public struct Signer: AWSService {
         signatureExpiresAfter: Date? = nil,
         signatureExpiresBefore: Date? = nil,
         status: SigningStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSigningJobsResponse {
         let input = ListSigningJobsRequest(
             isRevoked: isRevoked, 
@@ -491,7 +491,7 @@ public struct Signer: AWSService {
     /// 			returned.
     @Sendable
     @inlinable
-    public func listSigningPlatforms(_ input: ListSigningPlatformsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSigningPlatformsResponse {
+    public func listSigningPlatforms(_ input: ListSigningPlatformsRequest, logger: Logger = .current) async throws -> ListSigningPlatformsResponse {
         try await self.client.execute(
             operation: "ListSigningPlatforms", 
             path: "/signing-platforms", 
@@ -523,7 +523,7 @@ public struct Signer: AWSService {
         nextToken: String? = nil,
         partner: String? = nil,
         target: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSigningPlatformsResponse {
         let input = ListSigningPlatformsRequest(
             category: category, 
@@ -545,7 +545,7 @@ public struct Signer: AWSService {
     /// 			your signing jobs have been returned.
     @Sendable
     @inlinable
-    public func listSigningProfiles(_ input: ListSigningProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSigningProfilesResponse {
+    public func listSigningProfiles(_ input: ListSigningProfilesRequest, logger: Logger = .current) async throws -> ListSigningProfilesResponse {
         try await self.client.execute(
             operation: "ListSigningProfiles", 
             path: "/signing-profiles", 
@@ -578,7 +578,7 @@ public struct Signer: AWSService {
         nextToken: String? = nil,
         platformId: String? = nil,
         statuses: [SigningProfileStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSigningProfilesResponse {
         let input = ListSigningProfilesRequest(
             includeCanceled: includeCanceled, 
@@ -593,7 +593,7 @@ public struct Signer: AWSService {
     /// Returns a list of the tags associated with a signing profile resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -611,7 +611,7 @@ public struct Signer: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -624,7 +624,7 @@ public struct Signer: AWSService {
     ///
     @Sendable
     @inlinable
-    public func putSigningProfile(_ input: PutSigningProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSigningProfileResponse {
+    public func putSigningProfile(_ input: PutSigningProfileRequest, logger: Logger = .current) async throws -> PutSigningProfileResponse {
         try await self.client.execute(
             operation: "PutSigningProfile", 
             path: "/signing-profiles/{profileName}", 
@@ -656,7 +656,7 @@ public struct Signer: AWSService {
         signingMaterial: SigningMaterial? = nil,
         signingParameters: [String: String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSigningProfileResponse {
         let input = PutSigningProfileRequest(
             overrides: overrides, 
@@ -673,7 +673,7 @@ public struct Signer: AWSService {
     /// Removes cross-account permissions from a signing profile.
     @Sendable
     @inlinable
-    public func removeProfilePermission(_ input: RemoveProfilePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveProfilePermissionResponse {
+    public func removeProfilePermission(_ input: RemoveProfilePermissionRequest, logger: Logger = .current) async throws -> RemoveProfilePermissionResponse {
         try await self.client.execute(
             operation: "RemoveProfilePermission", 
             path: "/signing-profiles/{profileName}/permissions/{statementId}", 
@@ -695,7 +695,7 @@ public struct Signer: AWSService {
         profileName: String,
         revisionId: String,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveProfilePermissionResponse {
         let input = RemoveProfilePermissionRequest(
             profileName: profileName, 
@@ -709,7 +709,7 @@ public struct Signer: AWSService {
     /// 			longer valid.
     @Sendable
     @inlinable
-    public func revokeSignature(_ input: RevokeSignatureRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func revokeSignature(_ input: RevokeSignatureRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RevokeSignature", 
             path: "/signing-jobs/{jobId}/revoke", 
@@ -732,7 +732,7 @@ public struct Signer: AWSService {
         jobId: String,
         jobOwner: String? = nil,
         reason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RevokeSignatureRequest(
             jobId: jobId, 
@@ -749,7 +749,7 @@ public struct Signer: AWSService {
     /// 					for more information on scheduled deletion of a revoked signing profile.
     @Sendable
     @inlinable
-    public func revokeSigningProfile(_ input: RevokeSigningProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func revokeSigningProfile(_ input: RevokeSigningProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RevokeSigningProfile", 
             path: "/signing-profiles/{profileName}/revoke", 
@@ -777,7 +777,7 @@ public struct Signer: AWSService {
         profileName: String,
         profileVersion: String,
         reason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RevokeSigningProfileRequest(
             effectiveTime: effectiveTime, 
@@ -791,7 +791,7 @@ public struct Signer: AWSService {
     /// Signs a binary payload and returns a signature envelope.
     @Sendable
     @inlinable
-    public func signPayload(_ input: SignPayloadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SignPayloadResponse {
+    public func signPayload(_ input: SignPayloadRequest, logger: Logger = .current) async throws -> SignPayloadResponse {
         try await self.client.execute(
             operation: "SignPayload", 
             path: "/signing-jobs/with-payload", 
@@ -815,7 +815,7 @@ public struct Signer: AWSService {
         payloadFormat: String,
         profileName: String,
         profileOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SignPayloadResponse {
         let input = SignPayloadRequest(
             payload: payload, 
@@ -834,7 +834,7 @@ public struct Signer: AWSService {
     /// 			StartSigningJob. For a Java example that shows how to use this action, see StartSigningJob.
     @Sendable
     @inlinable
-    public func startSigningJob(_ input: StartSigningJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSigningJobResponse {
+    public func startSigningJob(_ input: StartSigningJobRequest, logger: Logger = .current) async throws -> StartSigningJobResponse {
         try await self.client.execute(
             operation: "StartSigningJob", 
             path: "/signing-jobs", 
@@ -865,7 +865,7 @@ public struct Signer: AWSService {
         profileName: String,
         profileOwner: String? = nil,
         source: Source,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSigningJobResponse {
         let input = StartSigningJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -883,7 +883,7 @@ public struct Signer: AWSService {
     /// 			the tag, use a key-value pair.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -906,7 +906,7 @@ public struct Signer: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -919,7 +919,7 @@ public struct Signer: AWSService {
     /// 			tag keys.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -940,7 +940,7 @@ public struct Signer: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -971,7 +971,7 @@ extension Signer {
     @inlinable
     public func listSigningJobsPaginator(
         _ input: ListSigningJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSigningJobsRequest, ListSigningJobsResponse> {
         return .init(
             input: input,
@@ -1003,7 +1003,7 @@ extension Signer {
         signatureExpiresAfter: Date? = nil,
         signatureExpiresBefore: Date? = nil,
         status: SigningStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSigningJobsRequest, ListSigningJobsResponse> {
         let input = ListSigningJobsRequest(
             isRevoked: isRevoked, 
@@ -1026,7 +1026,7 @@ extension Signer {
     @inlinable
     public func listSigningPlatformsPaginator(
         _ input: ListSigningPlatformsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSigningPlatformsRequest, ListSigningPlatformsResponse> {
         return .init(
             input: input,
@@ -1050,7 +1050,7 @@ extension Signer {
         maxResults: Int? = nil,
         partner: String? = nil,
         target: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSigningPlatformsRequest, ListSigningPlatformsResponse> {
         let input = ListSigningPlatformsRequest(
             category: category, 
@@ -1069,7 +1069,7 @@ extension Signer {
     @inlinable
     public func listSigningProfilesPaginator(
         _ input: ListSigningProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSigningProfilesRequest, ListSigningProfilesResponse> {
         return .init(
             input: input,
@@ -1093,7 +1093,7 @@ extension Signer {
         maxResults: Int? = nil,
         platformId: String? = nil,
         statuses: [SigningProfileStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSigningProfilesRequest, ListSigningProfilesResponse> {
         let input = ListSigningProfilesRequest(
             includeCanceled: includeCanceled, 
@@ -1161,7 +1161,7 @@ extension Signer {
     public func waitUntilSuccessfulSigningJob(
         _ input: DescribeSigningJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeSigningJobRequest, _>(
             acceptors: [
@@ -1182,7 +1182,7 @@ extension Signer {
     @inlinable
     public func waitUntilSuccessfulSigningJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeSigningJobRequest(
             jobId: jobId

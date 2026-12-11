@@ -125,7 +125,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Creates an Amazon Chime SDK messaging AppInstance under an AWS account. Only SDK messaging customers use this API. CreateAppInstance supports idempotency behavior as described in the AWS API Standard. identity
     @Sendable
     @inlinable
-    public func createAppInstance(_ input: CreateAppInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppInstanceResponse {
+    public func createAppInstance(_ input: CreateAppInstanceRequest, logger: Logger = .current) async throws -> CreateAppInstanceResponse {
         try await self.client.execute(
             operation: "CreateAppInstance", 
             path: "/app-instances", 
@@ -149,7 +149,7 @@ public struct ChimeSDKIdentity: AWSService {
         metadata: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppInstanceResponse {
         let input = CreateAppInstanceRequest(
             clientRequestToken: clientRequestToken, 
@@ -163,7 +163,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Promotes an AppInstanceUser or AppInstanceBot to an  AppInstanceAdmin. The promoted entity can perform the following actions.     ChannelModerator actions across all channels in the AppInstance.    DeleteChannelMessage actions.   Only an AppInstanceUser and AppInstanceBot can be promoted to an AppInstanceAdmin role.
     @Sendable
     @inlinable
-    public func createAppInstanceAdmin(_ input: CreateAppInstanceAdminRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppInstanceAdminResponse {
+    public func createAppInstanceAdmin(_ input: CreateAppInstanceAdminRequest, logger: Logger = .current) async throws -> CreateAppInstanceAdminResponse {
         try await self.client.execute(
             operation: "CreateAppInstanceAdmin", 
             path: "/app-instances/{AppInstanceArn}/admins", 
@@ -183,7 +183,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func createAppInstanceAdmin(
         appInstanceAdminArn: String,
         appInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppInstanceAdminResponse {
         let input = CreateAppInstanceAdminRequest(
             appInstanceAdminArn: appInstanceAdminArn, 
@@ -195,7 +195,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Creates a bot under an Amazon Chime AppInstance. The request consists of a  unique Configuration and Name for that bot.
     @Sendable
     @inlinable
-    public func createAppInstanceBot(_ input: CreateAppInstanceBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppInstanceBotResponse {
+    public func createAppInstanceBot(_ input: CreateAppInstanceBotRequest, logger: Logger = .current) async throws -> CreateAppInstanceBotResponse {
         try await self.client.execute(
             operation: "CreateAppInstanceBot", 
             path: "/app-instance-bots", 
@@ -223,7 +223,7 @@ public struct ChimeSDKIdentity: AWSService {
         metadata: String? = nil,
         name: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppInstanceBotResponse {
         let input = CreateAppInstanceBotRequest(
             appInstanceArn: appInstanceArn, 
@@ -239,7 +239,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Creates a user under an Amazon Chime AppInstance. The request consists of a unique appInstanceUserId and Name for that user.
     @Sendable
     @inlinable
-    public func createAppInstanceUser(_ input: CreateAppInstanceUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppInstanceUserResponse {
+    public func createAppInstanceUser(_ input: CreateAppInstanceUserRequest, logger: Logger = .current) async throws -> CreateAppInstanceUserResponse {
         try await self.client.execute(
             operation: "CreateAppInstanceUser", 
             path: "/app-instance-users", 
@@ -269,7 +269,7 @@ public struct ChimeSDKIdentity: AWSService {
         metadata: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppInstanceUserResponse {
         let input = CreateAppInstanceUserRequest(
             appInstanceArn: appInstanceArn, 
@@ -286,7 +286,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Deletes an AppInstance and all associated data asynchronously.
     @Sendable
     @inlinable
-    public func deleteAppInstance(_ input: DeleteAppInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAppInstance(_ input: DeleteAppInstanceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAppInstance", 
             path: "/app-instances/{AppInstanceArn}", 
@@ -304,7 +304,7 @@ public struct ChimeSDKIdentity: AWSService {
     @inlinable
     public func deleteAppInstance(
         appInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAppInstanceRequest(
             appInstanceArn: appInstanceArn
@@ -315,7 +315,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Demotes an AppInstanceAdmin to an AppInstanceUser or  AppInstanceBot. This action does not delete the user.
     @Sendable
     @inlinable
-    public func deleteAppInstanceAdmin(_ input: DeleteAppInstanceAdminRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAppInstanceAdmin(_ input: DeleteAppInstanceAdminRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAppInstanceAdmin", 
             path: "/app-instances/{AppInstanceArn}/admins/{AppInstanceAdminArn}", 
@@ -335,7 +335,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func deleteAppInstanceAdmin(
         appInstanceAdminArn: String,
         appInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAppInstanceAdminRequest(
             appInstanceAdminArn: appInstanceAdminArn, 
@@ -347,7 +347,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Deletes an AppInstanceBot.
     @Sendable
     @inlinable
-    public func deleteAppInstanceBot(_ input: DeleteAppInstanceBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAppInstanceBot(_ input: DeleteAppInstanceBotRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAppInstanceBot", 
             path: "/app-instance-bots/{AppInstanceBotArn}", 
@@ -365,7 +365,7 @@ public struct ChimeSDKIdentity: AWSService {
     @inlinable
     public func deleteAppInstanceBot(
         appInstanceBotArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAppInstanceBotRequest(
             appInstanceBotArn: appInstanceBotArn
@@ -376,7 +376,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Deletes an AppInstanceUser.
     @Sendable
     @inlinable
-    public func deleteAppInstanceUser(_ input: DeleteAppInstanceUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAppInstanceUser(_ input: DeleteAppInstanceUserRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAppInstanceUser", 
             path: "/app-instance-users/{AppInstanceUserArn}", 
@@ -394,7 +394,7 @@ public struct ChimeSDKIdentity: AWSService {
     @inlinable
     public func deleteAppInstanceUser(
         appInstanceUserArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn
@@ -405,7 +405,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Deregisters an AppInstanceUserEndpoint.
     @Sendable
     @inlinable
-    public func deregisterAppInstanceUserEndpoint(_ input: DeregisterAppInstanceUserEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deregisterAppInstanceUserEndpoint(_ input: DeregisterAppInstanceUserEndpointRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeregisterAppInstanceUserEndpoint", 
             path: "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}", 
@@ -425,7 +425,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func deregisterAppInstanceUserEndpoint(
         appInstanceUserArn: String,
         endpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeregisterAppInstanceUserEndpointRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -437,7 +437,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Returns the full details of an AppInstance.
     @Sendable
     @inlinable
-    public func describeAppInstance(_ input: DescribeAppInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppInstanceResponse {
+    public func describeAppInstance(_ input: DescribeAppInstanceRequest, logger: Logger = .current) async throws -> DescribeAppInstanceResponse {
         try await self.client.execute(
             operation: "DescribeAppInstance", 
             path: "/app-instances/{AppInstanceArn}", 
@@ -455,7 +455,7 @@ public struct ChimeSDKIdentity: AWSService {
     @inlinable
     public func describeAppInstance(
         appInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppInstanceResponse {
         let input = DescribeAppInstanceRequest(
             appInstanceArn: appInstanceArn
@@ -466,7 +466,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Returns the full details of an AppInstanceAdmin.
     @Sendable
     @inlinable
-    public func describeAppInstanceAdmin(_ input: DescribeAppInstanceAdminRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppInstanceAdminResponse {
+    public func describeAppInstanceAdmin(_ input: DescribeAppInstanceAdminRequest, logger: Logger = .current) async throws -> DescribeAppInstanceAdminResponse {
         try await self.client.execute(
             operation: "DescribeAppInstanceAdmin", 
             path: "/app-instances/{AppInstanceArn}/admins/{AppInstanceAdminArn}", 
@@ -486,7 +486,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func describeAppInstanceAdmin(
         appInstanceAdminArn: String,
         appInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppInstanceAdminResponse {
         let input = DescribeAppInstanceAdminRequest(
             appInstanceAdminArn: appInstanceAdminArn, 
@@ -498,7 +498,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// The AppInstanceBot's information.
     @Sendable
     @inlinable
-    public func describeAppInstanceBot(_ input: DescribeAppInstanceBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppInstanceBotResponse {
+    public func describeAppInstanceBot(_ input: DescribeAppInstanceBotRequest, logger: Logger = .current) async throws -> DescribeAppInstanceBotResponse {
         try await self.client.execute(
             operation: "DescribeAppInstanceBot", 
             path: "/app-instance-bots/{AppInstanceBotArn}", 
@@ -516,7 +516,7 @@ public struct ChimeSDKIdentity: AWSService {
     @inlinable
     public func describeAppInstanceBot(
         appInstanceBotArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppInstanceBotResponse {
         let input = DescribeAppInstanceBotRequest(
             appInstanceBotArn: appInstanceBotArn
@@ -527,7 +527,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Returns the full details of an AppInstanceUser.
     @Sendable
     @inlinable
-    public func describeAppInstanceUser(_ input: DescribeAppInstanceUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppInstanceUserResponse {
+    public func describeAppInstanceUser(_ input: DescribeAppInstanceUserRequest, logger: Logger = .current) async throws -> DescribeAppInstanceUserResponse {
         try await self.client.execute(
             operation: "DescribeAppInstanceUser", 
             path: "/app-instance-users/{AppInstanceUserArn}", 
@@ -545,7 +545,7 @@ public struct ChimeSDKIdentity: AWSService {
     @inlinable
     public func describeAppInstanceUser(
         appInstanceUserArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppInstanceUserResponse {
         let input = DescribeAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn
@@ -556,7 +556,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Returns the full details of an AppInstanceUserEndpoint.
     @Sendable
     @inlinable
-    public func describeAppInstanceUserEndpoint(_ input: DescribeAppInstanceUserEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppInstanceUserEndpointResponse {
+    public func describeAppInstanceUserEndpoint(_ input: DescribeAppInstanceUserEndpointRequest, logger: Logger = .current) async throws -> DescribeAppInstanceUserEndpointResponse {
         try await self.client.execute(
             operation: "DescribeAppInstanceUserEndpoint", 
             path: "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}", 
@@ -576,7 +576,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func describeAppInstanceUserEndpoint(
         appInstanceUserArn: String,
         endpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppInstanceUserEndpointResponse {
         let input = DescribeAppInstanceUserEndpointRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -588,7 +588,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Gets the retention settings for an AppInstance.
     @Sendable
     @inlinable
-    public func getAppInstanceRetentionSettings(_ input: GetAppInstanceRetentionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppInstanceRetentionSettingsResponse {
+    public func getAppInstanceRetentionSettings(_ input: GetAppInstanceRetentionSettingsRequest, logger: Logger = .current) async throws -> GetAppInstanceRetentionSettingsResponse {
         try await self.client.execute(
             operation: "GetAppInstanceRetentionSettings", 
             path: "/app-instances/{AppInstanceArn}/retention-settings", 
@@ -606,7 +606,7 @@ public struct ChimeSDKIdentity: AWSService {
     @inlinable
     public func getAppInstanceRetentionSettings(
         appInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppInstanceRetentionSettingsResponse {
         let input = GetAppInstanceRetentionSettingsRequest(
             appInstanceArn: appInstanceArn
@@ -617,7 +617,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Returns a list of the administrators in the AppInstance.
     @Sendable
     @inlinable
-    public func listAppInstanceAdmins(_ input: ListAppInstanceAdminsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppInstanceAdminsResponse {
+    public func listAppInstanceAdmins(_ input: ListAppInstanceAdminsRequest, logger: Logger = .current) async throws -> ListAppInstanceAdminsResponse {
         try await self.client.execute(
             operation: "ListAppInstanceAdmins", 
             path: "/app-instances/{AppInstanceArn}/admins", 
@@ -639,7 +639,7 @@ public struct ChimeSDKIdentity: AWSService {
         appInstanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppInstanceAdminsResponse {
         let input = ListAppInstanceAdminsRequest(
             appInstanceArn: appInstanceArn, 
@@ -652,7 +652,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Lists all AppInstanceBots created under a single AppInstance.
     @Sendable
     @inlinable
-    public func listAppInstanceBots(_ input: ListAppInstanceBotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppInstanceBotsResponse {
+    public func listAppInstanceBots(_ input: ListAppInstanceBotsRequest, logger: Logger = .current) async throws -> ListAppInstanceBotsResponse {
         try await self.client.execute(
             operation: "ListAppInstanceBots", 
             path: "/app-instance-bots", 
@@ -674,7 +674,7 @@ public struct ChimeSDKIdentity: AWSService {
         appInstanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppInstanceBotsResponse {
         let input = ListAppInstanceBotsRequest(
             appInstanceArn: appInstanceArn, 
@@ -687,7 +687,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Lists all the AppInstanceUserEndpoints created under a single AppInstanceUser.
     @Sendable
     @inlinable
-    public func listAppInstanceUserEndpoints(_ input: ListAppInstanceUserEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppInstanceUserEndpointsResponse {
+    public func listAppInstanceUserEndpoints(_ input: ListAppInstanceUserEndpointsRequest, logger: Logger = .current) async throws -> ListAppInstanceUserEndpointsResponse {
         try await self.client.execute(
             operation: "ListAppInstanceUserEndpoints", 
             path: "/app-instance-users/{AppInstanceUserArn}/endpoints", 
@@ -709,7 +709,7 @@ public struct ChimeSDKIdentity: AWSService {
         appInstanceUserArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppInstanceUserEndpointsResponse {
         let input = ListAppInstanceUserEndpointsRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -722,7 +722,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// List all AppInstanceUsers created under a single AppInstance.
     @Sendable
     @inlinable
-    public func listAppInstanceUsers(_ input: ListAppInstanceUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppInstanceUsersResponse {
+    public func listAppInstanceUsers(_ input: ListAppInstanceUsersRequest, logger: Logger = .current) async throws -> ListAppInstanceUsersResponse {
         try await self.client.execute(
             operation: "ListAppInstanceUsers", 
             path: "/app-instance-users", 
@@ -744,7 +744,7 @@ public struct ChimeSDKIdentity: AWSService {
         appInstanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppInstanceUsersResponse {
         let input = ListAppInstanceUsersRequest(
             appInstanceArn: appInstanceArn, 
@@ -757,7 +757,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Lists all Amazon Chime AppInstances created under a single AWS account.
     @Sendable
     @inlinable
-    public func listAppInstances(_ input: ListAppInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppInstancesResponse {
+    public func listAppInstances(_ input: ListAppInstancesRequest, logger: Logger = .current) async throws -> ListAppInstancesResponse {
         try await self.client.execute(
             operation: "ListAppInstances", 
             path: "/app-instances", 
@@ -777,7 +777,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func listAppInstances(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppInstancesResponse {
         let input = ListAppInstancesRequest(
             maxResults: maxResults, 
@@ -789,7 +789,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Lists the tags applied to an Amazon Chime SDK identity resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -807,7 +807,7 @@ public struct ChimeSDKIdentity: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -818,7 +818,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Sets the amount of time in days that a given AppInstance retains data.
     @Sendable
     @inlinable
-    public func putAppInstanceRetentionSettings(_ input: PutAppInstanceRetentionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAppInstanceRetentionSettingsResponse {
+    public func putAppInstanceRetentionSettings(_ input: PutAppInstanceRetentionSettingsRequest, logger: Logger = .current) async throws -> PutAppInstanceRetentionSettingsResponse {
         try await self.client.execute(
             operation: "PutAppInstanceRetentionSettings", 
             path: "/app-instances/{AppInstanceArn}/retention-settings", 
@@ -838,7 +838,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func putAppInstanceRetentionSettings(
         appInstanceArn: String,
         appInstanceRetentionSettings: AppInstanceRetentionSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAppInstanceRetentionSettingsResponse {
         let input = PutAppInstanceRetentionSettingsRequest(
             appInstanceArn: appInstanceArn, 
@@ -850,7 +850,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Sets the number of days before the AppInstanceUser is automatically deleted.  A background process deletes expired AppInstanceUsers within 6 hours of expiration.  Actual deletion times may vary. Expired AppInstanceUsers that have not yet been deleted appear as active, and you can update  their expiration settings. The system honors the new settings.
     @Sendable
     @inlinable
-    public func putAppInstanceUserExpirationSettings(_ input: PutAppInstanceUserExpirationSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAppInstanceUserExpirationSettingsResponse {
+    public func putAppInstanceUserExpirationSettings(_ input: PutAppInstanceUserExpirationSettingsRequest, logger: Logger = .current) async throws -> PutAppInstanceUserExpirationSettingsResponse {
         try await self.client.execute(
             operation: "PutAppInstanceUserExpirationSettings", 
             path: "/app-instance-users/{AppInstanceUserArn}/expiration-settings", 
@@ -870,7 +870,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func putAppInstanceUserExpirationSettings(
         appInstanceUserArn: String,
         expirationSettings: ExpirationSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAppInstanceUserExpirationSettingsResponse {
         let input = PutAppInstanceUserExpirationSettingsRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -882,7 +882,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Registers an endpoint under an Amazon Chime AppInstanceUser. The endpoint receives messages for a user. For push notifications, the endpoint is a mobile device used to receive mobile push notifications for a user.
     @Sendable
     @inlinable
-    public func registerAppInstanceUserEndpoint(_ input: RegisterAppInstanceUserEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterAppInstanceUserEndpointResponse {
+    public func registerAppInstanceUserEndpoint(_ input: RegisterAppInstanceUserEndpointRequest, logger: Logger = .current) async throws -> RegisterAppInstanceUserEndpointResponse {
         try await self.client.execute(
             operation: "RegisterAppInstanceUserEndpoint", 
             path: "/app-instance-users/{AppInstanceUserArn}/endpoints", 
@@ -912,7 +912,7 @@ public struct ChimeSDKIdentity: AWSService {
         name: String? = nil,
         resourceArn: String,
         type: AppInstanceUserEndpointType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterAppInstanceUserEndpointResponse {
         let input = RegisterAppInstanceUserEndpointRequest(
             allowMessages: allowMessages, 
@@ -929,7 +929,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Applies the specified tags to the specified Amazon Chime SDK identity resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags?operation=tag-resource", 
@@ -949,7 +949,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -961,7 +961,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Removes the specified tags from the specified Amazon Chime SDK identity resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags?operation=untag-resource", 
@@ -981,7 +981,7 @@ public struct ChimeSDKIdentity: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -993,7 +993,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Updates AppInstance metadata.
     @Sendable
     @inlinable
-    public func updateAppInstance(_ input: UpdateAppInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppInstanceResponse {
+    public func updateAppInstance(_ input: UpdateAppInstanceRequest, logger: Logger = .current) async throws -> UpdateAppInstanceResponse {
         try await self.client.execute(
             operation: "UpdateAppInstance", 
             path: "/app-instances/{AppInstanceArn}", 
@@ -1015,7 +1015,7 @@ public struct ChimeSDKIdentity: AWSService {
         appInstanceArn: String,
         metadata: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppInstanceResponse {
         let input = UpdateAppInstanceRequest(
             appInstanceArn: appInstanceArn, 
@@ -1028,7 +1028,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Updates the name and metadata of an AppInstanceBot.
     @Sendable
     @inlinable
-    public func updateAppInstanceBot(_ input: UpdateAppInstanceBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppInstanceBotResponse {
+    public func updateAppInstanceBot(_ input: UpdateAppInstanceBotRequest, logger: Logger = .current) async throws -> UpdateAppInstanceBotResponse {
         try await self.client.execute(
             operation: "UpdateAppInstanceBot", 
             path: "/app-instance-bots/{AppInstanceBotArn}", 
@@ -1052,7 +1052,7 @@ public struct ChimeSDKIdentity: AWSService {
         configuration: Configuration? = nil,
         metadata: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppInstanceBotResponse {
         let input = UpdateAppInstanceBotRequest(
             appInstanceBotArn: appInstanceBotArn, 
@@ -1066,7 +1066,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Updates the details of an AppInstanceUser. You can update names and metadata.
     @Sendable
     @inlinable
-    public func updateAppInstanceUser(_ input: UpdateAppInstanceUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppInstanceUserResponse {
+    public func updateAppInstanceUser(_ input: UpdateAppInstanceUserRequest, logger: Logger = .current) async throws -> UpdateAppInstanceUserResponse {
         try await self.client.execute(
             operation: "UpdateAppInstanceUser", 
             path: "/app-instance-users/{AppInstanceUserArn}", 
@@ -1088,7 +1088,7 @@ public struct ChimeSDKIdentity: AWSService {
         appInstanceUserArn: String,
         metadata: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppInstanceUserResponse {
         let input = UpdateAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -1101,7 +1101,7 @@ public struct ChimeSDKIdentity: AWSService {
     /// Updates the details of an AppInstanceUserEndpoint. You can update the name and AllowMessage values.
     @Sendable
     @inlinable
-    public func updateAppInstanceUserEndpoint(_ input: UpdateAppInstanceUserEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppInstanceUserEndpointResponse {
+    public func updateAppInstanceUserEndpoint(_ input: UpdateAppInstanceUserEndpointRequest, logger: Logger = .current) async throws -> UpdateAppInstanceUserEndpointResponse {
         try await self.client.execute(
             operation: "UpdateAppInstanceUserEndpoint", 
             path: "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}", 
@@ -1125,7 +1125,7 @@ public struct ChimeSDKIdentity: AWSService {
         appInstanceUserArn: String,
         endpointId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppInstanceUserEndpointResponse {
         let input = UpdateAppInstanceUserEndpointRequest(
             allowMessages: allowMessages, 
@@ -1158,7 +1158,7 @@ extension ChimeSDKIdentity {
     @inlinable
     public func listAppInstanceAdminsPaginator(
         _ input: ListAppInstanceAdminsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppInstanceAdminsRequest, ListAppInstanceAdminsResponse> {
         return .init(
             input: input,
@@ -1178,7 +1178,7 @@ extension ChimeSDKIdentity {
     public func listAppInstanceAdminsPaginator(
         appInstanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppInstanceAdminsRequest, ListAppInstanceAdminsResponse> {
         let input = ListAppInstanceAdminsRequest(
             appInstanceArn: appInstanceArn, 
@@ -1195,7 +1195,7 @@ extension ChimeSDKIdentity {
     @inlinable
     public func listAppInstanceBotsPaginator(
         _ input: ListAppInstanceBotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppInstanceBotsRequest, ListAppInstanceBotsResponse> {
         return .init(
             input: input,
@@ -1215,7 +1215,7 @@ extension ChimeSDKIdentity {
     public func listAppInstanceBotsPaginator(
         appInstanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppInstanceBotsRequest, ListAppInstanceBotsResponse> {
         let input = ListAppInstanceBotsRequest(
             appInstanceArn: appInstanceArn, 
@@ -1232,7 +1232,7 @@ extension ChimeSDKIdentity {
     @inlinable
     public func listAppInstanceUserEndpointsPaginator(
         _ input: ListAppInstanceUserEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppInstanceUserEndpointsRequest, ListAppInstanceUserEndpointsResponse> {
         return .init(
             input: input,
@@ -1252,7 +1252,7 @@ extension ChimeSDKIdentity {
     public func listAppInstanceUserEndpointsPaginator(
         appInstanceUserArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppInstanceUserEndpointsRequest, ListAppInstanceUserEndpointsResponse> {
         let input = ListAppInstanceUserEndpointsRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -1269,7 +1269,7 @@ extension ChimeSDKIdentity {
     @inlinable
     public func listAppInstanceUsersPaginator(
         _ input: ListAppInstanceUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppInstanceUsersRequest, ListAppInstanceUsersResponse> {
         return .init(
             input: input,
@@ -1289,7 +1289,7 @@ extension ChimeSDKIdentity {
     public func listAppInstanceUsersPaginator(
         appInstanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppInstanceUsersRequest, ListAppInstanceUsersResponse> {
         let input = ListAppInstanceUsersRequest(
             appInstanceArn: appInstanceArn, 
@@ -1306,7 +1306,7 @@ extension ChimeSDKIdentity {
     @inlinable
     public func listAppInstancesPaginator(
         _ input: ListAppInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppInstancesRequest, ListAppInstancesResponse> {
         return .init(
             input: input,
@@ -1324,7 +1324,7 @@ extension ChimeSDKIdentity {
     @inlinable
     public func listAppInstancesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppInstancesRequest, ListAppInstancesResponse> {
         let input = ListAppInstancesRequest(
             maxResults: maxResults

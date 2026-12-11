@@ -171,7 +171,7 @@ public struct Transcribe: AWSService {
     /// Creates a new Call Analytics category. All categories are automatically applied to your Call Analytics transcriptions. Note that in order to apply categories to your transcriptions, you must create them before submitting your transcription request, as categories cannot be applied retroactively. When creating a new category, you can use the InputType parameter to  label the category as a POST_CALL or a REAL_TIME category.  POST_CALL categories can only be applied to post-call transcriptions and  REAL_TIME categories can only be applied to real-time transcriptions. If you  do not include InputType, your category is created as a  POST_CALL category by default. Call Analytics categories are composed of rules. For each category, you must create between 1 and 20 rules. Rules can include these parameters: , , , and . To update an existing category, see . To learn more about Call Analytics categories, see Creating categories for post-call transcriptions and Creating categories for real-time transcriptions.
     @Sendable
     @inlinable
-    public func createCallAnalyticsCategory(_ input: CreateCallAnalyticsCategoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCallAnalyticsCategoryResponse {
+    public func createCallAnalyticsCategory(_ input: CreateCallAnalyticsCategoryRequest, logger: Logger = .current) async throws -> CreateCallAnalyticsCategoryResponse {
         try await self.client.execute(
             operation: "CreateCallAnalyticsCategory", 
             path: "/callanalyticscategories/{CategoryName}", 
@@ -195,7 +195,7 @@ public struct Transcribe: AWSService {
         inputType: InputType? = nil,
         rules: [Rule],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCallAnalyticsCategoryResponse {
         let input = CreateCallAnalyticsCategoryRequest(
             categoryName: categoryName, 
@@ -209,7 +209,7 @@ public struct Transcribe: AWSService {
     /// Creates a new custom language model. When creating a new custom language model, you must specify:   If you want a Wideband (audio sample rates over 16,000 Hz) or Narrowband (audio sample rates under 16,000 Hz) base model   The location of your training and tuning files (this must be an Amazon S3 URI)   The language of your model   A unique name for your model
     @Sendable
     @inlinable
-    public func createLanguageModel(_ input: CreateLanguageModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLanguageModelResponse {
+    public func createLanguageModel(_ input: CreateLanguageModelRequest, logger: Logger = .current) async throws -> CreateLanguageModelResponse {
         try await self.client.execute(
             operation: "CreateLanguageModel", 
             path: "/languagemodels/{ModelName}", 
@@ -237,7 +237,7 @@ public struct Transcribe: AWSService {
         languageCode: CLMLanguageCode,
         modelName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLanguageModelResponse {
         let input = CreateLanguageModelRequest(
             baseModelName: baseModelName, 
@@ -253,7 +253,7 @@ public struct Transcribe: AWSService {
     /// Creates a new custom medical vocabulary. Before creating a new custom medical vocabulary, you must first upload a text file that contains your vocabulary table into an Amazon S3 bucket. Note that this differs from , where you can include a list of terms within your request using the Phrases flag; CreateMedicalVocabulary does not support the Phrases flag and only accepts vocabularies in table format. Each language has a character set that contains all allowed characters for that specific language. If you use unsupported characters, your custom vocabulary request fails. Refer to Character Sets for Custom Vocabularies to get the character set for your language. For more information, see Custom vocabularies.
     @Sendable
     @inlinable
-    public func createMedicalVocabulary(_ input: CreateMedicalVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMedicalVocabularyResponse {
+    public func createMedicalVocabulary(_ input: CreateMedicalVocabularyRequest, logger: Logger = .current) async throws -> CreateMedicalVocabularyResponse {
         try await self.client.execute(
             operation: "CreateMedicalVocabulary", 
             path: "/medicalvocabularies/{VocabularyName}", 
@@ -277,7 +277,7 @@ public struct Transcribe: AWSService {
         tags: [Tag]? = nil,
         vocabularyFileUri: String,
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMedicalVocabularyResponse {
         let input = CreateMedicalVocabularyRequest(
             languageCode: languageCode, 
@@ -291,7 +291,7 @@ public struct Transcribe: AWSService {
     /// Creates a new custom vocabulary. When creating a new custom vocabulary, you can either upload a text file that contains your new entries, phrases, and terms into an Amazon S3 bucket and include the URI in your request. Or you can include a list of terms directly in your request using the Phrases flag. Each language has a character set that contains all allowed characters for that specific language. If you use unsupported characters, your custom vocabulary request fails. Refer to Character Sets for Custom Vocabularies to get the character set for your language. For more information, see Custom vocabularies.
     @Sendable
     @inlinable
-    public func createVocabulary(_ input: CreateVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVocabularyResponse {
+    public func createVocabulary(_ input: CreateVocabularyRequest, logger: Logger = .current) async throws -> CreateVocabularyResponse {
         try await self.client.execute(
             operation: "CreateVocabulary", 
             path: "/vocabularies/{VocabularyName}", 
@@ -321,7 +321,7 @@ public struct Transcribe: AWSService {
         tags: [Tag]? = nil,
         vocabularyFileUri: String? = nil,
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVocabularyResponse {
         let input = CreateVocabularyRequest(
             dataAccessRoleArn: dataAccessRoleArn, 
@@ -338,7 +338,7 @@ public struct Transcribe: AWSService {
     /// Creates a new custom vocabulary filter. You can use custom vocabulary filters to mask, delete, or flag specific words from your transcript. Custom vocabulary filters are commonly used to mask profanity in transcripts. Each language has a character set that contains all allowed characters for that specific language. If you use unsupported characters, your custom vocabulary filter request fails. Refer to Character Sets for Custom Vocabularies to get the character set for your language. For more information, see Vocabulary filtering.
     @Sendable
     @inlinable
-    public func createVocabularyFilter(_ input: CreateVocabularyFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVocabularyFilterResponse {
+    public func createVocabularyFilter(_ input: CreateVocabularyFilterRequest, logger: Logger = .current) async throws -> CreateVocabularyFilterResponse {
         try await self.client.execute(
             operation: "CreateVocabularyFilter", 
             path: "/vocabularyFilters/{VocabularyFilterName}", 
@@ -368,7 +368,7 @@ public struct Transcribe: AWSService {
         vocabularyFilterFileUri: String? = nil,
         vocabularyFilterName: String,
         words: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVocabularyFilterResponse {
         let input = CreateVocabularyFilterRequest(
             dataAccessRoleArn: dataAccessRoleArn, 
@@ -385,7 +385,7 @@ public struct Transcribe: AWSService {
     /// Deletes a Call Analytics category. To use this operation, specify the name of the category you want to delete using CategoryName. Category names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteCallAnalyticsCategory(_ input: DeleteCallAnalyticsCategoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCallAnalyticsCategoryResponse {
+    public func deleteCallAnalyticsCategory(_ input: DeleteCallAnalyticsCategoryRequest, logger: Logger = .current) async throws -> DeleteCallAnalyticsCategoryResponse {
         try await self.client.execute(
             operation: "DeleteCallAnalyticsCategory", 
             path: "/callanalyticscategories/{CategoryName}", 
@@ -403,7 +403,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteCallAnalyticsCategory(
         categoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCallAnalyticsCategoryResponse {
         let input = DeleteCallAnalyticsCategoryRequest(
             categoryName: categoryName
@@ -414,7 +414,7 @@ public struct Transcribe: AWSService {
     /// Deletes a Call Analytics job. To use this operation, specify the name of the job you want to delete using CallAnalyticsJobName. Job names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteCallAnalyticsJob(_ input: DeleteCallAnalyticsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCallAnalyticsJobResponse {
+    public func deleteCallAnalyticsJob(_ input: DeleteCallAnalyticsJobRequest, logger: Logger = .current) async throws -> DeleteCallAnalyticsJobResponse {
         try await self.client.execute(
             operation: "DeleteCallAnalyticsJob", 
             path: "/callanalyticsjobs/{CallAnalyticsJobName}", 
@@ -432,7 +432,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteCallAnalyticsJob(
         callAnalyticsJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCallAnalyticsJobResponse {
         let input = DeleteCallAnalyticsJobRequest(
             callAnalyticsJobName: callAnalyticsJobName
@@ -443,7 +443,7 @@ public struct Transcribe: AWSService {
     /// Deletes a custom language model. To use this operation, specify the name of the language model you want to delete using ModelName. custom language model names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteLanguageModel(_ input: DeleteLanguageModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLanguageModel(_ input: DeleteLanguageModelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLanguageModel", 
             path: "/languagemodels/{ModelName}", 
@@ -461,7 +461,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteLanguageModel(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLanguageModelRequest(
             modelName: modelName
@@ -472,7 +472,7 @@ public struct Transcribe: AWSService {
     /// Deletes a Medical Scribe job. To use this operation, specify the name of the job you want to delete using MedicalScribeJobName. Job names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteMedicalScribeJob(_ input: DeleteMedicalScribeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMedicalScribeJob(_ input: DeleteMedicalScribeJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMedicalScribeJob", 
             path: "/medicalscribejobs/{MedicalScribeJobName}", 
@@ -490,7 +490,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteMedicalScribeJob(
         medicalScribeJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMedicalScribeJobRequest(
             medicalScribeJobName: medicalScribeJobName
@@ -501,7 +501,7 @@ public struct Transcribe: AWSService {
     /// Deletes a medical transcription job. To use this operation, specify the name of the job you want to delete using MedicalTranscriptionJobName. Job names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteMedicalTranscriptionJob(_ input: DeleteMedicalTranscriptionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMedicalTranscriptionJob(_ input: DeleteMedicalTranscriptionJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMedicalTranscriptionJob", 
             path: "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}", 
@@ -519,7 +519,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteMedicalTranscriptionJob(
         medicalTranscriptionJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMedicalTranscriptionJobRequest(
             medicalTranscriptionJobName: medicalTranscriptionJobName
@@ -530,7 +530,7 @@ public struct Transcribe: AWSService {
     /// Deletes a custom medical vocabulary. To use this operation, specify the name of the custom vocabulary you want to delete using VocabularyName. Custom vocabulary names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteMedicalVocabulary(_ input: DeleteMedicalVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMedicalVocabulary(_ input: DeleteMedicalVocabularyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMedicalVocabulary", 
             path: "/medicalvocabularies/{VocabularyName}", 
@@ -548,7 +548,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteMedicalVocabulary(
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMedicalVocabularyRequest(
             vocabularyName: vocabularyName
@@ -559,7 +559,7 @@ public struct Transcribe: AWSService {
     /// Deletes a transcription job. To use this operation, specify the name of the job you want to delete using TranscriptionJobName. Job names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteTranscriptionJob(_ input: DeleteTranscriptionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTranscriptionJob(_ input: DeleteTranscriptionJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTranscriptionJob", 
             path: "/transcriptionjobs/{TranscriptionJobName}", 
@@ -577,7 +577,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteTranscriptionJob(
         transcriptionJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTranscriptionJobRequest(
             transcriptionJobName: transcriptionJobName
@@ -588,7 +588,7 @@ public struct Transcribe: AWSService {
     /// Deletes a custom vocabulary. To use this operation, specify the name of the custom vocabulary you want to delete using VocabularyName. Custom vocabulary names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteVocabulary(_ input: DeleteVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVocabulary(_ input: DeleteVocabularyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVocabulary", 
             path: "/vocabularies/{VocabularyName}", 
@@ -606,7 +606,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteVocabulary(
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVocabularyRequest(
             vocabularyName: vocabularyName
@@ -617,7 +617,7 @@ public struct Transcribe: AWSService {
     /// Deletes a custom vocabulary filter. To use this operation, specify the name of the custom vocabulary filter you want to delete using VocabularyFilterName. Custom vocabulary filter names are case sensitive.
     @Sendable
     @inlinable
-    public func deleteVocabularyFilter(_ input: DeleteVocabularyFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVocabularyFilter(_ input: DeleteVocabularyFilterRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVocabularyFilter", 
             path: "/vocabularyFilters/{VocabularyFilterName}", 
@@ -635,7 +635,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func deleteVocabularyFilter(
         vocabularyFilterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVocabularyFilterRequest(
             vocabularyFilterName: vocabularyFilterName
@@ -646,7 +646,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified custom language model. This operation also shows if the base language model that you used to create your custom language model has been updated. If Amazon Transcribe has updated the base model, you can create a new custom language model using the updated base model. If you tried to create a new custom language model and the request wasn't successful, you can use DescribeLanguageModel to help identify the reason for this failure.
     @Sendable
     @inlinable
-    public func describeLanguageModel(_ input: DescribeLanguageModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLanguageModelResponse {
+    public func describeLanguageModel(_ input: DescribeLanguageModelRequest, logger: Logger = .current) async throws -> DescribeLanguageModelResponse {
         try await self.client.execute(
             operation: "DescribeLanguageModel", 
             path: "/languagemodels/{ModelName}", 
@@ -664,7 +664,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func describeLanguageModel(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLanguageModelResponse {
         let input = DescribeLanguageModelRequest(
             modelName: modelName
@@ -675,7 +675,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified Call Analytics category. To get a list of your Call Analytics categories, use the  operation.
     @Sendable
     @inlinable
-    public func getCallAnalyticsCategory(_ input: GetCallAnalyticsCategoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCallAnalyticsCategoryResponse {
+    public func getCallAnalyticsCategory(_ input: GetCallAnalyticsCategoryRequest, logger: Logger = .current) async throws -> GetCallAnalyticsCategoryResponse {
         try await self.client.execute(
             operation: "GetCallAnalyticsCategory", 
             path: "/callanalyticscategories/{CategoryName}", 
@@ -693,7 +693,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func getCallAnalyticsCategory(
         categoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCallAnalyticsCategoryResponse {
         let input = GetCallAnalyticsCategoryRequest(
             categoryName: categoryName
@@ -704,7 +704,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified Call Analytics job. To view the job's status, refer to CallAnalyticsJobStatus. If the status is COMPLETED, the job is finished. You can find your completed transcript at the URI specified in TranscriptFileUri. If the status is FAILED, FailureReason provides details on why your transcription job failed. If you enabled personally identifiable information (PII) redaction, the redacted transcript appears at the location specified in RedactedTranscriptFileUri. If you chose to redact the audio in your media file, you can find your redacted media file at the location specified in RedactedMediaFileUri. To get a list of your Call Analytics jobs, use the  operation.
     @Sendable
     @inlinable
-    public func getCallAnalyticsJob(_ input: GetCallAnalyticsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCallAnalyticsJobResponse {
+    public func getCallAnalyticsJob(_ input: GetCallAnalyticsJobRequest, logger: Logger = .current) async throws -> GetCallAnalyticsJobResponse {
         try await self.client.execute(
             operation: "GetCallAnalyticsJob", 
             path: "/callanalyticsjobs/{CallAnalyticsJobName}", 
@@ -722,7 +722,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func getCallAnalyticsJob(
         callAnalyticsJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCallAnalyticsJobResponse {
         let input = GetCallAnalyticsJobRequest(
             callAnalyticsJobName: callAnalyticsJobName
@@ -733,7 +733,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified Medical Scribe job. To view the status of the specified medical transcription job, check the MedicalScribeJobStatus field. If the status is COMPLETED, the job is finished. You can find the results at the location specified in MedicalScribeOutput.  If the status is FAILED, FailureReason provides details on why your Medical Scribe job failed. To get a list of your Medical Scribe jobs, use the  operation.
     @Sendable
     @inlinable
-    public func getMedicalScribeJob(_ input: GetMedicalScribeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMedicalScribeJobResponse {
+    public func getMedicalScribeJob(_ input: GetMedicalScribeJobRequest, logger: Logger = .current) async throws -> GetMedicalScribeJobResponse {
         try await self.client.execute(
             operation: "GetMedicalScribeJob", 
             path: "/medicalscribejobs/{MedicalScribeJobName}", 
@@ -751,7 +751,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func getMedicalScribeJob(
         medicalScribeJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMedicalScribeJobResponse {
         let input = GetMedicalScribeJobRequest(
             medicalScribeJobName: medicalScribeJobName
@@ -762,7 +762,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified medical transcription job. To view the status of the specified medical transcription job, check the TranscriptionJobStatus field. If the status is COMPLETED, the job is finished. You can find the results at the location specified in TranscriptFileUri. If the status is FAILED, FailureReason provides details on why your transcription job failed. To get a list of your medical transcription jobs, use the  operation.
     @Sendable
     @inlinable
-    public func getMedicalTranscriptionJob(_ input: GetMedicalTranscriptionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMedicalTranscriptionJobResponse {
+    public func getMedicalTranscriptionJob(_ input: GetMedicalTranscriptionJobRequest, logger: Logger = .current) async throws -> GetMedicalTranscriptionJobResponse {
         try await self.client.execute(
             operation: "GetMedicalTranscriptionJob", 
             path: "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}", 
@@ -780,7 +780,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func getMedicalTranscriptionJob(
         medicalTranscriptionJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMedicalTranscriptionJobResponse {
         let input = GetMedicalTranscriptionJobRequest(
             medicalTranscriptionJobName: medicalTranscriptionJobName
@@ -791,7 +791,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified custom medical vocabulary. To view the status of the specified custom medical vocabulary, check the VocabularyState field. If the status is READY, your custom vocabulary is available to use. If the status is FAILED, FailureReason provides details on why your vocabulary failed. To get a list of your custom medical vocabularies, use the  operation.
     @Sendable
     @inlinable
-    public func getMedicalVocabulary(_ input: GetMedicalVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMedicalVocabularyResponse {
+    public func getMedicalVocabulary(_ input: GetMedicalVocabularyRequest, logger: Logger = .current) async throws -> GetMedicalVocabularyResponse {
         try await self.client.execute(
             operation: "GetMedicalVocabulary", 
             path: "/medicalvocabularies/{VocabularyName}", 
@@ -809,7 +809,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func getMedicalVocabulary(
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMedicalVocabularyResponse {
         let input = GetMedicalVocabularyRequest(
             vocabularyName: vocabularyName
@@ -820,7 +820,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified transcription job. To view the status of the specified transcription job, check the TranscriptionJobStatus field. If the status is COMPLETED, the job is finished. You can find the results at the location specified in TranscriptFileUri. If the status is FAILED, FailureReason provides details on why your transcription job failed. If you enabled content redaction, the redacted transcript can be found at the location specified in RedactedTranscriptFileUri. To get a list of your transcription jobs, use the  operation.
     @Sendable
     @inlinable
-    public func getTranscriptionJob(_ input: GetTranscriptionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTranscriptionJobResponse {
+    public func getTranscriptionJob(_ input: GetTranscriptionJobRequest, logger: Logger = .current) async throws -> GetTranscriptionJobResponse {
         try await self.client.execute(
             operation: "GetTranscriptionJob", 
             path: "/transcriptionjobs/{TranscriptionJobName}", 
@@ -838,7 +838,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func getTranscriptionJob(
         transcriptionJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTranscriptionJobResponse {
         let input = GetTranscriptionJobRequest(
             transcriptionJobName: transcriptionJobName
@@ -849,7 +849,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified custom vocabulary. To view the status of the specified custom vocabulary, check the VocabularyState field. If the status is READY, your custom vocabulary is available to use. If the status is FAILED, FailureReason provides details on why your custom vocabulary failed. To get a list of your custom vocabularies, use the  operation.
     @Sendable
     @inlinable
-    public func getVocabulary(_ input: GetVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVocabularyResponse {
+    public func getVocabulary(_ input: GetVocabularyRequest, logger: Logger = .current) async throws -> GetVocabularyResponse {
         try await self.client.execute(
             operation: "GetVocabulary", 
             path: "/vocabularies/{VocabularyName}", 
@@ -867,7 +867,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func getVocabulary(
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVocabularyResponse {
         let input = GetVocabularyRequest(
             vocabularyName: vocabularyName
@@ -878,7 +878,7 @@ public struct Transcribe: AWSService {
     /// Provides information about the specified custom vocabulary filter. To get a list of your custom vocabulary filters, use the  operation.
     @Sendable
     @inlinable
-    public func getVocabularyFilter(_ input: GetVocabularyFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVocabularyFilterResponse {
+    public func getVocabularyFilter(_ input: GetVocabularyFilterRequest, logger: Logger = .current) async throws -> GetVocabularyFilterResponse {
         try await self.client.execute(
             operation: "GetVocabularyFilter", 
             path: "/vocabularyFilters/{VocabularyFilterName}", 
@@ -896,7 +896,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func getVocabularyFilter(
         vocabularyFilterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVocabularyFilterResponse {
         let input = GetVocabularyFilterRequest(
             vocabularyFilterName: vocabularyFilterName
@@ -907,7 +907,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of Call Analytics categories, including all rules that make up each category. To get detailed information about a specific Call Analytics category, use the  operation.
     @Sendable
     @inlinable
-    public func listCallAnalyticsCategories(_ input: ListCallAnalyticsCategoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCallAnalyticsCategoriesResponse {
+    public func listCallAnalyticsCategories(_ input: ListCallAnalyticsCategoriesRequest, logger: Logger = .current) async throws -> ListCallAnalyticsCategoriesResponse {
         try await self.client.execute(
             operation: "ListCallAnalyticsCategories", 
             path: "/callanalyticscategories", 
@@ -927,7 +927,7 @@ public struct Transcribe: AWSService {
     public func listCallAnalyticsCategories(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCallAnalyticsCategoriesResponse {
         let input = ListCallAnalyticsCategoriesRequest(
             maxResults: maxResults, 
@@ -939,7 +939,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of Call Analytics jobs that match the specified criteria. If no criteria are specified, all Call Analytics jobs are returned. To get detailed information about a specific Call Analytics job, use the  operation.
     @Sendable
     @inlinable
-    public func listCallAnalyticsJobs(_ input: ListCallAnalyticsJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCallAnalyticsJobsResponse {
+    public func listCallAnalyticsJobs(_ input: ListCallAnalyticsJobsRequest, logger: Logger = .current) async throws -> ListCallAnalyticsJobsResponse {
         try await self.client.execute(
             operation: "ListCallAnalyticsJobs", 
             path: "/callanalyticsjobs", 
@@ -963,7 +963,7 @@ public struct Transcribe: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: CallAnalyticsJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCallAnalyticsJobsResponse {
         let input = ListCallAnalyticsJobsRequest(
             jobNameContains: jobNameContains, 
@@ -977,7 +977,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of custom language models that match the specified criteria. If no criteria are specified, all custom language models are returned. To get detailed information about a specific custom language model, use the  operation.
     @Sendable
     @inlinable
-    public func listLanguageModels(_ input: ListLanguageModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLanguageModelsResponse {
+    public func listLanguageModels(_ input: ListLanguageModelsRequest, logger: Logger = .current) async throws -> ListLanguageModelsResponse {
         try await self.client.execute(
             operation: "ListLanguageModels", 
             path: "/languagemodels", 
@@ -1001,7 +1001,7 @@ public struct Transcribe: AWSService {
         nameContains: String? = nil,
         nextToken: String? = nil,
         statusEquals: ModelStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLanguageModelsResponse {
         let input = ListLanguageModelsRequest(
             maxResults: maxResults, 
@@ -1015,7 +1015,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of Medical Scribe jobs that match the specified criteria. If no criteria are specified, all Medical Scribe jobs are returned. To get detailed information about a specific Medical Scribe job, use the  operation.
     @Sendable
     @inlinable
-    public func listMedicalScribeJobs(_ input: ListMedicalScribeJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMedicalScribeJobsResponse {
+    public func listMedicalScribeJobs(_ input: ListMedicalScribeJobsRequest, logger: Logger = .current) async throws -> ListMedicalScribeJobsResponse {
         try await self.client.execute(
             operation: "ListMedicalScribeJobs", 
             path: "/medicalscribejobs", 
@@ -1039,7 +1039,7 @@ public struct Transcribe: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: MedicalScribeJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMedicalScribeJobsResponse {
         let input = ListMedicalScribeJobsRequest(
             jobNameContains: jobNameContains, 
@@ -1053,7 +1053,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of medical transcription jobs that match the specified criteria. If no criteria are specified, all medical transcription jobs are returned. To get detailed information about a specific medical transcription job, use the  operation.
     @Sendable
     @inlinable
-    public func listMedicalTranscriptionJobs(_ input: ListMedicalTranscriptionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMedicalTranscriptionJobsResponse {
+    public func listMedicalTranscriptionJobs(_ input: ListMedicalTranscriptionJobsRequest, logger: Logger = .current) async throws -> ListMedicalTranscriptionJobsResponse {
         try await self.client.execute(
             operation: "ListMedicalTranscriptionJobs", 
             path: "/medicaltranscriptionjobs", 
@@ -1077,7 +1077,7 @@ public struct Transcribe: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: TranscriptionJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMedicalTranscriptionJobsResponse {
         let input = ListMedicalTranscriptionJobsRequest(
             jobNameContains: jobNameContains, 
@@ -1091,7 +1091,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of custom medical vocabularies that match the specified criteria. If no criteria are specified, all custom medical vocabularies are returned. To get detailed information about a specific custom medical vocabulary, use the  operation.
     @Sendable
     @inlinable
-    public func listMedicalVocabularies(_ input: ListMedicalVocabulariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMedicalVocabulariesResponse {
+    public func listMedicalVocabularies(_ input: ListMedicalVocabulariesRequest, logger: Logger = .current) async throws -> ListMedicalVocabulariesResponse {
         try await self.client.execute(
             operation: "ListMedicalVocabularies", 
             path: "/medicalvocabularies", 
@@ -1115,7 +1115,7 @@ public struct Transcribe: AWSService {
         nameContains: String? = nil,
         nextToken: String? = nil,
         stateEquals: VocabularyState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMedicalVocabulariesResponse {
         let input = ListMedicalVocabulariesRequest(
             maxResults: maxResults, 
@@ -1129,7 +1129,7 @@ public struct Transcribe: AWSService {
     /// Lists all tags associated with the specified transcription job, vocabulary, model, or resource. To learn more about using tags with Amazon Transcribe, refer to Tagging resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1147,7 +1147,7 @@ public struct Transcribe: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1158,7 +1158,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of transcription jobs that match the specified criteria. If no criteria are specified, all transcription jobs are returned. To get detailed information about a specific transcription job, use the  operation.
     @Sendable
     @inlinable
-    public func listTranscriptionJobs(_ input: ListTranscriptionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTranscriptionJobsResponse {
+    public func listTranscriptionJobs(_ input: ListTranscriptionJobsRequest, logger: Logger = .current) async throws -> ListTranscriptionJobsResponse {
         try await self.client.execute(
             operation: "ListTranscriptionJobs", 
             path: "/transcriptionjobs", 
@@ -1182,7 +1182,7 @@ public struct Transcribe: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: TranscriptionJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTranscriptionJobsResponse {
         let input = ListTranscriptionJobsRequest(
             jobNameContains: jobNameContains, 
@@ -1196,7 +1196,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of custom vocabularies that match the specified criteria. If no criteria are specified, all custom vocabularies are returned. To get detailed information about a specific custom vocabulary, use the  operation.
     @Sendable
     @inlinable
-    public func listVocabularies(_ input: ListVocabulariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVocabulariesResponse {
+    public func listVocabularies(_ input: ListVocabulariesRequest, logger: Logger = .current) async throws -> ListVocabulariesResponse {
         try await self.client.execute(
             operation: "ListVocabularies", 
             path: "/vocabularies", 
@@ -1220,7 +1220,7 @@ public struct Transcribe: AWSService {
         nameContains: String? = nil,
         nextToken: String? = nil,
         stateEquals: VocabularyState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVocabulariesResponse {
         let input = ListVocabulariesRequest(
             maxResults: maxResults, 
@@ -1234,7 +1234,7 @@ public struct Transcribe: AWSService {
     /// Provides a list of custom vocabulary filters that match the specified criteria. If no criteria are specified, all custom vocabularies are returned. To get detailed information about a specific custom vocabulary filter, use the  operation.
     @Sendable
     @inlinable
-    public func listVocabularyFilters(_ input: ListVocabularyFiltersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVocabularyFiltersResponse {
+    public func listVocabularyFilters(_ input: ListVocabularyFiltersRequest, logger: Logger = .current) async throws -> ListVocabularyFiltersResponse {
         try await self.client.execute(
             operation: "ListVocabularyFilters", 
             path: "/vocabularyFilters", 
@@ -1256,7 +1256,7 @@ public struct Transcribe: AWSService {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVocabularyFiltersResponse {
         let input = ListVocabularyFiltersRequest(
             maxResults: maxResults, 
@@ -1269,7 +1269,7 @@ public struct Transcribe: AWSService {
     /// Transcribes the audio from a customer service call and applies any additional Request Parameters you choose to include in your request. In addition to many standard transcription features, Call Analytics provides you with call characteristics, call summarization, speaker sentiment, and optional redaction of your text transcript and your audio file. You can also apply custom categories to flag specified conditions. To learn more about these features and insights, refer to Analyzing call center audio with Call Analytics. If you want to apply categories to your Call Analytics job, you must create them before submitting your job request. Categories cannot be retroactively applied to a job. To create a new category, use the  operation. To learn more about Call Analytics categories, see Creating categories for post-call  transcriptions and Creating categories for  real-time transcriptions. To make a StartCallAnalyticsJob request, you must first upload your media file into an Amazon S3 bucket; you can then specify the Amazon S3 location of the file using the Media parameter. Job queuing is available for Call Analytics jobs. If you pass a DataAccessRoleArn  in your request and you exceed your Concurrent Job Limit, your job will automatically be  added to a queue to be processed once your concurrent job count is below the limit. You must include the following parameters in your StartCallAnalyticsJob request:    region: The Amazon Web Services Region where you are making your request. For a list of Amazon Web Services Regions supported with Amazon Transcribe, refer to Amazon Transcribe endpoints and quotas.    CallAnalyticsJobName: A custom name that you create for your transcription job that's unique within your Amazon Web Services account.    Media (MediaFileUri or RedactedMediaFileUri): The Amazon S3 location of your media file.    With Call Analytics, you can redact the audio contained in your media file by including RedactedMediaFileUri, instead of MediaFileUri, to specify the location of your input audio. If you choose to redact your audio, you can find your redacted media at the location specified in the RedactedMediaFileUri field of your response.
     @Sendable
     @inlinable
-    public func startCallAnalyticsJob(_ input: StartCallAnalyticsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCallAnalyticsJobResponse {
+    public func startCallAnalyticsJob(_ input: StartCallAnalyticsJobRequest, logger: Logger = .current) async throws -> StartCallAnalyticsJobResponse {
         try await self.client.execute(
             operation: "StartCallAnalyticsJob", 
             path: "/callanalyticsjobs/{CallAnalyticsJobName}", 
@@ -1301,7 +1301,7 @@ public struct Transcribe: AWSService {
         outputLocation: String? = nil,
         settings: CallAnalyticsJobSettings? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCallAnalyticsJobResponse {
         let input = StartCallAnalyticsJobRequest(
             callAnalyticsJobName: callAnalyticsJobName, 
@@ -1319,7 +1319,7 @@ public struct Transcribe: AWSService {
     /// Transcribes patient-clinician conversations and generates clinical notes.  Amazon Web Services HealthScribe automatically provides rich conversation transcripts, identifies speaker roles,  classifies dialogues, extracts medical terms, and generates preliminary clinical notes. To learn more about these features, refer to Amazon Web Services HealthScribe. To make a StartMedicalScribeJob request, you must first upload your media file into an Amazon S3 bucket; you can then specify the Amazon S3 location of the file using the Media parameter. You must include the following parameters in your StartMedicalTranscriptionJob request:    DataAccessRoleArn: The ARN of an IAM role with the these minimum permissions: read permission on input file Amazon S3 bucket specified in Media, write permission on the Amazon S3 bucket specified in OutputBucketName, and full permissions on the KMS key specified in OutputEncryptionKMSKeyId (if set). The role should also allow transcribe.amazonaws.com to assume it.     Media (MediaFileUri): The Amazon S3 location of your media file.    MedicalScribeJobName: A custom name you create for your MedicalScribe job that is unique within your Amazon Web Services account.    OutputBucketName: The Amazon S3 bucket where you want your output files stored.    Settings: A MedicalScribeSettings object that must set exactly one of ShowSpeakerLabels or ChannelIdentification to true. If ShowSpeakerLabels is true, MaxSpeakerLabels must also be set.     ChannelDefinitions: A MedicalScribeChannelDefinitions array should be set if and only if the ChannelIdentification value of Settings is set to true.
     @Sendable
     @inlinable
-    public func startMedicalScribeJob(_ input: StartMedicalScribeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMedicalScribeJobResponse {
+    public func startMedicalScribeJob(_ input: StartMedicalScribeJobRequest, logger: Logger = .current) async throws -> StartMedicalScribeJobResponse {
         try await self.client.execute(
             operation: "StartMedicalScribeJob", 
             path: "/medicalscribejobs/{MedicalScribeJobName}", 
@@ -1355,7 +1355,7 @@ public struct Transcribe: AWSService {
         outputEncryptionKMSKeyId: String? = nil,
         settings: MedicalScribeSettings,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMedicalScribeJobResponse {
         let input = StartMedicalScribeJobRequest(
             channelDefinitions: channelDefinitions, 
@@ -1375,7 +1375,7 @@ public struct Transcribe: AWSService {
     /// Transcribes the audio from a medical dictation or conversation and applies any additional Request Parameters you choose to include in your request. In addition to many standard transcription features, Amazon Transcribe Medical provides you with a robust medical vocabulary and, optionally, content identification, which adds flags to personal health information (PHI). To learn more about these features, refer to How Amazon Transcribe Medical works. To make a StartMedicalTranscriptionJob request, you must first upload your media file into an Amazon S3 bucket; you can then specify the Amazon S3 location of the file using the Media parameter. You must include the following parameters in your StartMedicalTranscriptionJob request:    region: The Amazon Web Services Region where you are making your request. For a list of Amazon Web Services Regions supported with Amazon Transcribe, refer to Amazon Transcribe endpoints and quotas.    MedicalTranscriptionJobName: A custom name you create for your transcription job that is unique within your Amazon Web Services account.    Media (MediaFileUri): The Amazon S3 location of your media file.    LanguageCode: This must be en-US.    OutputBucketName: The Amazon S3 bucket where you want your transcript stored. If you want your output stored in a sub-folder of this bucket, you must also include OutputKey.    Specialty: This must be PRIMARYCARE.    Type: Choose whether your audio is a conversation or a dictation.
     @Sendable
     @inlinable
-    public func startMedicalTranscriptionJob(_ input: StartMedicalTranscriptionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMedicalTranscriptionJobResponse {
+    public func startMedicalTranscriptionJob(_ input: StartMedicalTranscriptionJobRequest, logger: Logger = .current) async throws -> StartMedicalTranscriptionJobResponse {
         try await self.client.execute(
             operation: "StartMedicalTranscriptionJob", 
             path: "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}", 
@@ -1419,7 +1419,7 @@ public struct Transcribe: AWSService {
         specialty: Specialty,
         tags: [Tag]? = nil,
         type: `Type`,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMedicalTranscriptionJobResponse {
         let input = StartMedicalTranscriptionJobRequest(
             contentIdentificationType: contentIdentificationType, 
@@ -1443,7 +1443,7 @@ public struct Transcribe: AWSService {
     /// Transcribes the audio from a media file and applies any additional Request Parameters you choose to include in your request. To make a StartTranscriptionJob request, you must first upload your media file into an Amazon S3 bucket; you can then specify the Amazon S3 location of the file using the Media parameter. You must include the following parameters in your StartTranscriptionJob request:    region: The Amazon Web Services Region where you are making your request. For a list of Amazon Web Services Regions supported with Amazon Transcribe, refer to Amazon Transcribe endpoints and quotas.    TranscriptionJobName: A custom name you create for your transcription job that is unique within your Amazon Web Services account.    Media (MediaFileUri): The Amazon S3 location of your media file.   One of LanguageCode, IdentifyLanguage, or IdentifyMultipleLanguages: If you know the language of your media file, specify it using the LanguageCode parameter; you can find all valid language codes in the Supported languages table. If you do not know the languages spoken in your media, use either IdentifyLanguage or IdentifyMultipleLanguages and let Amazon Transcribe identify the languages for you.
     @Sendable
     @inlinable
-    public func startTranscriptionJob(_ input: StartTranscriptionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTranscriptionJobResponse {
+    public func startTranscriptionJob(_ input: StartTranscriptionJobRequest, logger: Logger = .current) async throws -> StartTranscriptionJobResponse {
         try await self.client.execute(
             operation: "StartTranscriptionJob", 
             path: "/transcriptionjobs/{TranscriptionJobName}", 
@@ -1499,7 +1499,7 @@ public struct Transcribe: AWSService {
         tags: [Tag]? = nil,
         toxicityDetection: [ToxicityDetectionSettings]? = nil,
         transcriptionJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTranscriptionJobResponse {
         let input = StartTranscriptionJobRequest(
             contentRedaction: contentRedaction, 
@@ -1529,7 +1529,7 @@ public struct Transcribe: AWSService {
     /// Adds one or more custom tags, each in the form of a key:value pair, to the specified resource. To learn more about using tags with Amazon Transcribe, refer to Tagging resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1549,7 +1549,7 @@ public struct Transcribe: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1561,7 +1561,7 @@ public struct Transcribe: AWSService {
     /// Removes the specified tags from the specified Amazon Transcribe resource. If you include UntagResource in your request, you must also include ResourceArn and TagKeys.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1581,7 +1581,7 @@ public struct Transcribe: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1593,7 +1593,7 @@ public struct Transcribe: AWSService {
     /// Updates the specified Call Analytics category with new rules. Note that the UpdateCallAnalyticsCategory operation overwrites all existing rules contained in the specified category. You cannot append additional rules onto an existing category. To create a new category, see .
     @Sendable
     @inlinable
-    public func updateCallAnalyticsCategory(_ input: UpdateCallAnalyticsCategoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCallAnalyticsCategoryResponse {
+    public func updateCallAnalyticsCategory(_ input: UpdateCallAnalyticsCategoryRequest, logger: Logger = .current) async throws -> UpdateCallAnalyticsCategoryResponse {
         try await self.client.execute(
             operation: "UpdateCallAnalyticsCategory", 
             path: "/callanalyticscategories/{CategoryName}", 
@@ -1615,7 +1615,7 @@ public struct Transcribe: AWSService {
         categoryName: String,
         inputType: InputType? = nil,
         rules: [Rule],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCallAnalyticsCategoryResponse {
         let input = UpdateCallAnalyticsCategoryRequest(
             categoryName: categoryName, 
@@ -1628,7 +1628,7 @@ public struct Transcribe: AWSService {
     /// Updates the encryption configuration for an existing custom language model. You can use this operation to change the KMS key used to encrypt your model artifacts. The model artifacts are re-encrypted in place. No model training is required. Your custom language model must not be in the IN_PROGRESS state when you call this operation. You cannot submit another update while a previous update is in progress. Use  to check the current state of your model. Your custom language model remains available for transcription jobs while the update is being processed.
     @Sendable
     @inlinable
-    public func updateLanguageModel(_ input: UpdateLanguageModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLanguageModelResponse {
+    public func updateLanguageModel(_ input: UpdateLanguageModelRequest, logger: Logger = .current) async throws -> UpdateLanguageModelResponse {
         try await self.client.execute(
             operation: "UpdateLanguageModel", 
             path: "/languagemodels/{ModelName}", 
@@ -1650,7 +1650,7 @@ public struct Transcribe: AWSService {
         dataAccessRoleArn: String? = nil,
         encryptionConfiguration: EncryptionConfiguration? = nil,
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLanguageModelResponse {
         let input = UpdateLanguageModelRequest(
             dataAccessRoleArn: dataAccessRoleArn, 
@@ -1663,7 +1663,7 @@ public struct Transcribe: AWSService {
     /// Updates an existing custom medical vocabulary with new values. This operation overwrites all existing information with your new values; you cannot append new terms onto an existing custom vocabulary.
     @Sendable
     @inlinable
-    public func updateMedicalVocabulary(_ input: UpdateMedicalVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMedicalVocabularyResponse {
+    public func updateMedicalVocabulary(_ input: UpdateMedicalVocabularyRequest, logger: Logger = .current) async throws -> UpdateMedicalVocabularyResponse {
         try await self.client.execute(
             operation: "UpdateMedicalVocabulary", 
             path: "/medicalvocabularies/{VocabularyName}", 
@@ -1685,7 +1685,7 @@ public struct Transcribe: AWSService {
         languageCode: LanguageCode,
         vocabularyFileUri: String,
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMedicalVocabularyResponse {
         let input = UpdateMedicalVocabularyRequest(
             languageCode: languageCode, 
@@ -1698,7 +1698,7 @@ public struct Transcribe: AWSService {
     /// Updates an existing custom vocabulary with new values. This operation overwrites all existing information with your new values; you cannot append new terms onto an existing custom vocabulary. Your custom vocabulary must be in a terminal state (READY or FAILED) before you can update it. You must include either Phrases or VocabularyFileUri in your request.
     @Sendable
     @inlinable
-    public func updateVocabulary(_ input: UpdateVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVocabularyResponse {
+    public func updateVocabulary(_ input: UpdateVocabularyRequest, logger: Logger = .current) async throws -> UpdateVocabularyResponse {
         try await self.client.execute(
             operation: "UpdateVocabulary", 
             path: "/vocabularies/{VocabularyName}", 
@@ -1726,7 +1726,7 @@ public struct Transcribe: AWSService {
         phrases: [String]? = nil,
         vocabularyFileUri: String? = nil,
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVocabularyResponse {
         let input = UpdateVocabularyRequest(
             dataAccessRoleArn: dataAccessRoleArn, 
@@ -1742,7 +1742,7 @@ public struct Transcribe: AWSService {
     /// Updates an existing custom vocabulary filter with a new list of words. The new list you provide overwrites all previous entries; you cannot append new terms onto an existing custom vocabulary filter. You must include either Words or VocabularyFilterFileUri in your request.
     @Sendable
     @inlinable
-    public func updateVocabularyFilter(_ input: UpdateVocabularyFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVocabularyFilterResponse {
+    public func updateVocabularyFilter(_ input: UpdateVocabularyFilterRequest, logger: Logger = .current) async throws -> UpdateVocabularyFilterResponse {
         try await self.client.execute(
             operation: "UpdateVocabularyFilter", 
             path: "/vocabularyFilters/{VocabularyFilterName}", 
@@ -1768,7 +1768,7 @@ public struct Transcribe: AWSService {
         vocabularyFilterFileUri: String? = nil,
         vocabularyFilterName: String,
         words: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVocabularyFilterResponse {
         let input = UpdateVocabularyFilterRequest(
             dataAccessRoleArn: dataAccessRoleArn, 
@@ -1802,7 +1802,7 @@ extension Transcribe {
     @inlinable
     public func listCallAnalyticsCategoriesPaginator(
         _ input: ListCallAnalyticsCategoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCallAnalyticsCategoriesRequest, ListCallAnalyticsCategoriesResponse> {
         return .init(
             input: input,
@@ -1820,7 +1820,7 @@ extension Transcribe {
     @inlinable
     public func listCallAnalyticsCategoriesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCallAnalyticsCategoriesRequest, ListCallAnalyticsCategoriesResponse> {
         let input = ListCallAnalyticsCategoriesRequest(
             maxResults: maxResults
@@ -1836,7 +1836,7 @@ extension Transcribe {
     @inlinable
     public func listCallAnalyticsJobsPaginator(
         _ input: ListCallAnalyticsJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCallAnalyticsJobsRequest, ListCallAnalyticsJobsResponse> {
         return .init(
             input: input,
@@ -1858,7 +1858,7 @@ extension Transcribe {
         jobNameContains: String? = nil,
         maxResults: Int? = nil,
         status: CallAnalyticsJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCallAnalyticsJobsRequest, ListCallAnalyticsJobsResponse> {
         let input = ListCallAnalyticsJobsRequest(
             jobNameContains: jobNameContains, 
@@ -1876,7 +1876,7 @@ extension Transcribe {
     @inlinable
     public func listLanguageModelsPaginator(
         _ input: ListLanguageModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLanguageModelsRequest, ListLanguageModelsResponse> {
         return .init(
             input: input,
@@ -1898,7 +1898,7 @@ extension Transcribe {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         statusEquals: ModelStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLanguageModelsRequest, ListLanguageModelsResponse> {
         let input = ListLanguageModelsRequest(
             maxResults: maxResults, 
@@ -1916,7 +1916,7 @@ extension Transcribe {
     @inlinable
     public func listMedicalScribeJobsPaginator(
         _ input: ListMedicalScribeJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMedicalScribeJobsRequest, ListMedicalScribeJobsResponse> {
         return .init(
             input: input,
@@ -1938,7 +1938,7 @@ extension Transcribe {
         jobNameContains: String? = nil,
         maxResults: Int? = nil,
         status: MedicalScribeJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMedicalScribeJobsRequest, ListMedicalScribeJobsResponse> {
         let input = ListMedicalScribeJobsRequest(
             jobNameContains: jobNameContains, 
@@ -1956,7 +1956,7 @@ extension Transcribe {
     @inlinable
     public func listMedicalTranscriptionJobsPaginator(
         _ input: ListMedicalTranscriptionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMedicalTranscriptionJobsRequest, ListMedicalTranscriptionJobsResponse> {
         return .init(
             input: input,
@@ -1978,7 +1978,7 @@ extension Transcribe {
         jobNameContains: String? = nil,
         maxResults: Int? = nil,
         status: TranscriptionJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMedicalTranscriptionJobsRequest, ListMedicalTranscriptionJobsResponse> {
         let input = ListMedicalTranscriptionJobsRequest(
             jobNameContains: jobNameContains, 
@@ -1996,7 +1996,7 @@ extension Transcribe {
     @inlinable
     public func listMedicalVocabulariesPaginator(
         _ input: ListMedicalVocabulariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMedicalVocabulariesRequest, ListMedicalVocabulariesResponse> {
         return .init(
             input: input,
@@ -2018,7 +2018,7 @@ extension Transcribe {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         stateEquals: VocabularyState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMedicalVocabulariesRequest, ListMedicalVocabulariesResponse> {
         let input = ListMedicalVocabulariesRequest(
             maxResults: maxResults, 
@@ -2036,7 +2036,7 @@ extension Transcribe {
     @inlinable
     public func listTranscriptionJobsPaginator(
         _ input: ListTranscriptionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTranscriptionJobsRequest, ListTranscriptionJobsResponse> {
         return .init(
             input: input,
@@ -2058,7 +2058,7 @@ extension Transcribe {
         jobNameContains: String? = nil,
         maxResults: Int? = nil,
         status: TranscriptionJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTranscriptionJobsRequest, ListTranscriptionJobsResponse> {
         let input = ListTranscriptionJobsRequest(
             jobNameContains: jobNameContains, 
@@ -2076,7 +2076,7 @@ extension Transcribe {
     @inlinable
     public func listVocabulariesPaginator(
         _ input: ListVocabulariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVocabulariesRequest, ListVocabulariesResponse> {
         return .init(
             input: input,
@@ -2098,7 +2098,7 @@ extension Transcribe {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         stateEquals: VocabularyState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVocabulariesRequest, ListVocabulariesResponse> {
         let input = ListVocabulariesRequest(
             maxResults: maxResults, 
@@ -2116,7 +2116,7 @@ extension Transcribe {
     @inlinable
     public func listVocabularyFiltersPaginator(
         _ input: ListVocabularyFiltersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVocabularyFiltersRequest, ListVocabularyFiltersResponse> {
         return .init(
             input: input,
@@ -2136,7 +2136,7 @@ extension Transcribe {
     public func listVocabularyFiltersPaginator(
         maxResults: Int? = nil,
         nameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVocabularyFiltersRequest, ListVocabularyFiltersResponse> {
         let input = ListVocabularyFiltersRequest(
             maxResults: maxResults, 
@@ -2264,7 +2264,7 @@ extension Transcribe {
     public func waitUntilCallAnalyticsJobCompleted(
         _ input: GetCallAnalyticsJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetCallAnalyticsJobRequest, _>(
             acceptors: [
@@ -2284,7 +2284,7 @@ extension Transcribe {
     @inlinable
     public func waitUntilCallAnalyticsJobCompleted(
         callAnalyticsJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetCallAnalyticsJobRequest(
             callAnalyticsJobName: callAnalyticsJobName
@@ -2301,7 +2301,7 @@ extension Transcribe {
     public func waitUntilLanguageModelCompleted(
         _ input: DescribeLanguageModelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeLanguageModelRequest, _>(
             acceptors: [
@@ -2321,7 +2321,7 @@ extension Transcribe {
     @inlinable
     public func waitUntilLanguageModelCompleted(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeLanguageModelRequest(
             modelName: modelName
@@ -2338,7 +2338,7 @@ extension Transcribe {
     public func waitUntilMedicalScribeJobCompleted(
         _ input: GetMedicalScribeJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetMedicalScribeJobRequest, _>(
             acceptors: [
@@ -2358,7 +2358,7 @@ extension Transcribe {
     @inlinable
     public func waitUntilMedicalScribeJobCompleted(
         medicalScribeJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetMedicalScribeJobRequest(
             medicalScribeJobName: medicalScribeJobName
@@ -2375,7 +2375,7 @@ extension Transcribe {
     public func waitUntilMedicalTranscriptionJobCompleted(
         _ input: GetMedicalTranscriptionJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetMedicalTranscriptionJobRequest, _>(
             acceptors: [
@@ -2395,7 +2395,7 @@ extension Transcribe {
     @inlinable
     public func waitUntilMedicalTranscriptionJobCompleted(
         medicalTranscriptionJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetMedicalTranscriptionJobRequest(
             medicalTranscriptionJobName: medicalTranscriptionJobName
@@ -2412,7 +2412,7 @@ extension Transcribe {
     public func waitUntilMedicalVocabularyReady(
         _ input: GetMedicalVocabularyRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetMedicalVocabularyRequest, _>(
             acceptors: [
@@ -2432,7 +2432,7 @@ extension Transcribe {
     @inlinable
     public func waitUntilMedicalVocabularyReady(
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetMedicalVocabularyRequest(
             vocabularyName: vocabularyName
@@ -2449,7 +2449,7 @@ extension Transcribe {
     public func waitUntilTranscriptionJobCompleted(
         _ input: GetTranscriptionJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetTranscriptionJobRequest, _>(
             acceptors: [
@@ -2469,7 +2469,7 @@ extension Transcribe {
     @inlinable
     public func waitUntilTranscriptionJobCompleted(
         transcriptionJobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetTranscriptionJobRequest(
             transcriptionJobName: transcriptionJobName
@@ -2486,7 +2486,7 @@ extension Transcribe {
     public func waitUntilVocabularyReady(
         _ input: GetVocabularyRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetVocabularyRequest, _>(
             acceptors: [
@@ -2506,7 +2506,7 @@ extension Transcribe {
     @inlinable
     public func waitUntilVocabularyReady(
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetVocabularyRequest(
             vocabularyName: vocabularyName

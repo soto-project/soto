@@ -128,7 +128,7 @@ public struct MediaPackageV2: AWSService {
     /// Cancels an in-progress harvest job.
     @Sendable
     @inlinable
-    public func cancelHarvestJob(_ input: CancelHarvestJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelHarvestJobResponse {
+    public func cancelHarvestJob(_ input: CancelHarvestJobRequest, logger: Logger = .current) async throws -> CancelHarvestJobResponse {
         try await self.client.execute(
             operation: "CancelHarvestJob", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/harvestJob/{HarvestJobName}", 
@@ -154,7 +154,7 @@ public struct MediaPackageV2: AWSService {
         eTag: String? = nil,
         harvestJobName: String,
         originEndpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelHarvestJobResponse {
         let input = CancelHarvestJobRequest(
             channelGroupName: channelGroupName, 
@@ -169,7 +169,7 @@ public struct MediaPackageV2: AWSService {
     /// Create a channel to start receiving content streams. The channel represents the input to MediaPackage for incoming live content from an encoder such as AWS Elemental MediaLive. The channel receives content, and after packaging it, outputs it through an origin endpoint to downstream devices (such as video players or CDNs) that request the content. You can create only one channel with each request. We recommend that you spread out channels between channel groups, such as putting redundant channels in the same AWS Region in different channel groups.
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelResponse {
+    public func createChannel(_ input: CreateChannelRequest, logger: Logger = .current) async throws -> CreateChannelResponse {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/channelGroup/{ChannelGroupName}/channel", 
@@ -205,7 +205,7 @@ public struct MediaPackageV2: AWSService {
         outputHeaderConfiguration: OutputHeaderConfiguration? = nil,
         outputLockingMode: OutputLockingMode? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelResponse {
         let input = CreateChannelRequest(
             channelGroupName: channelGroupName, 
@@ -225,7 +225,7 @@ public struct MediaPackageV2: AWSService {
     /// Create a channel group to group your channels and origin endpoints. A channel group is the top-level resource that consists of channels and origin endpoints that are associated with it and that provides predictable URLs for stream delivery. All channels and origin endpoints within the channel group are guaranteed to share the DNS. You can create only one channel group with each request.
     @Sendable
     @inlinable
-    public func createChannelGroup(_ input: CreateChannelGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelGroupResponse {
+    public func createChannelGroup(_ input: CreateChannelGroupRequest, logger: Logger = .current) async throws -> CreateChannelGroupResponse {
         try await self.client.execute(
             operation: "CreateChannelGroup", 
             path: "/channelGroup", 
@@ -249,7 +249,7 @@ public struct MediaPackageV2: AWSService {
         clientToken: String? = CreateChannelGroupRequest.idempotencyToken(),
         description: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelGroupResponse {
         let input = CreateChannelGroupRequest(
             channelGroupName: channelGroupName, 
@@ -263,7 +263,7 @@ public struct MediaPackageV2: AWSService {
     /// Creates a new harvest job to export content from a MediaPackage v2 channel to an S3 bucket.
     @Sendable
     @inlinable
-    public func createHarvestJob(_ input: CreateHarvestJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHarvestJobResponse {
+    public func createHarvestJob(_ input: CreateHarvestJobRequest, logger: Logger = .current) async throws -> CreateHarvestJobResponse {
         try await self.client.execute(
             operation: "CreateHarvestJob", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/harvestJob", 
@@ -299,7 +299,7 @@ public struct MediaPackageV2: AWSService {
         originEndpointName: String,
         scheduleConfiguration: HarvesterScheduleConfiguration,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHarvestJobResponse {
         let input = CreateHarvestJobRequest(
             channelGroupName: channelGroupName, 
@@ -319,7 +319,7 @@ public struct MediaPackageV2: AWSService {
     /// The endpoint is attached to a channel, and represents the output of the live content. You can associate multiple endpoints to a single channel. Each endpoint gives players and downstream CDNs (such as Amazon CloudFront) access to the content for playback. Content can't be served from a channel until it has an endpoint. You can create only one endpoint with each request.
     @Sendable
     @inlinable
-    public func createOriginEndpoint(_ input: CreateOriginEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOriginEndpointResponse {
+    public func createOriginEndpoint(_ input: CreateOriginEndpointRequest, logger: Logger = .current) async throws -> CreateOriginEndpointResponse {
         try await self.client.execute(
             operation: "CreateOriginEndpoint", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint", 
@@ -367,7 +367,7 @@ public struct MediaPackageV2: AWSService {
         streamNameOutputMode: StreamNameOutputMode? = nil,
         tags: [String: String]? = nil,
         uriSeparator: UriSeparator? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOriginEndpointResponse {
         let input = CreateOriginEndpointRequest(
             channelGroupName: channelGroupName, 
@@ -393,7 +393,7 @@ public struct MediaPackageV2: AWSService {
     /// Delete a channel to stop AWS Elemental MediaPackage from receiving further content. You must delete the channel's origin endpoints before you can delete the channel.
     @Sendable
     @inlinable
-    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelResponse {
+    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = .current) async throws -> DeleteChannelResponse {
         try await self.client.execute(
             operation: "DeleteChannel", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/", 
@@ -413,7 +413,7 @@ public struct MediaPackageV2: AWSService {
     public func deleteChannel(
         channelGroupName: String,
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelResponse {
         let input = DeleteChannelRequest(
             channelGroupName: channelGroupName, 
@@ -425,7 +425,7 @@ public struct MediaPackageV2: AWSService {
     /// Delete a channel group. You must delete the channel group's channels and origin endpoints before you can delete the channel group. If you delete a channel group, you'll lose access to the egress domain and will have to create a new channel group to replace it.
     @Sendable
     @inlinable
-    public func deleteChannelGroup(_ input: DeleteChannelGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelGroupResponse {
+    public func deleteChannelGroup(_ input: DeleteChannelGroupRequest, logger: Logger = .current) async throws -> DeleteChannelGroupResponse {
         try await self.client.execute(
             operation: "DeleteChannelGroup", 
             path: "/channelGroup/{ChannelGroupName}", 
@@ -443,7 +443,7 @@ public struct MediaPackageV2: AWSService {
     @inlinable
     public func deleteChannelGroup(
         channelGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelGroupResponse {
         let input = DeleteChannelGroupRequest(
             channelGroupName: channelGroupName
@@ -454,7 +454,7 @@ public struct MediaPackageV2: AWSService {
     /// Delete a channel policy.
     @Sendable
     @inlinable
-    public func deleteChannelPolicy(_ input: DeleteChannelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelPolicyResponse {
+    public func deleteChannelPolicy(_ input: DeleteChannelPolicyRequest, logger: Logger = .current) async throws -> DeleteChannelPolicyResponse {
         try await self.client.execute(
             operation: "DeleteChannelPolicy", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy", 
@@ -474,7 +474,7 @@ public struct MediaPackageV2: AWSService {
     public func deleteChannelPolicy(
         channelGroupName: String,
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelPolicyResponse {
         let input = DeleteChannelPolicyRequest(
             channelGroupName: channelGroupName, 
@@ -486,7 +486,7 @@ public struct MediaPackageV2: AWSService {
     /// Origin endpoints can serve content until they're deleted. Delete the endpoint if it should no longer respond to playback requests. You must delete all endpoints from a channel before you can delete the channel.
     @Sendable
     @inlinable
-    public func deleteOriginEndpoint(_ input: DeleteOriginEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOriginEndpointResponse {
+    public func deleteOriginEndpoint(_ input: DeleteOriginEndpointRequest, logger: Logger = .current) async throws -> DeleteOriginEndpointResponse {
         try await self.client.execute(
             operation: "DeleteOriginEndpoint", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}", 
@@ -508,7 +508,7 @@ public struct MediaPackageV2: AWSService {
         channelGroupName: String,
         channelName: String,
         originEndpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOriginEndpointResponse {
         let input = DeleteOriginEndpointRequest(
             channelGroupName: channelGroupName, 
@@ -521,7 +521,7 @@ public struct MediaPackageV2: AWSService {
     /// Delete an origin endpoint policy.
     @Sendable
     @inlinable
-    public func deleteOriginEndpointPolicy(_ input: DeleteOriginEndpointPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOriginEndpointPolicyResponse {
+    public func deleteOriginEndpointPolicy(_ input: DeleteOriginEndpointPolicyRequest, logger: Logger = .current) async throws -> DeleteOriginEndpointPolicyResponse {
         try await self.client.execute(
             operation: "DeleteOriginEndpointPolicy", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy", 
@@ -543,7 +543,7 @@ public struct MediaPackageV2: AWSService {
         channelGroupName: String,
         channelName: String,
         originEndpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOriginEndpointPolicyResponse {
         let input = DeleteOriginEndpointPolicyRequest(
             channelGroupName: channelGroupName, 
@@ -556,7 +556,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves the specified channel that's configured in AWS Elemental MediaPackage.
     @Sendable
     @inlinable
-    public func getChannel(_ input: GetChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelResponse {
+    public func getChannel(_ input: GetChannelRequest, logger: Logger = .current) async throws -> GetChannelResponse {
         try await self.client.execute(
             operation: "GetChannel", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/", 
@@ -576,7 +576,7 @@ public struct MediaPackageV2: AWSService {
     public func getChannel(
         channelGroupName: String,
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelResponse {
         let input = GetChannelRequest(
             channelGroupName: channelGroupName, 
@@ -588,7 +588,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves the specified channel group that's configured in AWS Elemental MediaPackage.
     @Sendable
     @inlinable
-    public func getChannelGroup(_ input: GetChannelGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelGroupResponse {
+    public func getChannelGroup(_ input: GetChannelGroupRequest, logger: Logger = .current) async throws -> GetChannelGroupResponse {
         try await self.client.execute(
             operation: "GetChannelGroup", 
             path: "/channelGroup/{ChannelGroupName}", 
@@ -606,7 +606,7 @@ public struct MediaPackageV2: AWSService {
     @inlinable
     public func getChannelGroup(
         channelGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelGroupResponse {
         let input = GetChannelGroupRequest(
             channelGroupName: channelGroupName
@@ -617,7 +617,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves the specified channel policy that's configured in AWS Elemental MediaPackage. With policies, you can specify who has access to AWS resources and what actions they can perform on those resources.
     @Sendable
     @inlinable
-    public func getChannelPolicy(_ input: GetChannelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelPolicyResponse {
+    public func getChannelPolicy(_ input: GetChannelPolicyRequest, logger: Logger = .current) async throws -> GetChannelPolicyResponse {
         try await self.client.execute(
             operation: "GetChannelPolicy", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy", 
@@ -637,7 +637,7 @@ public struct MediaPackageV2: AWSService {
     public func getChannelPolicy(
         channelGroupName: String,
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelPolicyResponse {
         let input = GetChannelPolicyRequest(
             channelGroupName: channelGroupName, 
@@ -649,7 +649,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves the details of a specific harvest job.
     @Sendable
     @inlinable
-    public func getHarvestJob(_ input: GetHarvestJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHarvestJobResponse {
+    public func getHarvestJob(_ input: GetHarvestJobRequest, logger: Logger = .current) async throws -> GetHarvestJobResponse {
         try await self.client.execute(
             operation: "GetHarvestJob", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/harvestJob/{HarvestJobName}", 
@@ -673,7 +673,7 @@ public struct MediaPackageV2: AWSService {
         channelName: String,
         harvestJobName: String,
         originEndpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHarvestJobResponse {
         let input = GetHarvestJobRequest(
             channelGroupName: channelGroupName, 
@@ -687,7 +687,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves the specified origin endpoint that's configured in AWS Elemental MediaPackage to obtain its playback URL and to view the packaging settings that it's currently using.
     @Sendable
     @inlinable
-    public func getOriginEndpoint(_ input: GetOriginEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOriginEndpointResponse {
+    public func getOriginEndpoint(_ input: GetOriginEndpointRequest, logger: Logger = .current) async throws -> GetOriginEndpointResponse {
         try await self.client.execute(
             operation: "GetOriginEndpoint", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}", 
@@ -709,7 +709,7 @@ public struct MediaPackageV2: AWSService {
         channelGroupName: String,
         channelName: String,
         originEndpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOriginEndpointResponse {
         let input = GetOriginEndpointRequest(
             channelGroupName: channelGroupName, 
@@ -722,7 +722,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves the specified origin endpoint policy that's configured in AWS Elemental MediaPackage.
     @Sendable
     @inlinable
-    public func getOriginEndpointPolicy(_ input: GetOriginEndpointPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOriginEndpointPolicyResponse {
+    public func getOriginEndpointPolicy(_ input: GetOriginEndpointPolicyRequest, logger: Logger = .current) async throws -> GetOriginEndpointPolicyResponse {
         try await self.client.execute(
             operation: "GetOriginEndpointPolicy", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy", 
@@ -744,7 +744,7 @@ public struct MediaPackageV2: AWSService {
         channelGroupName: String,
         channelName: String,
         originEndpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOriginEndpointPolicyResponse {
         let input = GetOriginEndpointPolicyRequest(
             channelGroupName: channelGroupName, 
@@ -757,7 +757,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves all channel groups that are configured in Elemental MediaPackage.
     @Sendable
     @inlinable
-    public func listChannelGroups(_ input: ListChannelGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelGroupsResponse {
+    public func listChannelGroups(_ input: ListChannelGroupsRequest, logger: Logger = .current) async throws -> ListChannelGroupsResponse {
         try await self.client.execute(
             operation: "ListChannelGroups", 
             path: "/channelGroup", 
@@ -777,7 +777,7 @@ public struct MediaPackageV2: AWSService {
     public func listChannelGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelGroupsResponse {
         let input = ListChannelGroupsRequest(
             maxResults: maxResults, 
@@ -789,7 +789,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves all channels in a specific channel group that are configured in AWS Elemental MediaPackage.
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/channelGroup/{ChannelGroupName}/channel", 
@@ -811,7 +811,7 @@ public struct MediaPackageV2: AWSService {
         channelGroupName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             channelGroupName: channelGroupName, 
@@ -824,7 +824,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves a list of harvest jobs that match the specified criteria.
     @Sendable
     @inlinable
-    public func listHarvestJobs(_ input: ListHarvestJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHarvestJobsResponse {
+    public func listHarvestJobs(_ input: ListHarvestJobsRequest, logger: Logger = .current) async throws -> ListHarvestJobsResponse {
         try await self.client.execute(
             operation: "ListHarvestJobs", 
             path: "/channelGroup/{ChannelGroupName}/harvestJob", 
@@ -852,7 +852,7 @@ public struct MediaPackageV2: AWSService {
         nextToken: String? = nil,
         originEndpointName: String? = nil,
         status: HarvestJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHarvestJobsResponse {
         let input = ListHarvestJobsRequest(
             channelGroupName: channelGroupName, 
@@ -868,7 +868,7 @@ public struct MediaPackageV2: AWSService {
     /// Retrieves all origin endpoints in a specific channel that are configured in AWS Elemental MediaPackage.
     @Sendable
     @inlinable
-    public func listOriginEndpoints(_ input: ListOriginEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOriginEndpointsResponse {
+    public func listOriginEndpoints(_ input: ListOriginEndpointsRequest, logger: Logger = .current) async throws -> ListOriginEndpointsResponse {
         try await self.client.execute(
             operation: "ListOriginEndpoints", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint", 
@@ -892,7 +892,7 @@ public struct MediaPackageV2: AWSService {
         channelName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOriginEndpointsResponse {
         let input = ListOriginEndpointsRequest(
             channelGroupName: channelGroupName, 
@@ -906,7 +906,7 @@ public struct MediaPackageV2: AWSService {
     /// Lists the tags assigned to a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -924,7 +924,7 @@ public struct MediaPackageV2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -935,7 +935,7 @@ public struct MediaPackageV2: AWSService {
     /// Attaches an IAM policy to the specified channel. With policies, you can specify who has access to AWS resources and what actions they can perform on those resources. You can attach only one policy with each request.
     @Sendable
     @inlinable
-    public func putChannelPolicy(_ input: PutChannelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutChannelPolicyResponse {
+    public func putChannelPolicy(_ input: PutChannelPolicyRequest, logger: Logger = .current) async throws -> PutChannelPolicyResponse {
         try await self.client.execute(
             operation: "PutChannelPolicy", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy", 
@@ -957,7 +957,7 @@ public struct MediaPackageV2: AWSService {
         channelGroupName: String,
         channelName: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutChannelPolicyResponse {
         let input = PutChannelPolicyRequest(
             channelGroupName: channelGroupName, 
@@ -970,7 +970,7 @@ public struct MediaPackageV2: AWSService {
     /// Attaches an IAM policy to the specified origin endpoint. You can attach only one policy with each request.
     @Sendable
     @inlinable
-    public func putOriginEndpointPolicy(_ input: PutOriginEndpointPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutOriginEndpointPolicyResponse {
+    public func putOriginEndpointPolicy(_ input: PutOriginEndpointPolicyRequest, logger: Logger = .current) async throws -> PutOriginEndpointPolicyResponse {
         try await self.client.execute(
             operation: "PutOriginEndpointPolicy", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy", 
@@ -996,7 +996,7 @@ public struct MediaPackageV2: AWSService {
         channelName: String,
         originEndpointName: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutOriginEndpointPolicyResponse {
         let input = PutOriginEndpointPolicyRequest(
             cdnAuthConfiguration: cdnAuthConfiguration, 
@@ -1011,7 +1011,7 @@ public struct MediaPackageV2: AWSService {
     /// Resetting the channel can help to clear errors from misconfigurations in the encoder. A reset refreshes the ingest stream and removes previous content.   Be sure to stop the encoder before you reset the channel, and wait at least 30 seconds before you restart the encoder.
     @Sendable
     @inlinable
-    public func resetChannelState(_ input: ResetChannelStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetChannelStateResponse {
+    public func resetChannelState(_ input: ResetChannelStateRequest, logger: Logger = .current) async throws -> ResetChannelStateResponse {
         try await self.client.execute(
             operation: "ResetChannelState", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/reset", 
@@ -1031,7 +1031,7 @@ public struct MediaPackageV2: AWSService {
     public func resetChannelState(
         channelGroupName: String,
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetChannelStateResponse {
         let input = ResetChannelStateRequest(
             channelGroupName: channelGroupName, 
@@ -1043,7 +1043,7 @@ public struct MediaPackageV2: AWSService {
     /// Resetting the origin endpoint can help to resolve unexpected behavior and other content packaging issues. It also helps to preserve special events when you don't want the previous content to be available for viewing. A reset clears out all previous content from the origin endpoint. MediaPackage might return old content from this endpoint in the first 30 seconds after the endpoint reset. For best results, when possible, wait 30 seconds from endpoint reset to send playback requests to this endpoint.
     @Sendable
     @inlinable
-    public func resetOriginEndpointState(_ input: ResetOriginEndpointStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetOriginEndpointStateResponse {
+    public func resetOriginEndpointState(_ input: ResetOriginEndpointStateRequest, logger: Logger = .current) async throws -> ResetOriginEndpointStateResponse {
         try await self.client.execute(
             operation: "ResetOriginEndpointState", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/reset", 
@@ -1065,7 +1065,7 @@ public struct MediaPackageV2: AWSService {
         channelGroupName: String,
         channelName: String,
         originEndpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetOriginEndpointStateResponse {
         let input = ResetOriginEndpointStateRequest(
             channelGroupName: channelGroupName, 
@@ -1078,7 +1078,7 @@ public struct MediaPackageV2: AWSService {
     /// Assigns one of more tags (key-value pairs) to the specified MediaPackage resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values. You can use the TagResource operation with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1098,7 +1098,7 @@ public struct MediaPackageV2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1110,7 +1110,7 @@ public struct MediaPackageV2: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1130,7 +1130,7 @@ public struct MediaPackageV2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1142,7 +1142,7 @@ public struct MediaPackageV2: AWSService {
     /// Update the specified channel. You can edit if MediaPackage sends ingest or egress access logs to the CloudWatch log group, if content will be encrypted, the description on a channel, and your channel's policy settings. You can't edit the name of the channel or CloudFront distribution details. Any edits you make that impact the video output may not be reflected for a few minutes.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelResponse {
+    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = .current) async throws -> UpdateChannelResponse {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/", 
@@ -1172,7 +1172,7 @@ public struct MediaPackageV2: AWSService {
         inputSwitchConfiguration: InputSwitchConfiguration? = nil,
         multiviewConfiguration: MultiviewConfiguration? = nil,
         outputHeaderConfiguration: OutputHeaderConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelResponse {
         let input = UpdateChannelRequest(
             channelGroupName: channelGroupName, 
@@ -1189,7 +1189,7 @@ public struct MediaPackageV2: AWSService {
     /// Update the specified channel group. You can edit the description on a channel group for easier identification later from the AWS Elemental MediaPackage console. You can't edit the name of the channel group. Any edits you make that impact the video output may not be reflected for a few minutes.
     @Sendable
     @inlinable
-    public func updateChannelGroup(_ input: UpdateChannelGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelGroupResponse {
+    public func updateChannelGroup(_ input: UpdateChannelGroupRequest, logger: Logger = .current) async throws -> UpdateChannelGroupResponse {
         try await self.client.execute(
             operation: "UpdateChannelGroup", 
             path: "/channelGroup/{ChannelGroupName}", 
@@ -1211,7 +1211,7 @@ public struct MediaPackageV2: AWSService {
         channelGroupName: String,
         description: String? = nil,
         eTag: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelGroupResponse {
         let input = UpdateChannelGroupRequest(
             channelGroupName: channelGroupName, 
@@ -1224,7 +1224,7 @@ public struct MediaPackageV2: AWSService {
     /// Update the specified origin endpoint. Edit the packaging preferences on an endpoint to optimize the viewing experience. You can't edit the name of the endpoint. Any edits you make that impact the video output may not be reflected for a few minutes.
     @Sendable
     @inlinable
-    public func updateOriginEndpoint(_ input: UpdateOriginEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOriginEndpointResponse {
+    public func updateOriginEndpoint(_ input: UpdateOriginEndpointRequest, logger: Logger = .current) async throws -> UpdateOriginEndpointResponse {
         try await self.client.execute(
             operation: "UpdateOriginEndpoint", 
             path: "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}", 
@@ -1270,7 +1270,7 @@ public struct MediaPackageV2: AWSService {
         startoverWindowSeconds: Int? = nil,
         streamNameOutputMode: StreamNameOutputMode? = nil,
         uriSeparator: UriSeparator? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOriginEndpointResponse {
         let input = UpdateOriginEndpointRequest(
             channelGroupName: channelGroupName, 
@@ -1314,7 +1314,7 @@ extension MediaPackageV2 {
     @inlinable
     public func listChannelGroupsPaginator(
         _ input: ListChannelGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelGroupsRequest, ListChannelGroupsResponse> {
         return .init(
             input: input,
@@ -1332,7 +1332,7 @@ extension MediaPackageV2 {
     @inlinable
     public func listChannelGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelGroupsRequest, ListChannelGroupsResponse> {
         let input = ListChannelGroupsRequest(
             maxResults: maxResults
@@ -1348,7 +1348,7 @@ extension MediaPackageV2 {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         return .init(
             input: input,
@@ -1368,7 +1368,7 @@ extension MediaPackageV2 {
     public func listChannelsPaginator(
         channelGroupName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         let input = ListChannelsRequest(
             channelGroupName: channelGroupName, 
@@ -1385,7 +1385,7 @@ extension MediaPackageV2 {
     @inlinable
     public func listHarvestJobsPaginator(
         _ input: ListHarvestJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHarvestJobsRequest, ListHarvestJobsResponse> {
         return .init(
             input: input,
@@ -1411,7 +1411,7 @@ extension MediaPackageV2 {
         maxResults: Int? = nil,
         originEndpointName: String? = nil,
         status: HarvestJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHarvestJobsRequest, ListHarvestJobsResponse> {
         let input = ListHarvestJobsRequest(
             channelGroupName: channelGroupName, 
@@ -1431,7 +1431,7 @@ extension MediaPackageV2 {
     @inlinable
     public func listOriginEndpointsPaginator(
         _ input: ListOriginEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOriginEndpointsRequest, ListOriginEndpointsResponse> {
         return .init(
             input: input,
@@ -1453,7 +1453,7 @@ extension MediaPackageV2 {
         channelGroupName: String,
         channelName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOriginEndpointsRequest, ListOriginEndpointsResponse> {
         let input = ListOriginEndpointsRequest(
             channelGroupName: channelGroupName, 
@@ -1524,7 +1524,7 @@ extension MediaPackageV2 {
     public func waitUntilHarvestJobFinished(
         _ input: GetHarvestJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetHarvestJobRequest, _>(
             acceptors: [
@@ -1552,7 +1552,7 @@ extension MediaPackageV2 {
         channelName: String,
         harvestJobName: String,
         originEndpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetHarvestJobRequest(
             channelGroupName: channelGroupName, 

@@ -118,7 +118,7 @@ public struct InspectorScan: AWSService {
     /// Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the Amazon Inspector SBOM generator.   The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on the vendor of your choosing.
     @Sendable
     @inlinable
-    public func scanSbom(_ input: ScanSbomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ScanSbomResponse {
+    public func scanSbom(_ input: ScanSbomRequest, logger: Logger = .current) async throws -> ScanSbomResponse {
         try await self.client.execute(
             operation: "ScanSbom", 
             path: "/scan/sbom", 
@@ -138,7 +138,7 @@ public struct InspectorScan: AWSService {
     public func scanSbom(
         outputFormat: OutputFormat? = nil,
         sbom: AWSDocument,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ScanSbomResponse {
         let input = ScanSbomRequest(
             outputFormat: outputFormat, 

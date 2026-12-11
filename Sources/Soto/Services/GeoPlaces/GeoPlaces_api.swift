@@ -133,7 +133,7 @@ public struct GeoPlaces: AWSService {
     ///  Autocomplete completes potential places and addresses as the user types, based on the partial input. The API enhances the efficiency and accuracy of address by completing query based on a few entered keystrokes. It helps you by completing partial queries with valid address completion. Also, the API supports the filtering of results based on geographic location, country, or specific place types, and can be tailored using optional parameters like language and political views. Not supported in ap-southeast-1 and ap-southeast-5 regions for GrabMaps customers. For more information, see Autocomplete in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func autocomplete(_ input: AutocompleteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AutocompleteResponse {
+    public func autocomplete(_ input: AutocompleteRequest, logger: Logger = .current) async throws -> AutocompleteResponse {
         try await self.client.execute(
             operation: "Autocomplete", 
             path: "/v2/autocomplete", 
@@ -169,7 +169,7 @@ public struct GeoPlaces: AWSService {
         politicalView: String? = nil,
         postalCodeMode: PostalCodeMode? = nil,
         queryText: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AutocompleteResponse {
         let input = AutocompleteRequest(
             additionalFeatures: additionalFeatures, 
@@ -189,7 +189,7 @@ public struct GeoPlaces: AWSService {
     ///  Geocode converts a textual address or place into geographic coordinates. You can obtain geographic coordinates, address component, and other related information. It supports flexible queries, including free-form text or structured queries with components like street names, postal codes, and regions. The Geocode API can also provide additional features such as time zone information and the inclusion of political views. Not supported in ap-southeast-1 and ap-southeast-5 regions for GrabMaps customers. For more information, see Geocode in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func geocode(_ input: GeocodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GeocodeResponse {
+    public func geocode(_ input: GeocodeRequest, logger: Logger = .current) async throws -> GeocodeResponse {
         try await self.client.execute(
             operation: "Geocode", 
             path: "/v2/geocode", 
@@ -231,7 +231,7 @@ public struct GeoPlaces: AWSService {
         postalCodeMode: PostalCodeMode? = nil,
         queryComponents: GeocodeQueryComponents? = nil,
         queryText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GeocodeResponse {
         let input = GeocodeRequest(
             additionalFeatures: additionalFeatures, 
@@ -254,7 +254,7 @@ public struct GeoPlaces: AWSService {
     ///  GetPlace finds a place by its unique ID. A PlaceId is returned by other place operations. For more information, see GetPlace in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func getPlace(_ input: GetPlaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlaceResponse {
+    public func getPlace(_ input: GetPlaceRequest, logger: Logger = .current) async throws -> GetPlaceResponse {
         try await self.client.execute(
             operation: "GetPlace", 
             path: "/v2/place/{PlaceId}", 
@@ -284,7 +284,7 @@ public struct GeoPlaces: AWSService {
         language: String? = nil,
         placeId: String,
         politicalView: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlaceResponse {
         let input = GetPlaceRequest(
             additionalFeatures: additionalFeatures, 
@@ -301,7 +301,7 @@ public struct GeoPlaces: AWSService {
     ///  ReverseGeocode converts geographic coordinates into a human-readable address or place. You can obtain address component, and other related information such as place type, category, street information. The Reverse Geocode API supports filtering to on place type so that you can refine result based on your need. Also, The Reverse Geocode API can also provide additional features such as time zone information and the inclusion of political views. For more information, see Reverse Geocode in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func reverseGeocode(_ input: ReverseGeocodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReverseGeocodeResponse {
+    public func reverseGeocode(_ input: ReverseGeocodeRequest, logger: Logger = .current) async throws -> ReverseGeocodeResponse {
         try await self.client.execute(
             operation: "ReverseGeocode", 
             path: "/v2/reverse-geocode", 
@@ -339,7 +339,7 @@ public struct GeoPlaces: AWSService {
         politicalView: String? = nil,
         queryPosition: [Double],
         queryRadius: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReverseGeocodeResponse {
         let input = ReverseGeocodeRequest(
             additionalFeatures: additionalFeatures, 
@@ -360,7 +360,7 @@ public struct GeoPlaces: AWSService {
     ///  SearchNearby queries for points of interest within a radius from a central coordinates, returning place results with optional filters such as categories, business chains, food types and more. The API returns details such as a place name, address, phone, category, food type, contact, opening hours. Also, the API can return phonemes, time zones and more based on requested parameters. Not supported in ap-southeast-1 and ap-southeast-5 regions for GrabMaps customers. For more information, see Search Nearby in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func searchNearby(_ input: SearchNearbyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchNearbyResponse {
+    public func searchNearby(_ input: SearchNearbyRequest, logger: Logger = .current) async throws -> SearchNearbyResponse {
         try await self.client.execute(
             operation: "SearchNearby", 
             path: "/v2/search-nearby", 
@@ -396,7 +396,7 @@ public struct GeoPlaces: AWSService {
         politicalView: String? = nil,
         queryPosition: [Double],
         queryRadius: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchNearbyResponse {
         let input = SearchNearbyRequest(
             additionalFeatures: additionalFeatures, 
@@ -416,7 +416,7 @@ public struct GeoPlaces: AWSService {
     ///  SearchText searches for geocode and place information. You can then complete a follow-up query suggested from the Suggest API via a query id. For more information, see Search Text in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func searchText(_ input: SearchTextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTextResponse {
+    public func searchText(_ input: SearchTextRequest, logger: Logger = .current) async throws -> SearchTextResponse {
         try await self.client.execute(
             operation: "SearchText", 
             path: "/v2/search-text", 
@@ -456,7 +456,7 @@ public struct GeoPlaces: AWSService {
         queryId: String? = nil,
         queryText: String? = nil,
         travelMode: SearchTextTravelMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTextResponse {
         let input = SearchTextRequest(
             additionalFeatures: additionalFeatures, 
@@ -478,7 +478,7 @@ public struct GeoPlaces: AWSService {
     ///  Suggest provides intelligent predictions or recommendations based on the user's input or context, such as relevant places, points of interest, query terms or search category. It is designed to help users find places or point of interests candidates or identify a follow on query based on incomplete or misspelled queries. It returns a list of possible matches or refinements that can be used to formulate a more accurate query. Users can select the most appropriate suggestion and use it for further searching. The API provides options for filtering results by location and other attributes, and allows for additional features like phonemes and timezones. The response includes refined query terms and detailed place information. For more information, see Suggest in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func suggest(_ input: SuggestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SuggestResponse {
+    public func suggest(_ input: SuggestRequest, logger: Logger = .current) async throws -> SuggestResponse {
         try await self.client.execute(
             operation: "Suggest", 
             path: "/v2/suggest", 
@@ -516,7 +516,7 @@ public struct GeoPlaces: AWSService {
         politicalView: String? = nil,
         queryText: String,
         travelMode: SuggestTravelMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SuggestResponse {
         let input = SuggestRequest(
             additionalFeatures: additionalFeatures, 

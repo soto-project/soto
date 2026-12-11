@@ -118,7 +118,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Create a monitor for specific network flows between local and remote resources, so that you can monitor network performance for one or several of your workloads. For each monitor, Network Flow Monitor publishes detailed end-to-end performance metrics and a network health indicator (NHI) that informs you whether there were Amazon Web Services network issues for one or more of the network flows tracked by a monitor, during a time period that you choose.
     @Sendable
     @inlinable
-    public func createMonitor(_ input: CreateMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMonitorOutput {
+    public func createMonitor(_ input: CreateMonitorInput, logger: Logger = .current) async throws -> CreateMonitorOutput {
         try await self.client.execute(
             operation: "CreateMonitor", 
             path: "/monitors", 
@@ -146,7 +146,7 @@ public struct NetworkFlowMonitor: AWSService {
         remoteResources: [MonitorRemoteResource]? = nil,
         scopeArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMonitorOutput {
         let input = CreateMonitorInput(
             clientToken: clientToken, 
@@ -162,7 +162,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// In Network Flow Monitor, you specify a scope for the service to generate metrics for. By using the scope, Network Flow Monitor can generate a topology of all the resources to measure performance metrics for. When you create a scope, you enable permissions for Network Flow Monitor. A scope is a Region-account pair or multiple Region-account pairs. Network Flow Monitor uses your scope to determine all the resources (the topology) where Network Flow Monitor will gather network flow performance metrics for you. To provide performance metrics, Network Flow Monitor uses the data that is sent by the Network Flow Monitor agents you install on the resources. To define the Region-account pairs for your scope, the Network Flow Monitor API uses the following constucts, which allow for future flexibility in defining scopes:    Targets, which are arrays of targetResources.    Target resources, which are Region-targetIdentifier pairs.    Target identifiers, made up of a targetID (currently always an account ID) and a targetType (currently always an account).
     @Sendable
     @inlinable
-    public func createScope(_ input: CreateScopeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScopeOutput {
+    public func createScope(_ input: CreateScopeInput, logger: Logger = .current) async throws -> CreateScopeOutput {
         try await self.client.execute(
             operation: "CreateScope", 
             path: "/scopes", 
@@ -184,7 +184,7 @@ public struct NetworkFlowMonitor: AWSService {
         clientToken: String? = CreateScopeInput.idempotencyToken(),
         tags: [String: String]? = nil,
         targets: [TargetResource],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScopeOutput {
         let input = CreateScopeInput(
             clientToken: clientToken, 
@@ -197,7 +197,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Deletes a monitor in Network Flow Monitor.
     @Sendable
     @inlinable
-    public func deleteMonitor(_ input: DeleteMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMonitorOutput {
+    public func deleteMonitor(_ input: DeleteMonitorInput, logger: Logger = .current) async throws -> DeleteMonitorOutput {
         try await self.client.execute(
             operation: "DeleteMonitor", 
             path: "/monitors/{monitorName}", 
@@ -215,7 +215,7 @@ public struct NetworkFlowMonitor: AWSService {
     @inlinable
     public func deleteMonitor(
         monitorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMonitorOutput {
         let input = DeleteMonitorInput(
             monitorName: monitorName
@@ -226,7 +226,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Deletes a scope that has been defined.
     @Sendable
     @inlinable
-    public func deleteScope(_ input: DeleteScopeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScopeOutput {
+    public func deleteScope(_ input: DeleteScopeInput, logger: Logger = .current) async throws -> DeleteScopeOutput {
         try await self.client.execute(
             operation: "DeleteScope", 
             path: "/scopes/{scopeId}", 
@@ -244,7 +244,7 @@ public struct NetworkFlowMonitor: AWSService {
     @inlinable
     public func deleteScope(
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScopeOutput {
         let input = DeleteScopeInput(
             scopeId: scopeId
@@ -255,7 +255,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Gets information about a monitor in Network Flow Monitor based on a monitor name. The information returned includes the Amazon Resource Name (ARN), create time, modified time, resources included in the monitor, and status information.
     @Sendable
     @inlinable
-    public func getMonitor(_ input: GetMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMonitorOutput {
+    public func getMonitor(_ input: GetMonitorInput, logger: Logger = .current) async throws -> GetMonitorOutput {
         try await self.client.execute(
             operation: "GetMonitor", 
             path: "/monitors/{monitorName}", 
@@ -273,7 +273,7 @@ public struct NetworkFlowMonitor: AWSService {
     @inlinable
     public func getMonitor(
         monitorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMonitorOutput {
         let input = GetMonitorInput(
             monitorName: monitorName
@@ -284,7 +284,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Return the data for a query with the Network Flow Monitor query interface. You specify the query that you want to return results for by providing a query ID and a monitor name. This query returns the top contributors for a specific monitor. Create a query ID for this call by calling the corresponding API call to start the query, StartQueryMonitorTopContributors. Use the scope ID that was returned for your account by CreateScope. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func getQueryResultsMonitorTopContributors(_ input: GetQueryResultsMonitorTopContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryResultsMonitorTopContributorsOutput {
+    public func getQueryResultsMonitorTopContributors(_ input: GetQueryResultsMonitorTopContributorsInput, logger: Logger = .current) async throws -> GetQueryResultsMonitorTopContributorsOutput {
         try await self.client.execute(
             operation: "GetQueryResultsMonitorTopContributors", 
             path: "/monitors/{monitorName}/topContributorsQueries/{queryId}/results", 
@@ -308,7 +308,7 @@ public struct NetworkFlowMonitor: AWSService {
         monitorName: String,
         nextToken: String? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryResultsMonitorTopContributorsOutput {
         let input = GetQueryResultsMonitorTopContributorsInput(
             maxResults: maxResults, 
@@ -322,7 +322,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Return the data for a query with the Network Flow Monitor query interface. You specify the query that you want to return results for by providing a query ID and a monitor name. This query returns the top contributors for a scope for workload insights. Workload insights provide a high level view of network flow performance data collected by agents. To return the data for the top contributors, see GetQueryResultsWorkloadInsightsTopContributorsData. Create a query ID for this call by calling the corresponding API call to start the query, StartQueryWorkloadInsightsTopContributors. Use the scope ID that was returned for your account by CreateScope. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func getQueryResultsWorkloadInsightsTopContributors(_ input: GetQueryResultsWorkloadInsightsTopContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryResultsWorkloadInsightsTopContributorsOutput {
+    public func getQueryResultsWorkloadInsightsTopContributors(_ input: GetQueryResultsWorkloadInsightsTopContributorsInput, logger: Logger = .current) async throws -> GetQueryResultsWorkloadInsightsTopContributorsOutput {
         try await self.client.execute(
             operation: "GetQueryResultsWorkloadInsightsTopContributors", 
             path: "/workloadInsights/{scopeId}/topContributorsQueries/{queryId}/results", 
@@ -346,7 +346,7 @@ public struct NetworkFlowMonitor: AWSService {
         nextToken: String? = nil,
         queryId: String,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryResultsWorkloadInsightsTopContributorsOutput {
         let input = GetQueryResultsWorkloadInsightsTopContributorsInput(
             maxResults: maxResults, 
@@ -360,7 +360,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Return the data for a query with the Network Flow Monitor query interface. Specify the query that you want to return results for by providing a query ID and a scope ID. This query returns the data for top contributors for workload insights for a specific scope. Workload insights provide a high level view of network flow performance data collected by agents for a scope. To return just the top contributors, see GetQueryResultsWorkloadInsightsTopContributors. Create a query ID for this call by calling the corresponding API call to start the query, StartQueryWorkloadInsightsTopContributorsData. Use the scope ID that was returned for your account by CreateScope. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned. The top contributor network flows overall are for a specific metric type, for example, the number of retransmissions.
     @Sendable
     @inlinable
-    public func getQueryResultsWorkloadInsightsTopContributorsData(_ input: GetQueryResultsWorkloadInsightsTopContributorsDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryResultsWorkloadInsightsTopContributorsDataOutput {
+    public func getQueryResultsWorkloadInsightsTopContributorsData(_ input: GetQueryResultsWorkloadInsightsTopContributorsDataInput, logger: Logger = .current) async throws -> GetQueryResultsWorkloadInsightsTopContributorsDataOutput {
         try await self.client.execute(
             operation: "GetQueryResultsWorkloadInsightsTopContributorsData", 
             path: "/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}/results", 
@@ -384,7 +384,7 @@ public struct NetworkFlowMonitor: AWSService {
         nextToken: String? = nil,
         queryId: String,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryResultsWorkloadInsightsTopContributorsDataOutput {
         let input = GetQueryResultsWorkloadInsightsTopContributorsDataInput(
             maxResults: maxResults, 
@@ -398,7 +398,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and monitor. This call returns the query status for the top contributors for a monitor. When you create a query, use this call to check the status of the query to make sure that it has has SUCCEEDED before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, StartQueryMonitorTopContributors. When you run a query, use this call to check the status of the query to make sure that the query has SUCCEEDED before you review the results.
     @Sendable
     @inlinable
-    public func getQueryStatusMonitorTopContributors(_ input: GetQueryStatusMonitorTopContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryStatusMonitorTopContributorsOutput {
+    public func getQueryStatusMonitorTopContributors(_ input: GetQueryStatusMonitorTopContributorsInput, logger: Logger = .current) async throws -> GetQueryStatusMonitorTopContributorsOutput {
         try await self.client.execute(
             operation: "GetQueryStatusMonitorTopContributors", 
             path: "/monitors/{monitorName}/topContributorsQueries/{queryId}/status", 
@@ -418,7 +418,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func getQueryStatusMonitorTopContributors(
         monitorName: String,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryStatusMonitorTopContributorsOutput {
         let input = GetQueryStatusMonitorTopContributorsInput(
             monitorName: monitorName, 
@@ -430,7 +430,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Return the data for a query with the Network Flow Monitor query interface. Specify the query that you want to return results for by providing a query ID and a monitor name. This query returns the top contributors for workload insights. When you start a query, use this call to check the status of the query to make sure that it has has SUCCEEDED before you review the results. Use the same query ID that you used for the corresponding API call to start the query, StartQueryWorkloadInsightsTopContributors. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func getQueryStatusWorkloadInsightsTopContributors(_ input: GetQueryStatusWorkloadInsightsTopContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryStatusWorkloadInsightsTopContributorsOutput {
+    public func getQueryStatusWorkloadInsightsTopContributors(_ input: GetQueryStatusWorkloadInsightsTopContributorsInput, logger: Logger = .current) async throws -> GetQueryStatusWorkloadInsightsTopContributorsOutput {
         try await self.client.execute(
             operation: "GetQueryStatusWorkloadInsightsTopContributors", 
             path: "/workloadInsights/{scopeId}/topContributorsQueries/{queryId}/status", 
@@ -450,7 +450,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func getQueryStatusWorkloadInsightsTopContributors(
         queryId: String,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryStatusWorkloadInsightsTopContributorsOutput {
         let input = GetQueryStatusWorkloadInsightsTopContributorsInput(
             queryId: queryId, 
@@ -462,7 +462,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and monitor. This call returns the query status for the top contributors data for workload insights. When you start a query, use this call to check the status of the query to make sure that it has has SUCCEEDED before you review the results. Use the same query ID that you used for the corresponding API call to start the query, StartQueryWorkloadInsightsTopContributorsData. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned. The top contributor network flows overall are for a specific metric type, for example, the number of retransmissions.
     @Sendable
     @inlinable
-    public func getQueryStatusWorkloadInsightsTopContributorsData(_ input: GetQueryStatusWorkloadInsightsTopContributorsDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryStatusWorkloadInsightsTopContributorsDataOutput {
+    public func getQueryStatusWorkloadInsightsTopContributorsData(_ input: GetQueryStatusWorkloadInsightsTopContributorsDataInput, logger: Logger = .current) async throws -> GetQueryStatusWorkloadInsightsTopContributorsDataOutput {
         try await self.client.execute(
             operation: "GetQueryStatusWorkloadInsightsTopContributorsData", 
             path: "/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}/status", 
@@ -482,7 +482,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func getQueryStatusWorkloadInsightsTopContributorsData(
         queryId: String,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryStatusWorkloadInsightsTopContributorsDataOutput {
         let input = GetQueryStatusWorkloadInsightsTopContributorsDataInput(
             queryId: queryId, 
@@ -494,7 +494,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Gets information about a scope, including the name, status, tags, and target details. The scope in Network Flow Monitor is an account.
     @Sendable
     @inlinable
-    public func getScope(_ input: GetScopeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScopeOutput {
+    public func getScope(_ input: GetScopeInput, logger: Logger = .current) async throws -> GetScopeOutput {
         try await self.client.execute(
             operation: "GetScope", 
             path: "/scopes/{scopeId}", 
@@ -512,7 +512,7 @@ public struct NetworkFlowMonitor: AWSService {
     @inlinable
     public func getScope(
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScopeOutput {
         let input = GetScopeInput(
             scopeId: scopeId
@@ -523,7 +523,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// List all monitors in an account. Optionally, you can list only monitors that have a specific status, by using the STATUS parameter.
     @Sendable
     @inlinable
-    public func listMonitors(_ input: ListMonitorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitorsOutput {
+    public func listMonitors(_ input: ListMonitorsInput, logger: Logger = .current) async throws -> ListMonitorsOutput {
         try await self.client.execute(
             operation: "ListMonitors", 
             path: "/monitors", 
@@ -545,7 +545,7 @@ public struct NetworkFlowMonitor: AWSService {
         maxResults: Int? = nil,
         monitorStatus: MonitorStatus? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitorsOutput {
         let input = ListMonitorsInput(
             maxResults: maxResults, 
@@ -558,7 +558,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// List all the scopes for an account.
     @Sendable
     @inlinable
-    public func listScopes(_ input: ListScopesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScopesOutput {
+    public func listScopes(_ input: ListScopesInput, logger: Logger = .current) async throws -> ListScopesOutput {
         try await self.client.execute(
             operation: "ListScopes", 
             path: "/scopes", 
@@ -578,7 +578,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func listScopes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScopesOutput {
         let input = ListScopesInput(
             maxResults: maxResults, 
@@ -590,7 +590,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Returns all the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -608,7 +608,7 @@ public struct NetworkFlowMonitor: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -619,7 +619,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Create a query that you can use with the Network Flow Monitor query interface to return the top contributors for a monitor. Specify the monitor that you want to create the query for.  The call returns a query ID that you can use with  GetQueryResultsMonitorTopContributors to run the query and return the top contributors for a specific monitor. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable APIs for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func startQueryMonitorTopContributors(_ input: StartQueryMonitorTopContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryMonitorTopContributorsOutput {
+    public func startQueryMonitorTopContributors(_ input: StartQueryMonitorTopContributorsInput, logger: Logger = .current) async throws -> StartQueryMonitorTopContributorsOutput {
         try await self.client.execute(
             operation: "StartQueryMonitorTopContributors", 
             path: "/monitors/{monitorName}/topContributorsQueries", 
@@ -647,7 +647,7 @@ public struct NetworkFlowMonitor: AWSService {
         metricName: MonitorMetric,
         monitorName: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryMonitorTopContributorsOutput {
         let input = StartQueryMonitorTopContributorsInput(
             destinationCategory: destinationCategory, 
@@ -663,7 +663,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Create a query with the Network Flow Monitor query interface that you can run to return workload insights top contributors. Specify the scope that you want to create a query for. The call returns a query ID that you can use with  GetQueryResultsWorkloadInsightsTopContributors to run the query and return the top contributors for the workload insights for a scope. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable APIs for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func startQueryWorkloadInsightsTopContributors(_ input: StartQueryWorkloadInsightsTopContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryWorkloadInsightsTopContributorsOutput {
+    public func startQueryWorkloadInsightsTopContributors(_ input: StartQueryWorkloadInsightsTopContributorsInput, logger: Logger = .current) async throws -> StartQueryWorkloadInsightsTopContributorsOutput {
         try await self.client.execute(
             operation: "StartQueryWorkloadInsightsTopContributors", 
             path: "/workloadInsights/{scopeId}/topContributorsQueries", 
@@ -691,7 +691,7 @@ public struct NetworkFlowMonitor: AWSService {
         metricName: WorkloadInsightsMetric,
         scopeId: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryWorkloadInsightsTopContributorsOutput {
         let input = StartQueryWorkloadInsightsTopContributorsInput(
             destinationCategory: destinationCategory, 
@@ -707,7 +707,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Create a query with the Network Flow Monitor query interface that you can run to return data for workload insights top contributors. Specify the scope that you want to create a query for. The call returns a query ID that you can use with  GetQueryResultsWorkloadInsightsTopContributorsData to run the query and return the data for the top contributors for the workload insights for a scope. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func startQueryWorkloadInsightsTopContributorsData(_ input: StartQueryWorkloadInsightsTopContributorsDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryWorkloadInsightsTopContributorsDataOutput {
+    public func startQueryWorkloadInsightsTopContributorsData(_ input: StartQueryWorkloadInsightsTopContributorsDataInput, logger: Logger = .current) async throws -> StartQueryWorkloadInsightsTopContributorsDataOutput {
         try await self.client.execute(
             operation: "StartQueryWorkloadInsightsTopContributorsData", 
             path: "/workloadInsights/{scopeId}/topContributorsDataQueries", 
@@ -733,7 +733,7 @@ public struct NetworkFlowMonitor: AWSService {
         metricName: WorkloadInsightsMetric,
         scopeId: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryWorkloadInsightsTopContributorsDataOutput {
         let input = StartQueryWorkloadInsightsTopContributorsDataInput(
             destinationCategory: destinationCategory, 
@@ -748,7 +748,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Stop a top contributors query for a monitor. Specify the query that you want to stop by providing a query ID and a monitor name.  Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func stopQueryMonitorTopContributors(_ input: StopQueryMonitorTopContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopQueryMonitorTopContributorsOutput {
+    public func stopQueryMonitorTopContributors(_ input: StopQueryMonitorTopContributorsInput, logger: Logger = .current) async throws -> StopQueryMonitorTopContributorsOutput {
         try await self.client.execute(
             operation: "StopQueryMonitorTopContributors", 
             path: "/monitors/{monitorName}/topContributorsQueries/{queryId}", 
@@ -768,7 +768,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func stopQueryMonitorTopContributors(
         monitorName: String,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopQueryMonitorTopContributorsOutput {
         let input = StopQueryMonitorTopContributorsInput(
             monitorName: monitorName, 
@@ -780,7 +780,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Stop a top contributors query for workload insights. Specify the query that you want to stop by providing a query ID and a scope ID.  Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func stopQueryWorkloadInsightsTopContributors(_ input: StopQueryWorkloadInsightsTopContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopQueryWorkloadInsightsTopContributorsOutput {
+    public func stopQueryWorkloadInsightsTopContributors(_ input: StopQueryWorkloadInsightsTopContributorsInput, logger: Logger = .current) async throws -> StopQueryWorkloadInsightsTopContributorsOutput {
         try await self.client.execute(
             operation: "StopQueryWorkloadInsightsTopContributors", 
             path: "/workloadInsights/{scopeId}/topContributorsQueries/{queryId}", 
@@ -800,7 +800,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func stopQueryWorkloadInsightsTopContributors(
         queryId: String,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopQueryWorkloadInsightsTopContributorsOutput {
         let input = StopQueryWorkloadInsightsTopContributorsInput(
             queryId: queryId, 
@@ -812,7 +812,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Stop a top contributors data query for workload insights. Specify the query that you want to stop by providing a query ID and a scope ID.  Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
     @Sendable
     @inlinable
-    public func stopQueryWorkloadInsightsTopContributorsData(_ input: StopQueryWorkloadInsightsTopContributorsDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopQueryWorkloadInsightsTopContributorsDataOutput {
+    public func stopQueryWorkloadInsightsTopContributorsData(_ input: StopQueryWorkloadInsightsTopContributorsDataInput, logger: Logger = .current) async throws -> StopQueryWorkloadInsightsTopContributorsDataOutput {
         try await self.client.execute(
             operation: "StopQueryWorkloadInsightsTopContributorsData", 
             path: "/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}", 
@@ -832,7 +832,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func stopQueryWorkloadInsightsTopContributorsData(
         queryId: String,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopQueryWorkloadInsightsTopContributorsDataOutput {
         let input = StopQueryWorkloadInsightsTopContributorsDataInput(
             queryId: queryId, 
@@ -844,7 +844,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Adds a tag to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -864,7 +864,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -876,7 +876,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -896,7 +896,7 @@ public struct NetworkFlowMonitor: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -908,7 +908,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Update a monitor to add or remove local or remote resources.
     @Sendable
     @inlinable
-    public func updateMonitor(_ input: UpdateMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMonitorOutput {
+    public func updateMonitor(_ input: UpdateMonitorInput, logger: Logger = .current) async throws -> UpdateMonitorOutput {
         try await self.client.execute(
             operation: "UpdateMonitor", 
             path: "/monitors/{monitorName}", 
@@ -936,7 +936,7 @@ public struct NetworkFlowMonitor: AWSService {
         monitorName: String,
         remoteResourcesToAdd: [MonitorRemoteResource]? = nil,
         remoteResourcesToRemove: [MonitorRemoteResource]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMonitorOutput {
         let input = UpdateMonitorInput(
             clientToken: clientToken, 
@@ -952,7 +952,7 @@ public struct NetworkFlowMonitor: AWSService {
     /// Update a scope to add or remove resources that you want to be available for Network Flow Monitor to generate metrics for, when you have active agents on those resources sending metrics reports to the Network Flow Monitor backend.
     @Sendable
     @inlinable
-    public func updateScope(_ input: UpdateScopeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScopeOutput {
+    public func updateScope(_ input: UpdateScopeInput, logger: Logger = .current) async throws -> UpdateScopeOutput {
         try await self.client.execute(
             operation: "UpdateScope", 
             path: "/scopes/{scopeId}", 
@@ -974,7 +974,7 @@ public struct NetworkFlowMonitor: AWSService {
         resourcesToAdd: [TargetResource]? = nil,
         resourcesToDelete: [TargetResource]? = nil,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScopeOutput {
         let input = UpdateScopeInput(
             resourcesToAdd: resourcesToAdd, 
@@ -1006,7 +1006,7 @@ extension NetworkFlowMonitor {
     @inlinable
     public func getQueryResultsMonitorTopContributorsPaginator(
         _ input: GetQueryResultsMonitorTopContributorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetQueryResultsMonitorTopContributorsInput, GetQueryResultsMonitorTopContributorsOutput> {
         return .init(
             input: input,
@@ -1028,7 +1028,7 @@ extension NetworkFlowMonitor {
         maxResults: Int? = nil,
         monitorName: String,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetQueryResultsMonitorTopContributorsInput, GetQueryResultsMonitorTopContributorsOutput> {
         let input = GetQueryResultsMonitorTopContributorsInput(
             maxResults: maxResults, 
@@ -1046,7 +1046,7 @@ extension NetworkFlowMonitor {
     @inlinable
     public func getQueryResultsWorkloadInsightsTopContributorsPaginator(
         _ input: GetQueryResultsWorkloadInsightsTopContributorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetQueryResultsWorkloadInsightsTopContributorsInput, GetQueryResultsWorkloadInsightsTopContributorsOutput> {
         return .init(
             input: input,
@@ -1068,7 +1068,7 @@ extension NetworkFlowMonitor {
         maxResults: Int? = nil,
         queryId: String,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetQueryResultsWorkloadInsightsTopContributorsInput, GetQueryResultsWorkloadInsightsTopContributorsOutput> {
         let input = GetQueryResultsWorkloadInsightsTopContributorsInput(
             maxResults: maxResults, 
@@ -1086,7 +1086,7 @@ extension NetworkFlowMonitor {
     @inlinable
     public func getQueryResultsWorkloadInsightsTopContributorsDataPaginator(
         _ input: GetQueryResultsWorkloadInsightsTopContributorsDataInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetQueryResultsWorkloadInsightsTopContributorsDataInput, GetQueryResultsWorkloadInsightsTopContributorsDataOutput> {
         return .init(
             input: input,
@@ -1108,7 +1108,7 @@ extension NetworkFlowMonitor {
         maxResults: Int? = nil,
         queryId: String,
         scopeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetQueryResultsWorkloadInsightsTopContributorsDataInput, GetQueryResultsWorkloadInsightsTopContributorsDataOutput> {
         let input = GetQueryResultsWorkloadInsightsTopContributorsDataInput(
             maxResults: maxResults, 
@@ -1126,7 +1126,7 @@ extension NetworkFlowMonitor {
     @inlinable
     public func listMonitorsPaginator(
         _ input: ListMonitorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitorsInput, ListMonitorsOutput> {
         return .init(
             input: input,
@@ -1146,7 +1146,7 @@ extension NetworkFlowMonitor {
     public func listMonitorsPaginator(
         maxResults: Int? = nil,
         monitorStatus: MonitorStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitorsInput, ListMonitorsOutput> {
         let input = ListMonitorsInput(
             maxResults: maxResults, 
@@ -1163,7 +1163,7 @@ extension NetworkFlowMonitor {
     @inlinable
     public func listScopesPaginator(
         _ input: ListScopesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScopesInput, ListScopesOutput> {
         return .init(
             input: input,
@@ -1181,7 +1181,7 @@ extension NetworkFlowMonitor {
     @inlinable
     public func listScopesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScopesInput, ListScopesOutput> {
         let input = ListScopesInput(
             maxResults: maxResults

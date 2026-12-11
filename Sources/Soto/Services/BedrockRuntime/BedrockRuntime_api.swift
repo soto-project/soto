@@ -119,7 +119,7 @@ public struct BedrockRuntime: AWSService {
     /// The action to apply a guardrail. For troubleshooting some of the common errors you might encounter when using the ApplyGuardrail API, see Troubleshooting Amazon Bedrock API Error Codes in the Amazon Bedrock User Guide
     @Sendable
     @inlinable
-    public func applyGuardrail(_ input: ApplyGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplyGuardrailResponse {
+    public func applyGuardrail(_ input: ApplyGuardrailRequest, logger: Logger = .current) async throws -> ApplyGuardrailResponse {
         try await self.client.execute(
             operation: "ApplyGuardrail", 
             path: "/guardrail/{guardrailIdentifier}/version/{guardrailVersion}/apply", 
@@ -145,7 +145,7 @@ public struct BedrockRuntime: AWSService {
         guardrailVersion: String,
         outputScope: GuardrailOutputScope? = nil,
         source: GuardrailContentSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplyGuardrailResponse {
         let input = ApplyGuardrailRequest(
             content: content, 
@@ -160,7 +160,7 @@ public struct BedrockRuntime: AWSService {
     /// Sends messages to the specified Amazon Bedrock model. Converse provides a consistent interface that works with all models that support messages. This allows you to write code once and use it with different models. If a model has unique inference parameters, you can also pass those unique parameters to the model. Amazon Bedrock doesn't store any text, images, or documents that you provide as content. The data is only used to generate the response. You can submit a prompt by including it in the messages field, specifying the modelId of a foundation model or inference profile to run inference on it, and including any other fields that are relevant to your use case. You can also submit a prompt from Prompt management by specifying the ARN of the prompt version and including a map of variables to values in the promptVariables field. You can append more messages to the prompt by using the messages field. If you use a prompt from Prompt management, you can't include the following fields in the request: additionalModelRequestFields, inferenceConfig, system, or toolConfig. Instead, these fields must be defined through Prompt management. For more information, see Use a prompt from Prompt management. For information about the Converse API, see Use the Converse API in the Amazon Bedrock User Guide. To use a guardrail, see Use a guardrail with the Converse API in the Amazon Bedrock User Guide. To use a tool with a model, see Tool use (Function calling) in the Amazon Bedrock User Guide  For example code, see Converse API examples in the Amazon Bedrock User Guide.  This operation requires permission for the bedrock:InvokeModel action.   To deny all inference access to resources that you specify in the modelId field, you need to deny access to the bedrock:InvokeModel and bedrock:InvokeModelWithResponseStream actions. Doing this also denies access to the resource through the base inference actions (InvokeModel and InvokeModelWithResponseStream). For more information see Deny access for inference on specific models.   For troubleshooting some of the common errors you might encounter when using the Converse API, see Troubleshooting Amazon Bedrock API Error Codes in the Amazon Bedrock User Guide
     @Sendable
     @inlinable
-    public func converse(_ input: ConverseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConverseResponse {
+    public func converse(_ input: ConverseRequest, logger: Logger = .current) async throws -> ConverseResponse {
         try await self.client.execute(
             operation: "Converse", 
             path: "/model/{modelId}/converse", 
@@ -202,7 +202,7 @@ public struct BedrockRuntime: AWSService {
         serviceTier: ServiceTier? = nil,
         system: [SystemContentBlock]? = nil,
         toolConfig: ToolConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConverseResponse {
         let input = ConverseRequest(
             additionalModelRequestFields: additionalModelRequestFields, 
@@ -225,7 +225,7 @@ public struct BedrockRuntime: AWSService {
     /// Sends messages to the specified Amazon Bedrock model and returns the response in a stream. ConverseStream provides a consistent API that works with all Amazon Bedrock models that support messages. This allows you to write code once and use it with different models. Should a model have unique inference parameters, you can also pass those unique parameters to the model.  To find out if a model supports streaming, call GetFoundationModel and check the responseStreamingSupported field in the response.  The CLI doesn't support streaming operations in Amazon Bedrock, including ConverseStream.  Amazon Bedrock doesn't store any text, images, or documents that you provide as content. The data is only used to generate the response. You can submit a prompt by including it in the messages field, specifying the modelId of a foundation model or inference profile to run inference on it, and including any other fields that are relevant to your use case. You can also submit a prompt from Prompt management by specifying the ARN of the prompt version and including a map of variables to values in the promptVariables field. You can append more messages to the prompt by using the messages field. If you use a prompt from Prompt management, you can't include the following fields in the request: additionalModelRequestFields, inferenceConfig, system, or toolConfig. Instead, these fields must be defined through Prompt management. For more information, see Use a prompt from Prompt management. For information about the Converse API, see Use the Converse API in the Amazon Bedrock User Guide. To use a guardrail, see Use a guardrail with the Converse API in the Amazon Bedrock User Guide. To use a tool with a model, see Tool use (Function calling) in the Amazon Bedrock User Guide  For example code, see Conversation streaming example in the Amazon Bedrock User Guide.  This operation requires permission for the bedrock:InvokeModelWithResponseStream action.  To deny all inference access to resources that you specify in the modelId field, you need to deny access to the bedrock:InvokeModel and bedrock:InvokeModelWithResponseStream actions. Doing this also denies access to the resource through the base inference actions (InvokeModel and InvokeModelWithResponseStream). For more information see Deny access for inference on specific models.   For troubleshooting some of the common errors you might encounter when using the ConverseStream API, see Troubleshooting Amazon Bedrock API Error Codes in the Amazon Bedrock User Guide
     @Sendable
     @inlinable
-    public func converseStream(_ input: ConverseStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConverseStreamResponse {
+    public func converseStream(_ input: ConverseStreamRequest, logger: Logger = .current) async throws -> ConverseStreamResponse {
         try await self.client.execute(
             operation: "ConverseStream", 
             path: "/model/{modelId}/converse-stream", 
@@ -267,7 +267,7 @@ public struct BedrockRuntime: AWSService {
         serviceTier: ServiceTier? = nil,
         system: [SystemContentBlock]? = nil,
         toolConfig: ToolConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConverseStreamResponse {
         let input = ConverseStreamRequest(
             additionalModelRequestFields: additionalModelRequestFields, 
@@ -290,7 +290,7 @@ public struct BedrockRuntime: AWSService {
     /// Returns the token count for a given inference request. This operation helps you estimate token usage before sending requests to foundation models by returning the token count that would be used if the same input were sent to the model in an inference request. Token counting is model-specific because different models use different tokenization strategies. The token count returned by this operation will match the token count that would be charged if the same input were sent to the model in an InvokeModel or Converse request. You can use this operation to:   Estimate costs before sending inference requests.   Optimize prompts to fit within token limits.   Plan for token usage in your applications.   This operation accepts the same input formats as InvokeModel and Converse, allowing you to count tokens for both raw text inputs and structured conversation formats. The following operations are related to CountTokens:    InvokeModel - Sends inference requests to foundation models    Converse - Sends conversation-based inference requests to foundation models
     @Sendable
     @inlinable
-    public func countTokens(_ input: CountTokensRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CountTokensResponse {
+    public func countTokens(_ input: CountTokensRequest, logger: Logger = .current) async throws -> CountTokensResponse {
         try await self.client.execute(
             operation: "CountTokens", 
             path: "/model/{modelId}/count-tokens", 
@@ -310,7 +310,7 @@ public struct BedrockRuntime: AWSService {
     public func countTokens(
         input: CountTokensInput,
         modelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CountTokensResponse {
         let input = CountTokensRequest(
             input: input, 
@@ -322,7 +322,7 @@ public struct BedrockRuntime: AWSService {
     /// Retrieve information about an asynchronous invocation.
     @Sendable
     @inlinable
-    public func getAsyncInvoke(_ input: GetAsyncInvokeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAsyncInvokeResponse {
+    public func getAsyncInvoke(_ input: GetAsyncInvokeRequest, logger: Logger = .current) async throws -> GetAsyncInvokeResponse {
         try await self.client.execute(
             operation: "GetAsyncInvoke", 
             path: "/async-invoke/{invocationArn}", 
@@ -340,7 +340,7 @@ public struct BedrockRuntime: AWSService {
     @inlinable
     public func getAsyncInvoke(
         invocationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAsyncInvokeResponse {
         let input = GetAsyncInvokeRequest(
             invocationArn: invocationArn
@@ -351,7 +351,7 @@ public struct BedrockRuntime: AWSService {
     /// Evaluates messages against inline guardrail checks. You specify the check configurations directly in the request, and Amazon Bedrock returns per-check results with severity or confidence scores.
     @Sendable
     @inlinable
-    public func invokeGuardrailChecks(_ input: InvokeGuardrailChecksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeGuardrailChecksResponse {
+    public func invokeGuardrailChecks(_ input: InvokeGuardrailChecksRequest, logger: Logger = .current) async throws -> InvokeGuardrailChecksResponse {
         try await self.client.execute(
             operation: "InvokeGuardrailChecks", 
             path: "/guardrail-checks/invoke", 
@@ -371,7 +371,7 @@ public struct BedrockRuntime: AWSService {
     public func invokeGuardrailChecks(
         checks: GuardrailChecksConfig,
         messages: [GuardrailChecksMessage],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeGuardrailChecksResponse {
         let input = InvokeGuardrailChecksRequest(
             checks: checks, 
@@ -383,7 +383,7 @@ public struct BedrockRuntime: AWSService {
     /// Invokes the specified Amazon Bedrock model to run inference using the prompt and inference parameters provided in the request body. You use model inference to generate text, images, and embeddings. For example code, see Invoke model code examples in the Amazon Bedrock User Guide.  This operation requires permission for the bedrock:InvokeModel action.  To deny all inference access to resources that you specify in the modelId field, you need to deny access to the bedrock:InvokeModel and bedrock:InvokeModelWithResponseStream actions. Doing this also denies access to the resource through the Converse API actions (Converse and ConverseStream). For more information see Deny access for inference on specific models.   For troubleshooting some of the common errors you might encounter when using the InvokeModel API, see Troubleshooting Amazon Bedrock API Error Codes in the Amazon Bedrock User Guide
     @Sendable
     @inlinable
-    public func invokeModel(_ input: InvokeModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeModelResponse {
+    public func invokeModel(_ input: InvokeModelRequest, logger: Logger = .current) async throws -> InvokeModelResponse {
         try await self.client.execute(
             operation: "InvokeModel", 
             path: "/model/{modelId}/invoke", 
@@ -419,7 +419,7 @@ public struct BedrockRuntime: AWSService {
         requestMetadata: String? = nil,
         serviceTier: ServiceTierType? = nil,
         trace: Trace? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeModelResponse {
         let input = InvokeModelRequest(
             accept: accept, 
@@ -439,7 +439,7 @@ public struct BedrockRuntime: AWSService {
     /// Invoke the specified Amazon Bedrock model to run inference using the bidirectional stream. The response is returned in a stream that remains open for 8 minutes. A single session can contain multiple prompts and responses from the model. The prompts to the model are provided as audio files and the model's responses are spoken back to the user and transcribed. It is possible for users to interrupt the model's response with a new prompt, which will halt the response speech. The model will retain contextual awareness of the conversation while pivoting to respond to the new prompt.
     @Sendable
     @inlinable
-    public func invokeModelWithBidirectionalStream(_ input: InvokeModelWithBidirectionalStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeModelWithBidirectionalStreamResponse {
+    public func invokeModelWithBidirectionalStream(_ input: InvokeModelWithBidirectionalStreamRequest, logger: Logger = .current) async throws -> InvokeModelWithBidirectionalStreamResponse {
         try await self.client.execute(
             operation: "InvokeModelWithBidirectionalStream", 
             path: "/model/{modelId}/invoke-with-bidirectional-stream", 
@@ -459,7 +459,7 @@ public struct BedrockRuntime: AWSService {
     public func invokeModelWithBidirectionalStream(
         body: AWSEventStream<InvokeModelWithBidirectionalStreamInput>,
         modelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeModelWithBidirectionalStreamResponse {
         let input = InvokeModelWithBidirectionalStreamRequest(
             body: body, 
@@ -471,7 +471,7 @@ public struct BedrockRuntime: AWSService {
     /// Invoke the specified Amazon Bedrock model to run inference using the prompt and inference parameters provided in the request body. The response is returned in a stream. To see if a model supports streaming, call GetFoundationModel and check the responseStreamingSupported field in the response.  The CLI doesn't support streaming operations in Amazon Bedrock, including InvokeModelWithResponseStream.  For example code, see Invoke model with streaming code example in the Amazon Bedrock User Guide.  This operation requires permissions to perform the bedrock:InvokeModelWithResponseStream action.   To deny all inference access to resources that you specify in the modelId field, you need to deny access to the bedrock:InvokeModel and bedrock:InvokeModelWithResponseStream actions. Doing this also denies access to the resource through the Converse API actions (Converse and ConverseStream). For more information see Deny access for inference on specific models.   For troubleshooting some of the common errors you might encounter when using the InvokeModelWithResponseStream API, see Troubleshooting Amazon Bedrock API Error Codes in the Amazon Bedrock User Guide
     @Sendable
     @inlinable
-    public func invokeModelWithResponseStream(_ input: InvokeModelWithResponseStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeModelWithResponseStreamResponse {
+    public func invokeModelWithResponseStream(_ input: InvokeModelWithResponseStreamRequest, logger: Logger = .current) async throws -> InvokeModelWithResponseStreamResponse {
         try await self.client.execute(
             operation: "InvokeModelWithResponseStream", 
             path: "/model/{modelId}/invoke-with-response-stream", 
@@ -507,7 +507,7 @@ public struct BedrockRuntime: AWSService {
         requestMetadata: String? = nil,
         serviceTier: ServiceTierType? = nil,
         trace: Trace? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeModelWithResponseStreamResponse {
         let input = InvokeModelWithResponseStreamRequest(
             accept: accept, 
@@ -527,7 +527,7 @@ public struct BedrockRuntime: AWSService {
     /// Lists asynchronous invocations.
     @Sendable
     @inlinable
-    public func listAsyncInvokes(_ input: ListAsyncInvokesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAsyncInvokesResponse {
+    public func listAsyncInvokes(_ input: ListAsyncInvokesRequest, logger: Logger = .current) async throws -> ListAsyncInvokesResponse {
         try await self.client.execute(
             operation: "ListAsyncInvokes", 
             path: "/async-invoke", 
@@ -557,7 +557,7 @@ public struct BedrockRuntime: AWSService {
         statusEquals: AsyncInvokeStatus? = nil,
         submitTimeAfter: Date? = nil,
         submitTimeBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAsyncInvokesResponse {
         let input = ListAsyncInvokesRequest(
             maxResults: maxResults, 
@@ -574,7 +574,7 @@ public struct BedrockRuntime: AWSService {
     /// Starts an asynchronous invocation. This operation requires permission for the bedrock:InvokeModel action.  To deny all inference access to resources that you specify in the modelId field, you need to deny access to the bedrock:InvokeModel and bedrock:InvokeModelWithResponseStream actions. Doing this also denies access to the resource through the Converse API actions (Converse and ConverseStream). For more information see Deny access for inference on specific models.
     @Sendable
     @inlinable
-    public func startAsyncInvoke(_ input: StartAsyncInvokeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAsyncInvokeResponse {
+    public func startAsyncInvoke(_ input: StartAsyncInvokeRequest, logger: Logger = .current) async throws -> StartAsyncInvokeResponse {
         try await self.client.execute(
             operation: "StartAsyncInvoke", 
             path: "/async-invoke", 
@@ -600,7 +600,7 @@ public struct BedrockRuntime: AWSService {
         modelInput: AWSDocument,
         outputDataConfig: AsyncInvokeOutputDataConfig,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAsyncInvokeResponse {
         let input = StartAsyncInvokeRequest(
             clientRequestToken: clientRequestToken, 
@@ -634,7 +634,7 @@ extension BedrockRuntime {
     @inlinable
     public func listAsyncInvokesPaginator(
         _ input: ListAsyncInvokesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAsyncInvokesRequest, ListAsyncInvokesResponse> {
         return .init(
             input: input,
@@ -662,7 +662,7 @@ extension BedrockRuntime {
         statusEquals: AsyncInvokeStatus? = nil,
         submitTimeAfter: Date? = nil,
         submitTimeBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAsyncInvokesRequest, ListAsyncInvokesResponse> {
         let input = ListAsyncInvokesRequest(
             maxResults: maxResults, 

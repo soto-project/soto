@@ -187,7 +187,7 @@ public struct APIGateway: AWSService {
     /// Create an ApiKey resource.
     @Sendable
     @inlinable
-    public func createApiKey(_ input: CreateApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApiKey {
+    public func createApiKey(_ input: CreateApiKeyRequest, logger: Logger = .current) async throws -> ApiKey {
         try await self.client.execute(
             operation: "CreateApiKey", 
             path: "/apikeys", 
@@ -219,7 +219,7 @@ public struct APIGateway: AWSService {
         stageKeys: [StageKey]? = nil,
         tags: [String: String]? = nil,
         value: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApiKey {
         let input = CreateApiKeyRequest(
             customerId: customerId, 
@@ -237,7 +237,7 @@ public struct APIGateway: AWSService {
     /// Adds a new Authorizer resource to an existing RestApi resource.
     @Sendable
     @inlinable
-    public func createAuthorizer(_ input: CreateAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Authorizer {
+    public func createAuthorizer(_ input: CreateAuthorizerRequest, logger: Logger = .current) async throws -> Authorizer {
         try await self.client.execute(
             operation: "CreateAuthorizer", 
             path: "/restapis/{restApiId}/authorizers", 
@@ -273,7 +273,7 @@ public struct APIGateway: AWSService {
         providerARNs: [String]? = nil,
         restApiId: String,
         type: AuthorizerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Authorizer {
         let input = CreateAuthorizerRequest(
             authorizerCredentials: authorizerCredentials, 
@@ -293,7 +293,7 @@ public struct APIGateway: AWSService {
     /// Creates a new BasePathMapping resource.
     @Sendable
     @inlinable
-    public func createBasePathMapping(_ input: CreateBasePathMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BasePathMapping {
+    public func createBasePathMapping(_ input: CreateBasePathMappingRequest, logger: Logger = .current) async throws -> BasePathMapping {
         try await self.client.execute(
             operation: "CreateBasePathMapping", 
             path: "/domainnames/{domainName}/basepathmappings", 
@@ -319,7 +319,7 @@ public struct APIGateway: AWSService {
         domainNameId: String? = nil,
         restApiId: String,
         stage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BasePathMapping {
         let input = CreateBasePathMappingRequest(
             basePath: basePath, 
@@ -334,7 +334,7 @@ public struct APIGateway: AWSService {
     /// Creates a Deployment resource, which makes a specified RestApi callable over the internet.
     @Sendable
     @inlinable
-    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Deployment {
+    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logger = .current) async throws -> Deployment {
         try await self.client.execute(
             operation: "CreateDeployment", 
             path: "/restapis/{restApiId}/deployments", 
@@ -368,7 +368,7 @@ public struct APIGateway: AWSService {
         stageName: String? = nil,
         tracingEnabled: Bool? = nil,
         variables: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Deployment {
         let input = CreateDeploymentRequest(
             cacheClusterEnabled: cacheClusterEnabled, 
@@ -387,7 +387,7 @@ public struct APIGateway: AWSService {
     /// Creates a documentation part.
     @Sendable
     @inlinable
-    public func createDocumentationPart(_ input: CreateDocumentationPartRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationPart {
+    public func createDocumentationPart(_ input: CreateDocumentationPartRequest, logger: Logger = .current) async throws -> DocumentationPart {
         try await self.client.execute(
             operation: "CreateDocumentationPart", 
             path: "/restapis/{restApiId}/documentation/parts", 
@@ -409,7 +409,7 @@ public struct APIGateway: AWSService {
         location: DocumentationPartLocation,
         properties: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationPart {
         let input = CreateDocumentationPartRequest(
             location: location, 
@@ -422,7 +422,7 @@ public struct APIGateway: AWSService {
     /// Creates a documentation version
     @Sendable
     @inlinable
-    public func createDocumentationVersion(_ input: CreateDocumentationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationVersion {
+    public func createDocumentationVersion(_ input: CreateDocumentationVersionRequest, logger: Logger = .current) async throws -> DocumentationVersion {
         try await self.client.execute(
             operation: "CreateDocumentationVersion", 
             path: "/restapis/{restApiId}/documentation/versions", 
@@ -446,7 +446,7 @@ public struct APIGateway: AWSService {
         documentationVersion: String,
         restApiId: String,
         stageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationVersion {
         let input = CreateDocumentationVersionRequest(
             description: description, 
@@ -460,7 +460,7 @@ public struct APIGateway: AWSService {
     /// Creates a new domain name.
     @Sendable
     @inlinable
-    public func createDomainName(_ input: CreateDomainNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DomainName {
+    public func createDomainName(_ input: CreateDomainNameRequest, logger: Logger = .current) async throws -> DomainName {
         try await self.client.execute(
             operation: "CreateDomainName", 
             path: "/domainnames", 
@@ -508,7 +508,7 @@ public struct APIGateway: AWSService {
         routingMode: RoutingMode? = nil,
         securityPolicy: SecurityPolicy? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DomainName {
         let input = CreateDomainNameRequest(
             certificateArn: certificateArn, 
@@ -534,7 +534,7 @@ public struct APIGateway: AWSService {
     ///  Creates a domain name access association resource between an access association source and a private custom domain name.
     @Sendable
     @inlinable
-    public func createDomainNameAccessAssociation(_ input: CreateDomainNameAccessAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DomainNameAccessAssociation {
+    public func createDomainNameAccessAssociation(_ input: CreateDomainNameAccessAssociationRequest, logger: Logger = .current) async throws -> DomainNameAccessAssociation {
         try await self.client.execute(
             operation: "CreateDomainNameAccessAssociation", 
             path: "/domainnameaccessassociations", 
@@ -558,7 +558,7 @@ public struct APIGateway: AWSService {
         accessAssociationSourceType: AccessAssociationSourceType,
         domainNameArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DomainNameAccessAssociation {
         let input = CreateDomainNameAccessAssociationRequest(
             accessAssociationSource: accessAssociationSource, 
@@ -572,7 +572,7 @@ public struct APIGateway: AWSService {
     /// Adds a new Model resource to an existing RestApi resource.
     @Sendable
     @inlinable
-    public func createModel(_ input: CreateModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Model {
+    public func createModel(_ input: CreateModelRequest, logger: Logger = .current) async throws -> Model {
         try await self.client.execute(
             operation: "CreateModel", 
             path: "/restapis/{restApiId}/models", 
@@ -598,7 +598,7 @@ public struct APIGateway: AWSService {
         name: String,
         restApiId: String,
         schema: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Model {
         let input = CreateModelRequest(
             contentType: contentType, 
@@ -613,7 +613,7 @@ public struct APIGateway: AWSService {
     /// Creates a RequestValidator of a given RestApi.
     @Sendable
     @inlinable
-    public func createRequestValidator(_ input: CreateRequestValidatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RequestValidator {
+    public func createRequestValidator(_ input: CreateRequestValidatorRequest, logger: Logger = .current) async throws -> RequestValidator {
         try await self.client.execute(
             operation: "CreateRequestValidator", 
             path: "/restapis/{restApiId}/requestvalidators", 
@@ -637,7 +637,7 @@ public struct APIGateway: AWSService {
         restApiId: String,
         validateRequestBody: Bool? = nil,
         validateRequestParameters: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RequestValidator {
         let input = CreateRequestValidatorRequest(
             name: name, 
@@ -651,7 +651,7 @@ public struct APIGateway: AWSService {
     /// Creates a Resource resource.
     @Sendable
     @inlinable
-    public func createResource(_ input: CreateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Resource {
+    public func createResource(_ input: CreateResourceRequest, logger: Logger = .current) async throws -> Resource {
         try await self.client.execute(
             operation: "CreateResource", 
             path: "/restapis/{restApiId}/resources/{parentId}", 
@@ -673,7 +673,7 @@ public struct APIGateway: AWSService {
         parentId: String,
         pathPart: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Resource {
         let input = CreateResourceRequest(
             parentId: parentId, 
@@ -686,7 +686,7 @@ public struct APIGateway: AWSService {
     /// Creates a new RestApi resource.
     @Sendable
     @inlinable
-    public func createRestApi(_ input: CreateRestApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestApi {
+    public func createRestApi(_ input: CreateRestApiRequest, logger: Logger = .current) async throws -> RestApi {
         try await self.client.execute(
             operation: "CreateRestApi", 
             path: "/restapis", 
@@ -728,7 +728,7 @@ public struct APIGateway: AWSService {
         securityPolicy: SecurityPolicy? = nil,
         tags: [String: String]? = nil,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestApi {
         let input = CreateRestApiRequest(
             apiKeySource: apiKeySource, 
@@ -751,7 +751,7 @@ public struct APIGateway: AWSService {
     /// Creates a new Stage resource that references a pre-existing Deployment for the API.
     @Sendable
     @inlinable
-    public func createStage(_ input: CreateStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Stage {
+    public func createStage(_ input: CreateStageRequest, logger: Logger = .current) async throws -> Stage {
         try await self.client.execute(
             operation: "CreateStage", 
             path: "/restapis/{restApiId}/stages", 
@@ -789,7 +789,7 @@ public struct APIGateway: AWSService {
         tags: [String: String]? = nil,
         tracingEnabled: Bool? = nil,
         variables: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Stage {
         let input = CreateStageRequest(
             cacheClusterEnabled: cacheClusterEnabled, 
@@ -810,7 +810,7 @@ public struct APIGateway: AWSService {
     /// Creates a usage plan with the throttle and quota limits, as well as the associated API stages, specified in the payload.
     @Sendable
     @inlinable
-    public func createUsagePlan(_ input: CreateUsagePlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UsagePlan {
+    public func createUsagePlan(_ input: CreateUsagePlanRequest, logger: Logger = .current) async throws -> UsagePlan {
         try await self.client.execute(
             operation: "CreateUsagePlan", 
             path: "/usageplans", 
@@ -838,7 +838,7 @@ public struct APIGateway: AWSService {
         quota: QuotaSettings? = nil,
         tags: [String: String]? = nil,
         throttle: ThrottleSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsagePlan {
         let input = CreateUsagePlanRequest(
             apiStages: apiStages, 
@@ -854,7 +854,7 @@ public struct APIGateway: AWSService {
     /// Creates a usage plan key for adding an existing API key to a usage plan.
     @Sendable
     @inlinable
-    public func createUsagePlanKey(_ input: CreateUsagePlanKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UsagePlanKey {
+    public func createUsagePlanKey(_ input: CreateUsagePlanKeyRequest, logger: Logger = .current) async throws -> UsagePlanKey {
         try await self.client.execute(
             operation: "CreateUsagePlanKey", 
             path: "/usageplans/{usagePlanId}/keys", 
@@ -876,7 +876,7 @@ public struct APIGateway: AWSService {
         keyId: String,
         keyType: String,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsagePlanKey {
         let input = CreateUsagePlanKeyRequest(
             keyId: keyId, 
@@ -889,7 +889,7 @@ public struct APIGateway: AWSService {
     /// Creates a VPC link, under the caller's account in a selected region, in an asynchronous operation that typically takes 2-4 minutes to complete and become operational. The caller must have permissions to create and update VPC Endpoint services.
     @Sendable
     @inlinable
-    public func createVpcLink(_ input: CreateVpcLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VpcLink {
+    public func createVpcLink(_ input: CreateVpcLinkRequest, logger: Logger = .current) async throws -> VpcLink {
         try await self.client.execute(
             operation: "CreateVpcLink", 
             path: "/vpclinks", 
@@ -913,7 +913,7 @@ public struct APIGateway: AWSService {
         name: String,
         tags: [String: String]? = nil,
         targetArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VpcLink {
         let input = CreateVpcLinkRequest(
             description: description, 
@@ -927,7 +927,7 @@ public struct APIGateway: AWSService {
     /// Deletes the ApiKey resource.
     @Sendable
     @inlinable
-    public func deleteApiKey(_ input: DeleteApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApiKey(_ input: DeleteApiKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApiKey", 
             path: "/apikeys/{apiKey}", 
@@ -945,7 +945,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func deleteApiKey(
         apiKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApiKeyRequest(
             apiKey: apiKey
@@ -956,7 +956,7 @@ public struct APIGateway: AWSService {
     /// Deletes an existing Authorizer resource.
     @Sendable
     @inlinable
-    public func deleteAuthorizer(_ input: DeleteAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAuthorizer(_ input: DeleteAuthorizerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAuthorizer", 
             path: "/restapis/{restApiId}/authorizers/{authorizerId}", 
@@ -976,7 +976,7 @@ public struct APIGateway: AWSService {
     public func deleteAuthorizer(
         authorizerId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAuthorizerRequest(
             authorizerId: authorizerId, 
@@ -988,7 +988,7 @@ public struct APIGateway: AWSService {
     /// Deletes the BasePathMapping resource.
     @Sendable
     @inlinable
-    public func deleteBasePathMapping(_ input: DeleteBasePathMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBasePathMapping(_ input: DeleteBasePathMappingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteBasePathMapping", 
             path: "/domainnames/{domainName}/basepathmappings/{basePath}", 
@@ -1010,7 +1010,7 @@ public struct APIGateway: AWSService {
         basePath: String,
         domainName: String,
         domainNameId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBasePathMappingRequest(
             basePath: basePath, 
@@ -1023,7 +1023,7 @@ public struct APIGateway: AWSService {
     /// Deletes the ClientCertificate resource.
     @Sendable
     @inlinable
-    public func deleteClientCertificate(_ input: DeleteClientCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteClientCertificate(_ input: DeleteClientCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteClientCertificate", 
             path: "/clientcertificates/{clientCertificateId}", 
@@ -1041,7 +1041,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func deleteClientCertificate(
         clientCertificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteClientCertificateRequest(
             clientCertificateId: clientCertificateId
@@ -1052,7 +1052,7 @@ public struct APIGateway: AWSService {
     /// Deletes a Deployment resource. Deleting a deployment will only succeed if there are no Stage resources associated with it.
     @Sendable
     @inlinable
-    public func deleteDeployment(_ input: DeleteDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeployment(_ input: DeleteDeploymentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeployment", 
             path: "/restapis/{restApiId}/deployments/{deploymentId}", 
@@ -1072,7 +1072,7 @@ public struct APIGateway: AWSService {
     public func deleteDeployment(
         deploymentId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeploymentRequest(
             deploymentId: deploymentId, 
@@ -1084,7 +1084,7 @@ public struct APIGateway: AWSService {
     /// Deletes a documentation part
     @Sendable
     @inlinable
-    public func deleteDocumentationPart(_ input: DeleteDocumentationPartRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDocumentationPart(_ input: DeleteDocumentationPartRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDocumentationPart", 
             path: "/restapis/{restApiId}/documentation/parts/{documentationPartId}", 
@@ -1104,7 +1104,7 @@ public struct APIGateway: AWSService {
     public func deleteDocumentationPart(
         documentationPartId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDocumentationPartRequest(
             documentationPartId: documentationPartId, 
@@ -1116,7 +1116,7 @@ public struct APIGateway: AWSService {
     /// Deletes a documentation version.
     @Sendable
     @inlinable
-    public func deleteDocumentationVersion(_ input: DeleteDocumentationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDocumentationVersion(_ input: DeleteDocumentationVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDocumentationVersion", 
             path: "/restapis/{restApiId}/documentation/versions/{documentationVersion}", 
@@ -1136,7 +1136,7 @@ public struct APIGateway: AWSService {
     public func deleteDocumentationVersion(
         documentationVersion: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDocumentationVersionRequest(
             documentationVersion: documentationVersion, 
@@ -1148,7 +1148,7 @@ public struct APIGateway: AWSService {
     /// Deletes the DomainName resource.
     @Sendable
     @inlinable
-    public func deleteDomainName(_ input: DeleteDomainNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDomainName(_ input: DeleteDomainNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDomainName", 
             path: "/domainnames/{domainName}", 
@@ -1168,7 +1168,7 @@ public struct APIGateway: AWSService {
     public func deleteDomainName(
         domainName: String,
         domainNameId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDomainNameRequest(
             domainName: domainName, 
@@ -1180,7 +1180,7 @@ public struct APIGateway: AWSService {
     ///  Deletes the DomainNameAccessAssociation resource. Only the AWS account that created the DomainNameAccessAssociation resource can delete it. To stop an access association source in another AWS account from accessing your private custom domain name, use the RejectDomainNameAccessAssociation operation.
     @Sendable
     @inlinable
-    public func deleteDomainNameAccessAssociation(_ input: DeleteDomainNameAccessAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDomainNameAccessAssociation(_ input: DeleteDomainNameAccessAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDomainNameAccessAssociation", 
             path: "/domainnameaccessassociations/{domainNameAccessAssociationArn}", 
@@ -1198,7 +1198,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func deleteDomainNameAccessAssociation(
         domainNameAccessAssociationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDomainNameAccessAssociationRequest(
             domainNameAccessAssociationArn: domainNameAccessAssociationArn
@@ -1209,7 +1209,7 @@ public struct APIGateway: AWSService {
     /// Clears any customization of a GatewayResponse of a specified response type on the given RestApi and resets it with the default settings.
     @Sendable
     @inlinable
-    public func deleteGatewayResponse(_ input: DeleteGatewayResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteGatewayResponse(_ input: DeleteGatewayResponseRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteGatewayResponse", 
             path: "/restapis/{restApiId}/gatewayresponses/{responseType}", 
@@ -1229,7 +1229,7 @@ public struct APIGateway: AWSService {
     public func deleteGatewayResponse(
         responseType: GatewayResponseType,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteGatewayResponseRequest(
             responseType: responseType, 
@@ -1241,7 +1241,7 @@ public struct APIGateway: AWSService {
     /// Represents a delete integration.
     @Sendable
     @inlinable
-    public func deleteIntegration(_ input: DeleteIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIntegration(_ input: DeleteIntegrationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIntegration", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration", 
@@ -1263,7 +1263,7 @@ public struct APIGateway: AWSService {
         httpMethod: String,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIntegrationRequest(
             httpMethod: httpMethod, 
@@ -1276,7 +1276,7 @@ public struct APIGateway: AWSService {
     /// Represents a delete integration response.
     @Sendable
     @inlinable
-    public func deleteIntegrationResponse(_ input: DeleteIntegrationResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIntegrationResponse(_ input: DeleteIntegrationResponseRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIntegrationResponse", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration/responses/{statusCode}", 
@@ -1300,7 +1300,7 @@ public struct APIGateway: AWSService {
         resourceId: String,
         restApiId: String,
         statusCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIntegrationResponseRequest(
             httpMethod: httpMethod, 
@@ -1314,7 +1314,7 @@ public struct APIGateway: AWSService {
     /// Deletes an existing Method resource.
     @Sendable
     @inlinable
-    public func deleteMethod(_ input: DeleteMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMethod(_ input: DeleteMethodRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMethod", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}", 
@@ -1336,7 +1336,7 @@ public struct APIGateway: AWSService {
         httpMethod: String,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMethodRequest(
             httpMethod: httpMethod, 
@@ -1349,7 +1349,7 @@ public struct APIGateway: AWSService {
     /// Deletes an existing MethodResponse resource.
     @Sendable
     @inlinable
-    public func deleteMethodResponse(_ input: DeleteMethodResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMethodResponse(_ input: DeleteMethodResponseRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMethodResponse", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/responses/{statusCode}", 
@@ -1373,7 +1373,7 @@ public struct APIGateway: AWSService {
         resourceId: String,
         restApiId: String,
         statusCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMethodResponseRequest(
             httpMethod: httpMethod, 
@@ -1387,7 +1387,7 @@ public struct APIGateway: AWSService {
     /// Deletes a model.
     @Sendable
     @inlinable
-    public func deleteModel(_ input: DeleteModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModel(_ input: DeleteModelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModel", 
             path: "/restapis/{restApiId}/models/{modelName}", 
@@ -1407,7 +1407,7 @@ public struct APIGateway: AWSService {
     public func deleteModel(
         modelName: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelRequest(
             modelName: modelName, 
@@ -1419,7 +1419,7 @@ public struct APIGateway: AWSService {
     /// Deletes a RequestValidator of a given RestApi.
     @Sendable
     @inlinable
-    public func deleteRequestValidator(_ input: DeleteRequestValidatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRequestValidator(_ input: DeleteRequestValidatorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRequestValidator", 
             path: "/restapis/{restApiId}/requestvalidators/{requestValidatorId}", 
@@ -1439,7 +1439,7 @@ public struct APIGateway: AWSService {
     public func deleteRequestValidator(
         requestValidatorId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRequestValidatorRequest(
             requestValidatorId: requestValidatorId, 
@@ -1451,7 +1451,7 @@ public struct APIGateway: AWSService {
     /// Deletes a Resource resource.
     @Sendable
     @inlinable
-    public func deleteResource(_ input: DeleteResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResource(_ input: DeleteResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResource", 
             path: "/restapis/{restApiId}/resources/{resourceId}", 
@@ -1471,7 +1471,7 @@ public struct APIGateway: AWSService {
     public func deleteResource(
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourceRequest(
             resourceId: resourceId, 
@@ -1483,7 +1483,7 @@ public struct APIGateway: AWSService {
     /// Deletes the specified API.
     @Sendable
     @inlinable
-    public func deleteRestApi(_ input: DeleteRestApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRestApi(_ input: DeleteRestApiRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRestApi", 
             path: "/restapis/{restApiId}", 
@@ -1501,7 +1501,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func deleteRestApi(
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRestApiRequest(
             restApiId: restApiId
@@ -1512,7 +1512,7 @@ public struct APIGateway: AWSService {
     /// Deletes a Stage resource.
     @Sendable
     @inlinable
-    public func deleteStage(_ input: DeleteStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteStage(_ input: DeleteStageRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteStage", 
             path: "/restapis/{restApiId}/stages/{stageName}", 
@@ -1532,7 +1532,7 @@ public struct APIGateway: AWSService {
     public func deleteStage(
         restApiId: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteStageRequest(
             restApiId: restApiId, 
@@ -1544,7 +1544,7 @@ public struct APIGateway: AWSService {
     /// Deletes a usage plan of a given plan Id.
     @Sendable
     @inlinable
-    public func deleteUsagePlan(_ input: DeleteUsagePlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUsagePlan(_ input: DeleteUsagePlanRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUsagePlan", 
             path: "/usageplans/{usagePlanId}", 
@@ -1562,7 +1562,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func deleteUsagePlan(
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUsagePlanRequest(
             usagePlanId: usagePlanId
@@ -1573,7 +1573,7 @@ public struct APIGateway: AWSService {
     /// Deletes a usage plan key  and remove the underlying API key from the associated usage plan.
     @Sendable
     @inlinable
-    public func deleteUsagePlanKey(_ input: DeleteUsagePlanKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUsagePlanKey(_ input: DeleteUsagePlanKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUsagePlanKey", 
             path: "/usageplans/{usagePlanId}/keys/{keyId}", 
@@ -1593,7 +1593,7 @@ public struct APIGateway: AWSService {
     public func deleteUsagePlanKey(
         keyId: String,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUsagePlanKeyRequest(
             keyId: keyId, 
@@ -1605,7 +1605,7 @@ public struct APIGateway: AWSService {
     /// Deletes an existing VpcLink of a specified identifier.
     @Sendable
     @inlinable
-    public func deleteVpcLink(_ input: DeleteVpcLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVpcLink(_ input: DeleteVpcLinkRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVpcLink", 
             path: "/vpclinks/{vpcLinkId}", 
@@ -1623,7 +1623,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func deleteVpcLink(
         vpcLinkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVpcLinkRequest(
             vpcLinkId: vpcLinkId
@@ -1634,7 +1634,7 @@ public struct APIGateway: AWSService {
     /// Flushes all authorizer cache entries on a stage.
     @Sendable
     @inlinable
-    public func flushStageAuthorizersCache(_ input: FlushStageAuthorizersCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func flushStageAuthorizersCache(_ input: FlushStageAuthorizersCacheRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "FlushStageAuthorizersCache", 
             path: "/restapis/{restApiId}/stages/{stageName}/cache/authorizers", 
@@ -1654,7 +1654,7 @@ public struct APIGateway: AWSService {
     public func flushStageAuthorizersCache(
         restApiId: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = FlushStageAuthorizersCacheRequest(
             restApiId: restApiId, 
@@ -1666,7 +1666,7 @@ public struct APIGateway: AWSService {
     /// Flushes a stage's cache.
     @Sendable
     @inlinable
-    public func flushStageCache(_ input: FlushStageCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func flushStageCache(_ input: FlushStageCacheRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "FlushStageCache", 
             path: "/restapis/{restApiId}/stages/{stageName}/cache/data", 
@@ -1686,7 +1686,7 @@ public struct APIGateway: AWSService {
     public func flushStageCache(
         restApiId: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = FlushStageCacheRequest(
             restApiId: restApiId, 
@@ -1698,7 +1698,7 @@ public struct APIGateway: AWSService {
     /// Generates a ClientCertificate resource.
     @Sendable
     @inlinable
-    public func generateClientCertificate(_ input: GenerateClientCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ClientCertificate {
+    public func generateClientCertificate(_ input: GenerateClientCertificateRequest, logger: Logger = .current) async throws -> ClientCertificate {
         try await self.client.execute(
             operation: "GenerateClientCertificate", 
             path: "/clientcertificates", 
@@ -1718,7 +1718,7 @@ public struct APIGateway: AWSService {
     public func generateClientCertificate(
         description: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClientCertificate {
         let input = GenerateClientCertificateRequest(
             description: description, 
@@ -1730,7 +1730,7 @@ public struct APIGateway: AWSService {
     /// Gets information about the current Account resource.
     @Sendable
     @inlinable
-    public func getAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> Account {
+    public func getAccount(logger: Logger = .current) async throws -> Account {
         try await self.client.execute(
             operation: "GetAccount", 
             path: "/account", 
@@ -1743,7 +1743,7 @@ public struct APIGateway: AWSService {
     /// Gets information about the current ApiKey resource.
     @Sendable
     @inlinable
-    public func getApiKey(_ input: GetApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApiKey {
+    public func getApiKey(_ input: GetApiKeyRequest, logger: Logger = .current) async throws -> ApiKey {
         try await self.client.execute(
             operation: "GetApiKey", 
             path: "/apikeys/{apiKey}", 
@@ -1763,7 +1763,7 @@ public struct APIGateway: AWSService {
     public func getApiKey(
         apiKey: String,
         includeValue: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApiKey {
         let input = GetApiKeyRequest(
             apiKey: apiKey, 
@@ -1775,7 +1775,7 @@ public struct APIGateway: AWSService {
     /// Gets information about the current ApiKeys resource.
     @Sendable
     @inlinable
-    public func getApiKeys(_ input: GetApiKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApiKeys {
+    public func getApiKeys(_ input: GetApiKeysRequest, logger: Logger = .current) async throws -> ApiKeys {
         try await self.client.execute(
             operation: "GetApiKeys", 
             path: "/apikeys", 
@@ -1801,7 +1801,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         nameQuery: String? = nil,
         position: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApiKeys {
         let input = GetApiKeysRequest(
             customerId: customerId, 
@@ -1816,7 +1816,7 @@ public struct APIGateway: AWSService {
     /// Describe an existing Authorizer resource.
     @Sendable
     @inlinable
-    public func getAuthorizer(_ input: GetAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Authorizer {
+    public func getAuthorizer(_ input: GetAuthorizerRequest, logger: Logger = .current) async throws -> Authorizer {
         try await self.client.execute(
             operation: "GetAuthorizer", 
             path: "/restapis/{restApiId}/authorizers/{authorizerId}", 
@@ -1836,7 +1836,7 @@ public struct APIGateway: AWSService {
     public func getAuthorizer(
         authorizerId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Authorizer {
         let input = GetAuthorizerRequest(
             authorizerId: authorizerId, 
@@ -1848,7 +1848,7 @@ public struct APIGateway: AWSService {
     /// Describe an existing Authorizers resource.
     @Sendable
     @inlinable
-    public func getAuthorizers(_ input: GetAuthorizersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Authorizers {
+    public func getAuthorizers(_ input: GetAuthorizersRequest, logger: Logger = .current) async throws -> Authorizers {
         try await self.client.execute(
             operation: "GetAuthorizers", 
             path: "/restapis/{restApiId}/authorizers", 
@@ -1870,7 +1870,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Authorizers {
         let input = GetAuthorizersRequest(
             limit: limit, 
@@ -1883,7 +1883,7 @@ public struct APIGateway: AWSService {
     /// Describe a BasePathMapping resource.
     @Sendable
     @inlinable
-    public func getBasePathMapping(_ input: GetBasePathMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BasePathMapping {
+    public func getBasePathMapping(_ input: GetBasePathMappingRequest, logger: Logger = .current) async throws -> BasePathMapping {
         try await self.client.execute(
             operation: "GetBasePathMapping", 
             path: "/domainnames/{domainName}/basepathmappings/{basePath}", 
@@ -1905,7 +1905,7 @@ public struct APIGateway: AWSService {
         basePath: String,
         domainName: String,
         domainNameId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BasePathMapping {
         let input = GetBasePathMappingRequest(
             basePath: basePath, 
@@ -1918,7 +1918,7 @@ public struct APIGateway: AWSService {
     /// Represents a collection of BasePathMapping resources.
     @Sendable
     @inlinable
-    public func getBasePathMappings(_ input: GetBasePathMappingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BasePathMappings {
+    public func getBasePathMappings(_ input: GetBasePathMappingsRequest, logger: Logger = .current) async throws -> BasePathMappings {
         try await self.client.execute(
             operation: "GetBasePathMappings", 
             path: "/domainnames/{domainName}/basepathmappings", 
@@ -1942,7 +1942,7 @@ public struct APIGateway: AWSService {
         domainNameId: String? = nil,
         limit: Int? = nil,
         position: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BasePathMappings {
         let input = GetBasePathMappingsRequest(
             domainName: domainName, 
@@ -1956,7 +1956,7 @@ public struct APIGateway: AWSService {
     /// Gets information about the current ClientCertificate resource.
     @Sendable
     @inlinable
-    public func getClientCertificate(_ input: GetClientCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ClientCertificate {
+    public func getClientCertificate(_ input: GetClientCertificateRequest, logger: Logger = .current) async throws -> ClientCertificate {
         try await self.client.execute(
             operation: "GetClientCertificate", 
             path: "/clientcertificates/{clientCertificateId}", 
@@ -1974,7 +1974,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func getClientCertificate(
         clientCertificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClientCertificate {
         let input = GetClientCertificateRequest(
             clientCertificateId: clientCertificateId
@@ -1985,7 +1985,7 @@ public struct APIGateway: AWSService {
     /// Gets a collection of ClientCertificate resources.
     @Sendable
     @inlinable
-    public func getClientCertificates(_ input: GetClientCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ClientCertificates {
+    public func getClientCertificates(_ input: GetClientCertificatesRequest, logger: Logger = .current) async throws -> ClientCertificates {
         try await self.client.execute(
             operation: "GetClientCertificates", 
             path: "/clientcertificates", 
@@ -2005,7 +2005,7 @@ public struct APIGateway: AWSService {
     public func getClientCertificates(
         limit: Int? = nil,
         position: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClientCertificates {
         let input = GetClientCertificatesRequest(
             limit: limit, 
@@ -2017,7 +2017,7 @@ public struct APIGateway: AWSService {
     /// Gets information about a Deployment resource.
     @Sendable
     @inlinable
-    public func getDeployment(_ input: GetDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Deployment {
+    public func getDeployment(_ input: GetDeploymentRequest, logger: Logger = .current) async throws -> Deployment {
         try await self.client.execute(
             operation: "GetDeployment", 
             path: "/restapis/{restApiId}/deployments/{deploymentId}", 
@@ -2039,7 +2039,7 @@ public struct APIGateway: AWSService {
         deploymentId: String,
         embed: [String]? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Deployment {
         let input = GetDeploymentRequest(
             deploymentId: deploymentId, 
@@ -2052,7 +2052,7 @@ public struct APIGateway: AWSService {
     /// Gets information about a Deployments collection.
     @Sendable
     @inlinable
-    public func getDeployments(_ input: GetDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Deployments {
+    public func getDeployments(_ input: GetDeploymentsRequest, logger: Logger = .current) async throws -> Deployments {
         try await self.client.execute(
             operation: "GetDeployments", 
             path: "/restapis/{restApiId}/deployments", 
@@ -2074,7 +2074,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Deployments {
         let input = GetDeploymentsRequest(
             limit: limit, 
@@ -2087,7 +2087,7 @@ public struct APIGateway: AWSService {
     /// Gets a documentation part.
     @Sendable
     @inlinable
-    public func getDocumentationPart(_ input: GetDocumentationPartRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationPart {
+    public func getDocumentationPart(_ input: GetDocumentationPartRequest, logger: Logger = .current) async throws -> DocumentationPart {
         try await self.client.execute(
             operation: "GetDocumentationPart", 
             path: "/restapis/{restApiId}/documentation/parts/{documentationPartId}", 
@@ -2107,7 +2107,7 @@ public struct APIGateway: AWSService {
     public func getDocumentationPart(
         documentationPartId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationPart {
         let input = GetDocumentationPartRequest(
             documentationPartId: documentationPartId, 
@@ -2119,7 +2119,7 @@ public struct APIGateway: AWSService {
     /// Gets documentation parts.
     @Sendable
     @inlinable
-    public func getDocumentationParts(_ input: GetDocumentationPartsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationParts {
+    public func getDocumentationParts(_ input: GetDocumentationPartsRequest, logger: Logger = .current) async throws -> DocumentationParts {
         try await self.client.execute(
             operation: "GetDocumentationParts", 
             path: "/restapis/{restApiId}/documentation/parts", 
@@ -2149,7 +2149,7 @@ public struct APIGateway: AWSService {
         position: String? = nil,
         restApiId: String,
         type: DocumentationPartType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationParts {
         let input = GetDocumentationPartsRequest(
             limit: limit, 
@@ -2166,7 +2166,7 @@ public struct APIGateway: AWSService {
     /// Gets a documentation version.
     @Sendable
     @inlinable
-    public func getDocumentationVersion(_ input: GetDocumentationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationVersion {
+    public func getDocumentationVersion(_ input: GetDocumentationVersionRequest, logger: Logger = .current) async throws -> DocumentationVersion {
         try await self.client.execute(
             operation: "GetDocumentationVersion", 
             path: "/restapis/{restApiId}/documentation/versions/{documentationVersion}", 
@@ -2186,7 +2186,7 @@ public struct APIGateway: AWSService {
     public func getDocumentationVersion(
         documentationVersion: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationVersion {
         let input = GetDocumentationVersionRequest(
             documentationVersion: documentationVersion, 
@@ -2198,7 +2198,7 @@ public struct APIGateway: AWSService {
     /// Gets documentation versions.
     @Sendable
     @inlinable
-    public func getDocumentationVersions(_ input: GetDocumentationVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationVersions {
+    public func getDocumentationVersions(_ input: GetDocumentationVersionsRequest, logger: Logger = .current) async throws -> DocumentationVersions {
         try await self.client.execute(
             operation: "GetDocumentationVersions", 
             path: "/restapis/{restApiId}/documentation/versions", 
@@ -2220,7 +2220,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationVersions {
         let input = GetDocumentationVersionsRequest(
             limit: limit, 
@@ -2233,7 +2233,7 @@ public struct APIGateway: AWSService {
     /// Represents a domain name that is contained in a simpler, more intuitive URL that can be called.
     @Sendable
     @inlinable
-    public func getDomainName(_ input: GetDomainNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DomainName {
+    public func getDomainName(_ input: GetDomainNameRequest, logger: Logger = .current) async throws -> DomainName {
         try await self.client.execute(
             operation: "GetDomainName", 
             path: "/domainnames/{domainName}", 
@@ -2253,7 +2253,7 @@ public struct APIGateway: AWSService {
     public func getDomainName(
         domainName: String,
         domainNameId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DomainName {
         let input = GetDomainNameRequest(
             domainName: domainName, 
@@ -2265,7 +2265,7 @@ public struct APIGateway: AWSService {
     /// Represents a collection on DomainNameAccessAssociations resources.
     @Sendable
     @inlinable
-    public func getDomainNameAccessAssociations(_ input: GetDomainNameAccessAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DomainNameAccessAssociations {
+    public func getDomainNameAccessAssociations(_ input: GetDomainNameAccessAssociationsRequest, logger: Logger = .current) async throws -> DomainNameAccessAssociations {
         try await self.client.execute(
             operation: "GetDomainNameAccessAssociations", 
             path: "/domainnameaccessassociations", 
@@ -2287,7 +2287,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DomainNameAccessAssociations {
         let input = GetDomainNameAccessAssociationsRequest(
             limit: limit, 
@@ -2300,7 +2300,7 @@ public struct APIGateway: AWSService {
     /// Represents a collection of DomainName resources.
     @Sendable
     @inlinable
-    public func getDomainNames(_ input: GetDomainNamesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DomainNames {
+    public func getDomainNames(_ input: GetDomainNamesRequest, logger: Logger = .current) async throws -> DomainNames {
         try await self.client.execute(
             operation: "GetDomainNames", 
             path: "/domainnames", 
@@ -2322,7 +2322,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DomainNames {
         let input = GetDomainNamesRequest(
             limit: limit, 
@@ -2335,7 +2335,7 @@ public struct APIGateway: AWSService {
     /// Exports a deployed version of a RestApi in a specified format.
     @Sendable
     @inlinable
-    public func getExport(_ input: GetExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportResponse {
+    public func getExport(_ input: GetExportRequest, logger: Logger = .current) async throws -> ExportResponse {
         try await self.client.execute(
             operation: "GetExport", 
             path: "/restapis/{restApiId}/stages/{stageName}/exports/{exportType}", 
@@ -2361,7 +2361,7 @@ public struct APIGateway: AWSService {
         parameters: [String: String]? = nil,
         restApiId: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportResponse {
         let input = GetExportRequest(
             accepts: accepts, 
@@ -2376,7 +2376,7 @@ public struct APIGateway: AWSService {
     /// Gets a GatewayResponse of a specified response type on the given RestApi.
     @Sendable
     @inlinable
-    public func getGatewayResponse(_ input: GetGatewayResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GatewayResponse {
+    public func getGatewayResponse(_ input: GetGatewayResponseRequest, logger: Logger = .current) async throws -> GatewayResponse {
         try await self.client.execute(
             operation: "GetGatewayResponse", 
             path: "/restapis/{restApiId}/gatewayresponses/{responseType}", 
@@ -2396,7 +2396,7 @@ public struct APIGateway: AWSService {
     public func getGatewayResponse(
         responseType: GatewayResponseType,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GatewayResponse {
         let input = GetGatewayResponseRequest(
             responseType: responseType, 
@@ -2408,7 +2408,7 @@ public struct APIGateway: AWSService {
     /// Gets the GatewayResponses collection on the given RestApi. If an API developer has not added any definitions for gateway responses, the result will be the API Gateway-generated default GatewayResponses collection for the supported response types.
     @Sendable
     @inlinable
-    public func getGatewayResponses(_ input: GetGatewayResponsesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GatewayResponses {
+    public func getGatewayResponses(_ input: GetGatewayResponsesRequest, logger: Logger = .current) async throws -> GatewayResponses {
         try await self.client.execute(
             operation: "GetGatewayResponses", 
             path: "/restapis/{restApiId}/gatewayresponses", 
@@ -2430,7 +2430,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GatewayResponses {
         let input = GetGatewayResponsesRequest(
             limit: limit, 
@@ -2443,7 +2443,7 @@ public struct APIGateway: AWSService {
     /// Get the integration settings.
     @Sendable
     @inlinable
-    public func getIntegration(_ input: GetIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Integration {
+    public func getIntegration(_ input: GetIntegrationRequest, logger: Logger = .current) async throws -> Integration {
         try await self.client.execute(
             operation: "GetIntegration", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration", 
@@ -2465,7 +2465,7 @@ public struct APIGateway: AWSService {
         httpMethod: String,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Integration {
         let input = GetIntegrationRequest(
             httpMethod: httpMethod, 
@@ -2478,7 +2478,7 @@ public struct APIGateway: AWSService {
     /// Represents a get integration response.
     @Sendable
     @inlinable
-    public func getIntegrationResponse(_ input: GetIntegrationResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IntegrationResponse {
+    public func getIntegrationResponse(_ input: GetIntegrationResponseRequest, logger: Logger = .current) async throws -> IntegrationResponse {
         try await self.client.execute(
             operation: "GetIntegrationResponse", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration/responses/{statusCode}", 
@@ -2502,7 +2502,7 @@ public struct APIGateway: AWSService {
         resourceId: String,
         restApiId: String,
         statusCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IntegrationResponse {
         let input = GetIntegrationResponseRequest(
             httpMethod: httpMethod, 
@@ -2516,7 +2516,7 @@ public struct APIGateway: AWSService {
     /// Describe an existing Method resource.
     @Sendable
     @inlinable
-    public func getMethod(_ input: GetMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Method {
+    public func getMethod(_ input: GetMethodRequest, logger: Logger = .current) async throws -> Method {
         try await self.client.execute(
             operation: "GetMethod", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}", 
@@ -2538,7 +2538,7 @@ public struct APIGateway: AWSService {
         httpMethod: String,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Method {
         let input = GetMethodRequest(
             httpMethod: httpMethod, 
@@ -2551,7 +2551,7 @@ public struct APIGateway: AWSService {
     /// Describes a MethodResponse resource.
     @Sendable
     @inlinable
-    public func getMethodResponse(_ input: GetMethodResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MethodResponse {
+    public func getMethodResponse(_ input: GetMethodResponseRequest, logger: Logger = .current) async throws -> MethodResponse {
         try await self.client.execute(
             operation: "GetMethodResponse", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/responses/{statusCode}", 
@@ -2575,7 +2575,7 @@ public struct APIGateway: AWSService {
         resourceId: String,
         restApiId: String,
         statusCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MethodResponse {
         let input = GetMethodResponseRequest(
             httpMethod: httpMethod, 
@@ -2589,7 +2589,7 @@ public struct APIGateway: AWSService {
     /// Describes an existing model defined for a RestApi resource.
     @Sendable
     @inlinable
-    public func getModel(_ input: GetModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Model {
+    public func getModel(_ input: GetModelRequest, logger: Logger = .current) async throws -> Model {
         try await self.client.execute(
             operation: "GetModel", 
             path: "/restapis/{restApiId}/models/{modelName}", 
@@ -2611,7 +2611,7 @@ public struct APIGateway: AWSService {
         flatten: Bool? = nil,
         modelName: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Model {
         let input = GetModelRequest(
             flatten: flatten, 
@@ -2624,7 +2624,7 @@ public struct APIGateway: AWSService {
     /// Generates a sample mapping template that can be used to transform a payload into the structure of a model.
     @Sendable
     @inlinable
-    public func getModelTemplate(_ input: GetModelTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Template {
+    public func getModelTemplate(_ input: GetModelTemplateRequest, logger: Logger = .current) async throws -> Template {
         try await self.client.execute(
             operation: "GetModelTemplate", 
             path: "/restapis/{restApiId}/models/{modelName}/default_template", 
@@ -2644,7 +2644,7 @@ public struct APIGateway: AWSService {
     public func getModelTemplate(
         modelName: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Template {
         let input = GetModelTemplateRequest(
             modelName: modelName, 
@@ -2656,7 +2656,7 @@ public struct APIGateway: AWSService {
     /// Describes existing Models defined for a RestApi resource.
     @Sendable
     @inlinable
-    public func getModels(_ input: GetModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Models {
+    public func getModels(_ input: GetModelsRequest, logger: Logger = .current) async throws -> Models {
         try await self.client.execute(
             operation: "GetModels", 
             path: "/restapis/{restApiId}/models", 
@@ -2678,7 +2678,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Models {
         let input = GetModelsRequest(
             limit: limit, 
@@ -2691,7 +2691,7 @@ public struct APIGateway: AWSService {
     /// Gets a RequestValidator of a given RestApi.
     @Sendable
     @inlinable
-    public func getRequestValidator(_ input: GetRequestValidatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RequestValidator {
+    public func getRequestValidator(_ input: GetRequestValidatorRequest, logger: Logger = .current) async throws -> RequestValidator {
         try await self.client.execute(
             operation: "GetRequestValidator", 
             path: "/restapis/{restApiId}/requestvalidators/{requestValidatorId}", 
@@ -2711,7 +2711,7 @@ public struct APIGateway: AWSService {
     public func getRequestValidator(
         requestValidatorId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RequestValidator {
         let input = GetRequestValidatorRequest(
             requestValidatorId: requestValidatorId, 
@@ -2723,7 +2723,7 @@ public struct APIGateway: AWSService {
     /// Gets the RequestValidators collection of a given RestApi.
     @Sendable
     @inlinable
-    public func getRequestValidators(_ input: GetRequestValidatorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RequestValidators {
+    public func getRequestValidators(_ input: GetRequestValidatorsRequest, logger: Logger = .current) async throws -> RequestValidators {
         try await self.client.execute(
             operation: "GetRequestValidators", 
             path: "/restapis/{restApiId}/requestvalidators", 
@@ -2745,7 +2745,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RequestValidators {
         let input = GetRequestValidatorsRequest(
             limit: limit, 
@@ -2758,7 +2758,7 @@ public struct APIGateway: AWSService {
     /// Lists information about a resource.
     @Sendable
     @inlinable
-    public func getResource(_ input: GetResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Resource {
+    public func getResource(_ input: GetResourceRequest, logger: Logger = .current) async throws -> Resource {
         try await self.client.execute(
             operation: "GetResource", 
             path: "/restapis/{restApiId}/resources/{resourceId}", 
@@ -2780,7 +2780,7 @@ public struct APIGateway: AWSService {
         embed: [String]? = nil,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Resource {
         let input = GetResourceRequest(
             embed: embed, 
@@ -2793,7 +2793,7 @@ public struct APIGateway: AWSService {
     /// Lists information about a collection of Resource resources.
     @Sendable
     @inlinable
-    public func getResources(_ input: GetResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Resources {
+    public func getResources(_ input: GetResourcesRequest, logger: Logger = .current) async throws -> Resources {
         try await self.client.execute(
             operation: "GetResources", 
             path: "/restapis/{restApiId}/resources", 
@@ -2817,7 +2817,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Resources {
         let input = GetResourcesRequest(
             embed: embed, 
@@ -2831,7 +2831,7 @@ public struct APIGateway: AWSService {
     /// Lists the RestApi resource in the collection.
     @Sendable
     @inlinable
-    public func getRestApi(_ input: GetRestApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestApi {
+    public func getRestApi(_ input: GetRestApiRequest, logger: Logger = .current) async throws -> RestApi {
         try await self.client.execute(
             operation: "GetRestApi", 
             path: "/restapis/{restApiId}", 
@@ -2849,7 +2849,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func getRestApi(
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestApi {
         let input = GetRestApiRequest(
             restApiId: restApiId
@@ -2860,7 +2860,7 @@ public struct APIGateway: AWSService {
     /// Lists the RestApis resources for your collection.
     @Sendable
     @inlinable
-    public func getRestApis(_ input: GetRestApisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestApis {
+    public func getRestApis(_ input: GetRestApisRequest, logger: Logger = .current) async throws -> RestApis {
         try await self.client.execute(
             operation: "GetRestApis", 
             path: "/restapis", 
@@ -2880,7 +2880,7 @@ public struct APIGateway: AWSService {
     public func getRestApis(
         limit: Int? = nil,
         position: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestApis {
         let input = GetRestApisRequest(
             limit: limit, 
@@ -2892,7 +2892,7 @@ public struct APIGateway: AWSService {
     /// Generates a client SDK for a RestApi and Stage.
     @Sendable
     @inlinable
-    public func getSdk(_ input: GetSdkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SdkResponse {
+    public func getSdk(_ input: GetSdkRequest, logger: Logger = .current) async throws -> SdkResponse {
         try await self.client.execute(
             operation: "GetSdk", 
             path: "/restapis/{restApiId}/stages/{stageName}/sdks/{sdkType}", 
@@ -2916,7 +2916,7 @@ public struct APIGateway: AWSService {
         restApiId: String,
         sdkType: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SdkResponse {
         let input = GetSdkRequest(
             parameters: parameters, 
@@ -2930,7 +2930,7 @@ public struct APIGateway: AWSService {
     /// Gets an SDK type.
     @Sendable
     @inlinable
-    public func getSdkType(_ input: GetSdkTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SdkType {
+    public func getSdkType(_ input: GetSdkTypeRequest, logger: Logger = .current) async throws -> SdkType {
         try await self.client.execute(
             operation: "GetSdkType", 
             path: "/sdktypes/{id}", 
@@ -2948,7 +2948,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func getSdkType(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SdkType {
         let input = GetSdkTypeRequest(
             id: id
@@ -2959,7 +2959,7 @@ public struct APIGateway: AWSService {
     /// Gets SDK types
     @Sendable
     @inlinable
-    public func getSdkTypes(_ input: GetSdkTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SdkTypes {
+    public func getSdkTypes(_ input: GetSdkTypesRequest, logger: Logger = .current) async throws -> SdkTypes {
         try await self.client.execute(
             operation: "GetSdkTypes", 
             path: "/sdktypes", 
@@ -2979,7 +2979,7 @@ public struct APIGateway: AWSService {
     public func getSdkTypes(
         limit: Int? = nil,
         position: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SdkTypes {
         let input = GetSdkTypesRequest(
             limit: limit, 
@@ -2991,7 +2991,7 @@ public struct APIGateway: AWSService {
     /// Gets information about a Stage resource.
     @Sendable
     @inlinable
-    public func getStage(_ input: GetStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Stage {
+    public func getStage(_ input: GetStageRequest, logger: Logger = .current) async throws -> Stage {
         try await self.client.execute(
             operation: "GetStage", 
             path: "/restapis/{restApiId}/stages/{stageName}", 
@@ -3011,7 +3011,7 @@ public struct APIGateway: AWSService {
     public func getStage(
         restApiId: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Stage {
         let input = GetStageRequest(
             restApiId: restApiId, 
@@ -3023,7 +3023,7 @@ public struct APIGateway: AWSService {
     /// Gets information about one or more Stage resources.
     @Sendable
     @inlinable
-    public func getStages(_ input: GetStagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Stages {
+    public func getStages(_ input: GetStagesRequest, logger: Logger = .current) async throws -> Stages {
         try await self.client.execute(
             operation: "GetStages", 
             path: "/restapis/{restApiId}/stages", 
@@ -3043,7 +3043,7 @@ public struct APIGateway: AWSService {
     public func getStages(
         deploymentId: String? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Stages {
         let input = GetStagesRequest(
             deploymentId: deploymentId, 
@@ -3055,7 +3055,7 @@ public struct APIGateway: AWSService {
     /// Gets the Tags collection for a given resource.
     @Sendable
     @inlinable
-    public func getTags(_ input: GetTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Tags {
+    public func getTags(_ input: GetTagsRequest, logger: Logger = .current) async throws -> Tags {
         try await self.client.execute(
             operation: "GetTags", 
             path: "/tags/{resourceArn}", 
@@ -3077,7 +3077,7 @@ public struct APIGateway: AWSService {
         limit: Int? = nil,
         position: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Tags {
         let input = GetTagsRequest(
             limit: limit, 
@@ -3090,7 +3090,7 @@ public struct APIGateway: AWSService {
     /// Gets the usage data of a usage plan in a specified time interval.
     @Sendable
     @inlinable
-    public func getUsage(_ input: GetUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Usage {
+    public func getUsage(_ input: GetUsageRequest, logger: Logger = .current) async throws -> Usage {
         try await self.client.execute(
             operation: "GetUsage", 
             path: "/usageplans/{usagePlanId}/usage", 
@@ -3118,7 +3118,7 @@ public struct APIGateway: AWSService {
         position: String? = nil,
         startDate: String,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Usage {
         let input = GetUsageRequest(
             endDate: endDate, 
@@ -3134,7 +3134,7 @@ public struct APIGateway: AWSService {
     /// Gets a usage plan of a given plan identifier.
     @Sendable
     @inlinable
-    public func getUsagePlan(_ input: GetUsagePlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UsagePlan {
+    public func getUsagePlan(_ input: GetUsagePlanRequest, logger: Logger = .current) async throws -> UsagePlan {
         try await self.client.execute(
             operation: "GetUsagePlan", 
             path: "/usageplans/{usagePlanId}", 
@@ -3152,7 +3152,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func getUsagePlan(
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsagePlan {
         let input = GetUsagePlanRequest(
             usagePlanId: usagePlanId
@@ -3163,7 +3163,7 @@ public struct APIGateway: AWSService {
     /// Gets a usage plan key of a given key identifier.
     @Sendable
     @inlinable
-    public func getUsagePlanKey(_ input: GetUsagePlanKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UsagePlanKey {
+    public func getUsagePlanKey(_ input: GetUsagePlanKeyRequest, logger: Logger = .current) async throws -> UsagePlanKey {
         try await self.client.execute(
             operation: "GetUsagePlanKey", 
             path: "/usageplans/{usagePlanId}/keys/{keyId}", 
@@ -3183,7 +3183,7 @@ public struct APIGateway: AWSService {
     public func getUsagePlanKey(
         keyId: String,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsagePlanKey {
         let input = GetUsagePlanKeyRequest(
             keyId: keyId, 
@@ -3195,7 +3195,7 @@ public struct APIGateway: AWSService {
     /// Gets all the usage plan keys representing the API keys added to a specified usage plan.
     @Sendable
     @inlinable
-    public func getUsagePlanKeys(_ input: GetUsagePlanKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UsagePlanKeys {
+    public func getUsagePlanKeys(_ input: GetUsagePlanKeysRequest, logger: Logger = .current) async throws -> UsagePlanKeys {
         try await self.client.execute(
             operation: "GetUsagePlanKeys", 
             path: "/usageplans/{usagePlanId}/keys", 
@@ -3219,7 +3219,7 @@ public struct APIGateway: AWSService {
         nameQuery: String? = nil,
         position: String? = nil,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsagePlanKeys {
         let input = GetUsagePlanKeysRequest(
             limit: limit, 
@@ -3233,7 +3233,7 @@ public struct APIGateway: AWSService {
     /// Gets all the usage plans of the caller's account.
     @Sendable
     @inlinable
-    public func getUsagePlans(_ input: GetUsagePlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UsagePlans {
+    public func getUsagePlans(_ input: GetUsagePlansRequest, logger: Logger = .current) async throws -> UsagePlans {
         try await self.client.execute(
             operation: "GetUsagePlans", 
             path: "/usageplans", 
@@ -3255,7 +3255,7 @@ public struct APIGateway: AWSService {
         keyId: String? = nil,
         limit: Int? = nil,
         position: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsagePlans {
         let input = GetUsagePlansRequest(
             keyId: keyId, 
@@ -3268,7 +3268,7 @@ public struct APIGateway: AWSService {
     /// Gets a specified VPC link under the caller's account in a region.
     @Sendable
     @inlinable
-    public func getVpcLink(_ input: GetVpcLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VpcLink {
+    public func getVpcLink(_ input: GetVpcLinkRequest, logger: Logger = .current) async throws -> VpcLink {
         try await self.client.execute(
             operation: "GetVpcLink", 
             path: "/vpclinks/{vpcLinkId}", 
@@ -3286,7 +3286,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func getVpcLink(
         vpcLinkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VpcLink {
         let input = GetVpcLinkRequest(
             vpcLinkId: vpcLinkId
@@ -3297,7 +3297,7 @@ public struct APIGateway: AWSService {
     /// Gets the VpcLinks collection under the caller's account in a selected region.
     @Sendable
     @inlinable
-    public func getVpcLinks(_ input: GetVpcLinksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VpcLinks {
+    public func getVpcLinks(_ input: GetVpcLinksRequest, logger: Logger = .current) async throws -> VpcLinks {
         try await self.client.execute(
             operation: "GetVpcLinks", 
             path: "/vpclinks", 
@@ -3317,7 +3317,7 @@ public struct APIGateway: AWSService {
     public func getVpcLinks(
         limit: Int? = nil,
         position: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VpcLinks {
         let input = GetVpcLinksRequest(
             limit: limit, 
@@ -3329,7 +3329,7 @@ public struct APIGateway: AWSService {
     /// Import API keys from an external source, such as a CSV-formatted file.
     @Sendable
     @inlinable
-    public func importApiKeys(_ input: ImportApiKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApiKeyIds {
+    public func importApiKeys(_ input: ImportApiKeysRequest, logger: Logger = .current) async throws -> ApiKeyIds {
         try await self.client.execute(
             operation: "ImportApiKeys", 
             path: "/apikeys?mode=import", 
@@ -3351,7 +3351,7 @@ public struct APIGateway: AWSService {
         body: AWSHTTPBody,
         failOnWarnings: Bool? = nil,
         format: ApiKeysFormat,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApiKeyIds {
         let input = ImportApiKeysRequest(
             body: body, 
@@ -3364,7 +3364,7 @@ public struct APIGateway: AWSService {
     /// Imports documentation parts
     @Sendable
     @inlinable
-    public func importDocumentationParts(_ input: ImportDocumentationPartsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationPartIds {
+    public func importDocumentationParts(_ input: ImportDocumentationPartsRequest, logger: Logger = .current) async throws -> DocumentationPartIds {
         try await self.client.execute(
             operation: "ImportDocumentationParts", 
             path: "/restapis/{restApiId}/documentation/parts", 
@@ -3388,7 +3388,7 @@ public struct APIGateway: AWSService {
         failOnWarnings: Bool? = nil,
         mode: PutMode? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationPartIds {
         let input = ImportDocumentationPartsRequest(
             body: body, 
@@ -3402,7 +3402,7 @@ public struct APIGateway: AWSService {
     /// A feature of the API Gateway control service for creating a new API from an external API definition file.
     @Sendable
     @inlinable
-    public func importRestApi(_ input: ImportRestApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestApi {
+    public func importRestApi(_ input: ImportRestApiRequest, logger: Logger = .current) async throws -> RestApi {
         try await self.client.execute(
             operation: "ImportRestApi", 
             path: "/restapis?mode=import", 
@@ -3424,7 +3424,7 @@ public struct APIGateway: AWSService {
         body: AWSHTTPBody,
         failOnWarnings: Bool? = nil,
         parameters: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestApi {
         let input = ImportRestApiRequest(
             body: body, 
@@ -3437,7 +3437,7 @@ public struct APIGateway: AWSService {
     /// Creates a customization of a GatewayResponse of a specified response type and status code on the given RestApi.
     @Sendable
     @inlinable
-    public func putGatewayResponse(_ input: PutGatewayResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GatewayResponse {
+    public func putGatewayResponse(_ input: PutGatewayResponseRequest, logger: Logger = .current) async throws -> GatewayResponse {
         try await self.client.execute(
             operation: "PutGatewayResponse", 
             path: "/restapis/{restApiId}/gatewayresponses/{responseType}", 
@@ -3463,7 +3463,7 @@ public struct APIGateway: AWSService {
         responseType: GatewayResponseType,
         restApiId: String,
         statusCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GatewayResponse {
         let input = PutGatewayResponseRequest(
             responseParameters: responseParameters, 
@@ -3478,7 +3478,7 @@ public struct APIGateway: AWSService {
     /// Sets up a method's integration.
     @Sendable
     @inlinable
-    public func putIntegration(_ input: PutIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Integration {
+    public func putIntegration(_ input: PutIntegrationRequest, logger: Logger = .current) async throws -> Integration {
         try await self.client.execute(
             operation: "PutIntegration", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration", 
@@ -3532,7 +3532,7 @@ public struct APIGateway: AWSService {
         tlsConfig: TlsConfig? = nil,
         type: IntegrationType,
         uri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Integration {
         let input = PutIntegrationRequest(
             cacheKeyParameters: cacheKeyParameters, 
@@ -3561,7 +3561,7 @@ public struct APIGateway: AWSService {
     /// Represents a put integration.
     @Sendable
     @inlinable
-    public func putIntegrationResponse(_ input: PutIntegrationResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IntegrationResponse {
+    public func putIntegrationResponse(_ input: PutIntegrationResponseRequest, logger: Logger = .current) async throws -> IntegrationResponse {
         try await self.client.execute(
             operation: "PutIntegrationResponse", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration/responses/{statusCode}", 
@@ -3593,7 +3593,7 @@ public struct APIGateway: AWSService {
         restApiId: String,
         selectionPattern: String? = nil,
         statusCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IntegrationResponse {
         let input = PutIntegrationResponseRequest(
             contentHandling: contentHandling, 
@@ -3611,7 +3611,7 @@ public struct APIGateway: AWSService {
     /// Add a method to an existing Resource resource.
     @Sendable
     @inlinable
-    public func putMethod(_ input: PutMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Method {
+    public func putMethod(_ input: PutMethodRequest, logger: Logger = .current) async throws -> Method {
         try await self.client.execute(
             operation: "PutMethod", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}", 
@@ -3649,7 +3649,7 @@ public struct APIGateway: AWSService {
         requestValidatorId: String? = nil,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Method {
         let input = PutMethodRequest(
             apiKeyRequired: apiKeyRequired, 
@@ -3670,7 +3670,7 @@ public struct APIGateway: AWSService {
     /// Adds a MethodResponse to an existing Method resource.
     @Sendable
     @inlinable
-    public func putMethodResponse(_ input: PutMethodResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MethodResponse {
+    public func putMethodResponse(_ input: PutMethodResponseRequest, logger: Logger = .current) async throws -> MethodResponse {
         try await self.client.execute(
             operation: "PutMethodResponse", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/responses/{statusCode}", 
@@ -3698,7 +3698,7 @@ public struct APIGateway: AWSService {
         responseParameters: [String: Bool]? = nil,
         restApiId: String,
         statusCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MethodResponse {
         let input = PutMethodResponseRequest(
             httpMethod: httpMethod, 
@@ -3714,7 +3714,7 @@ public struct APIGateway: AWSService {
     /// A feature of the API Gateway control service for updating an existing API with an input of external API definitions. The update can take the form of merging the supplied definition into the existing API or overwriting the existing API.
     @Sendable
     @inlinable
-    public func putRestApi(_ input: PutRestApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestApi {
+    public func putRestApi(_ input: PutRestApiRequest, logger: Logger = .current) async throws -> RestApi {
         try await self.client.execute(
             operation: "PutRestApi", 
             path: "/restapis/{restApiId}", 
@@ -3740,7 +3740,7 @@ public struct APIGateway: AWSService {
         mode: PutMode? = nil,
         parameters: [String: String]? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestApi {
         let input = PutRestApiRequest(
             body: body, 
@@ -3755,7 +3755,7 @@ public struct APIGateway: AWSService {
     /// Rejects a domain name access association with a private custom domain name. To reject a domain name access association with an access association source in another AWS account, use this operation. To remove a domain name access association with an access association source in your own account, use the DeleteDomainNameAccessAssociation operation.
     @Sendable
     @inlinable
-    public func rejectDomainNameAccessAssociation(_ input: RejectDomainNameAccessAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func rejectDomainNameAccessAssociation(_ input: RejectDomainNameAccessAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RejectDomainNameAccessAssociation", 
             path: "/rejectdomainnameaccessassociations", 
@@ -3775,7 +3775,7 @@ public struct APIGateway: AWSService {
     public func rejectDomainNameAccessAssociation(
         domainNameAccessAssociationArn: String,
         domainNameArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RejectDomainNameAccessAssociationRequest(
             domainNameAccessAssociationArn: domainNameAccessAssociationArn, 
@@ -3787,7 +3787,7 @@ public struct APIGateway: AWSService {
     /// Adds or updates a tag on a given resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -3807,7 +3807,7 @@ public struct APIGateway: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3819,7 +3819,7 @@ public struct APIGateway: AWSService {
     /// Simulate the execution of an Authorizer in your RestApi with headers, parameters, and an incoming request body.
     @Sendable
     @inlinable
-    public func testInvokeAuthorizer(_ input: TestInvokeAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestInvokeAuthorizerResponse {
+    public func testInvokeAuthorizer(_ input: TestInvokeAuthorizerRequest, logger: Logger = .current) async throws -> TestInvokeAuthorizerResponse {
         try await self.client.execute(
             operation: "TestInvokeAuthorizer", 
             path: "/restapis/{restApiId}/authorizers/{authorizerId}", 
@@ -3851,7 +3851,7 @@ public struct APIGateway: AWSService {
         pathWithQueryString: String? = nil,
         restApiId: String,
         stageVariables: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestInvokeAuthorizerResponse {
         let input = TestInvokeAuthorizerRequest(
             additionalContext: additionalContext, 
@@ -3869,7 +3869,7 @@ public struct APIGateway: AWSService {
     /// Simulate the invocation of a Method in your RestApi with headers, parameters, and an incoming request body.
     @Sendable
     @inlinable
-    public func testInvokeMethod(_ input: TestInvokeMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestInvokeMethodResponse {
+    public func testInvokeMethod(_ input: TestInvokeMethodRequest, logger: Logger = .current) async throws -> TestInvokeMethodResponse {
         try await self.client.execute(
             operation: "TestInvokeMethod", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}", 
@@ -3903,7 +3903,7 @@ public struct APIGateway: AWSService {
         resourceId: String,
         restApiId: String,
         stageVariables: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestInvokeMethodResponse {
         let input = TestInvokeMethodRequest(
             body: body, 
@@ -3922,7 +3922,7 @@ public struct APIGateway: AWSService {
     /// Removes a tag from a given resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -3942,7 +3942,7 @@ public struct APIGateway: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3954,7 +3954,7 @@ public struct APIGateway: AWSService {
     /// Changes information about the current Account resource.
     @Sendable
     @inlinable
-    public func updateAccount(_ input: UpdateAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Account {
+    public func updateAccount(_ input: UpdateAccountRequest, logger: Logger = .current) async throws -> Account {
         try await self.client.execute(
             operation: "UpdateAccount", 
             path: "/account", 
@@ -3972,7 +3972,7 @@ public struct APIGateway: AWSService {
     @inlinable
     public func updateAccount(
         patchOperations: [PatchOperation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Account {
         let input = UpdateAccountRequest(
             patchOperations: patchOperations
@@ -3983,7 +3983,7 @@ public struct APIGateway: AWSService {
     /// Changes information about an ApiKey resource.
     @Sendable
     @inlinable
-    public func updateApiKey(_ input: UpdateApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApiKey {
+    public func updateApiKey(_ input: UpdateApiKeyRequest, logger: Logger = .current) async throws -> ApiKey {
         try await self.client.execute(
             operation: "UpdateApiKey", 
             path: "/apikeys/{apiKey}", 
@@ -4003,7 +4003,7 @@ public struct APIGateway: AWSService {
     public func updateApiKey(
         apiKey: String,
         patchOperations: [PatchOperation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApiKey {
         let input = UpdateApiKeyRequest(
             apiKey: apiKey, 
@@ -4015,7 +4015,7 @@ public struct APIGateway: AWSService {
     /// Updates an existing Authorizer resource.
     @Sendable
     @inlinable
-    public func updateAuthorizer(_ input: UpdateAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Authorizer {
+    public func updateAuthorizer(_ input: UpdateAuthorizerRequest, logger: Logger = .current) async throws -> Authorizer {
         try await self.client.execute(
             operation: "UpdateAuthorizer", 
             path: "/restapis/{restApiId}/authorizers/{authorizerId}", 
@@ -4037,7 +4037,7 @@ public struct APIGateway: AWSService {
         authorizerId: String,
         patchOperations: [PatchOperation]? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Authorizer {
         let input = UpdateAuthorizerRequest(
             authorizerId: authorizerId, 
@@ -4050,7 +4050,7 @@ public struct APIGateway: AWSService {
     /// Changes information about the BasePathMapping resource.
     @Sendable
     @inlinable
-    public func updateBasePathMapping(_ input: UpdateBasePathMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BasePathMapping {
+    public func updateBasePathMapping(_ input: UpdateBasePathMappingRequest, logger: Logger = .current) async throws -> BasePathMapping {
         try await self.client.execute(
             operation: "UpdateBasePathMapping", 
             path: "/domainnames/{domainName}/basepathmappings/{basePath}", 
@@ -4074,7 +4074,7 @@ public struct APIGateway: AWSService {
         domainName: String,
         domainNameId: String? = nil,
         patchOperations: [PatchOperation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BasePathMapping {
         let input = UpdateBasePathMappingRequest(
             basePath: basePath, 
@@ -4088,7 +4088,7 @@ public struct APIGateway: AWSService {
     /// Changes information about an ClientCertificate resource.
     @Sendable
     @inlinable
-    public func updateClientCertificate(_ input: UpdateClientCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ClientCertificate {
+    public func updateClientCertificate(_ input: UpdateClientCertificateRequest, logger: Logger = .current) async throws -> ClientCertificate {
         try await self.client.execute(
             operation: "UpdateClientCertificate", 
             path: "/clientcertificates/{clientCertificateId}", 
@@ -4108,7 +4108,7 @@ public struct APIGateway: AWSService {
     public func updateClientCertificate(
         clientCertificateId: String,
         patchOperations: [PatchOperation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClientCertificate {
         let input = UpdateClientCertificateRequest(
             clientCertificateId: clientCertificateId, 
@@ -4120,7 +4120,7 @@ public struct APIGateway: AWSService {
     /// Changes information about a Deployment resource.
     @Sendable
     @inlinable
-    public func updateDeployment(_ input: UpdateDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Deployment {
+    public func updateDeployment(_ input: UpdateDeploymentRequest, logger: Logger = .current) async throws -> Deployment {
         try await self.client.execute(
             operation: "UpdateDeployment", 
             path: "/restapis/{restApiId}/deployments/{deploymentId}", 
@@ -4142,7 +4142,7 @@ public struct APIGateway: AWSService {
         deploymentId: String,
         patchOperations: [PatchOperation]? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Deployment {
         let input = UpdateDeploymentRequest(
             deploymentId: deploymentId, 
@@ -4155,7 +4155,7 @@ public struct APIGateway: AWSService {
     /// Updates a documentation part.
     @Sendable
     @inlinable
-    public func updateDocumentationPart(_ input: UpdateDocumentationPartRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationPart {
+    public func updateDocumentationPart(_ input: UpdateDocumentationPartRequest, logger: Logger = .current) async throws -> DocumentationPart {
         try await self.client.execute(
             operation: "UpdateDocumentationPart", 
             path: "/restapis/{restApiId}/documentation/parts/{documentationPartId}", 
@@ -4177,7 +4177,7 @@ public struct APIGateway: AWSService {
         documentationPartId: String,
         patchOperations: [PatchOperation]? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationPart {
         let input = UpdateDocumentationPartRequest(
             documentationPartId: documentationPartId, 
@@ -4190,7 +4190,7 @@ public struct APIGateway: AWSService {
     /// Updates a documentation version.
     @Sendable
     @inlinable
-    public func updateDocumentationVersion(_ input: UpdateDocumentationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DocumentationVersion {
+    public func updateDocumentationVersion(_ input: UpdateDocumentationVersionRequest, logger: Logger = .current) async throws -> DocumentationVersion {
         try await self.client.execute(
             operation: "UpdateDocumentationVersion", 
             path: "/restapis/{restApiId}/documentation/versions/{documentationVersion}", 
@@ -4212,7 +4212,7 @@ public struct APIGateway: AWSService {
         documentationVersion: String,
         patchOperations: [PatchOperation]? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DocumentationVersion {
         let input = UpdateDocumentationVersionRequest(
             documentationVersion: documentationVersion, 
@@ -4225,7 +4225,7 @@ public struct APIGateway: AWSService {
     /// Changes information about the DomainName resource.
     @Sendable
     @inlinable
-    public func updateDomainName(_ input: UpdateDomainNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DomainName {
+    public func updateDomainName(_ input: UpdateDomainNameRequest, logger: Logger = .current) async throws -> DomainName {
         try await self.client.execute(
             operation: "UpdateDomainName", 
             path: "/domainnames/{domainName}", 
@@ -4247,7 +4247,7 @@ public struct APIGateway: AWSService {
         domainName: String,
         domainNameId: String? = nil,
         patchOperations: [PatchOperation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DomainName {
         let input = UpdateDomainNameRequest(
             domainName: domainName, 
@@ -4260,7 +4260,7 @@ public struct APIGateway: AWSService {
     /// Updates a GatewayResponse of a specified response type on the given RestApi.
     @Sendable
     @inlinable
-    public func updateGatewayResponse(_ input: UpdateGatewayResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GatewayResponse {
+    public func updateGatewayResponse(_ input: UpdateGatewayResponseRequest, logger: Logger = .current) async throws -> GatewayResponse {
         try await self.client.execute(
             operation: "UpdateGatewayResponse", 
             path: "/restapis/{restApiId}/gatewayresponses/{responseType}", 
@@ -4282,7 +4282,7 @@ public struct APIGateway: AWSService {
         patchOperations: [PatchOperation]? = nil,
         responseType: GatewayResponseType,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GatewayResponse {
         let input = UpdateGatewayResponseRequest(
             patchOperations: patchOperations, 
@@ -4295,7 +4295,7 @@ public struct APIGateway: AWSService {
     /// Represents an update integration.
     @Sendable
     @inlinable
-    public func updateIntegration(_ input: UpdateIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Integration {
+    public func updateIntegration(_ input: UpdateIntegrationRequest, logger: Logger = .current) async throws -> Integration {
         try await self.client.execute(
             operation: "UpdateIntegration", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration", 
@@ -4319,7 +4319,7 @@ public struct APIGateway: AWSService {
         patchOperations: [PatchOperation]? = nil,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Integration {
         let input = UpdateIntegrationRequest(
             httpMethod: httpMethod, 
@@ -4333,7 +4333,7 @@ public struct APIGateway: AWSService {
     /// Represents an update integration response.
     @Sendable
     @inlinable
-    public func updateIntegrationResponse(_ input: UpdateIntegrationResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IntegrationResponse {
+    public func updateIntegrationResponse(_ input: UpdateIntegrationResponseRequest, logger: Logger = .current) async throws -> IntegrationResponse {
         try await self.client.execute(
             operation: "UpdateIntegrationResponse", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration/responses/{statusCode}", 
@@ -4359,7 +4359,7 @@ public struct APIGateway: AWSService {
         resourceId: String,
         restApiId: String,
         statusCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IntegrationResponse {
         let input = UpdateIntegrationResponseRequest(
             httpMethod: httpMethod, 
@@ -4374,7 +4374,7 @@ public struct APIGateway: AWSService {
     /// Updates an existing Method resource.
     @Sendable
     @inlinable
-    public func updateMethod(_ input: UpdateMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Method {
+    public func updateMethod(_ input: UpdateMethodRequest, logger: Logger = .current) async throws -> Method {
         try await self.client.execute(
             operation: "UpdateMethod", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}", 
@@ -4398,7 +4398,7 @@ public struct APIGateway: AWSService {
         patchOperations: [PatchOperation]? = nil,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Method {
         let input = UpdateMethodRequest(
             httpMethod: httpMethod, 
@@ -4412,7 +4412,7 @@ public struct APIGateway: AWSService {
     /// Updates an existing MethodResponse resource.
     @Sendable
     @inlinable
-    public func updateMethodResponse(_ input: UpdateMethodResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MethodResponse {
+    public func updateMethodResponse(_ input: UpdateMethodResponseRequest, logger: Logger = .current) async throws -> MethodResponse {
         try await self.client.execute(
             operation: "UpdateMethodResponse", 
             path: "/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/responses/{statusCode}", 
@@ -4438,7 +4438,7 @@ public struct APIGateway: AWSService {
         resourceId: String,
         restApiId: String,
         statusCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MethodResponse {
         let input = UpdateMethodResponseRequest(
             httpMethod: httpMethod, 
@@ -4453,7 +4453,7 @@ public struct APIGateway: AWSService {
     /// Changes information about a model. The maximum size of the model is 400 KB.
     @Sendable
     @inlinable
-    public func updateModel(_ input: UpdateModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Model {
+    public func updateModel(_ input: UpdateModelRequest, logger: Logger = .current) async throws -> Model {
         try await self.client.execute(
             operation: "UpdateModel", 
             path: "/restapis/{restApiId}/models/{modelName}", 
@@ -4475,7 +4475,7 @@ public struct APIGateway: AWSService {
         modelName: String,
         patchOperations: [PatchOperation]? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Model {
         let input = UpdateModelRequest(
             modelName: modelName, 
@@ -4488,7 +4488,7 @@ public struct APIGateway: AWSService {
     /// Updates a RequestValidator of a given RestApi.
     @Sendable
     @inlinable
-    public func updateRequestValidator(_ input: UpdateRequestValidatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RequestValidator {
+    public func updateRequestValidator(_ input: UpdateRequestValidatorRequest, logger: Logger = .current) async throws -> RequestValidator {
         try await self.client.execute(
             operation: "UpdateRequestValidator", 
             path: "/restapis/{restApiId}/requestvalidators/{requestValidatorId}", 
@@ -4510,7 +4510,7 @@ public struct APIGateway: AWSService {
         patchOperations: [PatchOperation]? = nil,
         requestValidatorId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RequestValidator {
         let input = UpdateRequestValidatorRequest(
             patchOperations: patchOperations, 
@@ -4523,7 +4523,7 @@ public struct APIGateway: AWSService {
     /// Changes information about a Resource resource.
     @Sendable
     @inlinable
-    public func updateResource(_ input: UpdateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Resource {
+    public func updateResource(_ input: UpdateResourceRequest, logger: Logger = .current) async throws -> Resource {
         try await self.client.execute(
             operation: "UpdateResource", 
             path: "/restapis/{restApiId}/resources/{resourceId}", 
@@ -4545,7 +4545,7 @@ public struct APIGateway: AWSService {
         patchOperations: [PatchOperation]? = nil,
         resourceId: String,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Resource {
         let input = UpdateResourceRequest(
             patchOperations: patchOperations, 
@@ -4558,7 +4558,7 @@ public struct APIGateway: AWSService {
     /// Changes information about the specified API.
     @Sendable
     @inlinable
-    public func updateRestApi(_ input: UpdateRestApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestApi {
+    public func updateRestApi(_ input: UpdateRestApiRequest, logger: Logger = .current) async throws -> RestApi {
         try await self.client.execute(
             operation: "UpdateRestApi", 
             path: "/restapis/{restApiId}", 
@@ -4578,7 +4578,7 @@ public struct APIGateway: AWSService {
     public func updateRestApi(
         patchOperations: [PatchOperation]? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestApi {
         let input = UpdateRestApiRequest(
             patchOperations: patchOperations, 
@@ -4590,7 +4590,7 @@ public struct APIGateway: AWSService {
     /// Changes information about a Stage resource.
     @Sendable
     @inlinable
-    public func updateStage(_ input: UpdateStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Stage {
+    public func updateStage(_ input: UpdateStageRequest, logger: Logger = .current) async throws -> Stage {
         try await self.client.execute(
             operation: "UpdateStage", 
             path: "/restapis/{restApiId}/stages/{stageName}", 
@@ -4612,7 +4612,7 @@ public struct APIGateway: AWSService {
         patchOperations: [PatchOperation]? = nil,
         restApiId: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Stage {
         let input = UpdateStageRequest(
             patchOperations: patchOperations, 
@@ -4625,7 +4625,7 @@ public struct APIGateway: AWSService {
     /// Grants a temporary extension to the remaining quota of a usage plan associated with a specified API key.
     @Sendable
     @inlinable
-    public func updateUsage(_ input: UpdateUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Usage {
+    public func updateUsage(_ input: UpdateUsageRequest, logger: Logger = .current) async throws -> Usage {
         try await self.client.execute(
             operation: "UpdateUsage", 
             path: "/usageplans/{usagePlanId}/keys/{keyId}/usage", 
@@ -4647,7 +4647,7 @@ public struct APIGateway: AWSService {
         keyId: String,
         patchOperations: [PatchOperation]? = nil,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Usage {
         let input = UpdateUsageRequest(
             keyId: keyId, 
@@ -4660,7 +4660,7 @@ public struct APIGateway: AWSService {
     /// Updates a usage plan of a given plan Id.
     @Sendable
     @inlinable
-    public func updateUsagePlan(_ input: UpdateUsagePlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UsagePlan {
+    public func updateUsagePlan(_ input: UpdateUsagePlanRequest, logger: Logger = .current) async throws -> UsagePlan {
         try await self.client.execute(
             operation: "UpdateUsagePlan", 
             path: "/usageplans/{usagePlanId}", 
@@ -4680,7 +4680,7 @@ public struct APIGateway: AWSService {
     public func updateUsagePlan(
         patchOperations: [PatchOperation]? = nil,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsagePlan {
         let input = UpdateUsagePlanRequest(
             patchOperations: patchOperations, 
@@ -4692,7 +4692,7 @@ public struct APIGateway: AWSService {
     /// Updates an existing VpcLink of a specified identifier.
     @Sendable
     @inlinable
-    public func updateVpcLink(_ input: UpdateVpcLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VpcLink {
+    public func updateVpcLink(_ input: UpdateVpcLinkRequest, logger: Logger = .current) async throws -> VpcLink {
         try await self.client.execute(
             operation: "UpdateVpcLink", 
             path: "/vpclinks/{vpcLinkId}", 
@@ -4712,7 +4712,7 @@ public struct APIGateway: AWSService {
     public func updateVpcLink(
         patchOperations: [PatchOperation]? = nil,
         vpcLinkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VpcLink {
         let input = UpdateVpcLinkRequest(
             patchOperations: patchOperations, 
@@ -4743,7 +4743,7 @@ extension APIGateway {
     @inlinable
     public func getApiKeysPaginator(
         _ input: GetApiKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetApiKeysRequest, ApiKeys> {
         return .init(
             input: input,
@@ -4767,7 +4767,7 @@ extension APIGateway {
         includeValues: Bool? = nil,
         limit: Int? = nil,
         nameQuery: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetApiKeysRequest, ApiKeys> {
         let input = GetApiKeysRequest(
             customerId: customerId, 
@@ -4786,7 +4786,7 @@ extension APIGateway {
     @inlinable
     public func getBasePathMappingsPaginator(
         _ input: GetBasePathMappingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBasePathMappingsRequest, BasePathMappings> {
         return .init(
             input: input,
@@ -4808,7 +4808,7 @@ extension APIGateway {
         domainName: String,
         domainNameId: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBasePathMappingsRequest, BasePathMappings> {
         let input = GetBasePathMappingsRequest(
             domainName: domainName, 
@@ -4826,7 +4826,7 @@ extension APIGateway {
     @inlinable
     public func getClientCertificatesPaginator(
         _ input: GetClientCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetClientCertificatesRequest, ClientCertificates> {
         return .init(
             input: input,
@@ -4844,7 +4844,7 @@ extension APIGateway {
     @inlinable
     public func getClientCertificatesPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetClientCertificatesRequest, ClientCertificates> {
         let input = GetClientCertificatesRequest(
             limit: limit
@@ -4860,7 +4860,7 @@ extension APIGateway {
     @inlinable
     public func getDeploymentsPaginator(
         _ input: GetDeploymentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDeploymentsRequest, Deployments> {
         return .init(
             input: input,
@@ -4880,7 +4880,7 @@ extension APIGateway {
     public func getDeploymentsPaginator(
         limit: Int? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDeploymentsRequest, Deployments> {
         let input = GetDeploymentsRequest(
             limit: limit, 
@@ -4897,7 +4897,7 @@ extension APIGateway {
     @inlinable
     public func getDomainNamesPaginator(
         _ input: GetDomainNamesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDomainNamesRequest, DomainNames> {
         return .init(
             input: input,
@@ -4917,7 +4917,7 @@ extension APIGateway {
     public func getDomainNamesPaginator(
         limit: Int? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDomainNamesRequest, DomainNames> {
         let input = GetDomainNamesRequest(
             limit: limit, 
@@ -4934,7 +4934,7 @@ extension APIGateway {
     @inlinable
     public func getModelsPaginator(
         _ input: GetModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetModelsRequest, Models> {
         return .init(
             input: input,
@@ -4954,7 +4954,7 @@ extension APIGateway {
     public func getModelsPaginator(
         limit: Int? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetModelsRequest, Models> {
         let input = GetModelsRequest(
             limit: limit, 
@@ -4971,7 +4971,7 @@ extension APIGateway {
     @inlinable
     public func getResourcesPaginator(
         _ input: GetResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourcesRequest, Resources> {
         return .init(
             input: input,
@@ -4993,7 +4993,7 @@ extension APIGateway {
         embed: [String]? = nil,
         limit: Int? = nil,
         restApiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourcesRequest, Resources> {
         let input = GetResourcesRequest(
             embed: embed, 
@@ -5011,7 +5011,7 @@ extension APIGateway {
     @inlinable
     public func getRestApisPaginator(
         _ input: GetRestApisRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetRestApisRequest, RestApis> {
         return .init(
             input: input,
@@ -5029,7 +5029,7 @@ extension APIGateway {
     @inlinable
     public func getRestApisPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetRestApisRequest, RestApis> {
         let input = GetRestApisRequest(
             limit: limit
@@ -5045,7 +5045,7 @@ extension APIGateway {
     @inlinable
     public func getUsagePaginator(
         _ input: GetUsageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUsageRequest, Usage> {
         return .init(
             input: input,
@@ -5071,7 +5071,7 @@ extension APIGateway {
         limit: Int? = nil,
         startDate: String,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUsageRequest, Usage> {
         let input = GetUsageRequest(
             endDate: endDate, 
@@ -5091,7 +5091,7 @@ extension APIGateway {
     @inlinable
     public func getUsagePlanKeysPaginator(
         _ input: GetUsagePlanKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUsagePlanKeysRequest, UsagePlanKeys> {
         return .init(
             input: input,
@@ -5113,7 +5113,7 @@ extension APIGateway {
         limit: Int? = nil,
         nameQuery: String? = nil,
         usagePlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUsagePlanKeysRequest, UsagePlanKeys> {
         let input = GetUsagePlanKeysRequest(
             limit: limit, 
@@ -5131,7 +5131,7 @@ extension APIGateway {
     @inlinable
     public func getUsagePlansPaginator(
         _ input: GetUsagePlansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUsagePlansRequest, UsagePlans> {
         return .init(
             input: input,
@@ -5151,7 +5151,7 @@ extension APIGateway {
     public func getUsagePlansPaginator(
         keyId: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUsagePlansRequest, UsagePlans> {
         let input = GetUsagePlansRequest(
             keyId: keyId, 
@@ -5168,7 +5168,7 @@ extension APIGateway {
     @inlinable
     public func getVpcLinksPaginator(
         _ input: GetVpcLinksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetVpcLinksRequest, VpcLinks> {
         return .init(
             input: input,
@@ -5186,7 +5186,7 @@ extension APIGateway {
     @inlinable
     public func getVpcLinksPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetVpcLinksRequest, VpcLinks> {
         let input = GetVpcLinksRequest(
             limit: limit

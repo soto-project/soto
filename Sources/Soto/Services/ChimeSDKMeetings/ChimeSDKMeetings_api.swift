@@ -129,7 +129,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Creates up to 100 attendees for an active Amazon Chime SDK meeting. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the Amazon Chime Developer Guide.
     @Sendable
     @inlinable
-    public func batchCreateAttendee(_ input: BatchCreateAttendeeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateAttendeeResponse {
+    public func batchCreateAttendee(_ input: BatchCreateAttendeeRequest, logger: Logger = .current) async throws -> BatchCreateAttendeeResponse {
         try await self.client.execute(
             operation: "BatchCreateAttendee", 
             path: "/meetings/{MeetingId}/attendees?operation=batch-create", 
@@ -149,7 +149,7 @@ public struct ChimeSDKMeetings: AWSService {
     public func batchCreateAttendee(
         attendees: [CreateAttendeeRequestItem],
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateAttendeeResponse {
         let input = BatchCreateAttendeeRequest(
             attendees: attendees, 
@@ -161,7 +161,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Updates AttendeeCapabilities except the capabilities listed in an ExcludedAttendeeIds table.  You use the capabilities with a set of values that control what the capabilities can do, such as SendReceive data. For more information about those values, see  .  When using capabilities, be aware of these corner cases:   If you specify MeetingFeatures:Video:MaxResolution:None when you create a meeting, all API requests  that include SendReceive, Send, or Receive for AttendeeCapabilities:Video will be rejected with ValidationError 400.   If you specify MeetingFeatures:Content:MaxResolution:None when you create a meeting, all API requests that include SendReceive, Send, or  Receive for AttendeeCapabilities:Content will be rejected with ValidationError 400.   You can't set content capabilities to SendReceive or Receive unless you also set video capabilities to SendReceive  or Receive. If you don't set the video capability to receive, the response will contain an HTTP 400 Bad Request status code. However, you can set your video capability  to receive and you set your content capability to not receive.   If meeting features is defined as Video:MaxResolution:None but Content:MaxResolution is defined as something other than None and attendee capabilities are not defined in the API request, then the default attendee video capability is set to Receive and attendee content capability is set to SendReceive. This is because content SendReceive requires video to be at least Receive.   When you change an audio capability from None or Receive to Send or SendReceive ,  and if the attendee left their microphone unmuted, audio will flow from the attendee to the other meeting participants.   When you change a video or content capability from None or Receive to Send or SendReceive ,  and if the attendee turned on their video or content streams, remote attendees can receive those streams, but only after media renegotiation between the client and the Amazon Chime back-end server.
     @Sendable
     @inlinable
-    public func batchUpdateAttendeeCapabilitiesExcept(_ input: BatchUpdateAttendeeCapabilitiesExceptRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func batchUpdateAttendeeCapabilitiesExcept(_ input: BatchUpdateAttendeeCapabilitiesExceptRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "BatchUpdateAttendeeCapabilitiesExcept", 
             path: "/meetings/{MeetingId}/attendees/capabilities?operation=batch-update-except", 
@@ -183,7 +183,7 @@ public struct ChimeSDKMeetings: AWSService {
         capabilities: AttendeeCapabilities,
         excludedAttendeeIds: [AttendeeIdItem],
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = BatchUpdateAttendeeCapabilitiesExceptRequest(
             capabilities: capabilities, 
@@ -196,7 +196,7 @@ public struct ChimeSDKMeetings: AWSService {
     ///  Creates a new attendee for an active Amazon Chime SDK meeting. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the  Amazon Chime Developer Guide.
     @Sendable
     @inlinable
-    public func createAttendee(_ input: CreateAttendeeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAttendeeResponse {
+    public func createAttendee(_ input: CreateAttendeeRequest, logger: Logger = .current) async throws -> CreateAttendeeResponse {
         try await self.client.execute(
             operation: "CreateAttendee", 
             path: "/meetings/{MeetingId}/attendees", 
@@ -218,7 +218,7 @@ public struct ChimeSDKMeetings: AWSService {
         capabilities: AttendeeCapabilities? = nil,
         externalUserId: String,
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAttendeeResponse {
         let input = CreateAttendeeRequest(
             capabilities: capabilities, 
@@ -231,7 +231,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Creates a new Amazon Chime SDK meeting in the specified media Region with no initial attendees. For more information about specifying media Regions, see  Available Regions and  Using meeting Regions, both  in the Amazon Chime SDK Developer Guide. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the  Amazon Chime SDK Developer Guide.   If you use this API in conjuction with the  and  APIs, and you don't specify the  MeetingFeatures.Content.MaxResolution or MeetingFeatures.Video.MaxResolution parameters, the following defaults are used:   Content.MaxResolution: FHD   Video.MaxResolution: HD
     @Sendable
     @inlinable
-    public func createMeeting(_ input: CreateMeetingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMeetingResponse {
+    public func createMeeting(_ input: CreateMeetingRequest, logger: Logger = .current) async throws -> CreateMeetingResponse {
         try await self.client.execute(
             operation: "CreateMeeting", 
             path: "/meetings", 
@@ -267,7 +267,7 @@ public struct ChimeSDKMeetings: AWSService {
         primaryMeetingId: String? = nil,
         tags: [Tag]? = nil,
         tenantIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMeetingResponse {
         let input = CreateMeetingRequest(
             clientRequestToken: clientRequestToken, 
@@ -287,7 +287,7 @@ public struct ChimeSDKMeetings: AWSService {
     ///  Creates a new Amazon Chime SDK meeting in the specified media Region, with attendees. For more information about specifying media Regions, see  Available Regions and  Using meeting Regions, both  in the Amazon Chime SDK Developer Guide. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the  Amazon Chime SDK Developer Guide.   If you use this API in conjuction with the  and  APIs, and you don't specify the  MeetingFeatures.Content.MaxResolution or MeetingFeatures.Video.MaxResolution parameters, the following defaults are used:   Content.MaxResolution: FHD   Video.MaxResolution: HD
     @Sendable
     @inlinable
-    public func createMeetingWithAttendees(_ input: CreateMeetingWithAttendeesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMeetingWithAttendeesResponse {
+    public func createMeetingWithAttendees(_ input: CreateMeetingWithAttendeesRequest, logger: Logger = .current) async throws -> CreateMeetingWithAttendeesResponse {
         try await self.client.execute(
             operation: "CreateMeetingWithAttendees", 
             path: "/meetings?operation=create-attendees", 
@@ -325,7 +325,7 @@ public struct ChimeSDKMeetings: AWSService {
         primaryMeetingId: String? = nil,
         tags: [Tag]? = nil,
         tenantIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMeetingWithAttendeesResponse {
         let input = CreateMeetingWithAttendeesRequest(
             attendees: attendees, 
@@ -346,7 +346,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Deletes an attendee from the specified Amazon Chime SDK meeting and deletes their  JoinToken. Attendees are automatically deleted when a Amazon Chime SDK meeting is deleted. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the Amazon Chime Developer Guide.
     @Sendable
     @inlinable
-    public func deleteAttendee(_ input: DeleteAttendeeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAttendee(_ input: DeleteAttendeeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAttendee", 
             path: "/meetings/{MeetingId}/attendees/{AttendeeId}", 
@@ -366,7 +366,7 @@ public struct ChimeSDKMeetings: AWSService {
     public func deleteAttendee(
         attendeeId: String,
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAttendeeRequest(
             attendeeId: attendeeId, 
@@ -378,7 +378,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Deletes the specified Amazon Chime SDK meeting. The operation deletes all attendees, disconnects all clients, and prevents new clients from  joining the meeting. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the  Amazon Chime Developer Guide.
     @Sendable
     @inlinable
-    public func deleteMeeting(_ input: DeleteMeetingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMeeting(_ input: DeleteMeetingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMeeting", 
             path: "/meetings/{MeetingId}", 
@@ -396,7 +396,7 @@ public struct ChimeSDKMeetings: AWSService {
     @inlinable
     public func deleteMeeting(
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMeetingRequest(
             meetingId: meetingId
@@ -407,7 +407,7 @@ public struct ChimeSDKMeetings: AWSService {
     ///  Gets the Amazon Chime SDK attendee details for a specified meeting ID and attendee ID. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the Amazon Chime Developer Guide.
     @Sendable
     @inlinable
-    public func getAttendee(_ input: GetAttendeeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAttendeeResponse {
+    public func getAttendee(_ input: GetAttendeeRequest, logger: Logger = .current) async throws -> GetAttendeeResponse {
         try await self.client.execute(
             operation: "GetAttendee", 
             path: "/meetings/{MeetingId}/attendees/{AttendeeId}", 
@@ -427,7 +427,7 @@ public struct ChimeSDKMeetings: AWSService {
     public func getAttendee(
         attendeeId: String,
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAttendeeResponse {
         let input = GetAttendeeRequest(
             attendeeId: attendeeId, 
@@ -439,7 +439,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Gets the Amazon Chime SDK meeting details for the specified meeting ID. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the Amazon Chime Developer Guide.
     @Sendable
     @inlinable
-    public func getMeeting(_ input: GetMeetingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMeetingResponse {
+    public func getMeeting(_ input: GetMeetingRequest, logger: Logger = .current) async throws -> GetMeetingResponse {
         try await self.client.execute(
             operation: "GetMeeting", 
             path: "/meetings/{MeetingId}", 
@@ -457,7 +457,7 @@ public struct ChimeSDKMeetings: AWSService {
     @inlinable
     public func getMeeting(
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMeetingResponse {
         let input = GetMeetingRequest(
             meetingId: meetingId
@@ -468,7 +468,7 @@ public struct ChimeSDKMeetings: AWSService {
     ///  Lists the attendees for the specified Amazon Chime SDK meeting. For more information about the Amazon Chime SDK, see  Using the Amazon Chime SDK in the Amazon Chime Developer Guide.
     @Sendable
     @inlinable
-    public func listAttendees(_ input: ListAttendeesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttendeesResponse {
+    public func listAttendees(_ input: ListAttendeesRequest, logger: Logger = .current) async throws -> ListAttendeesResponse {
         try await self.client.execute(
             operation: "ListAttendees", 
             path: "/meetings/{MeetingId}/attendees", 
@@ -490,7 +490,7 @@ public struct ChimeSDKMeetings: AWSService {
         maxResults: Int? = nil,
         meetingId: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttendeesResponse {
         let input = ListAttendeesRequest(
             maxResults: maxResults, 
@@ -503,7 +503,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Returns a list of the tags available for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -521,7 +521,7 @@ public struct ChimeSDKMeetings: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -532,7 +532,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Starts transcription for the specified meetingId. For more information, refer to  Using Amazon Chime SDK live transcription in the Amazon Chime SDK Developer Guide. If you specify an invalid configuration, a TranscriptFailed event will be sent with the contents of the BadRequestException generated by Amazon Transcribe.   For more information on each parameter and which combinations are valid, refer to the  StartStreamTranscription API in the  Amazon Transcribe Developer Guide.  By default, Amazon Transcribe may use and store audio content processed by the service to develop and improve Amazon Web Services AI/ML services as  further described in section 50 of the Amazon Web Services Service Terms. Using Amazon Transcribe  may be subject to federal and state laws or regulations regarding the recording or interception of electronic communications. It is your and your end users’  responsibility to comply with all applicable laws regarding the recording, including properly notifying all participants in a recorded session or communication  that the session or communication is being recorded, and obtaining all necessary consents. You can opt out from Amazon Web Services using audio content to develop and  improve AWS AI/ML services by configuring an AI services opt out policy using Amazon Web Services Organizations.
     @Sendable
     @inlinable
-    public func startMeetingTranscription(_ input: StartMeetingTranscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startMeetingTranscription(_ input: StartMeetingTranscriptionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartMeetingTranscription", 
             path: "/meetings/{MeetingId}/transcription?operation=start", 
@@ -552,7 +552,7 @@ public struct ChimeSDKMeetings: AWSService {
     public func startMeetingTranscription(
         meetingId: String,
         transcriptionConfiguration: TranscriptionConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartMeetingTranscriptionRequest(
             meetingId: meetingId, 
@@ -564,7 +564,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Stops transcription for the specified meetingId. For more information, refer to  Using Amazon Chime SDK live transcription in the Amazon Chime SDK Developer Guide.  By default, Amazon Transcribe may use and store audio content processed by the service to develop and improve Amazon Web Services AI/ML services as  further described in section 50 of the Amazon Web Services Service Terms. Using Amazon Transcribe  may be subject to federal and state laws or regulations regarding the recording or interception of electronic communications. It is your and your end users’  responsibility to comply with all applicable laws regarding the recording, including properly notifying all participants in a recorded session or communication  that the session or communication is being recorded, and obtaining all necessary consents. You can opt out from Amazon Web Services using audio content to develop and  improve Amazon Web Services AI/ML services by configuring an AI services opt out policy using Amazon Web Services Organizations.
     @Sendable
     @inlinable
-    public func stopMeetingTranscription(_ input: StopMeetingTranscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopMeetingTranscription(_ input: StopMeetingTranscriptionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopMeetingTranscription", 
             path: "/meetings/{MeetingId}/transcription?operation=stop", 
@@ -582,7 +582,7 @@ public struct ChimeSDKMeetings: AWSService {
     @inlinable
     public func stopMeetingTranscription(
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopMeetingTranscriptionRequest(
             meetingId: meetingId
@@ -593,7 +593,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// The resource that supports tags.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags?operation=tag-resource", 
@@ -613,7 +613,7 @@ public struct ChimeSDKMeetings: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -625,7 +625,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// Removes the specified tags from the specified resources. When you specify a tag key, the action removes both that key and its associated value. The operation succeeds even if you  attempt to remove tags from a resource that were already removed. Note the following:   To remove tags from a resource, you need the necessary permissions for the service that the resource belongs to as well as permissions for removing tags. For more information,  see the documentation for the service whose resource you want to untag.   You can only tag resources that are located in the specified Amazon Web Services Region for the calling Amazon Web Services account.    Minimum permissions  In addition to the tag:UntagResources permission required by this operation, you must also have the remove tags permission defined by the service that created the resource.  For example, to remove the tags from an Amazon EC2 instance using the UntagResources operation, you must have both of the following permissions:  tag:UntagResource   ChimeSDKMeetings:DeleteTags
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags?operation=untag-resource", 
@@ -645,7 +645,7 @@ public struct ChimeSDKMeetings: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -657,7 +657,7 @@ public struct ChimeSDKMeetings: AWSService {
     /// The capabilities that you want to update.  You use the capabilities with a set of values that control what the capabilities can do, such as SendReceive data. For more information about those values, see  .  When using capabilities, be aware of these corner cases:   If you specify MeetingFeatures:Video:MaxResolution:None when you create a meeting, all API requests  that include SendReceive, Send, or Receive for AttendeeCapabilities:Video will be rejected with ValidationError 400.   If you specify MeetingFeatures:Content:MaxResolution:None when you create a meeting, all API requests that include SendReceive, Send, or  Receive for AttendeeCapabilities:Content will be rejected with ValidationError 400.   You can't set content capabilities to SendReceive or Receive unless you also set video capabilities to SendReceive  or Receive. If you don't set the video capability to receive, the response will contain an HTTP 400 Bad Request status code. However, you can set your video capability  to receive and you set your content capability to not receive.   If meeting features is defined as Video:MaxResolution:None but Content:MaxResolution is defined as something other than None and attendee capabilities are not defined in the API request, then the default attendee video capability is set to Receive and attendee content capability is set to SendReceive. This is because content SendReceive requires video to be at least Receive.   When you change an audio capability from None or Receive to Send or SendReceive ,  and if the attendee left their microphone unmuted, audio will flow from the attendee to the other meeting participants.   When you change a video or content capability from None or Receive to Send or SendReceive ,  and if the attendee turned on their video or content streams, remote attendees can receive those streams, but only after media renegotiation between the client and the Amazon Chime back-end server.
     @Sendable
     @inlinable
-    public func updateAttendeeCapabilities(_ input: UpdateAttendeeCapabilitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAttendeeCapabilitiesResponse {
+    public func updateAttendeeCapabilities(_ input: UpdateAttendeeCapabilitiesRequest, logger: Logger = .current) async throws -> UpdateAttendeeCapabilitiesResponse {
         try await self.client.execute(
             operation: "UpdateAttendeeCapabilities", 
             path: "/meetings/{MeetingId}/attendees/{AttendeeId}/capabilities", 
@@ -679,7 +679,7 @@ public struct ChimeSDKMeetings: AWSService {
         attendeeId: String,
         capabilities: AttendeeCapabilities,
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAttendeeCapabilitiesResponse {
         let input = UpdateAttendeeCapabilitiesRequest(
             attendeeId: attendeeId, 
@@ -711,7 +711,7 @@ extension ChimeSDKMeetings {
     @inlinable
     public func listAttendeesPaginator(
         _ input: ListAttendeesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttendeesRequest, ListAttendeesResponse> {
         return .init(
             input: input,
@@ -731,7 +731,7 @@ extension ChimeSDKMeetings {
     public func listAttendeesPaginator(
         maxResults: Int? = nil,
         meetingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttendeesRequest, ListAttendeesResponse> {
         let input = ListAttendeesRequest(
             maxResults: maxResults, 

@@ -137,7 +137,7 @@ public struct Redshift: AWSService {
     /// Exchanges a DC1 Reserved Node for a DC2 Reserved Node with no changes to the configuration (term, payment type, or number of nodes) and no additional costs.
     @Sendable
     @inlinable
-    public func acceptReservedNodeExchange(_ input: AcceptReservedNodeExchangeInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptReservedNodeExchangeOutputMessage {
+    public func acceptReservedNodeExchange(_ input: AcceptReservedNodeExchangeInputMessage, logger: Logger = .current) async throws -> AcceptReservedNodeExchangeOutputMessage {
         try await self.client.execute(
             operation: "AcceptReservedNodeExchange", 
             path: "/", 
@@ -157,7 +157,7 @@ public struct Redshift: AWSService {
     public func acceptReservedNodeExchange(
         reservedNodeId: String? = nil,
         targetReservedNodeOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptReservedNodeExchangeOutputMessage {
         let input = AcceptReservedNodeExchangeInputMessage(
             reservedNodeId: reservedNodeId, 
@@ -169,7 +169,7 @@ public struct Redshift: AWSService {
     /// Adds a partner integration to a cluster. This operation authorizes a partner to push status updates for the specified database.  To complete the integration, you also set up the integration on the partner website.
     @Sendable
     @inlinable
-    public func addPartner(_ input: PartnerIntegrationInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> PartnerIntegrationOutputMessage {
+    public func addPartner(_ input: PartnerIntegrationInputMessage, logger: Logger = .current) async throws -> PartnerIntegrationOutputMessage {
         try await self.client.execute(
             operation: "AddPartner", 
             path: "/", 
@@ -193,7 +193,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         databaseName: String? = nil,
         partnerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PartnerIntegrationOutputMessage {
         let input = PartnerIntegrationInputMessage(
             accountId: accountId, 
@@ -207,7 +207,7 @@ public struct Redshift: AWSService {
     /// From a datashare consumer account, associates a datashare with the account (AssociateEntireAccount) or the specified namespace (ConsumerArn). If you make this association, the consumer can consume the datashare.
     @Sendable
     @inlinable
-    public func associateDataShareConsumer(_ input: AssociateDataShareConsumerMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DataShare {
+    public func associateDataShareConsumer(_ input: AssociateDataShareConsumerMessage, logger: Logger = .current) async throws -> DataShare {
         try await self.client.execute(
             operation: "AssociateDataShareConsumer", 
             path: "/", 
@@ -233,7 +233,7 @@ public struct Redshift: AWSService {
         consumerArn: String? = nil,
         consumerRegion: String? = nil,
         dataShareArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DataShare {
         let input = AssociateDataShareConsumerMessage(
             allowWrites: allowWrites, 
@@ -248,7 +248,7 @@ public struct Redshift: AWSService {
     /// Adds an inbound (ingress) rule to an Amazon Redshift security group. Depending on whether the application accessing your cluster is running on the Internet or an Amazon EC2 instance, you can authorize inbound access to either a Classless Interdomain Routing (CIDR)/Internet Protocol (IP) range or to an Amazon EC2 security group. You can add as many as 20 ingress rules to an Amazon Redshift security group. If you authorize access to an Amazon EC2 security group, specify EC2SecurityGroupName and EC2SecurityGroupOwnerId. The Amazon EC2 security group and Amazon Redshift cluster must be in the same Amazon Web Services Region.  If you authorize access to a CIDR/IP address range, specify CIDRIP. For an overview of CIDR blocks, see the Wikipedia article on Classless Inter-Domain Routing.  You must also associate the security group with a cluster so that clients running on these IP addresses or the EC2 instance are authorized to connect to the cluster. For information about managing security groups, go to Working with Security Groups in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func authorizeClusterSecurityGroupIngress(_ input: AuthorizeClusterSecurityGroupIngressMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AuthorizeClusterSecurityGroupIngressResult {
+    public func authorizeClusterSecurityGroupIngress(_ input: AuthorizeClusterSecurityGroupIngressMessage, logger: Logger = .current) async throws -> AuthorizeClusterSecurityGroupIngressResult {
         try await self.client.execute(
             operation: "AuthorizeClusterSecurityGroupIngress", 
             path: "/", 
@@ -272,7 +272,7 @@ public struct Redshift: AWSService {
         clusterSecurityGroupName: String? = nil,
         ec2SecurityGroupName: String? = nil,
         ec2SecurityGroupOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AuthorizeClusterSecurityGroupIngressResult {
         let input = AuthorizeClusterSecurityGroupIngressMessage(
             cidrip: cidrip, 
@@ -286,7 +286,7 @@ public struct Redshift: AWSService {
     /// From a data producer account, authorizes the sharing of a datashare with one or more consumer accounts or managing entities. To authorize a datashare for a data consumer, the producer account must have the correct access permissions.
     @Sendable
     @inlinable
-    public func authorizeDataShare(_ input: AuthorizeDataShareMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DataShare {
+    public func authorizeDataShare(_ input: AuthorizeDataShareMessage, logger: Logger = .current) async throws -> DataShare {
         try await self.client.execute(
             operation: "AuthorizeDataShare", 
             path: "/", 
@@ -308,7 +308,7 @@ public struct Redshift: AWSService {
         allowWrites: Bool? = nil,
         consumerIdentifier: String? = nil,
         dataShareArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DataShare {
         let input = AuthorizeDataShareMessage(
             allowWrites: allowWrites, 
@@ -321,7 +321,7 @@ public struct Redshift: AWSService {
     /// Grants access to a cluster.
     @Sendable
     @inlinable
-    public func authorizeEndpointAccess(_ input: AuthorizeEndpointAccessMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EndpointAuthorization {
+    public func authorizeEndpointAccess(_ input: AuthorizeEndpointAccessMessage, logger: Logger = .current) async throws -> EndpointAuthorization {
         try await self.client.execute(
             operation: "AuthorizeEndpointAccess", 
             path: "/", 
@@ -343,7 +343,7 @@ public struct Redshift: AWSService {
         account: String? = nil,
         clusterIdentifier: String? = nil,
         vpcIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EndpointAuthorization {
         let input = AuthorizeEndpointAccessMessage(
             account: account, 
@@ -359,7 +359,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func authorizeSnapshotAccess(_ input: AuthorizeSnapshotAccessMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AuthorizeSnapshotAccessResult {
+    public func authorizeSnapshotAccess(_ input: AuthorizeSnapshotAccessMessage, logger: Logger = .current) async throws -> AuthorizeSnapshotAccessResult {
         try await self.client.execute(
             operation: "AuthorizeSnapshotAccess", 
             path: "/", 
@@ -386,7 +386,7 @@ public struct Redshift: AWSService {
         snapshotArn: String? = nil,
         snapshotClusterIdentifier: String? = nil,
         snapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AuthorizeSnapshotAccessResult {
         let input = AuthorizeSnapshotAccessMessage(
             accountWithRestoreAccess: accountWithRestoreAccess, 
@@ -400,7 +400,7 @@ public struct Redshift: AWSService {
     /// Deletes a set of cluster snapshots.
     @Sendable
     @inlinable
-    public func batchDeleteClusterSnapshots(_ input: BatchDeleteClusterSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteClusterSnapshotsResult {
+    public func batchDeleteClusterSnapshots(_ input: BatchDeleteClusterSnapshotsRequest, logger: Logger = .current) async throws -> BatchDeleteClusterSnapshotsResult {
         try await self.client.execute(
             operation: "BatchDeleteClusterSnapshots", 
             path: "/", 
@@ -418,7 +418,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func batchDeleteClusterSnapshots(
         identifiers: [DeleteClusterSnapshotMessage]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteClusterSnapshotsResult {
         let input = BatchDeleteClusterSnapshotsRequest(
             identifiers: identifiers
@@ -429,7 +429,7 @@ public struct Redshift: AWSService {
     /// Modifies the settings for a set of cluster snapshots.
     @Sendable
     @inlinable
-    public func batchModifyClusterSnapshots(_ input: BatchModifyClusterSnapshotsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchModifyClusterSnapshotsOutputMessage {
+    public func batchModifyClusterSnapshots(_ input: BatchModifyClusterSnapshotsMessage, logger: Logger = .current) async throws -> BatchModifyClusterSnapshotsOutputMessage {
         try await self.client.execute(
             operation: "BatchModifyClusterSnapshots", 
             path: "/", 
@@ -451,7 +451,7 @@ public struct Redshift: AWSService {
         force: Bool? = nil,
         manualSnapshotRetentionPeriod: Int? = nil,
         snapshotIdentifierList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchModifyClusterSnapshotsOutputMessage {
         let input = BatchModifyClusterSnapshotsMessage(
             force: force, 
@@ -464,7 +464,7 @@ public struct Redshift: AWSService {
     /// Cancels a resize operation for a cluster.
     @Sendable
     @inlinable
-    public func cancelResize(_ input: CancelResizeMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ResizeProgressMessage {
+    public func cancelResize(_ input: CancelResizeMessage, logger: Logger = .current) async throws -> ResizeProgressMessage {
         try await self.client.execute(
             operation: "CancelResize", 
             path: "/", 
@@ -482,7 +482,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func cancelResize(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResizeProgressMessage {
         let input = CancelResizeMessage(
             clusterIdentifier: clusterIdentifier
@@ -496,7 +496,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func copyClusterSnapshot(_ input: CopyClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyClusterSnapshotResult {
+    public func copyClusterSnapshot(_ input: CopyClusterSnapshotMessage, logger: Logger = .current) async throws -> CopyClusterSnapshotResult {
         try await self.client.execute(
             operation: "CopyClusterSnapshot", 
             path: "/", 
@@ -523,7 +523,7 @@ public struct Redshift: AWSService {
         sourceSnapshotClusterIdentifier: String? = nil,
         sourceSnapshotIdentifier: String? = nil,
         targetSnapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyClusterSnapshotResult {
         let input = CopyClusterSnapshotMessage(
             manualSnapshotRetentionPeriod: manualSnapshotRetentionPeriod, 
@@ -537,7 +537,7 @@ public struct Redshift: AWSService {
     /// Creates an authentication profile with the specified parameters.
     @Sendable
     @inlinable
-    public func createAuthenticationProfile(_ input: CreateAuthenticationProfileMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAuthenticationProfileResult {
+    public func createAuthenticationProfile(_ input: CreateAuthenticationProfileMessage, logger: Logger = .current) async throws -> CreateAuthenticationProfileResult {
         try await self.client.execute(
             operation: "CreateAuthenticationProfile", 
             path: "/", 
@@ -557,7 +557,7 @@ public struct Redshift: AWSService {
     public func createAuthenticationProfile(
         authenticationProfileContent: String? = nil,
         authenticationProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAuthenticationProfileResult {
         let input = CreateAuthenticationProfileMessage(
             authenticationProfileContent: authenticationProfileContent, 
@@ -572,7 +572,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide. VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a subnet group for a provisioned cluster is in an account with VPC BPA turned on, the following capabilities are blocked:   Creating a public cluster   Restoring a public cluster   Modifying a private cluster to be public   Adding a subnet with VPC BPA turned on to the subnet group when there's at least one public cluster within the group   For more information about VPC BPA, see Block public access to VPCs and subnets in the Amazon VPC User Guide.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResult {
+    public func createCluster(_ input: CreateClusterMessage, logger: Logger = .current) async throws -> CreateClusterResult {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/", 
@@ -673,7 +673,7 @@ public struct Redshift: AWSService {
         snapshotScheduleIdentifier: String? = nil,
         tags: [Tag]? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResult {
         let input = CreateClusterMessage(
             additionalInfo: additionalInfo, 
@@ -727,7 +727,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func createClusterParameterGroup(_ input: CreateClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterParameterGroupResult {
+    public func createClusterParameterGroup(_ input: CreateClusterParameterGroupMessage, logger: Logger = .current) async throws -> CreateClusterParameterGroupResult {
         try await self.client.execute(
             operation: "CreateClusterParameterGroup", 
             path: "/", 
@@ -754,7 +754,7 @@ public struct Redshift: AWSService {
         parameterGroupFamily: String? = nil,
         parameterGroupName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterParameterGroupResult {
         let input = CreateClusterParameterGroupMessage(
             description: description, 
@@ -771,7 +771,7 @@ public struct Redshift: AWSService {
     /// Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func createClusterSecurityGroup(_ input: CreateClusterSecurityGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterSecurityGroupResult {
+    public func createClusterSecurityGroup(_ input: CreateClusterSecurityGroupMessage, logger: Logger = .current) async throws -> CreateClusterSecurityGroupResult {
         try await self.client.execute(
             operation: "CreateClusterSecurityGroup", 
             path: "/", 
@@ -796,7 +796,7 @@ public struct Redshift: AWSService {
         clusterSecurityGroupName: String? = nil,
         description: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterSecurityGroupResult {
         let input = CreateClusterSecurityGroupMessage(
             clusterSecurityGroupName: clusterSecurityGroupName, 
@@ -812,7 +812,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func createClusterSnapshot(_ input: CreateClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterSnapshotResult {
+    public func createClusterSnapshot(_ input: CreateClusterSnapshotMessage, logger: Logger = .current) async throws -> CreateClusterSnapshotResult {
         try await self.client.execute(
             operation: "CreateClusterSnapshot", 
             path: "/", 
@@ -839,7 +839,7 @@ public struct Redshift: AWSService {
         manualSnapshotRetentionPeriod: Int? = nil,
         snapshotIdentifier: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterSnapshotResult {
         let input = CreateClusterSnapshotMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -856,7 +856,7 @@ public struct Redshift: AWSService {
     /// Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func createClusterSubnetGroup(_ input: CreateClusterSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterSubnetGroupResult {
+    public func createClusterSubnetGroup(_ input: CreateClusterSubnetGroupMessage, logger: Logger = .current) async throws -> CreateClusterSubnetGroupResult {
         try await self.client.execute(
             operation: "CreateClusterSubnetGroup", 
             path: "/", 
@@ -883,7 +883,7 @@ public struct Redshift: AWSService {
         description: String? = nil,
         subnetIds: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterSubnetGroupResult {
         let input = CreateClusterSubnetGroupMessage(
             clusterSubnetGroupName: clusterSubnetGroupName, 
@@ -897,7 +897,7 @@ public struct Redshift: AWSService {
     /// Used to create a custom domain name for a cluster. Properties include the custom domain name, the  cluster the custom domain is associated with, and the certificate Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func createCustomDomainAssociation(_ input: CreateCustomDomainAssociationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomDomainAssociationResult {
+    public func createCustomDomainAssociation(_ input: CreateCustomDomainAssociationMessage, logger: Logger = .current) async throws -> CreateCustomDomainAssociationResult {
         try await self.client.execute(
             operation: "CreateCustomDomainAssociation", 
             path: "/", 
@@ -919,7 +919,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         customDomainCertificateArn: String? = nil,
         customDomainName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomDomainAssociationResult {
         let input = CreateCustomDomainAssociationMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -932,7 +932,7 @@ public struct Redshift: AWSService {
     /// Creates a Redshift-managed VPC endpoint.
     @Sendable
     @inlinable
-    public func createEndpointAccess(_ input: CreateEndpointAccessMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EndpointAccess {
+    public func createEndpointAccess(_ input: CreateEndpointAccessMessage, logger: Logger = .current) async throws -> EndpointAccess {
         try await self.client.execute(
             operation: "CreateEndpointAccess", 
             path: "/", 
@@ -958,7 +958,7 @@ public struct Redshift: AWSService {
         resourceOwner: String? = nil,
         subnetGroupName: String? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EndpointAccess {
         let input = CreateEndpointAccessMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -973,7 +973,7 @@ public struct Redshift: AWSService {
     /// Creates an Amazon Redshift event notification subscription. This action requires an ARN (Amazon Resource Name) of an Amazon SNS topic created by either the Amazon Redshift console, the Amazon SNS console, or the Amazon SNS API. To obtain an ARN with Amazon SNS, you must create a topic in Amazon SNS and subscribe to the topic. The ARN is displayed in the SNS console. You can specify the source type, and lists of Amazon Redshift source IDs, event categories, and event severities. Notifications will be sent for all events you want that match those criteria. For example, you can specify source type = cluster, source ID = my-cluster-1 and mycluster2, event categories = Availability, Backup, and severity = ERROR. The subscription will only send notifications for those ERROR events in the Availability and Backup categories for the specified clusters. If you specify both the source type and source IDs, such as source type = cluster and source identifier = my-cluster-1, notifications will be sent for all the cluster events for my-cluster-1. If you specify a source type but do not specify a source identifier, you will receive notice of the events for the objects of that type in your Amazon Web Services account. If you do not specify either the SourceType nor the SourceIdentifier, you will be notified of events generated from all Amazon Redshift sources belonging to your Amazon Web Services account. You must specify a source type if you specify a source ID.
     @Sendable
     @inlinable
-    public func createEventSubscription(_ input: CreateEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventSubscriptionResult {
+    public func createEventSubscription(_ input: CreateEventSubscriptionMessage, logger: Logger = .current) async throws -> CreateEventSubscriptionResult {
         try await self.client.execute(
             operation: "CreateEventSubscription", 
             path: "/", 
@@ -1005,7 +1005,7 @@ public struct Redshift: AWSService {
         sourceType: String? = nil,
         subscriptionName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventSubscriptionResult {
         let input = CreateEventSubscriptionMessage(
             enabled: enabled, 
@@ -1023,7 +1023,7 @@ public struct Redshift: AWSService {
     /// Creates an HSM client certificate that an Amazon Redshift cluster will use to connect to the client's HSM in order to store and retrieve the keys used to encrypt the cluster databases. The command returns a public key, which you must store in the HSM. In addition to creating the HSM certificate, you must create an Amazon Redshift HSM configuration that provides a cluster the information needed to store and use encryption keys in the HSM. For more information, go to Hardware Security Modules in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func createHsmClientCertificate(_ input: CreateHsmClientCertificateMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHsmClientCertificateResult {
+    public func createHsmClientCertificate(_ input: CreateHsmClientCertificateMessage, logger: Logger = .current) async throws -> CreateHsmClientCertificateResult {
         try await self.client.execute(
             operation: "CreateHsmClientCertificate", 
             path: "/", 
@@ -1043,7 +1043,7 @@ public struct Redshift: AWSService {
     public func createHsmClientCertificate(
         hsmClientCertificateIdentifier: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHsmClientCertificateResult {
         let input = CreateHsmClientCertificateMessage(
             hsmClientCertificateIdentifier: hsmClientCertificateIdentifier, 
@@ -1055,7 +1055,7 @@ public struct Redshift: AWSService {
     /// Creates an HSM configuration that contains the information required by an Amazon Redshift cluster to store and use database encryption keys in a Hardware Security Module (HSM). After creating the HSM configuration, you can specify it as a parameter when creating a cluster. The cluster will then store its encryption keys in the HSM. In addition to creating an HSM configuration, you must also create an HSM client certificate. For more information, go to Hardware Security Modules in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func createHsmConfiguration(_ input: CreateHsmConfigurationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHsmConfigurationResult {
+    public func createHsmConfiguration(_ input: CreateHsmConfigurationMessage, logger: Logger = .current) async throws -> CreateHsmConfigurationResult {
         try await self.client.execute(
             operation: "CreateHsmConfiguration", 
             path: "/", 
@@ -1085,7 +1085,7 @@ public struct Redshift: AWSService {
         hsmPartitionPassword: String? = nil,
         hsmServerPublicCertificate: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHsmConfigurationResult {
         let input = CreateHsmConfigurationMessage(
             description: description, 
@@ -1102,7 +1102,7 @@ public struct Redshift: AWSService {
     /// Creates a zero-ETL integration or S3 event integration with Amazon Redshift.
     @Sendable
     @inlinable
-    public func createIntegration(_ input: CreateIntegrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> Integration {
+    public func createIntegration(_ input: CreateIntegrationMessage, logger: Logger = .current) async throws -> Integration {
         try await self.client.execute(
             operation: "CreateIntegration", 
             path: "/", 
@@ -1132,7 +1132,7 @@ public struct Redshift: AWSService {
         sourceArn: String? = nil,
         tagList: [Tag]? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Integration {
         let input = CreateIntegrationMessage(
             additionalEncryptionContext: additionalEncryptionContext, 
@@ -1149,7 +1149,7 @@ public struct Redshift: AWSService {
     /// Creates an Amazon Redshift Query Editor (QEV2) IAM Identity Center application.
     @Sendable
     @inlinable
-    public func createQev2IdcApplication(_ input: CreateQev2IdcApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQev2IdcApplicationResult {
+    public func createQev2IdcApplication(_ input: CreateQev2IdcApplicationMessage, logger: Logger = .current) async throws -> CreateQev2IdcApplicationResult {
         try await self.client.execute(
             operation: "CreateQev2IdcApplication", 
             path: "/", 
@@ -1173,7 +1173,7 @@ public struct Redshift: AWSService {
         idcInstanceArn: String? = nil,
         qev2IdcApplicationName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQev2IdcApplicationResult {
         let input = CreateQev2IdcApplicationMessage(
             idcDisplayName: idcDisplayName, 
@@ -1187,7 +1187,7 @@ public struct Redshift: AWSService {
     /// Creates an Amazon Redshift application for use with IAM Identity Center.
     @Sendable
     @inlinable
-    public func createRedshiftIdcApplication(_ input: CreateRedshiftIdcApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRedshiftIdcApplicationResult {
+    public func createRedshiftIdcApplication(_ input: CreateRedshiftIdcApplicationMessage, logger: Logger = .current) async throws -> CreateRedshiftIdcApplicationResult {
         try await self.client.execute(
             operation: "CreateRedshiftIdcApplication", 
             path: "/", 
@@ -1223,7 +1223,7 @@ public struct Redshift: AWSService {
         serviceIntegrations: [ServiceIntegrationsUnion]? = nil,
         ssoTagKeys: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRedshiftIdcApplicationResult {
         let input = CreateRedshiftIdcApplicationMessage(
             applicationType: applicationType, 
@@ -1243,7 +1243,7 @@ public struct Redshift: AWSService {
     /// Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API action. For example, you can create a schedule of when to run the ResizeCluster API operation.
     @Sendable
     @inlinable
-    public func createScheduledAction(_ input: CreateScheduledActionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ScheduledAction {
+    public func createScheduledAction(_ input: CreateScheduledActionMessage, logger: Logger = .current) async throws -> ScheduledAction {
         try await self.client.execute(
             operation: "CreateScheduledAction", 
             path: "/", 
@@ -1275,7 +1275,7 @@ public struct Redshift: AWSService {
         scheduledActionName: String? = nil,
         startTime: Date? = nil,
         targetAction: ScheduledActionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ScheduledAction {
         let input = CreateScheduledActionMessage(
             enable: enable, 
@@ -1296,7 +1296,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func createSnapshotCopyGrant(_ input: CreateSnapshotCopyGrantMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotCopyGrantResult {
+    public func createSnapshotCopyGrant(_ input: CreateSnapshotCopyGrantMessage, logger: Logger = .current) async throws -> CreateSnapshotCopyGrantResult {
         try await self.client.execute(
             operation: "CreateSnapshotCopyGrant", 
             path: "/", 
@@ -1321,7 +1321,7 @@ public struct Redshift: AWSService {
         kmsKeyId: String? = nil,
         snapshotCopyGrantName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotCopyGrantResult {
         let input = CreateSnapshotCopyGrantMessage(
             kmsKeyId: kmsKeyId, 
@@ -1334,7 +1334,7 @@ public struct Redshift: AWSService {
     /// Create a snapshot schedule that can be associated to a cluster and which overrides the default system backup schedule.
     @Sendable
     @inlinable
-    public func createSnapshotSchedule(_ input: CreateSnapshotScheduleMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> SnapshotSchedule {
+    public func createSnapshotSchedule(_ input: CreateSnapshotScheduleMessage, logger: Logger = .current) async throws -> SnapshotSchedule {
         try await self.client.execute(
             operation: "CreateSnapshotSchedule", 
             path: "/", 
@@ -1362,7 +1362,7 @@ public struct Redshift: AWSService {
         scheduleDescription: String? = nil,
         scheduleIdentifier: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SnapshotSchedule {
         let input = CreateSnapshotScheduleMessage(
             dryRun: dryRun, 
@@ -1378,7 +1378,7 @@ public struct Redshift: AWSService {
     /// Adds tags to a cluster. A resource can have up to 50 tags. If you try to create more than 50 tags for a resource, you will receive an error and the attempt will fail. If you specify a key that already exists for the resource, the value for that key will be updated with the new value.
     @Sendable
     @inlinable
-    public func createTags(_ input: CreateTagsMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createTags(_ input: CreateTagsMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateTags", 
             path: "/", 
@@ -1398,7 +1398,7 @@ public struct Redshift: AWSService {
     public func createTags(
         resourceName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateTagsMessage(
             resourceName: resourceName, 
@@ -1410,7 +1410,7 @@ public struct Redshift: AWSService {
     /// Creates a usage limit for a specified Amazon Redshift feature on a cluster. The usage limit is identified by the returned usage limit identifier.
     @Sendable
     @inlinable
-    public func createUsageLimit(_ input: CreateUsageLimitMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UsageLimit {
+    public func createUsageLimit(_ input: CreateUsageLimitMessage, logger: Logger = .current) async throws -> UsageLimit {
         try await self.client.execute(
             operation: "CreateUsageLimit", 
             path: "/", 
@@ -1440,7 +1440,7 @@ public struct Redshift: AWSService {
         limitType: UsageLimitLimitType? = nil,
         period: UsageLimitPeriod? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsageLimit {
         let input = CreateUsageLimitMessage(
             amount: amount, 
@@ -1457,7 +1457,7 @@ public struct Redshift: AWSService {
     /// From a datashare producer account, removes authorization from the specified datashare.
     @Sendable
     @inlinable
-    public func deauthorizeDataShare(_ input: DeauthorizeDataShareMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DataShare {
+    public func deauthorizeDataShare(_ input: DeauthorizeDataShareMessage, logger: Logger = .current) async throws -> DataShare {
         try await self.client.execute(
             operation: "DeauthorizeDataShare", 
             path: "/", 
@@ -1477,7 +1477,7 @@ public struct Redshift: AWSService {
     public func deauthorizeDataShare(
         consumerIdentifier: String? = nil,
         dataShareArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DataShare {
         let input = DeauthorizeDataShareMessage(
             consumerIdentifier: consumerIdentifier, 
@@ -1489,7 +1489,7 @@ public struct Redshift: AWSService {
     /// Deletes an authentication profile.
     @Sendable
     @inlinable
-    public func deleteAuthenticationProfile(_ input: DeleteAuthenticationProfileMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAuthenticationProfileResult {
+    public func deleteAuthenticationProfile(_ input: DeleteAuthenticationProfileMessage, logger: Logger = .current) async throws -> DeleteAuthenticationProfileResult {
         try await self.client.execute(
             operation: "DeleteAuthenticationProfile", 
             path: "/", 
@@ -1507,7 +1507,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteAuthenticationProfile(
         authenticationProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAuthenticationProfileResult {
         let input = DeleteAuthenticationProfileMessage(
             authenticationProfileName: authenticationProfileName
@@ -1524,7 +1524,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResult {
+    public func deleteCluster(_ input: DeleteClusterMessage, logger: Logger = .current) async throws -> DeleteClusterResult {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/", 
@@ -1554,7 +1554,7 @@ public struct Redshift: AWSService {
         finalClusterSnapshotIdentifier: String? = nil,
         finalClusterSnapshotRetentionPeriod: Int? = nil,
         skipFinalClusterSnapshot: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResult {
         let input = DeleteClusterMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -1568,7 +1568,7 @@ public struct Redshift: AWSService {
     /// Deletes a specified Amazon Redshift parameter group.  You cannot delete a parameter group if it is associated with a cluster.
     @Sendable
     @inlinable
-    public func deleteClusterParameterGroup(_ input: DeleteClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteClusterParameterGroup(_ input: DeleteClusterParameterGroupMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteClusterParameterGroup", 
             path: "/", 
@@ -1586,7 +1586,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteClusterParameterGroup(
         parameterGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteClusterParameterGroupMessage(
             parameterGroupName: parameterGroupName
@@ -1600,7 +1600,7 @@ public struct Redshift: AWSService {
     /// Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func deleteClusterSecurityGroup(_ input: DeleteClusterSecurityGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteClusterSecurityGroup(_ input: DeleteClusterSecurityGroupMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteClusterSecurityGroup", 
             path: "/", 
@@ -1621,7 +1621,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteClusterSecurityGroup(
         clusterSecurityGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteClusterSecurityGroupMessage(
             clusterSecurityGroupName: clusterSecurityGroupName
@@ -1632,7 +1632,7 @@ public struct Redshift: AWSService {
     /// Deletes the specified manual snapshot. The snapshot must be in the available state, with no other users authorized to access the snapshot.  Unlike automated snapshots, manual snapshots are retained even after you delete your cluster. Amazon Redshift does not delete your manual snapshots. You must delete manual snapshot explicitly to avoid getting charged. If other accounts are authorized to access the snapshot, you must revoke all of the authorizations before you can delete the snapshot.
     @Sendable
     @inlinable
-    public func deleteClusterSnapshot(_ input: DeleteClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterSnapshotResult {
+    public func deleteClusterSnapshot(_ input: DeleteClusterSnapshotMessage, logger: Logger = .current) async throws -> DeleteClusterSnapshotResult {
         try await self.client.execute(
             operation: "DeleteClusterSnapshot", 
             path: "/", 
@@ -1652,7 +1652,7 @@ public struct Redshift: AWSService {
     public func deleteClusterSnapshot(
         snapshotClusterIdentifier: String? = nil,
         snapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterSnapshotResult {
         let input = DeleteClusterSnapshotMessage(
             snapshotClusterIdentifier: snapshotClusterIdentifier, 
@@ -1664,7 +1664,7 @@ public struct Redshift: AWSService {
     /// Deletes the specified cluster subnet group.
     @Sendable
     @inlinable
-    public func deleteClusterSubnetGroup(_ input: DeleteClusterSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteClusterSubnetGroup(_ input: DeleteClusterSubnetGroupMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteClusterSubnetGroup", 
             path: "/", 
@@ -1682,7 +1682,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteClusterSubnetGroup(
         clusterSubnetGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteClusterSubnetGroupMessage(
             clusterSubnetGroupName: clusterSubnetGroupName
@@ -1693,7 +1693,7 @@ public struct Redshift: AWSService {
     /// Contains information about deleting a custom domain association for a cluster.
     @Sendable
     @inlinable
-    public func deleteCustomDomainAssociation(_ input: DeleteCustomDomainAssociationMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCustomDomainAssociation(_ input: DeleteCustomDomainAssociationMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCustomDomainAssociation", 
             path: "/", 
@@ -1713,7 +1713,7 @@ public struct Redshift: AWSService {
     public func deleteCustomDomainAssociation(
         clusterIdentifier: String? = nil,
         customDomainName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCustomDomainAssociationMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -1725,7 +1725,7 @@ public struct Redshift: AWSService {
     /// Deletes a Redshift-managed VPC endpoint.
     @Sendable
     @inlinable
-    public func deleteEndpointAccess(_ input: DeleteEndpointAccessMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EndpointAccess {
+    public func deleteEndpointAccess(_ input: DeleteEndpointAccessMessage, logger: Logger = .current) async throws -> EndpointAccess {
         try await self.client.execute(
             operation: "DeleteEndpointAccess", 
             path: "/", 
@@ -1743,7 +1743,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteEndpointAccess(
         endpointName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EndpointAccess {
         let input = DeleteEndpointAccessMessage(
             endpointName: endpointName
@@ -1754,7 +1754,7 @@ public struct Redshift: AWSService {
     /// Deletes an Amazon Redshift event notification subscription.
     @Sendable
     @inlinable
-    public func deleteEventSubscription(_ input: DeleteEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEventSubscription(_ input: DeleteEventSubscriptionMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEventSubscription", 
             path: "/", 
@@ -1772,7 +1772,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteEventSubscription(
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEventSubscriptionMessage(
             subscriptionName: subscriptionName
@@ -1783,7 +1783,7 @@ public struct Redshift: AWSService {
     /// Deletes the specified HSM client certificate.
     @Sendable
     @inlinable
-    public func deleteHsmClientCertificate(_ input: DeleteHsmClientCertificateMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHsmClientCertificate(_ input: DeleteHsmClientCertificateMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHsmClientCertificate", 
             path: "/", 
@@ -1801,7 +1801,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteHsmClientCertificate(
         hsmClientCertificateIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHsmClientCertificateMessage(
             hsmClientCertificateIdentifier: hsmClientCertificateIdentifier
@@ -1812,7 +1812,7 @@ public struct Redshift: AWSService {
     /// Deletes the specified Amazon Redshift HSM configuration.
     @Sendable
     @inlinable
-    public func deleteHsmConfiguration(_ input: DeleteHsmConfigurationMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHsmConfiguration(_ input: DeleteHsmConfigurationMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHsmConfiguration", 
             path: "/", 
@@ -1830,7 +1830,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteHsmConfiguration(
         hsmConfigurationIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHsmConfigurationMessage(
             hsmConfigurationIdentifier: hsmConfigurationIdentifier
@@ -1841,7 +1841,7 @@ public struct Redshift: AWSService {
     /// Deletes a zero-ETL integration or S3 event integration with Amazon Redshift.
     @Sendable
     @inlinable
-    public func deleteIntegration(_ input: DeleteIntegrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> Integration {
+    public func deleteIntegration(_ input: DeleteIntegrationMessage, logger: Logger = .current) async throws -> Integration {
         try await self.client.execute(
             operation: "DeleteIntegration", 
             path: "/", 
@@ -1859,7 +1859,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteIntegration(
         integrationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Integration {
         let input = DeleteIntegrationMessage(
             integrationArn: integrationArn
@@ -1870,7 +1870,7 @@ public struct Redshift: AWSService {
     /// Deletes a partner integration from a cluster. Data can still flow to the cluster until the integration is deleted at the partner's website.
     @Sendable
     @inlinable
-    public func deletePartner(_ input: PartnerIntegrationInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> PartnerIntegrationOutputMessage {
+    public func deletePartner(_ input: PartnerIntegrationInputMessage, logger: Logger = .current) async throws -> PartnerIntegrationOutputMessage {
         try await self.client.execute(
             operation: "DeletePartner", 
             path: "/", 
@@ -1894,7 +1894,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         databaseName: String? = nil,
         partnerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PartnerIntegrationOutputMessage {
         let input = PartnerIntegrationInputMessage(
             accountId: accountId, 
@@ -1908,7 +1908,7 @@ public struct Redshift: AWSService {
     /// Deletes an Amazon Redshift Query Editor (QEV2) IAM Identity Center application.
     @Sendable
     @inlinable
-    public func deleteQev2IdcApplication(_ input: DeleteQev2IdcApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteQev2IdcApplication(_ input: DeleteQev2IdcApplicationMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteQev2IdcApplication", 
             path: "/", 
@@ -1926,7 +1926,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteQev2IdcApplication(
         qev2IdcApplicationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteQev2IdcApplicationMessage(
             qev2IdcApplicationArn: qev2IdcApplicationArn
@@ -1937,7 +1937,7 @@ public struct Redshift: AWSService {
     /// Deletes an Amazon Redshift IAM Identity Center application.
     @Sendable
     @inlinable
-    public func deleteRedshiftIdcApplication(_ input: DeleteRedshiftIdcApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRedshiftIdcApplication(_ input: DeleteRedshiftIdcApplicationMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRedshiftIdcApplication", 
             path: "/", 
@@ -1955,7 +1955,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteRedshiftIdcApplication(
         redshiftIdcApplicationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRedshiftIdcApplicationMessage(
             redshiftIdcApplicationArn: redshiftIdcApplicationArn
@@ -1966,7 +1966,7 @@ public struct Redshift: AWSService {
     /// Deletes the resource policy for a specified resource.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -1984,7 +1984,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourcePolicyMessage(
             resourceArn: resourceArn
@@ -1995,7 +1995,7 @@ public struct Redshift: AWSService {
     /// Deletes a scheduled action.
     @Sendable
     @inlinable
-    public func deleteScheduledAction(_ input: DeleteScheduledActionMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteScheduledAction(_ input: DeleteScheduledActionMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteScheduledAction", 
             path: "/", 
@@ -2013,7 +2013,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteScheduledAction(
         scheduledActionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteScheduledActionMessage(
             scheduledActionName: scheduledActionName
@@ -2024,7 +2024,7 @@ public struct Redshift: AWSService {
     /// Deletes the specified snapshot copy grant.
     @Sendable
     @inlinable
-    public func deleteSnapshotCopyGrant(_ input: DeleteSnapshotCopyGrantMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSnapshotCopyGrant(_ input: DeleteSnapshotCopyGrantMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSnapshotCopyGrant", 
             path: "/", 
@@ -2042,7 +2042,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteSnapshotCopyGrant(
         snapshotCopyGrantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSnapshotCopyGrantMessage(
             snapshotCopyGrantName: snapshotCopyGrantName
@@ -2053,7 +2053,7 @@ public struct Redshift: AWSService {
     /// Deletes a snapshot schedule.
     @Sendable
     @inlinable
-    public func deleteSnapshotSchedule(_ input: DeleteSnapshotScheduleMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSnapshotSchedule(_ input: DeleteSnapshotScheduleMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSnapshotSchedule", 
             path: "/", 
@@ -2071,7 +2071,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteSnapshotSchedule(
         scheduleIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSnapshotScheduleMessage(
             scheduleIdentifier: scheduleIdentifier
@@ -2082,7 +2082,7 @@ public struct Redshift: AWSService {
     /// Deletes tags from a resource. You must provide the ARN of the resource from which you want to delete the tag or tags.
     @Sendable
     @inlinable
-    public func deleteTags(_ input: DeleteTagsMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTags(_ input: DeleteTagsMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTags", 
             path: "/", 
@@ -2102,7 +2102,7 @@ public struct Redshift: AWSService {
     public func deleteTags(
         resourceName: String? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTagsMessage(
             resourceName: resourceName, 
@@ -2114,7 +2114,7 @@ public struct Redshift: AWSService {
     /// Deletes a usage limit from a cluster.
     @Sendable
     @inlinable
-    public func deleteUsageLimit(_ input: DeleteUsageLimitMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUsageLimit(_ input: DeleteUsageLimitMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUsageLimit", 
             path: "/", 
@@ -2132,7 +2132,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func deleteUsageLimit(
         usageLimitId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUsageLimitMessage(
             usageLimitId: usageLimitId
@@ -2143,7 +2143,7 @@ public struct Redshift: AWSService {
     /// Deregisters a cluster or serverless namespace from the Amazon Web Services Glue Data Catalog.
     @Sendable
     @inlinable
-    public func deregisterNamespace(_ input: DeregisterNamespaceInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterNamespaceOutputMessage {
+    public func deregisterNamespace(_ input: DeregisterNamespaceInputMessage, logger: Logger = .current) async throws -> DeregisterNamespaceOutputMessage {
         try await self.client.execute(
             operation: "DeregisterNamespace", 
             path: "/", 
@@ -2163,7 +2163,7 @@ public struct Redshift: AWSService {
     public func deregisterNamespace(
         consumerIdentifiers: [String]? = nil,
         namespaceIdentifier: NamespaceIdentifierUnion? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterNamespaceOutputMessage {
         let input = DeregisterNamespaceInputMessage(
             consumerIdentifiers: consumerIdentifiers, 
@@ -2175,7 +2175,7 @@ public struct Redshift: AWSService {
     /// Returns a list of attributes attached to an account
     @Sendable
     @inlinable
-    public func describeAccountAttributes(_ input: DescribeAccountAttributesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AccountAttributeList {
+    public func describeAccountAttributes(_ input: DescribeAccountAttributesMessage, logger: Logger = .current) async throws -> AccountAttributeList {
         try await self.client.execute(
             operation: "DescribeAccountAttributes", 
             path: "/", 
@@ -2193,7 +2193,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func describeAccountAttributes(
         attributeNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AccountAttributeList {
         let input = DescribeAccountAttributesMessage(
             attributeNames: attributeNames
@@ -2204,7 +2204,7 @@ public struct Redshift: AWSService {
     /// Describes an authentication profile.
     @Sendable
     @inlinable
-    public func describeAuthenticationProfiles(_ input: DescribeAuthenticationProfilesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAuthenticationProfilesResult {
+    public func describeAuthenticationProfiles(_ input: DescribeAuthenticationProfilesMessage, logger: Logger = .current) async throws -> DescribeAuthenticationProfilesResult {
         try await self.client.execute(
             operation: "DescribeAuthenticationProfiles", 
             path: "/", 
@@ -2222,7 +2222,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func describeAuthenticationProfiles(
         authenticationProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAuthenticationProfilesResult {
         let input = DescribeAuthenticationProfilesMessage(
             authenticationProfileName: authenticationProfileName
@@ -2233,7 +2233,7 @@ public struct Redshift: AWSService {
     /// Returns an array of ClusterDbRevision objects.
     @Sendable
     @inlinable
-    public func describeClusterDbRevisions(_ input: DescribeClusterDbRevisionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterDbRevisionsMessage {
+    public func describeClusterDbRevisions(_ input: DescribeClusterDbRevisionsMessage, logger: Logger = .current) async throws -> ClusterDbRevisionsMessage {
         try await self.client.execute(
             operation: "DescribeClusterDbRevisions", 
             path: "/", 
@@ -2255,7 +2255,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterDbRevisionsMessage {
         let input = DescribeClusterDbRevisionsMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -2271,7 +2271,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide. If you specify both tag keys and tag values in the same request, Amazon Redshift returns all parameter groups that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all parameter groups that have any combination of those values are returned. If both tag keys and values are omitted from the request, parameter groups are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeClusterParameterGroups(_ input: DescribeClusterParameterGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterParameterGroupsMessage {
+    public func describeClusterParameterGroups(_ input: DescribeClusterParameterGroupsMessage, logger: Logger = .current) async throws -> ClusterParameterGroupsMessage {
         try await self.client.execute(
             operation: "DescribeClusterParameterGroups", 
             path: "/", 
@@ -2300,7 +2300,7 @@ public struct Redshift: AWSService {
         parameterGroupName: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterParameterGroupsMessage {
         let input = DescribeClusterParameterGroupsMessage(
             marker: marker, 
@@ -2318,7 +2318,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func describeClusterParameters(_ input: DescribeClusterParametersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterParameterGroupDetails {
+    public func describeClusterParameters(_ input: DescribeClusterParametersMessage, logger: Logger = .current) async throws -> ClusterParameterGroupDetails {
         try await self.client.execute(
             operation: "DescribeClusterParameters", 
             path: "/", 
@@ -2345,7 +2345,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         parameterGroupName: String? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterParameterGroupDetails {
         let input = DescribeClusterParametersMessage(
             marker: marker, 
@@ -2362,7 +2362,7 @@ public struct Redshift: AWSService {
     /// Amazon Redshift Cluster Management Guide. If you specify both tag keys and tag values in the same request, Amazon Redshift returns all security groups that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all security groups that have any combination of those values are returned. If both tag keys and values are omitted from the request, security groups are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeClusterSecurityGroups(_ input: DescribeClusterSecurityGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterSecurityGroupMessage {
+    public func describeClusterSecurityGroups(_ input: DescribeClusterSecurityGroupsMessage, logger: Logger = .current) async throws -> ClusterSecurityGroupMessage {
         try await self.client.execute(
             operation: "DescribeClusterSecurityGroups", 
             path: "/", 
@@ -2391,7 +2391,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterSecurityGroupMessage {
         let input = DescribeClusterSecurityGroupsMessage(
             clusterSecurityGroupName: clusterSecurityGroupName, 
@@ -2406,7 +2406,7 @@ public struct Redshift: AWSService {
     /// Returns one or more snapshot objects, which contain metadata about your cluster snapshots. By default, this operation returns information about all snapshots of all clusters that are owned by your Amazon Web Services account. No information is returned for snapshots owned by inactive Amazon Web Services accounts. If you specify both tag keys and tag values in the same request, Amazon Redshift returns all snapshots that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all snapshots that have any combination of those values are returned. Only snapshots that you own are returned in the response; shared snapshots are not returned with the tag key and tag value request parameters. If both tag keys and values are omitted from the request, snapshots are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeClusterSnapshots(_ input: DescribeClusterSnapshotsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> SnapshotMessage {
+    public func describeClusterSnapshots(_ input: DescribeClusterSnapshotsMessage, logger: Logger = .current) async throws -> SnapshotMessage {
         try await self.client.execute(
             operation: "DescribeClusterSnapshots", 
             path: "/", 
@@ -2448,7 +2448,7 @@ public struct Redshift: AWSService {
         startTime: Date? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SnapshotMessage {
         let input = DescribeClusterSnapshotsMessage(
             clusterExists: clusterExists, 
@@ -2471,7 +2471,7 @@ public struct Redshift: AWSService {
     /// Returns one or more cluster subnet group objects, which contain metadata about your cluster subnet groups. By default, this operation returns information about all cluster subnet groups that are defined in your Amazon Web Services account. If you specify both tag keys and tag values in the same request, Amazon Redshift returns all subnet groups that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all subnet groups that have any combination of those values are returned. If both tag keys and values are omitted from the request, subnet groups are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeClusterSubnetGroups(_ input: DescribeClusterSubnetGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterSubnetGroupMessage {
+    public func describeClusterSubnetGroups(_ input: DescribeClusterSubnetGroupsMessage, logger: Logger = .current) async throws -> ClusterSubnetGroupMessage {
         try await self.client.execute(
             operation: "DescribeClusterSubnetGroups", 
             path: "/", 
@@ -2497,7 +2497,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterSubnetGroupMessage {
         let input = DescribeClusterSubnetGroupsMessage(
             clusterSubnetGroupName: clusterSubnetGroupName, 
@@ -2512,7 +2512,7 @@ public struct Redshift: AWSService {
     /// Returns a list of all the available maintenance tracks.
     @Sendable
     @inlinable
-    public func describeClusterTracks(_ input: DescribeClusterTracksMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TrackListMessage {
+    public func describeClusterTracks(_ input: DescribeClusterTracksMessage, logger: Logger = .current) async throws -> TrackListMessage {
         try await self.client.execute(
             operation: "DescribeClusterTracks", 
             path: "/", 
@@ -2534,7 +2534,7 @@ public struct Redshift: AWSService {
         maintenanceTrackName: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TrackListMessage {
         let input = DescribeClusterTracksMessage(
             maintenanceTrackName: maintenanceTrackName, 
@@ -2550,7 +2550,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func describeClusterVersions(_ input: DescribeClusterVersionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterVersionsMessage {
+    public func describeClusterVersions(_ input: DescribeClusterVersionsMessage, logger: Logger = .current) async throws -> ClusterVersionsMessage {
         try await self.client.execute(
             operation: "DescribeClusterVersions", 
             path: "/", 
@@ -2577,7 +2577,7 @@ public struct Redshift: AWSService {
         clusterVersion: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterVersionsMessage {
         let input = DescribeClusterVersionsMessage(
             clusterParameterGroupFamily: clusterParameterGroupFamily, 
@@ -2594,7 +2594,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide. If you specify both tag keys and tag values in the same request, Amazon Redshift returns all clusters that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all clusters that have any combination of those values are returned. If both tag keys and values are omitted from the request, clusters are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeClusters(_ input: DescribeClustersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClustersMessage {
+    public func describeClusters(_ input: DescribeClustersMessage, logger: Logger = .current) async throws -> ClustersMessage {
         try await self.client.execute(
             operation: "DescribeClusters", 
             path: "/", 
@@ -2623,7 +2623,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClustersMessage {
         let input = DescribeClustersMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -2638,7 +2638,7 @@ public struct Redshift: AWSService {
     /// Contains information about custom domain associations for a cluster.
     @Sendable
     @inlinable
-    public func describeCustomDomainAssociations(_ input: DescribeCustomDomainAssociationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CustomDomainAssociationsMessage {
+    public func describeCustomDomainAssociations(_ input: DescribeCustomDomainAssociationsMessage, logger: Logger = .current) async throws -> CustomDomainAssociationsMessage {
         try await self.client.execute(
             operation: "DescribeCustomDomainAssociations", 
             path: "/", 
@@ -2662,7 +2662,7 @@ public struct Redshift: AWSService {
         customDomainName: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CustomDomainAssociationsMessage {
         let input = DescribeCustomDomainAssociationsMessage(
             customDomainCertificateArn: customDomainCertificateArn, 
@@ -2676,7 +2676,7 @@ public struct Redshift: AWSService {
     /// Shows the status of any inbound or outbound datashares available in the specified account.
     @Sendable
     @inlinable
-    public func describeDataShares(_ input: DescribeDataSharesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSharesResult {
+    public func describeDataShares(_ input: DescribeDataSharesMessage, logger: Logger = .current) async throws -> DescribeDataSharesResult {
         try await self.client.execute(
             operation: "DescribeDataShares", 
             path: "/", 
@@ -2698,7 +2698,7 @@ public struct Redshift: AWSService {
         dataShareArn: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSharesResult {
         let input = DescribeDataSharesMessage(
             dataShareArn: dataShareArn, 
@@ -2711,7 +2711,7 @@ public struct Redshift: AWSService {
     /// Returns a list of datashares where the account identifier being called is a consumer account identifier.
     @Sendable
     @inlinable
-    public func describeDataSharesForConsumer(_ input: DescribeDataSharesForConsumerMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSharesForConsumerResult {
+    public func describeDataSharesForConsumer(_ input: DescribeDataSharesForConsumerMessage, logger: Logger = .current) async throws -> DescribeDataSharesForConsumerResult {
         try await self.client.execute(
             operation: "DescribeDataSharesForConsumer", 
             path: "/", 
@@ -2735,7 +2735,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         status: DataShareStatusForConsumer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSharesForConsumerResult {
         let input = DescribeDataSharesForConsumerMessage(
             consumerArn: consumerArn, 
@@ -2749,7 +2749,7 @@ public struct Redshift: AWSService {
     /// Returns a list of datashares when the account identifier being called is a producer account identifier.
     @Sendable
     @inlinable
-    public func describeDataSharesForProducer(_ input: DescribeDataSharesForProducerMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSharesForProducerResult {
+    public func describeDataSharesForProducer(_ input: DescribeDataSharesForProducerMessage, logger: Logger = .current) async throws -> DescribeDataSharesForProducerResult {
         try await self.client.execute(
             operation: "DescribeDataSharesForProducer", 
             path: "/", 
@@ -2773,7 +2773,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         producerArn: String? = nil,
         status: DataShareStatusForProducer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSharesForProducerResult {
         let input = DescribeDataSharesForProducerMessage(
             marker: marker, 
@@ -2790,7 +2790,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func describeDefaultClusterParameters(_ input: DescribeDefaultClusterParametersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDefaultClusterParametersResult {
+    public func describeDefaultClusterParameters(_ input: DescribeDefaultClusterParametersMessage, logger: Logger = .current) async throws -> DescribeDefaultClusterParametersResult {
         try await self.client.execute(
             operation: "DescribeDefaultClusterParameters", 
             path: "/", 
@@ -2815,7 +2815,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         parameterGroupFamily: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDefaultClusterParametersResult {
         let input = DescribeDefaultClusterParametersMessage(
             marker: marker, 
@@ -2828,7 +2828,7 @@ public struct Redshift: AWSService {
     /// Describes a Redshift-managed VPC endpoint.
     @Sendable
     @inlinable
-    public func describeEndpointAccess(_ input: DescribeEndpointAccessMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EndpointAccessList {
+    public func describeEndpointAccess(_ input: DescribeEndpointAccessMessage, logger: Logger = .current) async throws -> EndpointAccessList {
         try await self.client.execute(
             operation: "DescribeEndpointAccess", 
             path: "/", 
@@ -2856,7 +2856,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         resourceOwner: String? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EndpointAccessList {
         let input = DescribeEndpointAccessMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -2872,7 +2872,7 @@ public struct Redshift: AWSService {
     /// Describes an endpoint authorization.
     @Sendable
     @inlinable
-    public func describeEndpointAuthorization(_ input: DescribeEndpointAuthorizationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EndpointAuthorizationList {
+    public func describeEndpointAuthorization(_ input: DescribeEndpointAuthorizationMessage, logger: Logger = .current) async throws -> EndpointAuthorizationList {
         try await self.client.execute(
             operation: "DescribeEndpointAuthorization", 
             path: "/", 
@@ -2898,7 +2898,7 @@ public struct Redshift: AWSService {
         grantee: Bool? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EndpointAuthorizationList {
         let input = DescribeEndpointAuthorizationMessage(
             account: account, 
@@ -2913,7 +2913,7 @@ public struct Redshift: AWSService {
     /// Displays a list of event categories for all event source types, or for a specified source type. For a list of the event categories and source types, go to Amazon Redshift Event Notifications.
     @Sendable
     @inlinable
-    public func describeEventCategories(_ input: DescribeEventCategoriesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EventCategoriesMessage {
+    public func describeEventCategories(_ input: DescribeEventCategoriesMessage, logger: Logger = .current) async throws -> EventCategoriesMessage {
         try await self.client.execute(
             operation: "DescribeEventCategories", 
             path: "/", 
@@ -2931,7 +2931,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func describeEventCategories(
         sourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventCategoriesMessage {
         let input = DescribeEventCategoriesMessage(
             sourceType: sourceType
@@ -2942,7 +2942,7 @@ public struct Redshift: AWSService {
     /// Lists descriptions of all the Amazon Redshift event notification subscriptions for a customer account. If you specify a subscription name, lists the description for that subscription. If you specify both tag keys and tag values in the same request, Amazon Redshift returns all event notification subscriptions that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all subscriptions that have any combination of those values are returned. If both tag keys and values are omitted from the request, subscriptions are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeEventSubscriptions(_ input: DescribeEventSubscriptionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EventSubscriptionsMessage {
+    public func describeEventSubscriptions(_ input: DescribeEventSubscriptionsMessage, logger: Logger = .current) async throws -> EventSubscriptionsMessage {
         try await self.client.execute(
             operation: "DescribeEventSubscriptions", 
             path: "/", 
@@ -2968,7 +2968,7 @@ public struct Redshift: AWSService {
         subscriptionName: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventSubscriptionsMessage {
         let input = DescribeEventSubscriptionsMessage(
             marker: marker, 
@@ -2983,7 +2983,7 @@ public struct Redshift: AWSService {
     /// Returns events related to clusters, security groups, snapshots, and parameter groups for the past 14 days. Events specific to a particular cluster, security group, snapshot or parameter group can be obtained by providing the name as a parameter. By default, the past hour of events are returned.
     @Sendable
     @inlinable
-    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EventsMessage {
+    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = .current) async throws -> EventsMessage {
         try await self.client.execute(
             operation: "DescribeEvents", 
             path: "/", 
@@ -3013,7 +3013,7 @@ public struct Redshift: AWSService {
         sourceIdentifier: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventsMessage {
         let input = DescribeEventsMessage(
             duration: duration, 
@@ -3030,7 +3030,7 @@ public struct Redshift: AWSService {
     /// Returns information about the specified HSM client certificate. If no certificate ID is specified, returns information about all the HSM certificates owned by your Amazon Web Services account. If you specify both tag keys and tag values in the same request, Amazon Redshift returns all HSM client certificates that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all HSM client certificates that have any combination of those values are returned. If both tag keys and values are omitted from the request, HSM client certificates are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeHsmClientCertificates(_ input: DescribeHsmClientCertificatesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> HsmClientCertificateMessage {
+    public func describeHsmClientCertificates(_ input: DescribeHsmClientCertificatesMessage, logger: Logger = .current) async throws -> HsmClientCertificateMessage {
         try await self.client.execute(
             operation: "DescribeHsmClientCertificates", 
             path: "/", 
@@ -3056,7 +3056,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> HsmClientCertificateMessage {
         let input = DescribeHsmClientCertificatesMessage(
             hsmClientCertificateIdentifier: hsmClientCertificateIdentifier, 
@@ -3071,7 +3071,7 @@ public struct Redshift: AWSService {
     /// Returns information about the specified Amazon Redshift HSM configuration. If no configuration ID is specified, returns information about all the HSM configurations owned by your Amazon Web Services account. If you specify both tag keys and tag values in the same request, Amazon Redshift returns all HSM connections that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all HSM connections that have any combination of those values are returned. If both tag keys and values are omitted from the request, HSM connections are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeHsmConfigurations(_ input: DescribeHsmConfigurationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> HsmConfigurationMessage {
+    public func describeHsmConfigurations(_ input: DescribeHsmConfigurationsMessage, logger: Logger = .current) async throws -> HsmConfigurationMessage {
         try await self.client.execute(
             operation: "DescribeHsmConfigurations", 
             path: "/", 
@@ -3097,7 +3097,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> HsmConfigurationMessage {
         let input = DescribeHsmConfigurationsMessage(
             hsmConfigurationIdentifier: hsmConfigurationIdentifier, 
@@ -3112,7 +3112,7 @@ public struct Redshift: AWSService {
     /// Returns a list of inbound integrations.
     @Sendable
     @inlinable
-    public func describeInboundIntegrations(_ input: DescribeInboundIntegrationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> InboundIntegrationsMessage {
+    public func describeInboundIntegrations(_ input: DescribeInboundIntegrationsMessage, logger: Logger = .current) async throws -> InboundIntegrationsMessage {
         try await self.client.execute(
             operation: "DescribeInboundIntegrations", 
             path: "/", 
@@ -3136,7 +3136,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InboundIntegrationsMessage {
         let input = DescribeInboundIntegrationsMessage(
             integrationArn: integrationArn, 
@@ -3150,7 +3150,7 @@ public struct Redshift: AWSService {
     /// Describes one or more zero-ETL or S3 event integrations with Amazon Redshift.
     @Sendable
     @inlinable
-    public func describeIntegrations(_ input: DescribeIntegrationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> IntegrationsMessage {
+    public func describeIntegrations(_ input: DescribeIntegrationsMessage, logger: Logger = .current) async throws -> IntegrationsMessage {
         try await self.client.execute(
             operation: "DescribeIntegrations", 
             path: "/", 
@@ -3174,7 +3174,7 @@ public struct Redshift: AWSService {
         integrationArn: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IntegrationsMessage {
         let input = DescribeIntegrationsMessage(
             filters: filters, 
@@ -3188,7 +3188,7 @@ public struct Redshift: AWSService {
     /// Describes whether information, such as queries and connection attempts, is being logged for the specified Amazon Redshift cluster.
     @Sendable
     @inlinable
-    public func describeLoggingStatus(_ input: DescribeLoggingStatusMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> LoggingStatus {
+    public func describeLoggingStatus(_ input: DescribeLoggingStatusMessage, logger: Logger = .current) async throws -> LoggingStatus {
         try await self.client.execute(
             operation: "DescribeLoggingStatus", 
             path: "/", 
@@ -3206,7 +3206,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func describeLoggingStatus(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LoggingStatus {
         let input = DescribeLoggingStatusMessage(
             clusterIdentifier: clusterIdentifier
@@ -3217,7 +3217,7 @@ public struct Redshift: AWSService {
     /// Returns properties of possible node configurations such as node type, number of nodes, and  disk usage for the specified action type.
     @Sendable
     @inlinable
-    public func describeNodeConfigurationOptions(_ input: DescribeNodeConfigurationOptionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> NodeConfigurationOptionsMessage {
+    public func describeNodeConfigurationOptions(_ input: DescribeNodeConfigurationOptionsMessage, logger: Logger = .current) async throws -> NodeConfigurationOptionsMessage {
         try await self.client.execute(
             operation: "DescribeNodeConfigurationOptions", 
             path: "/", 
@@ -3249,7 +3249,7 @@ public struct Redshift: AWSService {
         ownerAccount: String? = nil,
         snapshotArn: String? = nil,
         snapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NodeConfigurationOptionsMessage {
         let input = DescribeNodeConfigurationOptionsMessage(
             actionType: actionType, 
@@ -3270,7 +3270,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func describeOrderableClusterOptions(_ input: DescribeOrderableClusterOptionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> OrderableClusterOptionsMessage {
+    public func describeOrderableClusterOptions(_ input: DescribeOrderableClusterOptionsMessage, logger: Logger = .current) async throws -> OrderableClusterOptionsMessage {
         try await self.client.execute(
             operation: "DescribeOrderableClusterOptions", 
             path: "/", 
@@ -3297,7 +3297,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         nodeType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> OrderableClusterOptionsMessage {
         let input = DescribeOrderableClusterOptionsMessage(
             clusterVersion: clusterVersion, 
@@ -3311,7 +3311,7 @@ public struct Redshift: AWSService {
     /// Returns information about the partner integrations defined for a cluster.
     @Sendable
     @inlinable
-    public func describePartners(_ input: DescribePartnersInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePartnersOutputMessage {
+    public func describePartners(_ input: DescribePartnersInputMessage, logger: Logger = .current) async throws -> DescribePartnersOutputMessage {
         try await self.client.execute(
             operation: "DescribePartners", 
             path: "/", 
@@ -3335,7 +3335,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         databaseName: String? = nil,
         partnerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePartnersOutputMessage {
         let input = DescribePartnersInputMessage(
             accountId: accountId, 
@@ -3349,7 +3349,7 @@ public struct Redshift: AWSService {
     /// Lists the Amazon Redshift Query Editor (QEV2) IAM Identity Center applications. To retrieve additional results, use the MaxRecords and Marker parameters.
     @Sendable
     @inlinable
-    public func describeQev2IdcApplications(_ input: DescribeQev2IdcApplicationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQev2IdcApplicationsResult {
+    public func describeQev2IdcApplications(_ input: DescribeQev2IdcApplicationsMessage, logger: Logger = .current) async throws -> DescribeQev2IdcApplicationsResult {
         try await self.client.execute(
             operation: "DescribeQev2IdcApplications", 
             path: "/", 
@@ -3371,7 +3371,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         qev2IdcApplicationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQev2IdcApplicationsResult {
         let input = DescribeQev2IdcApplicationsMessage(
             marker: marker, 
@@ -3384,7 +3384,7 @@ public struct Redshift: AWSService {
     /// Lists the Amazon Redshift IAM Identity Center applications.
     @Sendable
     @inlinable
-    public func describeRedshiftIdcApplications(_ input: DescribeRedshiftIdcApplicationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRedshiftIdcApplicationsResult {
+    public func describeRedshiftIdcApplications(_ input: DescribeRedshiftIdcApplicationsMessage, logger: Logger = .current) async throws -> DescribeRedshiftIdcApplicationsResult {
         try await self.client.execute(
             operation: "DescribeRedshiftIdcApplications", 
             path: "/", 
@@ -3406,7 +3406,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         redshiftIdcApplicationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRedshiftIdcApplicationsResult {
         let input = DescribeRedshiftIdcApplicationsMessage(
             marker: marker, 
@@ -3419,7 +3419,7 @@ public struct Redshift: AWSService {
     /// Returns exchange status details and associated metadata for a reserved-node exchange. Statuses include such values as in progress and requested.
     @Sendable
     @inlinable
-    public func describeReservedNodeExchangeStatus(_ input: DescribeReservedNodeExchangeStatusInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservedNodeExchangeStatusOutputMessage {
+    public func describeReservedNodeExchangeStatus(_ input: DescribeReservedNodeExchangeStatusInputMessage, logger: Logger = .current) async throws -> DescribeReservedNodeExchangeStatusOutputMessage {
         try await self.client.execute(
             operation: "DescribeReservedNodeExchangeStatus", 
             path: "/", 
@@ -3443,7 +3443,7 @@ public struct Redshift: AWSService {
         maxRecords: Int? = nil,
         reservedNodeExchangeRequestId: String? = nil,
         reservedNodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservedNodeExchangeStatusOutputMessage {
         let input = DescribeReservedNodeExchangeStatusInputMessage(
             marker: marker, 
@@ -3460,7 +3460,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func describeReservedNodeOfferings(_ input: DescribeReservedNodeOfferingsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ReservedNodeOfferingsMessage {
+    public func describeReservedNodeOfferings(_ input: DescribeReservedNodeOfferingsMessage, logger: Logger = .current) async throws -> ReservedNodeOfferingsMessage {
         try await self.client.execute(
             operation: "DescribeReservedNodeOfferings", 
             path: "/", 
@@ -3485,7 +3485,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         reservedNodeOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReservedNodeOfferingsMessage {
         let input = DescribeReservedNodeOfferingsMessage(
             marker: marker, 
@@ -3498,7 +3498,7 @@ public struct Redshift: AWSService {
     /// Returns the descriptions of the reserved nodes.
     @Sendable
     @inlinable
-    public func describeReservedNodes(_ input: DescribeReservedNodesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ReservedNodesMessage {
+    public func describeReservedNodes(_ input: DescribeReservedNodesMessage, logger: Logger = .current) async throws -> ReservedNodesMessage {
         try await self.client.execute(
             operation: "DescribeReservedNodes", 
             path: "/", 
@@ -3520,7 +3520,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         reservedNodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReservedNodesMessage {
         let input = DescribeReservedNodesMessage(
             marker: marker, 
@@ -3533,7 +3533,7 @@ public struct Redshift: AWSService {
     /// Returns information about the last resize operation for the specified cluster. If no resize operation has ever been initiated for the specified cluster, a HTTP 404 error is returned. If a resize operation was initiated and completed, the status of the resize remains as SUCCEEDED until the next resize.  A resize operation can be requested using ModifyCluster and specifying a different number or type of nodes for the cluster.
     @Sendable
     @inlinable
-    public func describeResize(_ input: DescribeResizeMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ResizeProgressMessage {
+    public func describeResize(_ input: DescribeResizeMessage, logger: Logger = .current) async throws -> ResizeProgressMessage {
         try await self.client.execute(
             operation: "DescribeResize", 
             path: "/", 
@@ -3551,7 +3551,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func describeResize(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResizeProgressMessage {
         let input = DescribeResizeMessage(
             clusterIdentifier: clusterIdentifier
@@ -3562,7 +3562,7 @@ public struct Redshift: AWSService {
     /// Describes properties of scheduled actions.
     @Sendable
     @inlinable
-    public func describeScheduledActions(_ input: DescribeScheduledActionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ScheduledActionsMessage {
+    public func describeScheduledActions(_ input: DescribeScheduledActionsMessage, logger: Logger = .current) async throws -> ScheduledActionsMessage {
         try await self.client.execute(
             operation: "DescribeScheduledActions", 
             path: "/", 
@@ -3594,7 +3594,7 @@ public struct Redshift: AWSService {
         scheduledActionName: String? = nil,
         startTime: Date? = nil,
         targetActionType: ScheduledActionTypeValues? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ScheduledActionsMessage {
         let input = DescribeScheduledActionsMessage(
             active: active, 
@@ -3615,7 +3615,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func describeSnapshotCopyGrants(_ input: DescribeSnapshotCopyGrantsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> SnapshotCopyGrantMessage {
+    public func describeSnapshotCopyGrants(_ input: DescribeSnapshotCopyGrantsMessage, logger: Logger = .current) async throws -> SnapshotCopyGrantMessage {
         try await self.client.execute(
             operation: "DescribeSnapshotCopyGrants", 
             path: "/", 
@@ -3644,7 +3644,7 @@ public struct Redshift: AWSService {
         snapshotCopyGrantName: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SnapshotCopyGrantMessage {
         let input = DescribeSnapshotCopyGrantsMessage(
             marker: marker, 
@@ -3659,7 +3659,7 @@ public struct Redshift: AWSService {
     /// Returns a list of snapshot schedules.
     @Sendable
     @inlinable
-    public func describeSnapshotSchedules(_ input: DescribeSnapshotSchedulesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapshotSchedulesOutputMessage {
+    public func describeSnapshotSchedules(_ input: DescribeSnapshotSchedulesMessage, logger: Logger = .current) async throws -> DescribeSnapshotSchedulesOutputMessage {
         try await self.client.execute(
             operation: "DescribeSnapshotSchedules", 
             path: "/", 
@@ -3687,7 +3687,7 @@ public struct Redshift: AWSService {
         scheduleIdentifier: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSnapshotSchedulesOutputMessage {
         let input = DescribeSnapshotSchedulesMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -3703,7 +3703,7 @@ public struct Redshift: AWSService {
     /// Returns account level backups storage size and provisional storage.
     @Sendable
     @inlinable
-    public func describeStorage(logger: Logger = AWSClient.loggingDisabled) async throws -> CustomerStorageMessage {
+    public func describeStorage(logger: Logger = .current) async throws -> CustomerStorageMessage {
         try await self.client.execute(
             operation: "DescribeStorage", 
             path: "/", 
@@ -3716,7 +3716,7 @@ public struct Redshift: AWSService {
     /// Lists the status of one or more table restore requests made using the RestoreTableFromClusterSnapshot API action. If you don't specify a value for the TableRestoreRequestId parameter, then DescribeTableRestoreStatus returns the status of all table restore requests ordered by the date and time of the request in ascending order. Otherwise DescribeTableRestoreStatus returns the status of the table specified by TableRestoreRequestId.
     @Sendable
     @inlinable
-    public func describeTableRestoreStatus(_ input: DescribeTableRestoreStatusMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TableRestoreStatusMessage {
+    public func describeTableRestoreStatus(_ input: DescribeTableRestoreStatusMessage, logger: Logger = .current) async throws -> TableRestoreStatusMessage {
         try await self.client.execute(
             operation: "DescribeTableRestoreStatus", 
             path: "/", 
@@ -3740,7 +3740,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         tableRestoreRequestId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TableRestoreStatusMessage {
         let input = DescribeTableRestoreStatusMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -3754,7 +3754,7 @@ public struct Redshift: AWSService {
     /// Returns a list of tags. You can return tags from a specific resource by specifying an ARN, or you can return all tags for a given type of resource, such as clusters, snapshots, and so on. The following are limitations for DescribeTags:    You cannot specify an ARN and a resource-type value together in the same request.   You cannot use the MaxRecords and Marker parameters together with the ARN parameter.   The MaxRecords parameter can be a range from 10 to 50 results to return in a request.   If you specify both tag keys and tag values in the same request, Amazon Redshift returns all resources that match any combination of the specified keys and values. For example, if you have owner and environment for tag keys, and admin and test for tag values, all resources that have any combination of those values are returned. If both tag keys and values are omitted from the request, resources are returned regardless of whether they have tag keys or values associated with them.
     @Sendable
     @inlinable
-    public func describeTags(_ input: DescribeTagsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TaggedResourceListMessage {
+    public func describeTags(_ input: DescribeTagsMessage, logger: Logger = .current) async throws -> TaggedResourceListMessage {
         try await self.client.execute(
             operation: "DescribeTags", 
             path: "/", 
@@ -3782,7 +3782,7 @@ public struct Redshift: AWSService {
         resourceType: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TaggedResourceListMessage {
         let input = DescribeTagsMessage(
             marker: marker, 
@@ -3798,7 +3798,7 @@ public struct Redshift: AWSService {
     /// Shows usage limits on a cluster. Results are filtered based on the combination of input usage limit identifier, cluster identifier, and feature type parameters:   If usage limit identifier, cluster identifier, and feature type are not provided,  then all usage limit objects for the current account in the current region are returned.   If usage limit identifier is provided,  then the corresponding usage limit object is returned.   If cluster identifier is provided,  then all usage limit objects for the specified cluster are returned.   If cluster identifier and feature type are provided,  then all usage limit objects for the combination of cluster and feature are returned.
     @Sendable
     @inlinable
-    public func describeUsageLimits(_ input: DescribeUsageLimitsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UsageLimitList {
+    public func describeUsageLimits(_ input: DescribeUsageLimitsMessage, logger: Logger = .current) async throws -> UsageLimitList {
         try await self.client.execute(
             operation: "DescribeUsageLimits", 
             path: "/", 
@@ -3828,7 +3828,7 @@ public struct Redshift: AWSService {
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
         usageLimitId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsageLimitList {
         let input = DescribeUsageLimitsMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -3845,7 +3845,7 @@ public struct Redshift: AWSService {
     /// Stops logging information, such as queries and connection attempts, for the specified Amazon Redshift cluster.
     @Sendable
     @inlinable
-    public func disableLogging(_ input: DisableLoggingMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> LoggingStatus {
+    public func disableLogging(_ input: DisableLoggingMessage, logger: Logger = .current) async throws -> LoggingStatus {
         try await self.client.execute(
             operation: "DisableLogging", 
             path: "/", 
@@ -3867,7 +3867,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         logDestinationType: LogDestinationType? = nil,
         logExports: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LoggingStatus {
         let input = DisableLoggingMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -3880,7 +3880,7 @@ public struct Redshift: AWSService {
     /// Disables the automatic copying of snapshots from one region to another region for a specified cluster. If your cluster and its snapshots are encrypted using an encrypted symmetric key from Key Management Service, use DeleteSnapshotCopyGrant to delete the grant that grants Amazon Redshift permission to the key in the destination region.
     @Sendable
     @inlinable
-    public func disableSnapshotCopy(_ input: DisableSnapshotCopyMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableSnapshotCopyResult {
+    public func disableSnapshotCopy(_ input: DisableSnapshotCopyMessage, logger: Logger = .current) async throws -> DisableSnapshotCopyResult {
         try await self.client.execute(
             operation: "DisableSnapshotCopy", 
             path: "/", 
@@ -3898,7 +3898,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func disableSnapshotCopy(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableSnapshotCopyResult {
         let input = DisableSnapshotCopyMessage(
             clusterIdentifier: clusterIdentifier
@@ -3909,7 +3909,7 @@ public struct Redshift: AWSService {
     /// From a datashare consumer account, remove association for the specified datashare.
     @Sendable
     @inlinable
-    public func disassociateDataShareConsumer(_ input: DisassociateDataShareConsumerMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DataShare {
+    public func disassociateDataShareConsumer(_ input: DisassociateDataShareConsumerMessage, logger: Logger = .current) async throws -> DataShare {
         try await self.client.execute(
             operation: "DisassociateDataShareConsumer", 
             path: "/", 
@@ -3933,7 +3933,7 @@ public struct Redshift: AWSService {
         consumerRegion: String? = nil,
         dataShareArn: String? = nil,
         disassociateEntireAccount: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DataShare {
         let input = DisassociateDataShareConsumerMessage(
             consumerArn: consumerArn, 
@@ -3947,7 +3947,7 @@ public struct Redshift: AWSService {
     /// Starts logging information, such as queries and connection attempts, for the specified Amazon Redshift cluster.
     @Sendable
     @inlinable
-    public func enableLogging(_ input: EnableLoggingMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> LoggingStatus {
+    public func enableLogging(_ input: EnableLoggingMessage, logger: Logger = .current) async throws -> LoggingStatus {
         try await self.client.execute(
             operation: "EnableLogging", 
             path: "/", 
@@ -3977,7 +3977,7 @@ public struct Redshift: AWSService {
         s3KeyPrefix: String? = nil,
         s3TableGranularity: String? = nil,
         s3TableKmsKeyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LoggingStatus {
         let input = EnableLoggingMessage(
             bucketName: bucketName, 
@@ -3994,7 +3994,7 @@ public struct Redshift: AWSService {
     /// Enables the automatic copy of snapshots from one region to another region for a specified cluster.
     @Sendable
     @inlinable
-    public func enableSnapshotCopy(_ input: EnableSnapshotCopyMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableSnapshotCopyResult {
+    public func enableSnapshotCopy(_ input: EnableSnapshotCopyMessage, logger: Logger = .current) async throws -> EnableSnapshotCopyResult {
         try await self.client.execute(
             operation: "EnableSnapshotCopy", 
             path: "/", 
@@ -4020,7 +4020,7 @@ public struct Redshift: AWSService {
         manualSnapshotRetentionPeriod: Int? = nil,
         retentionPeriod: Int? = nil,
         snapshotCopyGrantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableSnapshotCopyResult {
         let input = EnableSnapshotCopyMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -4035,7 +4035,7 @@ public struct Redshift: AWSService {
     /// Fails over the primary compute unit of the specified Multi-AZ cluster to another Availability Zone.
     @Sendable
     @inlinable
-    public func failoverPrimaryCompute(_ input: FailoverPrimaryComputeInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> FailoverPrimaryComputeResult {
+    public func failoverPrimaryCompute(_ input: FailoverPrimaryComputeInputMessage, logger: Logger = .current) async throws -> FailoverPrimaryComputeResult {
         try await self.client.execute(
             operation: "FailoverPrimaryCompute", 
             path: "/", 
@@ -4053,7 +4053,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func failoverPrimaryCompute(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FailoverPrimaryComputeResult {
         let input = FailoverPrimaryComputeInputMessage(
             clusterIdentifier: clusterIdentifier
@@ -4064,7 +4064,7 @@ public struct Redshift: AWSService {
     /// Returns a database user name and temporary password with temporary authorization to log on to an Amazon Redshift database. The action returns the database user name prefixed with IAM: if AutoCreate is False or IAMA: if AutoCreate is True. You can optionally specify one or more database user groups that the user will join at log on. By default, the temporary credentials expire in 900 seconds. You can optionally specify a duration between 900 seconds (15 minutes) and 3600 seconds (60 minutes). For more information, see Using IAM Authentication to Generate Database User Credentials in the Amazon Redshift Cluster Management Guide. The Identity and Access Management (IAM) user or role that runs GetClusterCredentials must have an IAM policy attached that allows access to all necessary actions and resources. For more information about permissions, see Resource Policies for GetClusterCredentials in the Amazon Redshift Cluster Management Guide. If the DbGroups parameter is specified, the IAM policy must allow the redshift:JoinGroup action with access to the listed dbgroups.  In addition, if the AutoCreate parameter is set to True, then the policy must include the redshift:CreateClusterUser permission. If the DbName parameter is specified, the IAM policy must allow access to the resource dbname for the specified database name.
     @Sendable
     @inlinable
-    public func getClusterCredentials(_ input: GetClusterCredentialsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterCredentials {
+    public func getClusterCredentials(_ input: GetClusterCredentialsMessage, logger: Logger = .current) async throws -> ClusterCredentials {
         try await self.client.execute(
             operation: "GetClusterCredentials", 
             path: "/", 
@@ -4094,7 +4094,7 @@ public struct Redshift: AWSService {
         dbName: String? = nil,
         dbUser: String? = nil,
         durationSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterCredentials {
         let input = GetClusterCredentialsMessage(
             autoCreate: autoCreate, 
@@ -4111,7 +4111,7 @@ public struct Redshift: AWSService {
     /// Returns a database user name and temporary password with temporary authorization to log in to an Amazon Redshift database. The database user is mapped 1:1 to the source Identity and Access Management (IAM) identity. For more information about IAM identities, see IAM Identities (users, user groups, and roles) in the Amazon Web Services Identity and Access Management User Guide. The Identity and Access Management (IAM) identity that runs this operation must have an IAM policy attached that allows access to all necessary actions and resources.  For more information about permissions, see Using identity-based policies (IAM policies) in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func getClusterCredentialsWithIAM(_ input: GetClusterCredentialsWithIAMMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterExtendedCredentials {
+    public func getClusterCredentialsWithIAM(_ input: GetClusterCredentialsWithIAMMessage, logger: Logger = .current) async throws -> ClusterExtendedCredentials {
         try await self.client.execute(
             operation: "GetClusterCredentialsWithIAM", 
             path: "/", 
@@ -4135,7 +4135,7 @@ public struct Redshift: AWSService {
         customDomainName: String? = nil,
         dbName: String? = nil,
         durationSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterExtendedCredentials {
         let input = GetClusterCredentialsWithIAMMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -4149,7 +4149,7 @@ public struct Redshift: AWSService {
     /// Generates an encrypted authentication token that propagates the caller's  Amazon Web Services IAM Identity Center identity to Amazon Redshift clusters. This API extracts the  Amazon Web Services IAM Identity Center identity from enhanced credentials and creates a secure token  that Amazon Redshift drivers can use for authentication. The token is encrypted using Key Management Service (KMS) and can only be  decrypted by the specified Amazon Redshift clusters. The token contains the caller's  Amazon Web Services IAM Identity Center identity information and is valid for a limited time period. This API is exclusively for use with Amazon Web Services IAM Identity Center enhanced credentials. If the  caller is not using enhanced credentials with embedded Amazon Web Services IAM Identity Center identity, the API will  return an error.
     @Sendable
     @inlinable
-    public func getIdentityCenterAuthToken(_ input: GetIdentityCenterAuthTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityCenterAuthTokenResponse {
+    public func getIdentityCenterAuthToken(_ input: GetIdentityCenterAuthTokenRequest, logger: Logger = .current) async throws -> GetIdentityCenterAuthTokenResponse {
         try await self.client.execute(
             operation: "GetIdentityCenterAuthToken", 
             path: "/", 
@@ -4167,7 +4167,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func getIdentityCenterAuthToken(
         clusterIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityCenterAuthTokenResponse {
         let input = GetIdentityCenterAuthTokenRequest(
             clusterIds: clusterIds
@@ -4178,7 +4178,7 @@ public struct Redshift: AWSService {
     /// Gets the configuration options for the reserved-node exchange. These options include information about the source reserved node and target reserved node offering. Details include the node type, the price, the node count, and the offering type.
     @Sendable
     @inlinable
-    public func getReservedNodeExchangeConfigurationOptions(_ input: GetReservedNodeExchangeConfigurationOptionsInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReservedNodeExchangeConfigurationOptionsOutputMessage {
+    public func getReservedNodeExchangeConfigurationOptions(_ input: GetReservedNodeExchangeConfigurationOptionsInputMessage, logger: Logger = .current) async throws -> GetReservedNodeExchangeConfigurationOptionsOutputMessage {
         try await self.client.execute(
             operation: "GetReservedNodeExchangeConfigurationOptions", 
             path: "/", 
@@ -4204,7 +4204,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         snapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReservedNodeExchangeConfigurationOptionsOutputMessage {
         let input = GetReservedNodeExchangeConfigurationOptionsInputMessage(
             actionType: actionType, 
@@ -4219,7 +4219,7 @@ public struct Redshift: AWSService {
     /// Returns an array of DC2 ReservedNodeOfferings that matches the payment type, term, and usage price of the given DC1 reserved node.
     @Sendable
     @inlinable
-    public func getReservedNodeExchangeOfferings(_ input: GetReservedNodeExchangeOfferingsInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReservedNodeExchangeOfferingsOutputMessage {
+    public func getReservedNodeExchangeOfferings(_ input: GetReservedNodeExchangeOfferingsInputMessage, logger: Logger = .current) async throws -> GetReservedNodeExchangeOfferingsOutputMessage {
         try await self.client.execute(
             operation: "GetReservedNodeExchangeOfferings", 
             path: "/", 
@@ -4241,7 +4241,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         reservedNodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReservedNodeExchangeOfferingsOutputMessage {
         let input = GetReservedNodeExchangeOfferingsInputMessage(
             marker: marker, 
@@ -4254,7 +4254,7 @@ public struct Redshift: AWSService {
     /// Get the resource policy for a specified resource.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResult {
+    public func getResourcePolicy(_ input: GetResourcePolicyMessage, logger: Logger = .current) async throws -> GetResourcePolicyResult {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -4272,7 +4272,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResult {
         let input = GetResourcePolicyMessage(
             resourceArn: resourceArn
@@ -4283,7 +4283,7 @@ public struct Redshift: AWSService {
     /// List the Amazon Redshift Advisor recommendations for one or multiple Amazon Redshift clusters in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listRecommendations(_ input: ListRecommendationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationsResult {
+    public func listRecommendations(_ input: ListRecommendationsMessage, logger: Logger = .current) async throws -> ListRecommendationsResult {
         try await self.client.execute(
             operation: "ListRecommendations", 
             path: "/", 
@@ -4307,7 +4307,7 @@ public struct Redshift: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         namespaceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationsResult {
         let input = ListRecommendationsMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -4321,7 +4321,7 @@ public struct Redshift: AWSService {
     /// This operation is retired. Calling this operation does not change AQUA configuration. Amazon Redshift automatically determines whether to use AQUA (Advanced Query Accelerator).
     @Sendable
     @inlinable
-    public func modifyAquaConfiguration(_ input: ModifyAquaInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyAquaOutputMessage {
+    public func modifyAquaConfiguration(_ input: ModifyAquaInputMessage, logger: Logger = .current) async throws -> ModifyAquaOutputMessage {
         try await self.client.execute(
             operation: "ModifyAquaConfiguration", 
             path: "/", 
@@ -4341,7 +4341,7 @@ public struct Redshift: AWSService {
     public func modifyAquaConfiguration(
         aquaConfigurationStatus: AquaConfigurationStatus? = nil,
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyAquaOutputMessage {
         let input = ModifyAquaInputMessage(
             aquaConfigurationStatus: aquaConfigurationStatus, 
@@ -4353,7 +4353,7 @@ public struct Redshift: AWSService {
     /// Modifies an authentication profile.
     @Sendable
     @inlinable
-    public func modifyAuthenticationProfile(_ input: ModifyAuthenticationProfileMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyAuthenticationProfileResult {
+    public func modifyAuthenticationProfile(_ input: ModifyAuthenticationProfileMessage, logger: Logger = .current) async throws -> ModifyAuthenticationProfileResult {
         try await self.client.execute(
             operation: "ModifyAuthenticationProfile", 
             path: "/", 
@@ -4373,7 +4373,7 @@ public struct Redshift: AWSService {
     public func modifyAuthenticationProfile(
         authenticationProfileContent: String? = nil,
         authenticationProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyAuthenticationProfileResult {
         let input = ModifyAuthenticationProfileMessage(
             authenticationProfileContent: authenticationProfileContent, 
@@ -4388,7 +4388,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide. VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a subnet group for a provisioned cluster is in an account with VPC BPA turned on, the following capabilities are blocked:   Creating a public cluster   Restoring a public cluster   Modifying a private cluster to be public   Adding a subnet with VPC BPA turned on to the subnet group when there's at least one public cluster within the group   For more information about VPC BPA, see Block public access to VPCs and subnets in the Amazon VPC User Guide.
     @Sendable
     @inlinable
-    public func modifyCluster(_ input: ModifyClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClusterResult {
+    public func modifyCluster(_ input: ModifyClusterMessage, logger: Logger = .current) async throws -> ModifyClusterResult {
         try await self.client.execute(
             operation: "ModifyCluster", 
             path: "/", 
@@ -4467,7 +4467,7 @@ public struct Redshift: AWSService {
         preferredMaintenanceWindow: String? = nil,
         publiclyAccessible: Bool? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClusterResult {
         let input = ModifyClusterMessage(
             allowVersionUpgrade: allowVersionUpgrade, 
@@ -4507,7 +4507,7 @@ public struct Redshift: AWSService {
     /// Modifies the database revision of a cluster. The database revision is a unique revision of the database running in a cluster.
     @Sendable
     @inlinable
-    public func modifyClusterDbRevision(_ input: ModifyClusterDbRevisionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClusterDbRevisionResult {
+    public func modifyClusterDbRevision(_ input: ModifyClusterDbRevisionMessage, logger: Logger = .current) async throws -> ModifyClusterDbRevisionResult {
         try await self.client.execute(
             operation: "ModifyClusterDbRevision", 
             path: "/", 
@@ -4527,7 +4527,7 @@ public struct Redshift: AWSService {
     public func modifyClusterDbRevision(
         clusterIdentifier: String? = nil,
         revisionTarget: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClusterDbRevisionResult {
         let input = ModifyClusterDbRevisionMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -4539,7 +4539,7 @@ public struct Redshift: AWSService {
     /// Modifies the list of Identity and Access Management (IAM) roles that can be used by the cluster to access other Amazon Web Services services. The maximum number of IAM roles that you can associate is subject to a quota. For more information, go to Quotas and limits in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func modifyClusterIamRoles(_ input: ModifyClusterIamRolesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClusterIamRolesResult {
+    public func modifyClusterIamRoles(_ input: ModifyClusterIamRolesMessage, logger: Logger = .current) async throws -> ModifyClusterIamRolesResult {
         try await self.client.execute(
             operation: "ModifyClusterIamRoles", 
             path: "/", 
@@ -4563,7 +4563,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         defaultIamRoleArn: String? = nil,
         removeIamRoles: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClusterIamRolesResult {
         let input = ModifyClusterIamRolesMessage(
             addIamRoles: addIamRoles, 
@@ -4577,7 +4577,7 @@ public struct Redshift: AWSService {
     /// Modifies the maintenance settings of a cluster.
     @Sendable
     @inlinable
-    public func modifyClusterMaintenance(_ input: ModifyClusterMaintenanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClusterMaintenanceResult {
+    public func modifyClusterMaintenance(_ input: ModifyClusterMaintenanceMessage, logger: Logger = .current) async throws -> ModifyClusterMaintenanceResult {
         try await self.client.execute(
             operation: "ModifyClusterMaintenance", 
             path: "/", 
@@ -4605,7 +4605,7 @@ public struct Redshift: AWSService {
         deferMaintenanceEndTime: Date? = nil,
         deferMaintenanceIdentifier: String? = nil,
         deferMaintenanceStartTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClusterMaintenanceResult {
         let input = ModifyClusterMaintenanceMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -4624,7 +4624,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func modifyClusterParameterGroup(_ input: ModifyClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterParameterGroupNameMessage {
+    public func modifyClusterParameterGroup(_ input: ModifyClusterParameterGroupMessage, logger: Logger = .current) async throws -> ClusterParameterGroupNameMessage {
         try await self.client.execute(
             operation: "ModifyClusterParameterGroup", 
             path: "/", 
@@ -4647,7 +4647,7 @@ public struct Redshift: AWSService {
     public func modifyClusterParameterGroup(
         parameterGroupName: String? = nil,
         parameters: [Parameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterParameterGroupNameMessage {
         let input = ModifyClusterParameterGroupMessage(
             parameterGroupName: parameterGroupName, 
@@ -4659,7 +4659,7 @@ public struct Redshift: AWSService {
     /// Modifies the settings for a snapshot. This exanmple modifies the manual retention period setting for a cluster snapshot.
     @Sendable
     @inlinable
-    public func modifyClusterSnapshot(_ input: ModifyClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClusterSnapshotResult {
+    public func modifyClusterSnapshot(_ input: ModifyClusterSnapshotMessage, logger: Logger = .current) async throws -> ModifyClusterSnapshotResult {
         try await self.client.execute(
             operation: "ModifyClusterSnapshot", 
             path: "/", 
@@ -4681,7 +4681,7 @@ public struct Redshift: AWSService {
         force: Bool? = nil,
         manualSnapshotRetentionPeriod: Int? = nil,
         snapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClusterSnapshotResult {
         let input = ModifyClusterSnapshotMessage(
             force: force, 
@@ -4694,7 +4694,7 @@ public struct Redshift: AWSService {
     /// Modifies a snapshot schedule for a cluster.
     @Sendable
     @inlinable
-    public func modifyClusterSnapshotSchedule(_ input: ModifyClusterSnapshotScheduleMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func modifyClusterSnapshotSchedule(_ input: ModifyClusterSnapshotScheduleMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ModifyClusterSnapshotSchedule", 
             path: "/", 
@@ -4716,7 +4716,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         disassociateSchedule: Bool? = nil,
         scheduleIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ModifyClusterSnapshotScheduleMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -4729,7 +4729,7 @@ public struct Redshift: AWSService {
     /// Modifies a cluster subnet group to include the specified list of VPC subnets. The operation replaces the existing list of subnets with the new list of subnets. VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a subnet group for a provisioned cluster is in an account with VPC BPA turned on, the following capabilities are blocked:   Creating a public cluster   Restoring a public cluster   Modifying a private cluster to be public   Adding a subnet with VPC BPA turned on to the subnet group when there's at least one public cluster within the group   For more information about VPC BPA, see Block public access to VPCs and subnets in the Amazon VPC User Guide.
     @Sendable
     @inlinable
-    public func modifyClusterSubnetGroup(_ input: ModifyClusterSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClusterSubnetGroupResult {
+    public func modifyClusterSubnetGroup(_ input: ModifyClusterSubnetGroupMessage, logger: Logger = .current) async throws -> ModifyClusterSubnetGroupResult {
         try await self.client.execute(
             operation: "ModifyClusterSubnetGroup", 
             path: "/", 
@@ -4751,7 +4751,7 @@ public struct Redshift: AWSService {
         clusterSubnetGroupName: String? = nil,
         description: String? = nil,
         subnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClusterSubnetGroupResult {
         let input = ModifyClusterSubnetGroupMessage(
             clusterSubnetGroupName: clusterSubnetGroupName, 
@@ -4764,7 +4764,7 @@ public struct Redshift: AWSService {
     /// Contains information for changing a custom domain association.
     @Sendable
     @inlinable
-    public func modifyCustomDomainAssociation(_ input: ModifyCustomDomainAssociationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyCustomDomainAssociationResult {
+    public func modifyCustomDomainAssociation(_ input: ModifyCustomDomainAssociationMessage, logger: Logger = .current) async throws -> ModifyCustomDomainAssociationResult {
         try await self.client.execute(
             operation: "ModifyCustomDomainAssociation", 
             path: "/", 
@@ -4786,7 +4786,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         customDomainCertificateArn: String? = nil,
         customDomainName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyCustomDomainAssociationResult {
         let input = ModifyCustomDomainAssociationMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -4799,7 +4799,7 @@ public struct Redshift: AWSService {
     /// Modifies a Redshift-managed VPC endpoint.
     @Sendable
     @inlinable
-    public func modifyEndpointAccess(_ input: ModifyEndpointAccessMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EndpointAccess {
+    public func modifyEndpointAccess(_ input: ModifyEndpointAccessMessage, logger: Logger = .current) async throws -> EndpointAccess {
         try await self.client.execute(
             operation: "ModifyEndpointAccess", 
             path: "/", 
@@ -4819,7 +4819,7 @@ public struct Redshift: AWSService {
     public func modifyEndpointAccess(
         endpointName: String? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EndpointAccess {
         let input = ModifyEndpointAccessMessage(
             endpointName: endpointName, 
@@ -4831,7 +4831,7 @@ public struct Redshift: AWSService {
     /// Modifies an existing Amazon Redshift event notification subscription.
     @Sendable
     @inlinable
-    public func modifyEventSubscription(_ input: ModifyEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyEventSubscriptionResult {
+    public func modifyEventSubscription(_ input: ModifyEventSubscriptionMessage, logger: Logger = .current) async throws -> ModifyEventSubscriptionResult {
         try await self.client.execute(
             operation: "ModifyEventSubscription", 
             path: "/", 
@@ -4861,7 +4861,7 @@ public struct Redshift: AWSService {
         sourceIds: [String]? = nil,
         sourceType: String? = nil,
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyEventSubscriptionResult {
         let input = ModifyEventSubscriptionMessage(
             enabled: enabled, 
@@ -4878,7 +4878,7 @@ public struct Redshift: AWSService {
     /// Modifies a zero-ETL integration or S3 event integration with Amazon Redshift.
     @Sendable
     @inlinable
-    public func modifyIntegration(_ input: ModifyIntegrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> Integration {
+    public func modifyIntegration(_ input: ModifyIntegrationMessage, logger: Logger = .current) async throws -> Integration {
         try await self.client.execute(
             operation: "ModifyIntegration", 
             path: "/", 
@@ -4900,7 +4900,7 @@ public struct Redshift: AWSService {
         description: String? = nil,
         integrationArn: String? = nil,
         integrationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Integration {
         let input = ModifyIntegrationMessage(
             description: description, 
@@ -4913,7 +4913,7 @@ public struct Redshift: AWSService {
     /// Modifies the lakehouse configuration for a cluster. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation.
     @Sendable
     @inlinable
-    public func modifyLakehouseConfiguration(_ input: ModifyLakehouseConfigurationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> LakehouseConfiguration {
+    public func modifyLakehouseConfiguration(_ input: ModifyLakehouseConfigurationMessage, logger: Logger = .current) async throws -> LakehouseConfiguration {
         try await self.client.execute(
             operation: "ModifyLakehouseConfiguration", 
             path: "/", 
@@ -4941,7 +4941,7 @@ public struct Redshift: AWSService {
         lakehouseIdcApplicationArn: String? = nil,
         lakehouseIdcRegistration: LakehouseIdcRegistration? = nil,
         lakehouseRegistration: LakehouseRegistration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LakehouseConfiguration {
         let input = ModifyLakehouseConfigurationMessage(
             catalogName: catalogName, 
@@ -4957,7 +4957,7 @@ public struct Redshift: AWSService {
     /// Modifies an Amazon Redshift Query Editor (QEV2) IAM Identity Center application.
     @Sendable
     @inlinable
-    public func modifyQev2IdcApplication(_ input: ModifyQev2IdcApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyQev2IdcApplicationResult {
+    public func modifyQev2IdcApplication(_ input: ModifyQev2IdcApplicationMessage, logger: Logger = .current) async throws -> ModifyQev2IdcApplicationResult {
         try await self.client.execute(
             operation: "ModifyQev2IdcApplication", 
             path: "/", 
@@ -4977,7 +4977,7 @@ public struct Redshift: AWSService {
     public func modifyQev2IdcApplication(
         idcDisplayName: String? = nil,
         qev2IdcApplicationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyQev2IdcApplicationResult {
         let input = ModifyQev2IdcApplicationMessage(
             idcDisplayName: idcDisplayName, 
@@ -4989,7 +4989,7 @@ public struct Redshift: AWSService {
     /// Changes an existing Amazon Redshift IAM Identity Center application.
     @Sendable
     @inlinable
-    public func modifyRedshiftIdcApplication(_ input: ModifyRedshiftIdcApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyRedshiftIdcApplicationResult {
+    public func modifyRedshiftIdcApplication(_ input: ModifyRedshiftIdcApplicationMessage, logger: Logger = .current) async throws -> ModifyRedshiftIdcApplicationResult {
         try await self.client.execute(
             operation: "ModifyRedshiftIdcApplication", 
             path: "/", 
@@ -5017,7 +5017,7 @@ public struct Redshift: AWSService {
         identityNamespace: String? = nil,
         redshiftIdcApplicationArn: String? = nil,
         serviceIntegrations: [ServiceIntegrationsUnion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyRedshiftIdcApplicationResult {
         let input = ModifyRedshiftIdcApplicationMessage(
             authorizedTokenIssuerList: authorizedTokenIssuerList, 
@@ -5033,7 +5033,7 @@ public struct Redshift: AWSService {
     /// Modifies a scheduled action.
     @Sendable
     @inlinable
-    public func modifyScheduledAction(_ input: ModifyScheduledActionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ScheduledAction {
+    public func modifyScheduledAction(_ input: ModifyScheduledActionMessage, logger: Logger = .current) async throws -> ScheduledAction {
         try await self.client.execute(
             operation: "ModifyScheduledAction", 
             path: "/", 
@@ -5065,7 +5065,7 @@ public struct Redshift: AWSService {
         scheduledActionName: String? = nil,
         startTime: Date? = nil,
         targetAction: ScheduledActionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ScheduledAction {
         let input = ModifyScheduledActionMessage(
             enable: enable, 
@@ -5083,7 +5083,7 @@ public struct Redshift: AWSService {
     /// Modifies the number of days to retain snapshots in the destination Amazon Web Services Region after they are copied from the source Amazon Web Services Region. By default, this operation only changes the retention period of copied automated snapshots. The retention periods for both new and existing copied automated snapshots are updated with the new retention period. You can set the manual option to change only the retention periods of copied manual snapshots. If you set this option, only newly copied manual snapshots have the new retention period.
     @Sendable
     @inlinable
-    public func modifySnapshotCopyRetentionPeriod(_ input: ModifySnapshotCopyRetentionPeriodMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifySnapshotCopyRetentionPeriodResult {
+    public func modifySnapshotCopyRetentionPeriod(_ input: ModifySnapshotCopyRetentionPeriodMessage, logger: Logger = .current) async throws -> ModifySnapshotCopyRetentionPeriodResult {
         try await self.client.execute(
             operation: "ModifySnapshotCopyRetentionPeriod", 
             path: "/", 
@@ -5105,7 +5105,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         manual: Bool? = nil,
         retentionPeriod: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifySnapshotCopyRetentionPeriodResult {
         let input = ModifySnapshotCopyRetentionPeriodMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -5118,7 +5118,7 @@ public struct Redshift: AWSService {
     /// Modifies a snapshot schedule. Any schedule associated with a cluster is modified asynchronously.
     @Sendable
     @inlinable
-    public func modifySnapshotSchedule(_ input: ModifySnapshotScheduleMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> SnapshotSchedule {
+    public func modifySnapshotSchedule(_ input: ModifySnapshotScheduleMessage, logger: Logger = .current) async throws -> SnapshotSchedule {
         try await self.client.execute(
             operation: "ModifySnapshotSchedule", 
             path: "/", 
@@ -5138,7 +5138,7 @@ public struct Redshift: AWSService {
     public func modifySnapshotSchedule(
         scheduleDefinitions: [String]? = nil,
         scheduleIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SnapshotSchedule {
         let input = ModifySnapshotScheduleMessage(
             scheduleDefinitions: scheduleDefinitions, 
@@ -5150,7 +5150,7 @@ public struct Redshift: AWSService {
     /// Modifies a usage limit in a cluster.  You can't modify the feature type or period of a usage limit.
     @Sendable
     @inlinable
-    public func modifyUsageLimit(_ input: ModifyUsageLimitMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UsageLimit {
+    public func modifyUsageLimit(_ input: ModifyUsageLimitMessage, logger: Logger = .current) async throws -> UsageLimit {
         try await self.client.execute(
             operation: "ModifyUsageLimit", 
             path: "/", 
@@ -5172,7 +5172,7 @@ public struct Redshift: AWSService {
         amount: Int64? = nil,
         breachAction: UsageLimitBreachAction? = nil,
         usageLimitId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UsageLimit {
         let input = ModifyUsageLimitMessage(
             amount: amount, 
@@ -5185,7 +5185,7 @@ public struct Redshift: AWSService {
     /// Pauses a cluster.
     @Sendable
     @inlinable
-    public func pauseCluster(_ input: PauseClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> PauseClusterResult {
+    public func pauseCluster(_ input: PauseClusterMessage, logger: Logger = .current) async throws -> PauseClusterResult {
         try await self.client.execute(
             operation: "PauseCluster", 
             path: "/", 
@@ -5203,7 +5203,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func pauseCluster(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PauseClusterResult {
         let input = PauseClusterMessage(
             clusterIdentifier: clusterIdentifier
@@ -5217,7 +5217,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func purchaseReservedNodeOffering(_ input: PurchaseReservedNodeOfferingMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseReservedNodeOfferingResult {
+    public func purchaseReservedNodeOffering(_ input: PurchaseReservedNodeOfferingMessage, logger: Logger = .current) async throws -> PurchaseReservedNodeOfferingResult {
         try await self.client.execute(
             operation: "PurchaseReservedNodeOffering", 
             path: "/", 
@@ -5240,7 +5240,7 @@ public struct Redshift: AWSService {
     public func purchaseReservedNodeOffering(
         nodeCount: Int? = nil,
         reservedNodeOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseReservedNodeOfferingResult {
         let input = PurchaseReservedNodeOfferingMessage(
             nodeCount: nodeCount, 
@@ -5252,7 +5252,7 @@ public struct Redshift: AWSService {
     /// Updates the resource policy for a specified resource.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResult {
+    public func putResourcePolicy(_ input: PutResourcePolicyMessage, logger: Logger = .current) async throws -> PutResourcePolicyResult {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -5272,7 +5272,7 @@ public struct Redshift: AWSService {
     public func putResourcePolicy(
         policy: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResult {
         let input = PutResourcePolicyMessage(
             policy: policy, 
@@ -5287,7 +5287,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func rebootCluster(_ input: RebootClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootClusterResult {
+    public func rebootCluster(_ input: RebootClusterMessage, logger: Logger = .current) async throws -> RebootClusterResult {
         try await self.client.execute(
             operation: "RebootCluster", 
             path: "/", 
@@ -5308,7 +5308,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func rebootCluster(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootClusterResult {
         let input = RebootClusterMessage(
             clusterIdentifier: clusterIdentifier
@@ -5319,7 +5319,7 @@ public struct Redshift: AWSService {
     /// Registers a cluster or serverless namespace to the Amazon Web Services Glue Data Catalog.
     @Sendable
     @inlinable
-    public func registerNamespace(_ input: RegisterNamespaceInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterNamespaceOutputMessage {
+    public func registerNamespace(_ input: RegisterNamespaceInputMessage, logger: Logger = .current) async throws -> RegisterNamespaceOutputMessage {
         try await self.client.execute(
             operation: "RegisterNamespace", 
             path: "/", 
@@ -5339,7 +5339,7 @@ public struct Redshift: AWSService {
     public func registerNamespace(
         consumerIdentifiers: [String]? = nil,
         namespaceIdentifier: NamespaceIdentifierUnion? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterNamespaceOutputMessage {
         let input = RegisterNamespaceInputMessage(
             consumerIdentifiers: consumerIdentifiers, 
@@ -5351,7 +5351,7 @@ public struct Redshift: AWSService {
     /// From a datashare consumer account, rejects the specified datashare.
     @Sendable
     @inlinable
-    public func rejectDataShare(_ input: RejectDataShareMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DataShare {
+    public func rejectDataShare(_ input: RejectDataShareMessage, logger: Logger = .current) async throws -> DataShare {
         try await self.client.execute(
             operation: "RejectDataShare", 
             path: "/", 
@@ -5369,7 +5369,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func rejectDataShare(
         dataShareArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DataShare {
         let input = RejectDataShareMessage(
             dataShareArn: dataShareArn
@@ -5380,7 +5380,7 @@ public struct Redshift: AWSService {
     /// Sets one or more parameters of the specified parameter group to their default values and sets the source values of the parameters to "engine-default". To reset the entire parameter group specify the ResetAllParameters parameter. For parameter changes to take effect you must reboot any associated clusters.
     @Sendable
     @inlinable
-    public func resetClusterParameterGroup(_ input: ResetClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ClusterParameterGroupNameMessage {
+    public func resetClusterParameterGroup(_ input: ResetClusterParameterGroupMessage, logger: Logger = .current) async throws -> ClusterParameterGroupNameMessage {
         try await self.client.execute(
             operation: "ResetClusterParameterGroup", 
             path: "/", 
@@ -5402,7 +5402,7 @@ public struct Redshift: AWSService {
         parameterGroupName: String? = nil,
         parameters: [Parameter]? = nil,
         resetAllParameters: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClusterParameterGroupNameMessage {
         let input = ResetClusterParameterGroupMessage(
             parameterGroupName: parameterGroupName, 
@@ -5415,7 +5415,7 @@ public struct Redshift: AWSService {
     /// Changes the size of the cluster. You can change the cluster's type, or change the number or type of nodes. The default behavior is to use the elastic resize method. With an elastic resize, your cluster is available for read and write operations more quickly than with the classic resize method.  Elastic resize operations have the following restrictions:   You can only resize clusters of the following types:   dc2.large   dc2.8xlarge   rg.large   rg.xlarge   rg.4xlarge   rg.12xlarge   ra3.large   ra3.xlplus   ra3.4xlarge   ra3.16xlarge     The type of nodes that you add must match the node type for the cluster.
     @Sendable
     @inlinable
-    public func resizeCluster(_ input: ResizeClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ResizeClusterResult {
+    public func resizeCluster(_ input: ResizeClusterMessage, logger: Logger = .current) async throws -> ResizeClusterResult {
         try await self.client.execute(
             operation: "ResizeCluster", 
             path: "/", 
@@ -5445,7 +5445,7 @@ public struct Redshift: AWSService {
         numberOfNodes: Int? = nil,
         reservedNodeId: String? = nil,
         targetReservedNodeOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResizeClusterResult {
         let input = ResizeClusterMessage(
             classic: classic, 
@@ -5465,7 +5465,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func restoreFromClusterSnapshot(_ input: RestoreFromClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreFromClusterSnapshotResult {
+    public func restoreFromClusterSnapshot(_ input: RestoreFromClusterSnapshotMessage, logger: Logger = .current) async throws -> RestoreFromClusterSnapshotResult {
         try await self.client.execute(
             operation: "RestoreFromClusterSnapshot", 
             path: "/", 
@@ -5562,7 +5562,7 @@ public struct Redshift: AWSService {
         snapshotScheduleIdentifier: String? = nil,
         targetReservedNodeOfferingId: String? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreFromClusterSnapshotResult {
         let input = RestoreFromClusterSnapshotMessage(
             additionalInfo: additionalInfo, 
@@ -5611,7 +5611,7 @@ public struct Redshift: AWSService {
     /// Creates a new table from a table in an Amazon Redshift cluster snapshot. You must create the new table within the Amazon Redshift cluster that the snapshot was taken from. You cannot use RestoreTableFromClusterSnapshot to restore a table with the same name as an existing table in an Amazon Redshift cluster. That is, you cannot overwrite an existing table in a cluster with a restored table. If you want to replace your original table with a new, restored table, then rename or drop your original table before you call RestoreTableFromClusterSnapshot. When you have renamed your original table, then you can pass the original name of the table as the NewTableName parameter value in the call to RestoreTableFromClusterSnapshot. This way, you can replace the original table with the table created from the snapshot. You can't use this operation to restore tables with  interleaved sort keys.
     @Sendable
     @inlinable
-    public func restoreTableFromClusterSnapshot(_ input: RestoreTableFromClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreTableFromClusterSnapshotResult {
+    public func restoreTableFromClusterSnapshot(_ input: RestoreTableFromClusterSnapshotMessage, logger: Logger = .current) async throws -> RestoreTableFromClusterSnapshotResult {
         try await self.client.execute(
             operation: "RestoreTableFromClusterSnapshot", 
             path: "/", 
@@ -5645,7 +5645,7 @@ public struct Redshift: AWSService {
         sourceTableName: String? = nil,
         targetDatabaseName: String? = nil,
         targetSchemaName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreTableFromClusterSnapshotResult {
         let input = RestoreTableFromClusterSnapshotMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -5664,7 +5664,7 @@ public struct Redshift: AWSService {
     /// Resumes a paused cluster.
     @Sendable
     @inlinable
-    public func resumeCluster(_ input: ResumeClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ResumeClusterResult {
+    public func resumeCluster(_ input: ResumeClusterMessage, logger: Logger = .current) async throws -> ResumeClusterResult {
         try await self.client.execute(
             operation: "ResumeCluster", 
             path: "/", 
@@ -5682,7 +5682,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func resumeCluster(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResumeClusterResult {
         let input = ResumeClusterMessage(
             clusterIdentifier: clusterIdentifier
@@ -5696,7 +5696,7 @@ public struct Redshift: AWSService {
     /// Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func revokeClusterSecurityGroupIngress(_ input: RevokeClusterSecurityGroupIngressMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeClusterSecurityGroupIngressResult {
+    public func revokeClusterSecurityGroupIngress(_ input: RevokeClusterSecurityGroupIngressMessage, logger: Logger = .current) async throws -> RevokeClusterSecurityGroupIngressResult {
         try await self.client.execute(
             operation: "RevokeClusterSecurityGroupIngress", 
             path: "/", 
@@ -5723,7 +5723,7 @@ public struct Redshift: AWSService {
         clusterSecurityGroupName: String? = nil,
         ec2SecurityGroupName: String? = nil,
         ec2SecurityGroupOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeClusterSecurityGroupIngressResult {
         let input = RevokeClusterSecurityGroupIngressMessage(
             cidrip: cidrip, 
@@ -5737,7 +5737,7 @@ public struct Redshift: AWSService {
     /// Revokes access to a cluster.
     @Sendable
     @inlinable
-    public func revokeEndpointAccess(_ input: RevokeEndpointAccessMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EndpointAuthorization {
+    public func revokeEndpointAccess(_ input: RevokeEndpointAccessMessage, logger: Logger = .current) async throws -> EndpointAuthorization {
         try await self.client.execute(
             operation: "RevokeEndpointAccess", 
             path: "/", 
@@ -5761,7 +5761,7 @@ public struct Redshift: AWSService {
         clusterIdentifier: String? = nil,
         force: Bool? = nil,
         vpcIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EndpointAuthorization {
         let input = RevokeEndpointAccessMessage(
             account: account, 
@@ -5778,7 +5778,7 @@ public struct Redshift: AWSService {
     /// in the Amazon Redshift Cluster Management Guide.
     @Sendable
     @inlinable
-    public func revokeSnapshotAccess(_ input: RevokeSnapshotAccessMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeSnapshotAccessResult {
+    public func revokeSnapshotAccess(_ input: RevokeSnapshotAccessMessage, logger: Logger = .current) async throws -> RevokeSnapshotAccessResult {
         try await self.client.execute(
             operation: "RevokeSnapshotAccess", 
             path: "/", 
@@ -5805,7 +5805,7 @@ public struct Redshift: AWSService {
         snapshotArn: String? = nil,
         snapshotClusterIdentifier: String? = nil,
         snapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeSnapshotAccessResult {
         let input = RevokeSnapshotAccessMessage(
             accountWithRestoreAccess: accountWithRestoreAccess, 
@@ -5819,7 +5819,7 @@ public struct Redshift: AWSService {
     /// Rotates the encryption keys for a cluster.
     @Sendable
     @inlinable
-    public func rotateEncryptionKey(_ input: RotateEncryptionKeyMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RotateEncryptionKeyResult {
+    public func rotateEncryptionKey(_ input: RotateEncryptionKeyMessage, logger: Logger = .current) async throws -> RotateEncryptionKeyResult {
         try await self.client.execute(
             operation: "RotateEncryptionKey", 
             path: "/", 
@@ -5837,7 +5837,7 @@ public struct Redshift: AWSService {
     @inlinable
     public func rotateEncryptionKey(
         clusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RotateEncryptionKeyResult {
         let input = RotateEncryptionKeyMessage(
             clusterIdentifier: clusterIdentifier
@@ -5848,7 +5848,7 @@ public struct Redshift: AWSService {
     /// Updates the status of a partner integration.
     @Sendable
     @inlinable
-    public func updatePartnerStatus(_ input: UpdatePartnerStatusInputMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> PartnerIntegrationOutputMessage {
+    public func updatePartnerStatus(_ input: UpdatePartnerStatusInputMessage, logger: Logger = .current) async throws -> PartnerIntegrationOutputMessage {
         try await self.client.execute(
             operation: "UpdatePartnerStatus", 
             path: "/", 
@@ -5876,7 +5876,7 @@ public struct Redshift: AWSService {
         partnerName: String? = nil,
         status: PartnerIntegrationStatus? = nil,
         statusMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PartnerIntegrationOutputMessage {
         let input = UpdatePartnerStatusInputMessage(
             accountId: accountId, 
@@ -5911,7 +5911,7 @@ extension Redshift {
     @inlinable
     public func describeClusterDbRevisionsPaginator(
         _ input: DescribeClusterDbRevisionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterDbRevisionsMessage, ClusterDbRevisionsMessage> {
         return .init(
             input: input,
@@ -5931,7 +5931,7 @@ extension Redshift {
     public func describeClusterDbRevisionsPaginator(
         clusterIdentifier: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterDbRevisionsMessage, ClusterDbRevisionsMessage> {
         let input = DescribeClusterDbRevisionsMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -5948,7 +5948,7 @@ extension Redshift {
     @inlinable
     public func describeClusterParameterGroupsPaginator(
         _ input: DescribeClusterParameterGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterParameterGroupsMessage, ClusterParameterGroupsMessage> {
         return .init(
             input: input,
@@ -5972,7 +5972,7 @@ extension Redshift {
         parameterGroupName: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterParameterGroupsMessage, ClusterParameterGroupsMessage> {
         let input = DescribeClusterParameterGroupsMessage(
             maxRecords: maxRecords, 
@@ -5991,7 +5991,7 @@ extension Redshift {
     @inlinable
     public func describeClusterParametersPaginator(
         _ input: DescribeClusterParametersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterParametersMessage, ClusterParameterGroupDetails> {
         return .init(
             input: input,
@@ -6013,7 +6013,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         parameterGroupName: String? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterParametersMessage, ClusterParameterGroupDetails> {
         let input = DescribeClusterParametersMessage(
             maxRecords: maxRecords, 
@@ -6031,7 +6031,7 @@ extension Redshift {
     @inlinable
     public func describeClusterSecurityGroupsPaginator(
         _ input: DescribeClusterSecurityGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterSecurityGroupsMessage, ClusterSecurityGroupMessage> {
         return .init(
             input: input,
@@ -6055,7 +6055,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterSecurityGroupsMessage, ClusterSecurityGroupMessage> {
         let input = DescribeClusterSecurityGroupsMessage(
             clusterSecurityGroupName: clusterSecurityGroupName, 
@@ -6074,7 +6074,7 @@ extension Redshift {
     @inlinable
     public func describeClusterSnapshotsPaginator(
         _ input: DescribeClusterSnapshotsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterSnapshotsMessage, SnapshotMessage> {
         return .init(
             input: input,
@@ -6114,7 +6114,7 @@ extension Redshift {
         startTime: Date? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterSnapshotsMessage, SnapshotMessage> {
         let input = DescribeClusterSnapshotsMessage(
             clusterExists: clusterExists, 
@@ -6141,7 +6141,7 @@ extension Redshift {
     @inlinable
     public func describeClusterSubnetGroupsPaginator(
         _ input: DescribeClusterSubnetGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterSubnetGroupsMessage, ClusterSubnetGroupMessage> {
         return .init(
             input: input,
@@ -6165,7 +6165,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterSubnetGroupsMessage, ClusterSubnetGroupMessage> {
         let input = DescribeClusterSubnetGroupsMessage(
             clusterSubnetGroupName: clusterSubnetGroupName, 
@@ -6184,7 +6184,7 @@ extension Redshift {
     @inlinable
     public func describeClusterTracksPaginator(
         _ input: DescribeClusterTracksMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterTracksMessage, TrackListMessage> {
         return .init(
             input: input,
@@ -6204,7 +6204,7 @@ extension Redshift {
     public func describeClusterTracksPaginator(
         maintenanceTrackName: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterTracksMessage, TrackListMessage> {
         let input = DescribeClusterTracksMessage(
             maintenanceTrackName: maintenanceTrackName, 
@@ -6221,7 +6221,7 @@ extension Redshift {
     @inlinable
     public func describeClusterVersionsPaginator(
         _ input: DescribeClusterVersionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterVersionsMessage, ClusterVersionsMessage> {
         return .init(
             input: input,
@@ -6243,7 +6243,7 @@ extension Redshift {
         clusterParameterGroupFamily: String? = nil,
         clusterVersion: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterVersionsMessage, ClusterVersionsMessage> {
         let input = DescribeClusterVersionsMessage(
             clusterParameterGroupFamily: clusterParameterGroupFamily, 
@@ -6261,7 +6261,7 @@ extension Redshift {
     @inlinable
     public func describeClustersPaginator(
         _ input: DescribeClustersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClustersMessage, ClustersMessage> {
         return .init(
             input: input,
@@ -6285,7 +6285,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClustersMessage, ClustersMessage> {
         let input = DescribeClustersMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -6304,7 +6304,7 @@ extension Redshift {
     @inlinable
     public func describeCustomDomainAssociationsPaginator(
         _ input: DescribeCustomDomainAssociationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCustomDomainAssociationsMessage, CustomDomainAssociationsMessage> {
         return .init(
             input: input,
@@ -6326,7 +6326,7 @@ extension Redshift {
         customDomainCertificateArn: String? = nil,
         customDomainName: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCustomDomainAssociationsMessage, CustomDomainAssociationsMessage> {
         let input = DescribeCustomDomainAssociationsMessage(
             customDomainCertificateArn: customDomainCertificateArn, 
@@ -6344,7 +6344,7 @@ extension Redshift {
     @inlinable
     public func describeDataSharesPaginator(
         _ input: DescribeDataSharesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDataSharesMessage, DescribeDataSharesResult> {
         return .init(
             input: input,
@@ -6364,7 +6364,7 @@ extension Redshift {
     public func describeDataSharesPaginator(
         dataShareArn: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDataSharesMessage, DescribeDataSharesResult> {
         let input = DescribeDataSharesMessage(
             dataShareArn: dataShareArn, 
@@ -6381,7 +6381,7 @@ extension Redshift {
     @inlinable
     public func describeDataSharesForConsumerPaginator(
         _ input: DescribeDataSharesForConsumerMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDataSharesForConsumerMessage, DescribeDataSharesForConsumerResult> {
         return .init(
             input: input,
@@ -6403,7 +6403,7 @@ extension Redshift {
         consumerArn: String? = nil,
         maxRecords: Int? = nil,
         status: DataShareStatusForConsumer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDataSharesForConsumerMessage, DescribeDataSharesForConsumerResult> {
         let input = DescribeDataSharesForConsumerMessage(
             consumerArn: consumerArn, 
@@ -6421,7 +6421,7 @@ extension Redshift {
     @inlinable
     public func describeDataSharesForProducerPaginator(
         _ input: DescribeDataSharesForProducerMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDataSharesForProducerMessage, DescribeDataSharesForProducerResult> {
         return .init(
             input: input,
@@ -6443,7 +6443,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         producerArn: String? = nil,
         status: DataShareStatusForProducer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDataSharesForProducerMessage, DescribeDataSharesForProducerResult> {
         let input = DescribeDataSharesForProducerMessage(
             maxRecords: maxRecords, 
@@ -6461,7 +6461,7 @@ extension Redshift {
     @inlinable
     public func describeDefaultClusterParametersPaginator(
         _ input: DescribeDefaultClusterParametersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDefaultClusterParametersMessage, DescribeDefaultClusterParametersResult> {
         return .init(
             input: input,
@@ -6481,7 +6481,7 @@ extension Redshift {
     public func describeDefaultClusterParametersPaginator(
         maxRecords: Int? = nil,
         parameterGroupFamily: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDefaultClusterParametersMessage, DescribeDefaultClusterParametersResult> {
         let input = DescribeDefaultClusterParametersMessage(
             maxRecords: maxRecords, 
@@ -6498,7 +6498,7 @@ extension Redshift {
     @inlinable
     public func describeEndpointAccessPaginator(
         _ input: DescribeEndpointAccessMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEndpointAccessMessage, EndpointAccessList> {
         return .init(
             input: input,
@@ -6524,7 +6524,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         resourceOwner: String? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEndpointAccessMessage, EndpointAccessList> {
         let input = DescribeEndpointAccessMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -6544,7 +6544,7 @@ extension Redshift {
     @inlinable
     public func describeEndpointAuthorizationPaginator(
         _ input: DescribeEndpointAuthorizationMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEndpointAuthorizationMessage, EndpointAuthorizationList> {
         return .init(
             input: input,
@@ -6568,7 +6568,7 @@ extension Redshift {
         clusterIdentifier: String? = nil,
         grantee: Bool? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEndpointAuthorizationMessage, EndpointAuthorizationList> {
         let input = DescribeEndpointAuthorizationMessage(
             account: account, 
@@ -6587,7 +6587,7 @@ extension Redshift {
     @inlinable
     public func describeEventSubscriptionsPaginator(
         _ input: DescribeEventSubscriptionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventSubscriptionsMessage, EventSubscriptionsMessage> {
         return .init(
             input: input,
@@ -6611,7 +6611,7 @@ extension Redshift {
         subscriptionName: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventSubscriptionsMessage, EventSubscriptionsMessage> {
         let input = DescribeEventSubscriptionsMessage(
             maxRecords: maxRecords, 
@@ -6630,7 +6630,7 @@ extension Redshift {
     @inlinable
     public func describeEventsPaginator(
         _ input: DescribeEventsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, EventsMessage> {
         return .init(
             input: input,
@@ -6658,7 +6658,7 @@ extension Redshift {
         sourceIdentifier: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, EventsMessage> {
         let input = DescribeEventsMessage(
             duration: duration, 
@@ -6679,7 +6679,7 @@ extension Redshift {
     @inlinable
     public func describeHsmClientCertificatesPaginator(
         _ input: DescribeHsmClientCertificatesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeHsmClientCertificatesMessage, HsmClientCertificateMessage> {
         return .init(
             input: input,
@@ -6703,7 +6703,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeHsmClientCertificatesMessage, HsmClientCertificateMessage> {
         let input = DescribeHsmClientCertificatesMessage(
             hsmClientCertificateIdentifier: hsmClientCertificateIdentifier, 
@@ -6722,7 +6722,7 @@ extension Redshift {
     @inlinable
     public func describeHsmConfigurationsPaginator(
         _ input: DescribeHsmConfigurationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeHsmConfigurationsMessage, HsmConfigurationMessage> {
         return .init(
             input: input,
@@ -6746,7 +6746,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeHsmConfigurationsMessage, HsmConfigurationMessage> {
         let input = DescribeHsmConfigurationsMessage(
             hsmConfigurationIdentifier: hsmConfigurationIdentifier, 
@@ -6765,7 +6765,7 @@ extension Redshift {
     @inlinable
     public func describeInboundIntegrationsPaginator(
         _ input: DescribeInboundIntegrationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInboundIntegrationsMessage, InboundIntegrationsMessage> {
         return .init(
             input: input,
@@ -6787,7 +6787,7 @@ extension Redshift {
         integrationArn: String? = nil,
         maxRecords: Int? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInboundIntegrationsMessage, InboundIntegrationsMessage> {
         let input = DescribeInboundIntegrationsMessage(
             integrationArn: integrationArn, 
@@ -6805,7 +6805,7 @@ extension Redshift {
     @inlinable
     public func describeIntegrationsPaginator(
         _ input: DescribeIntegrationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeIntegrationsMessage, IntegrationsMessage> {
         return .init(
             input: input,
@@ -6827,7 +6827,7 @@ extension Redshift {
         filters: [DescribeIntegrationsFilter]? = nil,
         integrationArn: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeIntegrationsMessage, IntegrationsMessage> {
         let input = DescribeIntegrationsMessage(
             filters: filters, 
@@ -6845,7 +6845,7 @@ extension Redshift {
     @inlinable
     public func describeNodeConfigurationOptionsPaginator(
         _ input: DescribeNodeConfigurationOptionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeNodeConfigurationOptionsMessage, NodeConfigurationOptionsMessage> {
         return .init(
             input: input,
@@ -6875,7 +6875,7 @@ extension Redshift {
         ownerAccount: String? = nil,
         snapshotArn: String? = nil,
         snapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeNodeConfigurationOptionsMessage, NodeConfigurationOptionsMessage> {
         let input = DescribeNodeConfigurationOptionsMessage(
             actionType: actionType, 
@@ -6897,7 +6897,7 @@ extension Redshift {
     @inlinable
     public func describeOrderableClusterOptionsPaginator(
         _ input: DescribeOrderableClusterOptionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrderableClusterOptionsMessage, OrderableClusterOptionsMessage> {
         return .init(
             input: input,
@@ -6919,7 +6919,7 @@ extension Redshift {
         clusterVersion: String? = nil,
         maxRecords: Int? = nil,
         nodeType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrderableClusterOptionsMessage, OrderableClusterOptionsMessage> {
         let input = DescribeOrderableClusterOptionsMessage(
             clusterVersion: clusterVersion, 
@@ -6937,7 +6937,7 @@ extension Redshift {
     @inlinable
     public func describeQev2IdcApplicationsPaginator(
         _ input: DescribeQev2IdcApplicationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeQev2IdcApplicationsMessage, DescribeQev2IdcApplicationsResult> {
         return .init(
             input: input,
@@ -6957,7 +6957,7 @@ extension Redshift {
     public func describeQev2IdcApplicationsPaginator(
         maxRecords: Int? = nil,
         qev2IdcApplicationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeQev2IdcApplicationsMessage, DescribeQev2IdcApplicationsResult> {
         let input = DescribeQev2IdcApplicationsMessage(
             maxRecords: maxRecords, 
@@ -6974,7 +6974,7 @@ extension Redshift {
     @inlinable
     public func describeRedshiftIdcApplicationsPaginator(
         _ input: DescribeRedshiftIdcApplicationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRedshiftIdcApplicationsMessage, DescribeRedshiftIdcApplicationsResult> {
         return .init(
             input: input,
@@ -6994,7 +6994,7 @@ extension Redshift {
     public func describeRedshiftIdcApplicationsPaginator(
         maxRecords: Int? = nil,
         redshiftIdcApplicationArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRedshiftIdcApplicationsMessage, DescribeRedshiftIdcApplicationsResult> {
         let input = DescribeRedshiftIdcApplicationsMessage(
             maxRecords: maxRecords, 
@@ -7011,7 +7011,7 @@ extension Redshift {
     @inlinable
     public func describeReservedNodeExchangeStatusPaginator(
         _ input: DescribeReservedNodeExchangeStatusInputMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodeExchangeStatusInputMessage, DescribeReservedNodeExchangeStatusOutputMessage> {
         return .init(
             input: input,
@@ -7033,7 +7033,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         reservedNodeExchangeRequestId: String? = nil,
         reservedNodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodeExchangeStatusInputMessage, DescribeReservedNodeExchangeStatusOutputMessage> {
         let input = DescribeReservedNodeExchangeStatusInputMessage(
             maxRecords: maxRecords, 
@@ -7051,7 +7051,7 @@ extension Redshift {
     @inlinable
     public func describeReservedNodeOfferingsPaginator(
         _ input: DescribeReservedNodeOfferingsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodeOfferingsMessage, ReservedNodeOfferingsMessage> {
         return .init(
             input: input,
@@ -7071,7 +7071,7 @@ extension Redshift {
     public func describeReservedNodeOfferingsPaginator(
         maxRecords: Int? = nil,
         reservedNodeOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodeOfferingsMessage, ReservedNodeOfferingsMessage> {
         let input = DescribeReservedNodeOfferingsMessage(
             maxRecords: maxRecords, 
@@ -7088,7 +7088,7 @@ extension Redshift {
     @inlinable
     public func describeReservedNodesPaginator(
         _ input: DescribeReservedNodesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodesMessage, ReservedNodesMessage> {
         return .init(
             input: input,
@@ -7108,7 +7108,7 @@ extension Redshift {
     public func describeReservedNodesPaginator(
         maxRecords: Int? = nil,
         reservedNodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodesMessage, ReservedNodesMessage> {
         let input = DescribeReservedNodesMessage(
             maxRecords: maxRecords, 
@@ -7125,7 +7125,7 @@ extension Redshift {
     @inlinable
     public func describeScheduledActionsPaginator(
         _ input: DescribeScheduledActionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeScheduledActionsMessage, ScheduledActionsMessage> {
         return .init(
             input: input,
@@ -7155,7 +7155,7 @@ extension Redshift {
         scheduledActionName: String? = nil,
         startTime: Date? = nil,
         targetActionType: ScheduledActionTypeValues? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeScheduledActionsMessage, ScheduledActionsMessage> {
         let input = DescribeScheduledActionsMessage(
             active: active, 
@@ -7177,7 +7177,7 @@ extension Redshift {
     @inlinable
     public func describeSnapshotCopyGrantsPaginator(
         _ input: DescribeSnapshotCopyGrantsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotCopyGrantsMessage, SnapshotCopyGrantMessage> {
         return .init(
             input: input,
@@ -7201,7 +7201,7 @@ extension Redshift {
         snapshotCopyGrantName: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotCopyGrantsMessage, SnapshotCopyGrantMessage> {
         let input = DescribeSnapshotCopyGrantsMessage(
             maxRecords: maxRecords, 
@@ -7220,7 +7220,7 @@ extension Redshift {
     @inlinable
     public func describeSnapshotSchedulesPaginator(
         _ input: DescribeSnapshotSchedulesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotSchedulesMessage, DescribeSnapshotSchedulesOutputMessage> {
         return .init(
             input: input,
@@ -7246,7 +7246,7 @@ extension Redshift {
         scheduleIdentifier: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotSchedulesMessage, DescribeSnapshotSchedulesOutputMessage> {
         let input = DescribeSnapshotSchedulesMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -7266,7 +7266,7 @@ extension Redshift {
     @inlinable
     public func describeTableRestoreStatusPaginator(
         _ input: DescribeTableRestoreStatusMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTableRestoreStatusMessage, TableRestoreStatusMessage> {
         return .init(
             input: input,
@@ -7288,7 +7288,7 @@ extension Redshift {
         clusterIdentifier: String? = nil,
         maxRecords: Int? = nil,
         tableRestoreRequestId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTableRestoreStatusMessage, TableRestoreStatusMessage> {
         let input = DescribeTableRestoreStatusMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -7306,7 +7306,7 @@ extension Redshift {
     @inlinable
     public func describeTagsPaginator(
         _ input: DescribeTagsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTagsMessage, TaggedResourceListMessage> {
         return .init(
             input: input,
@@ -7332,7 +7332,7 @@ extension Redshift {
         resourceType: String? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTagsMessage, TaggedResourceListMessage> {
         let input = DescribeTagsMessage(
             maxRecords: maxRecords, 
@@ -7352,7 +7352,7 @@ extension Redshift {
     @inlinable
     public func describeUsageLimitsPaginator(
         _ input: DescribeUsageLimitsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeUsageLimitsMessage, UsageLimitList> {
         return .init(
             input: input,
@@ -7380,7 +7380,7 @@ extension Redshift {
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
         usageLimitId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeUsageLimitsMessage, UsageLimitList> {
         let input = DescribeUsageLimitsMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -7401,7 +7401,7 @@ extension Redshift {
     @inlinable
     public func getReservedNodeExchangeConfigurationOptionsPaginator(
         _ input: GetReservedNodeExchangeConfigurationOptionsInputMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetReservedNodeExchangeConfigurationOptionsInputMessage, GetReservedNodeExchangeConfigurationOptionsOutputMessage> {
         return .init(
             input: input,
@@ -7425,7 +7425,7 @@ extension Redshift {
         clusterIdentifier: String? = nil,
         maxRecords: Int? = nil,
         snapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetReservedNodeExchangeConfigurationOptionsInputMessage, GetReservedNodeExchangeConfigurationOptionsOutputMessage> {
         let input = GetReservedNodeExchangeConfigurationOptionsInputMessage(
             actionType: actionType, 
@@ -7444,7 +7444,7 @@ extension Redshift {
     @inlinable
     public func getReservedNodeExchangeOfferingsPaginator(
         _ input: GetReservedNodeExchangeOfferingsInputMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetReservedNodeExchangeOfferingsInputMessage, GetReservedNodeExchangeOfferingsOutputMessage> {
         return .init(
             input: input,
@@ -7464,7 +7464,7 @@ extension Redshift {
     public func getReservedNodeExchangeOfferingsPaginator(
         maxRecords: Int? = nil,
         reservedNodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetReservedNodeExchangeOfferingsInputMessage, GetReservedNodeExchangeOfferingsOutputMessage> {
         let input = GetReservedNodeExchangeOfferingsInputMessage(
             maxRecords: maxRecords, 
@@ -7481,7 +7481,7 @@ extension Redshift {
     @inlinable
     public func listRecommendationsPaginator(
         _ input: ListRecommendationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationsMessage, ListRecommendationsResult> {
         return .init(
             input: input,
@@ -7503,7 +7503,7 @@ extension Redshift {
         clusterIdentifier: String? = nil,
         maxRecords: Int? = nil,
         namespaceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationsMessage, ListRecommendationsResult> {
         let input = ListRecommendationsMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -8013,7 +8013,7 @@ extension Redshift {
     public func waitUntilClusterAvailable(
         _ input: DescribeClustersMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClustersMessage, _>(
             acceptors: [
@@ -8042,7 +8042,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClustersMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -8063,7 +8063,7 @@ extension Redshift {
     public func waitUntilClusterDeleted(
         _ input: DescribeClustersMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClustersMessage, _>(
             acceptors: [
@@ -8092,7 +8092,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClustersMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -8113,7 +8113,7 @@ extension Redshift {
     public func waitUntilClusterRestored(
         _ input: DescribeClustersMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClustersMessage, _>(
             acceptors: [
@@ -8141,7 +8141,7 @@ extension Redshift {
         maxRecords: Int? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClustersMessage(
             clusterIdentifier: clusterIdentifier, 
@@ -8162,7 +8162,7 @@ extension Redshift {
     public func waitUntilSnapshotAvailable(
         _ input: DescribeClusterSnapshotsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterSnapshotsMessage, _>(
             acceptors: [
@@ -8207,7 +8207,7 @@ extension Redshift {
         startTime: Date? = nil,
         tagKeys: [String]? = nil,
         tagValues: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterSnapshotsMessage(
             clusterExists: clusterExists, 

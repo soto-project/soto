@@ -129,7 +129,7 @@ public struct SageMakerMetrics: AWSService {
     /// Used to retrieve training metrics from SageMaker.
     @Sendable
     @inlinable
-    public func batchGetMetrics(_ input: BatchGetMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetMetricsResponse {
+    public func batchGetMetrics(_ input: BatchGetMetricsRequest, logger: Logger = .current) async throws -> BatchGetMetricsResponse {
         try await self.client.execute(
             operation: "BatchGetMetrics", 
             path: "/BatchGetMetrics", 
@@ -147,7 +147,7 @@ public struct SageMakerMetrics: AWSService {
     @inlinable
     public func batchGetMetrics(
         metricQueries: [MetricQuery]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetMetricsResponse {
         let input = BatchGetMetricsRequest(
             metricQueries: metricQueries
@@ -158,7 +158,7 @@ public struct SageMakerMetrics: AWSService {
     /// Used to ingest training metrics into SageMaker. These metrics can be visualized in SageMaker Studio.
     @Sendable
     @inlinable
-    public func batchPutMetrics(_ input: BatchPutMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutMetricsResponse {
+    public func batchPutMetrics(_ input: BatchPutMetricsRequest, logger: Logger = .current) async throws -> BatchPutMetricsResponse {
         try await self.client.execute(
             operation: "BatchPutMetrics", 
             path: "/BatchPutMetrics", 
@@ -178,7 +178,7 @@ public struct SageMakerMetrics: AWSService {
     public func batchPutMetrics(
         metricData: [RawMetricData]? = nil,
         trialComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutMetricsResponse {
         let input = BatchPutMetricsRequest(
             metricData: metricData, 

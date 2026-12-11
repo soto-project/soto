@@ -132,7 +132,7 @@ public struct CodePipeline: AWSService {
     /// Returns information about a specified job and whether that job has been received by the job worker. Used for custom actions only.
     @Sendable
     @inlinable
-    public func acknowledgeJob(_ input: AcknowledgeJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcknowledgeJobOutput {
+    public func acknowledgeJob(_ input: AcknowledgeJobInput, logger: Logger = .current) async throws -> AcknowledgeJobOutput {
         try await self.client.execute(
             operation: "AcknowledgeJob", 
             path: "/", 
@@ -152,7 +152,7 @@ public struct CodePipeline: AWSService {
     public func acknowledgeJob(
         jobId: String,
         nonce: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcknowledgeJobOutput {
         let input = AcknowledgeJobInput(
             jobId: jobId, 
@@ -164,7 +164,7 @@ public struct CodePipeline: AWSService {
     /// Confirms a job worker has received the specified job. Used for partner actions only.
     @Sendable
     @inlinable
-    public func acknowledgeThirdPartyJob(_ input: AcknowledgeThirdPartyJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcknowledgeThirdPartyJobOutput {
+    public func acknowledgeThirdPartyJob(_ input: AcknowledgeThirdPartyJobInput, logger: Logger = .current) async throws -> AcknowledgeThirdPartyJobOutput {
         try await self.client.execute(
             operation: "AcknowledgeThirdPartyJob", 
             path: "/", 
@@ -186,7 +186,7 @@ public struct CodePipeline: AWSService {
         clientToken: String,
         jobId: String,
         nonce: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcknowledgeThirdPartyJobOutput {
         let input = AcknowledgeThirdPartyJobInput(
             clientToken: clientToken, 
@@ -199,7 +199,7 @@ public struct CodePipeline: AWSService {
     /// Creates a new custom action that can be used in all pipelines associated with the Amazon Web Services account. Only used for custom actions.
     @Sendable
     @inlinable
-    public func createCustomActionType(_ input: CreateCustomActionTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomActionTypeOutput {
+    public func createCustomActionType(_ input: CreateCustomActionTypeInput, logger: Logger = .current) async throws -> CreateCustomActionTypeOutput {
         try await self.client.execute(
             operation: "CreateCustomActionType", 
             path: "/", 
@@ -231,7 +231,7 @@ public struct CodePipeline: AWSService {
         settings: ActionTypeSettings? = nil,
         tags: [Tag]? = nil,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomActionTypeOutput {
         let input = CreateCustomActionTypeInput(
             category: category, 
@@ -249,7 +249,7 @@ public struct CodePipeline: AWSService {
     /// Creates a pipeline.  In the pipeline structure, you must include either artifactStore or artifactStores in your pipeline, but you cannot use both. If you create a cross-region action in your pipeline, you must use artifactStores.
     @Sendable
     @inlinable
-    public func createPipeline(_ input: CreatePipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePipelineOutput {
+    public func createPipeline(_ input: CreatePipelineInput, logger: Logger = .current) async throws -> CreatePipelineOutput {
         try await self.client.execute(
             operation: "CreatePipeline", 
             path: "/", 
@@ -269,7 +269,7 @@ public struct CodePipeline: AWSService {
     public func createPipeline(
         pipeline: PipelineDeclaration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePipelineOutput {
         let input = CreatePipelineInput(
             pipeline: pipeline, 
@@ -281,7 +281,7 @@ public struct CodePipeline: AWSService {
     /// Marks a custom action as deleted. PollForJobs for the custom action fails after the action is marked for deletion. Used for custom actions only.  To re-create a custom action after it has been deleted you must use a string in the version field that has never been used before. This string can be an incremented version number, for example. To restore a deleted custom action, use a JSON file that is identical to the deleted action, including the original string in the version field.
     @Sendable
     @inlinable
-    public func deleteCustomActionType(_ input: DeleteCustomActionTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCustomActionType(_ input: DeleteCustomActionTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCustomActionType", 
             path: "/", 
@@ -303,7 +303,7 @@ public struct CodePipeline: AWSService {
         category: ActionCategory,
         provider: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCustomActionTypeInput(
             category: category, 
@@ -316,7 +316,7 @@ public struct CodePipeline: AWSService {
     /// Deletes the specified pipeline.
     @Sendable
     @inlinable
-    public func deletePipeline(_ input: DeletePipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePipeline(_ input: DeletePipelineInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePipeline", 
             path: "/", 
@@ -334,7 +334,7 @@ public struct CodePipeline: AWSService {
     @inlinable
     public func deletePipeline(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePipelineInput(
             name: name
@@ -345,7 +345,7 @@ public struct CodePipeline: AWSService {
     /// Deletes a previously created webhook by name. Deleting the webhook stops CodePipeline from starting a pipeline every time an external event occurs. The API returns successfully when trying to delete a webhook that is already deleted. If a deleted webhook is re-created by calling PutWebhook with the same name, it will have a different URL.
     @Sendable
     @inlinable
-    public func deleteWebhook(_ input: DeleteWebhookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWebhookOutput {
+    public func deleteWebhook(_ input: DeleteWebhookInput, logger: Logger = .current) async throws -> DeleteWebhookOutput {
         try await self.client.execute(
             operation: "DeleteWebhook", 
             path: "/", 
@@ -363,7 +363,7 @@ public struct CodePipeline: AWSService {
     @inlinable
     public func deleteWebhook(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWebhookOutput {
         let input = DeleteWebhookInput(
             name: name
@@ -374,7 +374,7 @@ public struct CodePipeline: AWSService {
     /// Removes the connection between the webhook that was created by CodePipeline and the external tool with events to be detected. Currently supported only for webhooks that target an action type of GitHub.
     @Sendable
     @inlinable
-    public func deregisterWebhookWithThirdParty(_ input: DeregisterWebhookWithThirdPartyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterWebhookWithThirdPartyOutput {
+    public func deregisterWebhookWithThirdParty(_ input: DeregisterWebhookWithThirdPartyInput, logger: Logger = .current) async throws -> DeregisterWebhookWithThirdPartyOutput {
         try await self.client.execute(
             operation: "DeregisterWebhookWithThirdParty", 
             path: "/", 
@@ -392,7 +392,7 @@ public struct CodePipeline: AWSService {
     @inlinable
     public func deregisterWebhookWithThirdParty(
         webhookName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterWebhookWithThirdPartyOutput {
         let input = DeregisterWebhookWithThirdPartyInput(
             webhookName: webhookName
@@ -403,7 +403,7 @@ public struct CodePipeline: AWSService {
     /// Prevents artifacts in a pipeline from transitioning to the next stage in the pipeline.
     @Sendable
     @inlinable
-    public func disableStageTransition(_ input: DisableStageTransitionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableStageTransition(_ input: DisableStageTransitionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableStageTransition", 
             path: "/", 
@@ -427,7 +427,7 @@ public struct CodePipeline: AWSService {
         reason: String,
         stageName: String,
         transitionType: StageTransitionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisableStageTransitionInput(
             pipelineName: pipelineName, 
@@ -441,7 +441,7 @@ public struct CodePipeline: AWSService {
     /// Enables artifacts in a pipeline to transition to a stage in a pipeline.
     @Sendable
     @inlinable
-    public func enableStageTransition(_ input: EnableStageTransitionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func enableStageTransition(_ input: EnableStageTransitionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "EnableStageTransition", 
             path: "/", 
@@ -463,7 +463,7 @@ public struct CodePipeline: AWSService {
         pipelineName: String,
         stageName: String,
         transitionType: StageTransitionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = EnableStageTransitionInput(
             pipelineName: pipelineName, 
@@ -476,7 +476,7 @@ public struct CodePipeline: AWSService {
     /// Returns information about an action type created for an external provider, where the action is to be used by customers of the external provider. The action can be created with any supported integration model.
     @Sendable
     @inlinable
-    public func getActionType(_ input: GetActionTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetActionTypeOutput {
+    public func getActionType(_ input: GetActionTypeInput, logger: Logger = .current) async throws -> GetActionTypeOutput {
         try await self.client.execute(
             operation: "GetActionType", 
             path: "/", 
@@ -500,7 +500,7 @@ public struct CodePipeline: AWSService {
         owner: String,
         provider: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetActionTypeOutput {
         let input = GetActionTypeInput(
             category: category, 
@@ -514,7 +514,7 @@ public struct CodePipeline: AWSService {
     /// Returns information about a job. Used for custom actions only.  When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.
     @Sendable
     @inlinable
-    public func getJobDetails(_ input: GetJobDetailsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobDetailsOutput {
+    public func getJobDetails(_ input: GetJobDetailsInput, logger: Logger = .current) async throws -> GetJobDetailsOutput {
         try await self.client.execute(
             operation: "GetJobDetails", 
             path: "/", 
@@ -532,7 +532,7 @@ public struct CodePipeline: AWSService {
     @inlinable
     public func getJobDetails(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobDetailsOutput {
         let input = GetJobDetailsInput(
             jobId: jobId
@@ -543,7 +543,7 @@ public struct CodePipeline: AWSService {
     /// Returns the metadata, structure, stages, and actions of a pipeline. Can be used to return the entire structure of a pipeline in JSON format, which can then be modified and used to update the pipeline structure with UpdatePipeline.
     @Sendable
     @inlinable
-    public func getPipeline(_ input: GetPipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPipelineOutput {
+    public func getPipeline(_ input: GetPipelineInput, logger: Logger = .current) async throws -> GetPipelineOutput {
         try await self.client.execute(
             operation: "GetPipeline", 
             path: "/", 
@@ -563,7 +563,7 @@ public struct CodePipeline: AWSService {
     public func getPipeline(
         name: String,
         version: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPipelineOutput {
         let input = GetPipelineInput(
             name: name, 
@@ -575,7 +575,7 @@ public struct CodePipeline: AWSService {
     /// Returns information about an execution of a pipeline, including details about artifacts, the pipeline execution ID, and the name, version, and status of the pipeline.
     @Sendable
     @inlinable
-    public func getPipelineExecution(_ input: GetPipelineExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPipelineExecutionOutput {
+    public func getPipelineExecution(_ input: GetPipelineExecutionInput, logger: Logger = .current) async throws -> GetPipelineExecutionOutput {
         try await self.client.execute(
             operation: "GetPipelineExecution", 
             path: "/", 
@@ -595,7 +595,7 @@ public struct CodePipeline: AWSService {
     public func getPipelineExecution(
         pipelineExecutionId: String,
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPipelineExecutionOutput {
         let input = GetPipelineExecutionInput(
             pipelineExecutionId: pipelineExecutionId, 
@@ -607,7 +607,7 @@ public struct CodePipeline: AWSService {
     /// Returns information about the state of a pipeline, including the stages and actions.  Values returned in the revisionId and revisionUrl fields indicate the source revision information, such as the commit ID, for the current state.
     @Sendable
     @inlinable
-    public func getPipelineState(_ input: GetPipelineStateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPipelineStateOutput {
+    public func getPipelineState(_ input: GetPipelineStateInput, logger: Logger = .current) async throws -> GetPipelineStateOutput {
         try await self.client.execute(
             operation: "GetPipelineState", 
             path: "/", 
@@ -625,7 +625,7 @@ public struct CodePipeline: AWSService {
     @inlinable
     public func getPipelineState(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPipelineStateOutput {
         let input = GetPipelineStateInput(
             name: name
@@ -636,7 +636,7 @@ public struct CodePipeline: AWSService {
     /// Requests the details of a job for a third party action. Used for partner actions only.  When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.
     @Sendable
     @inlinable
-    public func getThirdPartyJobDetails(_ input: GetThirdPartyJobDetailsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetThirdPartyJobDetailsOutput {
+    public func getThirdPartyJobDetails(_ input: GetThirdPartyJobDetailsInput, logger: Logger = .current) async throws -> GetThirdPartyJobDetailsOutput {
         try await self.client.execute(
             operation: "GetThirdPartyJobDetails", 
             path: "/", 
@@ -656,7 +656,7 @@ public struct CodePipeline: AWSService {
     public func getThirdPartyJobDetails(
         clientToken: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetThirdPartyJobDetailsOutput {
         let input = GetThirdPartyJobDetailsInput(
             clientToken: clientToken, 
@@ -668,7 +668,7 @@ public struct CodePipeline: AWSService {
     /// Lists the action executions that have occurred in a pipeline.
     @Sendable
     @inlinable
-    public func listActionExecutions(_ input: ListActionExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActionExecutionsOutput {
+    public func listActionExecutions(_ input: ListActionExecutionsInput, logger: Logger = .current) async throws -> ListActionExecutionsOutput {
         try await self.client.execute(
             operation: "ListActionExecutions", 
             path: "/", 
@@ -692,7 +692,7 @@ public struct CodePipeline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActionExecutionsOutput {
         let input = ListActionExecutionsInput(
             filter: filter, 
@@ -706,7 +706,7 @@ public struct CodePipeline: AWSService {
     /// Gets a summary of all CodePipeline action types associated with your account.
     @Sendable
     @inlinable
-    public func listActionTypes(_ input: ListActionTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActionTypesOutput {
+    public func listActionTypes(_ input: ListActionTypesInput, logger: Logger = .current) async throws -> ListActionTypesOutput {
         try await self.client.execute(
             operation: "ListActionTypes", 
             path: "/", 
@@ -728,7 +728,7 @@ public struct CodePipeline: AWSService {
         actionOwnerFilter: ActionOwner? = nil,
         nextToken: String? = nil,
         regionFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActionTypesOutput {
         let input = ListActionTypesInput(
             actionOwnerFilter: actionOwnerFilter, 
@@ -741,7 +741,7 @@ public struct CodePipeline: AWSService {
     /// Lists the targets for the deploy action.
     @Sendable
     @inlinable
-    public func listDeployActionExecutionTargets(_ input: ListDeployActionExecutionTargetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeployActionExecutionTargetsOutput {
+    public func listDeployActionExecutionTargets(_ input: ListDeployActionExecutionTargetsInput, logger: Logger = .current) async throws -> ListDeployActionExecutionTargetsOutput {
         try await self.client.execute(
             operation: "ListDeployActionExecutionTargets", 
             path: "/", 
@@ -767,7 +767,7 @@ public struct CodePipeline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pipelineName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeployActionExecutionTargetsOutput {
         let input = ListDeployActionExecutionTargetsInput(
             actionExecutionId: actionExecutionId, 
@@ -782,7 +782,7 @@ public struct CodePipeline: AWSService {
     /// Gets a summary of the most recent executions for a pipeline.  When applying the filter for pipeline executions that have succeeded in the stage, the operation returns all executions in the current pipeline version beginning on February 1, 2024.
     @Sendable
     @inlinable
-    public func listPipelineExecutions(_ input: ListPipelineExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineExecutionsOutput {
+    public func listPipelineExecutions(_ input: ListPipelineExecutionsInput, logger: Logger = .current) async throws -> ListPipelineExecutionsOutput {
         try await self.client.execute(
             operation: "ListPipelineExecutions", 
             path: "/", 
@@ -806,7 +806,7 @@ public struct CodePipeline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelineExecutionsOutput {
         let input = ListPipelineExecutionsInput(
             filter: filter, 
@@ -820,7 +820,7 @@ public struct CodePipeline: AWSService {
     /// Gets a summary of all of the pipelines associated with your account.
     @Sendable
     @inlinable
-    public func listPipelines(_ input: ListPipelinesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelinesOutput {
+    public func listPipelines(_ input: ListPipelinesInput, logger: Logger = .current) async throws -> ListPipelinesOutput {
         try await self.client.execute(
             operation: "ListPipelines", 
             path: "/", 
@@ -840,7 +840,7 @@ public struct CodePipeline: AWSService {
     public func listPipelines(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelinesOutput {
         let input = ListPipelinesInput(
             maxResults: maxResults, 
@@ -852,7 +852,7 @@ public struct CodePipeline: AWSService {
     /// Lists the rule executions that have occurred in a pipeline configured for conditions with rules.
     @Sendable
     @inlinable
-    public func listRuleExecutions(_ input: ListRuleExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleExecutionsOutput {
+    public func listRuleExecutions(_ input: ListRuleExecutionsInput, logger: Logger = .current) async throws -> ListRuleExecutionsOutput {
         try await self.client.execute(
             operation: "ListRuleExecutions", 
             path: "/", 
@@ -876,7 +876,7 @@ public struct CodePipeline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleExecutionsOutput {
         let input = ListRuleExecutionsInput(
             filter: filter, 
@@ -890,7 +890,7 @@ public struct CodePipeline: AWSService {
     /// Lists the rules for the condition. For more information about conditions, see Stage conditions and How do stage conditions work?.For more information about rules, see the CodePipeline rule reference.
     @Sendable
     @inlinable
-    public func listRuleTypes(_ input: ListRuleTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleTypesOutput {
+    public func listRuleTypes(_ input: ListRuleTypesInput, logger: Logger = .current) async throws -> ListRuleTypesOutput {
         try await self.client.execute(
             operation: "ListRuleTypes", 
             path: "/", 
@@ -910,7 +910,7 @@ public struct CodePipeline: AWSService {
     public func listRuleTypes(
         regionFilter: String? = nil,
         ruleOwnerFilter: RuleOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleTypesOutput {
         let input = ListRuleTypesInput(
             regionFilter: regionFilter, 
@@ -922,7 +922,7 @@ public struct CodePipeline: AWSService {
     /// Gets the set of key-value pairs (metadata) that are used to manage the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -944,7 +944,7 @@ public struct CodePipeline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             maxResults: maxResults, 
@@ -957,7 +957,7 @@ public struct CodePipeline: AWSService {
     /// Gets a listing of all the webhooks in this Amazon Web Services Region for this account. The output lists all webhooks and includes the webhook URL and ARN and the configuration for each webhook.  If a secret token was provided, it will be redacted in the response.
     @Sendable
     @inlinable
-    public func listWebhooks(_ input: ListWebhooksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWebhooksOutput {
+    public func listWebhooks(_ input: ListWebhooksInput, logger: Logger = .current) async throws -> ListWebhooksOutput {
         try await self.client.execute(
             operation: "ListWebhooks", 
             path: "/", 
@@ -977,7 +977,7 @@ public struct CodePipeline: AWSService {
     public func listWebhooks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWebhooksOutput {
         let input = ListWebhooksInput(
             maxResults: maxResults, 
@@ -989,7 +989,7 @@ public struct CodePipeline: AWSService {
     /// Used to override a stage condition. For more information about conditions, see Stage conditions and How do stage conditions work?.
     @Sendable
     @inlinable
-    public func overrideStageCondition(_ input: OverrideStageConditionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func overrideStageCondition(_ input: OverrideStageConditionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "OverrideStageCondition", 
             path: "/", 
@@ -1013,7 +1013,7 @@ public struct CodePipeline: AWSService {
         pipelineExecutionId: String,
         pipelineName: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = OverrideStageConditionInput(
             conditionType: conditionType, 
@@ -1027,7 +1027,7 @@ public struct CodePipeline: AWSService {
     /// Returns information about any jobs for CodePipeline to act on. PollForJobs is valid only for action types with "Custom" in the owner field. If the action type contains AWS or ThirdParty in the owner field, the PollForJobs action returns an error.  When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.
     @Sendable
     @inlinable
-    public func pollForJobs(_ input: PollForJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PollForJobsOutput {
+    public func pollForJobs(_ input: PollForJobsInput, logger: Logger = .current) async throws -> PollForJobsOutput {
         try await self.client.execute(
             operation: "PollForJobs", 
             path: "/", 
@@ -1049,7 +1049,7 @@ public struct CodePipeline: AWSService {
         actionTypeId: ActionTypeId,
         maxBatchSize: Int? = nil,
         queryParam: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PollForJobsOutput {
         let input = PollForJobsInput(
             actionTypeId: actionTypeId, 
@@ -1062,7 +1062,7 @@ public struct CodePipeline: AWSService {
     /// Determines whether there are any third party jobs for a job worker to act on. Used for partner actions only.  When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts.
     @Sendable
     @inlinable
-    public func pollForThirdPartyJobs(_ input: PollForThirdPartyJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PollForThirdPartyJobsOutput {
+    public func pollForThirdPartyJobs(_ input: PollForThirdPartyJobsInput, logger: Logger = .current) async throws -> PollForThirdPartyJobsOutput {
         try await self.client.execute(
             operation: "PollForThirdPartyJobs", 
             path: "/", 
@@ -1082,7 +1082,7 @@ public struct CodePipeline: AWSService {
     public func pollForThirdPartyJobs(
         actionTypeId: ActionTypeId,
         maxBatchSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PollForThirdPartyJobsOutput {
         let input = PollForThirdPartyJobsInput(
             actionTypeId: actionTypeId, 
@@ -1094,7 +1094,7 @@ public struct CodePipeline: AWSService {
     /// Provides information to CodePipeline about new revisions to a source.
     @Sendable
     @inlinable
-    public func putActionRevision(_ input: PutActionRevisionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutActionRevisionOutput {
+    public func putActionRevision(_ input: PutActionRevisionInput, logger: Logger = .current) async throws -> PutActionRevisionOutput {
         try await self.client.execute(
             operation: "PutActionRevision", 
             path: "/", 
@@ -1118,7 +1118,7 @@ public struct CodePipeline: AWSService {
         actionRevision: ActionRevision,
         pipelineName: String,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutActionRevisionOutput {
         let input = PutActionRevisionInput(
             actionName: actionName, 
@@ -1132,7 +1132,7 @@ public struct CodePipeline: AWSService {
     /// Provides the response to a manual approval request to CodePipeline. Valid responses include Approved and Rejected.
     @Sendable
     @inlinable
-    public func putApprovalResult(_ input: PutApprovalResultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutApprovalResultOutput {
+    public func putApprovalResult(_ input: PutApprovalResultInput, logger: Logger = .current) async throws -> PutApprovalResultOutput {
         try await self.client.execute(
             operation: "PutApprovalResult", 
             path: "/", 
@@ -1158,7 +1158,7 @@ public struct CodePipeline: AWSService {
         result: ApprovalResult,
         stageName: String,
         token: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutApprovalResultOutput {
         let input = PutApprovalResultInput(
             actionName: actionName, 
@@ -1173,7 +1173,7 @@ public struct CodePipeline: AWSService {
     /// Represents the failure of a job as returned to the pipeline by a job worker. Used for custom actions only.
     @Sendable
     @inlinable
-    public func putJobFailureResult(_ input: PutJobFailureResultInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putJobFailureResult(_ input: PutJobFailureResultInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutJobFailureResult", 
             path: "/", 
@@ -1193,7 +1193,7 @@ public struct CodePipeline: AWSService {
     public func putJobFailureResult(
         failureDetails: FailureDetails,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutJobFailureResultInput(
             failureDetails: failureDetails, 
@@ -1205,7 +1205,7 @@ public struct CodePipeline: AWSService {
     /// Represents the success of a job as returned to the pipeline by a job worker. Used for custom actions only.
     @Sendable
     @inlinable
-    public func putJobSuccessResult(_ input: PutJobSuccessResultInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putJobSuccessResult(_ input: PutJobSuccessResultInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutJobSuccessResult", 
             path: "/", 
@@ -1231,7 +1231,7 @@ public struct CodePipeline: AWSService {
         executionDetails: ExecutionDetails? = nil,
         jobId: String,
         outputVariables: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutJobSuccessResultInput(
             continuationToken: continuationToken, 
@@ -1246,7 +1246,7 @@ public struct CodePipeline: AWSService {
     /// Represents the failure of a third party job as returned to the pipeline by a job worker. Used for partner actions only.
     @Sendable
     @inlinable
-    public func putThirdPartyJobFailureResult(_ input: PutThirdPartyJobFailureResultInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putThirdPartyJobFailureResult(_ input: PutThirdPartyJobFailureResultInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutThirdPartyJobFailureResult", 
             path: "/", 
@@ -1268,7 +1268,7 @@ public struct CodePipeline: AWSService {
         clientToken: String,
         failureDetails: FailureDetails,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutThirdPartyJobFailureResultInput(
             clientToken: clientToken, 
@@ -1281,7 +1281,7 @@ public struct CodePipeline: AWSService {
     /// Represents the success of a third party job as returned to the pipeline by a job worker. Used for partner actions only.
     @Sendable
     @inlinable
-    public func putThirdPartyJobSuccessResult(_ input: PutThirdPartyJobSuccessResultInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putThirdPartyJobSuccessResult(_ input: PutThirdPartyJobSuccessResultInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutThirdPartyJobSuccessResult", 
             path: "/", 
@@ -1307,7 +1307,7 @@ public struct CodePipeline: AWSService {
         currentRevision: CurrentRevision? = nil,
         executionDetails: ExecutionDetails? = nil,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutThirdPartyJobSuccessResultInput(
             clientToken: clientToken, 
@@ -1322,7 +1322,7 @@ public struct CodePipeline: AWSService {
     /// Defines a webhook and returns a unique webhook URL generated by CodePipeline. This URL can be supplied to third party source hosting providers to call every time there's a code change. When CodePipeline receives a POST request on this URL, the pipeline defined in the webhook is started as long as the POST request satisfied the authentication and filtering requirements supplied when defining the webhook. RegisterWebhookWithThirdParty and DeregisterWebhookWithThirdParty APIs can be used to automatically configure supported third parties to call the generated webhook URL.  When creating CodePipeline webhooks, do not use your own credentials or reuse the same secret token across multiple webhooks. For optimal security, generate a unique secret token for each webhook you create. The secret token is an arbitrary string that you provide, which GitHub uses to compute and sign the webhook payloads sent to CodePipeline, for protecting the integrity and authenticity of the webhook payloads. Using your own credentials or reusing the same token across multiple webhooks can lead to security vulnerabilities.   If a secret token was provided, it will be redacted in the response.
     @Sendable
     @inlinable
-    public func putWebhook(_ input: PutWebhookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutWebhookOutput {
+    public func putWebhook(_ input: PutWebhookInput, logger: Logger = .current) async throws -> PutWebhookOutput {
         try await self.client.execute(
             operation: "PutWebhook", 
             path: "/", 
@@ -1342,7 +1342,7 @@ public struct CodePipeline: AWSService {
     public func putWebhook(
         tags: [Tag]? = nil,
         webhook: WebhookDefinition,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutWebhookOutput {
         let input = PutWebhookInput(
             tags: tags, 
@@ -1354,7 +1354,7 @@ public struct CodePipeline: AWSService {
     /// Configures a connection between the webhook that was created and the external tool with events to be detected.
     @Sendable
     @inlinable
-    public func registerWebhookWithThirdParty(_ input: RegisterWebhookWithThirdPartyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterWebhookWithThirdPartyOutput {
+    public func registerWebhookWithThirdParty(_ input: RegisterWebhookWithThirdPartyInput, logger: Logger = .current) async throws -> RegisterWebhookWithThirdPartyOutput {
         try await self.client.execute(
             operation: "RegisterWebhookWithThirdParty", 
             path: "/", 
@@ -1372,7 +1372,7 @@ public struct CodePipeline: AWSService {
     @inlinable
     public func registerWebhookWithThirdParty(
         webhookName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterWebhookWithThirdPartyOutput {
         let input = RegisterWebhookWithThirdPartyInput(
             webhookName: webhookName
@@ -1383,7 +1383,7 @@ public struct CodePipeline: AWSService {
     /// You can retry a stage that has failed without having to run a pipeline again from the beginning. You do this by either retrying the failed actions in a stage or by retrying all actions in the stage starting from the first action in the stage. When you retry the failed actions in a stage, all actions that are still in progress continue working, and failed actions are triggered again. When you retry a failed stage from the first action in the stage, the stage cannot have any actions in progress. Before a stage can be retried, it must either have all actions failed or some actions failed and some succeeded.
     @Sendable
     @inlinable
-    public func retryStageExecution(_ input: RetryStageExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RetryStageExecutionOutput {
+    public func retryStageExecution(_ input: RetryStageExecutionInput, logger: Logger = .current) async throws -> RetryStageExecutionOutput {
         try await self.client.execute(
             operation: "RetryStageExecution", 
             path: "/", 
@@ -1407,7 +1407,7 @@ public struct CodePipeline: AWSService {
         pipelineName: String,
         retryMode: StageRetryMode,
         stageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetryStageExecutionOutput {
         let input = RetryStageExecutionInput(
             pipelineExecutionId: pipelineExecutionId, 
@@ -1421,7 +1421,7 @@ public struct CodePipeline: AWSService {
     /// Rolls back a stage execution.
     @Sendable
     @inlinable
-    public func rollbackStage(_ input: RollbackStageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RollbackStageOutput {
+    public func rollbackStage(_ input: RollbackStageInput, logger: Logger = .current) async throws -> RollbackStageOutput {
         try await self.client.execute(
             operation: "RollbackStage", 
             path: "/", 
@@ -1443,7 +1443,7 @@ public struct CodePipeline: AWSService {
         pipelineName: String,
         stageName: String,
         targetPipelineExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RollbackStageOutput {
         let input = RollbackStageInput(
             pipelineName: pipelineName, 
@@ -1456,7 +1456,7 @@ public struct CodePipeline: AWSService {
     /// Starts the specified pipeline. Specifically, it begins processing the latest commit to the source location specified as part of the pipeline.
     @Sendable
     @inlinable
-    public func startPipelineExecution(_ input: StartPipelineExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPipelineExecutionOutput {
+    public func startPipelineExecution(_ input: StartPipelineExecutionInput, logger: Logger = .current) async throws -> StartPipelineExecutionOutput {
         try await self.client.execute(
             operation: "StartPipelineExecution", 
             path: "/", 
@@ -1480,7 +1480,7 @@ public struct CodePipeline: AWSService {
         name: String,
         sourceRevisions: [SourceRevisionOverride]? = nil,
         variables: [PipelineVariable]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPipelineExecutionOutput {
         let input = StartPipelineExecutionInput(
             clientRequestToken: clientRequestToken, 
@@ -1494,7 +1494,7 @@ public struct CodePipeline: AWSService {
     /// Stops the specified pipeline execution. You choose to either stop the pipeline execution by completing in-progress actions without starting subsequent actions, or by abandoning in-progress actions. While completing or abandoning in-progress actions, the pipeline execution is in a Stopping state. After all in-progress actions are completed or abandoned, the pipeline execution is in a Stopped state.
     @Sendable
     @inlinable
-    public func stopPipelineExecution(_ input: StopPipelineExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopPipelineExecutionOutput {
+    public func stopPipelineExecution(_ input: StopPipelineExecutionInput, logger: Logger = .current) async throws -> StopPipelineExecutionOutput {
         try await self.client.execute(
             operation: "StopPipelineExecution", 
             path: "/", 
@@ -1518,7 +1518,7 @@ public struct CodePipeline: AWSService {
         pipelineExecutionId: String,
         pipelineName: String,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopPipelineExecutionOutput {
         let input = StopPipelineExecutionInput(
             abandon: abandon, 
@@ -1532,7 +1532,7 @@ public struct CodePipeline: AWSService {
     /// Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1552,7 +1552,7 @@ public struct CodePipeline: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1564,7 +1564,7 @@ public struct CodePipeline: AWSService {
     /// Removes tags from an Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1584,7 +1584,7 @@ public struct CodePipeline: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1596,7 +1596,7 @@ public struct CodePipeline: AWSService {
     /// Updates an action type that was created with any supported integration model, where the action type is to be used by customers of the action type provider. Use a JSON file with the action definition and UpdateActionType to provide the full structure.
     @Sendable
     @inlinable
-    public func updateActionType(_ input: UpdateActionTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateActionType(_ input: UpdateActionTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateActionType", 
             path: "/", 
@@ -1614,7 +1614,7 @@ public struct CodePipeline: AWSService {
     @inlinable
     public func updateActionType(
         actionType: ActionTypeDeclaration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateActionTypeInput(
             actionType: actionType
@@ -1625,7 +1625,7 @@ public struct CodePipeline: AWSService {
     /// Updates a specified pipeline with edits or changes to its structure. Use a JSON file with the pipeline structure and UpdatePipeline to provide the full structure of the pipeline. Updating the pipeline increases the version number of the pipeline by 1.
     @Sendable
     @inlinable
-    public func updatePipeline(_ input: UpdatePipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePipelineOutput {
+    public func updatePipeline(_ input: UpdatePipelineInput, logger: Logger = .current) async throws -> UpdatePipelineOutput {
         try await self.client.execute(
             operation: "UpdatePipeline", 
             path: "/", 
@@ -1643,7 +1643,7 @@ public struct CodePipeline: AWSService {
     @inlinable
     public func updatePipeline(
         pipeline: PipelineDeclaration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePipelineOutput {
         let input = UpdatePipelineInput(
             pipeline: pipeline
@@ -1673,7 +1673,7 @@ extension CodePipeline {
     @inlinable
     public func listActionExecutionsPaginator(
         _ input: ListActionExecutionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActionExecutionsInput, ListActionExecutionsOutput> {
         return .init(
             input: input,
@@ -1695,7 +1695,7 @@ extension CodePipeline {
         filter: ActionExecutionFilter? = nil,
         maxResults: Int? = nil,
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActionExecutionsInput, ListActionExecutionsOutput> {
         let input = ListActionExecutionsInput(
             filter: filter, 
@@ -1713,7 +1713,7 @@ extension CodePipeline {
     @inlinable
     public func listActionTypesPaginator(
         _ input: ListActionTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActionTypesInput, ListActionTypesOutput> {
         return .init(
             input: input,
@@ -1733,7 +1733,7 @@ extension CodePipeline {
     public func listActionTypesPaginator(
         actionOwnerFilter: ActionOwner? = nil,
         regionFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActionTypesInput, ListActionTypesOutput> {
         let input = ListActionTypesInput(
             actionOwnerFilter: actionOwnerFilter, 
@@ -1750,7 +1750,7 @@ extension CodePipeline {
     @inlinable
     public func listDeployActionExecutionTargetsPaginator(
         _ input: ListDeployActionExecutionTargetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeployActionExecutionTargetsInput, ListDeployActionExecutionTargetsOutput> {
         return .init(
             input: input,
@@ -1774,7 +1774,7 @@ extension CodePipeline {
         filters: [TargetFilter]? = nil,
         maxResults: Int? = nil,
         pipelineName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeployActionExecutionTargetsInput, ListDeployActionExecutionTargetsOutput> {
         let input = ListDeployActionExecutionTargetsInput(
             actionExecutionId: actionExecutionId, 
@@ -1793,7 +1793,7 @@ extension CodePipeline {
     @inlinable
     public func listPipelineExecutionsPaginator(
         _ input: ListPipelineExecutionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelineExecutionsInput, ListPipelineExecutionsOutput> {
         return .init(
             input: input,
@@ -1815,7 +1815,7 @@ extension CodePipeline {
         filter: PipelineExecutionFilter? = nil,
         maxResults: Int? = nil,
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelineExecutionsInput, ListPipelineExecutionsOutput> {
         let input = ListPipelineExecutionsInput(
             filter: filter, 
@@ -1833,7 +1833,7 @@ extension CodePipeline {
     @inlinable
     public func listPipelinesPaginator(
         _ input: ListPipelinesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelinesInput, ListPipelinesOutput> {
         return .init(
             input: input,
@@ -1851,7 +1851,7 @@ extension CodePipeline {
     @inlinable
     public func listPipelinesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelinesInput, ListPipelinesOutput> {
         let input = ListPipelinesInput(
             maxResults: maxResults
@@ -1867,7 +1867,7 @@ extension CodePipeline {
     @inlinable
     public func listRuleExecutionsPaginator(
         _ input: ListRuleExecutionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRuleExecutionsInput, ListRuleExecutionsOutput> {
         return .init(
             input: input,
@@ -1889,7 +1889,7 @@ extension CodePipeline {
         filter: RuleExecutionFilter? = nil,
         maxResults: Int? = nil,
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRuleExecutionsInput, ListRuleExecutionsOutput> {
         let input = ListRuleExecutionsInput(
             filter: filter, 
@@ -1907,7 +1907,7 @@ extension CodePipeline {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         return .init(
             input: input,
@@ -1927,7 +1927,7 @@ extension CodePipeline {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         let input = ListTagsForResourceInput(
             maxResults: maxResults, 
@@ -1944,7 +1944,7 @@ extension CodePipeline {
     @inlinable
     public func listWebhooksPaginator(
         _ input: ListWebhooksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWebhooksInput, ListWebhooksOutput> {
         return .init(
             input: input,
@@ -1962,7 +1962,7 @@ extension CodePipeline {
     @inlinable
     public func listWebhooksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWebhooksInput, ListWebhooksOutput> {
         let input = ListWebhooksInput(
             maxResults: maxResults

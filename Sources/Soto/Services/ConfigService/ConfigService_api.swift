@@ -152,7 +152,7 @@ public struct ConfigService: AWSService {
     /// Adds all resource types specified in the ResourceTypes list to the RecordingGroup of specified configuration recorder and includes those resource types when recording. For this operation, the specified configuration recorder must use a RecordingStrategy that is either INCLUSION_BY_RESOURCE_TYPES or EXCLUSION_BY_RESOURCE_TYPES.
     @Sendable
     @inlinable
-    public func associateResourceTypes(_ input: AssociateResourceTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateResourceTypesResponse {
+    public func associateResourceTypes(_ input: AssociateResourceTypesRequest, logger: Logger = .current) async throws -> AssociateResourceTypesResponse {
         try await self.client.execute(
             operation: "AssociateResourceTypes", 
             path: "/", 
@@ -172,7 +172,7 @@ public struct ConfigService: AWSService {
     public func associateResourceTypes(
         configurationRecorderArn: String,
         resourceTypes: [ResourceType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateResourceTypesResponse {
         let input = AssociateResourceTypesRequest(
             configurationRecorderArn: configurationRecorderArn, 
@@ -185,7 +185,7 @@ public struct ConfigService: AWSService {
     /// 			If there are no unprocessed resources, the operation returns an empty unprocessedResourceIdentifiers list.     The API does not return results for deleted resources.   The API does not return tags and relationships.
     @Sendable
     @inlinable
-    public func batchGetAggregateResourceConfig(_ input: BatchGetAggregateResourceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAggregateResourceConfigResponse {
+    public func batchGetAggregateResourceConfig(_ input: BatchGetAggregateResourceConfigRequest, logger: Logger = .current) async throws -> BatchGetAggregateResourceConfigResponse {
         try await self.client.execute(
             operation: "BatchGetAggregateResourceConfig", 
             path: "/", 
@@ -206,7 +206,7 @@ public struct ConfigService: AWSService {
     public func batchGetAggregateResourceConfig(
         configurationAggregatorName: String,
         resourceIdentifiers: [AggregateResourceIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAggregateResourceConfigResponse {
         let input = BatchGetAggregateResourceConfigRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -226,7 +226,7 @@ public struct ConfigService: AWSService {
     /// 						response.
     @Sendable
     @inlinable
-    public func batchGetResourceConfig(_ input: BatchGetResourceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetResourceConfigResponse {
+    public func batchGetResourceConfig(_ input: BatchGetResourceConfigRequest, logger: Logger = .current) async throws -> BatchGetResourceConfigResponse {
         try await self.client.execute(
             operation: "BatchGetResourceConfig", 
             path: "/", 
@@ -252,7 +252,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func batchGetResourceConfig(
         resourceKeys: [ResourceKey],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetResourceConfigResponse {
         let input = BatchGetResourceConfigRequest(
             resourceKeys: resourceKeys
@@ -264,7 +264,7 @@ public struct ConfigService: AWSService {
     /// 			configuration aggregator account in a specified region.
     @Sendable
     @inlinable
-    public func deleteAggregationAuthorization(_ input: DeleteAggregationAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAggregationAuthorization(_ input: DeleteAggregationAuthorizationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAggregationAuthorization", 
             path: "/", 
@@ -285,7 +285,7 @@ public struct ConfigService: AWSService {
     public func deleteAggregationAuthorization(
         authorizedAccountId: String,
         authorizedAwsRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAggregationAuthorizationRequest(
             authorizedAccountId: authorizedAccountId, 
@@ -307,7 +307,7 @@ public struct ConfigService: AWSService {
     /// 				when recording is disabled for AWS::Config::ResourceCompliance, rule evaluations will not be recorded in the associated resource’s history.
     @Sendable
     @inlinable
-    public func deleteConfigRule(_ input: DeleteConfigRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfigRule(_ input: DeleteConfigRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfigRule", 
             path: "/", 
@@ -335,7 +335,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteConfigRule(
         configRuleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfigRuleRequest(
             configRuleName: configRuleName
@@ -347,7 +347,7 @@ public struct ConfigService: AWSService {
     /// 			aggregated data associated with the aggregator.
     @Sendable
     @inlinable
-    public func deleteConfigurationAggregator(_ input: DeleteConfigurationAggregatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfigurationAggregator(_ input: DeleteConfigurationAggregatorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfigurationAggregator", 
             path: "/", 
@@ -366,7 +366,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteConfigurationAggregator(
         configurationAggregatorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfigurationAggregatorRequest(
             configurationAggregatorName: configurationAggregatorName
@@ -382,7 +382,7 @@ public struct ConfigService: AWSService {
     /// 			you have created a new customer managed configuration recorder.
     @Sendable
     @inlinable
-    public func deleteConfigurationRecorder(_ input: DeleteConfigurationRecorderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfigurationRecorder(_ input: DeleteConfigurationRecorderRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfigurationRecorder", 
             path: "/", 
@@ -405,7 +405,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteConfigurationRecorder(
         configurationRecorderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfigurationRecorderRequest(
             configurationRecorderName: configurationRecorderName
@@ -422,7 +422,7 @@ public struct ConfigService: AWSService {
     /// 				when recording is disabled for AWS::Config::ResourceCompliance, rule evaluations will not be recorded in the associated resource’s history.
     @Sendable
     @inlinable
-    public func deleteConformancePack(_ input: DeleteConformancePackRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConformancePack(_ input: DeleteConformancePackRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConformancePack", 
             path: "/", 
@@ -446,7 +446,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteConformancePack(
         conformancePackName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConformancePackRequest(
             conformancePackName: conformancePackName
@@ -457,7 +457,7 @@ public struct ConfigService: AWSService {
     /// Deletes the specified connector.
     @Sendable
     @inlinable
-    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnector", 
             path: "/", 
@@ -475,7 +475,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteConnector(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectorRequest(
             arn: arn
@@ -486,7 +486,7 @@ public struct ConfigService: AWSService {
     /// Deletes the delivery channel. Before you can delete the delivery channel, you must stop the customer managed configuration recorder. You can use the StopConfigurationRecorder operation to stop the customer managed configuration recorder.
     @Sendable
     @inlinable
-    public func deleteDeliveryChannel(_ input: DeleteDeliveryChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeliveryChannel(_ input: DeleteDeliveryChannelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeliveryChannel", 
             path: "/", 
@@ -504,7 +504,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteDeliveryChannel(
         deliveryChannelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeliveryChannelRequest(
             deliveryChannelName: deliveryChannelName
@@ -518,7 +518,7 @@ public struct ConfigService: AWSService {
     /// 			your Amazon Web Services resources against the rule.
     @Sendable
     @inlinable
-    public func deleteEvaluationResults(_ input: DeleteEvaluationResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEvaluationResultsResponse {
+    public func deleteEvaluationResults(_ input: DeleteEvaluationResultsRequest, logger: Logger = .current) async throws -> DeleteEvaluationResultsResponse {
         try await self.client.execute(
             operation: "DeleteEvaluationResults", 
             path: "/", 
@@ -539,7 +539,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteEvaluationResults(
         configRuleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEvaluationResultsResponse {
         let input = DeleteEvaluationResultsRequest(
             configRuleName: configRuleName
@@ -557,7 +557,7 @@ public struct ConfigService: AWSService {
     /// 				when recording is disabled for AWS::Config::ResourceCompliance, rule evaluations will not be recorded in the associated resource’s history.
     @Sendable
     @inlinable
-    public func deleteOrganizationConfigRule(_ input: DeleteOrganizationConfigRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOrganizationConfigRule(_ input: DeleteOrganizationConfigRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOrganizationConfigRule", 
             path: "/", 
@@ -582,7 +582,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteOrganizationConfigRule(
         organizationConfigRuleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteOrganizationConfigRuleRequest(
             organizationConfigRuleName: organizationConfigRuleName
@@ -601,7 +601,7 @@ public struct ConfigService: AWSService {
     /// 				when recording is disabled for AWS::Config::ResourceCompliance, rule evaluations will not be recorded in the associated resource’s history.
     @Sendable
     @inlinable
-    public func deleteOrganizationConformancePack(_ input: DeleteOrganizationConformancePackRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOrganizationConformancePack(_ input: DeleteOrganizationConformancePackRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOrganizationConformancePack", 
             path: "/", 
@@ -627,7 +627,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteOrganizationConformancePack(
         organizationConformancePackName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteOrganizationConformancePackRequest(
             organizationConformancePackName: organizationConformancePackName
@@ -639,7 +639,7 @@ public struct ConfigService: AWSService {
     /// 			aggregator account in a specified region.
     @Sendable
     @inlinable
-    public func deletePendingAggregationRequest(_ input: DeletePendingAggregationRequestRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePendingAggregationRequest(_ input: DeletePendingAggregationRequestRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePendingAggregationRequest", 
             path: "/", 
@@ -660,7 +660,7 @@ public struct ConfigService: AWSService {
     public func deletePendingAggregationRequest(
         requesterAccountId: String,
         requesterAwsRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePendingAggregationRequestRequest(
             requesterAccountId: requesterAccountId, 
@@ -672,7 +672,7 @@ public struct ConfigService: AWSService {
     /// Deletes the remediation configuration.
     @Sendable
     @inlinable
-    public func deleteRemediationConfiguration(_ input: DeleteRemediationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRemediationConfigurationResponse {
+    public func deleteRemediationConfiguration(_ input: DeleteRemediationConfigurationRequest, logger: Logger = .current) async throws -> DeleteRemediationConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteRemediationConfiguration", 
             path: "/", 
@@ -692,7 +692,7 @@ public struct ConfigService: AWSService {
     public func deleteRemediationConfiguration(
         configRuleName: String,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRemediationConfigurationResponse {
         let input = DeleteRemediationConfigurationRequest(
             configRuleName: configRuleName, 
@@ -705,7 +705,7 @@ public struct ConfigService: AWSService {
     /// 			Remediation exceptions blocks auto-remediation until the exception is cleared.
     @Sendable
     @inlinable
-    public func deleteRemediationExceptions(_ input: DeleteRemediationExceptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRemediationExceptionsResponse {
+    public func deleteRemediationExceptions(_ input: DeleteRemediationExceptionsRequest, logger: Logger = .current) async throws -> DeleteRemediationExceptionsResponse {
         try await self.client.execute(
             operation: "DeleteRemediationExceptions", 
             path: "/", 
@@ -726,7 +726,7 @@ public struct ConfigService: AWSService {
     public func deleteRemediationExceptions(
         configRuleName: String,
         resourceKeys: [RemediationExceptionResourceKey],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRemediationExceptionsResponse {
         let input = DeleteRemediationExceptionsRequest(
             configRuleName: configRuleName, 
@@ -739,7 +739,7 @@ public struct ConfigService: AWSService {
     ///
     @Sendable
     @inlinable
-    public func deleteResourceConfig(_ input: DeleteResourceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourceConfig(_ input: DeleteResourceConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourceConfig", 
             path: "/", 
@@ -760,7 +760,7 @@ public struct ConfigService: AWSService {
     public func deleteResourceConfig(
         resourceId: String,
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourceConfigRequest(
             resourceId: resourceId, 
@@ -772,7 +772,7 @@ public struct ConfigService: AWSService {
     /// Deletes the retention configuration.
     @Sendable
     @inlinable
-    public func deleteRetentionConfiguration(_ input: DeleteRetentionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRetentionConfiguration(_ input: DeleteRetentionConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRetentionConfiguration", 
             path: "/", 
@@ -790,7 +790,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteRetentionConfiguration(
         retentionConfigurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRetentionConfigurationRequest(
             retentionConfigurationName: retentionConfigurationName
@@ -805,7 +805,7 @@ public struct ConfigService: AWSService {
     /// 			you have created a new service-linked configuration recorder for the same service.   The recording scope determines if you receive configuration items  The recording scope is set by the service that is linked to the configuration recorder and determines whether you receive configuration items (CIs) in the delivery channel. If the recording scope is internal, you will not receive CIs in the delivery channel.
     @Sendable
     @inlinable
-    public func deleteServiceLinkedConfigurationRecorder(_ input: DeleteServiceLinkedConfigurationRecorderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceLinkedConfigurationRecorderResponse {
+    public func deleteServiceLinkedConfigurationRecorder(_ input: DeleteServiceLinkedConfigurationRecorderRequest, logger: Logger = .current) async throws -> DeleteServiceLinkedConfigurationRecorderResponse {
         try await self.client.execute(
             operation: "DeleteServiceLinkedConfigurationRecorder", 
             path: "/", 
@@ -829,7 +829,7 @@ public struct ConfigService: AWSService {
     public func deleteServiceLinkedConfigurationRecorder(
         arn: String? = nil,
         servicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceLinkedConfigurationRecorderResponse {
         let input = DeleteServiceLinkedConfigurationRecorderRequest(
             arn: arn, 
@@ -841,7 +841,7 @@ public struct ConfigService: AWSService {
     /// Deletes the stored query for a single Amazon Web Services account and a single Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func deleteStoredQuery(_ input: DeleteStoredQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStoredQueryResponse {
+    public func deleteStoredQuery(_ input: DeleteStoredQueryRequest, logger: Logger = .current) async throws -> DeleteStoredQueryResponse {
         try await self.client.execute(
             operation: "DeleteStoredQuery", 
             path: "/", 
@@ -859,7 +859,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deleteStoredQuery(
         queryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStoredQueryResponse {
         let input = DeleteStoredQueryRequest(
             queryName: queryName
@@ -875,7 +875,7 @@ public struct ConfigService: AWSService {
     /// 					failed.
     @Sendable
     @inlinable
-    public func deliverConfigSnapshot(_ input: DeliverConfigSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeliverConfigSnapshotResponse {
+    public func deliverConfigSnapshot(_ input: DeliverConfigSnapshotRequest, logger: Logger = .current) async throws -> DeliverConfigSnapshotResponse {
         try await self.client.execute(
             operation: "DeliverConfigSnapshot", 
             path: "/", 
@@ -898,7 +898,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func deliverConfigSnapshot(
         deliveryChannelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeliverConfigSnapshotResponse {
         let input = DeliverConfigSnapshotRequest(
             deliveryChannelName: deliveryChannelName
@@ -913,7 +913,7 @@ public struct ConfigService: AWSService {
     /// 				page.
     @Sendable
     @inlinable
-    public func describeAggregateComplianceByConfigRules(_ input: DescribeAggregateComplianceByConfigRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAggregateComplianceByConfigRulesResponse {
+    public func describeAggregateComplianceByConfigRules(_ input: DescribeAggregateComplianceByConfigRulesRequest, logger: Logger = .current) async throws -> DescribeAggregateComplianceByConfigRulesResponse {
         try await self.client.execute(
             operation: "DescribeAggregateComplianceByConfigRules", 
             path: "/", 
@@ -941,7 +941,7 @@ public struct ConfigService: AWSService {
         filters: ConfigRuleComplianceFilters? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAggregateComplianceByConfigRulesResponse {
         let input = DescribeAggregateComplianceByConfigRulesRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -956,7 +956,7 @@ public struct ConfigService: AWSService {
     /// 			conformance pack. Also returns the total rule count which includes compliant rules, noncompliant rules, and rules that cannot be evaluated due to insufficient data.  The results can return an empty result page, but if you have a nextToken, the results are displayed on the next page.
     @Sendable
     @inlinable
-    public func describeAggregateComplianceByConformancePacks(_ input: DescribeAggregateComplianceByConformancePacksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAggregateComplianceByConformancePacksResponse {
+    public func describeAggregateComplianceByConformancePacks(_ input: DescribeAggregateComplianceByConformancePacksRequest, logger: Logger = .current) async throws -> DescribeAggregateComplianceByConformancePacksResponse {
         try await self.client.execute(
             operation: "DescribeAggregateComplianceByConformancePacks", 
             path: "/", 
@@ -981,7 +981,7 @@ public struct ConfigService: AWSService {
         filters: AggregateConformancePackComplianceFilters? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAggregateComplianceByConformancePacksResponse {
         let input = DescribeAggregateComplianceByConformancePacksRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -996,7 +996,7 @@ public struct ConfigService: AWSService {
     /// 			accounts and regions.
     @Sendable
     @inlinable
-    public func describeAggregationAuthorizations(_ input: DescribeAggregationAuthorizationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAggregationAuthorizationsResponse {
+    public func describeAggregationAuthorizations(_ input: DescribeAggregationAuthorizationsRequest, logger: Logger = .current) async throws -> DescribeAggregationAuthorizationsResponse {
         try await self.client.execute(
             operation: "DescribeAggregationAuthorizations", 
             path: "/", 
@@ -1017,7 +1017,7 @@ public struct ConfigService: AWSService {
     public func describeAggregationAuthorizations(
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAggregationAuthorizationsResponse {
         let input = DescribeAggregationAuthorizationsRequest(
             limit: limit, 
@@ -1048,7 +1048,7 @@ public struct ConfigService: AWSService {
     /// 					the rule's scope.
     @Sendable
     @inlinable
-    public func describeComplianceByConfigRule(_ input: DescribeComplianceByConfigRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComplianceByConfigRuleResponse {
+    public func describeComplianceByConfigRule(_ input: DescribeComplianceByConfigRuleRequest, logger: Logger = .current) async throws -> DescribeComplianceByConfigRuleResponse {
         try await self.client.execute(
             operation: "DescribeComplianceByConfigRule", 
             path: "/", 
@@ -1089,7 +1089,7 @@ public struct ConfigService: AWSService {
         complianceTypes: [ComplianceType]? = nil,
         configRuleNames: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComplianceByConfigRuleResponse {
         let input = DescribeComplianceByConfigRuleRequest(
             complianceTypes: complianceTypes, 
@@ -1121,7 +1121,7 @@ public struct ConfigService: AWSService {
     /// 					the rule's scope.
     @Sendable
     @inlinable
-    public func describeComplianceByResource(_ input: DescribeComplianceByResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComplianceByResourceResponse {
+    public func describeComplianceByResource(_ input: DescribeComplianceByResourceRequest, logger: Logger = .current) async throws -> DescribeComplianceByResourceResponse {
         try await self.client.execute(
             operation: "DescribeComplianceByResource", 
             path: "/", 
@@ -1166,7 +1166,7 @@ public struct ConfigService: AWSService {
         nextToken: String? = nil,
         resourceId: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComplianceByResourceResponse {
         let input = DescribeComplianceByResourceRequest(
             complianceTypes: complianceTypes, 
@@ -1182,7 +1182,7 @@ public struct ConfigService: AWSService {
     /// 			the rule, and the related error for the last failure.
     @Sendable
     @inlinable
-    public func describeConfigRuleEvaluationStatus(_ input: DescribeConfigRuleEvaluationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigRuleEvaluationStatusResponse {
+    public func describeConfigRuleEvaluationStatus(_ input: DescribeConfigRuleEvaluationStatusRequest, logger: Logger = .current) async throws -> DescribeConfigRuleEvaluationStatusResponse {
         try await self.client.execute(
             operation: "DescribeConfigRuleEvaluationStatus", 
             path: "/", 
@@ -1205,7 +1205,7 @@ public struct ConfigService: AWSService {
         configRuleNames: [String]? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigRuleEvaluationStatusResponse {
         let input = DescribeConfigRuleEvaluationStatusRequest(
             configRuleNames: configRuleNames, 
@@ -1218,7 +1218,7 @@ public struct ConfigService: AWSService {
     /// Returns details about your Config rules.
     @Sendable
     @inlinable
-    public func describeConfigRules(_ input: DescribeConfigRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigRulesResponse {
+    public func describeConfigRules(_ input: DescribeConfigRulesRequest, logger: Logger = .current) async throws -> DescribeConfigRulesResponse {
         try await self.client.execute(
             operation: "DescribeConfigRules", 
             path: "/", 
@@ -1240,7 +1240,7 @@ public struct ConfigService: AWSService {
         configRuleNames: [String]? = nil,
         filters: DescribeConfigRulesFilters? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigRulesResponse {
         let input = DescribeConfigRulesRequest(
             configRuleNames: configRuleNames, 
@@ -1254,7 +1254,7 @@ public struct ConfigService: AWSService {
     /// 			The status includes information about the last time Config verified authorization between the source account and an aggregator account. In case of a failure, the status contains the related error code or message.
     @Sendable
     @inlinable
-    public func describeConfigurationAggregatorSourcesStatus(_ input: DescribeConfigurationAggregatorSourcesStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationAggregatorSourcesStatusResponse {
+    public func describeConfigurationAggregatorSourcesStatus(_ input: DescribeConfigurationAggregatorSourcesStatusRequest, logger: Logger = .current) async throws -> DescribeConfigurationAggregatorSourcesStatusResponse {
         try await self.client.execute(
             operation: "DescribeConfigurationAggregatorSourcesStatus", 
             path: "/", 
@@ -1279,7 +1279,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         updateStatus: [AggregatedSourceStatusType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationAggregatorSourcesStatusResponse {
         let input = DescribeConfigurationAggregatorSourcesStatusRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -1296,7 +1296,7 @@ public struct ConfigService: AWSService {
     /// 			with the account.
     @Sendable
     @inlinable
-    public func describeConfigurationAggregators(_ input: DescribeConfigurationAggregatorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationAggregatorsResponse {
+    public func describeConfigurationAggregators(_ input: DescribeConfigurationAggregatorsRequest, logger: Logger = .current) async throws -> DescribeConfigurationAggregatorsResponse {
         try await self.client.execute(
             operation: "DescribeConfigurationAggregators", 
             path: "/", 
@@ -1321,7 +1321,7 @@ public struct ConfigService: AWSService {
         configurationAggregatorNames: [String]? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationAggregatorsResponse {
         let input = DescribeConfigurationAggregatorsRequest(
             configurationAggregatorNames: configurationAggregatorNames, 
@@ -1336,7 +1336,7 @@ public struct ConfigService: AWSService {
     /// 			account, if applicable.  When making a request to this operation, you can only specify one configuration recorder.
     @Sendable
     @inlinable
-    public func describeConfigurationRecorderStatus(_ input: DescribeConfigurationRecorderStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationRecorderStatusResponse {
+    public func describeConfigurationRecorderStatus(_ input: DescribeConfigurationRecorderStatusRequest, logger: Logger = .current) async throws -> DescribeConfigurationRecorderStatusResponse {
         try await self.client.execute(
             operation: "DescribeConfigurationRecorderStatus", 
             path: "/", 
@@ -1360,7 +1360,7 @@ public struct ConfigService: AWSService {
         arn: String? = nil,
         configurationRecorderNames: [String]? = nil,
         servicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationRecorderStatusResponse {
         let input = DescribeConfigurationRecorderStatusRequest(
             arn: arn, 
@@ -1374,7 +1374,7 @@ public struct ConfigService: AWSService {
     /// 			account, if applicable.  When making a request to this operation, you can only specify one configuration recorder.
     @Sendable
     @inlinable
-    public func describeConfigurationRecorders(_ input: DescribeConfigurationRecordersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationRecordersResponse {
+    public func describeConfigurationRecorders(_ input: DescribeConfigurationRecordersRequest, logger: Logger = .current) async throws -> DescribeConfigurationRecordersResponse {
         try await self.client.execute(
             operation: "DescribeConfigurationRecorders", 
             path: "/", 
@@ -1397,7 +1397,7 @@ public struct ConfigService: AWSService {
         arn: String? = nil,
         configurationRecorderNames: [String]? = nil,
         servicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationRecordersResponse {
         let input = DescribeConfigurationRecordersRequest(
             arn: arn, 
@@ -1410,7 +1410,7 @@ public struct ConfigService: AWSService {
     /// Returns compliance details for each rule in that conformance pack.  You must provide exact rule names.
     @Sendable
     @inlinable
-    public func describeConformancePackCompliance(_ input: DescribeConformancePackComplianceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConformancePackComplianceResponse {
+    public func describeConformancePackCompliance(_ input: DescribeConformancePackComplianceRequest, logger: Logger = .current) async throws -> DescribeConformancePackComplianceResponse {
         try await self.client.execute(
             operation: "DescribeConformancePackCompliance", 
             path: "/", 
@@ -1434,7 +1434,7 @@ public struct ConfigService: AWSService {
         filters: ConformancePackComplianceFilters? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConformancePackComplianceResponse {
         let input = DescribeConformancePackComplianceRequest(
             conformancePackName: conformancePackName, 
@@ -1448,7 +1448,7 @@ public struct ConfigService: AWSService {
     /// Provides one or more conformance packs deployment status.  If there are no conformance packs then you will see an empty result.
     @Sendable
     @inlinable
-    public func describeConformancePackStatus(_ input: DescribeConformancePackStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConformancePackStatusResponse {
+    public func describeConformancePackStatus(_ input: DescribeConformancePackStatusRequest, logger: Logger = .current) async throws -> DescribeConformancePackStatusResponse {
         try await self.client.execute(
             operation: "DescribeConformancePackStatus", 
             path: "/", 
@@ -1470,7 +1470,7 @@ public struct ConfigService: AWSService {
         conformancePackNames: [String]? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConformancePackStatusResponse {
         let input = DescribeConformancePackStatusRequest(
             conformancePackNames: conformancePackNames, 
@@ -1483,7 +1483,7 @@ public struct ConfigService: AWSService {
     /// Returns a list of one or more conformance packs.
     @Sendable
     @inlinable
-    public func describeConformancePacks(_ input: DescribeConformancePacksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConformancePacksResponse {
+    public func describeConformancePacks(_ input: DescribeConformancePacksRequest, logger: Logger = .current) async throws -> DescribeConformancePacksResponse {
         try await self.client.execute(
             operation: "DescribeConformancePacks", 
             path: "/", 
@@ -1505,7 +1505,7 @@ public struct ConfigService: AWSService {
         conformancePackNames: [String]? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConformancePacksResponse {
         let input = DescribeConformancePacksRequest(
             conformancePackNames: conformancePackNames, 
@@ -1522,7 +1522,7 @@ public struct ConfigService: AWSService {
     /// 				region in your account.
     @Sendable
     @inlinable
-    public func describeDeliveryChannelStatus(_ input: DescribeDeliveryChannelStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeliveryChannelStatusResponse {
+    public func describeDeliveryChannelStatus(_ input: DescribeDeliveryChannelStatusRequest, logger: Logger = .current) async throws -> DescribeDeliveryChannelStatusResponse {
         try await self.client.execute(
             operation: "DescribeDeliveryChannelStatus", 
             path: "/", 
@@ -1544,7 +1544,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func describeDeliveryChannelStatus(
         deliveryChannelNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeliveryChannelStatusResponse {
         let input = DescribeDeliveryChannelStatusRequest(
             deliveryChannelNames: deliveryChannelNames
@@ -1558,7 +1558,7 @@ public struct ConfigService: AWSService {
     /// 				region in your account.
     @Sendable
     @inlinable
-    public func describeDeliveryChannels(_ input: DescribeDeliveryChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeliveryChannelsResponse {
+    public func describeDeliveryChannels(_ input: DescribeDeliveryChannelsRequest, logger: Logger = .current) async throws -> DescribeDeliveryChannelsResponse {
         try await self.client.execute(
             operation: "DescribeDeliveryChannels", 
             path: "/", 
@@ -1579,7 +1579,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func describeDeliveryChannels(
         deliveryChannelNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeliveryChannelsResponse {
         let input = DescribeDeliveryChannelsRequest(
             deliveryChannelNames: deliveryChannelNames
@@ -1593,7 +1593,7 @@ public struct ConfigService: AWSService {
     /// 			It is only applicable, when you request all the organization Config rules.
     @Sendable
     @inlinable
-    public func describeOrganizationConfigRuleStatuses(_ input: DescribeOrganizationConfigRuleStatusesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConfigRuleStatusesResponse {
+    public func describeOrganizationConfigRuleStatuses(_ input: DescribeOrganizationConfigRuleStatusesRequest, logger: Logger = .current) async throws -> DescribeOrganizationConfigRuleStatusesResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConfigRuleStatuses", 
             path: "/", 
@@ -1618,7 +1618,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         organizationConfigRuleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationConfigRuleStatusesResponse {
         let input = DescribeOrganizationConfigRuleStatusesRequest(
             limit: limit, 
@@ -1641,7 +1641,7 @@ public struct ConfigService: AWSService {
     /// 				those APIs.
     @Sendable
     @inlinable
-    public func describeOrganizationConfigRules(_ input: DescribeOrganizationConfigRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConfigRulesResponse {
+    public func describeOrganizationConfigRules(_ input: DescribeOrganizationConfigRulesRequest, logger: Logger = .current) async throws -> DescribeOrganizationConfigRulesResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConfigRules", 
             path: "/", 
@@ -1673,7 +1673,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         organizationConfigRuleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationConfigRulesResponse {
         let input = DescribeOrganizationConfigRulesRequest(
             limit: limit, 
@@ -1689,7 +1689,7 @@ public struct ConfigService: AWSService {
     /// 				They are only applicable, when you request all the organization conformance packs.
     @Sendable
     @inlinable
-    public func describeOrganizationConformancePackStatuses(_ input: DescribeOrganizationConformancePackStatusesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConformancePackStatusesResponse {
+    public func describeOrganizationConformancePackStatuses(_ input: DescribeOrganizationConformancePackStatusesRequest, logger: Logger = .current) async throws -> DescribeOrganizationConformancePackStatusesResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConformancePackStatuses", 
             path: "/", 
@@ -1714,7 +1714,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         organizationConformancePackNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationConformancePackStatusesResponse {
         let input = DescribeOrganizationConformancePackStatusesRequest(
             limit: limit, 
@@ -1737,7 +1737,7 @@ public struct ConfigService: AWSService {
     /// 				those APIs.
     @Sendable
     @inlinable
-    public func describeOrganizationConformancePacks(_ input: DescribeOrganizationConformancePacksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConformancePacksResponse {
+    public func describeOrganizationConformancePacks(_ input: DescribeOrganizationConformancePacksRequest, logger: Logger = .current) async throws -> DescribeOrganizationConformancePacksResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConformancePacks", 
             path: "/", 
@@ -1769,7 +1769,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         organizationConformancePackNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationConformancePacksResponse {
         let input = DescribeOrganizationConformancePacksRequest(
             limit: limit, 
@@ -1782,7 +1782,7 @@ public struct ConfigService: AWSService {
     /// Returns a list of all pending aggregation requests.
     @Sendable
     @inlinable
-    public func describePendingAggregationRequests(_ input: DescribePendingAggregationRequestsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePendingAggregationRequestsResponse {
+    public func describePendingAggregationRequests(_ input: DescribePendingAggregationRequestsRequest, logger: Logger = .current) async throws -> DescribePendingAggregationRequestsResponse {
         try await self.client.execute(
             operation: "DescribePendingAggregationRequests", 
             path: "/", 
@@ -1802,7 +1802,7 @@ public struct ConfigService: AWSService {
     public func describePendingAggregationRequests(
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePendingAggregationRequestsResponse {
         let input = DescribePendingAggregationRequestsRequest(
             limit: limit, 
@@ -1814,7 +1814,7 @@ public struct ConfigService: AWSService {
     /// Returns the details of one or more remediation configurations.
     @Sendable
     @inlinable
-    public func describeRemediationConfigurations(_ input: DescribeRemediationConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRemediationConfigurationsResponse {
+    public func describeRemediationConfigurations(_ input: DescribeRemediationConfigurationsRequest, logger: Logger = .current) async throws -> DescribeRemediationConfigurationsResponse {
         try await self.client.execute(
             operation: "DescribeRemediationConfigurations", 
             path: "/", 
@@ -1832,7 +1832,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func describeRemediationConfigurations(
         configRuleNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRemediationConfigurationsResponse {
         let input = DescribeRemediationConfigurationsRequest(
             configRuleNames: configRuleNames
@@ -1845,7 +1845,7 @@ public struct ConfigService: AWSService {
     /// 				Remediation exceptions blocks auto-remediation until the exception is cleared. When you specify the limit and the next token, you receive a paginated response.  Limit and next token are not applicable if you request resources in batch. It is only applicable, when you request all resources.
     @Sendable
     @inlinable
-    public func describeRemediationExceptions(_ input: DescribeRemediationExceptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRemediationExceptionsResponse {
+    public func describeRemediationExceptions(_ input: DescribeRemediationExceptionsRequest, logger: Logger = .current) async throws -> DescribeRemediationExceptionsResponse {
         try await self.client.execute(
             operation: "DescribeRemediationExceptions", 
             path: "/", 
@@ -1871,7 +1871,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         resourceKeys: [RemediationExceptionResourceKey]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRemediationExceptionsResponse {
         let input = DescribeRemediationExceptionsRequest(
             configRuleName: configRuleName, 
@@ -1886,7 +1886,7 @@ public struct ConfigService: AWSService {
     /// 			When you specify the limit and the next token, you receive a paginated response.
     @Sendable
     @inlinable
-    public func describeRemediationExecutionStatus(_ input: DescribeRemediationExecutionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRemediationExecutionStatusResponse {
+    public func describeRemediationExecutionStatus(_ input: DescribeRemediationExecutionStatusRequest, logger: Logger = .current) async throws -> DescribeRemediationExecutionStatusResponse {
         try await self.client.execute(
             operation: "DescribeRemediationExecutionStatus", 
             path: "/", 
@@ -1911,7 +1911,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         resourceKeys: [ResourceKey]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRemediationExecutionStatusResponse {
         let input = DescribeRemediationExecutionStatusRequest(
             configRuleName: configRuleName, 
@@ -1929,7 +1929,7 @@ public struct ConfigService: AWSService {
     /// 				configuration per region in your account.
     @Sendable
     @inlinable
-    public func describeRetentionConfigurations(_ input: DescribeRetentionConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRetentionConfigurationsResponse {
+    public func describeRetentionConfigurations(_ input: DescribeRetentionConfigurationsRequest, logger: Logger = .current) async throws -> DescribeRetentionConfigurationsResponse {
         try await self.client.execute(
             operation: "DescribeRetentionConfigurations", 
             path: "/", 
@@ -1953,7 +1953,7 @@ public struct ConfigService: AWSService {
     public func describeRetentionConfigurations(
         nextToken: String? = nil,
         retentionConfigurationNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRetentionConfigurationsResponse {
         let input = DescribeRetentionConfigurationsRequest(
             nextToken: nextToken, 
@@ -1965,7 +1965,7 @@ public struct ConfigService: AWSService {
     /// Removes all resource types specified in the ResourceTypes list from the RecordingGroup of configuration recorder and excludes these resource types when recording. For this operation, the configuration recorder must use a RecordingStrategy that is either INCLUSION_BY_RESOURCE_TYPES or EXCLUSION_BY_RESOURCE_TYPES.
     @Sendable
     @inlinable
-    public func disassociateResourceTypes(_ input: DisassociateResourceTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateResourceTypesResponse {
+    public func disassociateResourceTypes(_ input: DisassociateResourceTypesRequest, logger: Logger = .current) async throws -> DisassociateResourceTypesResponse {
         try await self.client.execute(
             operation: "DisassociateResourceTypes", 
             path: "/", 
@@ -1985,7 +1985,7 @@ public struct ConfigService: AWSService {
     public func disassociateResourceTypes(
         configurationRecorderArn: String,
         resourceTypes: [ResourceType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateResourceTypesResponse {
         let input = DisassociateResourceTypesRequest(
             configurationRecorderArn: configurationRecorderArn, 
@@ -2002,7 +2002,7 @@ public struct ConfigService: AWSService {
     /// 				page.
     @Sendable
     @inlinable
-    public func getAggregateComplianceDetailsByConfigRule(_ input: GetAggregateComplianceDetailsByConfigRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAggregateComplianceDetailsByConfigRuleResponse {
+    public func getAggregateComplianceDetailsByConfigRule(_ input: GetAggregateComplianceDetailsByConfigRuleRequest, logger: Logger = .current) async throws -> GetAggregateComplianceDetailsByConfigRuleResponse {
         try await self.client.execute(
             operation: "GetAggregateComplianceDetailsByConfigRule", 
             path: "/", 
@@ -2037,7 +2037,7 @@ public struct ConfigService: AWSService {
         configurationAggregatorName: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAggregateComplianceDetailsByConfigRuleResponse {
         let input = GetAggregateComplianceDetailsByConfigRuleRequest(
             accountId: accountId, 
@@ -2057,7 +2057,7 @@ public struct ConfigService: AWSService {
     /// 				page.
     @Sendable
     @inlinable
-    public func getAggregateConfigRuleComplianceSummary(_ input: GetAggregateConfigRuleComplianceSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAggregateConfigRuleComplianceSummaryResponse {
+    public func getAggregateConfigRuleComplianceSummary(_ input: GetAggregateConfigRuleComplianceSummaryRequest, logger: Logger = .current) async throws -> GetAggregateConfigRuleComplianceSummaryResponse {
         try await self.client.execute(
             operation: "GetAggregateConfigRuleComplianceSummary", 
             path: "/", 
@@ -2086,7 +2086,7 @@ public struct ConfigService: AWSService {
         groupByKey: ConfigRuleComplianceSummaryGroupKey? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAggregateConfigRuleComplianceSummaryResponse {
         let input = GetAggregateConfigRuleComplianceSummaryRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -2101,7 +2101,7 @@ public struct ConfigService: AWSService {
     /// Returns the count of compliant and noncompliant conformance packs across all Amazon Web Services accounts and Amazon Web Services Regions in an aggregator. You can filter based on Amazon Web Services account ID or Amazon Web Services Region.  The results can return an empty result page, but if you have a nextToken, the results are displayed on the next page.
     @Sendable
     @inlinable
-    public func getAggregateConformancePackComplianceSummary(_ input: GetAggregateConformancePackComplianceSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAggregateConformancePackComplianceSummaryResponse {
+    public func getAggregateConformancePackComplianceSummary(_ input: GetAggregateConformancePackComplianceSummaryRequest, logger: Logger = .current) async throws -> GetAggregateConformancePackComplianceSummaryResponse {
         try await self.client.execute(
             operation: "GetAggregateConformancePackComplianceSummary", 
             path: "/", 
@@ -2127,7 +2127,7 @@ public struct ConfigService: AWSService {
         groupByKey: AggregateConformancePackComplianceSummaryGroupKey? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAggregateConformancePackComplianceSummaryResponse {
         let input = GetAggregateConformancePackComplianceSummaryRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -2143,7 +2143,7 @@ public struct ConfigService: AWSService {
     /// 			If the input contains ACCOUNT_ID as a GroupByKey, the API returns resource counts for all source accounts that are present in your aggregator.
     @Sendable
     @inlinable
-    public func getAggregateDiscoveredResourceCounts(_ input: GetAggregateDiscoveredResourceCountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAggregateDiscoveredResourceCountsResponse {
+    public func getAggregateDiscoveredResourceCounts(_ input: GetAggregateDiscoveredResourceCountsRequest, logger: Logger = .current) async throws -> GetAggregateDiscoveredResourceCountsResponse {
         try await self.client.execute(
             operation: "GetAggregateDiscoveredResourceCounts", 
             path: "/", 
@@ -2170,7 +2170,7 @@ public struct ConfigService: AWSService {
         groupByKey: ResourceCountGroupKey? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAggregateDiscoveredResourceCountsResponse {
         let input = GetAggregateDiscoveredResourceCountsRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -2185,7 +2185,7 @@ public struct ConfigService: AWSService {
     /// Returns configuration item that is aggregated for your specific resource in a specific source account and region.  The API does not return results for deleted resources.
     @Sendable
     @inlinable
-    public func getAggregateResourceConfig(_ input: GetAggregateResourceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAggregateResourceConfigResponse {
+    public func getAggregateResourceConfig(_ input: GetAggregateResourceConfigRequest, logger: Logger = .current) async throws -> GetAggregateResourceConfigResponse {
         try await self.client.execute(
             operation: "GetAggregateResourceConfig", 
             path: "/", 
@@ -2205,7 +2205,7 @@ public struct ConfigService: AWSService {
     public func getAggregateResourceConfig(
         configurationAggregatorName: String,
         resourceIdentifier: AggregateResourceIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAggregateResourceConfigResponse {
         let input = GetAggregateResourceConfigRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -2220,7 +2220,7 @@ public struct ConfigService: AWSService {
     /// 			resource complies with the rule.
     @Sendable
     @inlinable
-    public func getComplianceDetailsByConfigRule(_ input: GetComplianceDetailsByConfigRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComplianceDetailsByConfigRuleResponse {
+    public func getComplianceDetailsByConfigRule(_ input: GetComplianceDetailsByConfigRuleRequest, logger: Logger = .current) async throws -> GetComplianceDetailsByConfigRuleResponse {
         try await self.client.execute(
             operation: "GetComplianceDetailsByConfigRule", 
             path: "/", 
@@ -2247,7 +2247,7 @@ public struct ConfigService: AWSService {
         configRuleName: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComplianceDetailsByConfigRuleResponse {
         let input = GetComplianceDetailsByConfigRuleRequest(
             complianceTypes: complianceTypes, 
@@ -2264,7 +2264,7 @@ public struct ConfigService: AWSService {
     /// 			complies with each rule.
     @Sendable
     @inlinable
-    public func getComplianceDetailsByResource(_ input: GetComplianceDetailsByResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComplianceDetailsByResourceResponse {
+    public func getComplianceDetailsByResource(_ input: GetComplianceDetailsByResourceRequest, logger: Logger = .current) async throws -> GetComplianceDetailsByResourceResponse {
         try await self.client.execute(
             operation: "GetComplianceDetailsByResource", 
             path: "/", 
@@ -2293,7 +2293,7 @@ public struct ConfigService: AWSService {
         resourceEvaluationId: String? = nil,
         resourceId: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComplianceDetailsByResourceResponse {
         let input = GetComplianceDetailsByResourceRequest(
             complianceTypes: complianceTypes, 
@@ -2309,7 +2309,7 @@ public struct ConfigService: AWSService {
     /// 			noncompliant, up to a maximum of 25 for each.
     @Sendable
     @inlinable
-    public func getComplianceSummaryByConfigRule(logger: Logger = AWSClient.loggingDisabled) async throws -> GetComplianceSummaryByConfigRuleResponse {
+    public func getComplianceSummaryByConfigRule(logger: Logger = .current) async throws -> GetComplianceSummaryByConfigRuleResponse {
         try await self.client.execute(
             operation: "GetComplianceSummaryByConfigRule", 
             path: "/", 
@@ -2325,7 +2325,7 @@ public struct ConfigService: AWSService {
     /// 			number returned is 100.
     @Sendable
     @inlinable
-    public func getComplianceSummaryByResourceType(_ input: GetComplianceSummaryByResourceTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComplianceSummaryByResourceTypeResponse {
+    public func getComplianceSummaryByResourceType(_ input: GetComplianceSummaryByResourceTypeRequest, logger: Logger = .current) async throws -> GetComplianceSummaryByResourceTypeResponse {
         try await self.client.execute(
             operation: "GetComplianceSummaryByResourceType", 
             path: "/", 
@@ -2346,7 +2346,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func getComplianceSummaryByResourceType(
         resourceTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComplianceSummaryByResourceTypeResponse {
         let input = GetComplianceSummaryByResourceTypeRequest(
             resourceTypes: resourceTypes
@@ -2357,7 +2357,7 @@ public struct ConfigService: AWSService {
     /// Returns compliance details of a conformance pack for all Amazon Web Services resources that are monitered by conformance pack.
     @Sendable
     @inlinable
-    public func getConformancePackComplianceDetails(_ input: GetConformancePackComplianceDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConformancePackComplianceDetailsResponse {
+    public func getConformancePackComplianceDetails(_ input: GetConformancePackComplianceDetailsRequest, logger: Logger = .current) async throws -> GetConformancePackComplianceDetailsResponse {
         try await self.client.execute(
             operation: "GetConformancePackComplianceDetails", 
             path: "/", 
@@ -2381,7 +2381,7 @@ public struct ConfigService: AWSService {
         filters: ConformancePackEvaluationFilters? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConformancePackComplianceDetailsResponse {
         let input = GetConformancePackComplianceDetailsRequest(
             conformancePackName: conformancePackName, 
@@ -2395,7 +2395,7 @@ public struct ConfigService: AWSService {
     /// Returns compliance details for the conformance pack based on the cumulative compliance results of all the rules in that conformance pack.
     @Sendable
     @inlinable
-    public func getConformancePackComplianceSummary(_ input: GetConformancePackComplianceSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConformancePackComplianceSummaryResponse {
+    public func getConformancePackComplianceSummary(_ input: GetConformancePackComplianceSummaryRequest, logger: Logger = .current) async throws -> GetConformancePackComplianceSummaryResponse {
         try await self.client.execute(
             operation: "GetConformancePackComplianceSummary", 
             path: "/", 
@@ -2417,7 +2417,7 @@ public struct ConfigService: AWSService {
         conformancePackNames: [String],
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConformancePackComplianceSummaryResponse {
         let input = GetConformancePackComplianceSummaryRequest(
             conformancePackNames: conformancePackNames, 
@@ -2430,7 +2430,7 @@ public struct ConfigService: AWSService {
     /// Returns the details of the specified connector.
     @Sendable
     @inlinable
-    public func getConnector(_ input: GetConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorResponse {
+    public func getConnector(_ input: GetConnectorRequest, logger: Logger = .current) async throws -> GetConnectorResponse {
         try await self.client.execute(
             operation: "GetConnector", 
             path: "/", 
@@ -2448,7 +2448,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func getConnector(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectorResponse {
         let input = GetConnectorRequest(
             arn: arn
@@ -2459,7 +2459,7 @@ public struct ConfigService: AWSService {
     /// Returns the policy definition containing the logic for your Config Custom Policy rule.
     @Sendable
     @inlinable
-    public func getCustomRulePolicy(_ input: GetCustomRulePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomRulePolicyResponse {
+    public func getCustomRulePolicy(_ input: GetCustomRulePolicyRequest, logger: Logger = .current) async throws -> GetCustomRulePolicyResponse {
         try await self.client.execute(
             operation: "GetCustomRulePolicy", 
             path: "/", 
@@ -2477,7 +2477,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func getCustomRulePolicy(
         configRuleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomRulePolicyResponse {
         let input = GetCustomRulePolicyRequest(
             configRuleName: configRuleName
@@ -2507,7 +2507,7 @@ public struct ConfigService: AWSService {
     ///
     @Sendable
     @inlinable
-    public func getDiscoveredResourceCounts(_ input: GetDiscoveredResourceCountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDiscoveredResourceCountsResponse {
+    public func getDiscoveredResourceCounts(_ input: GetDiscoveredResourceCountsRequest, logger: Logger = .current) async throws -> GetDiscoveredResourceCountsResponse {
         try await self.client.execute(
             operation: "GetDiscoveredResourceCounts", 
             path: "/", 
@@ -2548,7 +2548,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         resourceTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDiscoveredResourceCountsResponse {
         let input = GetDiscoveredResourceCountsRequest(
             limit: limit, 
@@ -2561,7 +2561,7 @@ public struct ConfigService: AWSService {
     /// Returns detailed status for each member account within an organization for a given organization Config rule.
     @Sendable
     @inlinable
-    public func getOrganizationConfigRuleDetailedStatus(_ input: GetOrganizationConfigRuleDetailedStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOrganizationConfigRuleDetailedStatusResponse {
+    public func getOrganizationConfigRuleDetailedStatus(_ input: GetOrganizationConfigRuleDetailedStatusRequest, logger: Logger = .current) async throws -> GetOrganizationConfigRuleDetailedStatusResponse {
         try await self.client.execute(
             operation: "GetOrganizationConfigRuleDetailedStatus", 
             path: "/", 
@@ -2585,7 +2585,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         organizationConfigRuleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOrganizationConfigRuleDetailedStatusResponse {
         let input = GetOrganizationConfigRuleDetailedStatusRequest(
             filters: filters, 
@@ -2599,7 +2599,7 @@ public struct ConfigService: AWSService {
     /// Returns detailed status for each member account within an organization for a given organization conformance pack.
     @Sendable
     @inlinable
-    public func getOrganizationConformancePackDetailedStatus(_ input: GetOrganizationConformancePackDetailedStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOrganizationConformancePackDetailedStatusResponse {
+    public func getOrganizationConformancePackDetailedStatus(_ input: GetOrganizationConformancePackDetailedStatusRequest, logger: Logger = .current) async throws -> GetOrganizationConformancePackDetailedStatusResponse {
         try await self.client.execute(
             operation: "GetOrganizationConformancePackDetailedStatus", 
             path: "/", 
@@ -2623,7 +2623,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         organizationConformancePackName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOrganizationConformancePackDetailedStatusResponse {
         let input = GetOrganizationConformancePackDetailedStatusRequest(
             filters: filters, 
@@ -2637,7 +2637,7 @@ public struct ConfigService: AWSService {
     /// Returns the policy definition containing the logic for your organization Config Custom Policy rule.
     @Sendable
     @inlinable
-    public func getOrganizationCustomRulePolicy(_ input: GetOrganizationCustomRulePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOrganizationCustomRulePolicyResponse {
+    public func getOrganizationCustomRulePolicy(_ input: GetOrganizationCustomRulePolicyRequest, logger: Logger = .current) async throws -> GetOrganizationCustomRulePolicyResponse {
         try await self.client.execute(
             operation: "GetOrganizationCustomRulePolicy", 
             path: "/", 
@@ -2655,7 +2655,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func getOrganizationCustomRulePolicy(
         organizationConfigRuleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOrganizationCustomRulePolicyResponse {
         let input = GetOrganizationCustomRulePolicyRequest(
             organizationConfigRuleName: organizationConfigRuleName
@@ -2680,7 +2680,7 @@ public struct ConfigService: AWSService {
     /// 				nextToken.
     @Sendable
     @inlinable
-    public func getResourceConfigHistory(_ input: GetResourceConfigHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceConfigHistoryResponse {
+    public func getResourceConfigHistory(_ input: GetResourceConfigHistoryRequest, logger: Logger = .current) async throws -> GetResourceConfigHistoryResponse {
         try await self.client.execute(
             operation: "GetResourceConfigHistory", 
             path: "/", 
@@ -2724,7 +2724,7 @@ public struct ConfigService: AWSService {
         nextToken: String? = nil,
         resourceId: String,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceConfigHistoryResponse {
         let input = GetResourceConfigHistoryRequest(
             chronologicalOrder: chronologicalOrder, 
@@ -2744,7 +2744,7 @@ public struct ConfigService: AWSService {
     /// 			For more information, see the  Examples section.
     @Sendable
     @inlinable
-    public func getResourceEvaluationSummary(_ input: GetResourceEvaluationSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceEvaluationSummaryResponse {
+    public func getResourceEvaluationSummary(_ input: GetResourceEvaluationSummaryRequest, logger: Logger = .current) async throws -> GetResourceEvaluationSummaryResponse {
         try await self.client.execute(
             operation: "GetResourceEvaluationSummary", 
             path: "/", 
@@ -2765,7 +2765,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func getResourceEvaluationSummary(
         resourceEvaluationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceEvaluationSummaryResponse {
         let input = GetResourceEvaluationSummaryRequest(
             resourceEvaluationId: resourceEvaluationId
@@ -2776,7 +2776,7 @@ public struct ConfigService: AWSService {
     /// Returns the details of a specific stored query.
     @Sendable
     @inlinable
-    public func getStoredQuery(_ input: GetStoredQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStoredQueryResponse {
+    public func getStoredQuery(_ input: GetStoredQueryRequest, logger: Logger = .current) async throws -> GetStoredQueryResponse {
         try await self.client.execute(
             operation: "GetStoredQuery", 
             path: "/", 
@@ -2794,7 +2794,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func getStoredQuery(
         queryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStoredQueryResponse {
         let input = GetStoredQueryRequest(
             queryName: queryName
@@ -2807,7 +2807,7 @@ public struct ConfigService: AWSService {
     /// 			You can narrow the results to include only resources that have specific resource IDs, or a resource name, or source account ID, or source region. For example, if the input consists of accountID 12345678910 and the region is us-east-1 for resource type AWS::EC2::Instance then the API returns all the EC2 instance identifiers of accountID 12345678910 and region us-east-1.
     @Sendable
     @inlinable
-    public func listAggregateDiscoveredResources(_ input: ListAggregateDiscoveredResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAggregateDiscoveredResourcesResponse {
+    public func listAggregateDiscoveredResources(_ input: ListAggregateDiscoveredResourcesRequest, logger: Logger = .current) async throws -> ListAggregateDiscoveredResourcesResponse {
         try await self.client.execute(
             operation: "ListAggregateDiscoveredResources", 
             path: "/", 
@@ -2835,7 +2835,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAggregateDiscoveredResourcesResponse {
         let input = ListAggregateDiscoveredResourcesRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -2850,7 +2850,7 @@ public struct ConfigService: AWSService {
     /// Returns a list of configuration recorders depending on the filters you specify.
     @Sendable
     @inlinable
-    public func listConfigurationRecorders(_ input: ListConfigurationRecordersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationRecordersResponse {
+    public func listConfigurationRecorders(_ input: ListConfigurationRecordersRequest, logger: Logger = .current) async throws -> ListConfigurationRecordersResponse {
         try await self.client.execute(
             operation: "ListConfigurationRecorders", 
             path: "/", 
@@ -2872,7 +2872,7 @@ public struct ConfigService: AWSService {
         filters: [ConfigurationRecorderFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationRecordersResponse {
         let input = ListConfigurationRecordersRequest(
             filters: filters, 
@@ -2888,7 +2888,7 @@ public struct ConfigService: AWSService {
     /// 			the level of compliance in your conformance packs.  Conformance packs with no evaluation results will have a compliance score of INSUFFICIENT_DATA.
     @Sendable
     @inlinable
-    public func listConformancePackComplianceScores(_ input: ListConformancePackComplianceScoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConformancePackComplianceScoresResponse {
+    public func listConformancePackComplianceScores(_ input: ListConformancePackComplianceScoresRequest, logger: Logger = .current) async throws -> ListConformancePackComplianceScoresResponse {
         try await self.client.execute(
             operation: "ListConformancePackComplianceScores", 
             path: "/", 
@@ -2917,7 +2917,7 @@ public struct ConfigService: AWSService {
         nextToken: String? = nil,
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConformancePackComplianceScoresResponse {
         let input = ListConformancePackComplianceScoresRequest(
             filters: filters, 
@@ -2932,7 +2932,7 @@ public struct ConfigService: AWSService {
     /// Returns a list of connectors depending on the filters you specify.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/", 
@@ -2954,7 +2954,7 @@ public struct ConfigService: AWSService {
         filters: [ConnectorFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             filters: filters, 
@@ -2978,7 +2978,7 @@ public struct ConfigService: AWSService {
     /// 				tracks resources that were successfully provisioned.
     @Sendable
     @inlinable
-    public func listDiscoveredResources(_ input: ListDiscoveredResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDiscoveredResourcesResponse {
+    public func listDiscoveredResources(_ input: ListDiscoveredResourcesRequest, logger: Logger = .current) async throws -> ListDiscoveredResourcesResponse {
         try await self.client.execute(
             operation: "ListDiscoveredResources", 
             path: "/", 
@@ -3017,7 +3017,7 @@ public struct ConfigService: AWSService {
         resourceIds: [String]? = nil,
         resourceName: String? = nil,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDiscoveredResourcesResponse {
         let input = ListDiscoveredResourcesRequest(
             includeDeletedResources: includeDeletedResources, 
@@ -3033,7 +3033,7 @@ public struct ConfigService: AWSService {
     /// Returns a list of proactive resource evaluations.
     @Sendable
     @inlinable
-    public func listResourceEvaluations(_ input: ListResourceEvaluationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceEvaluationsResponse {
+    public func listResourceEvaluations(_ input: ListResourceEvaluationsRequest, logger: Logger = .current) async throws -> ListResourceEvaluationsResponse {
         try await self.client.execute(
             operation: "ListResourceEvaluations", 
             path: "/", 
@@ -3055,7 +3055,7 @@ public struct ConfigService: AWSService {
         filters: ResourceEvaluationFilters? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceEvaluationsResponse {
         let input = ListResourceEvaluationsRequest(
             filters: filters, 
@@ -3068,7 +3068,7 @@ public struct ConfigService: AWSService {
     /// Lists the stored queries for a single Amazon Web Services account and a single Amazon Web Services Region. The default is 100.
     @Sendable
     @inlinable
-    public func listStoredQueries(_ input: ListStoredQueriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStoredQueriesResponse {
+    public func listStoredQueries(_ input: ListStoredQueriesRequest, logger: Logger = .current) async throws -> ListStoredQueriesResponse {
         try await self.client.execute(
             operation: "ListStoredQueries", 
             path: "/", 
@@ -3088,7 +3088,7 @@ public struct ConfigService: AWSService {
     public func listStoredQueries(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStoredQueriesResponse {
         let input = ListStoredQueriesRequest(
             maxResults: maxResults, 
@@ -3100,7 +3100,7 @@ public struct ConfigService: AWSService {
     /// List the tags for Config resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -3122,7 +3122,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             limit: limit, 
@@ -3137,7 +3137,7 @@ public struct ConfigService: AWSService {
     /// 			Config will ignore these differences and treat it as an idempotent request of the previous. In this case, tags will not be updated, even if they are different. Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
-    public func putAggregationAuthorization(_ input: PutAggregationAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAggregationAuthorizationResponse {
+    public func putAggregationAuthorization(_ input: PutAggregationAuthorizationRequest, logger: Logger = .current) async throws -> PutAggregationAuthorizationResponse {
         try await self.client.execute(
             operation: "PutAggregationAuthorization", 
             path: "/", 
@@ -3161,7 +3161,7 @@ public struct ConfigService: AWSService {
         authorizedAccountId: String,
         authorizedAwsRegion: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAggregationAuthorizationResponse {
         let input = PutAggregationAuthorizationRequest(
             authorizedAccountId: authorizedAccountId, 
@@ -3203,7 +3203,7 @@ public struct ConfigService: AWSService {
     /// 			Config will ignore these differences and treat it as an idempotent request of the previous. In this case, tags will not be updated, even if they are different. Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
-    public func putConfigRule(_ input: PutConfigRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putConfigRule(_ input: PutConfigRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutConfigRule", 
             path: "/", 
@@ -3252,7 +3252,7 @@ public struct ConfigService: AWSService {
     public func putConfigRule(
         configRule: ConfigRule,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutConfigRuleRequest(
             configRule: configRule, 
@@ -3271,7 +3271,7 @@ public struct ConfigService: AWSService {
     /// 			Config will ignore these differences and treat it as an idempotent request of the previous. In this case, tags will not be updated, even if they are different. Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
-    public func putConfigurationAggregator(_ input: PutConfigurationAggregatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationAggregatorResponse {
+    public func putConfigurationAggregator(_ input: PutConfigurationAggregatorRequest, logger: Logger = .current) async throws -> PutConfigurationAggregatorResponse {
         try await self.client.execute(
             operation: "PutConfigurationAggregator", 
             path: "/", 
@@ -3304,7 +3304,7 @@ public struct ConfigService: AWSService {
         configurationAggregatorName: String,
         organizationAggregationSource: OrganizationAggregationSource? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationAggregatorResponse {
         let input = PutConfigurationAggregatorRequest(
             accountAggregationSources: accountAggregationSources, 
@@ -3322,7 +3322,7 @@ public struct ConfigService: AWSService {
     /// 				Config will ignore these differences and treat it as an idempotent request of the previous. In this case, tags will not be updated, even if they are different. Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
-    public func putConfigurationRecorder(_ input: PutConfigurationRecorderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putConfigurationRecorder(_ input: PutConfigurationRecorderRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutConfigurationRecorder", 
             path: "/", 
@@ -3345,7 +3345,7 @@ public struct ConfigService: AWSService {
     public func putConfigurationRecorder(
         configurationRecorder: ConfigurationRecorder,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutConfigurationRecorderRequest(
             configurationRecorder: configurationRecorder, 
@@ -3368,7 +3368,7 @@ public struct ConfigService: AWSService {
     /// 			Config will ignore these differences and treat it as an idempotent request of the previous. In this case, tags will not be updated, even if they are different. Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
-    public func putConformancePack(_ input: PutConformancePackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConformancePackResponse {
+    public func putConformancePack(_ input: PutConformancePackRequest, logger: Logger = .current) async throws -> PutConformancePackResponse {
         try await self.client.execute(
             operation: "PutConformancePack", 
             path: "/", 
@@ -3411,7 +3411,7 @@ public struct ConfigService: AWSService {
         templateBody: String? = nil,
         templateS3Uri: String? = nil,
         templateSSMDocumentDetails: TemplateSSMDocumentDetails? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConformancePackResponse {
         let input = PutConformancePackRequest(
             conformancePackInputParameters: conformancePackInputParameters, 
@@ -3429,7 +3429,7 @@ public struct ConfigService: AWSService {
     /// Creates a connector that specifies the connection between a third-party cloud service provider and Config. A connector is required to create a service-linked configuration recorder for a third-party cloud service provider using the PutThirdPartyServiceLinkedConfigurationRecorder operation. This API creates a service-linked role AWSServiceRoleForConfigThirdParty in your account. The service-linked role is created only when the role does not exist in your account.   Connectors cannot be updated  To update the connector configuration, you must delete all associated configuration recorders, delete the connector, and recreate it with the updated configuration.    Tags are added at creation and cannot be updated with this operation  Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
-    public func putConnector(_ input: PutConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConnectorResponse {
+    public func putConnector(_ input: PutConnectorRequest, logger: Logger = .current) async throws -> PutConnectorResponse {
         try await self.client.execute(
             operation: "PutConnector", 
             path: "/", 
@@ -3449,7 +3449,7 @@ public struct ConfigService: AWSService {
     public func putConnector(
         connectorConfiguration: ConnectorConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConnectorResponse {
         let input = PutConnectorRequest(
             connectorConfiguration: connectorConfiguration, 
@@ -3463,7 +3463,7 @@ public struct ConfigService: AWSService {
     /// 			Amazon SNS topic of an existing delivery channel. For more information, see  Working with the Delivery Channel in the Config Developer Guide.    One delivery channel per account per Region  You can have only one delivery channel for each account for each Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func putDeliveryChannel(_ input: PutDeliveryChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putDeliveryChannel(_ input: PutDeliveryChannelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutDeliveryChannel", 
             path: "/", 
@@ -3483,7 +3483,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func putDeliveryChannel(
         deliveryChannel: DeliveryChannel,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutDeliveryChannelRequest(
             deliveryChannel: deliveryChannel
@@ -3496,7 +3496,7 @@ public struct ConfigService: AWSService {
     /// 			that is invoked by an Config rule.
     @Sendable
     @inlinable
-    public func putEvaluations(_ input: PutEvaluationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEvaluationsResponse {
+    public func putEvaluations(_ input: PutEvaluationsRequest, logger: Logger = .current) async throws -> PutEvaluationsResponse {
         try await self.client.execute(
             operation: "PutEvaluations", 
             path: "/", 
@@ -3520,7 +3520,7 @@ public struct ConfigService: AWSService {
         evaluations: [Evaluation]? = nil,
         resultToken: String,
         testMode: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEvaluationsResponse {
         let input = PutEvaluationsRequest(
             evaluations: evaluations, 
@@ -3534,7 +3534,7 @@ public struct ConfigService: AWSService {
     /// 			This API checks if the rule is a process check when the name of the Config rule is provided.
     @Sendable
     @inlinable
-    public func putExternalEvaluation(_ input: PutExternalEvaluationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutExternalEvaluationResponse {
+    public func putExternalEvaluation(_ input: PutExternalEvaluationRequest, logger: Logger = .current) async throws -> PutExternalEvaluationResponse {
         try await self.client.execute(
             operation: "PutExternalEvaluation", 
             path: "/", 
@@ -3555,7 +3555,7 @@ public struct ConfigService: AWSService {
     public func putExternalEvaluation(
         configRuleName: String,
         externalEvaluation: ExternalEvaluation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutExternalEvaluationResponse {
         let input = PutExternalEvaluationRequest(
             configRuleName: configRuleName, 
@@ -3588,7 +3588,7 @@ public struct ConfigService: AWSService {
     /// 			specify the Amazon Resource Name (ARN) that Lambda assigns to the function.  Prerequisite: Ensure you call EnableAllFeatures API to enable all features in an organization. Make sure to specify one of either OrganizationCustomPolicyRuleMetadata for Custom Policy rules, OrganizationCustomRuleMetadata for Custom Lambda rules, or OrganizationManagedRuleMetadata for managed rules.
     @Sendable
     @inlinable
-    public func putOrganizationConfigRule(_ input: PutOrganizationConfigRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutOrganizationConfigRuleResponse {
+    public func putOrganizationConfigRule(_ input: PutOrganizationConfigRuleRequest, logger: Logger = .current) async throws -> PutOrganizationConfigRuleResponse {
         try await self.client.execute(
             operation: "PutOrganizationConfigRule", 
             path: "/", 
@@ -3637,7 +3637,7 @@ public struct ConfigService: AWSService {
         organizationCustomRuleMetadata: OrganizationCustomRuleMetadata? = nil,
         organizationManagedRuleMetadata: OrganizationManagedRuleMetadata? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutOrganizationConfigRuleResponse {
         let input = PutOrganizationConfigRuleRequest(
             excludedAccounts: excludedAccounts, 
@@ -3671,7 +3671,7 @@ public struct ConfigService: AWSService {
     /// 				You cannot update a conformance pack while it is in this state.
     @Sendable
     @inlinable
-    public func putOrganizationConformancePack(_ input: PutOrganizationConformancePackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutOrganizationConformancePackResponse {
+    public func putOrganizationConformancePack(_ input: PutOrganizationConformancePackRequest, logger: Logger = .current) async throws -> PutOrganizationConformancePackResponse {
         try await self.client.execute(
             operation: "PutOrganizationConformancePack", 
             path: "/", 
@@ -3721,7 +3721,7 @@ public struct ConfigService: AWSService {
         tags: [Tag]? = nil,
         templateBody: String? = nil,
         templateS3Uri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutOrganizationConformancePackResponse {
         let input = PutOrganizationConformancePackRequest(
             conformancePackInputParameters: conformancePackInputParameters, 
@@ -3748,7 +3748,7 @@ public struct ConfigService: AWSService {
     /// 				Any non-compliant resource that is updated between the snapshot schedule will continue to be remediated based on the last known compliance data snapshot. This means that in some cases auto remediation can be initiated even for compliant resources, since the bootstrap processor uses a database that can have stale evaluation results based on the last known compliance data snapshot.
     @Sendable
     @inlinable
-    public func putRemediationConfigurations(_ input: PutRemediationConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRemediationConfigurationsResponse {
+    public func putRemediationConfigurations(_ input: PutRemediationConfigurationsRequest, logger: Logger = .current) async throws -> PutRemediationConfigurationsResponse {
         try await self.client.execute(
             operation: "PutRemediationConfigurations", 
             path: "/", 
@@ -3775,7 +3775,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func putRemediationConfigurations(
         remediationConfigurations: [RemediationConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRemediationConfigurationsResponse {
         let input = PutRemediationConfigurationsRequest(
             remediationConfigurations: remediationConfigurations
@@ -3797,7 +3797,7 @@ public struct ConfigService: AWSService {
     /// 				Any non-compliant resource that is updated between the snapshot schedule will continue to be remediated based on the last known compliance data snapshot. This means that in some cases auto remediation can be initiated even for compliant resources, since the bootstrap processor uses a database that can have stale evaluation results based on the last known compliance data snapshot.
     @Sendable
     @inlinable
-    public func putRemediationExceptions(_ input: PutRemediationExceptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRemediationExceptionsResponse {
+    public func putRemediationExceptions(_ input: PutRemediationExceptionsRequest, logger: Logger = .current) async throws -> PutRemediationExceptionsResponse {
         try await self.client.execute(
             operation: "PutRemediationExceptions", 
             path: "/", 
@@ -3832,7 +3832,7 @@ public struct ConfigService: AWSService {
         expirationTime: Date? = nil,
         message: String? = nil,
         resourceKeys: [RemediationExceptionResourceKey],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRemediationExceptionsResponse {
         let input = PutRemediationExceptionsRequest(
             configRuleName: configRuleName, 
@@ -3850,7 +3850,7 @@ public struct ConfigService: AWSService {
     /// 				 Write-only schema properites are not recorded as part of the published configuration item.
     @Sendable
     @inlinable
-    public func putResourceConfig(_ input: PutResourceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putResourceConfig(_ input: PutResourceConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutResourceConfig", 
             path: "/", 
@@ -3882,7 +3882,7 @@ public struct ConfigService: AWSService {
         resourceType: String,
         schemaVersionId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutResourceConfigRequest(
             configuration: configuration, 
@@ -3905,7 +3905,7 @@ public struct ConfigService: AWSService {
     /// 				configuration per region in your account.
     @Sendable
     @inlinable
-    public func putRetentionConfiguration(_ input: PutRetentionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRetentionConfigurationResponse {
+    public func putRetentionConfiguration(_ input: PutRetentionConfigurationRequest, logger: Logger = .current) async throws -> PutRetentionConfigurationResponse {
         try await self.client.execute(
             operation: "PutRetentionConfiguration", 
             path: "/", 
@@ -3930,7 +3930,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func putRetentionConfiguration(
         retentionPeriodInDays: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRetentionConfigurationResponse {
         let input = PutRetentionConfigurationRequest(
             retentionPeriodInDays: retentionPeriodInDays
@@ -3941,7 +3941,7 @@ public struct ConfigService: AWSService {
     /// Creates a service-linked configuration recorder that is linked to a specific Amazon Web Services service based on the ServicePrincipal you specify. The configuration recorder's name, recordingGroup, recordingMode, and recordingScope is set by the service that is linked to the configuration recorder. For more information and a list of supported services/service principals, see  Working with the Configuration Recorder in the Config Developer Guide. This API creates a service-linked role AWSServiceRoleForConfig in your account. The service-linked role is created only when the role does not exist in your account.   The recording scope determines if you receive configuration items  The recording scope is set by the service that is linked to the configuration recorder and determines whether you receive configuration items (CIs) in the delivery channel. If the recording scope is internal, you will not receive CIs in the delivery channel.  Tags are added at creation and cannot be updated with this operation  Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
-    public func putServiceLinkedConfigurationRecorder(_ input: PutServiceLinkedConfigurationRecorderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutServiceLinkedConfigurationRecorderResponse {
+    public func putServiceLinkedConfigurationRecorder(_ input: PutServiceLinkedConfigurationRecorderRequest, logger: Logger = .current) async throws -> PutServiceLinkedConfigurationRecorderResponse {
         try await self.client.execute(
             operation: "PutServiceLinkedConfigurationRecorder", 
             path: "/", 
@@ -3961,7 +3961,7 @@ public struct ConfigService: AWSService {
     public func putServiceLinkedConfigurationRecorder(
         servicePrincipal: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutServiceLinkedConfigurationRecorderResponse {
         let input = PutServiceLinkedConfigurationRecorderRequest(
             servicePrincipal: servicePrincipal, 
@@ -3975,7 +3975,7 @@ public struct ConfigService: AWSService {
     /// 			Config will ignore these differences and treat it as an idempotent request of the previous. In this case, tags will not be updated, even if they are different.
     @Sendable
     @inlinable
-    public func putStoredQuery(_ input: PutStoredQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutStoredQueryResponse {
+    public func putStoredQuery(_ input: PutStoredQueryRequest, logger: Logger = .current) async throws -> PutStoredQueryResponse {
         try await self.client.execute(
             operation: "PutStoredQuery", 
             path: "/", 
@@ -3997,7 +3997,7 @@ public struct ConfigService: AWSService {
     public func putStoredQuery(
         storedQuery: StoredQuery,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutStoredQueryResponse {
         let input = PutStoredQueryRequest(
             storedQuery: storedQuery, 
@@ -4009,7 +4009,7 @@ public struct ConfigService: AWSService {
     /// Creates or updates a service-linked configuration recorder that is linked to a third-party cloud service provider based on the ConnectorArn you specify. The configuration recorder's name, recordingGroup, recordingMode, and recordingScope is set by the service that is linked to the configuration recorder. If a service-linked configuration recorder already exists for the specified service principal and connector, calling this operation again updates the ScopeConfiguration.   This operation can only be called by the Amazon Web Services service linked to the configuration recorder  Customers cannot call this operation directly. Only the linked Amazon Web Services service can create or update the service-linked configuration recorder.    Tags are added at creation and cannot be updated with this operation  Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
-    public func putThirdPartyServiceLinkedConfigurationRecorder(_ input: PutThirdPartyServiceLinkedConfigurationRecorderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutThirdPartyServiceLinkedConfigurationRecorderResponse {
+    public func putThirdPartyServiceLinkedConfigurationRecorder(_ input: PutThirdPartyServiceLinkedConfigurationRecorderRequest, logger: Logger = .current) async throws -> PutThirdPartyServiceLinkedConfigurationRecorderResponse {
         try await self.client.execute(
             operation: "PutThirdPartyServiceLinkedConfigurationRecorder", 
             path: "/", 
@@ -4033,7 +4033,7 @@ public struct ConfigService: AWSService {
         scopeConfiguration: ScopeConfiguration,
         servicePrincipal: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutThirdPartyServiceLinkedConfigurationRecorderResponse {
         let input = PutThirdPartyServiceLinkedConfigurationRecorderRequest(
             connectorArn: connectorArn, 
@@ -4051,7 +4051,7 @@ public struct ConfigService: AWSService {
     /// 				and do not specify the MaxResults or the Limit query parameters, the default page size is set to 25.
     @Sendable
     @inlinable
-    public func selectAggregateResourceConfig(_ input: SelectAggregateResourceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SelectAggregateResourceConfigResponse {
+    public func selectAggregateResourceConfig(_ input: SelectAggregateResourceConfigRequest, logger: Logger = .current) async throws -> SelectAggregateResourceConfigResponse {
         try await self.client.execute(
             operation: "SelectAggregateResourceConfig", 
             path: "/", 
@@ -4081,7 +4081,7 @@ public struct ConfigService: AWSService {
         limit: Int? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SelectAggregateResourceConfigResponse {
         let input = SelectAggregateResourceConfigRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -4097,7 +4097,7 @@ public struct ConfigService: AWSService {
     /// 			 Query Components section in the Config Developer Guide.
     @Sendable
     @inlinable
-    public func selectResourceConfig(_ input: SelectResourceConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SelectResourceConfigResponse {
+    public func selectResourceConfig(_ input: SelectResourceConfigRequest, logger: Logger = .current) async throws -> SelectResourceConfigResponse {
         try await self.client.execute(
             operation: "SelectResourceConfig", 
             path: "/", 
@@ -4120,7 +4120,7 @@ public struct ConfigService: AWSService {
         expression: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SelectResourceConfigResponse {
         let input = SelectResourceConfigRequest(
             expression: expression, 
@@ -4155,7 +4155,7 @@ public struct ConfigService: AWSService {
     /// 					every 24 hours.
     @Sendable
     @inlinable
-    public func startConfigRulesEvaluation(_ input: StartConfigRulesEvaluationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartConfigRulesEvaluationResponse {
+    public func startConfigRulesEvaluation(_ input: StartConfigRulesEvaluationRequest, logger: Logger = .current) async throws -> StartConfigRulesEvaluationResponse {
         try await self.client.execute(
             operation: "StartConfigRulesEvaluation", 
             path: "/", 
@@ -4195,7 +4195,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func startConfigRulesEvaluation(
         configRuleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartConfigRulesEvaluationResponse {
         let input = StartConfigRulesEvaluationRequest(
             configRuleNames: configRuleNames
@@ -4207,7 +4207,7 @@ public struct ConfigService: AWSService {
     /// 			successfully start the customer managed configuration recorder. You can use the PutDeliveryChannel operation to create a delivery channel.
     @Sendable
     @inlinable
-    public func startConfigurationRecorder(_ input: StartConfigurationRecorderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startConfigurationRecorder(_ input: StartConfigurationRecorderRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartConfigurationRecorder", 
             path: "/", 
@@ -4226,7 +4226,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func startConfigurationRecorder(
         configurationRecorderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartConfigurationRecorderRequest(
             configurationRecorderName: configurationRecorderName
@@ -4237,7 +4237,7 @@ public struct ConfigService: AWSService {
     /// Runs an on-demand remediation for the specified Config rules against the last known remediation configuration. It runs an execution against the current state of your resources. Remediation execution is asynchronous. You can specify up to 100 resource keys per request. An existing StartRemediationExecution call for the specified resource keys must complete before you can call the API again.
     @Sendable
     @inlinable
-    public func startRemediationExecution(_ input: StartRemediationExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRemediationExecutionResponse {
+    public func startRemediationExecution(_ input: StartRemediationExecutionRequest, logger: Logger = .current) async throws -> StartRemediationExecutionResponse {
         try await self.client.execute(
             operation: "StartRemediationExecution", 
             path: "/", 
@@ -4257,7 +4257,7 @@ public struct ConfigService: AWSService {
     public func startRemediationExecution(
         configRuleName: String,
         resourceKeys: [ResourceKey],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRemediationExecutionResponse {
         let input = StartRemediationExecutionRequest(
             configRuleName: configRuleName, 
@@ -4274,7 +4274,7 @@ public struct ConfigService: AWSService {
     /// 			and Amazon Web Services resource and property types reference in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func startResourceEvaluation(_ input: StartResourceEvaluationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartResourceEvaluationResponse {
+    public func startResourceEvaluation(_ input: StartResourceEvaluationRequest, logger: Logger = .current) async throws -> StartResourceEvaluationResponse {
         try await self.client.execute(
             operation: "StartResourceEvaluation", 
             path: "/", 
@@ -4305,7 +4305,7 @@ public struct ConfigService: AWSService {
         evaluationMode: EvaluationMode,
         evaluationTimeout: Int? = nil,
         resourceDetails: ResourceDetails,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartResourceEvaluationResponse {
         let input = StartResourceEvaluationRequest(
             clientToken: clientToken, 
@@ -4320,7 +4320,7 @@ public struct ConfigService: AWSService {
     /// Stops the customer managed configuration recorder. The customer managed configuration recorder will stop recording configuration changes for the resource types you have specified.
     @Sendable
     @inlinable
-    public func stopConfigurationRecorder(_ input: StopConfigurationRecorderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopConfigurationRecorder(_ input: StopConfigurationRecorderRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopConfigurationRecorder", 
             path: "/", 
@@ -4338,7 +4338,7 @@ public struct ConfigService: AWSService {
     @inlinable
     public func stopConfigurationRecorder(
         configurationRecorderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopConfigurationRecorderRequest(
             configurationRecorderName: configurationRecorderName
@@ -4350,7 +4350,7 @@ public struct ConfigService: AWSService {
     /// 			If existing tags are specified, however, then their values will be updated. When a resource is deleted, the tags associated with that resource are deleted as well.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -4371,7 +4371,7 @@ public struct ConfigService: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -4383,7 +4383,7 @@ public struct ConfigService: AWSService {
     /// Deletes specified tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -4403,7 +4403,7 @@ public struct ConfigService: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -4434,7 +4434,7 @@ extension ConfigService {
     @inlinable
     public func describeAggregateComplianceByConfigRulesPaginator(
         _ input: DescribeAggregateComplianceByConfigRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAggregateComplianceByConfigRulesRequest, DescribeAggregateComplianceByConfigRulesResponse> {
         return .init(
             input: input,
@@ -4456,7 +4456,7 @@ extension ConfigService {
         configurationAggregatorName: String,
         filters: ConfigRuleComplianceFilters? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAggregateComplianceByConfigRulesRequest, DescribeAggregateComplianceByConfigRulesResponse> {
         let input = DescribeAggregateComplianceByConfigRulesRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -4474,7 +4474,7 @@ extension ConfigService {
     @inlinable
     public func describeAggregateComplianceByConformancePacksPaginator(
         _ input: DescribeAggregateComplianceByConformancePacksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAggregateComplianceByConformancePacksRequest, DescribeAggregateComplianceByConformancePacksResponse> {
         return .init(
             input: input,
@@ -4496,7 +4496,7 @@ extension ConfigService {
         configurationAggregatorName: String,
         filters: AggregateConformancePackComplianceFilters? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAggregateComplianceByConformancePacksRequest, DescribeAggregateComplianceByConformancePacksResponse> {
         let input = DescribeAggregateComplianceByConformancePacksRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -4514,7 +4514,7 @@ extension ConfigService {
     @inlinable
     public func describeAggregationAuthorizationsPaginator(
         _ input: DescribeAggregationAuthorizationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAggregationAuthorizationsRequest, DescribeAggregationAuthorizationsResponse> {
         return .init(
             input: input,
@@ -4532,7 +4532,7 @@ extension ConfigService {
     @inlinable
     public func describeAggregationAuthorizationsPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAggregationAuthorizationsRequest, DescribeAggregationAuthorizationsResponse> {
         let input = DescribeAggregationAuthorizationsRequest(
             limit: limit
@@ -4548,7 +4548,7 @@ extension ConfigService {
     @inlinable
     public func describeComplianceByConfigRulePaginator(
         _ input: DescribeComplianceByConfigRuleRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeComplianceByConfigRuleRequest, DescribeComplianceByConfigRuleResponse> {
         return .init(
             input: input,
@@ -4568,7 +4568,7 @@ extension ConfigService {
     public func describeComplianceByConfigRulePaginator(
         complianceTypes: [ComplianceType]? = nil,
         configRuleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeComplianceByConfigRuleRequest, DescribeComplianceByConfigRuleResponse> {
         let input = DescribeComplianceByConfigRuleRequest(
             complianceTypes: complianceTypes, 
@@ -4585,7 +4585,7 @@ extension ConfigService {
     @inlinable
     public func describeComplianceByResourcePaginator(
         _ input: DescribeComplianceByResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeComplianceByResourceRequest, DescribeComplianceByResourceResponse> {
         return .init(
             input: input,
@@ -4609,7 +4609,7 @@ extension ConfigService {
         limit: Int? = nil,
         resourceId: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeComplianceByResourceRequest, DescribeComplianceByResourceResponse> {
         let input = DescribeComplianceByResourceRequest(
             complianceTypes: complianceTypes, 
@@ -4628,7 +4628,7 @@ extension ConfigService {
     @inlinable
     public func describeConfigRuleEvaluationStatusPaginator(
         _ input: DescribeConfigRuleEvaluationStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConfigRuleEvaluationStatusRequest, DescribeConfigRuleEvaluationStatusResponse> {
         return .init(
             input: input,
@@ -4648,7 +4648,7 @@ extension ConfigService {
     public func describeConfigRuleEvaluationStatusPaginator(
         configRuleNames: [String]? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConfigRuleEvaluationStatusRequest, DescribeConfigRuleEvaluationStatusResponse> {
         let input = DescribeConfigRuleEvaluationStatusRequest(
             configRuleNames: configRuleNames, 
@@ -4665,7 +4665,7 @@ extension ConfigService {
     @inlinable
     public func describeConfigRulesPaginator(
         _ input: DescribeConfigRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConfigRulesRequest, DescribeConfigRulesResponse> {
         return .init(
             input: input,
@@ -4685,7 +4685,7 @@ extension ConfigService {
     public func describeConfigRulesPaginator(
         configRuleNames: [String]? = nil,
         filters: DescribeConfigRulesFilters? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConfigRulesRequest, DescribeConfigRulesResponse> {
         let input = DescribeConfigRulesRequest(
             configRuleNames: configRuleNames, 
@@ -4702,7 +4702,7 @@ extension ConfigService {
     @inlinable
     public func describeConfigurationAggregatorSourcesStatusPaginator(
         _ input: DescribeConfigurationAggregatorSourcesStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConfigurationAggregatorSourcesStatusRequest, DescribeConfigurationAggregatorSourcesStatusResponse> {
         return .init(
             input: input,
@@ -4724,7 +4724,7 @@ extension ConfigService {
         configurationAggregatorName: String,
         limit: Int? = nil,
         updateStatus: [AggregatedSourceStatusType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConfigurationAggregatorSourcesStatusRequest, DescribeConfigurationAggregatorSourcesStatusResponse> {
         let input = DescribeConfigurationAggregatorSourcesStatusRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -4742,7 +4742,7 @@ extension ConfigService {
     @inlinable
     public func describeConfigurationAggregatorsPaginator(
         _ input: DescribeConfigurationAggregatorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConfigurationAggregatorsRequest, DescribeConfigurationAggregatorsResponse> {
         return .init(
             input: input,
@@ -4762,7 +4762,7 @@ extension ConfigService {
     public func describeConfigurationAggregatorsPaginator(
         configurationAggregatorNames: [String]? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConfigurationAggregatorsRequest, DescribeConfigurationAggregatorsResponse> {
         let input = DescribeConfigurationAggregatorsRequest(
             configurationAggregatorNames: configurationAggregatorNames, 
@@ -4779,7 +4779,7 @@ extension ConfigService {
     @inlinable
     public func describeConformancePackCompliancePaginator(
         _ input: DescribeConformancePackComplianceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConformancePackComplianceRequest, DescribeConformancePackComplianceResponse> {
         return .init(
             input: input,
@@ -4801,7 +4801,7 @@ extension ConfigService {
         conformancePackName: String,
         filters: ConformancePackComplianceFilters? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConformancePackComplianceRequest, DescribeConformancePackComplianceResponse> {
         let input = DescribeConformancePackComplianceRequest(
             conformancePackName: conformancePackName, 
@@ -4819,7 +4819,7 @@ extension ConfigService {
     @inlinable
     public func describeConformancePackStatusPaginator(
         _ input: DescribeConformancePackStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConformancePackStatusRequest, DescribeConformancePackStatusResponse> {
         return .init(
             input: input,
@@ -4839,7 +4839,7 @@ extension ConfigService {
     public func describeConformancePackStatusPaginator(
         conformancePackNames: [String]? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConformancePackStatusRequest, DescribeConformancePackStatusResponse> {
         let input = DescribeConformancePackStatusRequest(
             conformancePackNames: conformancePackNames, 
@@ -4856,7 +4856,7 @@ extension ConfigService {
     @inlinable
     public func describeConformancePacksPaginator(
         _ input: DescribeConformancePacksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConformancePacksRequest, DescribeConformancePacksResponse> {
         return .init(
             input: input,
@@ -4876,7 +4876,7 @@ extension ConfigService {
     public func describeConformancePacksPaginator(
         conformancePackNames: [String]? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConformancePacksRequest, DescribeConformancePacksResponse> {
         let input = DescribeConformancePacksRequest(
             conformancePackNames: conformancePackNames, 
@@ -4893,7 +4893,7 @@ extension ConfigService {
     @inlinable
     public func describeOrganizationConfigRuleStatusesPaginator(
         _ input: DescribeOrganizationConfigRuleStatusesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConfigRuleStatusesRequest, DescribeOrganizationConfigRuleStatusesResponse> {
         return .init(
             input: input,
@@ -4913,7 +4913,7 @@ extension ConfigService {
     public func describeOrganizationConfigRuleStatusesPaginator(
         limit: Int? = nil,
         organizationConfigRuleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConfigRuleStatusesRequest, DescribeOrganizationConfigRuleStatusesResponse> {
         let input = DescribeOrganizationConfigRuleStatusesRequest(
             limit: limit, 
@@ -4930,7 +4930,7 @@ extension ConfigService {
     @inlinable
     public func describeOrganizationConfigRulesPaginator(
         _ input: DescribeOrganizationConfigRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConfigRulesRequest, DescribeOrganizationConfigRulesResponse> {
         return .init(
             input: input,
@@ -4950,7 +4950,7 @@ extension ConfigService {
     public func describeOrganizationConfigRulesPaginator(
         limit: Int? = nil,
         organizationConfigRuleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConfigRulesRequest, DescribeOrganizationConfigRulesResponse> {
         let input = DescribeOrganizationConfigRulesRequest(
             limit: limit, 
@@ -4967,7 +4967,7 @@ extension ConfigService {
     @inlinable
     public func describeOrganizationConformancePackStatusesPaginator(
         _ input: DescribeOrganizationConformancePackStatusesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConformancePackStatusesRequest, DescribeOrganizationConformancePackStatusesResponse> {
         return .init(
             input: input,
@@ -4987,7 +4987,7 @@ extension ConfigService {
     public func describeOrganizationConformancePackStatusesPaginator(
         limit: Int? = nil,
         organizationConformancePackNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConformancePackStatusesRequest, DescribeOrganizationConformancePackStatusesResponse> {
         let input = DescribeOrganizationConformancePackStatusesRequest(
             limit: limit, 
@@ -5004,7 +5004,7 @@ extension ConfigService {
     @inlinable
     public func describeOrganizationConformancePacksPaginator(
         _ input: DescribeOrganizationConformancePacksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConformancePacksRequest, DescribeOrganizationConformancePacksResponse> {
         return .init(
             input: input,
@@ -5024,7 +5024,7 @@ extension ConfigService {
     public func describeOrganizationConformancePacksPaginator(
         limit: Int? = nil,
         organizationConformancePackNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConformancePacksRequest, DescribeOrganizationConformancePacksResponse> {
         let input = DescribeOrganizationConformancePacksRequest(
             limit: limit, 
@@ -5041,7 +5041,7 @@ extension ConfigService {
     @inlinable
     public func describePendingAggregationRequestsPaginator(
         _ input: DescribePendingAggregationRequestsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePendingAggregationRequestsRequest, DescribePendingAggregationRequestsResponse> {
         return .init(
             input: input,
@@ -5059,7 +5059,7 @@ extension ConfigService {
     @inlinable
     public func describePendingAggregationRequestsPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePendingAggregationRequestsRequest, DescribePendingAggregationRequestsResponse> {
         let input = DescribePendingAggregationRequestsRequest(
             limit: limit
@@ -5075,7 +5075,7 @@ extension ConfigService {
     @inlinable
     public func describeRemediationExceptionsPaginator(
         _ input: DescribeRemediationExceptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRemediationExceptionsRequest, DescribeRemediationExceptionsResponse> {
         return .init(
             input: input,
@@ -5097,7 +5097,7 @@ extension ConfigService {
         configRuleName: String,
         limit: Int? = nil,
         resourceKeys: [RemediationExceptionResourceKey]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRemediationExceptionsRequest, DescribeRemediationExceptionsResponse> {
         let input = DescribeRemediationExceptionsRequest(
             configRuleName: configRuleName, 
@@ -5115,7 +5115,7 @@ extension ConfigService {
     @inlinable
     public func describeRemediationExecutionStatusPaginator(
         _ input: DescribeRemediationExecutionStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRemediationExecutionStatusRequest, DescribeRemediationExecutionStatusResponse> {
         return .init(
             input: input,
@@ -5137,7 +5137,7 @@ extension ConfigService {
         configRuleName: String,
         limit: Int? = nil,
         resourceKeys: [ResourceKey]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRemediationExecutionStatusRequest, DescribeRemediationExecutionStatusResponse> {
         let input = DescribeRemediationExecutionStatusRequest(
             configRuleName: configRuleName, 
@@ -5155,7 +5155,7 @@ extension ConfigService {
     @inlinable
     public func describeRetentionConfigurationsPaginator(
         _ input: DescribeRetentionConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRetentionConfigurationsRequest, DescribeRetentionConfigurationsResponse> {
         return .init(
             input: input,
@@ -5173,7 +5173,7 @@ extension ConfigService {
     @inlinable
     public func describeRetentionConfigurationsPaginator(
         retentionConfigurationNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRetentionConfigurationsRequest, DescribeRetentionConfigurationsResponse> {
         let input = DescribeRetentionConfigurationsRequest(
             retentionConfigurationNames: retentionConfigurationNames
@@ -5189,7 +5189,7 @@ extension ConfigService {
     @inlinable
     public func getAggregateComplianceDetailsByConfigRulePaginator(
         _ input: GetAggregateComplianceDetailsByConfigRuleRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAggregateComplianceDetailsByConfigRuleRequest, GetAggregateComplianceDetailsByConfigRuleResponse> {
         return .init(
             input: input,
@@ -5217,7 +5217,7 @@ extension ConfigService {
         configRuleName: String,
         configurationAggregatorName: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAggregateComplianceDetailsByConfigRuleRequest, GetAggregateComplianceDetailsByConfigRuleResponse> {
         let input = GetAggregateComplianceDetailsByConfigRuleRequest(
             accountId: accountId, 
@@ -5238,7 +5238,7 @@ extension ConfigService {
     @inlinable
     public func getAggregateConfigRuleComplianceSummaryPaginator(
         _ input: GetAggregateConfigRuleComplianceSummaryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAggregateConfigRuleComplianceSummaryRequest, GetAggregateConfigRuleComplianceSummaryResponse> {
         return .init(
             input: input,
@@ -5262,7 +5262,7 @@ extension ConfigService {
         filters: ConfigRuleComplianceSummaryFilters? = nil,
         groupByKey: ConfigRuleComplianceSummaryGroupKey? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAggregateConfigRuleComplianceSummaryRequest, GetAggregateConfigRuleComplianceSummaryResponse> {
         let input = GetAggregateConfigRuleComplianceSummaryRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -5281,7 +5281,7 @@ extension ConfigService {
     @inlinable
     public func getAggregateConformancePackComplianceSummaryPaginator(
         _ input: GetAggregateConformancePackComplianceSummaryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAggregateConformancePackComplianceSummaryRequest, GetAggregateConformancePackComplianceSummaryResponse> {
         return .init(
             input: input,
@@ -5305,7 +5305,7 @@ extension ConfigService {
         filters: AggregateConformancePackComplianceSummaryFilters? = nil,
         groupByKey: AggregateConformancePackComplianceSummaryGroupKey? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAggregateConformancePackComplianceSummaryRequest, GetAggregateConformancePackComplianceSummaryResponse> {
         let input = GetAggregateConformancePackComplianceSummaryRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -5324,7 +5324,7 @@ extension ConfigService {
     @inlinable
     public func getAggregateDiscoveredResourceCountsPaginator(
         _ input: GetAggregateDiscoveredResourceCountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAggregateDiscoveredResourceCountsRequest, GetAggregateDiscoveredResourceCountsResponse> {
         return .init(
             input: input,
@@ -5348,7 +5348,7 @@ extension ConfigService {
         filters: ResourceCountFilters? = nil,
         groupByKey: ResourceCountGroupKey? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAggregateDiscoveredResourceCountsRequest, GetAggregateDiscoveredResourceCountsResponse> {
         let input = GetAggregateDiscoveredResourceCountsRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -5367,7 +5367,7 @@ extension ConfigService {
     @inlinable
     public func getComplianceDetailsByConfigRulePaginator(
         _ input: GetComplianceDetailsByConfigRuleRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetComplianceDetailsByConfigRuleRequest, GetComplianceDetailsByConfigRuleResponse> {
         return .init(
             input: input,
@@ -5389,7 +5389,7 @@ extension ConfigService {
         complianceTypes: [ComplianceType]? = nil,
         configRuleName: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetComplianceDetailsByConfigRuleRequest, GetComplianceDetailsByConfigRuleResponse> {
         let input = GetComplianceDetailsByConfigRuleRequest(
             complianceTypes: complianceTypes, 
@@ -5407,7 +5407,7 @@ extension ConfigService {
     @inlinable
     public func getComplianceDetailsByResourcePaginator(
         _ input: GetComplianceDetailsByResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetComplianceDetailsByResourceRequest, GetComplianceDetailsByResourceResponse> {
         return .init(
             input: input,
@@ -5431,7 +5431,7 @@ extension ConfigService {
         resourceEvaluationId: String? = nil,
         resourceId: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetComplianceDetailsByResourceRequest, GetComplianceDetailsByResourceResponse> {
         let input = GetComplianceDetailsByResourceRequest(
             complianceTypes: complianceTypes, 
@@ -5450,7 +5450,7 @@ extension ConfigService {
     @inlinable
     public func getConformancePackComplianceDetailsPaginator(
         _ input: GetConformancePackComplianceDetailsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetConformancePackComplianceDetailsRequest, GetConformancePackComplianceDetailsResponse> {
         return .init(
             input: input,
@@ -5472,7 +5472,7 @@ extension ConfigService {
         conformancePackName: String,
         filters: ConformancePackEvaluationFilters? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetConformancePackComplianceDetailsRequest, GetConformancePackComplianceDetailsResponse> {
         let input = GetConformancePackComplianceDetailsRequest(
             conformancePackName: conformancePackName, 
@@ -5490,7 +5490,7 @@ extension ConfigService {
     @inlinable
     public func getConformancePackComplianceSummaryPaginator(
         _ input: GetConformancePackComplianceSummaryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetConformancePackComplianceSummaryRequest, GetConformancePackComplianceSummaryResponse> {
         return .init(
             input: input,
@@ -5510,7 +5510,7 @@ extension ConfigService {
     public func getConformancePackComplianceSummaryPaginator(
         conformancePackNames: [String],
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetConformancePackComplianceSummaryRequest, GetConformancePackComplianceSummaryResponse> {
         let input = GetConformancePackComplianceSummaryRequest(
             conformancePackNames: conformancePackNames, 
@@ -5527,7 +5527,7 @@ extension ConfigService {
     @inlinable
     public func getDiscoveredResourceCountsPaginator(
         _ input: GetDiscoveredResourceCountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDiscoveredResourceCountsRequest, GetDiscoveredResourceCountsResponse> {
         return .init(
             input: input,
@@ -5547,7 +5547,7 @@ extension ConfigService {
     public func getDiscoveredResourceCountsPaginator(
         limit: Int? = nil,
         resourceTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDiscoveredResourceCountsRequest, GetDiscoveredResourceCountsResponse> {
         let input = GetDiscoveredResourceCountsRequest(
             limit: limit, 
@@ -5564,7 +5564,7 @@ extension ConfigService {
     @inlinable
     public func getOrganizationConfigRuleDetailedStatusPaginator(
         _ input: GetOrganizationConfigRuleDetailedStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOrganizationConfigRuleDetailedStatusRequest, GetOrganizationConfigRuleDetailedStatusResponse> {
         return .init(
             input: input,
@@ -5586,7 +5586,7 @@ extension ConfigService {
         filters: StatusDetailFilters? = nil,
         limit: Int? = nil,
         organizationConfigRuleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOrganizationConfigRuleDetailedStatusRequest, GetOrganizationConfigRuleDetailedStatusResponse> {
         let input = GetOrganizationConfigRuleDetailedStatusRequest(
             filters: filters, 
@@ -5604,7 +5604,7 @@ extension ConfigService {
     @inlinable
     public func getOrganizationConformancePackDetailedStatusPaginator(
         _ input: GetOrganizationConformancePackDetailedStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOrganizationConformancePackDetailedStatusRequest, GetOrganizationConformancePackDetailedStatusResponse> {
         return .init(
             input: input,
@@ -5626,7 +5626,7 @@ extension ConfigService {
         filters: OrganizationResourceDetailedStatusFilters? = nil,
         limit: Int? = nil,
         organizationConformancePackName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOrganizationConformancePackDetailedStatusRequest, GetOrganizationConformancePackDetailedStatusResponse> {
         let input = GetOrganizationConformancePackDetailedStatusRequest(
             filters: filters, 
@@ -5644,7 +5644,7 @@ extension ConfigService {
     @inlinable
     public func getResourceConfigHistoryPaginator(
         _ input: GetResourceConfigHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourceConfigHistoryRequest, GetResourceConfigHistoryResponse> {
         return .init(
             input: input,
@@ -5672,7 +5672,7 @@ extension ConfigService {
         limit: Int? = nil,
         resourceId: String,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourceConfigHistoryRequest, GetResourceConfigHistoryResponse> {
         let input = GetResourceConfigHistoryRequest(
             chronologicalOrder: chronologicalOrder, 
@@ -5693,7 +5693,7 @@ extension ConfigService {
     @inlinable
     public func listAggregateDiscoveredResourcesPaginator(
         _ input: ListAggregateDiscoveredResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAggregateDiscoveredResourcesRequest, ListAggregateDiscoveredResourcesResponse> {
         return .init(
             input: input,
@@ -5717,7 +5717,7 @@ extension ConfigService {
         filters: ResourceFilters? = nil,
         limit: Int? = nil,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAggregateDiscoveredResourcesRequest, ListAggregateDiscoveredResourcesResponse> {
         let input = ListAggregateDiscoveredResourcesRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -5736,7 +5736,7 @@ extension ConfigService {
     @inlinable
     public func listConfigurationRecordersPaginator(
         _ input: ListConfigurationRecordersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationRecordersRequest, ListConfigurationRecordersResponse> {
         return .init(
             input: input,
@@ -5756,7 +5756,7 @@ extension ConfigService {
     public func listConfigurationRecordersPaginator(
         filters: [ConfigurationRecorderFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationRecordersRequest, ListConfigurationRecordersResponse> {
         let input = ListConfigurationRecordersRequest(
             filters: filters, 
@@ -5773,7 +5773,7 @@ extension ConfigService {
     @inlinable
     public func listConformancePackComplianceScoresPaginator(
         _ input: ListConformancePackComplianceScoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConformancePackComplianceScoresRequest, ListConformancePackComplianceScoresResponse> {
         return .init(
             input: input,
@@ -5797,7 +5797,7 @@ extension ConfigService {
         limit: Int? = nil,
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConformancePackComplianceScoresRequest, ListConformancePackComplianceScoresResponse> {
         let input = ListConformancePackComplianceScoresRequest(
             filters: filters, 
@@ -5816,7 +5816,7 @@ extension ConfigService {
     @inlinable
     public func listConnectorsPaginator(
         _ input: ListConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         return .init(
             input: input,
@@ -5836,7 +5836,7 @@ extension ConfigService {
     public func listConnectorsPaginator(
         filters: [ConnectorFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         let input = ListConnectorsRequest(
             filters: filters, 
@@ -5853,7 +5853,7 @@ extension ConfigService {
     @inlinable
     public func listDiscoveredResourcesPaginator(
         _ input: ListDiscoveredResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDiscoveredResourcesRequest, ListDiscoveredResourcesResponse> {
         return .init(
             input: input,
@@ -5879,7 +5879,7 @@ extension ConfigService {
         resourceIds: [String]? = nil,
         resourceName: String? = nil,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDiscoveredResourcesRequest, ListDiscoveredResourcesResponse> {
         let input = ListDiscoveredResourcesRequest(
             includeDeletedResources: includeDeletedResources, 
@@ -5899,7 +5899,7 @@ extension ConfigService {
     @inlinable
     public func listResourceEvaluationsPaginator(
         _ input: ListResourceEvaluationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceEvaluationsRequest, ListResourceEvaluationsResponse> {
         return .init(
             input: input,
@@ -5919,7 +5919,7 @@ extension ConfigService {
     public func listResourceEvaluationsPaginator(
         filters: ResourceEvaluationFilters? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceEvaluationsRequest, ListResourceEvaluationsResponse> {
         let input = ListResourceEvaluationsRequest(
             filters: filters, 
@@ -5936,7 +5936,7 @@ extension ConfigService {
     @inlinable
     public func listStoredQueriesPaginator(
         _ input: ListStoredQueriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStoredQueriesRequest, ListStoredQueriesResponse> {
         return .init(
             input: input,
@@ -5954,7 +5954,7 @@ extension ConfigService {
     @inlinable
     public func listStoredQueriesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStoredQueriesRequest, ListStoredQueriesResponse> {
         let input = ListStoredQueriesRequest(
             maxResults: maxResults
@@ -5970,7 +5970,7 @@ extension ConfigService {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -5990,7 +5990,7 @@ extension ConfigService {
     public func listTagsForResourcePaginator(
         limit: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             limit: limit, 
@@ -6007,7 +6007,7 @@ extension ConfigService {
     @inlinable
     public func selectAggregateResourceConfigPaginator(
         _ input: SelectAggregateResourceConfigRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SelectAggregateResourceConfigRequest, SelectAggregateResourceConfigResponse> {
         return .init(
             input: input,
@@ -6031,7 +6031,7 @@ extension ConfigService {
         expression: String,
         limit: Int? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SelectAggregateResourceConfigRequest, SelectAggregateResourceConfigResponse> {
         let input = SelectAggregateResourceConfigRequest(
             configurationAggregatorName: configurationAggregatorName, 
@@ -6050,7 +6050,7 @@ extension ConfigService {
     @inlinable
     public func selectResourceConfigPaginator(
         _ input: SelectResourceConfigRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SelectResourceConfigRequest, SelectResourceConfigResponse> {
         return .init(
             input: input,
@@ -6070,7 +6070,7 @@ extension ConfigService {
     public func selectResourceConfigPaginator(
         expression: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SelectResourceConfigRequest, SelectResourceConfigResponse> {
         let input = SelectResourceConfigRequest(
             expression: expression, 

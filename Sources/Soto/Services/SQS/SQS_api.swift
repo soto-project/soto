@@ -175,7 +175,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
     @Sendable
     @inlinable
-    public func addPermission(_ input: AddPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func addPermission(_ input: AddPermissionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AddPermission", 
             path: "/", 
@@ -201,7 +201,7 @@ public struct SQS: AWSService {
         awsAccountIds: [String],
         label: String,
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AddPermissionRequest(
             actions: actions, 
@@ -215,7 +215,7 @@ public struct SQS: AWSService {
     /// Cancels a specified message movement task. A message movement can only be cancelled when the current status is RUNNING. Cancelling a message movement task does not revert the messages that have already been moved. It can only stop the messages that have not been moved yet.    This action is currently limited to supporting message redrive from dead-letter queues (DLQs) only. In this context, the source queue is the dead-letter queue (DLQ), while the destination queue can be the original source queue (from which the messages were driven to the dead-letter-queue), or a custom destination queue.    Only one active message movement task is supported per queue at any given time.
     @Sendable
     @inlinable
-    public func cancelMessageMoveTask(_ input: CancelMessageMoveTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMessageMoveTaskResult {
+    public func cancelMessageMoveTask(_ input: CancelMessageMoveTaskRequest, logger: Logger = .current) async throws -> CancelMessageMoveTaskResult {
         try await self.client.execute(
             operation: "CancelMessageMoveTask", 
             path: "/", 
@@ -233,7 +233,7 @@ public struct SQS: AWSService {
     @inlinable
     public func cancelMessageMoveTask(
         taskHandle: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMessageMoveTaskResult {
         let input = CancelMessageMoveTaskRequest(
             taskHandle: taskHandle
@@ -244,7 +244,7 @@ public struct SQS: AWSService {
     /// Changes the visibility timeout of a specified message in a queue to a new value. The default visibility timeout for a message is 30 seconds. The minimum is 0 seconds. The maximum is 12 hours. For more information, see Visibility Timeout in the Amazon SQS Developer Guide. For example, if the default timeout for a queue is 60 seconds, 15 seconds have elapsed since you received the message, and you send a ChangeMessageVisibility call with VisibilityTimeout set to 10 seconds, the 10 seconds begin to count from the time that you make the ChangeMessageVisibility call. Thus, any attempt to change the visibility timeout or to delete that message 10 seconds after you initially change the visibility timeout (a total of 25 seconds) might result in an error. An Amazon SQS message has three basic states:   Sent to a queue by a producer.   Received from the queue by a consumer.   Deleted from the queue.   A message is considered to be stored after it is sent to a queue by a producer, but not yet received from the queue by a consumer (that is, between states 1 and 2). There is no limit to the number of stored messages. A message is considered to be in flight after it is received from a queue by a consumer, but not yet deleted from the queue (that is, between states 2 and 3). There is a limit to the number of in flight messages. Limits that apply to in flight messages are unrelated to the unlimited number of stored messages. For most standard queues (depending on queue traffic and message backlog), there can be a maximum of approximately 120,000 in flight messages (received from a queue by a consumer, but not yet deleted from the queue).  If you reach this limit, Amazon SQS returns the OverLimit error message. To avoid reaching the limit, you should delete messages from the queue after they're processed. You can also increase the number of queues you use to process your messages. To request a limit increase, file a support request. For FIFO queues, there can be a maximum of 120,000 in flight messages (received from a queue by a consumer, but not yet deleted from the queue). If you reach this limit, Amazon SQS returns no error messages.  If you attempt to set the VisibilityTimeout to a value greater than the maximum time left, Amazon SQS returns an error. Amazon SQS doesn't automatically recalculate and increase the timeout to the maximum remaining time. Unlike with a queue, when you change the visibility timeout for a specific message the timeout value is applied immediately but isn't saved in memory for that message. If you don't delete a message after it is received, the visibility timeout for the message reverts to the original timeout value (not to the value you set using the ChangeMessageVisibility action) the next time the message is received.
     @Sendable
     @inlinable
-    public func changeMessageVisibility(_ input: ChangeMessageVisibilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func changeMessageVisibility(_ input: ChangeMessageVisibilityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ChangeMessageVisibility", 
             path: "/", 
@@ -266,7 +266,7 @@ public struct SQS: AWSService {
         queueUrl: String,
         receiptHandle: String,
         visibilityTimeout: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ChangeMessageVisibilityRequest(
             queueUrl: queueUrl, 
@@ -279,7 +279,7 @@ public struct SQS: AWSService {
     /// Changes the visibility timeout of multiple messages. This is a batch version of  ChangeMessageVisibility. The result of the action on each message is reported individually in the response. You can send up to 10  ChangeMessageVisibility requests with each ChangeMessageVisibilityBatch action.  Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func changeMessageVisibilityBatch(_ input: ChangeMessageVisibilityBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ChangeMessageVisibilityBatchResult {
+    public func changeMessageVisibilityBatch(_ input: ChangeMessageVisibilityBatchRequest, logger: Logger = .current) async throws -> ChangeMessageVisibilityBatchResult {
         try await self.client.execute(
             operation: "ChangeMessageVisibilityBatch", 
             path: "/", 
@@ -299,7 +299,7 @@ public struct SQS: AWSService {
     public func changeMessageVisibilityBatch(
         entries: [ChangeMessageVisibilityBatchRequestEntry],
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ChangeMessageVisibilityBatchResult {
         let input = ChangeMessageVisibilityBatchRequest(
             entries: entries, 
@@ -313,7 +313,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
     @Sendable
     @inlinable
-    public func createQueue(_ input: CreateQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueResult {
+    public func createQueue(_ input: CreateQueueRequest, logger: Logger = .current) async throws -> CreateQueueResult {
         try await self.client.execute(
             operation: "CreateQueue", 
             path: "/", 
@@ -337,7 +337,7 @@ public struct SQS: AWSService {
         attributes: [QueueAttributeName: String]? = nil,
         queueName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueueResult {
         let input = CreateQueueRequest(
             attributes: attributes, 
@@ -350,7 +350,7 @@ public struct SQS: AWSService {
     /// Deletes the specified message from the specified queue. To select the message to delete, use the ReceiptHandle of the message (not the MessageId which you receive when you send the message). Amazon SQS can delete a message from a queue even if a visibility timeout setting causes the message to be locked by another consumer. Amazon SQS automatically deletes messages left in a queue longer than the retention period configured for the queue.   Each time you receive a message, meaning when a consumer retrieves a message from the queue, it comes with a unique ReceiptHandle. If you receive the same message more than once, you will get a different ReceiptHandle each time. When you want to delete a message using the DeleteMessage action, you must use the ReceiptHandle from the most recent time you received the message. If you use an old ReceiptHandle, the request will succeed, but the message might not be deleted.  For standard queues, it is possible to receive a message even after you delete it. This might happen on rare occasions if one of the servers which stores a copy of the message is unavailable when you send the request to delete the message. The copy remains on the server and might be returned to you during a subsequent receive request. You should ensure that your application is idempotent, so that receiving a message more than once does not cause issues.
     @Sendable
     @inlinable
-    public func deleteMessage(_ input: DeleteMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMessage(_ input: DeleteMessageRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMessage", 
             path: "/", 
@@ -370,7 +370,7 @@ public struct SQS: AWSService {
     public func deleteMessage(
         queueUrl: String,
         receiptHandle: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMessageRequest(
             queueUrl: queueUrl, 
@@ -382,7 +382,7 @@ public struct SQS: AWSService {
     /// Deletes up to ten messages from the specified queue. This is a batch version of  DeleteMessage. The result of the action on each message is reported individually in the response.  Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func deleteMessageBatch(_ input: DeleteMessageBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMessageBatchResult {
+    public func deleteMessageBatch(_ input: DeleteMessageBatchRequest, logger: Logger = .current) async throws -> DeleteMessageBatchResult {
         try await self.client.execute(
             operation: "DeleteMessageBatch", 
             path: "/", 
@@ -402,7 +402,7 @@ public struct SQS: AWSService {
     public func deleteMessageBatch(
         entries: [DeleteMessageBatchRequestEntry],
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMessageBatchResult {
         let input = DeleteMessageBatchRequest(
             entries: entries, 
@@ -416,7 +416,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide. The delete operation uses the HTTP GET verb.
     @Sendable
     @inlinable
-    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteQueue", 
             path: "/", 
@@ -436,7 +436,7 @@ public struct SQS: AWSService {
     @inlinable
     public func deleteQueue(
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteQueueRequest(
             queueUrl: queueUrl
@@ -447,7 +447,7 @@ public struct SQS: AWSService {
     /// Gets attributes for the specified queue.  To determine whether a queue is FIFO, you can check whether QueueName ends with the .fifo suffix.
     @Sendable
     @inlinable
-    public func getQueueAttributes(_ input: GetQueueAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueueAttributesResult {
+    public func getQueueAttributes(_ input: GetQueueAttributesRequest, logger: Logger = .current) async throws -> GetQueueAttributesResult {
         try await self.client.execute(
             operation: "GetQueueAttributes", 
             path: "/", 
@@ -467,7 +467,7 @@ public struct SQS: AWSService {
     public func getQueueAttributes(
         attributeNames: [QueueAttributeName]? = nil,
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueueAttributesResult {
         let input = GetQueueAttributesRequest(
             attributeNames: attributeNames, 
@@ -479,7 +479,7 @@ public struct SQS: AWSService {
     /// The GetQueueUrl API returns the URL of an existing Amazon SQS queue. This is useful when you know the queue's name but need to retrieve its URL for further operations. To access a queue owned by another Amazon Web Services account, use the QueueOwnerAWSAccountId parameter to specify the account ID of the queue's owner. Note that the queue owner must grant you the necessary permissions to access the queue. For more information about accessing shared queues, see the  AddPermission API or Allow developers to write messages to a shared queue in the Amazon SQS Developer Guide.
     @Sendable
     @inlinable
-    public func getQueueUrl(_ input: GetQueueUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueueUrlResult {
+    public func getQueueUrl(_ input: GetQueueUrlRequest, logger: Logger = .current) async throws -> GetQueueUrlResult {
         try await self.client.execute(
             operation: "GetQueueUrl", 
             path: "/", 
@@ -499,7 +499,7 @@ public struct SQS: AWSService {
     public func getQueueUrl(
         queueName: String,
         queueOwnerAWSAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueueUrlResult {
         let input = GetQueueUrlRequest(
             queueName: queueName, 
@@ -511,7 +511,7 @@ public struct SQS: AWSService {
     /// Returns a list of your queues that have the RedrivePolicy queue attribute configured with a dead-letter queue. The ListDeadLetterSourceQueues methods supports pagination. Set parameter MaxResults in the request to specify the maximum number of results to be returned in the response. If you do not set MaxResults, the response includes a maximum of 1,000 results. If you set MaxResults and there are additional results to display, the response includes a value for NextToken. Use NextToken as a parameter in your next request to ListDeadLetterSourceQueues to receive the next page of results.  For more information about using dead-letter queues, see Using Amazon SQS Dead-Letter Queues in the Amazon SQS Developer Guide.
     @Sendable
     @inlinable
-    public func listDeadLetterSourceQueues(_ input: ListDeadLetterSourceQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeadLetterSourceQueuesResult {
+    public func listDeadLetterSourceQueues(_ input: ListDeadLetterSourceQueuesRequest, logger: Logger = .current) async throws -> ListDeadLetterSourceQueuesResult {
         try await self.client.execute(
             operation: "ListDeadLetterSourceQueues", 
             path: "/", 
@@ -533,7 +533,7 @@ public struct SQS: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeadLetterSourceQueuesResult {
         let input = ListDeadLetterSourceQueuesRequest(
             maxResults: maxResults, 
@@ -546,7 +546,7 @@ public struct SQS: AWSService {
     /// Gets the most recent message movement tasks (up to 10) under a specific source queue.    This action is currently limited to supporting message redrive from dead-letter queues (DLQs) only. In this context, the source queue is the dead-letter queue (DLQ), while the destination queue can be the original source queue (from which the messages were driven to the dead-letter-queue), or a custom destination queue.    Only one active message movement task is supported per queue at any given time.
     @Sendable
     @inlinable
-    public func listMessageMoveTasks(_ input: ListMessageMoveTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMessageMoveTasksResult {
+    public func listMessageMoveTasks(_ input: ListMessageMoveTasksRequest, logger: Logger = .current) async throws -> ListMessageMoveTasksResult {
         try await self.client.execute(
             operation: "ListMessageMoveTasks", 
             path: "/", 
@@ -566,7 +566,7 @@ public struct SQS: AWSService {
     public func listMessageMoveTasks(
         maxResults: Int? = nil,
         sourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMessageMoveTasksResult {
         let input = ListMessageMoveTasksRequest(
             maxResults: maxResults, 
@@ -581,7 +581,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
     @Sendable
     @inlinable
-    public func listQueueTags(_ input: ListQueueTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueueTagsResult {
+    public func listQueueTags(_ input: ListQueueTagsRequest, logger: Logger = .current) async throws -> ListQueueTagsResult {
         try await self.client.execute(
             operation: "ListQueueTags", 
             path: "/", 
@@ -602,7 +602,7 @@ public struct SQS: AWSService {
     @inlinable
     public func listQueueTags(
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueueTagsResult {
         let input = ListQueueTagsRequest(
             queueUrl: queueUrl
@@ -615,7 +615,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
     @Sendable
     @inlinable
-    public func listQueues(_ input: ListQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueuesResult {
+    public func listQueues(_ input: ListQueuesRequest, logger: Logger = .current) async throws -> ListQueuesResult {
         try await self.client.execute(
             operation: "ListQueues", 
             path: "/", 
@@ -639,7 +639,7 @@ public struct SQS: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueuesResult {
         let input = ListQueuesRequest(
             maxResults: maxResults, 
@@ -652,7 +652,7 @@ public struct SQS: AWSService {
     /// Deletes available messages in a queue (including in-flight messages) specified by the QueueURL parameter.  When you use the PurgeQueue action, you can't retrieve any messages deleted from a queue. The message deletion process takes up to 60 seconds. We recommend waiting for 60 seconds regardless of your queue's size.   Messages sent to the queue before you call PurgeQueue might be received but are deleted within the next minute. Messages sent to the queue after you call PurgeQueue might be deleted while the queue is being purged.
     @Sendable
     @inlinable
-    public func purgeQueue(_ input: PurgeQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func purgeQueue(_ input: PurgeQueueRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PurgeQueue", 
             path: "/", 
@@ -670,7 +670,7 @@ public struct SQS: AWSService {
     @inlinable
     public func purgeQueue(
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PurgeQueueRequest(
             queueUrl: queueUrl
@@ -681,7 +681,7 @@ public struct SQS: AWSService {
     /// Retrieves one or more messages (up to 10), from the specified queue. Using the WaitTimeSeconds parameter enables long-poll support. For more information, see Amazon SQS Long Polling in the Amazon SQS Developer Guide.  Short poll is the default behavior where a weighted random set of machines is sampled on a ReceiveMessage call. Therefore, only the messages on the sampled machines are returned. If the number of messages in the queue is small (fewer than 1,000), you most likely get fewer messages than you requested per ReceiveMessage call. If the number of messages in the queue is extremely small, you might not receive any messages in a particular ReceiveMessage response. If this happens, repeat the request. For each message returned, the response includes the following:   The message body.   An MD5 digest of the message body. For information about MD5, see RFC1321.   The MessageId you received when you sent the message to the queue.   The receipt handle.   The message attributes.   An MD5 digest of the message attributes.   The receipt handle is the identifier you must provide when deleting the message. For more information, see Queue and Message Identifiers in the Amazon SQS Developer Guide. You can provide the VisibilityTimeout parameter in your request. The parameter is applied to the messages that Amazon SQS returns in the response. If you don't include the parameter, the overall visibility timeout for the queue is used for the returned messages. The default visibility timeout for a queue is 30 seconds.   In the future, new attributes might be added. If you write code that calls this action, we recommend that you structure your code so that it can handle new attributes gracefully.
     @Sendable
     @inlinable
-    public func receiveMessage(_ input: ReceiveMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReceiveMessageResult {
+    public func receiveMessage(_ input: ReceiveMessageRequest, logger: Logger = .current) async throws -> ReceiveMessageResult {
         try await self.client.execute(
             operation: "ReceiveMessage", 
             path: "/", 
@@ -711,7 +711,7 @@ public struct SQS: AWSService {
         receiveRequestAttemptId: String? = nil,
         visibilityTimeout: Int? = nil,
         waitTimeSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReceiveMessageResult {
         let input = ReceiveMessageRequest(
             maxNumberOfMessages: maxNumberOfMessages, 
@@ -730,7 +730,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide.   To remove the ability to change queue permissions, you must deny permission to the AddPermission, RemovePermission, and SetQueueAttributes actions in your IAM policy.
     @Sendable
     @inlinable
-    public func removePermission(_ input: RemovePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removePermission(_ input: RemovePermissionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemovePermission", 
             path: "/", 
@@ -752,7 +752,7 @@ public struct SQS: AWSService {
     public func removePermission(
         label: String,
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemovePermissionRequest(
             label: label, 
@@ -764,7 +764,7 @@ public struct SQS: AWSService {
     /// Delivers a message to the specified queue.  A message can include only XML, JSON, and unformatted text. The following Unicode characters are allowed. For more information, see the W3C specification for characters.  #x9 | #xA | #xD | #x20 to #xD7FF | #xE000 to #xFFFD | #x10000 to #x10FFFF  If a message contains characters outside the allowed set, Amazon SQS rejects the message and returns an InvalidMessageContents error. Ensure that your message body includes only valid characters to avoid this exception.
     @Sendable
     @inlinable
-    public func sendMessage(_ input: SendMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendMessageResult {
+    public func sendMessage(_ input: SendMessageRequest, logger: Logger = .current) async throws -> SendMessageResult {
         try await self.client.execute(
             operation: "SendMessage", 
             path: "/", 
@@ -794,7 +794,7 @@ public struct SQS: AWSService {
         messageGroupId: String? = nil,
         messageSystemAttributes: [MessageSystemAttributeNameForSends: MessageSystemAttributeValue]? = nil,
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendMessageResult {
         let input = SendMessageRequest(
             delaySeconds: delaySeconds, 
@@ -811,7 +811,7 @@ public struct SQS: AWSService {
     /// You can use SendMessageBatch to send up to 10 messages to the specified queue by assigning either identical or different values to each message (or by not assigning values at all). This is a batch version of  SendMessage. For a FIFO queue, multiple messages within a single batch are enqueued in the order they are sent. The result of sending each message is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200. The maximum allowed individual message size and the maximum total payload size (the sum of the individual lengths of all of the batched messages) are both 1 MiB  1,048,576 bytes.  A message can include only XML, JSON, and unformatted text. The following Unicode characters are allowed. For more information, see the W3C specification for characters.  #x9 | #xA | #xD | #x20 to #xD7FF | #xE000 to #xFFFD | #x10000 to #x10FFFF  If a message contains characters outside the allowed set, Amazon SQS rejects the message and returns an InvalidMessageContents error. Ensure that your message body includes only valid characters to avoid this exception.  If you don't specify the DelaySeconds parameter for an entry, Amazon SQS uses the default value for the queue.
     @Sendable
     @inlinable
-    public func sendMessageBatch(_ input: SendMessageBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendMessageBatchResult {
+    public func sendMessageBatch(_ input: SendMessageBatchRequest, logger: Logger = .current) async throws -> SendMessageBatchResult {
         try await self.client.execute(
             operation: "SendMessageBatch", 
             path: "/", 
@@ -831,7 +831,7 @@ public struct SQS: AWSService {
     public func sendMessageBatch(
         entries: [SendMessageBatchRequestEntry],
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendMessageBatchResult {
         let input = SendMessageBatchRequest(
             entries: entries, 
@@ -845,7 +845,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide.   To remove the ability to change queue permissions, you must deny permission to the AddPermission, RemovePermission, and SetQueueAttributes actions in your IAM policy.
     @Sendable
     @inlinable
-    public func setQueueAttributes(_ input: SetQueueAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setQueueAttributes(_ input: SetQueueAttributesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetQueueAttributes", 
             path: "/", 
@@ -867,7 +867,7 @@ public struct SQS: AWSService {
     public func setQueueAttributes(
         attributes: [QueueAttributeName: String],
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetQueueAttributesRequest(
             attributes: attributes, 
@@ -879,7 +879,7 @@ public struct SQS: AWSService {
     /// Starts an asynchronous task to move messages from a specified source queue to a specified destination queue.    This action is currently limited to supporting message redrive from queues that are configured as dead-letter queues (DLQs) of other Amazon SQS queues only. Non-SQS queue sources of dead-letter queues, such as Lambda or Amazon SNS topics, are currently not supported.   In dead-letter queues redrive context, the StartMessageMoveTask the source queue is the DLQ, while the destination queue can be the original source queue (from which the messages were driven to the dead-letter-queue), or a custom destination queue.   Only one active message movement task is supported per queue at any given time.
     @Sendable
     @inlinable
-    public func startMessageMoveTask(_ input: StartMessageMoveTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMessageMoveTaskResult {
+    public func startMessageMoveTask(_ input: StartMessageMoveTaskRequest, logger: Logger = .current) async throws -> StartMessageMoveTaskResult {
         try await self.client.execute(
             operation: "StartMessageMoveTask", 
             path: "/", 
@@ -901,7 +901,7 @@ public struct SQS: AWSService {
         destinationArn: String? = nil,
         maxNumberOfMessagesPerSecond: Int? = nil,
         sourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMessageMoveTaskResult {
         let input = StartMessageMoveTaskRequest(
             destinationArn: destinationArn, 
@@ -919,7 +919,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
     @Sendable
     @inlinable
-    public func tagQueue(_ input: TagQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagQueue(_ input: TagQueueRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagQueue", 
             path: "/", 
@@ -944,7 +944,7 @@ public struct SQS: AWSService {
     public func tagQueue(
         queueUrl: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagQueueRequest(
             queueUrl: queueUrl, 
@@ -959,7 +959,7 @@ public struct SQS: AWSService {
     /// cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
     @Sendable
     @inlinable
-    public func untagQueue(_ input: UntagQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagQueue(_ input: UntagQueueRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagQueue", 
             path: "/", 
@@ -982,7 +982,7 @@ public struct SQS: AWSService {
     public func untagQueue(
         queueUrl: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagQueueRequest(
             queueUrl: queueUrl, 
@@ -1013,7 +1013,7 @@ extension SQS {
     @inlinable
     public func listDeadLetterSourceQueuesPaginator(
         _ input: ListDeadLetterSourceQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeadLetterSourceQueuesRequest, ListDeadLetterSourceQueuesResult> {
         return .init(
             input: input,
@@ -1033,7 +1033,7 @@ extension SQS {
     public func listDeadLetterSourceQueuesPaginator(
         maxResults: Int? = nil,
         queueUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeadLetterSourceQueuesRequest, ListDeadLetterSourceQueuesResult> {
         let input = ListDeadLetterSourceQueuesRequest(
             maxResults: maxResults, 
@@ -1050,7 +1050,7 @@ extension SQS {
     @inlinable
     public func listQueuesPaginator(
         _ input: ListQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResult> {
         return .init(
             input: input,
@@ -1070,7 +1070,7 @@ extension SQS {
     public func listQueuesPaginator(
         maxResults: Int? = nil,
         queueNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResult> {
         let input = ListQueuesRequest(
             maxResults: maxResults, 

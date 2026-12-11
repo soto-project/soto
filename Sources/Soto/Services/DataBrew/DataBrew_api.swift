@@ -128,7 +128,7 @@ public struct DataBrew: AWSService {
     /// Deletes one or more versions of a recipe at a time. The entire request will be rejected if:   The recipe does not exist.   There is an invalid version identifier in the list of versions.   The version list is empty.   The version list size exceeds 50.   The version list contains duplicate entries.   The request will complete successfully, but with partial failures, if:   A version does not exist.   A version is being used by a job.   You specify LATEST_WORKING, but it's being used by a project.   The version fails to be deleted.   The LATEST_WORKING version will only be deleted if the recipe has no other versions. If you try to delete LATEST_WORKING while other versions exist (or if they can't be deleted), then LATEST_WORKING will be listed as partial failure in the response.
     @Sendable
     @inlinable
-    public func batchDeleteRecipeVersion(_ input: BatchDeleteRecipeVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteRecipeVersionResponse {
+    public func batchDeleteRecipeVersion(_ input: BatchDeleteRecipeVersionRequest, logger: Logger = .current) async throws -> BatchDeleteRecipeVersionResponse {
         try await self.client.execute(
             operation: "BatchDeleteRecipeVersion", 
             path: "/recipes/{Name}/batchDeleteRecipeVersion", 
@@ -148,7 +148,7 @@ public struct DataBrew: AWSService {
     public func batchDeleteRecipeVersion(
         name: String,
         recipeVersions: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteRecipeVersionResponse {
         let input = BatchDeleteRecipeVersionRequest(
             name: name, 
@@ -160,7 +160,7 @@ public struct DataBrew: AWSService {
     /// Creates a new DataBrew dataset.
     @Sendable
     @inlinable
-    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetResponse {
+    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = .current) async throws -> CreateDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataset", 
             path: "/datasets", 
@@ -188,7 +188,7 @@ public struct DataBrew: AWSService {
         name: String,
         pathOptions: PathOptions? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetResponse {
         let input = CreateDatasetRequest(
             format: format, 
@@ -204,7 +204,7 @@ public struct DataBrew: AWSService {
     /// Creates a new job to analyze a dataset and create its data profile.
     @Sendable
     @inlinable
-    public func createProfileJob(_ input: CreateProfileJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProfileJobResponse {
+    public func createProfileJob(_ input: CreateProfileJobRequest, logger: Logger = .current) async throws -> CreateProfileJobResponse {
         try await self.client.execute(
             operation: "CreateProfileJob", 
             path: "/profileJobs", 
@@ -248,7 +248,7 @@ public struct DataBrew: AWSService {
         tags: [String: String]? = nil,
         timeout: Int? = nil,
         validationConfigurations: [ValidationConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProfileJobResponse {
         let input = CreateProfileJobRequest(
             configuration: configuration, 
@@ -272,7 +272,7 @@ public struct DataBrew: AWSService {
     /// Creates a new DataBrew project.
     @Sendable
     @inlinable
-    public func createProject(_ input: CreateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectResponse {
+    public func createProject(_ input: CreateProjectRequest, logger: Logger = .current) async throws -> CreateProjectResponse {
         try await self.client.execute(
             operation: "CreateProject", 
             path: "/projects", 
@@ -300,7 +300,7 @@ public struct DataBrew: AWSService {
         roleArn: String,
         sample: Sample? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectResponse {
         let input = CreateProjectRequest(
             datasetName: datasetName, 
@@ -316,7 +316,7 @@ public struct DataBrew: AWSService {
     /// Creates a new DataBrew recipe.
     @Sendable
     @inlinable
-    public func createRecipe(_ input: CreateRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecipeResponse {
+    public func createRecipe(_ input: CreateRecipeRequest, logger: Logger = .current) async throws -> CreateRecipeResponse {
         try await self.client.execute(
             operation: "CreateRecipe", 
             path: "/recipes", 
@@ -340,7 +340,7 @@ public struct DataBrew: AWSService {
         name: String,
         steps: [RecipeStep],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecipeResponse {
         let input = CreateRecipeRequest(
             description: description, 
@@ -354,7 +354,7 @@ public struct DataBrew: AWSService {
     /// Creates a new job to transform input data, using steps defined in an existing Glue DataBrew recipe
     @Sendable
     @inlinable
-    public func createRecipeJob(_ input: CreateRecipeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecipeJobResponse {
+    public func createRecipeJob(_ input: CreateRecipeJobRequest, logger: Logger = .current) async throws -> CreateRecipeJobResponse {
         try await self.client.execute(
             operation: "CreateRecipeJob", 
             path: "/recipeJobs", 
@@ -400,7 +400,7 @@ public struct DataBrew: AWSService {
         roleArn: String,
         tags: [String: String]? = nil,
         timeout: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecipeJobResponse {
         let input = CreateRecipeJobRequest(
             databaseOutputs: databaseOutputs, 
@@ -425,7 +425,7 @@ public struct DataBrew: AWSService {
     /// Creates a new ruleset that can be used in a profile job to validate  the data quality of a dataset.
     @Sendable
     @inlinable
-    public func createRuleset(_ input: CreateRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRulesetResponse {
+    public func createRuleset(_ input: CreateRulesetRequest, logger: Logger = .current) async throws -> CreateRulesetResponse {
         try await self.client.execute(
             operation: "CreateRuleset", 
             path: "/rulesets", 
@@ -451,7 +451,7 @@ public struct DataBrew: AWSService {
         rules: [Rule],
         tags: [String: String]? = nil,
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRulesetResponse {
         let input = CreateRulesetRequest(
             description: description, 
@@ -466,7 +466,7 @@ public struct DataBrew: AWSService {
     /// Creates a new schedule for one or more DataBrew jobs. Jobs can be run at a specific date and time, or at regular intervals.
     @Sendable
     @inlinable
-    public func createSchedule(_ input: CreateScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduleResponse {
+    public func createSchedule(_ input: CreateScheduleRequest, logger: Logger = .current) async throws -> CreateScheduleResponse {
         try await self.client.execute(
             operation: "CreateSchedule", 
             path: "/schedules", 
@@ -490,7 +490,7 @@ public struct DataBrew: AWSService {
         jobNames: [String]? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScheduleResponse {
         let input = CreateScheduleRequest(
             cronExpression: cronExpression, 
@@ -504,7 +504,7 @@ public struct DataBrew: AWSService {
     /// Deletes a dataset from DataBrew.
     @Sendable
     @inlinable
-    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetResponse {
+    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = .current) async throws -> DeleteDatasetResponse {
         try await self.client.execute(
             operation: "DeleteDataset", 
             path: "/datasets/{Name}", 
@@ -522,7 +522,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func deleteDataset(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatasetResponse {
         let input = DeleteDatasetRequest(
             name: name
@@ -533,7 +533,7 @@ public struct DataBrew: AWSService {
     /// Deletes the specified DataBrew job.
     @Sendable
     @inlinable
-    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobResponse {
+    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = .current) async throws -> DeleteJobResponse {
         try await self.client.execute(
             operation: "DeleteJob", 
             path: "/jobs/{Name}", 
@@ -551,7 +551,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func deleteJob(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobResponse {
         let input = DeleteJobRequest(
             name: name
@@ -562,7 +562,7 @@ public struct DataBrew: AWSService {
     /// Deletes an existing DataBrew project.
     @Sendable
     @inlinable
-    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectResponse {
+    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = .current) async throws -> DeleteProjectResponse {
         try await self.client.execute(
             operation: "DeleteProject", 
             path: "/projects/{Name}", 
@@ -580,7 +580,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func deleteProject(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectResponse {
         let input = DeleteProjectRequest(
             name: name
@@ -591,7 +591,7 @@ public struct DataBrew: AWSService {
     /// Deletes a single version of a DataBrew recipe.
     @Sendable
     @inlinable
-    public func deleteRecipeVersion(_ input: DeleteRecipeVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecipeVersionResponse {
+    public func deleteRecipeVersion(_ input: DeleteRecipeVersionRequest, logger: Logger = .current) async throws -> DeleteRecipeVersionResponse {
         try await self.client.execute(
             operation: "DeleteRecipeVersion", 
             path: "/recipes/{Name}/recipeVersion/{RecipeVersion}", 
@@ -611,7 +611,7 @@ public struct DataBrew: AWSService {
     public func deleteRecipeVersion(
         name: String,
         recipeVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecipeVersionResponse {
         let input = DeleteRecipeVersionRequest(
             name: name, 
@@ -623,7 +623,7 @@ public struct DataBrew: AWSService {
     /// Deletes a ruleset.
     @Sendable
     @inlinable
-    public func deleteRuleset(_ input: DeleteRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRulesetResponse {
+    public func deleteRuleset(_ input: DeleteRulesetRequest, logger: Logger = .current) async throws -> DeleteRulesetResponse {
         try await self.client.execute(
             operation: "DeleteRuleset", 
             path: "/rulesets/{Name}", 
@@ -641,7 +641,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func deleteRuleset(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRulesetResponse {
         let input = DeleteRulesetRequest(
             name: name
@@ -652,7 +652,7 @@ public struct DataBrew: AWSService {
     /// Deletes the specified DataBrew schedule.
     @Sendable
     @inlinable
-    public func deleteSchedule(_ input: DeleteScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduleResponse {
+    public func deleteSchedule(_ input: DeleteScheduleRequest, logger: Logger = .current) async throws -> DeleteScheduleResponse {
         try await self.client.execute(
             operation: "DeleteSchedule", 
             path: "/schedules/{Name}", 
@@ -670,7 +670,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func deleteSchedule(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduleResponse {
         let input = DeleteScheduleRequest(
             name: name
@@ -681,7 +681,7 @@ public struct DataBrew: AWSService {
     /// Returns the definition of a specific DataBrew dataset.
     @Sendable
     @inlinable
-    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetResponse {
+    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = .current) async throws -> DescribeDatasetResponse {
         try await self.client.execute(
             operation: "DescribeDataset", 
             path: "/datasets/{Name}", 
@@ -699,7 +699,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func describeDataset(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetResponse {
         let input = DescribeDatasetRequest(
             name: name
@@ -710,7 +710,7 @@ public struct DataBrew: AWSService {
     /// Returns the definition of a specific DataBrew job.
     @Sendable
     @inlinable
-    public func describeJob(_ input: DescribeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobResponse {
+    public func describeJob(_ input: DescribeJobRequest, logger: Logger = .current) async throws -> DescribeJobResponse {
         try await self.client.execute(
             operation: "DescribeJob", 
             path: "/jobs/{Name}", 
@@ -728,7 +728,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func describeJob(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobResponse {
         let input = DescribeJobRequest(
             name: name
@@ -739,7 +739,7 @@ public struct DataBrew: AWSService {
     /// Represents one run of a DataBrew job.
     @Sendable
     @inlinable
-    public func describeJobRun(_ input: DescribeJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobRunResponse {
+    public func describeJobRun(_ input: DescribeJobRunRequest, logger: Logger = .current) async throws -> DescribeJobRunResponse {
         try await self.client.execute(
             operation: "DescribeJobRun", 
             path: "/jobs/{Name}/jobRun/{RunId}", 
@@ -759,7 +759,7 @@ public struct DataBrew: AWSService {
     public func describeJobRun(
         name: String,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobRunResponse {
         let input = DescribeJobRunRequest(
             name: name, 
@@ -771,7 +771,7 @@ public struct DataBrew: AWSService {
     /// Returns the definition of a specific DataBrew project.
     @Sendable
     @inlinable
-    public func describeProject(_ input: DescribeProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProjectResponse {
+    public func describeProject(_ input: DescribeProjectRequest, logger: Logger = .current) async throws -> DescribeProjectResponse {
         try await self.client.execute(
             operation: "DescribeProject", 
             path: "/projects/{Name}", 
@@ -789,7 +789,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func describeProject(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProjectResponse {
         let input = DescribeProjectRequest(
             name: name
@@ -800,7 +800,7 @@ public struct DataBrew: AWSService {
     /// Returns the definition of a specific DataBrew recipe corresponding to a particular version.
     @Sendable
     @inlinable
-    public func describeRecipe(_ input: DescribeRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRecipeResponse {
+    public func describeRecipe(_ input: DescribeRecipeRequest, logger: Logger = .current) async throws -> DescribeRecipeResponse {
         try await self.client.execute(
             operation: "DescribeRecipe", 
             path: "/recipes/{Name}", 
@@ -820,7 +820,7 @@ public struct DataBrew: AWSService {
     public func describeRecipe(
         name: String,
         recipeVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRecipeResponse {
         let input = DescribeRecipeRequest(
             name: name, 
@@ -832,7 +832,7 @@ public struct DataBrew: AWSService {
     /// Retrieves detailed information about the ruleset.
     @Sendable
     @inlinable
-    public func describeRuleset(_ input: DescribeRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRulesetResponse {
+    public func describeRuleset(_ input: DescribeRulesetRequest, logger: Logger = .current) async throws -> DescribeRulesetResponse {
         try await self.client.execute(
             operation: "DescribeRuleset", 
             path: "/rulesets/{Name}", 
@@ -850,7 +850,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func describeRuleset(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRulesetResponse {
         let input = DescribeRulesetRequest(
             name: name
@@ -861,7 +861,7 @@ public struct DataBrew: AWSService {
     /// Returns the definition of a specific DataBrew schedule.
     @Sendable
     @inlinable
-    public func describeSchedule(_ input: DescribeScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScheduleResponse {
+    public func describeSchedule(_ input: DescribeScheduleRequest, logger: Logger = .current) async throws -> DescribeScheduleResponse {
         try await self.client.execute(
             operation: "DescribeSchedule", 
             path: "/schedules/{Name}", 
@@ -879,7 +879,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func describeSchedule(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScheduleResponse {
         let input = DescribeScheduleRequest(
             name: name
@@ -890,7 +890,7 @@ public struct DataBrew: AWSService {
     /// Lists all of the DataBrew datasets.
     @Sendable
     @inlinable
-    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsResponse {
+    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = .current) async throws -> ListDatasetsResponse {
         try await self.client.execute(
             operation: "ListDatasets", 
             path: "/datasets", 
@@ -910,7 +910,7 @@ public struct DataBrew: AWSService {
     public func listDatasets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetsResponse {
         let input = ListDatasetsRequest(
             maxResults: maxResults, 
@@ -922,7 +922,7 @@ public struct DataBrew: AWSService {
     /// Lists all of the previous runs of a particular DataBrew job.
     @Sendable
     @inlinable
-    public func listJobRuns(_ input: ListJobRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobRunsResponse {
+    public func listJobRuns(_ input: ListJobRunsRequest, logger: Logger = .current) async throws -> ListJobRunsResponse {
         try await self.client.execute(
             operation: "ListJobRuns", 
             path: "/jobs/{Name}/jobRuns", 
@@ -944,7 +944,7 @@ public struct DataBrew: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobRunsResponse {
         let input = ListJobRunsRequest(
             maxResults: maxResults, 
@@ -957,7 +957,7 @@ public struct DataBrew: AWSService {
     /// Lists all of the DataBrew jobs that are defined.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/jobs", 
@@ -981,7 +981,7 @@ public struct DataBrew: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         projectName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             datasetName: datasetName, 
@@ -995,7 +995,7 @@ public struct DataBrew: AWSService {
     /// Lists all of the DataBrew projects that are defined.
     @Sendable
     @inlinable
-    public func listProjects(_ input: ListProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsResponse {
+    public func listProjects(_ input: ListProjectsRequest, logger: Logger = .current) async throws -> ListProjectsResponse {
         try await self.client.execute(
             operation: "ListProjects", 
             path: "/projects", 
@@ -1015,7 +1015,7 @@ public struct DataBrew: AWSService {
     public func listProjects(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectsResponse {
         let input = ListProjectsRequest(
             maxResults: maxResults, 
@@ -1027,7 +1027,7 @@ public struct DataBrew: AWSService {
     /// Lists the versions of a particular DataBrew recipe, except for LATEST_WORKING.
     @Sendable
     @inlinable
-    public func listRecipeVersions(_ input: ListRecipeVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecipeVersionsResponse {
+    public func listRecipeVersions(_ input: ListRecipeVersionsRequest, logger: Logger = .current) async throws -> ListRecipeVersionsResponse {
         try await self.client.execute(
             operation: "ListRecipeVersions", 
             path: "/recipeVersions", 
@@ -1049,7 +1049,7 @@ public struct DataBrew: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecipeVersionsResponse {
         let input = ListRecipeVersionsRequest(
             maxResults: maxResults, 
@@ -1062,7 +1062,7 @@ public struct DataBrew: AWSService {
     /// Lists all of the DataBrew recipes that are defined.
     @Sendable
     @inlinable
-    public func listRecipes(_ input: ListRecipesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecipesResponse {
+    public func listRecipes(_ input: ListRecipesRequest, logger: Logger = .current) async throws -> ListRecipesResponse {
         try await self.client.execute(
             operation: "ListRecipes", 
             path: "/recipes", 
@@ -1084,7 +1084,7 @@ public struct DataBrew: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recipeVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecipesResponse {
         let input = ListRecipesRequest(
             maxResults: maxResults, 
@@ -1097,7 +1097,7 @@ public struct DataBrew: AWSService {
     /// List all rulesets available in the current account or rulesets associated  with a specific resource (dataset).
     @Sendable
     @inlinable
-    public func listRulesets(_ input: ListRulesetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRulesetsResponse {
+    public func listRulesets(_ input: ListRulesetsRequest, logger: Logger = .current) async throws -> ListRulesetsResponse {
         try await self.client.execute(
             operation: "ListRulesets", 
             path: "/rulesets", 
@@ -1119,7 +1119,7 @@ public struct DataBrew: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRulesetsResponse {
         let input = ListRulesetsRequest(
             maxResults: maxResults, 
@@ -1132,7 +1132,7 @@ public struct DataBrew: AWSService {
     /// Lists the DataBrew schedules that are defined.
     @Sendable
     @inlinable
-    public func listSchedules(_ input: ListSchedulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchedulesResponse {
+    public func listSchedules(_ input: ListSchedulesRequest, logger: Logger = .current) async throws -> ListSchedulesResponse {
         try await self.client.execute(
             operation: "ListSchedules", 
             path: "/schedules", 
@@ -1154,7 +1154,7 @@ public struct DataBrew: AWSService {
         jobName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchedulesResponse {
         let input = ListSchedulesRequest(
             jobName: jobName, 
@@ -1167,7 +1167,7 @@ public struct DataBrew: AWSService {
     /// Lists all the tags for a DataBrew resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1185,7 +1185,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1196,7 +1196,7 @@ public struct DataBrew: AWSService {
     /// Publishes a new version of a DataBrew recipe.
     @Sendable
     @inlinable
-    public func publishRecipe(_ input: PublishRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishRecipeResponse {
+    public func publishRecipe(_ input: PublishRecipeRequest, logger: Logger = .current) async throws -> PublishRecipeResponse {
         try await self.client.execute(
             operation: "PublishRecipe", 
             path: "/recipes/{Name}/publishRecipe", 
@@ -1216,7 +1216,7 @@ public struct DataBrew: AWSService {
     public func publishRecipe(
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishRecipeResponse {
         let input = PublishRecipeRequest(
             description: description, 
@@ -1228,7 +1228,7 @@ public struct DataBrew: AWSService {
     /// Performs a recipe step within an interactive DataBrew session that's currently open.
     @Sendable
     @inlinable
-    public func sendProjectSessionAction(_ input: SendProjectSessionActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendProjectSessionActionResponse {
+    public func sendProjectSessionAction(_ input: SendProjectSessionActionRequest, logger: Logger = .current) async throws -> SendProjectSessionActionResponse {
         try await self.client.execute(
             operation: "SendProjectSessionAction", 
             path: "/projects/{Name}/sendProjectSessionAction", 
@@ -1256,7 +1256,7 @@ public struct DataBrew: AWSService {
         recipeStep: RecipeStep? = nil,
         stepIndex: Int? = nil,
         viewFrame: ViewFrame? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendProjectSessionActionResponse {
         let input = SendProjectSessionActionRequest(
             clientSessionId: clientSessionId, 
@@ -1272,7 +1272,7 @@ public struct DataBrew: AWSService {
     /// Runs a DataBrew job.
     @Sendable
     @inlinable
-    public func startJobRun(_ input: StartJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartJobRunResponse {
+    public func startJobRun(_ input: StartJobRunRequest, logger: Logger = .current) async throws -> StartJobRunResponse {
         try await self.client.execute(
             operation: "StartJobRun", 
             path: "/jobs/{Name}/startJobRun", 
@@ -1290,7 +1290,7 @@ public struct DataBrew: AWSService {
     @inlinable
     public func startJobRun(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartJobRunResponse {
         let input = StartJobRunRequest(
             name: name
@@ -1301,7 +1301,7 @@ public struct DataBrew: AWSService {
     /// Creates an interactive session, enabling you to manipulate data in a DataBrew project.
     @Sendable
     @inlinable
-    public func startProjectSession(_ input: StartProjectSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartProjectSessionResponse {
+    public func startProjectSession(_ input: StartProjectSessionRequest, logger: Logger = .current) async throws -> StartProjectSessionResponse {
         try await self.client.execute(
             operation: "StartProjectSession", 
             path: "/projects/{Name}/startProjectSession", 
@@ -1321,7 +1321,7 @@ public struct DataBrew: AWSService {
     public func startProjectSession(
         assumeControl: Bool? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartProjectSessionResponse {
         let input = StartProjectSessionRequest(
             assumeControl: assumeControl, 
@@ -1333,7 +1333,7 @@ public struct DataBrew: AWSService {
     /// Stops a particular run of a job.
     @Sendable
     @inlinable
-    public func stopJobRun(_ input: StopJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopJobRunResponse {
+    public func stopJobRun(_ input: StopJobRunRequest, logger: Logger = .current) async throws -> StopJobRunResponse {
         try await self.client.execute(
             operation: "StopJobRun", 
             path: "/jobs/{Name}/jobRun/{RunId}/stopJobRun", 
@@ -1353,7 +1353,7 @@ public struct DataBrew: AWSService {
     public func stopJobRun(
         name: String,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopJobRunResponse {
         let input = StopJobRunRequest(
             name: name, 
@@ -1365,7 +1365,7 @@ public struct DataBrew: AWSService {
     /// Adds metadata tags to a DataBrew resource, such as a dataset, project, recipe, job, or schedule.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1385,7 +1385,7 @@ public struct DataBrew: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1397,7 +1397,7 @@ public struct DataBrew: AWSService {
     /// Removes metadata tags from a DataBrew resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1417,7 +1417,7 @@ public struct DataBrew: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1429,7 +1429,7 @@ public struct DataBrew: AWSService {
     /// Modifies the definition of an existing DataBrew dataset.
     @Sendable
     @inlinable
-    public func updateDataset(_ input: UpdateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatasetResponse {
+    public func updateDataset(_ input: UpdateDatasetRequest, logger: Logger = .current) async throws -> UpdateDatasetResponse {
         try await self.client.execute(
             operation: "UpdateDataset", 
             path: "/datasets/{Name}", 
@@ -1455,7 +1455,7 @@ public struct DataBrew: AWSService {
         input: Input,
         name: String,
         pathOptions: PathOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatasetResponse {
         let input = UpdateDatasetRequest(
             format: format, 
@@ -1470,7 +1470,7 @@ public struct DataBrew: AWSService {
     /// Modifies the definition of an existing profile job.
     @Sendable
     @inlinable
-    public func updateProfileJob(_ input: UpdateProfileJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProfileJobResponse {
+    public func updateProfileJob(_ input: UpdateProfileJobRequest, logger: Logger = .current) async throws -> UpdateProfileJobResponse {
         try await self.client.execute(
             operation: "UpdateProfileJob", 
             path: "/profileJobs/{Name}", 
@@ -1510,7 +1510,7 @@ public struct DataBrew: AWSService {
         roleArn: String,
         timeout: Int? = nil,
         validationConfigurations: [ValidationConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProfileJobResponse {
         let input = UpdateProfileJobRequest(
             configuration: configuration, 
@@ -1532,7 +1532,7 @@ public struct DataBrew: AWSService {
     /// Modifies the definition of an existing DataBrew project.
     @Sendable
     @inlinable
-    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectResponse {
+    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = .current) async throws -> UpdateProjectResponse {
         try await self.client.execute(
             operation: "UpdateProject", 
             path: "/projects/{Name}", 
@@ -1554,7 +1554,7 @@ public struct DataBrew: AWSService {
         name: String,
         roleArn: String,
         sample: Sample? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectResponse {
         let input = UpdateProjectRequest(
             name: name, 
@@ -1567,7 +1567,7 @@ public struct DataBrew: AWSService {
     /// Modifies the definition of the LATEST_WORKING version of a DataBrew recipe.
     @Sendable
     @inlinable
-    public func updateRecipe(_ input: UpdateRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecipeResponse {
+    public func updateRecipe(_ input: UpdateRecipeRequest, logger: Logger = .current) async throws -> UpdateRecipeResponse {
         try await self.client.execute(
             operation: "UpdateRecipe", 
             path: "/recipes/{Name}", 
@@ -1589,7 +1589,7 @@ public struct DataBrew: AWSService {
         description: String? = nil,
         name: String,
         steps: [RecipeStep]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecipeResponse {
         let input = UpdateRecipeRequest(
             description: description, 
@@ -1602,7 +1602,7 @@ public struct DataBrew: AWSService {
     /// Modifies the definition of an existing DataBrew recipe job.
     @Sendable
     @inlinable
-    public func updateRecipeJob(_ input: UpdateRecipeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecipeJobResponse {
+    public func updateRecipeJob(_ input: UpdateRecipeJobRequest, logger: Logger = .current) async throws -> UpdateRecipeJobResponse {
         try await self.client.execute(
             operation: "UpdateRecipeJob", 
             path: "/recipeJobs/{Name}", 
@@ -1640,7 +1640,7 @@ public struct DataBrew: AWSService {
         outputs: [Output]? = nil,
         roleArn: String,
         timeout: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecipeJobResponse {
         let input = UpdateRecipeJobRequest(
             databaseOutputs: databaseOutputs, 
@@ -1661,7 +1661,7 @@ public struct DataBrew: AWSService {
     /// Updates specified ruleset.
     @Sendable
     @inlinable
-    public func updateRuleset(_ input: UpdateRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRulesetResponse {
+    public func updateRuleset(_ input: UpdateRulesetRequest, logger: Logger = .current) async throws -> UpdateRulesetResponse {
         try await self.client.execute(
             operation: "UpdateRuleset", 
             path: "/rulesets/{Name}", 
@@ -1683,7 +1683,7 @@ public struct DataBrew: AWSService {
         description: String? = nil,
         name: String,
         rules: [Rule],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRulesetResponse {
         let input = UpdateRulesetRequest(
             description: description, 
@@ -1696,7 +1696,7 @@ public struct DataBrew: AWSService {
     /// Modifies the definition of an existing DataBrew schedule.
     @Sendable
     @inlinable
-    public func updateSchedule(_ input: UpdateScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScheduleResponse {
+    public func updateSchedule(_ input: UpdateScheduleRequest, logger: Logger = .current) async throws -> UpdateScheduleResponse {
         try await self.client.execute(
             operation: "UpdateSchedule", 
             path: "/schedules/{Name}", 
@@ -1718,7 +1718,7 @@ public struct DataBrew: AWSService {
         cronExpression: String,
         jobNames: [String]? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScheduleResponse {
         let input = UpdateScheduleRequest(
             cronExpression: cronExpression, 
@@ -1750,7 +1750,7 @@ extension DataBrew {
     @inlinable
     public func listDatasetsPaginator(
         _ input: ListDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         return .init(
             input: input,
@@ -1768,7 +1768,7 @@ extension DataBrew {
     @inlinable
     public func listDatasetsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         let input = ListDatasetsRequest(
             maxResults: maxResults
@@ -1784,7 +1784,7 @@ extension DataBrew {
     @inlinable
     public func listJobRunsPaginator(
         _ input: ListJobRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobRunsRequest, ListJobRunsResponse> {
         return .init(
             input: input,
@@ -1804,7 +1804,7 @@ extension DataBrew {
     public func listJobRunsPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobRunsRequest, ListJobRunsResponse> {
         let input = ListJobRunsRequest(
             maxResults: maxResults, 
@@ -1821,7 +1821,7 @@ extension DataBrew {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -1843,7 +1843,7 @@ extension DataBrew {
         datasetName: String? = nil,
         maxResults: Int? = nil,
         projectName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             datasetName: datasetName, 
@@ -1861,7 +1861,7 @@ extension DataBrew {
     @inlinable
     public func listProjectsPaginator(
         _ input: ListProjectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
         return .init(
             input: input,
@@ -1879,7 +1879,7 @@ extension DataBrew {
     @inlinable
     public func listProjectsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
         let input = ListProjectsRequest(
             maxResults: maxResults
@@ -1895,7 +1895,7 @@ extension DataBrew {
     @inlinable
     public func listRecipeVersionsPaginator(
         _ input: ListRecipeVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecipeVersionsRequest, ListRecipeVersionsResponse> {
         return .init(
             input: input,
@@ -1915,7 +1915,7 @@ extension DataBrew {
     public func listRecipeVersionsPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecipeVersionsRequest, ListRecipeVersionsResponse> {
         let input = ListRecipeVersionsRequest(
             maxResults: maxResults, 
@@ -1932,7 +1932,7 @@ extension DataBrew {
     @inlinable
     public func listRecipesPaginator(
         _ input: ListRecipesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecipesRequest, ListRecipesResponse> {
         return .init(
             input: input,
@@ -1952,7 +1952,7 @@ extension DataBrew {
     public func listRecipesPaginator(
         maxResults: Int? = nil,
         recipeVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecipesRequest, ListRecipesResponse> {
         let input = ListRecipesRequest(
             maxResults: maxResults, 
@@ -1969,7 +1969,7 @@ extension DataBrew {
     @inlinable
     public func listRulesetsPaginator(
         _ input: ListRulesetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRulesetsRequest, ListRulesetsResponse> {
         return .init(
             input: input,
@@ -1989,7 +1989,7 @@ extension DataBrew {
     public func listRulesetsPaginator(
         maxResults: Int? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRulesetsRequest, ListRulesetsResponse> {
         let input = ListRulesetsRequest(
             maxResults: maxResults, 
@@ -2006,7 +2006,7 @@ extension DataBrew {
     @inlinable
     public func listSchedulesPaginator(
         _ input: ListSchedulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchedulesRequest, ListSchedulesResponse> {
         return .init(
             input: input,
@@ -2026,7 +2026,7 @@ extension DataBrew {
     public func listSchedulesPaginator(
         jobName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchedulesRequest, ListSchedulesResponse> {
         let input = ListSchedulesRequest(
             jobName: jobName, 

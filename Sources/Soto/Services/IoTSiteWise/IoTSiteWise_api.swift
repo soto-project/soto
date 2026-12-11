@@ -128,7 +128,7 @@ public struct IoTSiteWise: AWSService {
     /// Associates a child asset with the given parent asset through a hierarchy defined in the parent asset's model. For more information, see Associating assets in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func associateAssets(_ input: AssociateAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateAssets(_ input: AssociateAssetsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateAssets", 
             path: "/assets/{assetId}/associate", 
@@ -153,7 +153,7 @@ public struct IoTSiteWise: AWSService {
         childAssetId: String,
         clientToken: String? = AssociateAssetsRequest.idempotencyToken(),
         hierarchyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateAssetsRequest(
             assetId: assetId, 
@@ -167,7 +167,7 @@ public struct IoTSiteWise: AWSService {
     /// Associates a time series (data stream) with an asset property.
     @Sendable
     @inlinable
-    public func associateTimeSeriesToAssetProperty(_ input: AssociateTimeSeriesToAssetPropertyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateTimeSeriesToAssetProperty(_ input: AssociateTimeSeriesToAssetPropertyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateTimeSeriesToAssetProperty", 
             path: "/timeseries/associate", 
@@ -192,7 +192,7 @@ public struct IoTSiteWise: AWSService {
         assetId: String,
         clientToken: String? = AssociateTimeSeriesToAssetPropertyRequest.idempotencyToken(),
         propertyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateTimeSeriesToAssetPropertyRequest(
             alias: alias, 
@@ -206,7 +206,7 @@ public struct IoTSiteWise: AWSService {
     /// Associates a batch of data segments with a curated dataset. Data segments are time-bounded slices of time series data selected from source session datasets. Data segments that belong to the same time series can't overlap in time, regardless of which dataset they belong to.
     @Sendable
     @inlinable
-    public func batchAssociateDataSegmentsToDataset(_ input: BatchAssociateDataSegmentsToDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateDataSegmentsToDatasetResponse {
+    public func batchAssociateDataSegmentsToDataset(_ input: BatchAssociateDataSegmentsToDatasetRequest, logger: Logger = .current) async throws -> BatchAssociateDataSegmentsToDatasetResponse {
         try await self.client.execute(
             operation: "BatchAssociateDataSegmentsToDataset", 
             path: "/datasets/{datasetId}/data-segments/associate", 
@@ -231,7 +231,7 @@ public struct IoTSiteWise: AWSService {
         clientToken: String? = BatchAssociateDataSegmentsToDatasetRequest.idempotencyToken(),
         datasetId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateDataSegmentsToDatasetResponse {
         let input = BatchAssociateDataSegmentsToDatasetRequest(
             associateDataSegmentEntries: associateDataSegmentEntries, 
@@ -246,7 +246,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Associates a group (batch) of assets with an IoT SiteWise Monitor project.
     @Sendable
     @inlinable
-    public func batchAssociateProjectAssets(_ input: BatchAssociateProjectAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateProjectAssetsResponse {
+    public func batchAssociateProjectAssets(_ input: BatchAssociateProjectAssetsRequest, logger: Logger = .current) async throws -> BatchAssociateProjectAssetsResponse {
         try await self.client.execute(
             operation: "BatchAssociateProjectAssets", 
             path: "/projects/{projectId}/assets/associate", 
@@ -270,7 +270,7 @@ public struct IoTSiteWise: AWSService {
         assetIds: [String],
         clientToken: String? = BatchAssociateProjectAssetsRequest.idempotencyToken(),
         projectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateProjectAssetsResponse {
         let input = BatchAssociateProjectAssetsRequest(
             assetIds: assetIds, 
@@ -283,7 +283,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a batch of data segments from a session dataset. Deleting a data segment deletes the underlying time series data for the segment's time range.
     @Sendable
     @inlinable
-    public func batchDeleteDatasetDataSegments(_ input: BatchDeleteDatasetDataSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteDatasetDataSegmentsResponse {
+    public func batchDeleteDatasetDataSegments(_ input: BatchDeleteDatasetDataSegmentsRequest, logger: Logger = .current) async throws -> BatchDeleteDatasetDataSegmentsResponse {
         try await self.client.execute(
             operation: "BatchDeleteDatasetDataSegments", 
             path: "/datasets/{datasetId}/data-segments/batch-delete", 
@@ -308,7 +308,7 @@ public struct IoTSiteWise: AWSService {
         datasetId: String,
         deleteDataSegmentEntries: [DeleteDataSegmentEntry],
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteDatasetDataSegmentsResponse {
         let input = BatchDeleteDatasetDataSegmentsRequest(
             clientToken: clientToken, 
@@ -322,7 +322,7 @@ public struct IoTSiteWise: AWSService {
     /// Disassociates a batch of data segments from a curated dataset. Disassociating a data segment doesn't delete the underlying data in the source session dataset.
     @Sendable
     @inlinable
-    public func batchDisassociateDataSegmentsFromDataset(_ input: BatchDisassociateDataSegmentsFromDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateDataSegmentsFromDatasetResponse {
+    public func batchDisassociateDataSegmentsFromDataset(_ input: BatchDisassociateDataSegmentsFromDatasetRequest, logger: Logger = .current) async throws -> BatchDisassociateDataSegmentsFromDatasetResponse {
         try await self.client.execute(
             operation: "BatchDisassociateDataSegmentsFromDataset", 
             path: "/datasets/{datasetId}/data-segments/disassociate", 
@@ -347,7 +347,7 @@ public struct IoTSiteWise: AWSService {
         datasetId: String,
         disassociateDataSegmentEntries: [DisassociateDataSegmentEntry],
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateDataSegmentsFromDatasetResponse {
         let input = BatchDisassociateDataSegmentsFromDatasetRequest(
             clientToken: clientToken, 
@@ -361,7 +361,7 @@ public struct IoTSiteWise: AWSService {
     /// Disassociates a group (batch) of assets from an IoT SiteWise Monitor project.
     @Sendable
     @inlinable
-    public func batchDisassociateProjectAssets(_ input: BatchDisassociateProjectAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateProjectAssetsResponse {
+    public func batchDisassociateProjectAssets(_ input: BatchDisassociateProjectAssetsRequest, logger: Logger = .current) async throws -> BatchDisassociateProjectAssetsResponse {
         try await self.client.execute(
             operation: "BatchDisassociateProjectAssets", 
             path: "/projects/{projectId}/assets/disassociate", 
@@ -384,7 +384,7 @@ public struct IoTSiteWise: AWSService {
         assetIds: [String],
         clientToken: String? = BatchDisassociateProjectAssetsRequest.idempotencyToken(),
         projectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateProjectAssetsResponse {
         let input = BatchDisassociateProjectAssetsRequest(
             assetIds: assetIds, 
@@ -397,7 +397,7 @@ public struct IoTSiteWise: AWSService {
     /// Gets aggregated values (for example, average, minimum, and maximum) for one or more asset properties. For more information, see Querying aggregates in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func batchGetAssetPropertyAggregates(_ input: BatchGetAssetPropertyAggregatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAssetPropertyAggregatesResponse {
+    public func batchGetAssetPropertyAggregates(_ input: BatchGetAssetPropertyAggregatesRequest, logger: Logger = .current) async throws -> BatchGetAssetPropertyAggregatesResponse {
         try await self.client.execute(
             operation: "BatchGetAssetPropertyAggregates", 
             path: "/properties/batch/aggregates", 
@@ -420,7 +420,7 @@ public struct IoTSiteWise: AWSService {
         entries: [BatchGetAssetPropertyAggregatesEntry],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAssetPropertyAggregatesResponse {
         let input = BatchGetAssetPropertyAggregatesRequest(
             entries: entries, 
@@ -433,7 +433,7 @@ public struct IoTSiteWise: AWSService {
     /// Gets the current value for one or more asset properties. For more information, see Querying current values in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func batchGetAssetPropertyValue(_ input: BatchGetAssetPropertyValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAssetPropertyValueResponse {
+    public func batchGetAssetPropertyValue(_ input: BatchGetAssetPropertyValueRequest, logger: Logger = .current) async throws -> BatchGetAssetPropertyValueResponse {
         try await self.client.execute(
             operation: "BatchGetAssetPropertyValue", 
             path: "/properties/batch/latest", 
@@ -454,7 +454,7 @@ public struct IoTSiteWise: AWSService {
     public func batchGetAssetPropertyValue(
         entries: [BatchGetAssetPropertyValueEntry],
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAssetPropertyValueResponse {
         let input = BatchGetAssetPropertyValueRequest(
             entries: entries, 
@@ -466,7 +466,7 @@ public struct IoTSiteWise: AWSService {
     /// Gets the historical values for one or more asset properties. For more information, see Querying historical values in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func batchGetAssetPropertyValueHistory(_ input: BatchGetAssetPropertyValueHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAssetPropertyValueHistoryResponse {
+    public func batchGetAssetPropertyValueHistory(_ input: BatchGetAssetPropertyValueHistoryRequest, logger: Logger = .current) async throws -> BatchGetAssetPropertyValueHistoryResponse {
         try await self.client.execute(
             operation: "BatchGetAssetPropertyValueHistory", 
             path: "/properties/batch/history", 
@@ -489,7 +489,7 @@ public struct IoTSiteWise: AWSService {
         entries: [BatchGetAssetPropertyValueHistoryEntry],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAssetPropertyValueHistoryResponse {
         let input = BatchGetAssetPropertyValueHistoryRequest(
             entries: entries, 
@@ -502,7 +502,7 @@ public struct IoTSiteWise: AWSService {
     /// Sends a list of asset property values to IoT SiteWise. Each value is a timestamp-quality-value (TQV) data point. For more information, see Ingesting data using the API in the IoT SiteWise User Guide. To identify an asset property, you must specify one of the following:   The assetId and propertyId of an asset property.   A propertyAlias, which is a data stream alias (for example, /company/windfarm/3/turbine/7/temperature). To define an asset property's alias, see UpdateAssetProperty.    With respect to Unix epoch time, IoT SiteWise accepts only TQVs that have a timestamp of no more than 7 days in the past and no more than 10 minutes in the future. IoT SiteWise rejects timestamps outside of the inclusive range of [-7 days, +10 minutes] and returns a TimestampOutOfRangeException error. For each asset property, IoT SiteWise overwrites TQVs with duplicate timestamps unless the newer TQV has a different quality. For example, if you store a TQV {T1, GOOD, V1}, then storing {T1, GOOD, V2} replaces the existing TQV.  IoT SiteWise authorizes access to each BatchPutAssetPropertyValue entry individually. For more information, see BatchPutAssetPropertyValue authorization in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func batchPutAssetPropertyValue(_ input: BatchPutAssetPropertyValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutAssetPropertyValueResponse {
+    public func batchPutAssetPropertyValue(_ input: BatchPutAssetPropertyValueRequest, logger: Logger = .current) async throws -> BatchPutAssetPropertyValueResponse {
         try await self.client.execute(
             operation: "BatchPutAssetPropertyValue", 
             path: "/properties", 
@@ -523,7 +523,7 @@ public struct IoTSiteWise: AWSService {
     public func batchPutAssetPropertyValue(
         enablePartialEntryProcessing: Bool? = nil,
         entries: [PutAssetPropertyValueEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutAssetPropertyValueResponse {
         let input = BatchPutAssetPropertyValueRequest(
             enablePartialEntryProcessing: enablePartialEntryProcessing, 
@@ -553,7 +553,7 @@ public struct IoTSiteWise: AWSService {
     /// than CANCELLED.
     @Sendable
     @inlinable
-    public func cancelEnrichmentJob(_ input: CancelEnrichmentJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelEnrichmentJobResponse {
+    public func cancelEnrichmentJob(_ input: CancelEnrichmentJobRequest, logger: Logger = .current) async throws -> CancelEnrichmentJobResponse {
         try await self.client.execute(
             operation: "CancelEnrichmentJob", 
             path: "/workspaces/{workspaceName}/enrichment-jobs/{jobId}/cancel", 
@@ -592,7 +592,7 @@ public struct IoTSiteWise: AWSService {
     public func cancelEnrichmentJob(
         jobId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelEnrichmentJobResponse {
         let input = CancelEnrichmentJobRequest(
             jobId: jobId, 
@@ -610,7 +610,7 @@ public struct IoTSiteWise: AWSService {
     /// the stateDetails field when you describe the execution.
     @Sendable
     @inlinable
-    public func cancelPipelineExecution(_ input: CancelPipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelPipelineExecutionResponse {
+    public func cancelPipelineExecution(_ input: CancelPipelineExecutionRequest, logger: Logger = .current) async throws -> CancelPipelineExecutionResponse {
         try await self.client.execute(
             operation: "CancelPipelineExecution", 
             path: "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/cancel", 
@@ -641,7 +641,7 @@ public struct IoTSiteWise: AWSService {
         pipelineName: String,
         reason: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelPipelineExecutionResponse {
         let input = CancelPipelineExecutionRequest(
             pipelineExecutionId: pipelineExecutionId, 
@@ -655,7 +655,7 @@ public struct IoTSiteWise: AWSService {
     /// Cancels a running query.
     @Sendable
     @inlinable
-    public func cancelQuery(_ input: CancelQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelQueryResponse {
+    public func cancelQuery(_ input: CancelQueryRequest, logger: Logger = .current) async throws -> CancelQueryResponse {
         try await self.client.execute(
             operation: "CancelQuery", 
             path: "/workspaces/{workspaceName}/queries/{queryId}/cancel", 
@@ -676,7 +676,7 @@ public struct IoTSiteWise: AWSService {
     public func cancelQuery(
         queryId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelQueryResponse {
         let input = CancelQueryRequest(
             queryId: queryId, 
@@ -689,7 +689,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Creates an access policy that grants the specified identity (IAM Identity Center user, IAM Identity Center group, or IAM user) access to the specified IoT SiteWise Monitor portal or project resource.  Support for access policies that use an SSO Group as the identity is not supported at this time.
     @Sendable
     @inlinable
-    public func createAccessPolicy(_ input: CreateAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessPolicyResponse {
+    public func createAccessPolicy(_ input: CreateAccessPolicyRequest, logger: Logger = .current) async throws -> CreateAccessPolicyResponse {
         try await self.client.execute(
             operation: "CreateAccessPolicy", 
             path: "/access-policies", 
@@ -717,7 +717,7 @@ public struct IoTSiteWise: AWSService {
         accessPolicyResource: Resource,
         clientToken: String? = CreateAccessPolicyRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessPolicyResponse {
         let input = CreateAccessPolicyRequest(
             accessPolicyIdentity: accessPolicyIdentity, 
@@ -732,7 +732,7 @@ public struct IoTSiteWise: AWSService {
     /// Creates a new application for the workspace and IdC application provided
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -761,7 +761,7 @@ public struct IoTSiteWise: AWSService {
         name: String,
         tags: [String: String]? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             clientToken: clientToken, 
@@ -777,7 +777,7 @@ public struct IoTSiteWise: AWSService {
     /// Creates an asset from an existing asset model. For more information, see Creating assets in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func createAsset(_ input: CreateAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetResponse {
+    public func createAsset(_ input: CreateAssetRequest, logger: Logger = .current) async throws -> CreateAssetResponse {
         try await self.client.execute(
             operation: "CreateAsset", 
             path: "/assets", 
@@ -808,7 +808,7 @@ public struct IoTSiteWise: AWSService {
         assetName: String,
         clientToken: String? = CreateAssetRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetResponse {
         let input = CreateAssetRequest(
             assetDescription: assetDescription, 
@@ -825,7 +825,7 @@ public struct IoTSiteWise: AWSService {
     /// Creates an asset model from specified property and hierarchy definitions. You create assets from asset models. With asset models, you can easily create assets of the same type that have standardized definitions. Each asset created from a model inherits the asset model's property and hierarchy definitions. For more information, see Defining asset models in the IoT SiteWise User Guide. You can create three types of asset models, ASSET_MODEL, COMPONENT_MODEL, or an INTERFACE.    ASSET_MODEL – (default) An asset model that you can use to create assets. Can't be included as a component in another asset model.    COMPONENT_MODEL – A reusable component that you can include in the composite models of other asset models. You can't create assets directly from this type of asset model.     INTERFACE – An interface is a type of model that defines a standard structure that can be applied to different asset models.
     @Sendable
     @inlinable
-    public func createAssetModel(_ input: CreateAssetModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetModelResponse {
+    public func createAssetModel(_ input: CreateAssetModelRequest, logger: Logger = .current) async throws -> CreateAssetModelResponse {
         try await self.client.execute(
             operation: "CreateAssetModel", 
             path: "/asset-models", 
@@ -862,7 +862,7 @@ public struct IoTSiteWise: AWSService {
         assetModelType: AssetModelType? = nil,
         clientToken: String? = CreateAssetModelRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetModelResponse {
         let input = CreateAssetModelRequest(
             assetModelCompositeModels: assetModelCompositeModels, 
@@ -882,7 +882,7 @@ public struct IoTSiteWise: AWSService {
     /// Creates a custom composite model from specified property and hierarchy definitions. There are two types of custom composite models, inline and component-model-based.  Use component-model-based custom composite models to define standard, reusable components. A component-model-based custom composite model consists of a name, a description, and the ID of the component model it references. A component-model-based custom composite model has no properties of its own; its referenced component model provides its associated properties to any created assets. For more information, see Custom composite models (Components) in the IoT SiteWise User Guide. Use inline custom composite models to organize the properties of an asset model. The properties of inline custom composite models are local to the asset model where they are included and can't be used to create multiple assets. To create a component-model-based model, specify the composedAssetModelId of an existing asset model with assetModelType of COMPONENT_MODEL. To create an inline model, specify the assetModelCompositeModelProperties and don't include an composedAssetModelId.
     @Sendable
     @inlinable
-    public func createAssetModelCompositeModel(_ input: CreateAssetModelCompositeModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetModelCompositeModelResponse {
+    public func createAssetModelCompositeModel(_ input: CreateAssetModelCompositeModelRequest, logger: Logger = .current) async throws -> CreateAssetModelCompositeModelResponse {
         try await self.client.execute(
             operation: "CreateAssetModelCompositeModel", 
             path: "/asset-models/{assetModelId}/composite-models", 
@@ -925,7 +925,7 @@ public struct IoTSiteWise: AWSService {
         ifNoneMatch: String? = nil,
         matchForVersionType: AssetModelVersionType? = nil,
         parentAssetModelCompositeModelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetModelCompositeModelResponse {
         let input = CreateAssetModelCompositeModelRequest(
             assetModelCompositeModelDescription: assetModelCompositeModelDescription, 
@@ -948,7 +948,7 @@ public struct IoTSiteWise: AWSService {
     /// Defines a job to ingest data to IoT SiteWise from Amazon S3. For more information, see Create a bulk import job (CLI) in the Amazon Simple Storage Service User Guide.  Before you create a bulk import job that ingests data into time series outside of a workspace, you must enable IoT SiteWise warm tier or IoT SiteWise cold tier. For more information about how to configure storage settings, see PutStorageConfiguration. This requirement doesn't apply to bulk import jobs that ingest data into a session dataset in a workspace (jobs that specify a workspaceName and datasetId). Those jobs don't use IoT SiteWise warm or cold tier storage. Bulk import is designed to store historical data to IoT SiteWise.   Newly ingested data in the hot tier triggers notifications and computations.   After data moves from the hot tier to the warm or cold tier based on retention settings, it does not trigger computations or notifications.   Data older than 7 days does not trigger computations or notifications.
     @Sendable
     @inlinable
-    public func createBulkImportJob(_ input: CreateBulkImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBulkImportJobResponse {
+    public func createBulkImportJob(_ input: CreateBulkImportJobRequest, logger: Logger = .current) async throws -> CreateBulkImportJobResponse {
         try await self.client.execute(
             operation: "CreateBulkImportJob", 
             path: "/jobs", 
@@ -983,7 +983,7 @@ public struct IoTSiteWise: AWSService {
         jobName: String,
         jobRoleArn: String,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBulkImportJobResponse {
         let input = CreateBulkImportJobRequest(
             adaptiveIngestion: adaptiveIngestion, 
@@ -1002,7 +1002,7 @@ public struct IoTSiteWise: AWSService {
     /// Create a computation model with a configuration and data binding.
     @Sendable
     @inlinable
-    public func createComputationModel(_ input: CreateComputationModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComputationModelResponse {
+    public func createComputationModel(_ input: CreateComputationModelRequest, logger: Logger = .current) async throws -> CreateComputationModelResponse {
         try await self.client.execute(
             operation: "CreateComputationModel", 
             path: "/computation-models", 
@@ -1031,7 +1031,7 @@ public struct IoTSiteWise: AWSService {
         computationModelDescription: String? = nil,
         computationModelName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComputationModelResponse {
         let input = CreateComputationModelRequest(
             clientToken: clientToken, 
@@ -1048,7 +1048,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Creates a dashboard in an IoT SiteWise Monitor project.
     @Sendable
     @inlinable
-    public func createDashboard(_ input: CreateDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDashboardResponse {
+    public func createDashboard(_ input: CreateDashboardRequest, logger: Logger = .current) async throws -> CreateDashboardResponse {
         try await self.client.execute(
             operation: "CreateDashboard", 
             path: "/dashboards", 
@@ -1078,7 +1078,7 @@ public struct IoTSiteWise: AWSService {
         dashboardName: String,
         projectId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDashboardResponse {
         let input = CreateDashboardRequest(
             clientToken: clientToken, 
@@ -1094,7 +1094,7 @@ public struct IoTSiteWise: AWSService {
     /// Creates a dataset. Session and curated datasets are created in a workspace. A session dataset contains data segments of time series data, and a curated dataset curates data segments selected from source session datasets. A dataset that connects to an external datasource is created outside of a workspace.
     @Sendable
     @inlinable
-    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetResponse {
+    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = .current) async throws -> CreateDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataset", 
             path: "/datasets", 
@@ -1131,7 +1131,7 @@ public struct IoTSiteWise: AWSService {
         metadata: [String: String]? = nil,
         tags: [String: String]? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetResponse {
         let input = CreateDatasetRequest(
             clientToken: clientToken, 
@@ -1153,7 +1153,7 @@ public struct IoTSiteWise: AWSService {
     /// ListDatasetExportJobs to enumerate a workspace's jobs.
     @Sendable
     @inlinable
-    public func createDatasetExportJob(_ input: CreateDatasetExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetExportJobResponse {
+    public func createDatasetExportJob(_ input: CreateDatasetExportJobRequest, logger: Logger = .current) async throws -> CreateDatasetExportJobResponse {
         try await self.client.execute(
             operation: "CreateDatasetExportJob", 
             path: "/workspaces/{workspaceName}/dataset-export-jobs", 
@@ -1182,7 +1182,7 @@ public struct IoTSiteWise: AWSService {
         errorReportLocation: ExportErrorReportLocation,
         input: ProcessingInput,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetExportJobResponse {
         let input = CreateDatasetExportJobRequest(
             clientToken: clientToken, 
@@ -1218,7 +1218,7 @@ public struct IoTSiteWise: AWSService {
     /// LimitExceededException: Too many concurrent jobs or requests
     @Sendable
     @inlinable
-    public func createEnrichmentJob(_ input: CreateEnrichmentJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnrichmentJobResponse {
+    public func createEnrichmentJob(_ input: CreateEnrichmentJobRequest, logger: Logger = .current) async throws -> CreateEnrichmentJobResponse {
         try await self.client.execute(
             operation: "CreateEnrichmentJob", 
             path: "/workspaces/{workspaceName}/enrichment-jobs", 
@@ -1262,7 +1262,7 @@ public struct IoTSiteWise: AWSService {
         clientToken: String? = CreateEnrichmentJobRequest.idempotencyToken(),
         jobConfiguration: EnrichmentJobConfiguration,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnrichmentJobResponse {
         let input = CreateEnrichmentJobRequest(
             clientToken: clientToken, 
@@ -1275,7 +1275,7 @@ public struct IoTSiteWise: AWSService {
     /// Creates a gateway, which is a virtual or edge device that delivers industrial data streams from local servers to IoT SiteWise. For more information, see Ingesting data using a gateway in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func createGateway(_ input: CreateGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGatewayResponse {
+    public func createGateway(_ input: CreateGatewayRequest, logger: Logger = .current) async throws -> CreateGatewayResponse {
         try await self.client.execute(
             operation: "CreateGateway", 
             path: "/20200301/gateways", 
@@ -1300,7 +1300,7 @@ public struct IoTSiteWise: AWSService {
         gatewayPlatform: GatewayPlatform,
         gatewayVersion: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGatewayResponse {
         let input = CreateGatewayRequest(
             gatewayName: gatewayName, 
@@ -1320,7 +1320,7 @@ public struct IoTSiteWise: AWSService {
     /// compute nodes, and override them at the individual compute node level.
     @Sendable
     @inlinable
-    public func createPipeline(_ input: CreatePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePipelineResponse {
+    public func createPipeline(_ input: CreatePipelineRequest, logger: Logger = .current) async throws -> CreatePipelineResponse {
         try await self.client.execute(
             operation: "CreatePipeline", 
             path: "/workspaces/{workspaceName}/pipelines", 
@@ -1357,7 +1357,7 @@ public struct IoTSiteWise: AWSService {
         pipelineName: String,
         tags: [String: String]? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePipelineResponse {
         let input = CreatePipelineRequest(
             clientToken: clientToken, 
@@ -1375,7 +1375,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Creates a portal, which can contain projects and dashboards. IoT SiteWise Monitor uses IAM Identity Center or IAM to authenticate portal users and manage user permissions.  Before you can sign in to a new portal, you must add at least one identity to that portal. For more information, see Adding or removing portal administrators in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func createPortal(_ input: CreatePortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePortalResponse {
+    public func createPortal(_ input: CreatePortalRequest, logger: Logger = .current) async throws -> CreatePortalResponse {
         try await self.client.execute(
             operation: "CreatePortal", 
             path: "/portals", 
@@ -1417,7 +1417,7 @@ public struct IoTSiteWise: AWSService {
         portalTypeConfiguration: [String: PortalTypeEntry]? = nil,
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePortalResponse {
         let input = CreatePortalRequest(
             alarms: alarms, 
@@ -1440,7 +1440,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Creates a project in the specified portal.  Make sure that the project name and description don't contain confidential information.
     @Sendable
     @inlinable
-    public func createProject(_ input: CreateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectResponse {
+    public func createProject(_ input: CreateProjectRequest, logger: Logger = .current) async throws -> CreateProjectResponse {
         try await self.client.execute(
             operation: "CreateProject", 
             path: "/projects", 
@@ -1468,7 +1468,7 @@ public struct IoTSiteWise: AWSService {
         projectDescription: String? = nil,
         projectName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectResponse {
         let input = CreateProjectRequest(
             clientToken: clientToken, 
@@ -1486,7 +1486,7 @@ public struct IoTSiteWise: AWSService {
     /// configurable ECR image, processing type, processing unit, and environment variables.
     @Sendable
     @inlinable
-    public func createTask(_ input: CreateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTaskResponse {
+    public func createTask(_ input: CreateTaskRequest, logger: Logger = .current) async throws -> CreateTaskResponse {
         try await self.client.execute(
             operation: "CreateTask", 
             path: "/workspaces/{workspaceName}/tasks", 
@@ -1518,7 +1518,7 @@ public struct IoTSiteWise: AWSService {
         taskConfiguration: TaskConfiguration,
         taskName: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTaskResponse {
         let input = CreateTaskRequest(
             clientToken: clientToken, 
@@ -1534,7 +1534,7 @@ public struct IoTSiteWise: AWSService {
     /// Creates a workspace in IoT SiteWise. A workspace isolates its resources, such as datasets, time series, pipelines, and tasks, and their data from other workspaces, and has its own quotas and throttling limits. You must specify an encryption configuration when you create a workspace. The operation returns immediately with the workspace in the CREATING state. Provisioning completes asynchronously, after which the workspace state is ACTIVE, or FAILED if provisioning doesn't complete.
     @Sendable
     @inlinable
-    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceResponse {
+    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = .current) async throws -> CreateWorkspaceResponse {
         try await self.client.execute(
             operation: "CreateWorkspace", 
             path: "/workspaces", 
@@ -1561,7 +1561,7 @@ public struct IoTSiteWise: AWSService {
         tags: [String: String]? = nil,
         workspaceDescription: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceResponse {
         let input = CreateWorkspaceRequest(
             clientToken: clientToken, 
@@ -1576,7 +1576,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes an access policy that grants the specified identity access to the specified IoT SiteWise Monitor resource. You can use this operation to revoke access to an IoT SiteWise Monitor resource.
     @Sendable
     @inlinable
-    public func deleteAccessPolicy(_ input: DeleteAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessPolicyResponse {
+    public func deleteAccessPolicy(_ input: DeleteAccessPolicyRequest, logger: Logger = .current) async throws -> DeleteAccessPolicyResponse {
         try await self.client.execute(
             operation: "DeleteAccessPolicy", 
             path: "/access-policies/{accessPolicyId}", 
@@ -1597,7 +1597,7 @@ public struct IoTSiteWise: AWSService {
     public func deleteAccessPolicy(
         accessPolicyId: String,
         clientToken: String? = DeleteAccessPolicyRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessPolicyResponse {
         let input = DeleteAccessPolicyRequest(
             accessPolicyId: accessPolicyId, 
@@ -1609,7 +1609,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes an application by ID
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/workspaces/{workspaceName}/applications/{id}", 
@@ -1630,7 +1630,7 @@ public struct IoTSiteWise: AWSService {
     public func deleteApplication(
         id: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             id: id, 
@@ -1642,7 +1642,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes an asset. This action can't be undone. For more information, see Deleting assets and models in the IoT SiteWise User Guide.  You can't delete an asset that's associated to another asset. For more information, see DisassociateAssets.
     @Sendable
     @inlinable
-    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetResponse {
+    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = .current) async throws -> DeleteAssetResponse {
         try await self.client.execute(
             operation: "DeleteAsset", 
             path: "/assets/{assetId}", 
@@ -1663,7 +1663,7 @@ public struct IoTSiteWise: AWSService {
     public func deleteAsset(
         assetId: String,
         clientToken: String? = DeleteAssetRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetResponse {
         let input = DeleteAssetRequest(
             assetId: assetId, 
@@ -1675,7 +1675,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes an asset model. This action can't be undone. You must delete all assets created from an asset model before you can delete the model. Also, you can't delete an asset model if a parent asset model exists that contains a property formula expression that depends on the asset model that you want to delete. For more information, see Deleting assets and models in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func deleteAssetModel(_ input: DeleteAssetModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetModelResponse {
+    public func deleteAssetModel(_ input: DeleteAssetModelRequest, logger: Logger = .current) async throws -> DeleteAssetModelResponse {
         try await self.client.execute(
             operation: "DeleteAssetModel", 
             path: "/asset-models/{assetModelId}", 
@@ -1702,7 +1702,7 @@ public struct IoTSiteWise: AWSService {
         ifMatch: String? = nil,
         ifNoneMatch: String? = nil,
         matchForVersionType: AssetModelVersionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetModelResponse {
         let input = DeleteAssetModelRequest(
             assetModelId: assetModelId, 
@@ -1717,7 +1717,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a composite model. This action can't be undone. You must delete all assets created from a composite model before you can delete the model. Also, you can't delete a composite model if a parent asset model exists that contains a property formula expression that depends on the asset model that you want to delete. For more information, see Deleting assets and models in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func deleteAssetModelCompositeModel(_ input: DeleteAssetModelCompositeModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetModelCompositeModelResponse {
+    public func deleteAssetModelCompositeModel(_ input: DeleteAssetModelCompositeModelRequest, logger: Logger = .current) async throws -> DeleteAssetModelCompositeModelResponse {
         try await self.client.execute(
             operation: "DeleteAssetModelCompositeModel", 
             path: "/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}", 
@@ -1746,7 +1746,7 @@ public struct IoTSiteWise: AWSService {
         ifMatch: String? = nil,
         ifNoneMatch: String? = nil,
         matchForVersionType: AssetModelVersionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetModelCompositeModelResponse {
         let input = DeleteAssetModelCompositeModelRequest(
             assetModelCompositeModelId: assetModelCompositeModelId, 
@@ -1762,7 +1762,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes an interface relationship between an asset model and an interface asset model.
     @Sendable
     @inlinable
-    public func deleteAssetModelInterfaceRelationship(_ input: DeleteAssetModelInterfaceRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetModelInterfaceRelationshipResponse {
+    public func deleteAssetModelInterfaceRelationship(_ input: DeleteAssetModelInterfaceRelationshipRequest, logger: Logger = .current) async throws -> DeleteAssetModelInterfaceRelationshipResponse {
         try await self.client.execute(
             operation: "DeleteAssetModelInterfaceRelationship", 
             path: "/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship", 
@@ -1785,7 +1785,7 @@ public struct IoTSiteWise: AWSService {
         assetModelId: String,
         clientToken: String? = DeleteAssetModelInterfaceRelationshipRequest.idempotencyToken(),
         interfaceAssetModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetModelInterfaceRelationshipResponse {
         let input = DeleteAssetModelInterfaceRelationshipRequest(
             assetModelId: assetModelId, 
@@ -1798,7 +1798,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a computation model. This action can't be undone.
     @Sendable
     @inlinable
-    public func deleteComputationModel(_ input: DeleteComputationModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteComputationModelResponse {
+    public func deleteComputationModel(_ input: DeleteComputationModelRequest, logger: Logger = .current) async throws -> DeleteComputationModelResponse {
         try await self.client.execute(
             operation: "DeleteComputationModel", 
             path: "/computation-models/{computationModelId}", 
@@ -1819,7 +1819,7 @@ public struct IoTSiteWise: AWSService {
     public func deleteComputationModel(
         clientToken: String? = DeleteComputationModelRequest.idempotencyToken(),
         computationModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteComputationModelResponse {
         let input = DeleteComputationModelRequest(
             clientToken: clientToken, 
@@ -1831,7 +1831,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a dashboard from IoT SiteWise Monitor.
     @Sendable
     @inlinable
-    public func deleteDashboard(_ input: DeleteDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDashboardResponse {
+    public func deleteDashboard(_ input: DeleteDashboardRequest, logger: Logger = .current) async throws -> DeleteDashboardResponse {
         try await self.client.execute(
             operation: "DeleteDashboard", 
             path: "/dashboards/{dashboardId}", 
@@ -1852,7 +1852,7 @@ public struct IoTSiteWise: AWSService {
     public func deleteDashboard(
         clientToken: String? = DeleteDashboardRequest.idempotencyToken(),
         dashboardId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDashboardResponse {
         let input = DeleteDashboardRequest(
             clientToken: clientToken, 
@@ -1864,7 +1864,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a dataset. This can't be undone. Deleting a session dataset also deletes the underlying time series data in the session. You can't delete a session dataset while a curated dataset references its data segments. First delete the curated dataset or disassociate the data segments. Deleting a curated dataset doesn't delete the underlying data in the source session datasets.
     @Sendable
     @inlinable
-    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetResponse {
+    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = .current) async throws -> DeleteDatasetResponse {
         try await self.client.execute(
             operation: "DeleteDataset", 
             path: "/datasets/{datasetId}", 
@@ -1887,7 +1887,7 @@ public struct IoTSiteWise: AWSService {
         clientToken: String? = DeleteDatasetRequest.idempotencyToken(),
         datasetId: String,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatasetResponse {
         let input = DeleteDatasetRequest(
             clientToken: clientToken, 
@@ -1900,7 +1900,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a gateway from IoT SiteWise. When you delete a gateway, some of the gateway's files remain in your gateway's file system.
     @Sendable
     @inlinable
-    public func deleteGateway(_ input: DeleteGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteGateway(_ input: DeleteGatewayRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteGateway", 
             path: "/20200301/gateways/{gatewayId}", 
@@ -1919,7 +1919,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func deleteGateway(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteGatewayRequest(
             gatewayId: gatewayId
@@ -1933,7 +1933,7 @@ public struct IoTSiteWise: AWSService {
     /// execution.
     @Sendable
     @inlinable
-    public func deletePipeline(_ input: DeletePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePipelineResponse {
+    public func deletePipeline(_ input: DeletePipelineRequest, logger: Logger = .current) async throws -> DeletePipelineResponse {
         try await self.client.execute(
             operation: "DeletePipeline", 
             path: "/workspaces/{workspaceName}/pipelines/{pipelineName}", 
@@ -1957,7 +1957,7 @@ public struct IoTSiteWise: AWSService {
     public func deletePipeline(
         pipelineName: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePipelineResponse {
         let input = DeletePipelineRequest(
             pipelineName: pipelineName, 
@@ -1969,7 +1969,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a portal from IoT SiteWise Monitor.
     @Sendable
     @inlinable
-    public func deletePortal(_ input: DeletePortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePortalResponse {
+    public func deletePortal(_ input: DeletePortalRequest, logger: Logger = .current) async throws -> DeletePortalResponse {
         try await self.client.execute(
             operation: "DeletePortal", 
             path: "/portals/{portalId}", 
@@ -1990,7 +1990,7 @@ public struct IoTSiteWise: AWSService {
     public func deletePortal(
         clientToken: String? = DeletePortalRequest.idempotencyToken(),
         portalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePortalResponse {
         let input = DeletePortalRequest(
             clientToken: clientToken, 
@@ -2002,7 +2002,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a project from IoT SiteWise Monitor.
     @Sendable
     @inlinable
-    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectResponse {
+    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = .current) async throws -> DeleteProjectResponse {
         try await self.client.execute(
             operation: "DeleteProject", 
             path: "/projects/{projectId}", 
@@ -2023,7 +2023,7 @@ public struct IoTSiteWise: AWSService {
     public func deleteProject(
         clientToken: String? = DeleteProjectRequest.idempotencyToken(),
         projectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectResponse {
         let input = DeleteProjectRequest(
             clientToken: clientToken, 
@@ -2037,7 +2037,7 @@ public struct IoTSiteWise: AWSService {
     /// pipelines before attempting to delete it.
     @Sendable
     @inlinable
-    public func deleteTask(_ input: DeleteTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTaskResponse {
+    public func deleteTask(_ input: DeleteTaskRequest, logger: Logger = .current) async throws -> DeleteTaskResponse {
         try await self.client.execute(
             operation: "DeleteTask", 
             path: "/workspaces/{workspaceName}/tasks/{taskName}", 
@@ -2060,7 +2060,7 @@ public struct IoTSiteWise: AWSService {
     public func deleteTask(
         taskName: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTaskResponse {
         let input = DeleteTaskRequest(
             taskName: taskName, 
@@ -2072,7 +2072,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a time series (data stream). If you delete a time series that's associated with an asset property, the asset property still exists, but the time series will no longer be associated with this asset property. You can't delete a time series until all of its data segments have been deleted from session datasets. To identify a time series, do one of the following:   If the time series isn't associated with an asset property, specify the alias of the time series.   If the time series is associated with an asset property, specify one of the following:    The alias of the time series.   The assetId and propertyId that identifies the asset property.
     @Sendable
     @inlinable
-    public func deleteTimeSeries(_ input: DeleteTimeSeriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTimeSeries(_ input: DeleteTimeSeriesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTimeSeries", 
             path: "/timeseries/delete", 
@@ -2099,7 +2099,7 @@ public struct IoTSiteWise: AWSService {
         clientToken: String? = DeleteTimeSeriesRequest.idempotencyToken(),
         propertyId: String? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTimeSeriesRequest(
             alias: alias, 
@@ -2114,7 +2114,7 @@ public struct IoTSiteWise: AWSService {
     /// Deletes a workspace. Before you delete a workspace, you must delete all resources contained in or associated with the workspace, such as datasets, time series, pipelines, and tasks.
     @Sendable
     @inlinable
-    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceResponse {
+    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = .current) async throws -> DeleteWorkspaceResponse {
         try await self.client.execute(
             operation: "DeleteWorkspace", 
             path: "/workspaces/{workspaceName}", 
@@ -2135,7 +2135,7 @@ public struct IoTSiteWise: AWSService {
     public func deleteWorkspace(
         clientToken: String? = DeleteWorkspaceRequest.idempotencyToken(),
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceResponse {
         let input = DeleteWorkspaceRequest(
             clientToken: clientToken, 
@@ -2147,7 +2147,7 @@ public struct IoTSiteWise: AWSService {
     /// Describes an access policy, which specifies an identity's access to an IoT SiteWise Monitor portal or project.
     @Sendable
     @inlinable
-    public func describeAccessPolicy(_ input: DescribeAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccessPolicyResponse {
+    public func describeAccessPolicy(_ input: DescribeAccessPolicyRequest, logger: Logger = .current) async throws -> DescribeAccessPolicyResponse {
         try await self.client.execute(
             operation: "DescribeAccessPolicy", 
             path: "/access-policies/{accessPolicyId}", 
@@ -2166,7 +2166,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describeAccessPolicy(
         accessPolicyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccessPolicyResponse {
         let input = DescribeAccessPolicyRequest(
             accessPolicyId: accessPolicyId
@@ -2177,7 +2177,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about an action.
     @Sendable
     @inlinable
-    public func describeAction(_ input: DescribeActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeActionResponse {
+    public func describeAction(_ input: DescribeActionRequest, logger: Logger = .current) async throws -> DescribeActionResponse {
         try await self.client.execute(
             operation: "DescribeAction", 
             path: "/actions/{actionId}", 
@@ -2196,7 +2196,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describeAction(
         actionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeActionResponse {
         let input = DescribeActionRequest(
             actionId: actionId
@@ -2207,7 +2207,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves Application details based on the ID
     @Sendable
     @inlinable
-    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationResponse {
+    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = .current) async throws -> DescribeApplicationResponse {
         try await self.client.execute(
             operation: "DescribeApplication", 
             path: "/workspaces/{workspaceName}/applications/{id}", 
@@ -2228,7 +2228,7 @@ public struct IoTSiteWise: AWSService {
     public func describeApplication(
         id: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationResponse {
         let input = DescribeApplicationRequest(
             id: id, 
@@ -2240,7 +2240,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about an asset.
     @Sendable
     @inlinable
-    public func describeAsset(_ input: DescribeAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetResponse {
+    public func describeAsset(_ input: DescribeAssetRequest, logger: Logger = .current) async throws -> DescribeAssetResponse {
         try await self.client.execute(
             operation: "DescribeAsset", 
             path: "/assets/{assetId}", 
@@ -2261,7 +2261,7 @@ public struct IoTSiteWise: AWSService {
     public func describeAsset(
         assetId: String,
         excludeProperties: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetResponse {
         let input = DescribeAssetRequest(
             assetId: assetId, 
@@ -2273,7 +2273,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about an asset composite model (also known as an asset component). An AssetCompositeModel is an instance of an AssetModelCompositeModel. If you want to see information about the model this is based on, call DescribeAssetModelCompositeModel.
     @Sendable
     @inlinable
-    public func describeAssetCompositeModel(_ input: DescribeAssetCompositeModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetCompositeModelResponse {
+    public func describeAssetCompositeModel(_ input: DescribeAssetCompositeModelRequest, logger: Logger = .current) async throws -> DescribeAssetCompositeModelResponse {
         try await self.client.execute(
             operation: "DescribeAssetCompositeModel", 
             path: "/assets/{assetId}/composite-models/{assetCompositeModelId}", 
@@ -2294,7 +2294,7 @@ public struct IoTSiteWise: AWSService {
     public func describeAssetCompositeModel(
         assetCompositeModelId: String,
         assetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetCompositeModelResponse {
         let input = DescribeAssetCompositeModelRequest(
             assetCompositeModelId: assetCompositeModelId, 
@@ -2306,7 +2306,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about an asset model. This includes details about the asset model's properties, hierarchies, composite models, and any interface relationships if the asset model implements interfaces.
     @Sendable
     @inlinable
-    public func describeAssetModel(_ input: DescribeAssetModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetModelResponse {
+    public func describeAssetModel(_ input: DescribeAssetModelRequest, logger: Logger = .current) async throws -> DescribeAssetModelResponse {
         try await self.client.execute(
             operation: "DescribeAssetModel", 
             path: "/asset-models/{assetModelId}", 
@@ -2329,7 +2329,7 @@ public struct IoTSiteWise: AWSService {
         assetModelId: String,
         assetModelVersion: String? = nil,
         excludeProperties: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetModelResponse {
         let input = DescribeAssetModelRequest(
             assetModelId: assetModelId, 
@@ -2342,7 +2342,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about an asset model composite model (also known as an asset model component). For more information, see Custom composite models (Components) in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func describeAssetModelCompositeModel(_ input: DescribeAssetModelCompositeModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetModelCompositeModelResponse {
+    public func describeAssetModelCompositeModel(_ input: DescribeAssetModelCompositeModelRequest, logger: Logger = .current) async throws -> DescribeAssetModelCompositeModelResponse {
         try await self.client.execute(
             operation: "DescribeAssetModelCompositeModel", 
             path: "/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}", 
@@ -2365,7 +2365,7 @@ public struct IoTSiteWise: AWSService {
         assetModelCompositeModelId: String,
         assetModelId: String,
         assetModelVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetModelCompositeModelResponse {
         let input = DescribeAssetModelCompositeModelRequest(
             assetModelCompositeModelId: assetModelCompositeModelId, 
@@ -2378,7 +2378,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about an interface relationship between an asset model and an interface asset model.
     @Sendable
     @inlinable
-    public func describeAssetModelInterfaceRelationship(_ input: DescribeAssetModelInterfaceRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetModelInterfaceRelationshipResponse {
+    public func describeAssetModelInterfaceRelationship(_ input: DescribeAssetModelInterfaceRelationshipRequest, logger: Logger = .current) async throws -> DescribeAssetModelInterfaceRelationshipResponse {
         try await self.client.execute(
             operation: "DescribeAssetModelInterfaceRelationship", 
             path: "/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship", 
@@ -2399,7 +2399,7 @@ public struct IoTSiteWise: AWSService {
     public func describeAssetModelInterfaceRelationship(
         assetModelId: String,
         interfaceAssetModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetModelInterfaceRelationshipResponse {
         let input = DescribeAssetModelInterfaceRelationshipRequest(
             assetModelId: assetModelId, 
@@ -2411,7 +2411,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about an asset property.  When you call this operation for an attribute property, this response includes the default attribute value that you define in the asset model. If you update the default value in the model, this operation's response includes the new default value.  This operation doesn't return the value of the asset property. To get the value of an asset property, use GetAssetPropertyValue.
     @Sendable
     @inlinable
-    public func describeAssetProperty(_ input: DescribeAssetPropertyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetPropertyResponse {
+    public func describeAssetProperty(_ input: DescribeAssetPropertyRequest, logger: Logger = .current) async throws -> DescribeAssetPropertyResponse {
         try await self.client.execute(
             operation: "DescribeAssetProperty", 
             path: "/assets/{assetId}/properties/{propertyId}", 
@@ -2432,7 +2432,7 @@ public struct IoTSiteWise: AWSService {
     public func describeAssetProperty(
         assetId: String,
         propertyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetPropertyResponse {
         let input = DescribeAssetPropertyRequest(
             assetId: assetId, 
@@ -2444,7 +2444,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a bulk import job request. For more information, see Describe a bulk import job (CLI) in the Amazon Simple Storage Service User Guide.
     @Sendable
     @inlinable
-    public func describeBulkImportJob(_ input: DescribeBulkImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBulkImportJobResponse {
+    public func describeBulkImportJob(_ input: DescribeBulkImportJobRequest, logger: Logger = .current) async throws -> DescribeBulkImportJobResponse {
         try await self.client.execute(
             operation: "DescribeBulkImportJob", 
             path: "/jobs/{jobId}", 
@@ -2465,7 +2465,7 @@ public struct IoTSiteWise: AWSService {
     public func describeBulkImportJob(
         jobId: String,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBulkImportJobResponse {
         let input = DescribeBulkImportJobRequest(
             jobId: jobId, 
@@ -2477,7 +2477,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a computation model.
     @Sendable
     @inlinable
-    public func describeComputationModel(_ input: DescribeComputationModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComputationModelResponse {
+    public func describeComputationModel(_ input: DescribeComputationModelRequest, logger: Logger = .current) async throws -> DescribeComputationModelResponse {
         try await self.client.execute(
             operation: "DescribeComputationModel", 
             path: "/computation-models/{computationModelId}", 
@@ -2498,7 +2498,7 @@ public struct IoTSiteWise: AWSService {
     public func describeComputationModel(
         computationModelId: String,
         computationModelVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComputationModelResponse {
         let input = DescribeComputationModelRequest(
             computationModelId: computationModelId, 
@@ -2510,7 +2510,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about the execution summary of a computation model.
     @Sendable
     @inlinable
-    public func describeComputationModelExecutionSummary(_ input: DescribeComputationModelExecutionSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComputationModelExecutionSummaryResponse {
+    public func describeComputationModelExecutionSummary(_ input: DescribeComputationModelExecutionSummaryRequest, logger: Logger = .current) async throws -> DescribeComputationModelExecutionSummaryResponse {
         try await self.client.execute(
             operation: "DescribeComputationModelExecutionSummary", 
             path: "/computation-models/{computationModelId}/execution-summary", 
@@ -2533,7 +2533,7 @@ public struct IoTSiteWise: AWSService {
         computationModelId: String,
         resolveToResourceId: String? = nil,
         resolveToResourceType: ResolveToResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComputationModelExecutionSummaryResponse {
         let input = DescribeComputationModelExecutionSummaryRequest(
             computationModelId: computationModelId, 
@@ -2546,7 +2546,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a dashboard.
     @Sendable
     @inlinable
-    public func describeDashboard(_ input: DescribeDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDashboardResponse {
+    public func describeDashboard(_ input: DescribeDashboardRequest, logger: Logger = .current) async throws -> DescribeDashboardResponse {
         try await self.client.execute(
             operation: "DescribeDashboard", 
             path: "/dashboards/{dashboardId}", 
@@ -2565,7 +2565,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describeDashboard(
         dashboardId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDashboardResponse {
         let input = DescribeDashboardRequest(
             dashboardId: dashboardId
@@ -2576,7 +2576,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a dataset.
     @Sendable
     @inlinable
-    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetResponse {
+    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = .current) async throws -> DescribeDatasetResponse {
         try await self.client.execute(
             operation: "DescribeDataset", 
             path: "/datasets/{datasetId}", 
@@ -2599,7 +2599,7 @@ public struct IoTSiteWise: AWSService {
         datasetId: String,
         datasetVersion: String? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetResponse {
         let input = DescribeDatasetRequest(
             datasetId: datasetId, 
@@ -2612,7 +2612,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a dataset export job.
     @Sendable
     @inlinable
-    public func describeDatasetExportJob(_ input: DescribeDatasetExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetExportJobResponse {
+    public func describeDatasetExportJob(_ input: DescribeDatasetExportJobRequest, logger: Logger = .current) async throws -> DescribeDatasetExportJobResponse {
         try await self.client.execute(
             operation: "DescribeDatasetExportJob", 
             path: "/workspaces/{workspaceName}/dataset-export-jobs/{jobId}", 
@@ -2633,7 +2633,7 @@ public struct IoTSiteWise: AWSService {
     public func describeDatasetExportJob(
         jobId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetExportJobResponse {
         let input = DescribeDatasetExportJobRequest(
             jobId: jobId, 
@@ -2645,7 +2645,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about the default encryption configuration for the Amazon Web Services account in the default or specified Region. For more information, see Key management in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func describeDefaultEncryptionConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDefaultEncryptionConfigurationResponse {
+    public func describeDefaultEncryptionConfiguration(logger: Logger = .current) async throws -> DescribeDefaultEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeDefaultEncryptionConfiguration", 
             path: "/configuration/account/encryption", 
@@ -2678,7 +2678,7 @@ public struct IoTSiteWise: AWSService {
     /// Failure details if status is FAILED
     @Sendable
     @inlinable
-    public func describeEnrichmentJob(_ input: DescribeEnrichmentJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEnrichmentJobResponse {
+    public func describeEnrichmentJob(_ input: DescribeEnrichmentJobRequest, logger: Logger = .current) async throws -> DescribeEnrichmentJobResponse {
         try await self.client.execute(
             operation: "DescribeEnrichmentJob", 
             path: "/workspaces/{workspaceName}/enrichment-jobs/{jobId}", 
@@ -2718,7 +2718,7 @@ public struct IoTSiteWise: AWSService {
     public func describeEnrichmentJob(
         jobId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEnrichmentJobResponse {
         let input = DescribeEnrichmentJobRequest(
             jobId: jobId, 
@@ -2730,7 +2730,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about the execution.
     @Sendable
     @inlinable
-    public func describeExecution(_ input: DescribeExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExecutionResponse {
+    public func describeExecution(_ input: DescribeExecutionRequest, logger: Logger = .current) async throws -> DescribeExecutionResponse {
         try await self.client.execute(
             operation: "DescribeExecution", 
             path: "/executions/{executionId}", 
@@ -2749,7 +2749,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describeExecution(
         executionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExecutionResponse {
         let input = DescribeExecutionRequest(
             executionId: executionId
@@ -2760,7 +2760,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a gateway.
     @Sendable
     @inlinable
-    public func describeGateway(_ input: DescribeGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGatewayResponse {
+    public func describeGateway(_ input: DescribeGatewayRequest, logger: Logger = .current) async throws -> DescribeGatewayResponse {
         try await self.client.execute(
             operation: "DescribeGateway", 
             path: "/20200301/gateways/{gatewayId}", 
@@ -2779,7 +2779,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describeGateway(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGatewayResponse {
         let input = DescribeGatewayRequest(
             gatewayId: gatewayId
@@ -2790,7 +2790,7 @@ public struct IoTSiteWise: AWSService {
     /// Each gateway capability defines data sources for a gateway. This is the namespace of the gateway capability. . The namespace follows the format service:capability:version, where:    service - The service providing the capability, or iotsitewise.    capability - The specific capability type. Options include: opcuacollector for the OPC UA data source collector, or publisher for data publisher capability.    version - The version number of the capability. Option include 2 for Classic streams, V2 gateways, and 3 for MQTT-enabled, V3 gateways.   After updating a capability configuration, the sync status becomes OUT_OF_SYNC until the gateway processes the configuration.Use DescribeGatewayCapabilityConfiguration to check the sync status and verify the configuration was applied. A gateway can have multiple capability configurations with different namespaces.
     @Sendable
     @inlinable
-    public func describeGatewayCapabilityConfiguration(_ input: DescribeGatewayCapabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGatewayCapabilityConfigurationResponse {
+    public func describeGatewayCapabilityConfiguration(_ input: DescribeGatewayCapabilityConfigurationRequest, logger: Logger = .current) async throws -> DescribeGatewayCapabilityConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeGatewayCapabilityConfiguration", 
             path: "/20200301/gateways/{gatewayId}/capability/{capabilityNamespace}", 
@@ -2811,7 +2811,7 @@ public struct IoTSiteWise: AWSService {
     public func describeGatewayCapabilityConfiguration(
         capabilityNamespace: String,
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGatewayCapabilityConfigurationResponse {
         let input = DescribeGatewayCapabilityConfigurationRequest(
             capabilityNamespace: capabilityNamespace, 
@@ -2823,7 +2823,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves the current IoT SiteWise logging options.
     @Sendable
     @inlinable
-    public func describeLoggingOptions(_ input: DescribeLoggingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLoggingOptionsResponse {
+    public func describeLoggingOptions(_ input: DescribeLoggingOptionsRequest, logger: Logger = .current) async throws -> DescribeLoggingOptionsResponse {
         try await self.client.execute(
             operation: "DescribeLoggingOptions", 
             path: "/logging", 
@@ -2842,7 +2842,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describeLoggingOptions(
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLoggingOptionsResponse {
         let input = DescribeLoggingOptionsRequest(
             workspaceName: workspaceName
@@ -2853,7 +2853,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves detailed information about a specific pipeline in a workspace.
     @Sendable
     @inlinable
-    public func describePipeline(_ input: DescribePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePipelineResponse {
+    public func describePipeline(_ input: DescribePipelineRequest, logger: Logger = .current) async throws -> DescribePipelineResponse {
         try await self.client.execute(
             operation: "DescribePipeline", 
             path: "/workspaces/{workspaceName}/pipelines/{pipelineName}", 
@@ -2876,7 +2876,7 @@ public struct IoTSiteWise: AWSService {
         pipelineName: String,
         pipelineVersion: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePipelineResponse {
         let input = DescribePipelineRequest(
             pipelineName: pipelineName, 
@@ -2892,7 +2892,7 @@ public struct IoTSiteWise: AWSService {
     /// variables, and error details.
     @Sendable
     @inlinable
-    public func describePipelineExecution(_ input: DescribePipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePipelineExecutionResponse {
+    public func describePipelineExecution(_ input: DescribePipelineExecutionRequest, logger: Logger = .current) async throws -> DescribePipelineExecutionResponse {
         try await self.client.execute(
             operation: "DescribePipelineExecution", 
             path: "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}", 
@@ -2922,7 +2922,7 @@ public struct IoTSiteWise: AWSService {
         pipelineExecutionId: String,
         pipelineName: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePipelineExecutionResponse {
         let input = DescribePipelineExecutionRequest(
             maxResults: maxResults, 
@@ -2937,7 +2937,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a portal.
     @Sendable
     @inlinable
-    public func describePortal(_ input: DescribePortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePortalResponse {
+    public func describePortal(_ input: DescribePortalRequest, logger: Logger = .current) async throws -> DescribePortalResponse {
         try await self.client.execute(
             operation: "DescribePortal", 
             path: "/portals/{portalId}", 
@@ -2956,7 +2956,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describePortal(
         portalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePortalResponse {
         let input = DescribePortalRequest(
             portalId: portalId
@@ -2967,7 +2967,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a project.
     @Sendable
     @inlinable
-    public func describeProject(_ input: DescribeProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProjectResponse {
+    public func describeProject(_ input: DescribeProjectRequest, logger: Logger = .current) async throws -> DescribeProjectResponse {
         try await self.client.execute(
             operation: "DescribeProject", 
             path: "/projects/{projectId}", 
@@ -2986,7 +2986,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describeProject(
         projectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProjectResponse {
         let input = DescribeProjectRequest(
             projectId: projectId
@@ -2997,7 +2997,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a query, including its status.
     @Sendable
     @inlinable
-    public func describeQuery(_ input: DescribeQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQueryResponse {
+    public func describeQuery(_ input: DescribeQueryRequest, logger: Logger = .current) async throws -> DescribeQueryResponse {
         try await self.client.execute(
             operation: "DescribeQuery", 
             path: "/workspaces/{workspaceName}/queries/{queryId}", 
@@ -3018,7 +3018,7 @@ public struct IoTSiteWise: AWSService {
     public func describeQuery(
         queryId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQueryResponse {
         let input = DescribeQueryRequest(
             queryId: queryId, 
@@ -3033,7 +3033,7 @@ public struct IoTSiteWise: AWSService {
     /// FAILED).
     @Sendable
     @inlinable
-    public func describeSearch(_ input: DescribeSearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSearchResponse {
+    public func describeSearch(_ input: DescribeSearchRequest, logger: Logger = .current) async throws -> DescribeSearchResponse {
         try await self.client.execute(
             operation: "DescribeSearch", 
             path: "/workspaces/{workspaceName}/searches/{searchId}", 
@@ -3057,7 +3057,7 @@ public struct IoTSiteWise: AWSService {
     public func describeSearch(
         searchId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSearchResponse {
         let input = DescribeSearchRequest(
             searchId: searchId, 
@@ -3069,7 +3069,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about the storage configuration for IoT SiteWise.
     @Sendable
     @inlinable
-    public func describeStorageConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStorageConfigurationResponse {
+    public func describeStorageConfiguration(logger: Logger = .current) async throws -> DescribeStorageConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeStorageConfiguration", 
             path: "/configuration/account/storage", 
@@ -3083,7 +3083,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves detailed information about a specific task in a workspace.
     @Sendable
     @inlinable
-    public func describeTask(_ input: DescribeTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTaskResponse {
+    public func describeTask(_ input: DescribeTaskRequest, logger: Logger = .current) async throws -> DescribeTaskResponse {
         try await self.client.execute(
             operation: "DescribeTask", 
             path: "/workspaces/{workspaceName}/tasks/{taskName}", 
@@ -3106,7 +3106,7 @@ public struct IoTSiteWise: AWSService {
         taskName: String,
         taskVersion: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTaskResponse {
         let input = DescribeTaskRequest(
             taskName: taskName, 
@@ -3119,7 +3119,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a time series (data stream). To identify a time series, do one of the following:   If the time series isn't associated with an asset property, specify the alias of the time series.   If the time series is associated with an asset property, specify one of the following:    The alias of the time series.   The assetId and propertyId that identifies the asset property.
     @Sendable
     @inlinable
-    public func describeTimeSeries(_ input: DescribeTimeSeriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTimeSeriesResponse {
+    public func describeTimeSeries(_ input: DescribeTimeSeriesRequest, logger: Logger = .current) async throws -> DescribeTimeSeriesResponse {
         try await self.client.execute(
             operation: "DescribeTimeSeries", 
             path: "/timeseries/describe", 
@@ -3144,7 +3144,7 @@ public struct IoTSiteWise: AWSService {
         assetId: String? = nil,
         propertyId: String? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTimeSeriesResponse {
         let input = DescribeTimeSeriesRequest(
             alias: alias, 
@@ -3158,7 +3158,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves information about a workspace.
     @Sendable
     @inlinable
-    public func describeWorkspace(_ input: DescribeWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceResponse {
+    public func describeWorkspace(_ input: DescribeWorkspaceRequest, logger: Logger = .current) async throws -> DescribeWorkspaceResponse {
         try await self.client.execute(
             operation: "DescribeWorkspace", 
             path: "/workspaces/{workspaceName}", 
@@ -3177,7 +3177,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func describeWorkspace(
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceResponse {
         let input = DescribeWorkspaceRequest(
             workspaceName: workspaceName
@@ -3188,7 +3188,7 @@ public struct IoTSiteWise: AWSService {
     /// Disassociates a child asset from the given parent asset through a hierarchy defined in the parent asset's model.
     @Sendable
     @inlinable
-    public func disassociateAssets(_ input: DisassociateAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateAssets(_ input: DisassociateAssetsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateAssets", 
             path: "/assets/{assetId}/disassociate", 
@@ -3213,7 +3213,7 @@ public struct IoTSiteWise: AWSService {
         childAssetId: String,
         clientToken: String? = DisassociateAssetsRequest.idempotencyToken(),
         hierarchyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateAssetsRequest(
             assetId: assetId, 
@@ -3227,7 +3227,7 @@ public struct IoTSiteWise: AWSService {
     /// Disassociates a time series (data stream) from an asset property.
     @Sendable
     @inlinable
-    public func disassociateTimeSeriesFromAssetProperty(_ input: DisassociateTimeSeriesFromAssetPropertyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateTimeSeriesFromAssetProperty(_ input: DisassociateTimeSeriesFromAssetPropertyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateTimeSeriesFromAssetProperty", 
             path: "/timeseries/disassociate", 
@@ -3252,7 +3252,7 @@ public struct IoTSiteWise: AWSService {
         assetId: String,
         clientToken: String? = DisassociateTimeSeriesFromAssetPropertyRequest.idempotencyToken(),
         propertyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateTimeSeriesFromAssetPropertyRequest(
             alias: alias, 
@@ -3266,7 +3266,7 @@ public struct IoTSiteWise: AWSService {
     /// Executes an action on a target resource.
     @Sendable
     @inlinable
-    public func executeAction(_ input: ExecuteActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteActionResponse {
+    public func executeAction(_ input: ExecuteActionRequest, logger: Logger = .current) async throws -> ExecuteActionResponse {
         try await self.client.execute(
             operation: "ExecuteAction", 
             path: "/actions", 
@@ -3293,7 +3293,7 @@ public struct IoTSiteWise: AWSService {
         clientToken: String? = nil,
         resolveTo: ResolveTo? = nil,
         targetResource: TargetResource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteActionResponse {
         let input = ExecuteActionRequest(
             actionDefinitionId: actionDefinitionId, 
@@ -3308,7 +3308,7 @@ public struct IoTSiteWise: AWSService {
     /// Run SQL queries to retrieve metadata and time-series data from asset models, assets, measurements, metrics, transforms, and aggregates.
     @Sendable
     @inlinable
-    public func executeQuery(_ input: ExecuteQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteQueryResponse {
+    public func executeQuery(_ input: ExecuteQueryRequest, logger: Logger = .current) async throws -> ExecuteQueryResponse {
         try await self.client.execute(
             operation: "ExecuteQuery", 
             path: "/queries/execution", 
@@ -3333,7 +3333,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queryStatement: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteQueryResponse {
         let input = ExecuteQueryRequest(
             clientToken: clientToken, 
@@ -3347,7 +3347,7 @@ public struct IoTSiteWise: AWSService {
     /// Gets aggregated values for an asset property. For more information, see Querying aggregates in the IoT SiteWise User Guide. To identify an asset property, you must specify one of the following:   The assetId and propertyId of an asset property.   A propertyAlias, which is a data stream alias (for example, /company/windfarm/3/turbine/7/temperature). To define an asset property's alias, see UpdateAssetProperty.
     @Sendable
     @inlinable
-    public func getAssetPropertyAggregates(_ input: GetAssetPropertyAggregatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetPropertyAggregatesResponse {
+    public func getAssetPropertyAggregates(_ input: GetAssetPropertyAggregatesRequest, logger: Logger = .current) async throws -> GetAssetPropertyAggregatesResponse {
         try await self.client.execute(
             operation: "GetAssetPropertyAggregates", 
             path: "/properties/aggregates", 
@@ -3386,7 +3386,7 @@ public struct IoTSiteWise: AWSService {
         resolution: String,
         startDate: Date,
         timeOrdering: TimeOrdering? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetPropertyAggregatesResponse {
         let input = GetAssetPropertyAggregatesRequest(
             aggregateTypes: aggregateTypes, 
@@ -3407,7 +3407,7 @@ public struct IoTSiteWise: AWSService {
     /// Gets an asset property's current value. For more information, see Querying current values in the IoT SiteWise User Guide. To identify an asset property, you must specify one of the following:   The assetId and propertyId of an asset property.   A propertyAlias, which is a data stream alias (for example, /company/windfarm/3/turbine/7/temperature). To define an asset property's alias, see UpdateAssetProperty.
     @Sendable
     @inlinable
-    public func getAssetPropertyValue(_ input: GetAssetPropertyValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetPropertyValueResponse {
+    public func getAssetPropertyValue(_ input: GetAssetPropertyValueRequest, logger: Logger = .current) async throws -> GetAssetPropertyValueResponse {
         try await self.client.execute(
             operation: "GetAssetPropertyValue", 
             path: "/properties/latest", 
@@ -3430,7 +3430,7 @@ public struct IoTSiteWise: AWSService {
         assetId: String? = nil,
         propertyAlias: String? = nil,
         propertyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetPropertyValueResponse {
         let input = GetAssetPropertyValueRequest(
             assetId: assetId, 
@@ -3443,7 +3443,7 @@ public struct IoTSiteWise: AWSService {
     /// Gets the history of an asset property's values. For more information, see Querying historical values in the IoT SiteWise User Guide. To identify an asset property, you must specify one of the following:   The assetId and propertyId of an asset property.   A propertyAlias, which is a data stream alias (for example, /company/windfarm/3/turbine/7/temperature). To define an asset property's alias, see UpdateAssetProperty.
     @Sendable
     @inlinable
-    public func getAssetPropertyValueHistory(_ input: GetAssetPropertyValueHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetPropertyValueHistoryResponse {
+    public func getAssetPropertyValueHistory(_ input: GetAssetPropertyValueHistoryRequest, logger: Logger = .current) async throws -> GetAssetPropertyValueHistoryResponse {
         try await self.client.execute(
             operation: "GetAssetPropertyValueHistory", 
             path: "/properties/history", 
@@ -3478,7 +3478,7 @@ public struct IoTSiteWise: AWSService {
         qualities: [Quality]? = nil,
         startDate: Date? = nil,
         timeOrdering: TimeOrdering? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetPropertyValueHistoryResponse {
         let input = GetAssetPropertyValueHistoryRequest(
             assetId: assetId, 
@@ -3497,7 +3497,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves video data for a specific time range.
     @Sendable
     @inlinable
-    public func getCaptureData(_ input: GetCaptureDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCaptureDataResponse {
+    public func getCaptureData(_ input: GetCaptureDataRequest, logger: Logger = .current) async throws -> GetCaptureDataResponse {
         try await self.client.execute(
             operation: "GetCaptureData", 
             path: "/workspaces/{workspaceName}/get-capture-data", 
@@ -3528,7 +3528,7 @@ public struct IoTSiteWise: AWSService {
         startTime: TimeInNanos,
         timeSeriesId: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCaptureDataResponse {
         let input = GetCaptureDataRequest(
             endTime: endTime, 
@@ -3545,7 +3545,7 @@ public struct IoTSiteWise: AWSService {
     /// Get interpolated values for an asset property for a specified time interval, during a period of time. If your time series is missing data points during the specified time interval, you can use interpolation to estimate the missing data. For example, you can use this operation to return the interpolated temperature values for a wind turbine every 24 hours over a duration of 7 days. To identify an asset property, you must specify one of the following:   The assetId and propertyId of an asset property.   A propertyAlias, which is a data stream alias (for example, /company/windfarm/3/turbine/7/temperature). To define an asset property's alias, see UpdateAssetProperty.
     @Sendable
     @inlinable
-    public func getInterpolatedAssetPropertyValues(_ input: GetInterpolatedAssetPropertyValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInterpolatedAssetPropertyValuesResponse {
+    public func getInterpolatedAssetPropertyValues(_ input: GetInterpolatedAssetPropertyValuesRequest, logger: Logger = .current) async throws -> GetInterpolatedAssetPropertyValuesResponse {
         try await self.client.execute(
             operation: "GetInterpolatedAssetPropertyValues", 
             path: "/properties/interpolated", 
@@ -3588,7 +3588,7 @@ public struct IoTSiteWise: AWSService {
         startTimeInSeconds: Int64,
         startTimeOffsetInNanos: Int? = nil,
         type: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInterpolatedAssetPropertyValuesResponse {
         let input = GetInterpolatedAssetPropertyValuesRequest(
             assetId: assetId, 
@@ -3611,7 +3611,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves the paginated results of a query. Returns empty rows if the query is not yet complete.
     @Sendable
     @inlinable
-    public func getQueryResults(_ input: GetQueryResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryResultsResponse {
+    public func getQueryResults(_ input: GetQueryResultsRequest, logger: Logger = .current) async throws -> GetQueryResultsResponse {
         try await self.client.execute(
             operation: "GetQueryResults", 
             path: "/workspaces/{workspaceName}/queries/{queryId}/results", 
@@ -3636,7 +3636,7 @@ public struct IoTSiteWise: AWSService {
         nextToken: String? = nil,
         queryId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryResultsResponse {
         let input = GetQueryResultsRequest(
             maxResults: maxResults, 
@@ -3654,7 +3654,7 @@ public struct IoTSiteWise: AWSService {
     /// nextToken is present, pass it on a subsequent call to retrieve the next page.
     @Sendable
     @inlinable
-    public func getSearchResults(_ input: GetSearchResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSearchResultsResponse {
+    public func getSearchResults(_ input: GetSearchResultsRequest, logger: Logger = .current) async throws -> GetSearchResultsResponse {
         try await self.client.execute(
             operation: "GetSearchResults", 
             path: "/workspaces/{workspaceName}/searches/{searchId}/results", 
@@ -3683,7 +3683,7 @@ public struct IoTSiteWise: AWSService {
         nextToken: String? = nil,
         searchId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSearchResultsResponse {
         let input = GetSearchResultsRequest(
             maxResults: maxResults, 
@@ -3697,7 +3697,7 @@ public struct IoTSiteWise: AWSService {
     /// Invokes SiteWise Assistant to start or continue a conversation.
     @Sendable
     @inlinable
-    public func invokeAssistant(_ input: InvokeAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeAssistantResponse {
+    public func invokeAssistant(_ input: InvokeAssistantRequest, logger: Logger = .current) async throws -> InvokeAssistantResponse {
         try await self.client.execute(
             operation: "InvokeAssistant", 
             path: "/assistant/invocation", 
@@ -3720,7 +3720,7 @@ public struct IoTSiteWise: AWSService {
         conversationId: String? = nil,
         enableTrace: Bool? = nil,
         message: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeAssistantResponse {
         let input = InvokeAssistantRequest(
             conversationId: conversationId, 
@@ -3733,7 +3733,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of access policies for an identity (an IAM Identity Center user, an IAM Identity Center group, or an IAM user) or an IoT SiteWise Monitor resource (a portal or project).
     @Sendable
     @inlinable
-    public func listAccessPolicies(_ input: ListAccessPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessPoliciesResponse {
+    public func listAccessPolicies(_ input: ListAccessPoliciesRequest, logger: Logger = .current) async throws -> ListAccessPoliciesResponse {
         try await self.client.execute(
             operation: "ListAccessPolicies", 
             path: "/access-policies", 
@@ -3764,7 +3764,7 @@ public struct IoTSiteWise: AWSService {
         nextToken: String? = nil,
         resourceId: String? = nil,
         resourceType: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessPoliciesResponse {
         let input = ListAccessPoliciesRequest(
             iamArn: iamArn, 
@@ -3781,7 +3781,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of actions for a specific target resource.
     @Sendable
     @inlinable
-    public func listActions(_ input: ListActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActionsResponse {
+    public func listActions(_ input: ListActionsRequest, logger: Logger = .current) async throws -> ListActionsResponse {
         try await self.client.execute(
             operation: "ListActions", 
             path: "/actions", 
@@ -3810,7 +3810,7 @@ public struct IoTSiteWise: AWSService {
         resolveToResourceType: ResolveToResourceType? = nil,
         targetResourceId: String,
         targetResourceType: TargetResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActionsResponse {
         let input = ListActionsRequest(
             maxResults: maxResults, 
@@ -3826,7 +3826,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of existing applications
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications", 
@@ -3847,7 +3847,7 @@ public struct IoTSiteWise: AWSService {
     public func listApplications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -3859,7 +3859,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of composite models associated with the asset model
     @Sendable
     @inlinable
-    public func listAssetModelCompositeModels(_ input: ListAssetModelCompositeModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetModelCompositeModelsResponse {
+    public func listAssetModelCompositeModels(_ input: ListAssetModelCompositeModelsRequest, logger: Logger = .current) async throws -> ListAssetModelCompositeModelsResponse {
         try await self.client.execute(
             operation: "ListAssetModelCompositeModels", 
             path: "/asset-models/{assetModelId}/composite-models", 
@@ -3884,7 +3884,7 @@ public struct IoTSiteWise: AWSService {
         assetModelVersion: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetModelCompositeModelsResponse {
         let input = ListAssetModelCompositeModelsRequest(
             assetModelId: assetModelId, 
@@ -3898,7 +3898,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of properties associated with an asset model. If you update properties associated with the model before you finish listing all the properties, you need to start all over again.
     @Sendable
     @inlinable
-    public func listAssetModelProperties(_ input: ListAssetModelPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetModelPropertiesResponse {
+    public func listAssetModelProperties(_ input: ListAssetModelPropertiesRequest, logger: Logger = .current) async throws -> ListAssetModelPropertiesResponse {
         try await self.client.execute(
             operation: "ListAssetModelProperties", 
             path: "/asset-models/{assetModelId}/properties", 
@@ -3925,7 +3925,7 @@ public struct IoTSiteWise: AWSService {
         filter: ListAssetModelPropertiesFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetModelPropertiesResponse {
         let input = ListAssetModelPropertiesRequest(
             assetModelId: assetModelId, 
@@ -3940,7 +3940,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of summaries of all asset models.
     @Sendable
     @inlinable
-    public func listAssetModels(_ input: ListAssetModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetModelsResponse {
+    public func listAssetModels(_ input: ListAssetModelsRequest, logger: Logger = .current) async throws -> ListAssetModelsResponse {
         try await self.client.execute(
             operation: "ListAssetModels", 
             path: "/asset-models", 
@@ -3965,7 +3965,7 @@ public struct IoTSiteWise: AWSService {
         assetModelVersion: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetModelsResponse {
         let input = ListAssetModelsRequest(
             assetModelTypes: assetModelTypes, 
@@ -3979,7 +3979,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of properties associated with an asset. If you update properties associated with the model before you finish listing all the properties, you need to start all over again.
     @Sendable
     @inlinable
-    public func listAssetProperties(_ input: ListAssetPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetPropertiesResponse {
+    public func listAssetProperties(_ input: ListAssetPropertiesRequest, logger: Logger = .current) async throws -> ListAssetPropertiesResponse {
         try await self.client.execute(
             operation: "ListAssetProperties", 
             path: "/assets/{assetId}/properties", 
@@ -4004,7 +4004,7 @@ public struct IoTSiteWise: AWSService {
         filter: ListAssetPropertiesFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetPropertiesResponse {
         let input = ListAssetPropertiesRequest(
             assetId: assetId, 
@@ -4018,7 +4018,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of asset relationships for an asset. You can use this operation to identify an asset's root asset and all associated assets between that asset and its root.
     @Sendable
     @inlinable
-    public func listAssetRelationships(_ input: ListAssetRelationshipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetRelationshipsResponse {
+    public func listAssetRelationships(_ input: ListAssetRelationshipsRequest, logger: Logger = .current) async throws -> ListAssetRelationshipsResponse {
         try await self.client.execute(
             operation: "ListAssetRelationships", 
             path: "/assets/{assetId}/assetRelationships", 
@@ -4043,7 +4043,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         traversalType: TraversalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetRelationshipsResponse {
         let input = ListAssetRelationshipsRequest(
             assetId: assetId, 
@@ -4057,7 +4057,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of asset summaries. You can use this operation to do the following:   List assets based on a specific asset model.   List top-level assets.   You can't use this operation to list all assets. To retrieve summaries for all of your assets, use ListAssetModels to get all of your asset model IDs. Then, use ListAssets to get all assets for each asset model.
     @Sendable
     @inlinable
-    public func listAssets(_ input: ListAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetsResponse {
+    public func listAssets(_ input: ListAssetsRequest, logger: Logger = .current) async throws -> ListAssetsResponse {
         try await self.client.execute(
             operation: "ListAssets", 
             path: "/assets", 
@@ -4082,7 +4082,7 @@ public struct IoTSiteWise: AWSService {
         filter: ListAssetsFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetsResponse {
         let input = ListAssetsRequest(
             assetModelId: assetModelId, 
@@ -4096,7 +4096,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of associated assets. You can use this operation to do the following:    CHILD - List all child assets associated to the asset.    PARENT - List the asset's parent asset.
     @Sendable
     @inlinable
-    public func listAssociatedAssets(_ input: ListAssociatedAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedAssetsResponse {
+    public func listAssociatedAssets(_ input: ListAssociatedAssetsRequest, logger: Logger = .current) async throws -> ListAssociatedAssetsResponse {
         try await self.client.execute(
             operation: "ListAssociatedAssets", 
             path: "/assets/{assetId}/hierarchies", 
@@ -4123,7 +4123,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         traversalDirection: TraversalDirection? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedAssetsResponse {
         let input = ListAssociatedAssetsRequest(
             assetId: assetId, 
@@ -4138,7 +4138,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of bulk import job requests. For more information, see List bulk import jobs (CLI) in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func listBulkImportJobs(_ input: ListBulkImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBulkImportJobsResponse {
+    public func listBulkImportJobs(_ input: ListBulkImportJobsRequest, logger: Logger = .current) async throws -> ListBulkImportJobsResponse {
         try await self.client.execute(
             operation: "ListBulkImportJobs", 
             path: "/jobs", 
@@ -4163,7 +4163,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBulkImportJobsResponse {
         let input = ListBulkImportJobsRequest(
             filter: filter, 
@@ -4177,7 +4177,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of composition relationships for an asset model of type COMPONENT_MODEL.
     @Sendable
     @inlinable
-    public func listCompositionRelationships(_ input: ListCompositionRelationshipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCompositionRelationshipsResponse {
+    public func listCompositionRelationships(_ input: ListCompositionRelationshipsRequest, logger: Logger = .current) async throws -> ListCompositionRelationshipsResponse {
         try await self.client.execute(
             operation: "ListCompositionRelationships", 
             path: "/asset-models/{assetModelId}/composition-relationships", 
@@ -4200,7 +4200,7 @@ public struct IoTSiteWise: AWSService {
         assetModelId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCompositionRelationshipsResponse {
         let input = ListCompositionRelationshipsRequest(
             assetModelId: assetModelId, 
@@ -4213,7 +4213,7 @@ public struct IoTSiteWise: AWSService {
     ///  Lists all data binding usages for computation models. This allows to identify where specific data bindings are being utilized across the computation models. This track dependencies between data sources and computation models.
     @Sendable
     @inlinable
-    public func listComputationModelDataBindingUsages(_ input: ListComputationModelDataBindingUsagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComputationModelDataBindingUsagesResponse {
+    public func listComputationModelDataBindingUsages(_ input: ListComputationModelDataBindingUsagesRequest, logger: Logger = .current) async throws -> ListComputationModelDataBindingUsagesResponse {
         try await self.client.execute(
             operation: "ListComputationModelDataBindingUsages", 
             path: "/computation-models/data-binding-usages", 
@@ -4236,7 +4236,7 @@ public struct IoTSiteWise: AWSService {
         dataBindingValueFilter: DataBindingValueFilter,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComputationModelDataBindingUsagesResponse {
         let input = ListComputationModelDataBindingUsagesRequest(
             dataBindingValueFilter: dataBindingValueFilter, 
@@ -4249,7 +4249,7 @@ public struct IoTSiteWise: AWSService {
     /// Lists all distinct resources that are resolved from the executed actions of the computation model.
     @Sendable
     @inlinable
-    public func listComputationModelResolveToResources(_ input: ListComputationModelResolveToResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComputationModelResolveToResourcesResponse {
+    public func listComputationModelResolveToResources(_ input: ListComputationModelResolveToResourcesRequest, logger: Logger = .current) async throws -> ListComputationModelResolveToResourcesResponse {
         try await self.client.execute(
             operation: "ListComputationModelResolveToResources", 
             path: "/computation-models/{computationModelId}/resolve-to-resources", 
@@ -4272,7 +4272,7 @@ public struct IoTSiteWise: AWSService {
         computationModelId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComputationModelResolveToResourcesResponse {
         let input = ListComputationModelResolveToResourcesRequest(
             computationModelId: computationModelId, 
@@ -4285,7 +4285,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of summaries of all computation models.
     @Sendable
     @inlinable
-    public func listComputationModels(_ input: ListComputationModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComputationModelsResponse {
+    public func listComputationModels(_ input: ListComputationModelsRequest, logger: Logger = .current) async throws -> ListComputationModelsResponse {
         try await self.client.execute(
             operation: "ListComputationModels", 
             path: "/computation-models", 
@@ -4308,7 +4308,7 @@ public struct IoTSiteWise: AWSService {
         computationModelType: ComputationModelType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComputationModelsResponse {
         let input = ListComputationModelsRequest(
             computationModelType: computationModelType, 
@@ -4321,7 +4321,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of dashboards for an IoT SiteWise Monitor project.
     @Sendable
     @inlinable
-    public func listDashboards(_ input: ListDashboardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDashboardsResponse {
+    public func listDashboards(_ input: ListDashboardsRequest, logger: Logger = .current) async throws -> ListDashboardsResponse {
         try await self.client.execute(
             operation: "ListDashboards", 
             path: "/dashboards", 
@@ -4344,7 +4344,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         projectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDashboardsResponse {
         let input = ListDashboardsRequest(
             maxResults: maxResults, 
@@ -4357,7 +4357,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of data segment relationships for a session dataset. Use this operation to find the curated datasets that reference data segments of the specified session dataset. Use the nextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listDatasetDataSegmentRelationships(_ input: ListDatasetDataSegmentRelationshipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetDataSegmentRelationshipsResponse {
+    public func listDatasetDataSegmentRelationships(_ input: ListDatasetDataSegmentRelationshipsRequest, logger: Logger = .current) async throws -> ListDatasetDataSegmentRelationshipsResponse {
         try await self.client.execute(
             operation: "ListDatasetDataSegmentRelationships", 
             path: "/datasets/{datasetId}/data-segment-relationships", 
@@ -4382,7 +4382,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetDataSegmentRelationshipsResponse {
         let input = ListDatasetDataSegmentRelationshipsRequest(
             datasetId: datasetId, 
@@ -4396,7 +4396,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of data segments associated with a dataset. Use the nextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listDatasetDataSegments(_ input: ListDatasetDataSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetDataSegmentsResponse {
+    public func listDatasetDataSegments(_ input: ListDatasetDataSegmentsRequest, logger: Logger = .current) async throws -> ListDatasetDataSegmentsResponse {
         try await self.client.execute(
             operation: "ListDatasetDataSegments", 
             path: "/datasets/{datasetId}/data-segments", 
@@ -4423,7 +4423,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetDataSegmentsResponse {
         let input = ListDatasetDataSegmentsRequest(
             datasetId: datasetId, 
@@ -4438,7 +4438,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of dataset export jobs for a workspace.
     @Sendable
     @inlinable
-    public func listDatasetExportJobs(_ input: ListDatasetExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetExportJobsResponse {
+    public func listDatasetExportJobs(_ input: ListDatasetExportJobsRequest, logger: Logger = .current) async throws -> ListDatasetExportJobsResponse {
         try await self.client.execute(
             operation: "ListDatasetExportJobs", 
             path: "/workspaces/{workspaceName}/dataset-export-jobs", 
@@ -4463,7 +4463,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetExportJobsResponse {
         let input = ListDatasetExportJobsRequest(
             filter: filter, 
@@ -4477,7 +4477,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of datasets for a specific target resource.
     @Sendable
     @inlinable
-    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsResponse {
+    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = .current) async throws -> ListDatasetsResponse {
         try await self.client.execute(
             operation: "ListDatasets", 
             path: "/datasets", 
@@ -4504,7 +4504,7 @@ public struct IoTSiteWise: AWSService {
         nextToken: String? = nil,
         sourceType: DatasetSourceType,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetsResponse {
         let input = ListDatasetsRequest(
             datasetType: datasetType, 
@@ -4542,7 +4542,7 @@ public struct IoTSiteWise: AWSService {
     /// Performance is optimal when filtering by supported fields (datasetId, propertyAlias, timeSeriesId, status, jobType).
     @Sendable
     @inlinable
-    public func listEnrichmentJobs(_ input: ListEnrichmentJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnrichmentJobsResponse {
+    public func listEnrichmentJobs(_ input: ListEnrichmentJobsRequest, logger: Logger = .current) async throws -> ListEnrichmentJobsResponse {
         try await self.client.execute(
             operation: "ListEnrichmentJobs", 
             path: "/workspaces/{workspaceName}/enrichment-jobs", 
@@ -4602,7 +4602,7 @@ public struct IoTSiteWise: AWSService {
         status: EnrichmentJobStatus? = nil,
         timeSeriesId: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnrichmentJobsResponse {
         let input = ListEnrichmentJobsRequest(
             datasetId: datasetId, 
@@ -4622,7 +4622,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of summaries of all executions.
     @Sendable
     @inlinable
-    public func listExecutions(_ input: ListExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExecutionsResponse {
+    public func listExecutions(_ input: ListExecutionsRequest, logger: Logger = .current) async throws -> ListExecutionsResponse {
         try await self.client.execute(
             operation: "ListExecutions", 
             path: "/executions", 
@@ -4653,7 +4653,7 @@ public struct IoTSiteWise: AWSService {
         resolveToResourceType: ResolveToResourceType? = nil,
         targetResourceId: String,
         targetResourceType: TargetResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExecutionsResponse {
         let input = ListExecutionsRequest(
             actionType: actionType, 
@@ -4670,7 +4670,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of gateways.
     @Sendable
     @inlinable
-    public func listGateways(_ input: ListGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewaysResponse {
+    public func listGateways(_ input: ListGatewaysRequest, logger: Logger = .current) async throws -> ListGatewaysResponse {
         try await self.client.execute(
             operation: "ListGateways", 
             path: "/20200301/gateways", 
@@ -4691,7 +4691,7 @@ public struct IoTSiteWise: AWSService {
     public func listGateways(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewaysResponse {
         let input = ListGatewaysRequest(
             maxResults: maxResults, 
@@ -4703,7 +4703,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of asset models that have a specific interface asset model applied to them.
     @Sendable
     @inlinable
-    public func listInterfaceRelationships(_ input: ListInterfaceRelationshipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInterfaceRelationshipsResponse {
+    public func listInterfaceRelationships(_ input: ListInterfaceRelationshipsRequest, logger: Logger = .current) async throws -> ListInterfaceRelationshipsResponse {
         try await self.client.execute(
             operation: "ListInterfaceRelationships", 
             path: "/interface/{interfaceAssetModelId}/asset-models", 
@@ -4726,7 +4726,7 @@ public struct IoTSiteWise: AWSService {
         interfaceAssetModelId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInterfaceRelationshipsResponse {
         let input = ListInterfaceRelationshipsRequest(
             interfaceAssetModelId: interfaceAssetModelId, 
@@ -4745,7 +4745,7 @@ public struct IoTSiteWise: AWSService {
     /// executions have no endTime.
     @Sendable
     @inlinable
-    public func listPipelineExecutions(_ input: ListPipelineExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineExecutionsResponse {
+    public func listPipelineExecutions(_ input: ListPipelineExecutionsRequest, logger: Logger = .current) async throws -> ListPipelineExecutionsResponse {
         try await self.client.execute(
             operation: "ListPipelineExecutions", 
             path: "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions", 
@@ -4786,7 +4786,7 @@ public struct IoTSiteWise: AWSService {
         startTimeBefore: Date? = nil,
         state: PipelineExecutionState? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelineExecutionsResponse {
         let input = ListPipelineExecutionsRequest(
             endTimeAfter: endTimeAfter, 
@@ -4805,7 +4805,7 @@ public struct IoTSiteWise: AWSService {
     /// Lists pipelines in a workspace. To get complete details about a pipeline, use DescribePipeline.
     @Sendable
     @inlinable
-    public func listPipelines(_ input: ListPipelinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelinesResponse {
+    public func listPipelines(_ input: ListPipelinesRequest, logger: Logger = .current) async throws -> ListPipelinesResponse {
         try await self.client.execute(
             operation: "ListPipelines", 
             path: "/workspaces/{workspaceName}/pipelines", 
@@ -4828,7 +4828,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelinesResponse {
         let input = ListPipelinesRequest(
             maxResults: maxResults, 
@@ -4841,7 +4841,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of IoT SiteWise Monitor portals.
     @Sendable
     @inlinable
-    public func listPortals(_ input: ListPortalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPortalsResponse {
+    public func listPortals(_ input: ListPortalsRequest, logger: Logger = .current) async throws -> ListPortalsResponse {
         try await self.client.execute(
             operation: "ListPortals", 
             path: "/portals", 
@@ -4862,7 +4862,7 @@ public struct IoTSiteWise: AWSService {
     public func listPortals(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPortalsResponse {
         let input = ListPortalsRequest(
             maxResults: maxResults, 
@@ -4874,7 +4874,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of assets associated with an IoT SiteWise Monitor project.
     @Sendable
     @inlinable
-    public func listProjectAssets(_ input: ListProjectAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectAssetsResponse {
+    public func listProjectAssets(_ input: ListProjectAssetsRequest, logger: Logger = .current) async throws -> ListProjectAssetsResponse {
         try await self.client.execute(
             operation: "ListProjectAssets", 
             path: "/projects/{projectId}/assets", 
@@ -4897,7 +4897,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         projectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectAssetsResponse {
         let input = ListProjectAssetsRequest(
             maxResults: maxResults, 
@@ -4910,7 +4910,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of projects for an IoT SiteWise Monitor portal.
     @Sendable
     @inlinable
-    public func listProjects(_ input: ListProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsResponse {
+    public func listProjects(_ input: ListProjectsRequest, logger: Logger = .current) async throws -> ListProjectsResponse {
         try await self.client.execute(
             operation: "ListProjects", 
             path: "/projects", 
@@ -4933,7 +4933,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         portalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectsResponse {
         let input = ListProjectsRequest(
             maxResults: maxResults, 
@@ -4946,7 +4946,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of queries for a workspace.
     @Sendable
     @inlinable
-    public func listQueries(_ input: ListQueriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueriesResponse {
+    public func listQueries(_ input: ListQueriesRequest, logger: Logger = .current) async throws -> ListQueriesResponse {
         try await self.client.execute(
             operation: "ListQueries", 
             path: "/workspaces/{workspaceName}/queries", 
@@ -4971,7 +4971,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueriesResponse {
         let input = ListQueriesRequest(
             filter: filter, 
@@ -4987,7 +4987,7 @@ public struct IoTSiteWise: AWSService {
     /// nextToken is present, pass it on a subsequent call to retrieve the next page.
     @Sendable
     @inlinable
-    public func listSearches(_ input: ListSearchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSearchesResponse {
+    public func listSearches(_ input: ListSearchesRequest, logger: Logger = .current) async throws -> ListSearchesResponse {
         try await self.client.execute(
             operation: "ListSearches", 
             path: "/workspaces/{workspaceName}/searches/list", 
@@ -5014,7 +5014,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSearchesResponse {
         let input = ListSearchesRequest(
             listSearchesFilters: listSearchesFilters, 
@@ -5028,7 +5028,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves the list of tags for an IoT SiteWise resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -5047,7 +5047,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -5058,7 +5058,7 @@ public struct IoTSiteWise: AWSService {
     /// Lists tasks in a workspace. To get complete details about a task, use DescribeTask.
     @Sendable
     @inlinable
-    public func listTasks(_ input: ListTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTasksResponse {
+    public func listTasks(_ input: ListTasksRequest, logger: Logger = .current) async throws -> ListTasksResponse {
         try await self.client.execute(
             operation: "ListTasks", 
             path: "/workspaces/{workspaceName}/tasks", 
@@ -5081,7 +5081,7 @@ public struct IoTSiteWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTasksResponse {
         let input = ListTasksRequest(
             maxResults: maxResults, 
@@ -5094,7 +5094,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of time series (data streams).
     @Sendable
     @inlinable
-    public func listTimeSeries(_ input: ListTimeSeriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTimeSeriesResponse {
+    public func listTimeSeries(_ input: ListTimeSeriesRequest, logger: Logger = .current) async throws -> ListTimeSeriesResponse {
         try await self.client.execute(
             operation: "ListTimeSeries", 
             path: "/timeseries", 
@@ -5123,7 +5123,7 @@ public struct IoTSiteWise: AWSService {
         nextToken: String? = nil,
         timeSeriesType: ListTimeSeriesType? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTimeSeriesResponse {
         let input = ListTimeSeriesRequest(
             aliasPrefix: aliasPrefix, 
@@ -5139,7 +5139,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves a paginated list of workspaces. Use the nextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspacesResponse {
+    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = .current) async throws -> ListWorkspacesResponse {
         try await self.client.execute(
             operation: "ListWorkspaces", 
             path: "/workspaces", 
@@ -5160,7 +5160,7 @@ public struct IoTSiteWise: AWSService {
     public func listWorkspaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspacesResponse {
         let input = ListWorkspacesRequest(
             maxResults: maxResults, 
@@ -5172,7 +5172,7 @@ public struct IoTSiteWise: AWSService {
     /// Creates or updates an interface relationship between an asset model and an interface asset model. This operation applies an interface to an asset model.
     @Sendable
     @inlinable
-    public func putAssetModelInterfaceRelationship(_ input: PutAssetModelInterfaceRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAssetModelInterfaceRelationshipResponse {
+    public func putAssetModelInterfaceRelationship(_ input: PutAssetModelInterfaceRelationshipRequest, logger: Logger = .current) async throws -> PutAssetModelInterfaceRelationshipResponse {
         try await self.client.execute(
             operation: "PutAssetModelInterfaceRelationship", 
             path: "/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship", 
@@ -5197,7 +5197,7 @@ public struct IoTSiteWise: AWSService {
         clientToken: String? = PutAssetModelInterfaceRelationshipRequest.idempotencyToken(),
         interfaceAssetModelId: String,
         propertyMappingConfiguration: PropertyMappingConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAssetModelInterfaceRelationshipResponse {
         let input = PutAssetModelInterfaceRelationshipRequest(
             assetModelId: assetModelId, 
@@ -5211,7 +5211,7 @@ public struct IoTSiteWise: AWSService {
     /// Sets the default encryption configuration for the Amazon Web Services account. For more information, see Key management in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func putDefaultEncryptionConfiguration(_ input: PutDefaultEncryptionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDefaultEncryptionConfigurationResponse {
+    public func putDefaultEncryptionConfiguration(_ input: PutDefaultEncryptionConfigurationRequest, logger: Logger = .current) async throws -> PutDefaultEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "PutDefaultEncryptionConfiguration", 
             path: "/configuration/account/encryption", 
@@ -5232,7 +5232,7 @@ public struct IoTSiteWise: AWSService {
     public func putDefaultEncryptionConfiguration(
         encryptionType: EncryptionType,
         kmsKeyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDefaultEncryptionConfigurationResponse {
         let input = PutDefaultEncryptionConfigurationRequest(
             encryptionType: encryptionType, 
@@ -5244,7 +5244,7 @@ public struct IoTSiteWise: AWSService {
     /// Sets logging options for IoT SiteWise.
     @Sendable
     @inlinable
-    public func putLoggingOptions(_ input: PutLoggingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLoggingOptionsResponse {
+    public func putLoggingOptions(_ input: PutLoggingOptionsRequest, logger: Logger = .current) async throws -> PutLoggingOptionsResponse {
         try await self.client.execute(
             operation: "PutLoggingOptions", 
             path: "/logging", 
@@ -5265,7 +5265,7 @@ public struct IoTSiteWise: AWSService {
     public func putLoggingOptions(
         loggingOptions: LoggingOptions,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLoggingOptionsResponse {
         let input = PutLoggingOptionsRequest(
             loggingOptions: loggingOptions, 
@@ -5277,7 +5277,7 @@ public struct IoTSiteWise: AWSService {
     /// Configures storage settings for IoT SiteWise.
     @Sendable
     @inlinable
-    public func putStorageConfiguration(_ input: PutStorageConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutStorageConfigurationResponse {
+    public func putStorageConfiguration(_ input: PutStorageConfigurationRequest, logger: Logger = .current) async throws -> PutStorageConfigurationResponse {
         try await self.client.execute(
             operation: "PutStorageConfiguration", 
             path: "/configuration/account/storage", 
@@ -5308,7 +5308,7 @@ public struct IoTSiteWise: AWSService {
         storageType: StorageType,
         warmTier: WarmTierState? = nil,
         warmTierRetentionPeriod: WarmTierRetentionPeriod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutStorageConfigurationResponse {
         let input = PutStorageConfigurationRequest(
             disallowIngestNullNaN: disallowIngestNullNaN, 
@@ -5330,7 +5330,7 @@ public struct IoTSiteWise: AWSService {
     /// in the environment variable hierarchy, without modifying the pipeline definition.
     @Sendable
     @inlinable
-    public func startPipelineExecution(_ input: StartPipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPipelineExecutionResponse {
+    public func startPipelineExecution(_ input: StartPipelineExecutionRequest, logger: Logger = .current) async throws -> StartPipelineExecutionResponse {
         try await self.client.execute(
             operation: "StartPipelineExecution", 
             path: "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions", 
@@ -5364,7 +5364,7 @@ public struct IoTSiteWise: AWSService {
         executionPriority: Int? = nil,
         pipelineName: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPipelineExecutionResponse {
         let input = StartPipelineExecutionRequest(
             clientToken: clientToken, 
@@ -5380,7 +5380,7 @@ public struct IoTSiteWise: AWSService {
     /// Starts an asynchronous SQL query against workspace telemetry, annotations, data segment, and dataset data.
     @Sendable
     @inlinable
-    public func startQuery(_ input: StartQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryResponse {
+    public func startQuery(_ input: StartQueryRequest, logger: Logger = .current) async throws -> StartQueryResponse {
         try await self.client.execute(
             operation: "StartQuery", 
             path: "/workspaces/{workspaceName}/queries", 
@@ -5403,7 +5403,7 @@ public struct IoTSiteWise: AWSService {
         clientToken: String? = StartQueryRequest.idempotencyToken(),
         queryStatement: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryResponse {
         let input = StartQueryRequest(
             clientToken: clientToken, 
@@ -5420,7 +5420,7 @@ public struct IoTSiteWise: AWSService {
     /// same token returns the original search instead of starting a new one.
     @Sendable
     @inlinable
-    public func startSearch(_ input: StartSearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSearchResponse {
+    public func startSearch(_ input: StartSearchRequest, logger: Logger = .current) async throws -> StartSearchResponse {
         try await self.client.execute(
             operation: "StartSearch", 
             path: "/workspaces/{workspaceName}/searches", 
@@ -5453,7 +5453,7 @@ public struct IoTSiteWise: AWSService {
         searchFilters: SearchFilters? = nil,
         searchType: SearchType? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSearchResponse {
         let input = StartSearchRequest(
             clientToken: clientToken, 
@@ -5469,7 +5469,7 @@ public struct IoTSiteWise: AWSService {
     /// Adds tags to an IoT SiteWise resource. If a tag already exists for the resource, this operation updates the tag's value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags", 
@@ -5490,7 +5490,7 @@ public struct IoTSiteWise: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -5502,7 +5502,7 @@ public struct IoTSiteWise: AWSService {
     /// Removes a tag from an IoT SiteWise resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags", 
@@ -5523,7 +5523,7 @@ public struct IoTSiteWise: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -5536,7 +5536,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Updates an existing access policy that specifies an identity's access to an IoT SiteWise Monitor portal or project resource.
     @Sendable
     @inlinable
-    public func updateAccessPolicy(_ input: UpdateAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessPolicyResponse {
+    public func updateAccessPolicy(_ input: UpdateAccessPolicyRequest, logger: Logger = .current) async throws -> UpdateAccessPolicyResponse {
         try await self.client.execute(
             operation: "UpdateAccessPolicy", 
             path: "/access-policies/{accessPolicyId}", 
@@ -5564,7 +5564,7 @@ public struct IoTSiteWise: AWSService {
         accessPolicyPermission: Permission,
         accessPolicyResource: Resource,
         clientToken: String? = UpdateAccessPolicyRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessPolicyResponse {
         let input = UpdateAccessPolicyRequest(
             accessPolicyId: accessPolicyId, 
@@ -5579,7 +5579,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates an asset's name. For more information, see Updating assets and models in the IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func updateAsset(_ input: UpdateAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssetResponse {
+    public func updateAsset(_ input: UpdateAssetRequest, logger: Logger = .current) async throws -> UpdateAssetResponse {
         try await self.client.execute(
             operation: "UpdateAsset", 
             path: "/assets/{assetId}", 
@@ -5606,7 +5606,7 @@ public struct IoTSiteWise: AWSService {
         assetId: String,
         assetName: String,
         clientToken: String? = UpdateAssetRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssetResponse {
         let input = UpdateAssetRequest(
             assetDescription: assetDescription, 
@@ -5621,7 +5621,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates an asset model and all of the assets that were created from the model. Each asset created from the model inherits the updated asset model's property and hierarchy definitions. For more information, see Updating assets and models in the IoT SiteWise User Guide.  If you remove a property from an asset model, IoT SiteWise deletes all previous data for that property. You can’t change the type or data type of an existing property. To replace an existing asset model property with a new one with the same name, do the following:   Submit an UpdateAssetModel request with the entire existing property removed.   Submit a second UpdateAssetModel request that includes the new property. The new asset property will have the same name as the previous one and IoT SiteWise will generate a new unique id.
     @Sendable
     @inlinable
-    public func updateAssetModel(_ input: UpdateAssetModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssetModelResponse {
+    public func updateAssetModel(_ input: UpdateAssetModelRequest, logger: Logger = .current) async throws -> UpdateAssetModelResponse {
         try await self.client.execute(
             operation: "UpdateAssetModel", 
             path: "/asset-models/{assetModelId}", 
@@ -5660,7 +5660,7 @@ public struct IoTSiteWise: AWSService {
         ifMatch: String? = nil,
         ifNoneMatch: String? = nil,
         matchForVersionType: AssetModelVersionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssetModelResponse {
         let input = UpdateAssetModelRequest(
             assetModelCompositeModels: assetModelCompositeModels, 
@@ -5681,7 +5681,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates a composite model and all of the assets that were created from the model. Each asset created from the model inherits the updated asset model's property and hierarchy definitions. For more information, see Updating assets and models in the IoT SiteWise User Guide.  If you remove a property from a composite asset model, IoT SiteWise deletes all previous data for that property. You can’t change the type or data type of an existing property. To replace an existing composite asset model property with a new one with the same name, do the following:   Submit an UpdateAssetModelCompositeModel request with the entire existing property removed.   Submit a second UpdateAssetModelCompositeModel request that includes the new property. The new asset property will have the same name as the previous one and IoT SiteWise will generate a new unique id.
     @Sendable
     @inlinable
-    public func updateAssetModelCompositeModel(_ input: UpdateAssetModelCompositeModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssetModelCompositeModelResponse {
+    public func updateAssetModelCompositeModel(_ input: UpdateAssetModelCompositeModelRequest, logger: Logger = .current) async throws -> UpdateAssetModelCompositeModelResponse {
         try await self.client.execute(
             operation: "UpdateAssetModelCompositeModel", 
             path: "/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}", 
@@ -5718,7 +5718,7 @@ public struct IoTSiteWise: AWSService {
         ifMatch: String? = nil,
         ifNoneMatch: String? = nil,
         matchForVersionType: AssetModelVersionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssetModelCompositeModelResponse {
         let input = UpdateAssetModelCompositeModelRequest(
             assetModelCompositeModelDescription: assetModelCompositeModelDescription, 
@@ -5738,7 +5738,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates an asset property's alias and notification state.  This operation overwrites the property's existing alias and notification state. To keep your existing property's alias or notification state, you must include the existing values in the UpdateAssetProperty request. For more information, see DescribeAssetProperty.
     @Sendable
     @inlinable
-    public func updateAssetProperty(_ input: UpdateAssetPropertyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAssetProperty(_ input: UpdateAssetPropertyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAssetProperty", 
             path: "/assets/{assetId}/properties/{propertyId}", 
@@ -5767,7 +5767,7 @@ public struct IoTSiteWise: AWSService {
         propertyId: String,
         propertyNotificationState: PropertyNotificationState? = nil,
         propertyUnit: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAssetPropertyRequest(
             assetId: assetId, 
@@ -5783,7 +5783,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates the computation model.
     @Sendable
     @inlinable
-    public func updateComputationModel(_ input: UpdateComputationModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComputationModelResponse {
+    public func updateComputationModel(_ input: UpdateComputationModelRequest, logger: Logger = .current) async throws -> UpdateComputationModelResponse {
         try await self.client.execute(
             operation: "UpdateComputationModel", 
             path: "/computation-models/{computationModelId}", 
@@ -5812,7 +5812,7 @@ public struct IoTSiteWise: AWSService {
         computationModelDescription: String? = nil,
         computationModelId: String,
         computationModelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComputationModelResponse {
         let input = UpdateComputationModelRequest(
             clientToken: clientToken, 
@@ -5829,7 +5829,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Updates an IoT SiteWise Monitor dashboard.
     @Sendable
     @inlinable
-    public func updateDashboard(_ input: UpdateDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDashboardResponse {
+    public func updateDashboard(_ input: UpdateDashboardRequest, logger: Logger = .current) async throws -> UpdateDashboardResponse {
         try await self.client.execute(
             operation: "UpdateDashboard", 
             path: "/dashboards/{dashboardId}", 
@@ -5857,7 +5857,7 @@ public struct IoTSiteWise: AWSService {
         dashboardDescription: String? = nil,
         dashboardId: String,
         dashboardName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDashboardResponse {
         let input = UpdateDashboardRequest(
             clientToken: clientToken, 
@@ -5872,7 +5872,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates a dataset.
     @Sendable
     @inlinable
-    public func updateDataset(_ input: UpdateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatasetResponse {
+    public func updateDataset(_ input: UpdateDatasetRequest, logger: Logger = .current) async throws -> UpdateDatasetResponse {
         try await self.client.execute(
             operation: "UpdateDataset", 
             path: "/datasets/{datasetId}", 
@@ -5905,7 +5905,7 @@ public struct IoTSiteWise: AWSService {
         datasetSource: DatasetSource,
         metadata: [String: String]? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatasetResponse {
         let input = UpdateDatasetRequest(
             clientToken: clientToken, 
@@ -5923,7 +5923,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates a gateway's name.
     @Sendable
     @inlinable
-    public func updateGateway(_ input: UpdateGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateGateway(_ input: UpdateGatewayRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateGateway", 
             path: "/20200301/gateways/{gatewayId}", 
@@ -5944,7 +5944,7 @@ public struct IoTSiteWise: AWSService {
     public func updateGateway(
         gatewayId: String,
         gatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateGatewayRequest(
             gatewayId: gatewayId, 
@@ -5956,7 +5956,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates a gateway capability configuration or defines a new capability configuration. Each gateway capability defines data sources for a gateway. Important workflow notes: Each gateway capability defines data sources for a gateway. This is the namespace of the gateway capability. . The namespace follows the format service:capability:version, where:    service - The service providing the capability, or iotsitewise.    capability - The specific capability type. Options include: opcuacollector for the OPC UA data source collector, or publisher for data publisher capability.    version - The version number of the capability. Option include 2 for Classic streams, V2 gateways, and 3 for MQTT-enabled, V3 gateways.   After updating a capability configuration, the sync status becomes OUT_OF_SYNC until the gateway processes the configuration.Use DescribeGatewayCapabilityConfiguration to check the sync status and verify the configuration was applied. A gateway can have multiple capability configurations with different namespaces.
     @Sendable
     @inlinable
-    public func updateGatewayCapabilityConfiguration(_ input: UpdateGatewayCapabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayCapabilityConfigurationResponse {
+    public func updateGatewayCapabilityConfiguration(_ input: UpdateGatewayCapabilityConfigurationRequest, logger: Logger = .current) async throws -> UpdateGatewayCapabilityConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateGatewayCapabilityConfiguration", 
             path: "/20200301/gateways/{gatewayId}/capability", 
@@ -5979,7 +5979,7 @@ public struct IoTSiteWise: AWSService {
         capabilityConfiguration: String,
         capabilityNamespace: String,
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayCapabilityConfigurationResponse {
         let input = UpdateGatewayCapabilityConfigurationRequest(
             capabilityConfiguration: capabilityConfiguration, 
@@ -5995,7 +5995,7 @@ public struct IoTSiteWise: AWSService {
     /// list of compute nodes independently.
     @Sendable
     @inlinable
-    public func updatePipeline(_ input: UpdatePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePipelineResponse {
+    public func updatePipeline(_ input: UpdatePipelineRequest, logger: Logger = .current) async throws -> UpdatePipelineResponse {
         try await self.client.execute(
             operation: "UpdatePipeline", 
             path: "/workspaces/{workspaceName}/pipelines/{pipelineName}", 
@@ -6025,7 +6025,7 @@ public struct IoTSiteWise: AWSService {
         environmentVariables: [String: String]? = nil,
         pipelineName: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePipelineResponse {
         let input = UpdatePipelineRequest(
             computations: computations, 
@@ -6041,7 +6041,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Updates an IoT SiteWise Monitor portal.
     @Sendable
     @inlinable
-    public func updatePortal(_ input: UpdatePortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePortalResponse {
+    public func updatePortal(_ input: UpdatePortalRequest, logger: Logger = .current) async throws -> UpdatePortalResponse {
         try await self.client.execute(
             operation: "UpdatePortal", 
             path: "/portals/{portalId}", 
@@ -6081,7 +6081,7 @@ public struct IoTSiteWise: AWSService {
         portalType: PortalType? = nil,
         portalTypeConfiguration: [String: PortalTypeEntry]? = nil,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePortalResponse {
         let input = UpdatePortalRequest(
             alarms: alarms, 
@@ -6103,7 +6103,7 @@ public struct IoTSiteWise: AWSService {
     /// IoT SiteWise Monitor availability change.  Updates an IoT SiteWise Monitor project.
     @Sendable
     @inlinable
-    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectResponse {
+    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = .current) async throws -> UpdateProjectResponse {
         try await self.client.execute(
             operation: "UpdateProject", 
             path: "/projects/{projectId}", 
@@ -6129,7 +6129,7 @@ public struct IoTSiteWise: AWSService {
         projectDescription: String? = nil,
         projectId: String,
         projectName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectResponse {
         let input = UpdateProjectRequest(
             clientToken: clientToken, 
@@ -6145,7 +6145,7 @@ public struct IoTSiteWise: AWSService {
     /// unchanged.
     @Sendable
     @inlinable
-    public func updateTask(_ input: UpdateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTaskResponse {
+    public func updateTask(_ input: UpdateTaskRequest, logger: Logger = .current) async throws -> UpdateTaskResponse {
         try await self.client.execute(
             operation: "UpdateTask", 
             path: "/workspaces/{workspaceName}/tasks/{taskName}", 
@@ -6172,7 +6172,7 @@ public struct IoTSiteWise: AWSService {
         taskConfiguration: TaskConfiguration? = nil,
         taskName: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTaskResponse {
         let input = UpdateTaskRequest(
             description: description, 
@@ -6186,7 +6186,7 @@ public struct IoTSiteWise: AWSService {
     /// Updates a workspace. You can update only workspaces in the ACTIVE or FAILED state. Fields that you omit from the request are left unchanged. To recover a workspace in the FAILED state, call this operation and supply its encryption configuration again.
     @Sendable
     @inlinable
-    public func updateWorkspace(_ input: UpdateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceResponse {
+    public func updateWorkspace(_ input: UpdateWorkspaceRequest, logger: Logger = .current) async throws -> UpdateWorkspaceResponse {
         try await self.client.execute(
             operation: "UpdateWorkspace", 
             path: "/workspaces/{workspaceName}", 
@@ -6211,7 +6211,7 @@ public struct IoTSiteWise: AWSService {
         encryptionConfiguration: WorkspaceEncryptionConfiguration? = nil,
         workspaceDescription: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceResponse {
         let input = UpdateWorkspaceRequest(
             clientToken: clientToken, 
@@ -6244,7 +6244,7 @@ extension IoTSiteWise {
     @inlinable
     public func batchGetAssetPropertyAggregatesPaginator(
         _ input: BatchGetAssetPropertyAggregatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<BatchGetAssetPropertyAggregatesRequest, BatchGetAssetPropertyAggregatesResponse> {
         return .init(
             input: input,
@@ -6264,7 +6264,7 @@ extension IoTSiteWise {
     public func batchGetAssetPropertyAggregatesPaginator(
         entries: [BatchGetAssetPropertyAggregatesEntry],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<BatchGetAssetPropertyAggregatesRequest, BatchGetAssetPropertyAggregatesResponse> {
         let input = BatchGetAssetPropertyAggregatesRequest(
             entries: entries, 
@@ -6281,7 +6281,7 @@ extension IoTSiteWise {
     @inlinable
     public func batchGetAssetPropertyValuePaginator(
         _ input: BatchGetAssetPropertyValueRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<BatchGetAssetPropertyValueRequest, BatchGetAssetPropertyValueResponse> {
         return .init(
             input: input,
@@ -6299,7 +6299,7 @@ extension IoTSiteWise {
     @inlinable
     public func batchGetAssetPropertyValuePaginator(
         entries: [BatchGetAssetPropertyValueEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<BatchGetAssetPropertyValueRequest, BatchGetAssetPropertyValueResponse> {
         let input = BatchGetAssetPropertyValueRequest(
             entries: entries
@@ -6315,7 +6315,7 @@ extension IoTSiteWise {
     @inlinable
     public func batchGetAssetPropertyValueHistoryPaginator(
         _ input: BatchGetAssetPropertyValueHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<BatchGetAssetPropertyValueHistoryRequest, BatchGetAssetPropertyValueHistoryResponse> {
         return .init(
             input: input,
@@ -6335,7 +6335,7 @@ extension IoTSiteWise {
     public func batchGetAssetPropertyValueHistoryPaginator(
         entries: [BatchGetAssetPropertyValueHistoryEntry],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<BatchGetAssetPropertyValueHistoryRequest, BatchGetAssetPropertyValueHistoryResponse> {
         let input = BatchGetAssetPropertyValueHistoryRequest(
             entries: entries, 
@@ -6352,7 +6352,7 @@ extension IoTSiteWise {
     @inlinable
     public func describePipelineExecutionPaginator(
         _ input: DescribePipelineExecutionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePipelineExecutionRequest, DescribePipelineExecutionResponse> {
         return .init(
             input: input,
@@ -6376,7 +6376,7 @@ extension IoTSiteWise {
         pipelineExecutionId: String,
         pipelineName: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePipelineExecutionRequest, DescribePipelineExecutionResponse> {
         let input = DescribePipelineExecutionRequest(
             maxResults: maxResults, 
@@ -6395,7 +6395,7 @@ extension IoTSiteWise {
     @inlinable
     public func executeQueryPaginator(
         _ input: ExecuteQueryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ExecuteQueryRequest, ExecuteQueryResponse> {
         return .init(
             input: input,
@@ -6417,7 +6417,7 @@ extension IoTSiteWise {
         clientToken: String? = ExecuteQueryRequest.idempotencyToken(),
         maxResults: Int? = nil,
         queryStatement: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ExecuteQueryRequest, ExecuteQueryResponse> {
         let input = ExecuteQueryRequest(
             clientToken: clientToken, 
@@ -6435,7 +6435,7 @@ extension IoTSiteWise {
     @inlinable
     public func getAssetPropertyAggregatesPaginator(
         _ input: GetAssetPropertyAggregatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAssetPropertyAggregatesRequest, GetAssetPropertyAggregatesResponse> {
         return .init(
             input: input,
@@ -6471,7 +6471,7 @@ extension IoTSiteWise {
         resolution: String,
         startDate: Date,
         timeOrdering: TimeOrdering? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAssetPropertyAggregatesRequest, GetAssetPropertyAggregatesResponse> {
         let input = GetAssetPropertyAggregatesRequest(
             aggregateTypes: aggregateTypes, 
@@ -6496,7 +6496,7 @@ extension IoTSiteWise {
     @inlinable
     public func getAssetPropertyValueHistoryPaginator(
         _ input: GetAssetPropertyValueHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAssetPropertyValueHistoryRequest, GetAssetPropertyValueHistoryResponse> {
         return .init(
             input: input,
@@ -6528,7 +6528,7 @@ extension IoTSiteWise {
         qualities: [Quality]? = nil,
         startDate: Date? = nil,
         timeOrdering: TimeOrdering? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAssetPropertyValueHistoryRequest, GetAssetPropertyValueHistoryResponse> {
         let input = GetAssetPropertyValueHistoryRequest(
             assetId: assetId, 
@@ -6551,7 +6551,7 @@ extension IoTSiteWise {
     @inlinable
     public func getInterpolatedAssetPropertyValuesPaginator(
         _ input: GetInterpolatedAssetPropertyValuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetInterpolatedAssetPropertyValuesRequest, GetInterpolatedAssetPropertyValuesResponse> {
         return .init(
             input: input,
@@ -6591,7 +6591,7 @@ extension IoTSiteWise {
         startTimeInSeconds: Int64,
         startTimeOffsetInNanos: Int? = nil,
         type: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetInterpolatedAssetPropertyValuesRequest, GetInterpolatedAssetPropertyValuesResponse> {
         let input = GetInterpolatedAssetPropertyValuesRequest(
             assetId: assetId, 
@@ -6618,7 +6618,7 @@ extension IoTSiteWise {
     @inlinable
     public func getQueryResultsPaginator(
         _ input: GetQueryResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetQueryResultsRequest, GetQueryResultsResponse> {
         return .init(
             input: input,
@@ -6640,7 +6640,7 @@ extension IoTSiteWise {
         maxResults: Int? = nil,
         queryId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetQueryResultsRequest, GetQueryResultsResponse> {
         let input = GetQueryResultsRequest(
             maxResults: maxResults, 
@@ -6658,7 +6658,7 @@ extension IoTSiteWise {
     @inlinable
     public func getSearchResultsPaginator(
         _ input: GetSearchResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSearchResultsRequest, GetSearchResultsResponse> {
         return .init(
             input: input,
@@ -6680,7 +6680,7 @@ extension IoTSiteWise {
         maxResults: Int? = nil,
         searchId: String,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSearchResultsRequest, GetSearchResultsResponse> {
         let input = GetSearchResultsRequest(
             maxResults: maxResults, 
@@ -6698,7 +6698,7 @@ extension IoTSiteWise {
     @inlinable
     public func listAccessPoliciesPaginator(
         _ input: ListAccessPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessPoliciesRequest, ListAccessPoliciesResponse> {
         return .init(
             input: input,
@@ -6726,7 +6726,7 @@ extension IoTSiteWise {
         maxResults: Int? = nil,
         resourceId: String? = nil,
         resourceType: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessPoliciesRequest, ListAccessPoliciesResponse> {
         let input = ListAccessPoliciesRequest(
             iamArn: iamArn, 
@@ -6747,7 +6747,7 @@ extension IoTSiteWise {
     @inlinable
     public func listActionsPaginator(
         _ input: ListActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActionsRequest, ListActionsResponse> {
         return .init(
             input: input,
@@ -6773,7 +6773,7 @@ extension IoTSiteWise {
         resolveToResourceType: ResolveToResourceType? = nil,
         targetResourceId: String,
         targetResourceType: TargetResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActionsRequest, ListActionsResponse> {
         let input = ListActionsRequest(
             maxResults: maxResults, 
@@ -6793,7 +6793,7 @@ extension IoTSiteWise {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -6811,7 +6811,7 @@ extension IoTSiteWise {
     @inlinable
     public func listApplicationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             maxResults: maxResults
@@ -6827,7 +6827,7 @@ extension IoTSiteWise {
     @inlinable
     public func listAssetModelCompositeModelsPaginator(
         _ input: ListAssetModelCompositeModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetModelCompositeModelsRequest, ListAssetModelCompositeModelsResponse> {
         return .init(
             input: input,
@@ -6849,7 +6849,7 @@ extension IoTSiteWise {
         assetModelId: String,
         assetModelVersion: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetModelCompositeModelsRequest, ListAssetModelCompositeModelsResponse> {
         let input = ListAssetModelCompositeModelsRequest(
             assetModelId: assetModelId, 
@@ -6867,7 +6867,7 @@ extension IoTSiteWise {
     @inlinable
     public func listAssetModelPropertiesPaginator(
         _ input: ListAssetModelPropertiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetModelPropertiesRequest, ListAssetModelPropertiesResponse> {
         return .init(
             input: input,
@@ -6891,7 +6891,7 @@ extension IoTSiteWise {
         assetModelVersion: String? = nil,
         filter: ListAssetModelPropertiesFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetModelPropertiesRequest, ListAssetModelPropertiesResponse> {
         let input = ListAssetModelPropertiesRequest(
             assetModelId: assetModelId, 
@@ -6910,7 +6910,7 @@ extension IoTSiteWise {
     @inlinable
     public func listAssetModelsPaginator(
         _ input: ListAssetModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetModelsRequest, ListAssetModelsResponse> {
         return .init(
             input: input,
@@ -6932,7 +6932,7 @@ extension IoTSiteWise {
         assetModelTypes: [AssetModelType]? = nil,
         assetModelVersion: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetModelsRequest, ListAssetModelsResponse> {
         let input = ListAssetModelsRequest(
             assetModelTypes: assetModelTypes, 
@@ -6950,7 +6950,7 @@ extension IoTSiteWise {
     @inlinable
     public func listAssetPropertiesPaginator(
         _ input: ListAssetPropertiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetPropertiesRequest, ListAssetPropertiesResponse> {
         return .init(
             input: input,
@@ -6972,7 +6972,7 @@ extension IoTSiteWise {
         assetId: String,
         filter: ListAssetPropertiesFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetPropertiesRequest, ListAssetPropertiesResponse> {
         let input = ListAssetPropertiesRequest(
             assetId: assetId, 
@@ -6990,7 +6990,7 @@ extension IoTSiteWise {
     @inlinable
     public func listAssetRelationshipsPaginator(
         _ input: ListAssetRelationshipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetRelationshipsRequest, ListAssetRelationshipsResponse> {
         return .init(
             input: input,
@@ -7012,7 +7012,7 @@ extension IoTSiteWise {
         assetId: String,
         maxResults: Int? = nil,
         traversalType: TraversalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetRelationshipsRequest, ListAssetRelationshipsResponse> {
         let input = ListAssetRelationshipsRequest(
             assetId: assetId, 
@@ -7030,7 +7030,7 @@ extension IoTSiteWise {
     @inlinable
     public func listAssetsPaginator(
         _ input: ListAssetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetsRequest, ListAssetsResponse> {
         return .init(
             input: input,
@@ -7052,7 +7052,7 @@ extension IoTSiteWise {
         assetModelId: String? = nil,
         filter: ListAssetsFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetsRequest, ListAssetsResponse> {
         let input = ListAssetsRequest(
             assetModelId: assetModelId, 
@@ -7070,7 +7070,7 @@ extension IoTSiteWise {
     @inlinable
     public func listAssociatedAssetsPaginator(
         _ input: ListAssociatedAssetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociatedAssetsRequest, ListAssociatedAssetsResponse> {
         return .init(
             input: input,
@@ -7094,7 +7094,7 @@ extension IoTSiteWise {
         hierarchyId: String? = nil,
         maxResults: Int? = nil,
         traversalDirection: TraversalDirection? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociatedAssetsRequest, ListAssociatedAssetsResponse> {
         let input = ListAssociatedAssetsRequest(
             assetId: assetId, 
@@ -7113,7 +7113,7 @@ extension IoTSiteWise {
     @inlinable
     public func listBulkImportJobsPaginator(
         _ input: ListBulkImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBulkImportJobsRequest, ListBulkImportJobsResponse> {
         return .init(
             input: input,
@@ -7135,7 +7135,7 @@ extension IoTSiteWise {
         filter: ListBulkImportJobsFilter? = nil,
         maxResults: Int? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBulkImportJobsRequest, ListBulkImportJobsResponse> {
         let input = ListBulkImportJobsRequest(
             filter: filter, 
@@ -7153,7 +7153,7 @@ extension IoTSiteWise {
     @inlinable
     public func listCompositionRelationshipsPaginator(
         _ input: ListCompositionRelationshipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCompositionRelationshipsRequest, ListCompositionRelationshipsResponse> {
         return .init(
             input: input,
@@ -7173,7 +7173,7 @@ extension IoTSiteWise {
     public func listCompositionRelationshipsPaginator(
         assetModelId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCompositionRelationshipsRequest, ListCompositionRelationshipsResponse> {
         let input = ListCompositionRelationshipsRequest(
             assetModelId: assetModelId, 
@@ -7190,7 +7190,7 @@ extension IoTSiteWise {
     @inlinable
     public func listComputationModelDataBindingUsagesPaginator(
         _ input: ListComputationModelDataBindingUsagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComputationModelDataBindingUsagesRequest, ListComputationModelDataBindingUsagesResponse> {
         return .init(
             input: input,
@@ -7210,7 +7210,7 @@ extension IoTSiteWise {
     public func listComputationModelDataBindingUsagesPaginator(
         dataBindingValueFilter: DataBindingValueFilter,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComputationModelDataBindingUsagesRequest, ListComputationModelDataBindingUsagesResponse> {
         let input = ListComputationModelDataBindingUsagesRequest(
             dataBindingValueFilter: dataBindingValueFilter, 
@@ -7227,7 +7227,7 @@ extension IoTSiteWise {
     @inlinable
     public func listComputationModelResolveToResourcesPaginator(
         _ input: ListComputationModelResolveToResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComputationModelResolveToResourcesRequest, ListComputationModelResolveToResourcesResponse> {
         return .init(
             input: input,
@@ -7247,7 +7247,7 @@ extension IoTSiteWise {
     public func listComputationModelResolveToResourcesPaginator(
         computationModelId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComputationModelResolveToResourcesRequest, ListComputationModelResolveToResourcesResponse> {
         let input = ListComputationModelResolveToResourcesRequest(
             computationModelId: computationModelId, 
@@ -7264,7 +7264,7 @@ extension IoTSiteWise {
     @inlinable
     public func listComputationModelsPaginator(
         _ input: ListComputationModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComputationModelsRequest, ListComputationModelsResponse> {
         return .init(
             input: input,
@@ -7284,7 +7284,7 @@ extension IoTSiteWise {
     public func listComputationModelsPaginator(
         computationModelType: ComputationModelType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComputationModelsRequest, ListComputationModelsResponse> {
         let input = ListComputationModelsRequest(
             computationModelType: computationModelType, 
@@ -7301,7 +7301,7 @@ extension IoTSiteWise {
     @inlinable
     public func listDashboardsPaginator(
         _ input: ListDashboardsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDashboardsRequest, ListDashboardsResponse> {
         return .init(
             input: input,
@@ -7321,7 +7321,7 @@ extension IoTSiteWise {
     public func listDashboardsPaginator(
         maxResults: Int? = nil,
         projectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDashboardsRequest, ListDashboardsResponse> {
         let input = ListDashboardsRequest(
             maxResults: maxResults, 
@@ -7338,7 +7338,7 @@ extension IoTSiteWise {
     @inlinable
     public func listDatasetDataSegmentRelationshipsPaginator(
         _ input: ListDatasetDataSegmentRelationshipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetDataSegmentRelationshipsRequest, ListDatasetDataSegmentRelationshipsResponse> {
         return .init(
             input: input,
@@ -7360,7 +7360,7 @@ extension IoTSiteWise {
         datasetId: String,
         maxResults: Int? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetDataSegmentRelationshipsRequest, ListDatasetDataSegmentRelationshipsResponse> {
         let input = ListDatasetDataSegmentRelationshipsRequest(
             datasetId: datasetId, 
@@ -7378,7 +7378,7 @@ extension IoTSiteWise {
     @inlinable
     public func listDatasetDataSegmentsPaginator(
         _ input: ListDatasetDataSegmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetDataSegmentsRequest, ListDatasetDataSegmentsResponse> {
         return .init(
             input: input,
@@ -7402,7 +7402,7 @@ extension IoTSiteWise {
         datasetVersion: String? = nil,
         maxResults: Int? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetDataSegmentsRequest, ListDatasetDataSegmentsResponse> {
         let input = ListDatasetDataSegmentsRequest(
             datasetId: datasetId, 
@@ -7421,7 +7421,7 @@ extension IoTSiteWise {
     @inlinable
     public func listDatasetExportJobsPaginator(
         _ input: ListDatasetExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetExportJobsRequest, ListDatasetExportJobsResponse> {
         return .init(
             input: input,
@@ -7443,7 +7443,7 @@ extension IoTSiteWise {
         filter: DatasetExportJobFilter? = nil,
         maxResults: Int? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetExportJobsRequest, ListDatasetExportJobsResponse> {
         let input = ListDatasetExportJobsRequest(
             filter: filter, 
@@ -7461,7 +7461,7 @@ extension IoTSiteWise {
     @inlinable
     public func listDatasetsPaginator(
         _ input: ListDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         return .init(
             input: input,
@@ -7485,7 +7485,7 @@ extension IoTSiteWise {
         maxResults: Int? = nil,
         sourceType: DatasetSourceType,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         let input = ListDatasetsRequest(
             datasetType: datasetType, 
@@ -7504,7 +7504,7 @@ extension IoTSiteWise {
     @inlinable
     public func listEnrichmentJobsPaginator(
         _ input: ListEnrichmentJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnrichmentJobsRequest, ListEnrichmentJobsResponse> {
         return .init(
             input: input,
@@ -7538,7 +7538,7 @@ extension IoTSiteWise {
         status: EnrichmentJobStatus? = nil,
         timeSeriesId: String? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnrichmentJobsRequest, ListEnrichmentJobsResponse> {
         let input = ListEnrichmentJobsRequest(
             datasetId: datasetId, 
@@ -7562,7 +7562,7 @@ extension IoTSiteWise {
     @inlinable
     public func listExecutionsPaginator(
         _ input: ListExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExecutionsRequest, ListExecutionsResponse> {
         return .init(
             input: input,
@@ -7590,7 +7590,7 @@ extension IoTSiteWise {
         resolveToResourceType: ResolveToResourceType? = nil,
         targetResourceId: String,
         targetResourceType: TargetResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExecutionsRequest, ListExecutionsResponse> {
         let input = ListExecutionsRequest(
             actionType: actionType, 
@@ -7611,7 +7611,7 @@ extension IoTSiteWise {
     @inlinable
     public func listGatewaysPaginator(
         _ input: ListGatewaysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewaysRequest, ListGatewaysResponse> {
         return .init(
             input: input,
@@ -7629,7 +7629,7 @@ extension IoTSiteWise {
     @inlinable
     public func listGatewaysPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewaysRequest, ListGatewaysResponse> {
         let input = ListGatewaysRequest(
             maxResults: maxResults
@@ -7645,7 +7645,7 @@ extension IoTSiteWise {
     @inlinable
     public func listInterfaceRelationshipsPaginator(
         _ input: ListInterfaceRelationshipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInterfaceRelationshipsRequest, ListInterfaceRelationshipsResponse> {
         return .init(
             input: input,
@@ -7665,7 +7665,7 @@ extension IoTSiteWise {
     public func listInterfaceRelationshipsPaginator(
         interfaceAssetModelId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInterfaceRelationshipsRequest, ListInterfaceRelationshipsResponse> {
         let input = ListInterfaceRelationshipsRequest(
             interfaceAssetModelId: interfaceAssetModelId, 
@@ -7682,7 +7682,7 @@ extension IoTSiteWise {
     @inlinable
     public func listPipelineExecutionsPaginator(
         _ input: ListPipelineExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelineExecutionsRequest, ListPipelineExecutionsResponse> {
         return .init(
             input: input,
@@ -7714,7 +7714,7 @@ extension IoTSiteWise {
         startTimeBefore: Date? = nil,
         state: PipelineExecutionState? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelineExecutionsRequest, ListPipelineExecutionsResponse> {
         let input = ListPipelineExecutionsRequest(
             endTimeAfter: endTimeAfter, 
@@ -7737,7 +7737,7 @@ extension IoTSiteWise {
     @inlinable
     public func listPipelinesPaginator(
         _ input: ListPipelinesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelinesRequest, ListPipelinesResponse> {
         return .init(
             input: input,
@@ -7757,7 +7757,7 @@ extension IoTSiteWise {
     public func listPipelinesPaginator(
         maxResults: Int? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelinesRequest, ListPipelinesResponse> {
         let input = ListPipelinesRequest(
             maxResults: maxResults, 
@@ -7774,7 +7774,7 @@ extension IoTSiteWise {
     @inlinable
     public func listPortalsPaginator(
         _ input: ListPortalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPortalsRequest, ListPortalsResponse> {
         return .init(
             input: input,
@@ -7792,7 +7792,7 @@ extension IoTSiteWise {
     @inlinable
     public func listPortalsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPortalsRequest, ListPortalsResponse> {
         let input = ListPortalsRequest(
             maxResults: maxResults
@@ -7808,7 +7808,7 @@ extension IoTSiteWise {
     @inlinable
     public func listProjectAssetsPaginator(
         _ input: ListProjectAssetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectAssetsRequest, ListProjectAssetsResponse> {
         return .init(
             input: input,
@@ -7828,7 +7828,7 @@ extension IoTSiteWise {
     public func listProjectAssetsPaginator(
         maxResults: Int? = nil,
         projectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectAssetsRequest, ListProjectAssetsResponse> {
         let input = ListProjectAssetsRequest(
             maxResults: maxResults, 
@@ -7845,7 +7845,7 @@ extension IoTSiteWise {
     @inlinable
     public func listProjectsPaginator(
         _ input: ListProjectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
         return .init(
             input: input,
@@ -7865,7 +7865,7 @@ extension IoTSiteWise {
     public func listProjectsPaginator(
         maxResults: Int? = nil,
         portalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
         let input = ListProjectsRequest(
             maxResults: maxResults, 
@@ -7882,7 +7882,7 @@ extension IoTSiteWise {
     @inlinable
     public func listQueriesPaginator(
         _ input: ListQueriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueriesRequest, ListQueriesResponse> {
         return .init(
             input: input,
@@ -7904,7 +7904,7 @@ extension IoTSiteWise {
         filter: String? = nil,
         maxResults: Int? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueriesRequest, ListQueriesResponse> {
         let input = ListQueriesRequest(
             filter: filter, 
@@ -7922,7 +7922,7 @@ extension IoTSiteWise {
     @inlinable
     public func listSearchesPaginator(
         _ input: ListSearchesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSearchesRequest, ListSearchesResponse> {
         return .init(
             input: input,
@@ -7944,7 +7944,7 @@ extension IoTSiteWise {
         listSearchesFilters: ListSearchesFilters? = nil,
         maxResults: Int? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSearchesRequest, ListSearchesResponse> {
         let input = ListSearchesRequest(
             listSearchesFilters: listSearchesFilters, 
@@ -7962,7 +7962,7 @@ extension IoTSiteWise {
     @inlinable
     public func listTasksPaginator(
         _ input: ListTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTasksRequest, ListTasksResponse> {
         return .init(
             input: input,
@@ -7982,7 +7982,7 @@ extension IoTSiteWise {
     public func listTasksPaginator(
         maxResults: Int? = nil,
         workspaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTasksRequest, ListTasksResponse> {
         let input = ListTasksRequest(
             maxResults: maxResults, 
@@ -7999,7 +7999,7 @@ extension IoTSiteWise {
     @inlinable
     public func listTimeSeriesPaginator(
         _ input: ListTimeSeriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTimeSeriesRequest, ListTimeSeriesResponse> {
         return .init(
             input: input,
@@ -8025,7 +8025,7 @@ extension IoTSiteWise {
         maxResults: Int? = nil,
         timeSeriesType: ListTimeSeriesType? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTimeSeriesRequest, ListTimeSeriesResponse> {
         let input = ListTimeSeriesRequest(
             aliasPrefix: aliasPrefix, 
@@ -8045,7 +8045,7 @@ extension IoTSiteWise {
     @inlinable
     public func listWorkspacesPaginator(
         _ input: ListWorkspacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         return .init(
             input: input,
@@ -8063,7 +8063,7 @@ extension IoTSiteWise {
     @inlinable
     public func listWorkspacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         let input = ListWorkspacesRequest(
             maxResults: maxResults
@@ -8638,7 +8638,7 @@ extension IoTSiteWise {
     public func waitUntilAssetActive(
         _ input: DescribeAssetRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAssetRequest, _>(
             acceptors: [
@@ -8660,7 +8660,7 @@ extension IoTSiteWise {
     public func waitUntilAssetActive(
         assetId: String,
         excludeProperties: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAssetRequest(
             assetId: assetId, 
@@ -8678,7 +8678,7 @@ extension IoTSiteWise {
     public func waitUntilAssetModelActive(
         _ input: DescribeAssetModelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAssetModelRequest, _>(
             acceptors: [
@@ -8702,7 +8702,7 @@ extension IoTSiteWise {
         assetModelId: String,
         assetModelVersion: String? = nil,
         excludeProperties: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAssetModelRequest(
             assetModelId: assetModelId, 
@@ -8721,7 +8721,7 @@ extension IoTSiteWise {
     public func waitUntilAssetModelNotExists(
         _ input: DescribeAssetModelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAssetModelRequest, _>(
             acceptors: [
@@ -8744,7 +8744,7 @@ extension IoTSiteWise {
         assetModelId: String,
         assetModelVersion: String? = nil,
         excludeProperties: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAssetModelRequest(
             assetModelId: assetModelId, 
@@ -8763,7 +8763,7 @@ extension IoTSiteWise {
     public func waitUntilAssetNotExists(
         _ input: DescribeAssetRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAssetRequest, _>(
             acceptors: [
@@ -8784,7 +8784,7 @@ extension IoTSiteWise {
     public func waitUntilAssetNotExists(
         assetId: String,
         excludeProperties: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAssetRequest(
             assetId: assetId, 
@@ -8802,7 +8802,7 @@ extension IoTSiteWise {
     public func waitUntilPortalActive(
         _ input: DescribePortalRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribePortalRequest, _>(
             acceptors: [
@@ -8821,7 +8821,7 @@ extension IoTSiteWise {
     @inlinable
     public func waitUntilPortalActive(
         portalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribePortalRequest(
             portalId: portalId
@@ -8838,7 +8838,7 @@ extension IoTSiteWise {
     public func waitUntilPortalNotExists(
         _ input: DescribePortalRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribePortalRequest, _>(
             acceptors: [
@@ -8857,7 +8857,7 @@ extension IoTSiteWise {
     @inlinable
     public func waitUntilPortalNotExists(
         portalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribePortalRequest(
             portalId: portalId

@@ -125,7 +125,7 @@ public struct Route53Domains: AWSService {
     /// 				Domain Transfer from Aws Account 111122223333 has been cancelled.
     @Sendable
     @inlinable
-    public func acceptDomainTransferFromAnotherAwsAccount(_ input: AcceptDomainTransferFromAnotherAwsAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptDomainTransferFromAnotherAwsAccountResponse {
+    public func acceptDomainTransferFromAnotherAwsAccount(_ input: AcceptDomainTransferFromAnotherAwsAccountRequest, logger: Logger = .current) async throws -> AcceptDomainTransferFromAnotherAwsAccountResponse {
         try await self.client.execute(
             operation: "AcceptDomainTransferFromAnotherAwsAccount", 
             path: "/", 
@@ -149,7 +149,7 @@ public struct Route53Domains: AWSService {
     public func acceptDomainTransferFromAnotherAwsAccount(
         domainName: String,
         password: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptDomainTransferFromAnotherAwsAccountResponse {
         let input = AcceptDomainTransferFromAnotherAwsAccountRequest(
             domainName: domainName, 
@@ -167,7 +167,7 @@ public struct Route53Domains: AWSService {
     /// 			guide.
     @Sendable
     @inlinable
-    public func associateDelegationSignerToDomain(_ input: AssociateDelegationSignerToDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDelegationSignerToDomainResponse {
+    public func associateDelegationSignerToDomain(_ input: AssociateDelegationSignerToDomainRequest, logger: Logger = .current) async throws -> AssociateDelegationSignerToDomainResponse {
         try await self.client.execute(
             operation: "AssociateDelegationSignerToDomain", 
             path: "/", 
@@ -193,7 +193,7 @@ public struct Route53Domains: AWSService {
     public func associateDelegationSignerToDomain(
         domainName: String,
         signingAttributes: DnssecSigningAttributes,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDelegationSignerToDomainResponse {
         let input = AssociateDelegationSignerToDomainRequest(
             domainName: domainName, 
@@ -208,7 +208,7 @@ public struct Route53Domains: AWSService {
     /// 				Domain Transfer from Aws Account 111122223333 has been cancelled.
     @Sendable
     @inlinable
-    public func cancelDomainTransferToAnotherAwsAccount(_ input: CancelDomainTransferToAnotherAwsAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDomainTransferToAnotherAwsAccountResponse {
+    public func cancelDomainTransferToAnotherAwsAccount(_ input: CancelDomainTransferToAnotherAwsAccountRequest, logger: Logger = .current) async throws -> CancelDomainTransferToAnotherAwsAccountResponse {
         try await self.client.execute(
             operation: "CancelDomainTransferToAnotherAwsAccount", 
             path: "/", 
@@ -229,7 +229,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func cancelDomainTransferToAnotherAwsAccount(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelDomainTransferToAnotherAwsAccountResponse {
         let input = CancelDomainTransferToAnotherAwsAccountRequest(
             domainName: domainName
@@ -242,7 +242,7 @@ public struct Route53Domains: AWSService {
     /// 			the availability of the domain name.
     @Sendable
     @inlinable
-    public func checkDomainAvailability(_ input: CheckDomainAvailabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckDomainAvailabilityResponse {
+    public func checkDomainAvailability(_ input: CheckDomainAvailabilityRequest, logger: Logger = .current) async throws -> CheckDomainAvailabilityResponse {
         try await self.client.execute(
             operation: "CheckDomainAvailability", 
             path: "/", 
@@ -264,7 +264,7 @@ public struct Route53Domains: AWSService {
     public func checkDomainAvailability(
         domainName: String,
         idnLangCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckDomainAvailabilityResponse {
         let input = CheckDomainAvailabilityRequest(
             domainName: domainName, 
@@ -276,7 +276,7 @@ public struct Route53Domains: AWSService {
     /// Checks whether a domain name can be transferred to Amazon Route 53.
     @Sendable
     @inlinable
-    public func checkDomainTransferability(_ input: CheckDomainTransferabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckDomainTransferabilityResponse {
+    public func checkDomainTransferability(_ input: CheckDomainTransferabilityRequest, logger: Logger = .current) async throws -> CheckDomainTransferabilityResponse {
         try await self.client.execute(
             operation: "CheckDomainTransferability", 
             path: "/", 
@@ -296,7 +296,7 @@ public struct Route53Domains: AWSService {
     public func checkDomainTransferability(
         authCode: String? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckDomainTransferabilityResponse {
         let input = CheckDomainTransferabilityRequest(
             authCode: authCode, 
@@ -318,7 +318,7 @@ public struct Route53Domains: AWSService {
     /// 						noreply@registrar.amazon.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainResponse {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws -> DeleteDomainResponse {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/", 
@@ -346,7 +346,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func deleteDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainResponse {
         let input = DeleteDomainRequest(
             domainName: domainName
@@ -358,7 +358,7 @@ public struct Route53Domains: AWSService {
     /// 			immediately represent all issued operations.
     @Sendable
     @inlinable
-    public func deleteTagsForDomain(_ input: DeleteTagsForDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTagsForDomainResponse {
+    public func deleteTagsForDomain(_ input: DeleteTagsForDomainRequest, logger: Logger = .current) async throws -> DeleteTagsForDomainResponse {
         try await self.client.execute(
             operation: "DeleteTagsForDomain", 
             path: "/", 
@@ -379,7 +379,7 @@ public struct Route53Domains: AWSService {
     public func deleteTagsForDomain(
         domainName: String,
         tagsToDelete: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTagsForDomainResponse {
         let input = DeleteTagsForDomainRequest(
             domainName: domainName, 
@@ -392,7 +392,7 @@ public struct Route53Domains: AWSService {
     /// 			domain.
     @Sendable
     @inlinable
-    public func disableDomainAutoRenew(_ input: DisableDomainAutoRenewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableDomainAutoRenewResponse {
+    public func disableDomainAutoRenew(_ input: DisableDomainAutoRenewRequest, logger: Logger = .current) async throws -> DisableDomainAutoRenewResponse {
         try await self.client.execute(
             operation: "DisableDomainAutoRenew", 
             path: "/", 
@@ -411,7 +411,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func disableDomainAutoRenew(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableDomainAutoRenewResponse {
         let input = DisableDomainAutoRenewRequest(
             domainName: domainName
@@ -427,7 +427,7 @@ public struct Route53Domains: AWSService {
     /// 			completed successfully, the domain registrant will be notified by email.
     @Sendable
     @inlinable
-    public func disableDomainTransferLock(_ input: DisableDomainTransferLockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableDomainTransferLockResponse {
+    public func disableDomainTransferLock(_ input: DisableDomainTransferLockRequest, logger: Logger = .current) async throws -> DisableDomainTransferLockResponse {
         try await self.client.execute(
             operation: "DisableDomainTransferLock", 
             path: "/", 
@@ -450,7 +450,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func disableDomainTransferLock(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableDomainTransferLockResponse {
         let input = DisableDomainTransferLockRequest(
             domainName: domainName
@@ -462,7 +462,7 @@ public struct Route53Domains: AWSService {
     /// 			name.
     @Sendable
     @inlinable
-    public func disassociateDelegationSignerFromDomain(_ input: DisassociateDelegationSignerFromDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateDelegationSignerFromDomainResponse {
+    public func disassociateDelegationSignerFromDomain(_ input: DisassociateDelegationSignerFromDomainRequest, logger: Logger = .current) async throws -> DisassociateDelegationSignerFromDomainResponse {
         try await self.client.execute(
             operation: "DisassociateDelegationSignerFromDomain", 
             path: "/", 
@@ -483,7 +483,7 @@ public struct Route53Domains: AWSService {
     public func disassociateDelegationSignerFromDomain(
         domainName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateDelegationSignerFromDomainResponse {
         let input = DisassociateDelegationSignerFromDomainRequest(
             domainName: domainName, 
@@ -501,7 +501,7 @@ public struct Route53Domains: AWSService {
     /// 			period so we can complete processing before the deadline.
     @Sendable
     @inlinable
-    public func enableDomainAutoRenew(_ input: EnableDomainAutoRenewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableDomainAutoRenewResponse {
+    public func enableDomainAutoRenew(_ input: EnableDomainAutoRenewRequest, logger: Logger = .current) async throws -> EnableDomainAutoRenewResponse {
         try await self.client.execute(
             operation: "EnableDomainAutoRenew", 
             path: "/", 
@@ -525,7 +525,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func enableDomainAutoRenew(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableDomainAutoRenewResponse {
         let input = EnableDomainAutoRenewRequest(
             domainName: domainName
@@ -540,7 +540,7 @@ public struct Route53Domains: AWSService {
     /// 			registrant will be notified by email.
     @Sendable
     @inlinable
-    public func enableDomainTransferLock(_ input: EnableDomainTransferLockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableDomainTransferLockResponse {
+    public func enableDomainTransferLock(_ input: EnableDomainTransferLockRequest, logger: Logger = .current) async throws -> EnableDomainTransferLockResponse {
         try await self.client.execute(
             operation: "EnableDomainTransferLock", 
             path: "/", 
@@ -562,7 +562,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func enableDomainTransferLock(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableDomainTransferLockResponse {
         let input = EnableDomainTransferLockRequest(
             domainName: domainName
@@ -576,7 +576,7 @@ public struct Route53Domains: AWSService {
     /// 				ResendContactReachabilityEmail operation.
     @Sendable
     @inlinable
-    public func getContactReachabilityStatus(_ input: GetContactReachabilityStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactReachabilityStatusResponse {
+    public func getContactReachabilityStatus(_ input: GetContactReachabilityStatusRequest, logger: Logger = .current) async throws -> GetContactReachabilityStatusResponse {
         try await self.client.execute(
             operation: "GetContactReachabilityStatus", 
             path: "/", 
@@ -597,7 +597,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func getContactReachabilityStatus(
         domainName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactReachabilityStatusResponse {
         let input = GetContactReachabilityStatusRequest(
             domainName: domainName
@@ -610,7 +610,7 @@ public struct Route53Domains: AWSService {
     /// 			domain is also returned as part of the output.
     @Sendable
     @inlinable
-    public func getDomainDetail(_ input: GetDomainDetailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainDetailResponse {
+    public func getDomainDetail(_ input: GetDomainDetailRequest, logger: Logger = .current) async throws -> GetDomainDetailResponse {
         try await self.client.execute(
             operation: "GetDomainDetail", 
             path: "/", 
@@ -630,7 +630,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func getDomainDetail(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainDetailResponse {
         let input = GetDomainDetailRequest(
             domainName: domainName
@@ -641,7 +641,7 @@ public struct Route53Domains: AWSService {
     /// The GetDomainSuggestions operation returns a list of suggested domain names.
     @Sendable
     @inlinable
-    public func getDomainSuggestions(_ input: GetDomainSuggestionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainSuggestionsResponse {
+    public func getDomainSuggestions(_ input: GetDomainSuggestionsRequest, logger: Logger = .current) async throws -> GetDomainSuggestionsResponse {
         try await self.client.execute(
             operation: "GetDomainSuggestions", 
             path: "/", 
@@ -663,7 +663,7 @@ public struct Route53Domains: AWSService {
         domainName: String,
         onlyAvailable: Bool,
         suggestionCount: Int = 0,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainSuggestionsResponse {
         let input = GetDomainSuggestionsRequest(
             domainName: domainName, 
@@ -677,7 +677,7 @@ public struct Route53Domains: AWSService {
     /// 			completed.
     @Sendable
     @inlinable
-    public func getOperationDetail(_ input: GetOperationDetailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOperationDetailResponse {
+    public func getOperationDetail(_ input: GetOperationDetailRequest, logger: Logger = .current) async throws -> GetOperationDetailResponse {
         try await self.client.execute(
             operation: "GetOperationDetail", 
             path: "/", 
@@ -696,7 +696,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func getOperationDetail(
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOperationDetailResponse {
         let input = GetOperationDetailRequest(
             operationId: operationId
@@ -708,7 +708,7 @@ public struct Route53Domains: AWSService {
     /// 			current Amazon Web Services account if no filtering conditions are used.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsResponse {
+    public func listDomains(_ input: ListDomainsRequest, logger: Logger = .current) async throws -> ListDomainsResponse {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/", 
@@ -733,7 +733,7 @@ public struct Route53Domains: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         sortCondition: SortCondition? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsResponse {
         let input = ListDomainsRequest(
             filterConditions: filterConditions, 
@@ -748,7 +748,7 @@ public struct Route53Domains: AWSService {
     /// 			have ever been performed on domains that were registered by the current account.  This command runs only in the us-east-1 Region.
     @Sendable
     @inlinable
-    public func listOperations(_ input: ListOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOperationsResponse {
+    public func listOperations(_ input: ListOperationsRequest, logger: Logger = .current) async throws -> ListOperationsResponse {
         try await self.client.execute(
             operation: "ListOperations", 
             path: "/", 
@@ -779,7 +779,7 @@ public struct Route53Domains: AWSService {
         status: [OperationStatus]? = nil,
         submittedSince: Date? = nil,
         type: [OperationType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOperationsResponse {
         let input = ListOperationsRequest(
             marker: marker, 
@@ -797,7 +797,7 @@ public struct Route53Domains: AWSService {
     /// 			the specified TLD:   Registration   Transfer   Owner change   Domain renewal   Domain restoration
     @Sendable
     @inlinable
-    public func listPrices(_ input: ListPricesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPricesResponse {
+    public func listPrices(_ input: ListPricesRequest, logger: Logger = .current) async throws -> ListPricesResponse {
         try await self.client.execute(
             operation: "ListPrices", 
             path: "/", 
@@ -820,7 +820,7 @@ public struct Route53Domains: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         tld: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPricesResponse {
         let input = ListPricesRequest(
             marker: marker, 
@@ -835,7 +835,7 @@ public struct Route53Domains: AWSService {
     /// 			immediately represent all issued operations.
     @Sendable
     @inlinable
-    public func listTagsForDomain(_ input: ListTagsForDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForDomainResponse {
+    public func listTagsForDomain(_ input: ListTagsForDomainRequest, logger: Logger = .current) async throws -> ListTagsForDomainResponse {
         try await self.client.execute(
             operation: "ListTagsForDomain", 
             path: "/", 
@@ -855,7 +855,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func listTagsForDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForDomainResponse {
         let input = ListTagsForDomainRequest(
             domainName: domainName
@@ -867,7 +867,7 @@ public struct Route53Domains: AWSService {
     /// 					that the domain is ready to be transferred to another registrar.
     @Sendable
     @inlinable
-    public func pushDomain(_ input: PushDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func pushDomain(_ input: PushDomainRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PushDomain", 
             path: "/", 
@@ -888,7 +888,7 @@ public struct Route53Domains: AWSService {
     public func pushDomain(
         domainName: String,
         target: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PushDomainRequest(
             domainName: domainName, 
@@ -913,7 +913,7 @@ public struct Route53Domains: AWSService {
     /// 					domain. For more information, see Amazon Route 53 Pricing.
     @Sendable
     @inlinable
-    public func registerDomain(_ input: RegisterDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterDomainResponse {
+    public func registerDomain(_ input: RegisterDomainRequest, logger: Logger = .current) async throws -> RegisterDomainResponse {
         try await self.client.execute(
             operation: "RegisterDomain", 
             path: "/", 
@@ -966,7 +966,7 @@ public struct Route53Domains: AWSService {
         privacyProtectTechContact: Bool? = nil,
         registrantContact: ContactDetail,
         techContact: ContactDetail,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterDomainResponse {
         let input = RegisterDomainRequest(
             adminContact: adminContact, 
@@ -990,7 +990,7 @@ public struct Route53Domains: AWSService {
     /// 				Domain Transfer from Aws Account 111122223333 has been cancelled.
     @Sendable
     @inlinable
-    public func rejectDomainTransferFromAnotherAwsAccount(_ input: RejectDomainTransferFromAnotherAwsAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectDomainTransferFromAnotherAwsAccountResponse {
+    public func rejectDomainTransferFromAnotherAwsAccount(_ input: RejectDomainTransferFromAnotherAwsAccountRequest, logger: Logger = .current) async throws -> RejectDomainTransferFromAnotherAwsAccountResponse {
         try await self.client.execute(
             operation: "RejectDomainTransferFromAnotherAwsAccount", 
             path: "/", 
@@ -1010,7 +1010,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func rejectDomainTransferFromAnotherAwsAccount(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectDomainTransferFromAnotherAwsAccountResponse {
         let input = RejectDomainTransferFromAnotherAwsAccountRequest(
             domainName: domainName
@@ -1026,7 +1026,7 @@ public struct Route53Domains: AWSService {
     /// 				Guide.
     @Sendable
     @inlinable
-    public func renewDomain(_ input: RenewDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RenewDomainResponse {
+    public func renewDomain(_ input: RenewDomainRequest, logger: Logger = .current) async throws -> RenewDomainResponse {
         try await self.client.execute(
             operation: "RenewDomain", 
             path: "/", 
@@ -1053,7 +1053,7 @@ public struct Route53Domains: AWSService {
         currentExpiryYear: Int = 0,
         domainName: String,
         durationInYears: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RenewDomainResponse {
         let input = RenewDomainRequest(
             currentExpiryYear: currentExpiryYear, 
@@ -1068,7 +1068,7 @@ public struct Route53Domains: AWSService {
     /// 			confirmation email to the current email address for the registrant contact.
     @Sendable
     @inlinable
-    public func resendContactReachabilityEmail(_ input: ResendContactReachabilityEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResendContactReachabilityEmailResponse {
+    public func resendContactReachabilityEmail(_ input: ResendContactReachabilityEmailRequest, logger: Logger = .current) async throws -> ResendContactReachabilityEmailResponse {
         try await self.client.execute(
             operation: "ResendContactReachabilityEmail", 
             path: "/", 
@@ -1088,7 +1088,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func resendContactReachabilityEmail(
         domainName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResendContactReachabilityEmailResponse {
         let input = ResendContactReachabilityEmailRequest(
             domainName: domainName
@@ -1099,7 +1099,7 @@ public struct Route53Domains: AWSService {
     ///  Resend the form of authorization email for this operation.
     @Sendable
     @inlinable
-    public func resendOperationAuthorization(_ input: ResendOperationAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func resendOperationAuthorization(_ input: ResendOperationAuthorizationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ResendOperationAuthorization", 
             path: "/", 
@@ -1117,7 +1117,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func resendOperationAuthorization(
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ResendOperationAuthorizationRequest(
             operationId: operationId
@@ -1129,7 +1129,7 @@ public struct Route53Domains: AWSService {
     /// 			another registrar, you provide this value to the new registrar.
     @Sendable
     @inlinable
-    public func retrieveDomainAuthCode(_ input: RetrieveDomainAuthCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveDomainAuthCodeResponse {
+    public func retrieveDomainAuthCode(_ input: RetrieveDomainAuthCodeRequest, logger: Logger = .current) async throws -> RetrieveDomainAuthCodeResponse {
         try await self.client.execute(
             operation: "RetrieveDomainAuthCode", 
             path: "/", 
@@ -1148,7 +1148,7 @@ public struct Route53Domains: AWSService {
     @inlinable
     public func retrieveDomainAuthCode(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveDomainAuthCodeResponse {
         let input = RetrieveDomainAuthCodeRequest(
             domainName: domainName
@@ -1176,7 +1176,7 @@ public struct Route53Domains: AWSService {
     /// 			successfully, the domain registrant will be notified by email.
     @Sendable
     @inlinable
-    public func transferDomain(_ input: TransferDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TransferDomainResponse {
+    public func transferDomain(_ input: TransferDomainRequest, logger: Logger = .current) async throws -> TransferDomainResponse {
         try await self.client.execute(
             operation: "TransferDomain", 
             path: "/", 
@@ -1237,7 +1237,7 @@ public struct Route53Domains: AWSService {
         privacyProtectTechContact: Bool? = nil,
         registrantContact: ContactDetail,
         techContact: ContactDetail,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TransferDomainResponse {
         let input = TransferDomainRequest(
             adminContact: adminContact, 
@@ -1270,7 +1270,7 @@ public struct Route53Domains: AWSService {
     /// 				Domain Transfer from Aws Account 111122223333 has been cancelled.
     @Sendable
     @inlinable
-    public func transferDomainToAnotherAwsAccount(_ input: TransferDomainToAnotherAwsAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TransferDomainToAnotherAwsAccountResponse {
+    public func transferDomainToAnotherAwsAccount(_ input: TransferDomainToAnotherAwsAccountRequest, logger: Logger = .current) async throws -> TransferDomainToAnotherAwsAccountResponse {
         try await self.client.execute(
             operation: "TransferDomainToAnotherAwsAccount", 
             path: "/", 
@@ -1299,7 +1299,7 @@ public struct Route53Domains: AWSService {
     public func transferDomainToAnotherAwsAccount(
         accountId: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TransferDomainToAnotherAwsAccountResponse {
         let input = TransferDomainToAnotherAwsAccountRequest(
             accountId: accountId, 
@@ -1315,7 +1315,7 @@ public struct Route53Domains: AWSService {
     /// 			successfully, the domain registrant will be notified by email.
     @Sendable
     @inlinable
-    public func updateDomainContact(_ input: UpdateDomainContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainContactResponse {
+    public func updateDomainContact(_ input: UpdateDomainContactRequest, logger: Logger = .current) async throws -> UpdateDomainContactResponse {
         try await self.client.execute(
             operation: "UpdateDomainContact", 
             path: "/", 
@@ -1347,7 +1347,7 @@ public struct Route53Domains: AWSService {
         domainName: String,
         registrantContact: ContactDetail? = nil,
         techContact: ContactDetail? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainContactResponse {
         let input = UpdateDomainContactRequest(
             adminContact: adminContact, 
@@ -1377,7 +1377,7 @@ public struct Route53Domains: AWSService {
     /// 				see https://aws.amazon.com/privacy/.
     @Sendable
     @inlinable
-    public func updateDomainContactPrivacy(_ input: UpdateDomainContactPrivacyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainContactPrivacyResponse {
+    public func updateDomainContactPrivacy(_ input: UpdateDomainContactPrivacyRequest, logger: Logger = .current) async throws -> UpdateDomainContactPrivacyResponse {
         try await self.client.execute(
             operation: "UpdateDomainContactPrivacy", 
             path: "/", 
@@ -1417,7 +1417,7 @@ public struct Route53Domains: AWSService {
         domainName: String,
         registrantPrivacy: Bool? = nil,
         techPrivacy: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainContactPrivacyResponse {
         let input = UpdateDomainContactPrivacyRequest(
             adminPrivacy: adminPrivacy, 
@@ -1436,7 +1436,7 @@ public struct Route53Domains: AWSService {
     /// 			domain registrant will be notified by email.
     @Sendable
     @inlinable
-    public func updateDomainNameservers(_ input: UpdateDomainNameserversRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainNameserversResponse {
+    public func updateDomainNameservers(_ input: UpdateDomainNameserversRequest, logger: Logger = .current) async throws -> UpdateDomainNameserversResponse {
         try await self.client.execute(
             operation: "UpdateDomainNameservers", 
             path: "/", 
@@ -1460,7 +1460,7 @@ public struct Route53Domains: AWSService {
     public func updateDomainNameservers(
         domainName: String,
         nameservers: [Nameserver],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainNameserversResponse {
         let input = UpdateDomainNameserversRequest(
             domainName: domainName, 
@@ -1473,7 +1473,7 @@ public struct Route53Domains: AWSService {
     /// 			immediately represent all issued operations.
     @Sendable
     @inlinable
-    public func updateTagsForDomain(_ input: UpdateTagsForDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTagsForDomainResponse {
+    public func updateTagsForDomain(_ input: UpdateTagsForDomainRequest, logger: Logger = .current) async throws -> UpdateTagsForDomainResponse {
         try await self.client.execute(
             operation: "UpdateTagsForDomain", 
             path: "/", 
@@ -1494,7 +1494,7 @@ public struct Route53Domains: AWSService {
     public func updateTagsForDomain(
         domainName: String,
         tagsToUpdate: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTagsForDomainResponse {
         let input = UpdateTagsForDomainRequest(
             domainName: domainName, 
@@ -1506,7 +1506,7 @@ public struct Route53Domains: AWSService {
     /// Returns all the domain-related billing records for the current Amazon Web Services account for a specified period
     @Sendable
     @inlinable
-    public func viewBilling(_ input: ViewBillingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ViewBillingResponse {
+    public func viewBilling(_ input: ViewBillingRequest, logger: Logger = .current) async throws -> ViewBillingResponse {
         try await self.client.execute(
             operation: "ViewBilling", 
             path: "/", 
@@ -1530,7 +1530,7 @@ public struct Route53Domains: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         start: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ViewBillingResponse {
         let input = ViewBillingRequest(
             end: end, 
@@ -1563,7 +1563,7 @@ extension Route53Domains {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         return .init(
             input: input,
@@ -1585,7 +1585,7 @@ extension Route53Domains {
         filterConditions: [FilterCondition]? = nil,
         maxItems: Int? = nil,
         sortCondition: SortCondition? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         let input = ListDomainsRequest(
             filterConditions: filterConditions, 
@@ -1603,7 +1603,7 @@ extension Route53Domains {
     @inlinable
     public func listOperationsPaginator(
         _ input: ListOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOperationsRequest, ListOperationsResponse> {
         return .init(
             input: input,
@@ -1631,7 +1631,7 @@ extension Route53Domains {
         status: [OperationStatus]? = nil,
         submittedSince: Date? = nil,
         type: [OperationType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOperationsRequest, ListOperationsResponse> {
         let input = ListOperationsRequest(
             maxItems: maxItems, 
@@ -1652,7 +1652,7 @@ extension Route53Domains {
     @inlinable
     public func listPricesPaginator(
         _ input: ListPricesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPricesRequest, ListPricesResponse> {
         return .init(
             input: input,
@@ -1672,7 +1672,7 @@ extension Route53Domains {
     public func listPricesPaginator(
         maxItems: Int? = nil,
         tld: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPricesRequest, ListPricesResponse> {
         let input = ListPricesRequest(
             maxItems: maxItems, 
@@ -1689,7 +1689,7 @@ extension Route53Domains {
     @inlinable
     public func viewBillingPaginator(
         _ input: ViewBillingRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ViewBillingRequest, ViewBillingResponse> {
         return .init(
             input: input,
@@ -1711,7 +1711,7 @@ extension Route53Domains {
         end: Date? = nil,
         maxItems: Int? = nil,
         start: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ViewBillingRequest, ViewBillingResponse> {
         let input = ViewBillingRequest(
             end: end, 

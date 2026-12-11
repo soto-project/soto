@@ -135,7 +135,7 @@ public struct BCMDataExports: AWSService {
     /// Creates a data export and specifies the data query, the delivery preference, and any optional resource tags. A DataQuery consists of both a QueryStatement and TableConfigurations. The QueryStatement is an SQL statement. Data Exports only supports a limited subset of the SQL syntax. For more information on the SQL syntax that is supported, see Data query. To view the available tables and columns, see the Data Exports table dictionary. The TableConfigurations is a collection of specified TableProperties for the table being queried in the QueryStatement. TableProperties are additional configurations you can provide to change the data and schema of a table. Each table can have different TableProperties. However, tables are not required to have any TableProperties. Each table property has a default value that it assumes if not specified. For more information on table configurations, see Data query. To view the table properties available for each table, see the Data Exports table dictionary or use the ListTables API to get a response of all tables and their available properties.
     @Sendable
     @inlinable
-    public func createExport(_ input: CreateExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExportResponse {
+    public func createExport(_ input: CreateExportRequest, logger: Logger = .current) async throws -> CreateExportResponse {
         try await self.client.execute(
             operation: "CreateExport", 
             path: "/", 
@@ -155,7 +155,7 @@ public struct BCMDataExports: AWSService {
     public func createExport(
         export: Export,
         resourceTags: [ResourceTag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExportResponse {
         let input = CreateExportRequest(
             export: export, 
@@ -167,7 +167,7 @@ public struct BCMDataExports: AWSService {
     /// Deletes an existing data export.
     @Sendable
     @inlinable
-    public func deleteExport(_ input: DeleteExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExportResponse {
+    public func deleteExport(_ input: DeleteExportRequest, logger: Logger = .current) async throws -> DeleteExportResponse {
         try await self.client.execute(
             operation: "DeleteExport", 
             path: "/", 
@@ -185,7 +185,7 @@ public struct BCMDataExports: AWSService {
     @inlinable
     public func deleteExport(
         exportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExportResponse {
         let input = DeleteExportRequest(
             exportArn: exportArn
@@ -196,7 +196,7 @@ public struct BCMDataExports: AWSService {
     /// Exports data based on the source data update.
     @Sendable
     @inlinable
-    public func getExecution(_ input: GetExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExecutionResponse {
+    public func getExecution(_ input: GetExecutionRequest, logger: Logger = .current) async throws -> GetExecutionResponse {
         try await self.client.execute(
             operation: "GetExecution", 
             path: "/", 
@@ -216,7 +216,7 @@ public struct BCMDataExports: AWSService {
     public func getExecution(
         executionId: String,
         exportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExecutionResponse {
         let input = GetExecutionRequest(
             executionId: executionId, 
@@ -228,7 +228,7 @@ public struct BCMDataExports: AWSService {
     /// Views the definition of an existing data export.
     @Sendable
     @inlinable
-    public func getExport(_ input: GetExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportResponse {
+    public func getExport(_ input: GetExportRequest, logger: Logger = .current) async throws -> GetExportResponse {
         try await self.client.execute(
             operation: "GetExport", 
             path: "/", 
@@ -246,7 +246,7 @@ public struct BCMDataExports: AWSService {
     @inlinable
     public func getExport(
         exportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportResponse {
         let input = GetExportRequest(
             exportArn: exportArn
@@ -257,7 +257,7 @@ public struct BCMDataExports: AWSService {
     /// Returns the metadata for the specified table and table properties. This includes the list of columns in the table schema, their data types, and column descriptions.
     @Sendable
     @inlinable
-    public func getTable(_ input: GetTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableResponse {
+    public func getTable(_ input: GetTableRequest, logger: Logger = .current) async throws -> GetTableResponse {
         try await self.client.execute(
             operation: "GetTable", 
             path: "/", 
@@ -277,7 +277,7 @@ public struct BCMDataExports: AWSService {
     public func getTable(
         tableName: String,
         tableProperties: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableResponse {
         let input = GetTableRequest(
             tableName: tableName, 
@@ -289,7 +289,7 @@ public struct BCMDataExports: AWSService {
     /// Lists the historical executions for the export.
     @Sendable
     @inlinable
-    public func listExecutions(_ input: ListExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExecutionsResponse {
+    public func listExecutions(_ input: ListExecutionsRequest, logger: Logger = .current) async throws -> ListExecutionsResponse {
         try await self.client.execute(
             operation: "ListExecutions", 
             path: "/", 
@@ -311,7 +311,7 @@ public struct BCMDataExports: AWSService {
         exportArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExecutionsResponse {
         let input = ListExecutionsRequest(
             exportArn: exportArn, 
@@ -324,7 +324,7 @@ public struct BCMDataExports: AWSService {
     /// Lists all data export definitions.
     @Sendable
     @inlinable
-    public func listExports(_ input: ListExportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportsResponse {
+    public func listExports(_ input: ListExportsRequest, logger: Logger = .current) async throws -> ListExportsResponse {
         try await self.client.execute(
             operation: "ListExports", 
             path: "/", 
@@ -344,7 +344,7 @@ public struct BCMDataExports: AWSService {
     public func listExports(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportsResponse {
         let input = ListExportsRequest(
             maxResults: maxResults, 
@@ -356,7 +356,7 @@ public struct BCMDataExports: AWSService {
     /// Lists all available tables in data exports.
     @Sendable
     @inlinable
-    public func listTables(_ input: ListTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTablesResponse {
+    public func listTables(_ input: ListTablesRequest, logger: Logger = .current) async throws -> ListTablesResponse {
         try await self.client.execute(
             operation: "ListTables", 
             path: "/", 
@@ -376,7 +376,7 @@ public struct BCMDataExports: AWSService {
     public func listTables(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTablesResponse {
         let input = ListTablesRequest(
             maxResults: maxResults, 
@@ -388,7 +388,7 @@ public struct BCMDataExports: AWSService {
     /// List tags associated with an existing data export.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -410,7 +410,7 @@ public struct BCMDataExports: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -423,7 +423,7 @@ public struct BCMDataExports: AWSService {
     /// Adds tags for an existing data export definition.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -443,7 +443,7 @@ public struct BCMDataExports: AWSService {
     public func tagResource(
         resourceArn: String,
         resourceTags: [ResourceTag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -455,7 +455,7 @@ public struct BCMDataExports: AWSService {
     /// Deletes tags associated with an existing data export definition.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -475,7 +475,7 @@ public struct BCMDataExports: AWSService {
     public func untagResource(
         resourceArn: String,
         resourceTagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -487,7 +487,7 @@ public struct BCMDataExports: AWSService {
     /// Updates an existing data export by overwriting all export parameters. All export parameters must be provided in the UpdateExport request.
     @Sendable
     @inlinable
-    public func updateExport(_ input: UpdateExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateExportResponse {
+    public func updateExport(_ input: UpdateExportRequest, logger: Logger = .current) async throws -> UpdateExportResponse {
         try await self.client.execute(
             operation: "UpdateExport", 
             path: "/", 
@@ -507,7 +507,7 @@ public struct BCMDataExports: AWSService {
     public func updateExport(
         export: Export,
         exportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateExportResponse {
         let input = UpdateExportRequest(
             export: export, 
@@ -538,7 +538,7 @@ extension BCMDataExports {
     @inlinable
     public func listExecutionsPaginator(
         _ input: ListExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExecutionsRequest, ListExecutionsResponse> {
         return .init(
             input: input,
@@ -558,7 +558,7 @@ extension BCMDataExports {
     public func listExecutionsPaginator(
         exportArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExecutionsRequest, ListExecutionsResponse> {
         let input = ListExecutionsRequest(
             exportArn: exportArn, 
@@ -575,7 +575,7 @@ extension BCMDataExports {
     @inlinable
     public func listExportsPaginator(
         _ input: ListExportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExportsRequest, ListExportsResponse> {
         return .init(
             input: input,
@@ -593,7 +593,7 @@ extension BCMDataExports {
     @inlinable
     public func listExportsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExportsRequest, ListExportsResponse> {
         let input = ListExportsRequest(
             maxResults: maxResults
@@ -609,7 +609,7 @@ extension BCMDataExports {
     @inlinable
     public func listTablesPaginator(
         _ input: ListTablesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTablesRequest, ListTablesResponse> {
         return .init(
             input: input,
@@ -627,7 +627,7 @@ extension BCMDataExports {
     @inlinable
     public func listTablesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTablesRequest, ListTablesResponse> {
         let input = ListTablesRequest(
             maxResults: maxResults

@@ -141,7 +141,7 @@ public struct NetworkManager: AWSService {
     /// Accepts a core network attachment request.  Once the attachment request is accepted by a core network owner, the attachment is created and connected to a core network.
     @Sendable
     @inlinable
-    public func acceptAttachment(_ input: AcceptAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptAttachmentResponse {
+    public func acceptAttachment(_ input: AcceptAttachmentRequest, logger: Logger = .current) async throws -> AcceptAttachmentResponse {
         try await self.client.execute(
             operation: "AcceptAttachment", 
             path: "/attachments/{AttachmentId}/accept", 
@@ -159,7 +159,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func acceptAttachment(
         attachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptAttachmentResponse {
         let input = AcceptAttachmentRequest(
             attachmentId: attachmentId
@@ -170,7 +170,7 @@ public struct NetworkManager: AWSService {
     /// Associates a core network Connect peer with a device and optionally, with a link.  If you specify a link, it must be associated with the specified device. You can only associate core network Connect peers that have been created on a core network Connect attachment on a core network.
     @Sendable
     @inlinable
-    public func associateConnectPeer(_ input: AssociateConnectPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateConnectPeerResponse {
+    public func associateConnectPeer(_ input: AssociateConnectPeerRequest, logger: Logger = .current) async throws -> AssociateConnectPeerResponse {
         try await self.client.execute(
             operation: "AssociateConnectPeer", 
             path: "/global-networks/{GlobalNetworkId}/connect-peer-associations", 
@@ -194,7 +194,7 @@ public struct NetworkManager: AWSService {
         deviceId: String,
         globalNetworkId: String,
         linkId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateConnectPeerResponse {
         let input = AssociateConnectPeerRequest(
             connectPeerId: connectPeerId, 
@@ -208,7 +208,7 @@ public struct NetworkManager: AWSService {
     /// Associates a customer gateway with a device and optionally, with a link. If you specify a link, it must be associated with the specified device.  You can only associate customer gateways that are connected to a VPN attachment on a transit gateway or core network registered in your global network. When you register a transit gateway or core network, customer gateways that are connected to the transit gateway are automatically included in the global network. To list customer gateways that are connected to a transit gateway, use the DescribeVpnConnections EC2 API and filter by transit-gateway-id. You cannot associate a customer gateway with more than one device and link.
     @Sendable
     @inlinable
-    public func associateCustomerGateway(_ input: AssociateCustomerGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateCustomerGatewayResponse {
+    public func associateCustomerGateway(_ input: AssociateCustomerGatewayRequest, logger: Logger = .current) async throws -> AssociateCustomerGatewayResponse {
         try await self.client.execute(
             operation: "AssociateCustomerGateway", 
             path: "/global-networks/{GlobalNetworkId}/customer-gateway-associations", 
@@ -232,7 +232,7 @@ public struct NetworkManager: AWSService {
         deviceId: String,
         globalNetworkId: String,
         linkId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateCustomerGatewayResponse {
         let input = AssociateCustomerGatewayRequest(
             customerGatewayArn: customerGatewayArn, 
@@ -246,7 +246,7 @@ public struct NetworkManager: AWSService {
     /// Associates a link to a device. A device can be associated to multiple links and a link can be associated to multiple devices. The device and link must be in the same global network and the same site.
     @Sendable
     @inlinable
-    public func associateLink(_ input: AssociateLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateLinkResponse {
+    public func associateLink(_ input: AssociateLinkRequest, logger: Logger = .current) async throws -> AssociateLinkResponse {
         try await self.client.execute(
             operation: "AssociateLink", 
             path: "/global-networks/{GlobalNetworkId}/link-associations", 
@@ -268,7 +268,7 @@ public struct NetworkManager: AWSService {
         deviceId: String,
         globalNetworkId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateLinkResponse {
         let input = AssociateLinkRequest(
             deviceId: deviceId, 
@@ -281,7 +281,7 @@ public struct NetworkManager: AWSService {
     /// Associates a transit gateway Connect peer with a device, and optionally, with a link. If you specify a link, it must be associated with the specified device.  You can only associate transit gateway Connect peers that have been created on a transit gateway that's registered in your global network. You cannot associate a transit gateway Connect peer with more than one device and link.
     @Sendable
     @inlinable
-    public func associateTransitGatewayConnectPeer(_ input: AssociateTransitGatewayConnectPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateTransitGatewayConnectPeerResponse {
+    public func associateTransitGatewayConnectPeer(_ input: AssociateTransitGatewayConnectPeerRequest, logger: Logger = .current) async throws -> AssociateTransitGatewayConnectPeerResponse {
         try await self.client.execute(
             operation: "AssociateTransitGatewayConnectPeer", 
             path: "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations", 
@@ -305,7 +305,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         linkId: String? = nil,
         transitGatewayConnectPeerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateTransitGatewayConnectPeerResponse {
         let input = AssociateTransitGatewayConnectPeerRequest(
             deviceId: deviceId, 
@@ -319,7 +319,7 @@ public struct NetworkManager: AWSService {
     /// Creates a core network Connect attachment from a specified core network attachment.  A core network Connect attachment is a GRE-based tunnel attachment that you can use to establish a connection between a core network and an appliance. A core network Connect attachment uses an existing VPC attachment as the underlying transport mechanism.
     @Sendable
     @inlinable
-    public func createConnectAttachment(_ input: CreateConnectAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectAttachmentResponse {
+    public func createConnectAttachment(_ input: CreateConnectAttachmentRequest, logger: Logger = .current) async throws -> CreateConnectAttachmentResponse {
         try await self.client.execute(
             operation: "CreateConnectAttachment", 
             path: "/connect-attachments", 
@@ -349,7 +349,7 @@ public struct NetworkManager: AWSService {
         routingPolicyLabel: String? = nil,
         tags: [Tag]? = nil,
         transportAttachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectAttachmentResponse {
         let input = CreateConnectAttachmentRequest(
             clientToken: clientToken, 
@@ -366,7 +366,7 @@ public struct NetworkManager: AWSService {
     /// Creates a core network Connect peer for a specified core network connect attachment between a core network and an appliance. The peer address and transit gateway address must be the same IP address family (IPv4 or IPv6).
     @Sendable
     @inlinable
-    public func createConnectPeer(_ input: CreateConnectPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectPeerResponse {
+    public func createConnectPeer(_ input: CreateConnectPeerRequest, logger: Logger = .current) async throws -> CreateConnectPeerResponse {
         try await self.client.execute(
             operation: "CreateConnectPeer", 
             path: "/connect-peers", 
@@ -398,7 +398,7 @@ public struct NetworkManager: AWSService {
         peerAddress: String,
         subnetArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectPeerResponse {
         let input = CreateConnectPeerRequest(
             bgpOptions: bgpOptions, 
@@ -416,7 +416,7 @@ public struct NetworkManager: AWSService {
     /// Creates a connection between two devices. The devices can be a physical or virtual appliance that connects to a third-party appliance in a VPC, or a physical appliance that connects to another physical appliance in an on-premises network.
     @Sendable
     @inlinable
-    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionResponse {
+    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = .current) async throws -> CreateConnectionResponse {
         try await self.client.execute(
             operation: "CreateConnection", 
             path: "/global-networks/{GlobalNetworkId}/connections", 
@@ -446,7 +446,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         linkId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionResponse {
         let input = CreateConnectionRequest(
             connectedDeviceId: connectedDeviceId, 
@@ -463,7 +463,7 @@ public struct NetworkManager: AWSService {
     /// Creates a core network as part of your global network, and optionally, with a core network policy.
     @Sendable
     @inlinable
-    public func createCoreNetwork(_ input: CreateCoreNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCoreNetworkResponse {
+    public func createCoreNetwork(_ input: CreateCoreNetworkRequest, logger: Logger = .current) async throws -> CreateCoreNetworkResponse {
         try await self.client.execute(
             operation: "CreateCoreNetwork", 
             path: "/core-networks", 
@@ -489,7 +489,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         policyDocument: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCoreNetworkResponse {
         let input = CreateCoreNetworkRequest(
             clientToken: clientToken, 
@@ -504,7 +504,7 @@ public struct NetworkManager: AWSService {
     /// Creates an association between a core network and a prefix list for routing control.
     @Sendable
     @inlinable
-    public func createCoreNetworkPrefixListAssociation(_ input: CreateCoreNetworkPrefixListAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCoreNetworkPrefixListAssociationResponse {
+    public func createCoreNetworkPrefixListAssociation(_ input: CreateCoreNetworkPrefixListAssociationRequest, logger: Logger = .current) async throws -> CreateCoreNetworkPrefixListAssociationResponse {
         try await self.client.execute(
             operation: "CreateCoreNetworkPrefixListAssociation", 
             path: "/prefix-list", 
@@ -528,7 +528,7 @@ public struct NetworkManager: AWSService {
         coreNetworkId: String,
         prefixListAlias: String,
         prefixListArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCoreNetworkPrefixListAssociationResponse {
         let input = CreateCoreNetworkPrefixListAssociationRequest(
             clientToken: clientToken, 
@@ -542,7 +542,7 @@ public struct NetworkManager: AWSService {
     /// Creates a new device in a global network. If you specify both a site ID and a location, the location of the site is used for visualization in the Network Manager console.
     @Sendable
     @inlinable
-    public func createDevice(_ input: CreateDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeviceResponse {
+    public func createDevice(_ input: CreateDeviceRequest, logger: Logger = .current) async throws -> CreateDeviceResponse {
         try await self.client.execute(
             operation: "CreateDevice", 
             path: "/global-networks/{GlobalNetworkId}/devices", 
@@ -578,7 +578,7 @@ public struct NetworkManager: AWSService {
         tags: [Tag]? = nil,
         type: String? = nil,
         vendor: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeviceResponse {
         let input = CreateDeviceRequest(
             awsLocation: awsLocation, 
@@ -598,7 +598,7 @@ public struct NetworkManager: AWSService {
     /// Creates an Amazon Web Services Direct Connect gateway attachment
     @Sendable
     @inlinable
-    public func createDirectConnectGatewayAttachment(_ input: CreateDirectConnectGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDirectConnectGatewayAttachmentResponse {
+    public func createDirectConnectGatewayAttachment(_ input: CreateDirectConnectGatewayAttachmentRequest, logger: Logger = .current) async throws -> CreateDirectConnectGatewayAttachmentResponse {
         try await self.client.execute(
             operation: "CreateDirectConnectGatewayAttachment", 
             path: "/direct-connect-gateway-attachments", 
@@ -626,7 +626,7 @@ public struct NetworkManager: AWSService {
         edgeLocations: [String],
         routingPolicyLabel: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDirectConnectGatewayAttachmentResponse {
         let input = CreateDirectConnectGatewayAttachmentRequest(
             clientToken: clientToken, 
@@ -642,7 +642,7 @@ public struct NetworkManager: AWSService {
     /// Creates a new, empty global network.
     @Sendable
     @inlinable
-    public func createGlobalNetwork(_ input: CreateGlobalNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlobalNetworkResponse {
+    public func createGlobalNetwork(_ input: CreateGlobalNetworkRequest, logger: Logger = .current) async throws -> CreateGlobalNetworkResponse {
         try await self.client.execute(
             operation: "CreateGlobalNetwork", 
             path: "/global-networks", 
@@ -662,7 +662,7 @@ public struct NetworkManager: AWSService {
     public func createGlobalNetwork(
         description: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlobalNetworkResponse {
         let input = CreateGlobalNetworkRequest(
             description: description, 
@@ -674,7 +674,7 @@ public struct NetworkManager: AWSService {
     /// Creates a new link for a specified site.
     @Sendable
     @inlinable
-    public func createLink(_ input: CreateLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLinkResponse {
+    public func createLink(_ input: CreateLinkRequest, logger: Logger = .current) async throws -> CreateLinkResponse {
         try await self.client.execute(
             operation: "CreateLink", 
             path: "/global-networks/{GlobalNetworkId}/links", 
@@ -704,7 +704,7 @@ public struct NetworkManager: AWSService {
         siteId: String,
         tags: [Tag]? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLinkResponse {
         let input = CreateLinkRequest(
             bandwidth: bandwidth, 
@@ -721,7 +721,7 @@ public struct NetworkManager: AWSService {
     /// Creates a new site in a global network.
     @Sendable
     @inlinable
-    public func createSite(_ input: CreateSiteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSiteResponse {
+    public func createSite(_ input: CreateSiteRequest, logger: Logger = .current) async throws -> CreateSiteResponse {
         try await self.client.execute(
             operation: "CreateSite", 
             path: "/global-networks/{GlobalNetworkId}/sites", 
@@ -745,7 +745,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         location: Location? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSiteResponse {
         let input = CreateSiteRequest(
             description: description, 
@@ -759,7 +759,7 @@ public struct NetworkManager: AWSService {
     /// Creates an Amazon Web Services site-to-site VPN attachment on an edge location of a core network.
     @Sendable
     @inlinable
-    public func createSiteToSiteVpnAttachment(_ input: CreateSiteToSiteVpnAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSiteToSiteVpnAttachmentResponse {
+    public func createSiteToSiteVpnAttachment(_ input: CreateSiteToSiteVpnAttachmentRequest, logger: Logger = .current) async throws -> CreateSiteToSiteVpnAttachmentResponse {
         try await self.client.execute(
             operation: "CreateSiteToSiteVpnAttachment", 
             path: "/site-to-site-vpn-attachments", 
@@ -785,7 +785,7 @@ public struct NetworkManager: AWSService {
         routingPolicyLabel: String? = nil,
         tags: [Tag]? = nil,
         vpnConnectionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSiteToSiteVpnAttachmentResponse {
         let input = CreateSiteToSiteVpnAttachmentRequest(
             clientToken: clientToken, 
@@ -800,7 +800,7 @@ public struct NetworkManager: AWSService {
     /// Creates a transit gateway peering connection.
     @Sendable
     @inlinable
-    public func createTransitGatewayPeering(_ input: CreateTransitGatewayPeeringRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTransitGatewayPeeringResponse {
+    public func createTransitGatewayPeering(_ input: CreateTransitGatewayPeeringRequest, logger: Logger = .current) async throws -> CreateTransitGatewayPeeringResponse {
         try await self.client.execute(
             operation: "CreateTransitGatewayPeering", 
             path: "/transit-gateway-peerings", 
@@ -824,7 +824,7 @@ public struct NetworkManager: AWSService {
         coreNetworkId: String,
         tags: [Tag]? = nil,
         transitGatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTransitGatewayPeeringResponse {
         let input = CreateTransitGatewayPeeringRequest(
             clientToken: clientToken, 
@@ -838,7 +838,7 @@ public struct NetworkManager: AWSService {
     /// Creates a transit gateway route table attachment.
     @Sendable
     @inlinable
-    public func createTransitGatewayRouteTableAttachment(_ input: CreateTransitGatewayRouteTableAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTransitGatewayRouteTableAttachmentResponse {
+    public func createTransitGatewayRouteTableAttachment(_ input: CreateTransitGatewayRouteTableAttachmentRequest, logger: Logger = .current) async throws -> CreateTransitGatewayRouteTableAttachmentResponse {
         try await self.client.execute(
             operation: "CreateTransitGatewayRouteTableAttachment", 
             path: "/transit-gateway-route-table-attachments", 
@@ -864,7 +864,7 @@ public struct NetworkManager: AWSService {
         routingPolicyLabel: String? = nil,
         tags: [Tag]? = nil,
         transitGatewayRouteTableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTransitGatewayRouteTableAttachmentResponse {
         let input = CreateTransitGatewayRouteTableAttachmentRequest(
             clientToken: clientToken, 
@@ -879,7 +879,7 @@ public struct NetworkManager: AWSService {
     /// Creates a VPC attachment on an edge location of a core network.
     @Sendable
     @inlinable
-    public func createVpcAttachment(_ input: CreateVpcAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcAttachmentResponse {
+    public func createVpcAttachment(_ input: CreateVpcAttachmentRequest, logger: Logger = .current) async throws -> CreateVpcAttachmentResponse {
         try await self.client.execute(
             operation: "CreateVpcAttachment", 
             path: "/vpc-attachments", 
@@ -909,7 +909,7 @@ public struct NetworkManager: AWSService {
         subnetArns: [String],
         tags: [Tag]? = nil,
         vpcArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcAttachmentResponse {
         let input = CreateVpcAttachmentRequest(
             clientToken: clientToken, 
@@ -926,7 +926,7 @@ public struct NetworkManager: AWSService {
     /// Deletes an attachment. Supports all attachment types.
     @Sendable
     @inlinable
-    public func deleteAttachment(_ input: DeleteAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAttachmentResponse {
+    public func deleteAttachment(_ input: DeleteAttachmentRequest, logger: Logger = .current) async throws -> DeleteAttachmentResponse {
         try await self.client.execute(
             operation: "DeleteAttachment", 
             path: "/attachments/{AttachmentId}", 
@@ -944,7 +944,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func deleteAttachment(
         attachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAttachmentResponse {
         let input = DeleteAttachmentRequest(
             attachmentId: attachmentId
@@ -955,7 +955,7 @@ public struct NetworkManager: AWSService {
     /// Deletes a Connect peer.
     @Sendable
     @inlinable
-    public func deleteConnectPeer(_ input: DeleteConnectPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectPeerResponse {
+    public func deleteConnectPeer(_ input: DeleteConnectPeerRequest, logger: Logger = .current) async throws -> DeleteConnectPeerResponse {
         try await self.client.execute(
             operation: "DeleteConnectPeer", 
             path: "/connect-peers/{ConnectPeerId}", 
@@ -973,7 +973,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func deleteConnectPeer(
         connectPeerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectPeerResponse {
         let input = DeleteConnectPeerRequest(
             connectPeerId: connectPeerId
@@ -984,7 +984,7 @@ public struct NetworkManager: AWSService {
     /// Deletes the specified connection in your global network.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionResponse {
+    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = .current) async throws -> DeleteConnectionResponse {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/global-networks/{GlobalNetworkId}/connections/{ConnectionId}", 
@@ -1004,7 +1004,7 @@ public struct NetworkManager: AWSService {
     public func deleteConnection(
         connectionId: String,
         globalNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionResponse {
         let input = DeleteConnectionRequest(
             connectionId: connectionId, 
@@ -1016,7 +1016,7 @@ public struct NetworkManager: AWSService {
     /// Deletes a core network along with all core network policies. This can only be done if there are no attachments on a core network.
     @Sendable
     @inlinable
-    public func deleteCoreNetwork(_ input: DeleteCoreNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCoreNetworkResponse {
+    public func deleteCoreNetwork(_ input: DeleteCoreNetworkRequest, logger: Logger = .current) async throws -> DeleteCoreNetworkResponse {
         try await self.client.execute(
             operation: "DeleteCoreNetwork", 
             path: "/core-networks/{CoreNetworkId}", 
@@ -1034,7 +1034,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func deleteCoreNetwork(
         coreNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCoreNetworkResponse {
         let input = DeleteCoreNetworkRequest(
             coreNetworkId: coreNetworkId
@@ -1045,7 +1045,7 @@ public struct NetworkManager: AWSService {
     /// Deletes a policy version from a core network. You can't delete the current LIVE policy.
     @Sendable
     @inlinable
-    public func deleteCoreNetworkPolicyVersion(_ input: DeleteCoreNetworkPolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCoreNetworkPolicyVersionResponse {
+    public func deleteCoreNetworkPolicyVersion(_ input: DeleteCoreNetworkPolicyVersionRequest, logger: Logger = .current) async throws -> DeleteCoreNetworkPolicyVersionResponse {
         try await self.client.execute(
             operation: "DeleteCoreNetworkPolicyVersion", 
             path: "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}", 
@@ -1065,7 +1065,7 @@ public struct NetworkManager: AWSService {
     public func deleteCoreNetworkPolicyVersion(
         coreNetworkId: String,
         policyVersionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCoreNetworkPolicyVersionResponse {
         let input = DeleteCoreNetworkPolicyVersionRequest(
             coreNetworkId: coreNetworkId, 
@@ -1077,7 +1077,7 @@ public struct NetworkManager: AWSService {
     /// Deletes an association between a core network and a prefix list.
     @Sendable
     @inlinable
-    public func deleteCoreNetworkPrefixListAssociation(_ input: DeleteCoreNetworkPrefixListAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCoreNetworkPrefixListAssociationResponse {
+    public func deleteCoreNetworkPrefixListAssociation(_ input: DeleteCoreNetworkPrefixListAssociationRequest, logger: Logger = .current) async throws -> DeleteCoreNetworkPrefixListAssociationResponse {
         try await self.client.execute(
             operation: "DeleteCoreNetworkPrefixListAssociation", 
             path: "/prefix-list/{PrefixListArn}/core-network/{CoreNetworkId}", 
@@ -1097,7 +1097,7 @@ public struct NetworkManager: AWSService {
     public func deleteCoreNetworkPrefixListAssociation(
         coreNetworkId: String,
         prefixListArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCoreNetworkPrefixListAssociationResponse {
         let input = DeleteCoreNetworkPrefixListAssociationRequest(
             coreNetworkId: coreNetworkId, 
@@ -1109,7 +1109,7 @@ public struct NetworkManager: AWSService {
     /// Deletes an existing device. You must first disassociate the device from any links and customer gateways.
     @Sendable
     @inlinable
-    public func deleteDevice(_ input: DeleteDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDeviceResponse {
+    public func deleteDevice(_ input: DeleteDeviceRequest, logger: Logger = .current) async throws -> DeleteDeviceResponse {
         try await self.client.execute(
             operation: "DeleteDevice", 
             path: "/global-networks/{GlobalNetworkId}/devices/{DeviceId}", 
@@ -1129,7 +1129,7 @@ public struct NetworkManager: AWSService {
     public func deleteDevice(
         deviceId: String,
         globalNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDeviceResponse {
         let input = DeleteDeviceRequest(
             deviceId: deviceId, 
@@ -1141,7 +1141,7 @@ public struct NetworkManager: AWSService {
     /// Deletes an existing global network. You must first delete all global network objects (devices, links, and sites), deregister all transit gateways, and delete any core networks.
     @Sendable
     @inlinable
-    public func deleteGlobalNetwork(_ input: DeleteGlobalNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlobalNetworkResponse {
+    public func deleteGlobalNetwork(_ input: DeleteGlobalNetworkRequest, logger: Logger = .current) async throws -> DeleteGlobalNetworkResponse {
         try await self.client.execute(
             operation: "DeleteGlobalNetwork", 
             path: "/global-networks/{GlobalNetworkId}", 
@@ -1159,7 +1159,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func deleteGlobalNetwork(
         globalNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGlobalNetworkResponse {
         let input = DeleteGlobalNetworkRequest(
             globalNetworkId: globalNetworkId
@@ -1170,7 +1170,7 @@ public struct NetworkManager: AWSService {
     /// Deletes an existing link. You must first disassociate the link from any devices and customer gateways.
     @Sendable
     @inlinable
-    public func deleteLink(_ input: DeleteLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLinkResponse {
+    public func deleteLink(_ input: DeleteLinkRequest, logger: Logger = .current) async throws -> DeleteLinkResponse {
         try await self.client.execute(
             operation: "DeleteLink", 
             path: "/global-networks/{GlobalNetworkId}/links/{LinkId}", 
@@ -1190,7 +1190,7 @@ public struct NetworkManager: AWSService {
     public func deleteLink(
         globalNetworkId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLinkResponse {
         let input = DeleteLinkRequest(
             globalNetworkId: globalNetworkId, 
@@ -1202,7 +1202,7 @@ public struct NetworkManager: AWSService {
     /// Deletes an existing peering connection.
     @Sendable
     @inlinable
-    public func deletePeering(_ input: DeletePeeringRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePeeringResponse {
+    public func deletePeering(_ input: DeletePeeringRequest, logger: Logger = .current) async throws -> DeletePeeringResponse {
         try await self.client.execute(
             operation: "DeletePeering", 
             path: "/peerings/{PeeringId}", 
@@ -1220,7 +1220,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func deletePeering(
         peeringId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePeeringResponse {
         let input = DeletePeeringRequest(
             peeringId: peeringId
@@ -1231,7 +1231,7 @@ public struct NetworkManager: AWSService {
     /// Deletes a resource policy for the specified resource. This revokes the access of the principals specified in the resource policy.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/resource-policy/{ResourceArn}", 
@@ -1249,7 +1249,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1260,7 +1260,7 @@ public struct NetworkManager: AWSService {
     /// Deletes an existing site. The site cannot be associated with any device or link.
     @Sendable
     @inlinable
-    public func deleteSite(_ input: DeleteSiteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSiteResponse {
+    public func deleteSite(_ input: DeleteSiteRequest, logger: Logger = .current) async throws -> DeleteSiteResponse {
         try await self.client.execute(
             operation: "DeleteSite", 
             path: "/global-networks/{GlobalNetworkId}/sites/{SiteId}", 
@@ -1280,7 +1280,7 @@ public struct NetworkManager: AWSService {
     public func deleteSite(
         globalNetworkId: String,
         siteId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSiteResponse {
         let input = DeleteSiteRequest(
             globalNetworkId: globalNetworkId, 
@@ -1292,7 +1292,7 @@ public struct NetworkManager: AWSService {
     /// Deregisters a transit gateway from your global network. This action does not delete your transit gateway, or modify any of its attachments. This action removes any customer gateway associations.
     @Sendable
     @inlinable
-    public func deregisterTransitGateway(_ input: DeregisterTransitGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterTransitGatewayResponse {
+    public func deregisterTransitGateway(_ input: DeregisterTransitGatewayRequest, logger: Logger = .current) async throws -> DeregisterTransitGatewayResponse {
         try await self.client.execute(
             operation: "DeregisterTransitGateway", 
             path: "/global-networks/{GlobalNetworkId}/transit-gateway-registrations/{TransitGatewayArn}", 
@@ -1312,7 +1312,7 @@ public struct NetworkManager: AWSService {
     public func deregisterTransitGateway(
         globalNetworkId: String,
         transitGatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterTransitGatewayResponse {
         let input = DeregisterTransitGatewayRequest(
             globalNetworkId: globalNetworkId, 
@@ -1324,7 +1324,7 @@ public struct NetworkManager: AWSService {
     /// Describes one or more global networks. By default, all global networks are described. To describe the objects in your global network, you must use the appropriate Get* action. For example, to list the transit gateways in your global network, use GetTransitGatewayRegistrations.
     @Sendable
     @inlinable
-    public func describeGlobalNetworks(_ input: DescribeGlobalNetworksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGlobalNetworksResponse {
+    public func describeGlobalNetworks(_ input: DescribeGlobalNetworksRequest, logger: Logger = .current) async throws -> DescribeGlobalNetworksResponse {
         try await self.client.execute(
             operation: "DescribeGlobalNetworks", 
             path: "/global-networks", 
@@ -1346,7 +1346,7 @@ public struct NetworkManager: AWSService {
         globalNetworkIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGlobalNetworksResponse {
         let input = DescribeGlobalNetworksRequest(
             globalNetworkIds: globalNetworkIds, 
@@ -1359,7 +1359,7 @@ public struct NetworkManager: AWSService {
     /// Disassociates a core network Connect peer from a device and a link.
     @Sendable
     @inlinable
-    public func disassociateConnectPeer(_ input: DisassociateConnectPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateConnectPeerResponse {
+    public func disassociateConnectPeer(_ input: DisassociateConnectPeerRequest, logger: Logger = .current) async throws -> DisassociateConnectPeerResponse {
         try await self.client.execute(
             operation: "DisassociateConnectPeer", 
             path: "/global-networks/{GlobalNetworkId}/connect-peer-associations/{ConnectPeerId}", 
@@ -1379,7 +1379,7 @@ public struct NetworkManager: AWSService {
     public func disassociateConnectPeer(
         connectPeerId: String,
         globalNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateConnectPeerResponse {
         let input = DisassociateConnectPeerRequest(
             connectPeerId: connectPeerId, 
@@ -1391,7 +1391,7 @@ public struct NetworkManager: AWSService {
     /// Disassociates a customer gateway from a device and a link.
     @Sendable
     @inlinable
-    public func disassociateCustomerGateway(_ input: DisassociateCustomerGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateCustomerGatewayResponse {
+    public func disassociateCustomerGateway(_ input: DisassociateCustomerGatewayRequest, logger: Logger = .current) async throws -> DisassociateCustomerGatewayResponse {
         try await self.client.execute(
             operation: "DisassociateCustomerGateway", 
             path: "/global-networks/{GlobalNetworkId}/customer-gateway-associations/{CustomerGatewayArn}", 
@@ -1411,7 +1411,7 @@ public struct NetworkManager: AWSService {
     public func disassociateCustomerGateway(
         customerGatewayArn: String,
         globalNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateCustomerGatewayResponse {
         let input = DisassociateCustomerGatewayRequest(
             customerGatewayArn: customerGatewayArn, 
@@ -1423,7 +1423,7 @@ public struct NetworkManager: AWSService {
     /// Disassociates an existing device from a link. You must first disassociate any customer gateways that are associated with the link.
     @Sendable
     @inlinable
-    public func disassociateLink(_ input: DisassociateLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateLinkResponse {
+    public func disassociateLink(_ input: DisassociateLinkRequest, logger: Logger = .current) async throws -> DisassociateLinkResponse {
         try await self.client.execute(
             operation: "DisassociateLink", 
             path: "/global-networks/{GlobalNetworkId}/link-associations", 
@@ -1445,7 +1445,7 @@ public struct NetworkManager: AWSService {
         deviceId: String,
         globalNetworkId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateLinkResponse {
         let input = DisassociateLinkRequest(
             deviceId: deviceId, 
@@ -1458,7 +1458,7 @@ public struct NetworkManager: AWSService {
     /// Disassociates a transit gateway Connect peer from a device and link.
     @Sendable
     @inlinable
-    public func disassociateTransitGatewayConnectPeer(_ input: DisassociateTransitGatewayConnectPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateTransitGatewayConnectPeerResponse {
+    public func disassociateTransitGatewayConnectPeer(_ input: DisassociateTransitGatewayConnectPeerRequest, logger: Logger = .current) async throws -> DisassociateTransitGatewayConnectPeerResponse {
         try await self.client.execute(
             operation: "DisassociateTransitGatewayConnectPeer", 
             path: "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations/{TransitGatewayConnectPeerArn}", 
@@ -1478,7 +1478,7 @@ public struct NetworkManager: AWSService {
     public func disassociateTransitGatewayConnectPeer(
         globalNetworkId: String,
         transitGatewayConnectPeerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateTransitGatewayConnectPeerResponse {
         let input = DisassociateTransitGatewayConnectPeerRequest(
             globalNetworkId: globalNetworkId, 
@@ -1490,7 +1490,7 @@ public struct NetworkManager: AWSService {
     /// Executes a change set on your core network. Deploys changes globally based on the policy submitted..
     @Sendable
     @inlinable
-    public func executeCoreNetworkChangeSet(_ input: ExecuteCoreNetworkChangeSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteCoreNetworkChangeSetResponse {
+    public func executeCoreNetworkChangeSet(_ input: ExecuteCoreNetworkChangeSetRequest, logger: Logger = .current) async throws -> ExecuteCoreNetworkChangeSetResponse {
         try await self.client.execute(
             operation: "ExecuteCoreNetworkChangeSet", 
             path: "/core-networks/{CoreNetworkId}/core-network-change-sets/{PolicyVersionId}/execute", 
@@ -1510,7 +1510,7 @@ public struct NetworkManager: AWSService {
     public func executeCoreNetworkChangeSet(
         coreNetworkId: String,
         policyVersionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteCoreNetworkChangeSetResponse {
         let input = ExecuteCoreNetworkChangeSetRequest(
             coreNetworkId: coreNetworkId, 
@@ -1522,7 +1522,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a core network Connect attachment.
     @Sendable
     @inlinable
-    public func getConnectAttachment(_ input: GetConnectAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectAttachmentResponse {
+    public func getConnectAttachment(_ input: GetConnectAttachmentRequest, logger: Logger = .current) async throws -> GetConnectAttachmentResponse {
         try await self.client.execute(
             operation: "GetConnectAttachment", 
             path: "/connect-attachments/{AttachmentId}", 
@@ -1540,7 +1540,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getConnectAttachment(
         attachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectAttachmentResponse {
         let input = GetConnectAttachmentRequest(
             attachmentId: attachmentId
@@ -1551,7 +1551,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a core network Connect peer.
     @Sendable
     @inlinable
-    public func getConnectPeer(_ input: GetConnectPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectPeerResponse {
+    public func getConnectPeer(_ input: GetConnectPeerRequest, logger: Logger = .current) async throws -> GetConnectPeerResponse {
         try await self.client.execute(
             operation: "GetConnectPeer", 
             path: "/connect-peers/{ConnectPeerId}", 
@@ -1569,7 +1569,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getConnectPeer(
         connectPeerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectPeerResponse {
         let input = GetConnectPeerRequest(
             connectPeerId: connectPeerId
@@ -1580,7 +1580,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a core network Connect peer associations.
     @Sendable
     @inlinable
-    public func getConnectPeerAssociations(_ input: GetConnectPeerAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectPeerAssociationsResponse {
+    public func getConnectPeerAssociations(_ input: GetConnectPeerAssociationsRequest, logger: Logger = .current) async throws -> GetConnectPeerAssociationsResponse {
         try await self.client.execute(
             operation: "GetConnectPeerAssociations", 
             path: "/global-networks/{GlobalNetworkId}/connect-peer-associations", 
@@ -1604,7 +1604,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectPeerAssociationsResponse {
         let input = GetConnectPeerAssociationsRequest(
             connectPeerIds: connectPeerIds, 
@@ -1618,7 +1618,7 @@ public struct NetworkManager: AWSService {
     /// Gets information about one or more of your connections in a global network.
     @Sendable
     @inlinable
-    public func getConnections(_ input: GetConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionsResponse {
+    public func getConnections(_ input: GetConnectionsRequest, logger: Logger = .current) async throws -> GetConnectionsResponse {
         try await self.client.execute(
             operation: "GetConnections", 
             path: "/global-networks/{GlobalNetworkId}/connections", 
@@ -1644,7 +1644,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionsResponse {
         let input = GetConnectionsRequest(
             connectionIds: connectionIds, 
@@ -1659,7 +1659,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about the LIVE policy for a core network.
     @Sendable
     @inlinable
-    public func getCoreNetwork(_ input: GetCoreNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCoreNetworkResponse {
+    public func getCoreNetwork(_ input: GetCoreNetworkRequest, logger: Logger = .current) async throws -> GetCoreNetworkResponse {
         try await self.client.execute(
             operation: "GetCoreNetwork", 
             path: "/core-networks/{CoreNetworkId}", 
@@ -1677,7 +1677,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getCoreNetwork(
         coreNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCoreNetworkResponse {
         let input = GetCoreNetworkRequest(
             coreNetworkId: coreNetworkId
@@ -1688,7 +1688,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a core network change event.
     @Sendable
     @inlinable
-    public func getCoreNetworkChangeEvents(_ input: GetCoreNetworkChangeEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCoreNetworkChangeEventsResponse {
+    public func getCoreNetworkChangeEvents(_ input: GetCoreNetworkChangeEventsRequest, logger: Logger = .current) async throws -> GetCoreNetworkChangeEventsResponse {
         try await self.client.execute(
             operation: "GetCoreNetworkChangeEvents", 
             path: "/core-networks/{CoreNetworkId}/core-network-change-events/{PolicyVersionId}", 
@@ -1712,7 +1712,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyVersionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCoreNetworkChangeEventsResponse {
         let input = GetCoreNetworkChangeEventsRequest(
             coreNetworkId: coreNetworkId, 
@@ -1726,7 +1726,7 @@ public struct NetworkManager: AWSService {
     /// Returns a change set between the LIVE core network policy and a submitted policy.
     @Sendable
     @inlinable
-    public func getCoreNetworkChangeSet(_ input: GetCoreNetworkChangeSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCoreNetworkChangeSetResponse {
+    public func getCoreNetworkChangeSet(_ input: GetCoreNetworkChangeSetRequest, logger: Logger = .current) async throws -> GetCoreNetworkChangeSetResponse {
         try await self.client.execute(
             operation: "GetCoreNetworkChangeSet", 
             path: "/core-networks/{CoreNetworkId}/core-network-change-sets/{PolicyVersionId}", 
@@ -1750,7 +1750,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyVersionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCoreNetworkChangeSetResponse {
         let input = GetCoreNetworkChangeSetRequest(
             coreNetworkId: coreNetworkId, 
@@ -1764,7 +1764,7 @@ public struct NetworkManager: AWSService {
     /// Returns details about a core network policy. You can get details about your current live policy or any previous policy version.
     @Sendable
     @inlinable
-    public func getCoreNetworkPolicy(_ input: GetCoreNetworkPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCoreNetworkPolicyResponse {
+    public func getCoreNetworkPolicy(_ input: GetCoreNetworkPolicyRequest, logger: Logger = .current) async throws -> GetCoreNetworkPolicyResponse {
         try await self.client.execute(
             operation: "GetCoreNetworkPolicy", 
             path: "/core-networks/{CoreNetworkId}/core-network-policy", 
@@ -1786,7 +1786,7 @@ public struct NetworkManager: AWSService {
         alias: CoreNetworkPolicyAlias? = nil,
         coreNetworkId: String,
         policyVersionId: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCoreNetworkPolicyResponse {
         let input = GetCoreNetworkPolicyRequest(
             alias: alias, 
@@ -1799,7 +1799,7 @@ public struct NetworkManager: AWSService {
     /// Gets the association information for customer gateways that are associated with devices and links in your global network.
     @Sendable
     @inlinable
-    public func getCustomerGatewayAssociations(_ input: GetCustomerGatewayAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomerGatewayAssociationsResponse {
+    public func getCustomerGatewayAssociations(_ input: GetCustomerGatewayAssociationsRequest, logger: Logger = .current) async throws -> GetCustomerGatewayAssociationsResponse {
         try await self.client.execute(
             operation: "GetCustomerGatewayAssociations", 
             path: "/global-networks/{GlobalNetworkId}/customer-gateway-associations", 
@@ -1823,7 +1823,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomerGatewayAssociationsResponse {
         let input = GetCustomerGatewayAssociationsRequest(
             customerGatewayArns: customerGatewayArns, 
@@ -1837,7 +1837,7 @@ public struct NetworkManager: AWSService {
     /// Gets information about one or more of your devices in a global network.
     @Sendable
     @inlinable
-    public func getDevices(_ input: GetDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDevicesResponse {
+    public func getDevices(_ input: GetDevicesRequest, logger: Logger = .current) async throws -> GetDevicesResponse {
         try await self.client.execute(
             operation: "GetDevices", 
             path: "/global-networks/{GlobalNetworkId}/devices", 
@@ -1863,7 +1863,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         siteId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDevicesResponse {
         let input = GetDevicesRequest(
             deviceIds: deviceIds, 
@@ -1878,7 +1878,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a specific Amazon Web Services Direct Connect gateway attachment.
     @Sendable
     @inlinable
-    public func getDirectConnectGatewayAttachment(_ input: GetDirectConnectGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDirectConnectGatewayAttachmentResponse {
+    public func getDirectConnectGatewayAttachment(_ input: GetDirectConnectGatewayAttachmentRequest, logger: Logger = .current) async throws -> GetDirectConnectGatewayAttachmentResponse {
         try await self.client.execute(
             operation: "GetDirectConnectGatewayAttachment", 
             path: "/direct-connect-gateway-attachments/{AttachmentId}", 
@@ -1896,7 +1896,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getDirectConnectGatewayAttachment(
         attachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDirectConnectGatewayAttachmentResponse {
         let input = GetDirectConnectGatewayAttachmentRequest(
             attachmentId: attachmentId
@@ -1907,7 +1907,7 @@ public struct NetworkManager: AWSService {
     /// Gets the link associations for a device or a link. Either the device ID or the link ID must be specified.
     @Sendable
     @inlinable
-    public func getLinkAssociations(_ input: GetLinkAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLinkAssociationsResponse {
+    public func getLinkAssociations(_ input: GetLinkAssociationsRequest, logger: Logger = .current) async throws -> GetLinkAssociationsResponse {
         try await self.client.execute(
             operation: "GetLinkAssociations", 
             path: "/global-networks/{GlobalNetworkId}/link-associations", 
@@ -1933,7 +1933,7 @@ public struct NetworkManager: AWSService {
         linkId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLinkAssociationsResponse {
         let input = GetLinkAssociationsRequest(
             deviceId: deviceId, 
@@ -1948,7 +1948,7 @@ public struct NetworkManager: AWSService {
     /// Gets information about one or more links in a specified global network. If you specify the site ID, you cannot specify the type or provider in the same request. You can specify the type and provider in the same request.
     @Sendable
     @inlinable
-    public func getLinks(_ input: GetLinksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLinksResponse {
+    public func getLinks(_ input: GetLinksRequest, logger: Logger = .current) async throws -> GetLinksResponse {
         try await self.client.execute(
             operation: "GetLinks", 
             path: "/global-networks/{GlobalNetworkId}/links", 
@@ -1978,7 +1978,7 @@ public struct NetworkManager: AWSService {
         provider: String? = nil,
         siteId: String? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLinksResponse {
         let input = GetLinksRequest(
             globalNetworkId: globalNetworkId, 
@@ -1995,7 +1995,7 @@ public struct NetworkManager: AWSService {
     /// Gets the count of network resources, by resource type, for the specified global network.
     @Sendable
     @inlinable
-    public func getNetworkResourceCounts(_ input: GetNetworkResourceCountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkResourceCountsResponse {
+    public func getNetworkResourceCounts(_ input: GetNetworkResourceCountsRequest, logger: Logger = .current) async throws -> GetNetworkResourceCountsResponse {
         try await self.client.execute(
             operation: "GetNetworkResourceCounts", 
             path: "/global-networks/{GlobalNetworkId}/network-resource-count", 
@@ -2019,7 +2019,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkResourceCountsResponse {
         let input = GetNetworkResourceCountsRequest(
             globalNetworkId: globalNetworkId, 
@@ -2033,7 +2033,7 @@ public struct NetworkManager: AWSService {
     /// Gets the network resource relationships for the specified global network.
     @Sendable
     @inlinable
-    public func getNetworkResourceRelationships(_ input: GetNetworkResourceRelationshipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkResourceRelationshipsResponse {
+    public func getNetworkResourceRelationships(_ input: GetNetworkResourceRelationshipsRequest, logger: Logger = .current) async throws -> GetNetworkResourceRelationshipsResponse {
         try await self.client.execute(
             operation: "GetNetworkResourceRelationships", 
             path: "/global-networks/{GlobalNetworkId}/network-resource-relationships", 
@@ -2067,7 +2067,7 @@ public struct NetworkManager: AWSService {
         registeredGatewayArn: String? = nil,
         resourceArn: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkResourceRelationshipsResponse {
         let input = GetNetworkResourceRelationshipsRequest(
             accountId: accountId, 
@@ -2086,7 +2086,7 @@ public struct NetworkManager: AWSService {
     /// Describes the network resources for the specified global network. The results include information from the corresponding Describe call for the resource, minus any sensitive information such as pre-shared keys.
     @Sendable
     @inlinable
-    public func getNetworkResources(_ input: GetNetworkResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkResourcesResponse {
+    public func getNetworkResources(_ input: GetNetworkResourcesRequest, logger: Logger = .current) async throws -> GetNetworkResourcesResponse {
         try await self.client.execute(
             operation: "GetNetworkResources", 
             path: "/global-networks/{GlobalNetworkId}/network-resources", 
@@ -2120,7 +2120,7 @@ public struct NetworkManager: AWSService {
         registeredGatewayArn: String? = nil,
         resourceArn: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkResourcesResponse {
         let input = GetNetworkResourcesRequest(
             accountId: accountId, 
@@ -2139,7 +2139,7 @@ public struct NetworkManager: AWSService {
     /// Gets the network routes of the specified global network.
     @Sendable
     @inlinable
-    public func getNetworkRoutes(_ input: GetNetworkRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkRoutesResponse {
+    public func getNetworkRoutes(_ input: GetNetworkRoutesRequest, logger: Logger = .current) async throws -> GetNetworkRoutesResponse {
         try await self.client.execute(
             operation: "GetNetworkRoutes", 
             path: "/global-networks/{GlobalNetworkId}/network-routes", 
@@ -2175,7 +2175,7 @@ public struct NetworkManager: AWSService {
         subnetOfMatches: [String]? = nil,
         supernetOfMatches: [String]? = nil,
         types: [RouteType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkRoutesResponse {
         let input = GetNetworkRoutesRequest(
             destinationFilters: destinationFilters, 
@@ -2195,7 +2195,7 @@ public struct NetworkManager: AWSService {
     /// Gets the network telemetry of the specified global network.
     @Sendable
     @inlinable
-    public func getNetworkTelemetry(_ input: GetNetworkTelemetryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkTelemetryResponse {
+    public func getNetworkTelemetry(_ input: GetNetworkTelemetryRequest, logger: Logger = .current) async throws -> GetNetworkTelemetryResponse {
         try await self.client.execute(
             operation: "GetNetworkTelemetry", 
             path: "/global-networks/{GlobalNetworkId}/network-telemetry", 
@@ -2229,7 +2229,7 @@ public struct NetworkManager: AWSService {
         registeredGatewayArn: String? = nil,
         resourceArn: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkTelemetryResponse {
         let input = GetNetworkTelemetryRequest(
             accountId: accountId, 
@@ -2248,7 +2248,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a resource policy.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/resource-policy/{ResourceArn}", 
@@ -2266,7 +2266,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -2277,7 +2277,7 @@ public struct NetworkManager: AWSService {
     /// Gets information about the specified route analysis.
     @Sendable
     @inlinable
-    public func getRouteAnalysis(_ input: GetRouteAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRouteAnalysisResponse {
+    public func getRouteAnalysis(_ input: GetRouteAnalysisRequest, logger: Logger = .current) async throws -> GetRouteAnalysisResponse {
         try await self.client.execute(
             operation: "GetRouteAnalysis", 
             path: "/global-networks/{GlobalNetworkId}/route-analyses/{RouteAnalysisId}", 
@@ -2297,7 +2297,7 @@ public struct NetworkManager: AWSService {
     public func getRouteAnalysis(
         globalNetworkId: String,
         routeAnalysisId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRouteAnalysisResponse {
         let input = GetRouteAnalysisRequest(
             globalNetworkId: globalNetworkId, 
@@ -2309,7 +2309,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a site-to-site VPN attachment.
     @Sendable
     @inlinable
-    public func getSiteToSiteVpnAttachment(_ input: GetSiteToSiteVpnAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSiteToSiteVpnAttachmentResponse {
+    public func getSiteToSiteVpnAttachment(_ input: GetSiteToSiteVpnAttachmentRequest, logger: Logger = .current) async throws -> GetSiteToSiteVpnAttachmentResponse {
         try await self.client.execute(
             operation: "GetSiteToSiteVpnAttachment", 
             path: "/site-to-site-vpn-attachments/{AttachmentId}", 
@@ -2327,7 +2327,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getSiteToSiteVpnAttachment(
         attachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSiteToSiteVpnAttachmentResponse {
         let input = GetSiteToSiteVpnAttachmentRequest(
             attachmentId: attachmentId
@@ -2338,7 +2338,7 @@ public struct NetworkManager: AWSService {
     /// Gets information about one or more of your sites in a global network.
     @Sendable
     @inlinable
-    public func getSites(_ input: GetSitesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSitesResponse {
+    public func getSites(_ input: GetSitesRequest, logger: Logger = .current) async throws -> GetSitesResponse {
         try await self.client.execute(
             operation: "GetSites", 
             path: "/global-networks/{GlobalNetworkId}/sites", 
@@ -2362,7 +2362,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         siteIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSitesResponse {
         let input = GetSitesRequest(
             globalNetworkId: globalNetworkId, 
@@ -2376,7 +2376,7 @@ public struct NetworkManager: AWSService {
     /// Gets information about one or more of your transit gateway Connect peer associations in a global network.
     @Sendable
     @inlinable
-    public func getTransitGatewayConnectPeerAssociations(_ input: GetTransitGatewayConnectPeerAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransitGatewayConnectPeerAssociationsResponse {
+    public func getTransitGatewayConnectPeerAssociations(_ input: GetTransitGatewayConnectPeerAssociationsRequest, logger: Logger = .current) async throws -> GetTransitGatewayConnectPeerAssociationsResponse {
         try await self.client.execute(
             operation: "GetTransitGatewayConnectPeerAssociations", 
             path: "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations", 
@@ -2400,7 +2400,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         transitGatewayConnectPeerArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTransitGatewayConnectPeerAssociationsResponse {
         let input = GetTransitGatewayConnectPeerAssociationsRequest(
             globalNetworkId: globalNetworkId, 
@@ -2414,7 +2414,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a transit gateway peer.
     @Sendable
     @inlinable
-    public func getTransitGatewayPeering(_ input: GetTransitGatewayPeeringRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransitGatewayPeeringResponse {
+    public func getTransitGatewayPeering(_ input: GetTransitGatewayPeeringRequest, logger: Logger = .current) async throws -> GetTransitGatewayPeeringResponse {
         try await self.client.execute(
             operation: "GetTransitGatewayPeering", 
             path: "/transit-gateway-peerings/{PeeringId}", 
@@ -2432,7 +2432,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getTransitGatewayPeering(
         peeringId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTransitGatewayPeeringResponse {
         let input = GetTransitGatewayPeeringRequest(
             peeringId: peeringId
@@ -2443,7 +2443,7 @@ public struct NetworkManager: AWSService {
     /// Gets information about the transit gateway registrations in a specified global network.
     @Sendable
     @inlinable
-    public func getTransitGatewayRegistrations(_ input: GetTransitGatewayRegistrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransitGatewayRegistrationsResponse {
+    public func getTransitGatewayRegistrations(_ input: GetTransitGatewayRegistrationsRequest, logger: Logger = .current) async throws -> GetTransitGatewayRegistrationsResponse {
         try await self.client.execute(
             operation: "GetTransitGatewayRegistrations", 
             path: "/global-networks/{GlobalNetworkId}/transit-gateway-registrations", 
@@ -2467,7 +2467,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         transitGatewayArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTransitGatewayRegistrationsResponse {
         let input = GetTransitGatewayRegistrationsRequest(
             globalNetworkId: globalNetworkId, 
@@ -2481,7 +2481,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a transit gateway route table attachment.
     @Sendable
     @inlinable
-    public func getTransitGatewayRouteTableAttachment(_ input: GetTransitGatewayRouteTableAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransitGatewayRouteTableAttachmentResponse {
+    public func getTransitGatewayRouteTableAttachment(_ input: GetTransitGatewayRouteTableAttachmentRequest, logger: Logger = .current) async throws -> GetTransitGatewayRouteTableAttachmentResponse {
         try await self.client.execute(
             operation: "GetTransitGatewayRouteTableAttachment", 
             path: "/transit-gateway-route-table-attachments/{AttachmentId}", 
@@ -2499,7 +2499,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getTransitGatewayRouteTableAttachment(
         attachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTransitGatewayRouteTableAttachmentResponse {
         let input = GetTransitGatewayRouteTableAttachmentRequest(
             attachmentId: attachmentId
@@ -2510,7 +2510,7 @@ public struct NetworkManager: AWSService {
     /// Returns information about a VPC attachment.
     @Sendable
     @inlinable
-    public func getVpcAttachment(_ input: GetVpcAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVpcAttachmentResponse {
+    public func getVpcAttachment(_ input: GetVpcAttachmentRequest, logger: Logger = .current) async throws -> GetVpcAttachmentResponse {
         try await self.client.execute(
             operation: "GetVpcAttachment", 
             path: "/vpc-attachments/{AttachmentId}", 
@@ -2528,7 +2528,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func getVpcAttachment(
         attachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVpcAttachmentResponse {
         let input = GetVpcAttachmentRequest(
             attachmentId: attachmentId
@@ -2539,7 +2539,7 @@ public struct NetworkManager: AWSService {
     /// Lists the routing policy associations for attachments in a core network.
     @Sendable
     @inlinable
-    public func listAttachmentRoutingPolicyAssociations(_ input: ListAttachmentRoutingPolicyAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachmentRoutingPolicyAssociationsResponse {
+    public func listAttachmentRoutingPolicyAssociations(_ input: ListAttachmentRoutingPolicyAssociationsRequest, logger: Logger = .current) async throws -> ListAttachmentRoutingPolicyAssociationsResponse {
         try await self.client.execute(
             operation: "ListAttachmentRoutingPolicyAssociations", 
             path: "/routing-policy-label/core-network/{CoreNetworkId}", 
@@ -2563,7 +2563,7 @@ public struct NetworkManager: AWSService {
         coreNetworkId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttachmentRoutingPolicyAssociationsResponse {
         let input = ListAttachmentRoutingPolicyAssociationsRequest(
             attachmentId: attachmentId, 
@@ -2577,7 +2577,7 @@ public struct NetworkManager: AWSService {
     /// Returns a list of core network attachments.
     @Sendable
     @inlinable
-    public func listAttachments(_ input: ListAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachmentsResponse {
+    public func listAttachments(_ input: ListAttachmentsRequest, logger: Logger = .current) async throws -> ListAttachmentsResponse {
         try await self.client.execute(
             operation: "ListAttachments", 
             path: "/attachments", 
@@ -2605,7 +2605,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         state: AttachmentState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttachmentsResponse {
         let input = ListAttachmentsRequest(
             attachmentType: attachmentType, 
@@ -2621,7 +2621,7 @@ public struct NetworkManager: AWSService {
     /// Returns a list of core network Connect peers.
     @Sendable
     @inlinable
-    public func listConnectPeers(_ input: ListConnectPeersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectPeersResponse {
+    public func listConnectPeers(_ input: ListConnectPeersRequest, logger: Logger = .current) async throws -> ListConnectPeersResponse {
         try await self.client.execute(
             operation: "ListConnectPeers", 
             path: "/connect-peers", 
@@ -2645,7 +2645,7 @@ public struct NetworkManager: AWSService {
         coreNetworkId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectPeersResponse {
         let input = ListConnectPeersRequest(
             connectAttachmentId: connectAttachmentId, 
@@ -2659,7 +2659,7 @@ public struct NetworkManager: AWSService {
     /// Returns a list of core network policy versions.
     @Sendable
     @inlinable
-    public func listCoreNetworkPolicyVersions(_ input: ListCoreNetworkPolicyVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoreNetworkPolicyVersionsResponse {
+    public func listCoreNetworkPolicyVersions(_ input: ListCoreNetworkPolicyVersionsRequest, logger: Logger = .current) async throws -> ListCoreNetworkPolicyVersionsResponse {
         try await self.client.execute(
             operation: "ListCoreNetworkPolicyVersions", 
             path: "/core-networks/{CoreNetworkId}/core-network-policy-versions", 
@@ -2681,7 +2681,7 @@ public struct NetworkManager: AWSService {
         coreNetworkId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCoreNetworkPolicyVersionsResponse {
         let input = ListCoreNetworkPolicyVersionsRequest(
             coreNetworkId: coreNetworkId, 
@@ -2694,7 +2694,7 @@ public struct NetworkManager: AWSService {
     /// Lists the prefix list associations for a core network.
     @Sendable
     @inlinable
-    public func listCoreNetworkPrefixListAssociations(_ input: ListCoreNetworkPrefixListAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoreNetworkPrefixListAssociationsResponse {
+    public func listCoreNetworkPrefixListAssociations(_ input: ListCoreNetworkPrefixListAssociationsRequest, logger: Logger = .current) async throws -> ListCoreNetworkPrefixListAssociationsResponse {
         try await self.client.execute(
             operation: "ListCoreNetworkPrefixListAssociations", 
             path: "/prefix-list/core-network/{CoreNetworkId}", 
@@ -2718,7 +2718,7 @@ public struct NetworkManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         prefixListArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCoreNetworkPrefixListAssociationsResponse {
         let input = ListCoreNetworkPrefixListAssociationsRequest(
             coreNetworkId: coreNetworkId, 
@@ -2732,7 +2732,7 @@ public struct NetworkManager: AWSService {
     /// Lists routing information for a core network, including routes and their attributes.
     @Sendable
     @inlinable
-    public func listCoreNetworkRoutingInformation(_ input: ListCoreNetworkRoutingInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoreNetworkRoutingInformationResponse {
+    public func listCoreNetworkRoutingInformation(_ input: ListCoreNetworkRoutingInformationRequest, logger: Logger = .current) async throws -> ListCoreNetworkRoutingInformationResponse {
         try await self.client.execute(
             operation: "ListCoreNetworkRoutingInformation", 
             path: "/core-networks/{CoreNetworkId}/core-network-routing-information", 
@@ -2768,7 +2768,7 @@ public struct NetworkManager: AWSService {
         nextHopFilters: [String: [String]]? = nil,
         nextToken: String? = nil,
         segmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCoreNetworkRoutingInformationResponse {
         let input = ListCoreNetworkRoutingInformationRequest(
             communityMatches: communityMatches, 
@@ -2788,7 +2788,7 @@ public struct NetworkManager: AWSService {
     /// Returns a list of owned and shared core networks.
     @Sendable
     @inlinable
-    public func listCoreNetworks(_ input: ListCoreNetworksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoreNetworksResponse {
+    public func listCoreNetworks(_ input: ListCoreNetworksRequest, logger: Logger = .current) async throws -> ListCoreNetworksResponse {
         try await self.client.execute(
             operation: "ListCoreNetworks", 
             path: "/core-networks", 
@@ -2808,7 +2808,7 @@ public struct NetworkManager: AWSService {
     public func listCoreNetworks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCoreNetworksResponse {
         let input = ListCoreNetworksRequest(
             maxResults: maxResults, 
@@ -2820,7 +2820,7 @@ public struct NetworkManager: AWSService {
     /// Gets the status of the Service Linked Role (SLR) deployment for the accounts in a given Amazon Web Services Organization.
     @Sendable
     @inlinable
-    public func listOrganizationServiceAccessStatus(_ input: ListOrganizationServiceAccessStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationServiceAccessStatusResponse {
+    public func listOrganizationServiceAccessStatus(_ input: ListOrganizationServiceAccessStatusRequest, logger: Logger = .current) async throws -> ListOrganizationServiceAccessStatusResponse {
         try await self.client.execute(
             operation: "ListOrganizationServiceAccessStatus", 
             path: "/organizations/service-access", 
@@ -2840,7 +2840,7 @@ public struct NetworkManager: AWSService {
     public func listOrganizationServiceAccessStatus(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationServiceAccessStatusResponse {
         let input = ListOrganizationServiceAccessStatusRequest(
             maxResults: maxResults, 
@@ -2852,7 +2852,7 @@ public struct NetworkManager: AWSService {
     /// Lists the peerings for a core network.
     @Sendable
     @inlinable
-    public func listPeerings(_ input: ListPeeringsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPeeringsResponse {
+    public func listPeerings(_ input: ListPeeringsRequest, logger: Logger = .current) async throws -> ListPeeringsResponse {
         try await self.client.execute(
             operation: "ListPeerings", 
             path: "/peerings", 
@@ -2880,7 +2880,7 @@ public struct NetworkManager: AWSService {
         nextToken: String? = nil,
         peeringType: PeeringType? = nil,
         state: PeeringState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPeeringsResponse {
         let input = ListPeeringsRequest(
             coreNetworkId: coreNetworkId, 
@@ -2896,7 +2896,7 @@ public struct NetworkManager: AWSService {
     /// Lists the tags for a specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -2914,7 +2914,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2925,7 +2925,7 @@ public struct NetworkManager: AWSService {
     /// Applies a routing policy label to an attachment for traffic routing decisions.
     @Sendable
     @inlinable
-    public func putAttachmentRoutingPolicyLabel(_ input: PutAttachmentRoutingPolicyLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAttachmentRoutingPolicyLabelResponse {
+    public func putAttachmentRoutingPolicyLabel(_ input: PutAttachmentRoutingPolicyLabelRequest, logger: Logger = .current) async throws -> PutAttachmentRoutingPolicyLabelResponse {
         try await self.client.execute(
             operation: "PutAttachmentRoutingPolicyLabel", 
             path: "/routing-policy-label", 
@@ -2949,7 +2949,7 @@ public struct NetworkManager: AWSService {
         clientToken: String? = PutAttachmentRoutingPolicyLabelRequest.idempotencyToken(),
         coreNetworkId: String,
         routingPolicyLabel: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAttachmentRoutingPolicyLabelResponse {
         let input = PutAttachmentRoutingPolicyLabelRequest(
             attachmentId: attachmentId, 
@@ -2963,7 +2963,7 @@ public struct NetworkManager: AWSService {
     /// Creates a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and the submitted policy.
     @Sendable
     @inlinable
-    public func putCoreNetworkPolicy(_ input: PutCoreNetworkPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutCoreNetworkPolicyResponse {
+    public func putCoreNetworkPolicy(_ input: PutCoreNetworkPolicyRequest, logger: Logger = .current) async throws -> PutCoreNetworkPolicyResponse {
         try await self.client.execute(
             operation: "PutCoreNetworkPolicy", 
             path: "/core-networks/{CoreNetworkId}/core-network-policy", 
@@ -2989,7 +2989,7 @@ public struct NetworkManager: AWSService {
         description: String? = nil,
         latestVersionId: Int? = nil,
         policyDocument: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutCoreNetworkPolicyResponse {
         let input = PutCoreNetworkPolicyRequest(
             clientToken: clientToken, 
@@ -3004,7 +3004,7 @@ public struct NetworkManager: AWSService {
     /// Creates or updates a resource policy.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/resource-policy/{ResourceArn}", 
@@ -3024,7 +3024,7 @@ public struct NetworkManager: AWSService {
     public func putResourcePolicy(
         policyDocument: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policyDocument: policyDocument, 
@@ -3036,7 +3036,7 @@ public struct NetworkManager: AWSService {
     /// Registers a transit gateway in your global network. Not all Regions support transit gateways for global networks. For a list of the supported Regions, see Region Availability in the Amazon Web Services Transit Gateways for Global Networks User Guide. The transit gateway can be in any of the supported Amazon Web Services Regions, but it must be owned by the same Amazon Web Services account that owns the global network. You cannot register a transit gateway in more than one global network.
     @Sendable
     @inlinable
-    public func registerTransitGateway(_ input: RegisterTransitGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterTransitGatewayResponse {
+    public func registerTransitGateway(_ input: RegisterTransitGatewayRequest, logger: Logger = .current) async throws -> RegisterTransitGatewayResponse {
         try await self.client.execute(
             operation: "RegisterTransitGateway", 
             path: "/global-networks/{GlobalNetworkId}/transit-gateway-registrations", 
@@ -3056,7 +3056,7 @@ public struct NetworkManager: AWSService {
     public func registerTransitGateway(
         globalNetworkId: String,
         transitGatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterTransitGatewayResponse {
         let input = RegisterTransitGatewayRequest(
             globalNetworkId: globalNetworkId, 
@@ -3068,7 +3068,7 @@ public struct NetworkManager: AWSService {
     /// Rejects a core network attachment request.
     @Sendable
     @inlinable
-    public func rejectAttachment(_ input: RejectAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectAttachmentResponse {
+    public func rejectAttachment(_ input: RejectAttachmentRequest, logger: Logger = .current) async throws -> RejectAttachmentResponse {
         try await self.client.execute(
             operation: "RejectAttachment", 
             path: "/attachments/{AttachmentId}/reject", 
@@ -3086,7 +3086,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func rejectAttachment(
         attachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectAttachmentResponse {
         let input = RejectAttachmentRequest(
             attachmentId: attachmentId
@@ -3097,7 +3097,7 @@ public struct NetworkManager: AWSService {
     /// Removes a routing policy label from an attachment.
     @Sendable
     @inlinable
-    public func removeAttachmentRoutingPolicyLabel(_ input: RemoveAttachmentRoutingPolicyLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveAttachmentRoutingPolicyLabelResponse {
+    public func removeAttachmentRoutingPolicyLabel(_ input: RemoveAttachmentRoutingPolicyLabelRequest, logger: Logger = .current) async throws -> RemoveAttachmentRoutingPolicyLabelResponse {
         try await self.client.execute(
             operation: "RemoveAttachmentRoutingPolicyLabel", 
             path: "/routing-policy-label/core-network/{CoreNetworkId}/attachment/{AttachmentId}", 
@@ -3117,7 +3117,7 @@ public struct NetworkManager: AWSService {
     public func removeAttachmentRoutingPolicyLabel(
         attachmentId: String,
         coreNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveAttachmentRoutingPolicyLabelResponse {
         let input = RemoveAttachmentRoutingPolicyLabelRequest(
             attachmentId: attachmentId, 
@@ -3129,7 +3129,7 @@ public struct NetworkManager: AWSService {
     /// Restores a previous policy version as a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and restored policy.
     @Sendable
     @inlinable
-    public func restoreCoreNetworkPolicyVersion(_ input: RestoreCoreNetworkPolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreCoreNetworkPolicyVersionResponse {
+    public func restoreCoreNetworkPolicyVersion(_ input: RestoreCoreNetworkPolicyVersionRequest, logger: Logger = .current) async throws -> RestoreCoreNetworkPolicyVersionResponse {
         try await self.client.execute(
             operation: "RestoreCoreNetworkPolicyVersion", 
             path: "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/restore", 
@@ -3149,7 +3149,7 @@ public struct NetworkManager: AWSService {
     public func restoreCoreNetworkPolicyVersion(
         coreNetworkId: String,
         policyVersionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreCoreNetworkPolicyVersionResponse {
         let input = RestoreCoreNetworkPolicyVersionRequest(
             coreNetworkId: coreNetworkId, 
@@ -3161,7 +3161,7 @@ public struct NetworkManager: AWSService {
     /// Enables the Network Manager service for an Amazon Web Services Organization. This can only be called by a management account within the organization.
     @Sendable
     @inlinable
-    public func startOrganizationServiceAccessUpdate(_ input: StartOrganizationServiceAccessUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartOrganizationServiceAccessUpdateResponse {
+    public func startOrganizationServiceAccessUpdate(_ input: StartOrganizationServiceAccessUpdateRequest, logger: Logger = .current) async throws -> StartOrganizationServiceAccessUpdateResponse {
         try await self.client.execute(
             operation: "StartOrganizationServiceAccessUpdate", 
             path: "/organizations/service-access", 
@@ -3179,7 +3179,7 @@ public struct NetworkManager: AWSService {
     @inlinable
     public func startOrganizationServiceAccessUpdate(
         action: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartOrganizationServiceAccessUpdateResponse {
         let input = StartOrganizationServiceAccessUpdateRequest(
             action: action
@@ -3190,7 +3190,7 @@ public struct NetworkManager: AWSService {
     /// Starts analyzing the routing path between the specified source and destination. For more information,  see Route Analyzer.
     @Sendable
     @inlinable
-    public func startRouteAnalysis(_ input: StartRouteAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRouteAnalysisResponse {
+    public func startRouteAnalysis(_ input: StartRouteAnalysisRequest, logger: Logger = .current) async throws -> StartRouteAnalysisResponse {
         try await self.client.execute(
             operation: "StartRouteAnalysis", 
             path: "/global-networks/{GlobalNetworkId}/route-analyses", 
@@ -3216,7 +3216,7 @@ public struct NetworkManager: AWSService {
         includeReturnPath: Bool? = nil,
         source: RouteAnalysisEndpointOptionsSpecification,
         useMiddleboxes: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRouteAnalysisResponse {
         let input = StartRouteAnalysisRequest(
             destination: destination, 
@@ -3231,7 +3231,7 @@ public struct NetworkManager: AWSService {
     /// Tags a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -3251,7 +3251,7 @@ public struct NetworkManager: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3263,7 +3263,7 @@ public struct NetworkManager: AWSService {
     /// Removes tags from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -3283,7 +3283,7 @@ public struct NetworkManager: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3295,7 +3295,7 @@ public struct NetworkManager: AWSService {
     /// Updates the information for an existing connection. To remove information for any of the parameters, specify an empty string.
     @Sendable
     @inlinable
-    public func updateConnection(_ input: UpdateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionResponse {
+    public func updateConnection(_ input: UpdateConnectionRequest, logger: Logger = .current) async throws -> UpdateConnectionResponse {
         try await self.client.execute(
             operation: "UpdateConnection", 
             path: "/global-networks/{GlobalNetworkId}/connections/{ConnectionId}", 
@@ -3321,7 +3321,7 @@ public struct NetworkManager: AWSService {
         description: String? = nil,
         globalNetworkId: String,
         linkId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionResponse {
         let input = UpdateConnectionRequest(
             connectedLinkId: connectedLinkId, 
@@ -3336,7 +3336,7 @@ public struct NetworkManager: AWSService {
     /// Updates the description of a core network.
     @Sendable
     @inlinable
-    public func updateCoreNetwork(_ input: UpdateCoreNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCoreNetworkResponse {
+    public func updateCoreNetwork(_ input: UpdateCoreNetworkRequest, logger: Logger = .current) async throws -> UpdateCoreNetworkResponse {
         try await self.client.execute(
             operation: "UpdateCoreNetwork", 
             path: "/core-networks/{CoreNetworkId}", 
@@ -3356,7 +3356,7 @@ public struct NetworkManager: AWSService {
     public func updateCoreNetwork(
         coreNetworkId: String,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCoreNetworkResponse {
         let input = UpdateCoreNetworkRequest(
             coreNetworkId: coreNetworkId, 
@@ -3368,7 +3368,7 @@ public struct NetworkManager: AWSService {
     /// Updates the details for an existing device. To remove information for any of the parameters, specify an empty string.
     @Sendable
     @inlinable
-    public func updateDevice(_ input: UpdateDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeviceResponse {
+    public func updateDevice(_ input: UpdateDeviceRequest, logger: Logger = .current) async throws -> UpdateDeviceResponse {
         try await self.client.execute(
             operation: "UpdateDevice", 
             path: "/global-networks/{GlobalNetworkId}/devices/{DeviceId}", 
@@ -3404,7 +3404,7 @@ public struct NetworkManager: AWSService {
         siteId: String? = nil,
         type: String? = nil,
         vendor: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeviceResponse {
         let input = UpdateDeviceRequest(
             awsLocation: awsLocation, 
@@ -3424,7 +3424,7 @@ public struct NetworkManager: AWSService {
     /// Updates the edge locations associated with an Amazon Web Services Direct Connect gateway attachment.
     @Sendable
     @inlinable
-    public func updateDirectConnectGatewayAttachment(_ input: UpdateDirectConnectGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDirectConnectGatewayAttachmentResponse {
+    public func updateDirectConnectGatewayAttachment(_ input: UpdateDirectConnectGatewayAttachmentRequest, logger: Logger = .current) async throws -> UpdateDirectConnectGatewayAttachmentResponse {
         try await self.client.execute(
             operation: "UpdateDirectConnectGatewayAttachment", 
             path: "/direct-connect-gateway-attachments/{AttachmentId}", 
@@ -3444,7 +3444,7 @@ public struct NetworkManager: AWSService {
     public func updateDirectConnectGatewayAttachment(
         attachmentId: String,
         edgeLocations: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDirectConnectGatewayAttachmentResponse {
         let input = UpdateDirectConnectGatewayAttachmentRequest(
             attachmentId: attachmentId, 
@@ -3456,7 +3456,7 @@ public struct NetworkManager: AWSService {
     /// Updates an existing global network. To remove information for any of the parameters, specify an empty string.
     @Sendable
     @inlinable
-    public func updateGlobalNetwork(_ input: UpdateGlobalNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGlobalNetworkResponse {
+    public func updateGlobalNetwork(_ input: UpdateGlobalNetworkRequest, logger: Logger = .current) async throws -> UpdateGlobalNetworkResponse {
         try await self.client.execute(
             operation: "UpdateGlobalNetwork", 
             path: "/global-networks/{GlobalNetworkId}", 
@@ -3476,7 +3476,7 @@ public struct NetworkManager: AWSService {
     public func updateGlobalNetwork(
         description: String? = nil,
         globalNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGlobalNetworkResponse {
         let input = UpdateGlobalNetworkRequest(
             description: description, 
@@ -3488,7 +3488,7 @@ public struct NetworkManager: AWSService {
     /// Updates the details for an existing link. To remove information for any of the parameters, specify an empty string.
     @Sendable
     @inlinable
-    public func updateLink(_ input: UpdateLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLinkResponse {
+    public func updateLink(_ input: UpdateLinkRequest, logger: Logger = .current) async throws -> UpdateLinkResponse {
         try await self.client.execute(
             operation: "UpdateLink", 
             path: "/global-networks/{GlobalNetworkId}/links/{LinkId}", 
@@ -3516,7 +3516,7 @@ public struct NetworkManager: AWSService {
         linkId: String,
         provider: String? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLinkResponse {
         let input = UpdateLinkRequest(
             bandwidth: bandwidth, 
@@ -3532,7 +3532,7 @@ public struct NetworkManager: AWSService {
     /// Updates the resource metadata for the specified global network.
     @Sendable
     @inlinable
-    public func updateNetworkResourceMetadata(_ input: UpdateNetworkResourceMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkResourceMetadataResponse {
+    public func updateNetworkResourceMetadata(_ input: UpdateNetworkResourceMetadataRequest, logger: Logger = .current) async throws -> UpdateNetworkResourceMetadataResponse {
         try await self.client.execute(
             operation: "UpdateNetworkResourceMetadata", 
             path: "/global-networks/{GlobalNetworkId}/network-resources/{ResourceArn}/metadata", 
@@ -3554,7 +3554,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         metadata: [String: String],
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNetworkResourceMetadataResponse {
         let input = UpdateNetworkResourceMetadataRequest(
             globalNetworkId: globalNetworkId, 
@@ -3567,7 +3567,7 @@ public struct NetworkManager: AWSService {
     /// Updates the information for an existing site. To remove information for any of the parameters, specify an empty string.
     @Sendable
     @inlinable
-    public func updateSite(_ input: UpdateSiteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSiteResponse {
+    public func updateSite(_ input: UpdateSiteRequest, logger: Logger = .current) async throws -> UpdateSiteResponse {
         try await self.client.execute(
             operation: "UpdateSite", 
             path: "/global-networks/{GlobalNetworkId}/sites/{SiteId}", 
@@ -3591,7 +3591,7 @@ public struct NetworkManager: AWSService {
         globalNetworkId: String,
         location: Location? = nil,
         siteId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSiteResponse {
         let input = UpdateSiteRequest(
             description: description, 
@@ -3605,7 +3605,7 @@ public struct NetworkManager: AWSService {
     /// Updates a VPC attachment.
     @Sendable
     @inlinable
-    public func updateVpcAttachment(_ input: UpdateVpcAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVpcAttachmentResponse {
+    public func updateVpcAttachment(_ input: UpdateVpcAttachmentRequest, logger: Logger = .current) async throws -> UpdateVpcAttachmentResponse {
         try await self.client.execute(
             operation: "UpdateVpcAttachment", 
             path: "/vpc-attachments/{AttachmentId}", 
@@ -3629,7 +3629,7 @@ public struct NetworkManager: AWSService {
         attachmentId: String,
         options: VpcOptions? = nil,
         removeSubnetArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVpcAttachmentResponse {
         let input = UpdateVpcAttachmentRequest(
             addSubnetArns: addSubnetArns, 
@@ -3662,7 +3662,7 @@ extension NetworkManager {
     @inlinable
     public func describeGlobalNetworksPaginator(
         _ input: DescribeGlobalNetworksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeGlobalNetworksRequest, DescribeGlobalNetworksResponse> {
         return .init(
             input: input,
@@ -3682,7 +3682,7 @@ extension NetworkManager {
     public func describeGlobalNetworksPaginator(
         globalNetworkIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeGlobalNetworksRequest, DescribeGlobalNetworksResponse> {
         let input = DescribeGlobalNetworksRequest(
             globalNetworkIds: globalNetworkIds, 
@@ -3699,7 +3699,7 @@ extension NetworkManager {
     @inlinable
     public func getConnectPeerAssociationsPaginator(
         _ input: GetConnectPeerAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetConnectPeerAssociationsRequest, GetConnectPeerAssociationsResponse> {
         return .init(
             input: input,
@@ -3721,7 +3721,7 @@ extension NetworkManager {
         connectPeerIds: [String]? = nil,
         globalNetworkId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetConnectPeerAssociationsRequest, GetConnectPeerAssociationsResponse> {
         let input = GetConnectPeerAssociationsRequest(
             connectPeerIds: connectPeerIds, 
@@ -3739,7 +3739,7 @@ extension NetworkManager {
     @inlinable
     public func getConnectionsPaginator(
         _ input: GetConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetConnectionsRequest, GetConnectionsResponse> {
         return .init(
             input: input,
@@ -3763,7 +3763,7 @@ extension NetworkManager {
         deviceId: String? = nil,
         globalNetworkId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetConnectionsRequest, GetConnectionsResponse> {
         let input = GetConnectionsRequest(
             connectionIds: connectionIds, 
@@ -3782,7 +3782,7 @@ extension NetworkManager {
     @inlinable
     public func getCoreNetworkChangeEventsPaginator(
         _ input: GetCoreNetworkChangeEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCoreNetworkChangeEventsRequest, GetCoreNetworkChangeEventsResponse> {
         return .init(
             input: input,
@@ -3804,7 +3804,7 @@ extension NetworkManager {
         coreNetworkId: String,
         maxResults: Int? = nil,
         policyVersionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCoreNetworkChangeEventsRequest, GetCoreNetworkChangeEventsResponse> {
         let input = GetCoreNetworkChangeEventsRequest(
             coreNetworkId: coreNetworkId, 
@@ -3822,7 +3822,7 @@ extension NetworkManager {
     @inlinable
     public func getCoreNetworkChangeSetPaginator(
         _ input: GetCoreNetworkChangeSetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCoreNetworkChangeSetRequest, GetCoreNetworkChangeSetResponse> {
         return .init(
             input: input,
@@ -3844,7 +3844,7 @@ extension NetworkManager {
         coreNetworkId: String,
         maxResults: Int? = nil,
         policyVersionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCoreNetworkChangeSetRequest, GetCoreNetworkChangeSetResponse> {
         let input = GetCoreNetworkChangeSetRequest(
             coreNetworkId: coreNetworkId, 
@@ -3862,7 +3862,7 @@ extension NetworkManager {
     @inlinable
     public func getCustomerGatewayAssociationsPaginator(
         _ input: GetCustomerGatewayAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCustomerGatewayAssociationsRequest, GetCustomerGatewayAssociationsResponse> {
         return .init(
             input: input,
@@ -3884,7 +3884,7 @@ extension NetworkManager {
         customerGatewayArns: [String]? = nil,
         globalNetworkId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCustomerGatewayAssociationsRequest, GetCustomerGatewayAssociationsResponse> {
         let input = GetCustomerGatewayAssociationsRequest(
             customerGatewayArns: customerGatewayArns, 
@@ -3902,7 +3902,7 @@ extension NetworkManager {
     @inlinable
     public func getDevicesPaginator(
         _ input: GetDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDevicesRequest, GetDevicesResponse> {
         return .init(
             input: input,
@@ -3926,7 +3926,7 @@ extension NetworkManager {
         globalNetworkId: String,
         maxResults: Int? = nil,
         siteId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDevicesRequest, GetDevicesResponse> {
         let input = GetDevicesRequest(
             deviceIds: deviceIds, 
@@ -3945,7 +3945,7 @@ extension NetworkManager {
     @inlinable
     public func getLinkAssociationsPaginator(
         _ input: GetLinkAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetLinkAssociationsRequest, GetLinkAssociationsResponse> {
         return .init(
             input: input,
@@ -3969,7 +3969,7 @@ extension NetworkManager {
         globalNetworkId: String,
         linkId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetLinkAssociationsRequest, GetLinkAssociationsResponse> {
         let input = GetLinkAssociationsRequest(
             deviceId: deviceId, 
@@ -3988,7 +3988,7 @@ extension NetworkManager {
     @inlinable
     public func getLinksPaginator(
         _ input: GetLinksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetLinksRequest, GetLinksResponse> {
         return .init(
             input: input,
@@ -4016,7 +4016,7 @@ extension NetworkManager {
         provider: String? = nil,
         siteId: String? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetLinksRequest, GetLinksResponse> {
         let input = GetLinksRequest(
             globalNetworkId: globalNetworkId, 
@@ -4037,7 +4037,7 @@ extension NetworkManager {
     @inlinable
     public func getNetworkResourceCountsPaginator(
         _ input: GetNetworkResourceCountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetNetworkResourceCountsRequest, GetNetworkResourceCountsResponse> {
         return .init(
             input: input,
@@ -4059,7 +4059,7 @@ extension NetworkManager {
         globalNetworkId: String,
         maxResults: Int? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetNetworkResourceCountsRequest, GetNetworkResourceCountsResponse> {
         let input = GetNetworkResourceCountsRequest(
             globalNetworkId: globalNetworkId, 
@@ -4077,7 +4077,7 @@ extension NetworkManager {
     @inlinable
     public func getNetworkResourceRelationshipsPaginator(
         _ input: GetNetworkResourceRelationshipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetNetworkResourceRelationshipsRequest, GetNetworkResourceRelationshipsResponse> {
         return .init(
             input: input,
@@ -4109,7 +4109,7 @@ extension NetworkManager {
         registeredGatewayArn: String? = nil,
         resourceArn: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetNetworkResourceRelationshipsRequest, GetNetworkResourceRelationshipsResponse> {
         let input = GetNetworkResourceRelationshipsRequest(
             accountId: accountId, 
@@ -4132,7 +4132,7 @@ extension NetworkManager {
     @inlinable
     public func getNetworkResourcesPaginator(
         _ input: GetNetworkResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetNetworkResourcesRequest, GetNetworkResourcesResponse> {
         return .init(
             input: input,
@@ -4164,7 +4164,7 @@ extension NetworkManager {
         registeredGatewayArn: String? = nil,
         resourceArn: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetNetworkResourcesRequest, GetNetworkResourcesResponse> {
         let input = GetNetworkResourcesRequest(
             accountId: accountId, 
@@ -4187,7 +4187,7 @@ extension NetworkManager {
     @inlinable
     public func getNetworkTelemetryPaginator(
         _ input: GetNetworkTelemetryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetNetworkTelemetryRequest, GetNetworkTelemetryResponse> {
         return .init(
             input: input,
@@ -4219,7 +4219,7 @@ extension NetworkManager {
         registeredGatewayArn: String? = nil,
         resourceArn: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetNetworkTelemetryRequest, GetNetworkTelemetryResponse> {
         let input = GetNetworkTelemetryRequest(
             accountId: accountId, 
@@ -4242,7 +4242,7 @@ extension NetworkManager {
     @inlinable
     public func getSitesPaginator(
         _ input: GetSitesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSitesRequest, GetSitesResponse> {
         return .init(
             input: input,
@@ -4264,7 +4264,7 @@ extension NetworkManager {
         globalNetworkId: String,
         maxResults: Int? = nil,
         siteIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSitesRequest, GetSitesResponse> {
         let input = GetSitesRequest(
             globalNetworkId: globalNetworkId, 
@@ -4282,7 +4282,7 @@ extension NetworkManager {
     @inlinable
     public func getTransitGatewayConnectPeerAssociationsPaginator(
         _ input: GetTransitGatewayConnectPeerAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTransitGatewayConnectPeerAssociationsRequest, GetTransitGatewayConnectPeerAssociationsResponse> {
         return .init(
             input: input,
@@ -4304,7 +4304,7 @@ extension NetworkManager {
         globalNetworkId: String,
         maxResults: Int? = nil,
         transitGatewayConnectPeerArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTransitGatewayConnectPeerAssociationsRequest, GetTransitGatewayConnectPeerAssociationsResponse> {
         let input = GetTransitGatewayConnectPeerAssociationsRequest(
             globalNetworkId: globalNetworkId, 
@@ -4322,7 +4322,7 @@ extension NetworkManager {
     @inlinable
     public func getTransitGatewayRegistrationsPaginator(
         _ input: GetTransitGatewayRegistrationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTransitGatewayRegistrationsRequest, GetTransitGatewayRegistrationsResponse> {
         return .init(
             input: input,
@@ -4344,7 +4344,7 @@ extension NetworkManager {
         globalNetworkId: String,
         maxResults: Int? = nil,
         transitGatewayArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTransitGatewayRegistrationsRequest, GetTransitGatewayRegistrationsResponse> {
         let input = GetTransitGatewayRegistrationsRequest(
             globalNetworkId: globalNetworkId, 
@@ -4362,7 +4362,7 @@ extension NetworkManager {
     @inlinable
     public func listAttachmentRoutingPolicyAssociationsPaginator(
         _ input: ListAttachmentRoutingPolicyAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttachmentRoutingPolicyAssociationsRequest, ListAttachmentRoutingPolicyAssociationsResponse> {
         return .init(
             input: input,
@@ -4384,7 +4384,7 @@ extension NetworkManager {
         attachmentId: String? = nil,
         coreNetworkId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttachmentRoutingPolicyAssociationsRequest, ListAttachmentRoutingPolicyAssociationsResponse> {
         let input = ListAttachmentRoutingPolicyAssociationsRequest(
             attachmentId: attachmentId, 
@@ -4402,7 +4402,7 @@ extension NetworkManager {
     @inlinable
     public func listAttachmentsPaginator(
         _ input: ListAttachmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttachmentsRequest, ListAttachmentsResponse> {
         return .init(
             input: input,
@@ -4428,7 +4428,7 @@ extension NetworkManager {
         edgeLocation: String? = nil,
         maxResults: Int? = nil,
         state: AttachmentState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttachmentsRequest, ListAttachmentsResponse> {
         let input = ListAttachmentsRequest(
             attachmentType: attachmentType, 
@@ -4448,7 +4448,7 @@ extension NetworkManager {
     @inlinable
     public func listConnectPeersPaginator(
         _ input: ListConnectPeersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectPeersRequest, ListConnectPeersResponse> {
         return .init(
             input: input,
@@ -4470,7 +4470,7 @@ extension NetworkManager {
         connectAttachmentId: String? = nil,
         coreNetworkId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectPeersRequest, ListConnectPeersResponse> {
         let input = ListConnectPeersRequest(
             connectAttachmentId: connectAttachmentId, 
@@ -4488,7 +4488,7 @@ extension NetworkManager {
     @inlinable
     public func listCoreNetworkPolicyVersionsPaginator(
         _ input: ListCoreNetworkPolicyVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCoreNetworkPolicyVersionsRequest, ListCoreNetworkPolicyVersionsResponse> {
         return .init(
             input: input,
@@ -4508,7 +4508,7 @@ extension NetworkManager {
     public func listCoreNetworkPolicyVersionsPaginator(
         coreNetworkId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCoreNetworkPolicyVersionsRequest, ListCoreNetworkPolicyVersionsResponse> {
         let input = ListCoreNetworkPolicyVersionsRequest(
             coreNetworkId: coreNetworkId, 
@@ -4525,7 +4525,7 @@ extension NetworkManager {
     @inlinable
     public func listCoreNetworkPrefixListAssociationsPaginator(
         _ input: ListCoreNetworkPrefixListAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCoreNetworkPrefixListAssociationsRequest, ListCoreNetworkPrefixListAssociationsResponse> {
         return .init(
             input: input,
@@ -4547,7 +4547,7 @@ extension NetworkManager {
         coreNetworkId: String,
         maxResults: Int? = nil,
         prefixListArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCoreNetworkPrefixListAssociationsRequest, ListCoreNetworkPrefixListAssociationsResponse> {
         let input = ListCoreNetworkPrefixListAssociationsRequest(
             coreNetworkId: coreNetworkId, 
@@ -4565,7 +4565,7 @@ extension NetworkManager {
     @inlinable
     public func listCoreNetworkRoutingInformationPaginator(
         _ input: ListCoreNetworkRoutingInformationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCoreNetworkRoutingInformationRequest, ListCoreNetworkRoutingInformationResponse> {
         return .init(
             input: input,
@@ -4599,7 +4599,7 @@ extension NetworkManager {
         medMatches: [String]? = nil,
         nextHopFilters: [String: [String]]? = nil,
         segmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCoreNetworkRoutingInformationRequest, ListCoreNetworkRoutingInformationResponse> {
         let input = ListCoreNetworkRoutingInformationRequest(
             communityMatches: communityMatches, 
@@ -4623,7 +4623,7 @@ extension NetworkManager {
     @inlinable
     public func listCoreNetworksPaginator(
         _ input: ListCoreNetworksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCoreNetworksRequest, ListCoreNetworksResponse> {
         return .init(
             input: input,
@@ -4641,7 +4641,7 @@ extension NetworkManager {
     @inlinable
     public func listCoreNetworksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCoreNetworksRequest, ListCoreNetworksResponse> {
         let input = ListCoreNetworksRequest(
             maxResults: maxResults
@@ -4657,7 +4657,7 @@ extension NetworkManager {
     @inlinable
     public func listPeeringsPaginator(
         _ input: ListPeeringsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPeeringsRequest, ListPeeringsResponse> {
         return .init(
             input: input,
@@ -4683,7 +4683,7 @@ extension NetworkManager {
         maxResults: Int? = nil,
         peeringType: PeeringType? = nil,
         state: PeeringState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPeeringsRequest, ListPeeringsResponse> {
         let input = ListPeeringsRequest(
             coreNetworkId: coreNetworkId, 

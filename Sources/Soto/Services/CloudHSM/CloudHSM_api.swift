@@ -120,7 +120,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func addTagsToResource(_ input: AddTagsToResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsToResourceResponse {
+    public func addTagsToResource(_ input: AddTagsToResourceRequest, logger: Logger = .current) async throws -> AddTagsToResourceResponse {
         try await self.client.execute(
             operation: "AddTagsToResource", 
             path: "/", 
@@ -141,7 +141,7 @@ public struct CloudHSM: AWSService {
     public func addTagsToResource(
         resourceArn: String,
         tagList: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsToResourceResponse {
         let input = AddTagsToResourceRequest(
             resourceArn: resourceArn, 
@@ -154,7 +154,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func createHapg(_ input: CreateHapgRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHapgResponse {
+    public func createHapg(_ input: CreateHapgRequest, logger: Logger = .current) async throws -> CreateHapgResponse {
         try await self.client.execute(
             operation: "CreateHapg", 
             path: "/", 
@@ -173,7 +173,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func createHapg(
         label: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHapgResponse {
         let input = CreateHapgRequest(
             label: label
@@ -185,7 +185,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func createHsm(_ input: CreateHsmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHsmResponse {
+    public func createHsm(_ input: CreateHsmRequest, logger: Logger = .current) async throws -> CreateHsmResponse {
         try await self.client.execute(
             operation: "CreateHsm", 
             path: "/", 
@@ -218,7 +218,7 @@ public struct CloudHSM: AWSService {
         subnetId: String,
         subscriptionType: SubscriptionType,
         syslogIp: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHsmResponse {
         let input = CreateHsmRequest(
             clientToken: clientToken, 
@@ -237,7 +237,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func createLunaClient(_ input: CreateLunaClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLunaClientResponse {
+    public func createLunaClient(_ input: CreateLunaClientRequest, logger: Logger = .current) async throws -> CreateLunaClientResponse {
         try await self.client.execute(
             operation: "CreateLunaClient", 
             path: "/", 
@@ -258,7 +258,7 @@ public struct CloudHSM: AWSService {
     public func createLunaClient(
         certificate: String,
         label: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLunaClientResponse {
         let input = CreateLunaClientRequest(
             certificate: certificate, 
@@ -271,7 +271,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func deleteHapg(_ input: DeleteHapgRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHapgResponse {
+    public func deleteHapg(_ input: DeleteHapgRequest, logger: Logger = .current) async throws -> DeleteHapgResponse {
         try await self.client.execute(
             operation: "DeleteHapg", 
             path: "/", 
@@ -290,7 +290,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func deleteHapg(
         hapgArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHapgResponse {
         let input = DeleteHapgRequest(
             hapgArn: hapgArn
@@ -302,7 +302,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func deleteHsm(_ input: DeleteHsmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHsmResponse {
+    public func deleteHsm(_ input: DeleteHsmRequest, logger: Logger = .current) async throws -> DeleteHsmResponse {
         try await self.client.execute(
             operation: "DeleteHsm", 
             path: "/", 
@@ -321,7 +321,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func deleteHsm(
         hsmArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHsmResponse {
         let input = DeleteHsmRequest(
             hsmArn: hsmArn
@@ -333,7 +333,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func deleteLunaClient(_ input: DeleteLunaClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLunaClientResponse {
+    public func deleteLunaClient(_ input: DeleteLunaClientRequest, logger: Logger = .current) async throws -> DeleteLunaClientResponse {
         try await self.client.execute(
             operation: "DeleteLunaClient", 
             path: "/", 
@@ -352,7 +352,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func deleteLunaClient(
         clientArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLunaClientResponse {
         let input = DeleteLunaClientRequest(
             clientArn: clientArn
@@ -364,7 +364,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func describeHapg(_ input: DescribeHapgRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHapgResponse {
+    public func describeHapg(_ input: DescribeHapgRequest, logger: Logger = .current) async throws -> DescribeHapgResponse {
         try await self.client.execute(
             operation: "DescribeHapg", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func describeHapg(
         hapgArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHapgResponse {
         let input = DescribeHapgRequest(
             hapgArn: hapgArn
@@ -395,7 +395,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func describeHsm(_ input: DescribeHsmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHsmResponse {
+    public func describeHsm(_ input: DescribeHsmRequest, logger: Logger = .current) async throws -> DescribeHsmResponse {
         try await self.client.execute(
             operation: "DescribeHsm", 
             path: "/", 
@@ -416,7 +416,7 @@ public struct CloudHSM: AWSService {
     public func describeHsm(
         hsmArn: String? = nil,
         hsmSerialNumber: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHsmResponse {
         let input = DescribeHsmRequest(
             hsmArn: hsmArn, 
@@ -429,7 +429,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func describeLunaClient(_ input: DescribeLunaClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLunaClientResponse {
+    public func describeLunaClient(_ input: DescribeLunaClientRequest, logger: Logger = .current) async throws -> DescribeLunaClientResponse {
         try await self.client.execute(
             operation: "DescribeLunaClient", 
             path: "/", 
@@ -450,7 +450,7 @@ public struct CloudHSM: AWSService {
     public func describeLunaClient(
         certificateFingerprint: String? = nil,
         clientArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLunaClientResponse {
         let input = DescribeLunaClientRequest(
             certificateFingerprint: certificateFingerprint, 
@@ -463,7 +463,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func getConfig(_ input: GetConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigResponse {
+    public func getConfig(_ input: GetConfigRequest, logger: Logger = .current) async throws -> GetConfigResponse {
         try await self.client.execute(
             operation: "GetConfig", 
             path: "/", 
@@ -486,7 +486,7 @@ public struct CloudHSM: AWSService {
         clientArn: String,
         clientVersion: ClientVersion,
         hapgList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigResponse {
         let input = GetConfigRequest(
             clientArn: clientArn, 
@@ -500,7 +500,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func listAvailableZones(logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableZonesResponse {
+    public func listAvailableZones(logger: Logger = .current) async throws -> ListAvailableZonesResponse {
         try await self.client.execute(
             operation: "ListAvailableZones", 
             path: "/", 
@@ -514,7 +514,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func listHapgs(_ input: ListHapgsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHapgsResponse {
+    public func listHapgs(_ input: ListHapgsRequest, logger: Logger = .current) async throws -> ListHapgsResponse {
         try await self.client.execute(
             operation: "ListHapgs", 
             path: "/", 
@@ -533,7 +533,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func listHapgs(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHapgsResponse {
         let input = ListHapgsRequest(
             nextToken: nextToken
@@ -545,7 +545,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func listHsms(_ input: ListHsmsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHsmsResponse {
+    public func listHsms(_ input: ListHsmsRequest, logger: Logger = .current) async throws -> ListHsmsResponse {
         try await self.client.execute(
             operation: "ListHsms", 
             path: "/", 
@@ -564,7 +564,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func listHsms(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHsmsResponse {
         let input = ListHsmsRequest(
             nextToken: nextToken
@@ -576,7 +576,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func listLunaClients(_ input: ListLunaClientsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLunaClientsResponse {
+    public func listLunaClients(_ input: ListLunaClientsRequest, logger: Logger = .current) async throws -> ListLunaClientsResponse {
         try await self.client.execute(
             operation: "ListLunaClients", 
             path: "/", 
@@ -595,7 +595,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func listLunaClients(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLunaClientsResponse {
         let input = ListLunaClientsRequest(
             nextToken: nextToken
@@ -607,7 +607,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -626,7 +626,7 @@ public struct CloudHSM: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -638,7 +638,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func modifyHapg(_ input: ModifyHapgRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyHapgResponse {
+    public func modifyHapg(_ input: ModifyHapgRequest, logger: Logger = .current) async throws -> ModifyHapgResponse {
         try await self.client.execute(
             operation: "ModifyHapg", 
             path: "/", 
@@ -661,7 +661,7 @@ public struct CloudHSM: AWSService {
         hapgArn: String,
         label: String? = nil,
         partitionSerialList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyHapgResponse {
         let input = ModifyHapgRequest(
             hapgArn: hapgArn, 
@@ -675,7 +675,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func modifyHsm(_ input: ModifyHsmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyHsmResponse {
+    public func modifyHsm(_ input: ModifyHsmRequest, logger: Logger = .current) async throws -> ModifyHsmResponse {
         try await self.client.execute(
             operation: "ModifyHsm", 
             path: "/", 
@@ -704,7 +704,7 @@ public struct CloudHSM: AWSService {
         iamRoleArn: String? = nil,
         subnetId: String? = nil,
         syslogIp: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyHsmResponse {
         let input = ModifyHsmRequest(
             eniIp: eniIp, 
@@ -721,7 +721,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func modifyLunaClient(_ input: ModifyLunaClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyLunaClientResponse {
+    public func modifyLunaClient(_ input: ModifyLunaClientRequest, logger: Logger = .current) async throws -> ModifyLunaClientResponse {
         try await self.client.execute(
             operation: "ModifyLunaClient", 
             path: "/", 
@@ -742,7 +742,7 @@ public struct CloudHSM: AWSService {
     public func modifyLunaClient(
         certificate: String,
         clientArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyLunaClientResponse {
         let input = ModifyLunaClientRequest(
             certificate: certificate, 
@@ -755,7 +755,7 @@ public struct CloudHSM: AWSService {
     @available(*, deprecated, message: "This API is deprecated.")
     @Sendable
     @inlinable
-    public func removeTagsFromResource(_ input: RemoveTagsFromResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsFromResourceResponse {
+    public func removeTagsFromResource(_ input: RemoveTagsFromResourceRequest, logger: Logger = .current) async throws -> RemoveTagsFromResourceResponse {
         try await self.client.execute(
             operation: "RemoveTagsFromResource", 
             path: "/", 
@@ -776,7 +776,7 @@ public struct CloudHSM: AWSService {
     public func removeTagsFromResource(
         resourceArn: String,
         tagKeyList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsFromResourceResponse {
         let input = RemoveTagsFromResourceRequest(
             resourceArn: resourceArn, 

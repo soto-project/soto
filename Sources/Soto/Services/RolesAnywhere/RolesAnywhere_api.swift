@@ -129,7 +129,7 @@ public struct RolesAnywhere: AWSService {
     /// Creates a profile, a list of the roles that Roles Anywhere service is trusted to assume. You use profiles to intersect permissions with IAM managed policies.  Required permissions:  rolesanywhere:CreateProfile.
     @Sendable
     @inlinable
-    public func createProfile(_ input: CreateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProfileDetailResponse {
+    public func createProfile(_ input: CreateProfileRequest, logger: Logger = .current) async throws -> ProfileDetailResponse {
         try await self.client.execute(
             operation: "CreateProfile", 
             path: "/profiles", 
@@ -163,7 +163,7 @@ public struct RolesAnywhere: AWSService {
         roleArns: [String],
         sessionPolicy: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProfileDetailResponse {
         let input = CreateProfileRequest(
             acceptRoleSessionName: acceptRoleSessionName, 
@@ -182,7 +182,7 @@ public struct RolesAnywhere: AWSService {
     /// Creates a trust anchor to establish trust between IAM Roles Anywhere and your certificate authority (CA). You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials.  Required permissions:  rolesanywhere:CreateTrustAnchor.
     @Sendable
     @inlinable
-    public func createTrustAnchor(_ input: CreateTrustAnchorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TrustAnchorDetailResponse {
+    public func createTrustAnchor(_ input: CreateTrustAnchorRequest, logger: Logger = .current) async throws -> TrustAnchorDetailResponse {
         try await self.client.execute(
             operation: "CreateTrustAnchor", 
             path: "/trustanchors", 
@@ -208,7 +208,7 @@ public struct RolesAnywhere: AWSService {
         notificationSettings: [NotificationSetting]? = nil,
         source: Source,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TrustAnchorDetailResponse {
         let input = CreateTrustAnchorRequest(
             enabled: enabled, 
@@ -223,7 +223,7 @@ public struct RolesAnywhere: AWSService {
     /// Delete an entry from the attribute mapping rules enforced by a given profile.
     @Sendable
     @inlinable
-    public func deleteAttributeMapping(_ input: DeleteAttributeMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAttributeMappingResponse {
+    public func deleteAttributeMapping(_ input: DeleteAttributeMappingRequest, logger: Logger = .current) async throws -> DeleteAttributeMappingResponse {
         try await self.client.execute(
             operation: "DeleteAttributeMapping", 
             path: "/profiles/{profileId}/mappings", 
@@ -245,7 +245,7 @@ public struct RolesAnywhere: AWSService {
         certificateField: CertificateField,
         profileId: String,
         specifiers: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAttributeMappingResponse {
         let input = DeleteAttributeMappingRequest(
             certificateField: certificateField, 
@@ -258,7 +258,7 @@ public struct RolesAnywhere: AWSService {
     /// Deletes a certificate revocation list (CRL).  Required permissions:  rolesanywhere:DeleteCrl.
     @Sendable
     @inlinable
-    public func deleteCrl(_ input: ScalarCrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CrlDetailResponse {
+    public func deleteCrl(_ input: ScalarCrlRequest, logger: Logger = .current) async throws -> CrlDetailResponse {
         try await self.client.execute(
             operation: "DeleteCrl", 
             path: "/crl/{crlId}", 
@@ -276,7 +276,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func deleteCrl(
         crlId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CrlDetailResponse {
         let input = ScalarCrlRequest(
             crlId: crlId
@@ -287,7 +287,7 @@ public struct RolesAnywhere: AWSService {
     /// Deletes a profile.  Required permissions:  rolesanywhere:DeleteProfile.
     @Sendable
     @inlinable
-    public func deleteProfile(_ input: ScalarProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProfileDetailResponse {
+    public func deleteProfile(_ input: ScalarProfileRequest, logger: Logger = .current) async throws -> ProfileDetailResponse {
         try await self.client.execute(
             operation: "DeleteProfile", 
             path: "/profile/{profileId}", 
@@ -305,7 +305,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func deleteProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProfileDetailResponse {
         let input = ScalarProfileRequest(
             profileId: profileId
@@ -316,7 +316,7 @@ public struct RolesAnywhere: AWSService {
     /// Deletes a trust anchor.  Required permissions:  rolesanywhere:DeleteTrustAnchor.
     @Sendable
     @inlinable
-    public func deleteTrustAnchor(_ input: ScalarTrustAnchorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TrustAnchorDetailResponse {
+    public func deleteTrustAnchor(_ input: ScalarTrustAnchorRequest, logger: Logger = .current) async throws -> TrustAnchorDetailResponse {
         try await self.client.execute(
             operation: "DeleteTrustAnchor", 
             path: "/trustanchor/{trustAnchorId}", 
@@ -334,7 +334,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func deleteTrustAnchor(
         trustAnchorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TrustAnchorDetailResponse {
         let input = ScalarTrustAnchorRequest(
             trustAnchorId: trustAnchorId
@@ -345,7 +345,7 @@ public struct RolesAnywhere: AWSService {
     /// Disables a certificate revocation list (CRL).  Required permissions:  rolesanywhere:DisableCrl.
     @Sendable
     @inlinable
-    public func disableCrl(_ input: ScalarCrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CrlDetailResponse {
+    public func disableCrl(_ input: ScalarCrlRequest, logger: Logger = .current) async throws -> CrlDetailResponse {
         try await self.client.execute(
             operation: "DisableCrl", 
             path: "/crl/{crlId}/disable", 
@@ -363,7 +363,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func disableCrl(
         crlId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CrlDetailResponse {
         let input = ScalarCrlRequest(
             crlId: crlId
@@ -374,7 +374,7 @@ public struct RolesAnywhere: AWSService {
     /// Disables a profile. When disabled, temporary credential requests with this profile fail.  Required permissions:  rolesanywhere:DisableProfile.
     @Sendable
     @inlinable
-    public func disableProfile(_ input: ScalarProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProfileDetailResponse {
+    public func disableProfile(_ input: ScalarProfileRequest, logger: Logger = .current) async throws -> ProfileDetailResponse {
         try await self.client.execute(
             operation: "DisableProfile", 
             path: "/profile/{profileId}/disable", 
@@ -392,7 +392,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func disableProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProfileDetailResponse {
         let input = ScalarProfileRequest(
             profileId: profileId
@@ -403,7 +403,7 @@ public struct RolesAnywhere: AWSService {
     /// Disables a trust anchor. When disabled, temporary credential requests specifying this trust anchor are unauthorized.  Required permissions:  rolesanywhere:DisableTrustAnchor.
     @Sendable
     @inlinable
-    public func disableTrustAnchor(_ input: ScalarTrustAnchorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TrustAnchorDetailResponse {
+    public func disableTrustAnchor(_ input: ScalarTrustAnchorRequest, logger: Logger = .current) async throws -> TrustAnchorDetailResponse {
         try await self.client.execute(
             operation: "DisableTrustAnchor", 
             path: "/trustanchor/{trustAnchorId}/disable", 
@@ -421,7 +421,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func disableTrustAnchor(
         trustAnchorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TrustAnchorDetailResponse {
         let input = ScalarTrustAnchorRequest(
             trustAnchorId: trustAnchorId
@@ -432,7 +432,7 @@ public struct RolesAnywhere: AWSService {
     /// Enables a certificate revocation list (CRL). When enabled, certificates stored in the CRL are unauthorized to receive session credentials.  Required permissions:  rolesanywhere:EnableCrl.
     @Sendable
     @inlinable
-    public func enableCrl(_ input: ScalarCrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CrlDetailResponse {
+    public func enableCrl(_ input: ScalarCrlRequest, logger: Logger = .current) async throws -> CrlDetailResponse {
         try await self.client.execute(
             operation: "EnableCrl", 
             path: "/crl/{crlId}/enable", 
@@ -450,7 +450,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func enableCrl(
         crlId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CrlDetailResponse {
         let input = ScalarCrlRequest(
             crlId: crlId
@@ -461,7 +461,7 @@ public struct RolesAnywhere: AWSService {
     /// Enables temporary credential requests for a profile.   Required permissions:  rolesanywhere:EnableProfile.
     @Sendable
     @inlinable
-    public func enableProfile(_ input: ScalarProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProfileDetailResponse {
+    public func enableProfile(_ input: ScalarProfileRequest, logger: Logger = .current) async throws -> ProfileDetailResponse {
         try await self.client.execute(
             operation: "EnableProfile", 
             path: "/profile/{profileId}/enable", 
@@ -479,7 +479,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func enableProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProfileDetailResponse {
         let input = ScalarProfileRequest(
             profileId: profileId
@@ -490,7 +490,7 @@ public struct RolesAnywhere: AWSService {
     /// Enables a trust anchor. When enabled, certificates in the trust anchor chain are authorized for trust validation.   Required permissions:  rolesanywhere:EnableTrustAnchor.
     @Sendable
     @inlinable
-    public func enableTrustAnchor(_ input: ScalarTrustAnchorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TrustAnchorDetailResponse {
+    public func enableTrustAnchor(_ input: ScalarTrustAnchorRequest, logger: Logger = .current) async throws -> TrustAnchorDetailResponse {
         try await self.client.execute(
             operation: "EnableTrustAnchor", 
             path: "/trustanchor/{trustAnchorId}/enable", 
@@ -508,7 +508,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func enableTrustAnchor(
         trustAnchorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TrustAnchorDetailResponse {
         let input = ScalarTrustAnchorRequest(
             trustAnchorId: trustAnchorId
@@ -519,7 +519,7 @@ public struct RolesAnywhere: AWSService {
     /// Gets a certificate revocation list (CRL).  Required permissions:  rolesanywhere:GetCrl.
     @Sendable
     @inlinable
-    public func getCrl(_ input: ScalarCrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CrlDetailResponse {
+    public func getCrl(_ input: ScalarCrlRequest, logger: Logger = .current) async throws -> CrlDetailResponse {
         try await self.client.execute(
             operation: "GetCrl", 
             path: "/crl/{crlId}", 
@@ -537,7 +537,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func getCrl(
         crlId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CrlDetailResponse {
         let input = ScalarCrlRequest(
             crlId: crlId
@@ -548,7 +548,7 @@ public struct RolesAnywhere: AWSService {
     /// Gets a profile.  Required permissions:  rolesanywhere:GetProfile.
     @Sendable
     @inlinable
-    public func getProfile(_ input: ScalarProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProfileDetailResponse {
+    public func getProfile(_ input: ScalarProfileRequest, logger: Logger = .current) async throws -> ProfileDetailResponse {
         try await self.client.execute(
             operation: "GetProfile", 
             path: "/profile/{profileId}", 
@@ -566,7 +566,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func getProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProfileDetailResponse {
         let input = ScalarProfileRequest(
             profileId: profileId
@@ -577,7 +577,7 @@ public struct RolesAnywhere: AWSService {
     /// Gets a subject, which associates a certificate identity with authentication attempts. The subject stores auditing information such as the status of the last authentication attempt, the certificate data used in the attempt, and the last time the associated identity attempted authentication.   Required permissions:  rolesanywhere:GetSubject.
     @Sendable
     @inlinable
-    public func getSubject(_ input: ScalarSubjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubjectDetailResponse {
+    public func getSubject(_ input: ScalarSubjectRequest, logger: Logger = .current) async throws -> SubjectDetailResponse {
         try await self.client.execute(
             operation: "GetSubject", 
             path: "/subject/{subjectId}", 
@@ -595,7 +595,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func getSubject(
         subjectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubjectDetailResponse {
         let input = ScalarSubjectRequest(
             subjectId: subjectId
@@ -606,7 +606,7 @@ public struct RolesAnywhere: AWSService {
     /// Gets a trust anchor.  Required permissions:  rolesanywhere:GetTrustAnchor.
     @Sendable
     @inlinable
-    public func getTrustAnchor(_ input: ScalarTrustAnchorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TrustAnchorDetailResponse {
+    public func getTrustAnchor(_ input: ScalarTrustAnchorRequest, logger: Logger = .current) async throws -> TrustAnchorDetailResponse {
         try await self.client.execute(
             operation: "GetTrustAnchor", 
             path: "/trustanchor/{trustAnchorId}", 
@@ -624,7 +624,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func getTrustAnchor(
         trustAnchorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TrustAnchorDetailResponse {
         let input = ScalarTrustAnchorRequest(
             trustAnchorId: trustAnchorId
@@ -635,7 +635,7 @@ public struct RolesAnywhere: AWSService {
     /// Imports the certificate revocation list (CRL). A CRL is a list of certificates that have been revoked by the issuing certificate Authority (CA).In order to be properly imported, a CRL must be in PEM format. IAM Roles Anywhere validates against the CRL before issuing credentials.   Required permissions:  rolesanywhere:ImportCrl.
     @Sendable
     @inlinable
-    public func importCrl(_ input: ImportCrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CrlDetailResponse {
+    public func importCrl(_ input: ImportCrlRequest, logger: Logger = .current) async throws -> CrlDetailResponse {
         try await self.client.execute(
             operation: "ImportCrl", 
             path: "/crls", 
@@ -661,7 +661,7 @@ public struct RolesAnywhere: AWSService {
         name: String,
         tags: [Tag]? = nil,
         trustAnchorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CrlDetailResponse {
         let input = ImportCrlRequest(
             crlData: crlData, 
@@ -676,7 +676,7 @@ public struct RolesAnywhere: AWSService {
     /// Lists all certificate revocation lists (CRL) in the authenticated account and Amazon Web Services Region.  Required permissions:  rolesanywhere:ListCrls.
     @Sendable
     @inlinable
-    public func listCrls(_ input: ListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCrlsResponse {
+    public func listCrls(_ input: ListRequest, logger: Logger = .current) async throws -> ListCrlsResponse {
         try await self.client.execute(
             operation: "ListCrls", 
             path: "/crls", 
@@ -696,7 +696,7 @@ public struct RolesAnywhere: AWSService {
     public func listCrls(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCrlsResponse {
         let input = ListRequest(
             nextToken: nextToken, 
@@ -708,7 +708,7 @@ public struct RolesAnywhere: AWSService {
     /// Lists all profiles in the authenticated account and Amazon Web Services Region.  Required permissions:  rolesanywhere:ListProfiles.
     @Sendable
     @inlinable
-    public func listProfiles(_ input: ListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfilesResponse {
+    public func listProfiles(_ input: ListRequest, logger: Logger = .current) async throws -> ListProfilesResponse {
         try await self.client.execute(
             operation: "ListProfiles", 
             path: "/profiles", 
@@ -728,7 +728,7 @@ public struct RolesAnywhere: AWSService {
     public func listProfiles(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfilesResponse {
         let input = ListRequest(
             nextToken: nextToken, 
@@ -740,7 +740,7 @@ public struct RolesAnywhere: AWSService {
     /// Lists the subjects in the authenticated account and Amazon Web Services Region.  Required permissions:  rolesanywhere:ListSubjects.
     @Sendable
     @inlinable
-    public func listSubjects(_ input: ListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubjectsResponse {
+    public func listSubjects(_ input: ListRequest, logger: Logger = .current) async throws -> ListSubjectsResponse {
         try await self.client.execute(
             operation: "ListSubjects", 
             path: "/subjects", 
@@ -760,7 +760,7 @@ public struct RolesAnywhere: AWSService {
     public func listSubjects(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubjectsResponse {
         let input = ListRequest(
             nextToken: nextToken, 
@@ -772,7 +772,7 @@ public struct RolesAnywhere: AWSService {
     /// Lists the tags attached to the resource.  Required permissions:  rolesanywhere:ListTagsForResource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/ListTagsForResource", 
@@ -790,7 +790,7 @@ public struct RolesAnywhere: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -801,7 +801,7 @@ public struct RolesAnywhere: AWSService {
     /// Lists the trust anchors in the authenticated account and Amazon Web Services Region.  Required permissions:  rolesanywhere:ListTrustAnchors.
     @Sendable
     @inlinable
-    public func listTrustAnchors(_ input: ListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrustAnchorsResponse {
+    public func listTrustAnchors(_ input: ListRequest, logger: Logger = .current) async throws -> ListTrustAnchorsResponse {
         try await self.client.execute(
             operation: "ListTrustAnchors", 
             path: "/trustanchors", 
@@ -821,7 +821,7 @@ public struct RolesAnywhere: AWSService {
     public func listTrustAnchors(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrustAnchorsResponse {
         let input = ListRequest(
             nextToken: nextToken, 
@@ -833,7 +833,7 @@ public struct RolesAnywhere: AWSService {
     /// Put an entry in the attribute mapping rules that will be enforced by a given profile. A mapping specifies a certificate field and one or more specifiers that have contextual meanings.
     @Sendable
     @inlinable
-    public func putAttributeMapping(_ input: PutAttributeMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAttributeMappingResponse {
+    public func putAttributeMapping(_ input: PutAttributeMappingRequest, logger: Logger = .current) async throws -> PutAttributeMappingResponse {
         try await self.client.execute(
             operation: "PutAttributeMapping", 
             path: "/profiles/{profileId}/mappings", 
@@ -855,7 +855,7 @@ public struct RolesAnywhere: AWSService {
         certificateField: CertificateField,
         mappingRules: [MappingRule],
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAttributeMappingResponse {
         let input = PutAttributeMappingRequest(
             certificateField: certificateField, 
@@ -868,7 +868,7 @@ public struct RolesAnywhere: AWSService {
     /// Attaches a list of notification settings to a trust anchor. A notification setting includes information such as event name, threshold, status of the notification setting, and the channel to notify.  Required permissions:  rolesanywhere:PutNotificationSettings.
     @Sendable
     @inlinable
-    public func putNotificationSettings(_ input: PutNotificationSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutNotificationSettingsResponse {
+    public func putNotificationSettings(_ input: PutNotificationSettingsRequest, logger: Logger = .current) async throws -> PutNotificationSettingsResponse {
         try await self.client.execute(
             operation: "PutNotificationSettings", 
             path: "/put-notifications-settings", 
@@ -888,7 +888,7 @@ public struct RolesAnywhere: AWSService {
     public func putNotificationSettings(
         notificationSettings: [NotificationSetting],
         trustAnchorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutNotificationSettingsResponse {
         let input = PutNotificationSettingsRequest(
             notificationSettings: notificationSettings, 
@@ -900,7 +900,7 @@ public struct RolesAnywhere: AWSService {
     /// Resets the custom notification setting to IAM Roles Anywhere default setting.   Required permissions:  rolesanywhere:ResetNotificationSettings.
     @Sendable
     @inlinable
-    public func resetNotificationSettings(_ input: ResetNotificationSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetNotificationSettingsResponse {
+    public func resetNotificationSettings(_ input: ResetNotificationSettingsRequest, logger: Logger = .current) async throws -> ResetNotificationSettingsResponse {
         try await self.client.execute(
             operation: "ResetNotificationSettings", 
             path: "/reset-notifications-settings", 
@@ -920,7 +920,7 @@ public struct RolesAnywhere: AWSService {
     public func resetNotificationSettings(
         notificationSettingKeys: [NotificationSettingKey],
         trustAnchorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetNotificationSettingsResponse {
         let input = ResetNotificationSettingsRequest(
             notificationSettingKeys: notificationSettingKeys, 
@@ -932,7 +932,7 @@ public struct RolesAnywhere: AWSService {
     /// Attaches tags to a resource.  Required permissions:  rolesanywhere:TagResource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/TagResource", 
@@ -952,7 +952,7 @@ public struct RolesAnywhere: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -964,7 +964,7 @@ public struct RolesAnywhere: AWSService {
     /// Removes tags from the resource.  Required permissions:  rolesanywhere:UntagResource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/UntagResource", 
@@ -984,7 +984,7 @@ public struct RolesAnywhere: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -996,7 +996,7 @@ public struct RolesAnywhere: AWSService {
     /// Updates the certificate revocation list (CRL). A CRL is a list of certificates that have been revoked by the issuing certificate authority (CA). IAM Roles Anywhere validates against the CRL before issuing credentials.  Required permissions:  rolesanywhere:UpdateCrl.
     @Sendable
     @inlinable
-    public func updateCrl(_ input: UpdateCrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CrlDetailResponse {
+    public func updateCrl(_ input: UpdateCrlRequest, logger: Logger = .current) async throws -> CrlDetailResponse {
         try await self.client.execute(
             operation: "UpdateCrl", 
             path: "/crl/{crlId}", 
@@ -1018,7 +1018,7 @@ public struct RolesAnywhere: AWSService {
         crlData: AWSBase64Data? = nil,
         crlId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CrlDetailResponse {
         let input = UpdateCrlRequest(
             crlData: crlData, 
@@ -1031,7 +1031,7 @@ public struct RolesAnywhere: AWSService {
     /// Updates a profile, a list of the roles that IAM Roles Anywhere service is trusted to assume. You use profiles to intersect permissions with IAM managed policies.  Required permissions:  rolesanywhere:UpdateProfile.
     @Sendable
     @inlinable
-    public func updateProfile(_ input: UpdateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProfileDetailResponse {
+    public func updateProfile(_ input: UpdateProfileRequest, logger: Logger = .current) async throws -> ProfileDetailResponse {
         try await self.client.execute(
             operation: "UpdateProfile", 
             path: "/profile/{profileId}", 
@@ -1061,7 +1061,7 @@ public struct RolesAnywhere: AWSService {
         profileId: String,
         roleArns: [String]? = nil,
         sessionPolicy: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProfileDetailResponse {
         let input = UpdateProfileRequest(
             acceptRoleSessionName: acceptRoleSessionName, 
@@ -1078,7 +1078,7 @@ public struct RolesAnywhere: AWSService {
     /// Updates a trust anchor. You establish trust between IAM Roles Anywhere and your certificate authority (CA) by configuring a trust anchor. You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials.  Required permissions:  rolesanywhere:UpdateTrustAnchor.
     @Sendable
     @inlinable
-    public func updateTrustAnchor(_ input: UpdateTrustAnchorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TrustAnchorDetailResponse {
+    public func updateTrustAnchor(_ input: UpdateTrustAnchorRequest, logger: Logger = .current) async throws -> TrustAnchorDetailResponse {
         try await self.client.execute(
             operation: "UpdateTrustAnchor", 
             path: "/trustanchor/{trustAnchorId}", 
@@ -1100,7 +1100,7 @@ public struct RolesAnywhere: AWSService {
         name: String? = nil,
         source: Source? = nil,
         trustAnchorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TrustAnchorDetailResponse {
         let input = UpdateTrustAnchorRequest(
             name: name, 
@@ -1132,7 +1132,7 @@ extension RolesAnywhere {
     @inlinable
     public func listCrlsPaginator(
         _ input: ListRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRequest, ListCrlsResponse> {
         return .init(
             input: input,
@@ -1150,7 +1150,7 @@ extension RolesAnywhere {
     @inlinable
     public func listCrlsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRequest, ListCrlsResponse> {
         let input = ListRequest(
             pageSize: pageSize
@@ -1166,7 +1166,7 @@ extension RolesAnywhere {
     @inlinable
     public func listProfilesPaginator(
         _ input: ListRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRequest, ListProfilesResponse> {
         return .init(
             input: input,
@@ -1184,7 +1184,7 @@ extension RolesAnywhere {
     @inlinable
     public func listProfilesPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRequest, ListProfilesResponse> {
         let input = ListRequest(
             pageSize: pageSize
@@ -1200,7 +1200,7 @@ extension RolesAnywhere {
     @inlinable
     public func listSubjectsPaginator(
         _ input: ListRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRequest, ListSubjectsResponse> {
         return .init(
             input: input,
@@ -1218,7 +1218,7 @@ extension RolesAnywhere {
     @inlinable
     public func listSubjectsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRequest, ListSubjectsResponse> {
         let input = ListRequest(
             pageSize: pageSize
@@ -1234,7 +1234,7 @@ extension RolesAnywhere {
     @inlinable
     public func listTrustAnchorsPaginator(
         _ input: ListRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRequest, ListTrustAnchorsResponse> {
         return .init(
             input: input,
@@ -1252,7 +1252,7 @@ extension RolesAnywhere {
     @inlinable
     public func listTrustAnchorsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRequest, ListTrustAnchorsResponse> {
         let input = ListRequest(
             pageSize: pageSize

@@ -118,7 +118,7 @@ public struct AppFabric: AWSService {
     /// Gets user access details in a batch request. This action polls data from the tasks that are kicked off by the StartUserAccessTasks action.
     @Sendable
     @inlinable
-    public func batchGetUserAccessTasks(_ input: BatchGetUserAccessTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetUserAccessTasksResponse {
+    public func batchGetUserAccessTasks(_ input: BatchGetUserAccessTasksRequest, logger: Logger = .current) async throws -> BatchGetUserAccessTasksResponse {
         try await self.client.execute(
             operation: "BatchGetUserAccessTasks", 
             path: "/useraccess/batchget", 
@@ -138,7 +138,7 @@ public struct AppFabric: AWSService {
     public func batchGetUserAccessTasks(
         appBundleIdentifier: String,
         taskIdList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetUserAccessTasksResponse {
         let input = BatchGetUserAccessTasksRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -150,7 +150,7 @@ public struct AppFabric: AWSService {
     /// Establishes a connection between Amazon Web Services AppFabric and an application, which allows AppFabric to call the APIs of the application.
     @Sendable
     @inlinable
-    public func connectAppAuthorization(_ input: ConnectAppAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConnectAppAuthorizationResponse {
+    public func connectAppAuthorization(_ input: ConnectAppAuthorizationRequest, logger: Logger = .current) async throws -> ConnectAppAuthorizationResponse {
         try await self.client.execute(
             operation: "ConnectAppAuthorization", 
             path: "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}/connect", 
@@ -172,7 +172,7 @@ public struct AppFabric: AWSService {
         appAuthorizationIdentifier: String,
         appBundleIdentifier: String,
         authRequest: AuthRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConnectAppAuthorizationResponse {
         let input = ConnectAppAuthorizationRequest(
             appAuthorizationIdentifier: appAuthorizationIdentifier, 
@@ -185,7 +185,7 @@ public struct AppFabric: AWSService {
     /// Creates an app authorization within an app bundle, which allows AppFabric to connect to an application.
     @Sendable
     @inlinable
-    public func createAppAuthorization(_ input: CreateAppAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppAuthorizationResponse {
+    public func createAppAuthorization(_ input: CreateAppAuthorizationRequest, logger: Logger = .current) async throws -> CreateAppAuthorizationResponse {
         try await self.client.execute(
             operation: "CreateAppAuthorization", 
             path: "/appbundles/{appBundleIdentifier}/appauthorizations", 
@@ -215,7 +215,7 @@ public struct AppFabric: AWSService {
         credential: Credential,
         tags: [Tag]? = nil,
         tenant: Tenant,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppAuthorizationResponse {
         let input = CreateAppAuthorizationRequest(
             app: app, 
@@ -232,7 +232,7 @@ public struct AppFabric: AWSService {
     /// Creates an app bundle to collect data from an application using AppFabric.
     @Sendable
     @inlinable
-    public func createAppBundle(_ input: CreateAppBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppBundleResponse {
+    public func createAppBundle(_ input: CreateAppBundleRequest, logger: Logger = .current) async throws -> CreateAppBundleResponse {
         try await self.client.execute(
             operation: "CreateAppBundle", 
             path: "/appbundles", 
@@ -254,7 +254,7 @@ public struct AppFabric: AWSService {
         clientToken: String? = CreateAppBundleRequest.idempotencyToken(),
         customerManagedKeyIdentifier: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppBundleResponse {
         let input = CreateAppBundleRequest(
             clientToken: clientToken, 
@@ -267,7 +267,7 @@ public struct AppFabric: AWSService {
     /// Creates a data ingestion for an application.
     @Sendable
     @inlinable
-    public func createIngestion(_ input: CreateIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIngestionResponse {
+    public func createIngestion(_ input: CreateIngestionRequest, logger: Logger = .current) async throws -> CreateIngestionResponse {
         try await self.client.execute(
             operation: "CreateIngestion", 
             path: "/appbundles/{appBundleIdentifier}/ingestions", 
@@ -295,7 +295,7 @@ public struct AppFabric: AWSService {
         ingestionType: IngestionType,
         tags: [Tag]? = nil,
         tenantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIngestionResponse {
         let input = CreateIngestionRequest(
             app: app, 
@@ -311,7 +311,7 @@ public struct AppFabric: AWSService {
     /// Creates an ingestion destination, which specifies how an application's ingested data is processed by Amazon Web Services AppFabric and where it's delivered.
     @Sendable
     @inlinable
-    public func createIngestionDestination(_ input: CreateIngestionDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIngestionDestinationResponse {
+    public func createIngestionDestination(_ input: CreateIngestionDestinationRequest, logger: Logger = .current) async throws -> CreateIngestionDestinationResponse {
         try await self.client.execute(
             operation: "CreateIngestionDestination", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations", 
@@ -339,7 +339,7 @@ public struct AppFabric: AWSService {
         ingestionIdentifier: String,
         processingConfiguration: ProcessingConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIngestionDestinationResponse {
         let input = CreateIngestionDestinationRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -355,7 +355,7 @@ public struct AppFabric: AWSService {
     /// Deletes an app authorization. You must delete the associated ingestion before you can delete an app authorization.
     @Sendable
     @inlinable
-    public func deleteAppAuthorization(_ input: DeleteAppAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppAuthorizationResponse {
+    public func deleteAppAuthorization(_ input: DeleteAppAuthorizationRequest, logger: Logger = .current) async throws -> DeleteAppAuthorizationResponse {
         try await self.client.execute(
             operation: "DeleteAppAuthorization", 
             path: "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}", 
@@ -375,7 +375,7 @@ public struct AppFabric: AWSService {
     public func deleteAppAuthorization(
         appAuthorizationIdentifier: String,
         appBundleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppAuthorizationResponse {
         let input = DeleteAppAuthorizationRequest(
             appAuthorizationIdentifier: appAuthorizationIdentifier, 
@@ -387,7 +387,7 @@ public struct AppFabric: AWSService {
     /// Deletes an app bundle. You must delete all associated app authorizations before you can delete an app bundle.
     @Sendable
     @inlinable
-    public func deleteAppBundle(_ input: DeleteAppBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppBundleResponse {
+    public func deleteAppBundle(_ input: DeleteAppBundleRequest, logger: Logger = .current) async throws -> DeleteAppBundleResponse {
         try await self.client.execute(
             operation: "DeleteAppBundle", 
             path: "/appbundles/{appBundleIdentifier}", 
@@ -405,7 +405,7 @@ public struct AppFabric: AWSService {
     @inlinable
     public func deleteAppBundle(
         appBundleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppBundleResponse {
         let input = DeleteAppBundleRequest(
             appBundleIdentifier: appBundleIdentifier
@@ -416,7 +416,7 @@ public struct AppFabric: AWSService {
     /// Deletes an ingestion. You must stop (disable) the ingestion and you must delete all associated ingestion destinations before you can delete an app ingestion.
     @Sendable
     @inlinable
-    public func deleteIngestion(_ input: DeleteIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIngestionResponse {
+    public func deleteIngestion(_ input: DeleteIngestionRequest, logger: Logger = .current) async throws -> DeleteIngestionResponse {
         try await self.client.execute(
             operation: "DeleteIngestion", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}", 
@@ -436,7 +436,7 @@ public struct AppFabric: AWSService {
     public func deleteIngestion(
         appBundleIdentifier: String,
         ingestionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIngestionResponse {
         let input = DeleteIngestionRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -448,7 +448,7 @@ public struct AppFabric: AWSService {
     /// Deletes an ingestion destination. This deletes the association between an ingestion and it's destination. It doesn't delete previously ingested data or the storage destination, such as the Amazon S3 bucket where the data is delivered. If the ingestion destination is deleted while the associated ingestion is enabled, the ingestion will fail and is eventually disabled.
     @Sendable
     @inlinable
-    public func deleteIngestionDestination(_ input: DeleteIngestionDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIngestionDestinationResponse {
+    public func deleteIngestionDestination(_ input: DeleteIngestionDestinationRequest, logger: Logger = .current) async throws -> DeleteIngestionDestinationResponse {
         try await self.client.execute(
             operation: "DeleteIngestionDestination", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}", 
@@ -470,7 +470,7 @@ public struct AppFabric: AWSService {
         appBundleIdentifier: String,
         ingestionDestinationIdentifier: String,
         ingestionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIngestionDestinationResponse {
         let input = DeleteIngestionDestinationRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -483,7 +483,7 @@ public struct AppFabric: AWSService {
     /// Returns information about an app authorization.
     @Sendable
     @inlinable
-    public func getAppAuthorization(_ input: GetAppAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppAuthorizationResponse {
+    public func getAppAuthorization(_ input: GetAppAuthorizationRequest, logger: Logger = .current) async throws -> GetAppAuthorizationResponse {
         try await self.client.execute(
             operation: "GetAppAuthorization", 
             path: "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}", 
@@ -503,7 +503,7 @@ public struct AppFabric: AWSService {
     public func getAppAuthorization(
         appAuthorizationIdentifier: String,
         appBundleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppAuthorizationResponse {
         let input = GetAppAuthorizationRequest(
             appAuthorizationIdentifier: appAuthorizationIdentifier, 
@@ -515,7 +515,7 @@ public struct AppFabric: AWSService {
     /// Returns information about an app bundle.
     @Sendable
     @inlinable
-    public func getAppBundle(_ input: GetAppBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppBundleResponse {
+    public func getAppBundle(_ input: GetAppBundleRequest, logger: Logger = .current) async throws -> GetAppBundleResponse {
         try await self.client.execute(
             operation: "GetAppBundle", 
             path: "/appbundles/{appBundleIdentifier}", 
@@ -533,7 +533,7 @@ public struct AppFabric: AWSService {
     @inlinable
     public func getAppBundle(
         appBundleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppBundleResponse {
         let input = GetAppBundleRequest(
             appBundleIdentifier: appBundleIdentifier
@@ -544,7 +544,7 @@ public struct AppFabric: AWSService {
     /// Returns information about an ingestion.
     @Sendable
     @inlinable
-    public func getIngestion(_ input: GetIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIngestionResponse {
+    public func getIngestion(_ input: GetIngestionRequest, logger: Logger = .current) async throws -> GetIngestionResponse {
         try await self.client.execute(
             operation: "GetIngestion", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}", 
@@ -564,7 +564,7 @@ public struct AppFabric: AWSService {
     public func getIngestion(
         appBundleIdentifier: String,
         ingestionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIngestionResponse {
         let input = GetIngestionRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -576,7 +576,7 @@ public struct AppFabric: AWSService {
     /// Returns information about an ingestion destination.
     @Sendable
     @inlinable
-    public func getIngestionDestination(_ input: GetIngestionDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIngestionDestinationResponse {
+    public func getIngestionDestination(_ input: GetIngestionDestinationRequest, logger: Logger = .current) async throws -> GetIngestionDestinationResponse {
         try await self.client.execute(
             operation: "GetIngestionDestination", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}", 
@@ -598,7 +598,7 @@ public struct AppFabric: AWSService {
         appBundleIdentifier: String,
         ingestionDestinationIdentifier: String,
         ingestionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIngestionDestinationResponse {
         let input = GetIngestionDestinationRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -611,7 +611,7 @@ public struct AppFabric: AWSService {
     /// Returns a list of all app authorizations configured for an app bundle.
     @Sendable
     @inlinable
-    public func listAppAuthorizations(_ input: ListAppAuthorizationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppAuthorizationsResponse {
+    public func listAppAuthorizations(_ input: ListAppAuthorizationsRequest, logger: Logger = .current) async throws -> ListAppAuthorizationsResponse {
         try await self.client.execute(
             operation: "ListAppAuthorizations", 
             path: "/appbundles/{appBundleIdentifier}/appauthorizations", 
@@ -633,7 +633,7 @@ public struct AppFabric: AWSService {
         appBundleIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppAuthorizationsResponse {
         let input = ListAppAuthorizationsRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -646,7 +646,7 @@ public struct AppFabric: AWSService {
     /// Returns a list of app bundles.
     @Sendable
     @inlinable
-    public func listAppBundles(_ input: ListAppBundlesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppBundlesResponse {
+    public func listAppBundles(_ input: ListAppBundlesRequest, logger: Logger = .current) async throws -> ListAppBundlesResponse {
         try await self.client.execute(
             operation: "ListAppBundles", 
             path: "/appbundles", 
@@ -666,7 +666,7 @@ public struct AppFabric: AWSService {
     public func listAppBundles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppBundlesResponse {
         let input = ListAppBundlesRequest(
             maxResults: maxResults, 
@@ -678,7 +678,7 @@ public struct AppFabric: AWSService {
     /// Returns a list of all ingestion destinations configured for an ingestion.
     @Sendable
     @inlinable
-    public func listIngestionDestinations(_ input: ListIngestionDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIngestionDestinationsResponse {
+    public func listIngestionDestinations(_ input: ListIngestionDestinationsRequest, logger: Logger = .current) async throws -> ListIngestionDestinationsResponse {
         try await self.client.execute(
             operation: "ListIngestionDestinations", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations", 
@@ -702,7 +702,7 @@ public struct AppFabric: AWSService {
         ingestionIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIngestionDestinationsResponse {
         let input = ListIngestionDestinationsRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -716,7 +716,7 @@ public struct AppFabric: AWSService {
     /// Returns a list of all ingestions configured for an app bundle.
     @Sendable
     @inlinable
-    public func listIngestions(_ input: ListIngestionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIngestionsResponse {
+    public func listIngestions(_ input: ListIngestionsRequest, logger: Logger = .current) async throws -> ListIngestionsResponse {
         try await self.client.execute(
             operation: "ListIngestions", 
             path: "/appbundles/{appBundleIdentifier}/ingestions", 
@@ -738,7 +738,7 @@ public struct AppFabric: AWSService {
         appBundleIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIngestionsResponse {
         let input = ListIngestionsRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -751,7 +751,7 @@ public struct AppFabric: AWSService {
     /// Returns a list of tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -769,7 +769,7 @@ public struct AppFabric: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -780,7 +780,7 @@ public struct AppFabric: AWSService {
     /// Starts (enables) an ingestion, which collects data from an application.
     @Sendable
     @inlinable
-    public func startIngestion(_ input: StartIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartIngestionResponse {
+    public func startIngestion(_ input: StartIngestionRequest, logger: Logger = .current) async throws -> StartIngestionResponse {
         try await self.client.execute(
             operation: "StartIngestion", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/start", 
@@ -800,7 +800,7 @@ public struct AppFabric: AWSService {
     public func startIngestion(
         appBundleIdentifier: String,
         ingestionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartIngestionResponse {
         let input = StartIngestionRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -812,7 +812,7 @@ public struct AppFabric: AWSService {
     /// Starts the tasks to search user access status for a specific email address. The tasks are stopped when the user access status data is found. The tasks are terminated when the API calls to the application time out.
     @Sendable
     @inlinable
-    public func startUserAccessTasks(_ input: StartUserAccessTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartUserAccessTasksResponse {
+    public func startUserAccessTasks(_ input: StartUserAccessTasksRequest, logger: Logger = .current) async throws -> StartUserAccessTasksResponse {
         try await self.client.execute(
             operation: "StartUserAccessTasks", 
             path: "/useraccess/start", 
@@ -832,7 +832,7 @@ public struct AppFabric: AWSService {
     public func startUserAccessTasks(
         appBundleIdentifier: String,
         email: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartUserAccessTasksResponse {
         let input = StartUserAccessTasksRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -844,7 +844,7 @@ public struct AppFabric: AWSService {
     /// Stops (disables) an ingestion.
     @Sendable
     @inlinable
-    public func stopIngestion(_ input: StopIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopIngestionResponse {
+    public func stopIngestion(_ input: StopIngestionRequest, logger: Logger = .current) async throws -> StopIngestionResponse {
         try await self.client.execute(
             operation: "StopIngestion", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/stop", 
@@ -864,7 +864,7 @@ public struct AppFabric: AWSService {
     public func stopIngestion(
         appBundleIdentifier: String,
         ingestionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopIngestionResponse {
         let input = StopIngestionRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -876,7 +876,7 @@ public struct AppFabric: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -896,7 +896,7 @@ public struct AppFabric: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -908,7 +908,7 @@ public struct AppFabric: AWSService {
     /// Removes a tag or tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -928,7 +928,7 @@ public struct AppFabric: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -940,7 +940,7 @@ public struct AppFabric: AWSService {
     /// Updates an app authorization within an app bundle, which allows AppFabric to connect to an application. If the app authorization was in a connected state, updating the app authorization will set it back to a PendingConnect state.
     @Sendable
     @inlinable
-    public func updateAppAuthorization(_ input: UpdateAppAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppAuthorizationResponse {
+    public func updateAppAuthorization(_ input: UpdateAppAuthorizationRequest, logger: Logger = .current) async throws -> UpdateAppAuthorizationResponse {
         try await self.client.execute(
             operation: "UpdateAppAuthorization", 
             path: "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}", 
@@ -964,7 +964,7 @@ public struct AppFabric: AWSService {
         appBundleIdentifier: String,
         credential: Credential? = nil,
         tenant: Tenant? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppAuthorizationResponse {
         let input = UpdateAppAuthorizationRequest(
             appAuthorizationIdentifier: appAuthorizationIdentifier, 
@@ -978,7 +978,7 @@ public struct AppFabric: AWSService {
     /// Updates an ingestion destination, which specifies how an application's ingested data is processed by Amazon Web Services AppFabric and where it's delivered.
     @Sendable
     @inlinable
-    public func updateIngestionDestination(_ input: UpdateIngestionDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIngestionDestinationResponse {
+    public func updateIngestionDestination(_ input: UpdateIngestionDestinationRequest, logger: Logger = .current) async throws -> UpdateIngestionDestinationResponse {
         try await self.client.execute(
             operation: "UpdateIngestionDestination", 
             path: "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}", 
@@ -1002,7 +1002,7 @@ public struct AppFabric: AWSService {
         destinationConfiguration: DestinationConfiguration,
         ingestionDestinationIdentifier: String,
         ingestionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIngestionDestinationResponse {
         let input = UpdateIngestionDestinationRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -1035,7 +1035,7 @@ extension AppFabric {
     @inlinable
     public func listAppAuthorizationsPaginator(
         _ input: ListAppAuthorizationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppAuthorizationsRequest, ListAppAuthorizationsResponse> {
         return .init(
             input: input,
@@ -1055,7 +1055,7 @@ extension AppFabric {
     public func listAppAuthorizationsPaginator(
         appBundleIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppAuthorizationsRequest, ListAppAuthorizationsResponse> {
         let input = ListAppAuthorizationsRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -1072,7 +1072,7 @@ extension AppFabric {
     @inlinable
     public func listAppBundlesPaginator(
         _ input: ListAppBundlesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppBundlesRequest, ListAppBundlesResponse> {
         return .init(
             input: input,
@@ -1090,7 +1090,7 @@ extension AppFabric {
     @inlinable
     public func listAppBundlesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppBundlesRequest, ListAppBundlesResponse> {
         let input = ListAppBundlesRequest(
             maxResults: maxResults
@@ -1106,7 +1106,7 @@ extension AppFabric {
     @inlinable
     public func listIngestionDestinationsPaginator(
         _ input: ListIngestionDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIngestionDestinationsRequest, ListIngestionDestinationsResponse> {
         return .init(
             input: input,
@@ -1128,7 +1128,7 @@ extension AppFabric {
         appBundleIdentifier: String,
         ingestionIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIngestionDestinationsRequest, ListIngestionDestinationsResponse> {
         let input = ListIngestionDestinationsRequest(
             appBundleIdentifier: appBundleIdentifier, 
@@ -1146,7 +1146,7 @@ extension AppFabric {
     @inlinable
     public func listIngestionsPaginator(
         _ input: ListIngestionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIngestionsRequest, ListIngestionsResponse> {
         return .init(
             input: input,
@@ -1166,7 +1166,7 @@ extension AppFabric {
     public func listIngestionsPaginator(
         appBundleIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIngestionsRequest, ListIngestionsResponse> {
         let input = ListIngestionsRequest(
             appBundleIdentifier: appBundleIdentifier, 

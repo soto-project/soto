@@ -130,7 +130,7 @@ public struct SSOAdmin: AWSService {
     /// Adds a Region to an IAM Identity Center instance. This operation initiates an asynchronous workflow to replicate the IAM Identity Center instance to the target Region. The Region status is set to ADDING at first and changes to ACTIVE when the workflow completes. To use this operation, your IAM Identity Center instance and the target Region must meet the requirements described in the IAM Identity Center User Guide.  The following actions are related to AddRegion:    RemoveRegion     DescribeRegion     ListRegions
     @Sendable
     @inlinable
-    public func addRegion(_ input: AddRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddRegionResponse {
+    public func addRegion(_ input: AddRegionRequest, logger: Logger = .current) async throws -> AddRegionResponse {
         try await self.client.execute(
             operation: "AddRegion", 
             path: "/", 
@@ -150,7 +150,7 @@ public struct SSOAdmin: AWSService {
     public func addRegion(
         instanceArn: String,
         regionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddRegionResponse {
         let input = AddRegionRequest(
             instanceArn: instanceArn, 
@@ -162,7 +162,7 @@ public struct SSOAdmin: AWSService {
     /// Attaches the specified customer managed policy to the specified PermissionSet.
     @Sendable
     @inlinable
-    public func attachCustomerManagedPolicyReferenceToPermissionSet(_ input: AttachCustomerManagedPolicyReferenceToPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachCustomerManagedPolicyReferenceToPermissionSetResponse {
+    public func attachCustomerManagedPolicyReferenceToPermissionSet(_ input: AttachCustomerManagedPolicyReferenceToPermissionSetRequest, logger: Logger = .current) async throws -> AttachCustomerManagedPolicyReferenceToPermissionSetResponse {
         try await self.client.execute(
             operation: "AttachCustomerManagedPolicyReferenceToPermissionSet", 
             path: "/", 
@@ -184,7 +184,7 @@ public struct SSOAdmin: AWSService {
         customerManagedPolicyReference: CustomerManagedPolicyReference,
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachCustomerManagedPolicyReferenceToPermissionSetResponse {
         let input = AttachCustomerManagedPolicyReferenceToPermissionSetRequest(
             customerManagedPolicyReference: customerManagedPolicyReference, 
@@ -197,7 +197,7 @@ public struct SSOAdmin: AWSService {
     /// Attaches an Amazon Web Services managed policy ARN to a permission set.  If the permission set is already referenced by one or more account assignments, you will need to call  ProvisionPermissionSet  after this operation. Calling ProvisionPermissionSet applies the corresponding IAM policy updates to all assigned accounts.
     @Sendable
     @inlinable
-    public func attachManagedPolicyToPermissionSet(_ input: AttachManagedPolicyToPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachManagedPolicyToPermissionSetResponse {
+    public func attachManagedPolicyToPermissionSet(_ input: AttachManagedPolicyToPermissionSetRequest, logger: Logger = .current) async throws -> AttachManagedPolicyToPermissionSetResponse {
         try await self.client.execute(
             operation: "AttachManagedPolicyToPermissionSet", 
             path: "/", 
@@ -219,7 +219,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         managedPolicyArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachManagedPolicyToPermissionSetResponse {
         let input = AttachManagedPolicyToPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -232,7 +232,7 @@ public struct SSOAdmin: AWSService {
     /// Assigns access to a principal for a specified Amazon Web Services account using a specified permission set.  The term principal here refers to a user or group that is defined in IAM Identity Center.   As part of a successful CreateAccountAssignment call, the specified permission set will automatically be provisioned to the account in the form of an IAM policy. That policy is attached to the IAM role created in IAM Identity Center. If the permission set is subsequently updated, the corresponding IAM policies attached to roles in your accounts will not be updated automatically. In this case, you must call  ProvisionPermissionSet  to make these updates.    After a successful response, call DescribeAccountAssignmentCreationStatus to describe the status of an assignment creation request.
     @Sendable
     @inlinable
-    public func createAccountAssignment(_ input: CreateAccountAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccountAssignmentResponse {
+    public func createAccountAssignment(_ input: CreateAccountAssignmentRequest, logger: Logger = .current) async throws -> CreateAccountAssignmentResponse {
         try await self.client.execute(
             operation: "CreateAccountAssignment", 
             path: "/", 
@@ -260,7 +260,7 @@ public struct SSOAdmin: AWSService {
         principalType: PrincipalType,
         targetId: String,
         targetType: TargetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccountAssignmentResponse {
         let input = CreateAccountAssignmentRequest(
             instanceArn: instanceArn, 
@@ -276,7 +276,7 @@ public struct SSOAdmin: AWSService {
     /// Creates an OAuth 2.0 customer managed application in IAM Identity Center for the given application provider.  This API does not support creating SAML 2.0 customer managed applications or Amazon Web Services managed applications. To learn how to create an Amazon Web Services managed application, see the application user guide. You can create a SAML 2.0 customer managed application in the Amazon Web Services Management Console only. See Setting up customer managed SAML 2.0 applications. For more information on these application types, see Amazon Web Services managed applications.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/", 
@@ -308,7 +308,7 @@ public struct SSOAdmin: AWSService {
         portalOptions: PortalOptions? = nil,
         status: ApplicationStatus? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             applicationProviderArn: applicationProviderArn, 
@@ -326,7 +326,7 @@ public struct SSOAdmin: AWSService {
     /// Grant application access to a user or group.
     @Sendable
     @inlinable
-    public func createApplicationAssignment(_ input: CreateApplicationAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationAssignmentResponse {
+    public func createApplicationAssignment(_ input: CreateApplicationAssignmentRequest, logger: Logger = .current) async throws -> CreateApplicationAssignmentResponse {
         try await self.client.execute(
             operation: "CreateApplicationAssignment", 
             path: "/", 
@@ -348,7 +348,7 @@ public struct SSOAdmin: AWSService {
         applicationArn: String,
         principalId: String,
         principalType: PrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationAssignmentResponse {
         let input = CreateApplicationAssignmentRequest(
             applicationArn: applicationArn, 
@@ -361,7 +361,7 @@ public struct SSOAdmin: AWSService {
     /// Creates an instance of IAM Identity Center for a standalone Amazon Web Services account that is not managed by Organizations or a member Amazon Web Services account in an organization. You can create only one instance per account and across all Amazon Web Services Regions. The CreateInstance request is rejected if the following apply:    The instance is created within the organization management account.   An instance already exists in the same account.
     @Sendable
     @inlinable
-    public func createInstance(_ input: CreateInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstanceResponse {
+    public func createInstance(_ input: CreateInstanceRequest, logger: Logger = .current) async throws -> CreateInstanceResponse {
         try await self.client.execute(
             operation: "CreateInstance", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct SSOAdmin: AWSService {
         clientToken: String? = CreateInstanceRequest.idempotencyToken(),
         name: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstanceResponse {
         let input = CreateInstanceRequest(
             clientToken: clientToken, 
@@ -396,7 +396,7 @@ public struct SSOAdmin: AWSService {
     /// Enables the attributes-based access control (ABAC) feature for the specified IAM Identity Center instance. You can also specify new attributes to add to your ABAC configuration during the enabling process. For more information about ABAC, see Attribute-Based Access Control in the IAM Identity Center User Guide.  After a successful response, call DescribeInstanceAccessControlAttributeConfiguration to validate that InstanceAccessControlAttributeConfiguration was created.
     @Sendable
     @inlinable
-    public func createInstanceAccessControlAttributeConfiguration(_ input: CreateInstanceAccessControlAttributeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstanceAccessControlAttributeConfigurationResponse {
+    public func createInstanceAccessControlAttributeConfiguration(_ input: CreateInstanceAccessControlAttributeConfigurationRequest, logger: Logger = .current) async throws -> CreateInstanceAccessControlAttributeConfigurationResponse {
         try await self.client.execute(
             operation: "CreateInstanceAccessControlAttributeConfiguration", 
             path: "/", 
@@ -416,7 +416,7 @@ public struct SSOAdmin: AWSService {
     public func createInstanceAccessControlAttributeConfiguration(
         instanceAccessControlAttributeConfiguration: InstanceAccessControlAttributeConfiguration,
         instanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstanceAccessControlAttributeConfigurationResponse {
         let input = CreateInstanceAccessControlAttributeConfigurationRequest(
             instanceAccessControlAttributeConfiguration: instanceAccessControlAttributeConfiguration, 
@@ -428,7 +428,7 @@ public struct SSOAdmin: AWSService {
     /// Creates a permission set within a specified IAM Identity Center instance.  To grant users and groups access to Amazon Web Services account resources, use  CreateAccountAssignment .
     @Sendable
     @inlinable
-    public func createPermissionSet(_ input: CreatePermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePermissionSetResponse {
+    public func createPermissionSet(_ input: CreatePermissionSetRequest, logger: Logger = .current) async throws -> CreatePermissionSetResponse {
         try await self.client.execute(
             operation: "CreatePermissionSet", 
             path: "/", 
@@ -456,7 +456,7 @@ public struct SSOAdmin: AWSService {
         relayState: String? = nil,
         sessionDuration: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePermissionSetResponse {
         let input = CreatePermissionSetRequest(
             description: description, 
@@ -472,7 +472,7 @@ public struct SSOAdmin: AWSService {
     /// Creates a connection to a trusted token issuer in an instance of IAM Identity Center. A trusted token issuer enables trusted identity propagation to be used with applications that authenticate outside of Amazon Web Services. This trusted token issuer describes an external identity provider (IdP) that can generate claims or assertions in the form of access tokens for a user. Applications enabled for IAM Identity Center can use these tokens for authentication.
     @Sendable
     @inlinable
-    public func createTrustedTokenIssuer(_ input: CreateTrustedTokenIssuerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrustedTokenIssuerResponse {
+    public func createTrustedTokenIssuer(_ input: CreateTrustedTokenIssuerRequest, logger: Logger = .current) async throws -> CreateTrustedTokenIssuerResponse {
         try await self.client.execute(
             operation: "CreateTrustedTokenIssuer", 
             path: "/", 
@@ -500,7 +500,7 @@ public struct SSOAdmin: AWSService {
         tags: [Tag]? = nil,
         trustedTokenIssuerConfiguration: TrustedTokenIssuerConfiguration,
         trustedTokenIssuerType: TrustedTokenIssuerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrustedTokenIssuerResponse {
         let input = CreateTrustedTokenIssuerRequest(
             clientToken: clientToken, 
@@ -516,7 +516,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes a principal's access from a specified Amazon Web Services account using a specified permission set.  After a successful response, call DescribeAccountAssignmentDeletionStatus to describe the status of an assignment deletion request.
     @Sendable
     @inlinable
-    public func deleteAccountAssignment(_ input: DeleteAccountAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountAssignmentResponse {
+    public func deleteAccountAssignment(_ input: DeleteAccountAssignmentRequest, logger: Logger = .current) async throws -> DeleteAccountAssignmentResponse {
         try await self.client.execute(
             operation: "DeleteAccountAssignment", 
             path: "/", 
@@ -544,7 +544,7 @@ public struct SSOAdmin: AWSService {
         principalType: PrincipalType,
         targetId: String,
         targetType: TargetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccountAssignmentResponse {
         let input = DeleteAccountAssignmentRequest(
             instanceArn: instanceArn, 
@@ -560,7 +560,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes the association with the application. The connected service resource still exists.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/", 
@@ -578,7 +578,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func deleteApplication(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             applicationArn: applicationArn
@@ -589,7 +589,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes an IAM Identity Center access scope from an application.
     @Sendable
     @inlinable
-    public func deleteApplicationAccessScope(_ input: DeleteApplicationAccessScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplicationAccessScope(_ input: DeleteApplicationAccessScopeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplicationAccessScope", 
             path: "/", 
@@ -609,7 +609,7 @@ public struct SSOAdmin: AWSService {
     public func deleteApplicationAccessScope(
         applicationArn: String,
         scope: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationAccessScopeRequest(
             applicationArn: applicationArn, 
@@ -621,7 +621,7 @@ public struct SSOAdmin: AWSService {
     /// Revoke application access to an application by deleting application assignments for a user or group.
     @Sendable
     @inlinable
-    public func deleteApplicationAssignment(_ input: DeleteApplicationAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationAssignmentResponse {
+    public func deleteApplicationAssignment(_ input: DeleteApplicationAssignmentRequest, logger: Logger = .current) async throws -> DeleteApplicationAssignmentResponse {
         try await self.client.execute(
             operation: "DeleteApplicationAssignment", 
             path: "/", 
@@ -643,7 +643,7 @@ public struct SSOAdmin: AWSService {
         applicationArn: String,
         principalId: String,
         principalType: PrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationAssignmentResponse {
         let input = DeleteApplicationAssignmentRequest(
             applicationArn: applicationArn, 
@@ -656,7 +656,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes an authentication method from an application.
     @Sendable
     @inlinable
-    public func deleteApplicationAuthenticationMethod(_ input: DeleteApplicationAuthenticationMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplicationAuthenticationMethod(_ input: DeleteApplicationAuthenticationMethodRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplicationAuthenticationMethod", 
             path: "/", 
@@ -676,7 +676,7 @@ public struct SSOAdmin: AWSService {
     public func deleteApplicationAuthenticationMethod(
         applicationArn: String,
         authenticationMethodType: AuthenticationMethodType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationAuthenticationMethodRequest(
             applicationArn: applicationArn, 
@@ -688,7 +688,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes a grant from an application.
     @Sendable
     @inlinable
-    public func deleteApplicationGrant(_ input: DeleteApplicationGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplicationGrant(_ input: DeleteApplicationGrantRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplicationGrant", 
             path: "/", 
@@ -708,7 +708,7 @@ public struct SSOAdmin: AWSService {
     public func deleteApplicationGrant(
         applicationArn: String,
         grantType: GrantType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationGrantRequest(
             applicationArn: applicationArn, 
@@ -720,7 +720,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes the inline policy from a specified permission set.
     @Sendable
     @inlinable
-    public func deleteInlinePolicyFromPermissionSet(_ input: DeleteInlinePolicyFromPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInlinePolicyFromPermissionSetResponse {
+    public func deleteInlinePolicyFromPermissionSet(_ input: DeleteInlinePolicyFromPermissionSetRequest, logger: Logger = .current) async throws -> DeleteInlinePolicyFromPermissionSetResponse {
         try await self.client.execute(
             operation: "DeleteInlinePolicyFromPermissionSet", 
             path: "/", 
@@ -740,7 +740,7 @@ public struct SSOAdmin: AWSService {
     public func deleteInlinePolicyFromPermissionSet(
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInlinePolicyFromPermissionSetResponse {
         let input = DeleteInlinePolicyFromPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -752,7 +752,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes the instance of IAM Identity Center. Only the account that owns the instance can call this API. Neither the delegated administrator nor member account can delete the organization instance, but those roles can delete their own instance.
     @Sendable
     @inlinable
-    public func deleteInstance(_ input: DeleteInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInstanceResponse {
+    public func deleteInstance(_ input: DeleteInstanceRequest, logger: Logger = .current) async throws -> DeleteInstanceResponse {
         try await self.client.execute(
             operation: "DeleteInstance", 
             path: "/", 
@@ -770,7 +770,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func deleteInstance(
         instanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInstanceResponse {
         let input = DeleteInstanceRequest(
             instanceArn: instanceArn
@@ -781,7 +781,7 @@ public struct SSOAdmin: AWSService {
     /// Disables the attributes-based access control (ABAC) feature for the specified IAM Identity Center instance and deletes all of the attribute mappings that have been configured. Once deleted, any attributes that are received from an identity source and any custom attributes you have previously configured will not be passed. For more information about ABAC, see Attribute-Based Access Control in the IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func deleteInstanceAccessControlAttributeConfiguration(_ input: DeleteInstanceAccessControlAttributeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInstanceAccessControlAttributeConfigurationResponse {
+    public func deleteInstanceAccessControlAttributeConfiguration(_ input: DeleteInstanceAccessControlAttributeConfigurationRequest, logger: Logger = .current) async throws -> DeleteInstanceAccessControlAttributeConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteInstanceAccessControlAttributeConfiguration", 
             path: "/", 
@@ -799,7 +799,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func deleteInstanceAccessControlAttributeConfiguration(
         instanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInstanceAccessControlAttributeConfigurationResponse {
         let input = DeleteInstanceAccessControlAttributeConfigurationRequest(
             instanceArn: instanceArn
@@ -810,7 +810,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes the specified permission set.
     @Sendable
     @inlinable
-    public func deletePermissionSet(_ input: DeletePermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePermissionSetResponse {
+    public func deletePermissionSet(_ input: DeletePermissionSetRequest, logger: Logger = .current) async throws -> DeletePermissionSetResponse {
         try await self.client.execute(
             operation: "DeletePermissionSet", 
             path: "/", 
@@ -830,7 +830,7 @@ public struct SSOAdmin: AWSService {
     public func deletePermissionSet(
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePermissionSetResponse {
         let input = DeletePermissionSetRequest(
             instanceArn: instanceArn, 
@@ -842,7 +842,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes the permissions boundary from a specified PermissionSet.
     @Sendable
     @inlinable
-    public func deletePermissionsBoundaryFromPermissionSet(_ input: DeletePermissionsBoundaryFromPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePermissionsBoundaryFromPermissionSetResponse {
+    public func deletePermissionsBoundaryFromPermissionSet(_ input: DeletePermissionsBoundaryFromPermissionSetRequest, logger: Logger = .current) async throws -> DeletePermissionsBoundaryFromPermissionSetResponse {
         try await self.client.execute(
             operation: "DeletePermissionsBoundaryFromPermissionSet", 
             path: "/", 
@@ -862,7 +862,7 @@ public struct SSOAdmin: AWSService {
     public func deletePermissionsBoundaryFromPermissionSet(
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePermissionsBoundaryFromPermissionSetResponse {
         let input = DeletePermissionsBoundaryFromPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -874,7 +874,7 @@ public struct SSOAdmin: AWSService {
     /// Deletes a trusted token issuer configuration from an instance of IAM Identity Center.  Deleting this trusted token issuer configuration will cause users to lose access to any applications that are configured to use the trusted token issuer.
     @Sendable
     @inlinable
-    public func deleteTrustedTokenIssuer(_ input: DeleteTrustedTokenIssuerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrustedTokenIssuerResponse {
+    public func deleteTrustedTokenIssuer(_ input: DeleteTrustedTokenIssuerRequest, logger: Logger = .current) async throws -> DeleteTrustedTokenIssuerResponse {
         try await self.client.execute(
             operation: "DeleteTrustedTokenIssuer", 
             path: "/", 
@@ -892,7 +892,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func deleteTrustedTokenIssuer(
         trustedTokenIssuerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrustedTokenIssuerResponse {
         let input = DeleteTrustedTokenIssuerRequest(
             trustedTokenIssuerArn: trustedTokenIssuerArn
@@ -903,7 +903,7 @@ public struct SSOAdmin: AWSService {
     /// Describes the status of the assignment creation request.
     @Sendable
     @inlinable
-    public func describeAccountAssignmentCreationStatus(_ input: DescribeAccountAssignmentCreationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountAssignmentCreationStatusResponse {
+    public func describeAccountAssignmentCreationStatus(_ input: DescribeAccountAssignmentCreationStatusRequest, logger: Logger = .current) async throws -> DescribeAccountAssignmentCreationStatusResponse {
         try await self.client.execute(
             operation: "DescribeAccountAssignmentCreationStatus", 
             path: "/", 
@@ -923,7 +923,7 @@ public struct SSOAdmin: AWSService {
     public func describeAccountAssignmentCreationStatus(
         accountAssignmentCreationRequestId: String,
         instanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountAssignmentCreationStatusResponse {
         let input = DescribeAccountAssignmentCreationStatusRequest(
             accountAssignmentCreationRequestId: accountAssignmentCreationRequestId, 
@@ -935,7 +935,7 @@ public struct SSOAdmin: AWSService {
     /// Describes the status of the assignment deletion request.
     @Sendable
     @inlinable
-    public func describeAccountAssignmentDeletionStatus(_ input: DescribeAccountAssignmentDeletionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountAssignmentDeletionStatusResponse {
+    public func describeAccountAssignmentDeletionStatus(_ input: DescribeAccountAssignmentDeletionStatusRequest, logger: Logger = .current) async throws -> DescribeAccountAssignmentDeletionStatusResponse {
         try await self.client.execute(
             operation: "DescribeAccountAssignmentDeletionStatus", 
             path: "/", 
@@ -955,7 +955,7 @@ public struct SSOAdmin: AWSService {
     public func describeAccountAssignmentDeletionStatus(
         accountAssignmentDeletionRequestId: String,
         instanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountAssignmentDeletionStatusResponse {
         let input = DescribeAccountAssignmentDeletionStatusRequest(
             accountAssignmentDeletionRequestId: accountAssignmentDeletionRequestId, 
@@ -967,7 +967,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves the details of an application associated with an instance of IAM Identity Center.
     @Sendable
     @inlinable
-    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationResponse {
+    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = .current) async throws -> DescribeApplicationResponse {
         try await self.client.execute(
             operation: "DescribeApplication", 
             path: "/", 
@@ -985,7 +985,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func describeApplication(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationResponse {
         let input = DescribeApplicationRequest(
             applicationArn: applicationArn
@@ -996,7 +996,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves a direct assignment of a user or group to an application. If the user doesn’t have a direct assignment to the application, the user may still have access to the application through a group. Therefore, don’t use this API to test access to an application for a user. Instead use ListApplicationAssignmentsForPrincipal.
     @Sendable
     @inlinable
-    public func describeApplicationAssignment(_ input: DescribeApplicationAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationAssignmentResponse {
+    public func describeApplicationAssignment(_ input: DescribeApplicationAssignmentRequest, logger: Logger = .current) async throws -> DescribeApplicationAssignmentResponse {
         try await self.client.execute(
             operation: "DescribeApplicationAssignment", 
             path: "/", 
@@ -1018,7 +1018,7 @@ public struct SSOAdmin: AWSService {
         applicationArn: String,
         principalId: String,
         principalType: PrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationAssignmentResponse {
         let input = DescribeApplicationAssignmentRequest(
             applicationArn: applicationArn, 
@@ -1031,7 +1031,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves details about a provider that can be used to connect an Amazon Web Services managed application or customer managed application to IAM Identity Center.
     @Sendable
     @inlinable
-    public func describeApplicationProvider(_ input: DescribeApplicationProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationProviderResponse {
+    public func describeApplicationProvider(_ input: DescribeApplicationProviderRequest, logger: Logger = .current) async throws -> DescribeApplicationProviderResponse {
         try await self.client.execute(
             operation: "DescribeApplicationProvider", 
             path: "/", 
@@ -1049,7 +1049,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func describeApplicationProvider(
         applicationProviderArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationProviderResponse {
         let input = DescribeApplicationProviderRequest(
             applicationProviderArn: applicationProviderArn
@@ -1060,7 +1060,7 @@ public struct SSOAdmin: AWSService {
     /// Returns the details of an instance of IAM Identity Center. The status can be one of the following:    CREATE_IN_PROGRESS - The instance is in the process of being created. When the instance is ready for use, DescribeInstance returns the status of ACTIVE. While the instance is in the CREATE_IN_PROGRESS state, you can call only DescribeInstance and DeleteInstance operations.    DELETE_IN_PROGRESS - The instance is being deleted. Returns AccessDeniedException after the delete operation completes.     ACTIVE - The instance is active.
     @Sendable
     @inlinable
-    public func describeInstance(_ input: DescribeInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceResponse {
+    public func describeInstance(_ input: DescribeInstanceRequest, logger: Logger = .current) async throws -> DescribeInstanceResponse {
         try await self.client.execute(
             operation: "DescribeInstance", 
             path: "/", 
@@ -1078,7 +1078,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func describeInstance(
         instanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceResponse {
         let input = DescribeInstanceRequest(
             instanceArn: instanceArn
@@ -1089,7 +1089,7 @@ public struct SSOAdmin: AWSService {
     /// Returns the list of IAM Identity Center identity store attributes that have been configured to work with attributes-based access control (ABAC) for the specified IAM Identity Center instance. This will not return attributes configured and sent by an external identity provider. For more information about ABAC, see Attribute-Based Access Control in the IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func describeInstanceAccessControlAttributeConfiguration(_ input: DescribeInstanceAccessControlAttributeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceAccessControlAttributeConfigurationResponse {
+    public func describeInstanceAccessControlAttributeConfiguration(_ input: DescribeInstanceAccessControlAttributeConfigurationRequest, logger: Logger = .current) async throws -> DescribeInstanceAccessControlAttributeConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeInstanceAccessControlAttributeConfiguration", 
             path: "/", 
@@ -1107,7 +1107,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func describeInstanceAccessControlAttributeConfiguration(
         instanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceAccessControlAttributeConfigurationResponse {
         let input = DescribeInstanceAccessControlAttributeConfigurationRequest(
             instanceArn: instanceArn
@@ -1118,7 +1118,7 @@ public struct SSOAdmin: AWSService {
     /// Gets the details of the permission set.
     @Sendable
     @inlinable
-    public func describePermissionSet(_ input: DescribePermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePermissionSetResponse {
+    public func describePermissionSet(_ input: DescribePermissionSetRequest, logger: Logger = .current) async throws -> DescribePermissionSetResponse {
         try await self.client.execute(
             operation: "DescribePermissionSet", 
             path: "/", 
@@ -1138,7 +1138,7 @@ public struct SSOAdmin: AWSService {
     public func describePermissionSet(
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePermissionSetResponse {
         let input = DescribePermissionSetRequest(
             instanceArn: instanceArn, 
@@ -1150,7 +1150,7 @@ public struct SSOAdmin: AWSService {
     /// Describes the status for the given permission set provisioning request.
     @Sendable
     @inlinable
-    public func describePermissionSetProvisioningStatus(_ input: DescribePermissionSetProvisioningStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePermissionSetProvisioningStatusResponse {
+    public func describePermissionSetProvisioningStatus(_ input: DescribePermissionSetProvisioningStatusRequest, logger: Logger = .current) async throws -> DescribePermissionSetProvisioningStatusResponse {
         try await self.client.execute(
             operation: "DescribePermissionSetProvisioningStatus", 
             path: "/", 
@@ -1170,7 +1170,7 @@ public struct SSOAdmin: AWSService {
     public func describePermissionSetProvisioningStatus(
         instanceArn: String,
         provisionPermissionSetRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePermissionSetProvisioningStatusResponse {
         let input = DescribePermissionSetProvisioningStatusRequest(
             instanceArn: instanceArn, 
@@ -1182,7 +1182,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves details about a specific Region enabled in an IAM Identity Center instance. Details include the Region name, current status (ACTIVE, ADDING, or REMOVING), the date when the Region was added, and whether it is the primary Region. The request must be made from one of the enabled Regions of the IAM Identity Center instance. The following actions are related to DescribeRegion:     AddRegion     RemoveRegion     ListRegions
     @Sendable
     @inlinable
-    public func describeRegion(_ input: DescribeRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegionResponse {
+    public func describeRegion(_ input: DescribeRegionRequest, logger: Logger = .current) async throws -> DescribeRegionResponse {
         try await self.client.execute(
             operation: "DescribeRegion", 
             path: "/", 
@@ -1202,7 +1202,7 @@ public struct SSOAdmin: AWSService {
     public func describeRegion(
         instanceArn: String,
         regionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegionResponse {
         let input = DescribeRegionRequest(
             instanceArn: instanceArn, 
@@ -1214,7 +1214,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves details about a trusted token issuer configuration stored in an instance of IAM Identity Center. Details include the name of the trusted token issuer, the issuer URL, and the path of the source attribute and the destination attribute for a trusted token issuer configuration.
     @Sendable
     @inlinable
-    public func describeTrustedTokenIssuer(_ input: DescribeTrustedTokenIssuerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustedTokenIssuerResponse {
+    public func describeTrustedTokenIssuer(_ input: DescribeTrustedTokenIssuerRequest, logger: Logger = .current) async throws -> DescribeTrustedTokenIssuerResponse {
         try await self.client.execute(
             operation: "DescribeTrustedTokenIssuer", 
             path: "/", 
@@ -1232,7 +1232,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func describeTrustedTokenIssuer(
         trustedTokenIssuerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustedTokenIssuerResponse {
         let input = DescribeTrustedTokenIssuerRequest(
             trustedTokenIssuerArn: trustedTokenIssuerArn
@@ -1243,7 +1243,7 @@ public struct SSOAdmin: AWSService {
     /// Detaches the specified customer managed policy from the specified PermissionSet.
     @Sendable
     @inlinable
-    public func detachCustomerManagedPolicyReferenceFromPermissionSet(_ input: DetachCustomerManagedPolicyReferenceFromPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachCustomerManagedPolicyReferenceFromPermissionSetResponse {
+    public func detachCustomerManagedPolicyReferenceFromPermissionSet(_ input: DetachCustomerManagedPolicyReferenceFromPermissionSetRequest, logger: Logger = .current) async throws -> DetachCustomerManagedPolicyReferenceFromPermissionSetResponse {
         try await self.client.execute(
             operation: "DetachCustomerManagedPolicyReferenceFromPermissionSet", 
             path: "/", 
@@ -1265,7 +1265,7 @@ public struct SSOAdmin: AWSService {
         customerManagedPolicyReference: CustomerManagedPolicyReference,
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachCustomerManagedPolicyReferenceFromPermissionSetResponse {
         let input = DetachCustomerManagedPolicyReferenceFromPermissionSetRequest(
             customerManagedPolicyReference: customerManagedPolicyReference, 
@@ -1278,7 +1278,7 @@ public struct SSOAdmin: AWSService {
     /// Detaches the attached Amazon Web Services managed policy ARN from the specified permission set.
     @Sendable
     @inlinable
-    public func detachManagedPolicyFromPermissionSet(_ input: DetachManagedPolicyFromPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachManagedPolicyFromPermissionSetResponse {
+    public func detachManagedPolicyFromPermissionSet(_ input: DetachManagedPolicyFromPermissionSetRequest, logger: Logger = .current) async throws -> DetachManagedPolicyFromPermissionSetResponse {
         try await self.client.execute(
             operation: "DetachManagedPolicyFromPermissionSet", 
             path: "/", 
@@ -1300,7 +1300,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         managedPolicyArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachManagedPolicyFromPermissionSetResponse {
         let input = DetachManagedPolicyFromPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -1313,7 +1313,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves the authorized targets for an IAM Identity Center access scope for an application.
     @Sendable
     @inlinable
-    public func getApplicationAccessScope(_ input: GetApplicationAccessScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationAccessScopeResponse {
+    public func getApplicationAccessScope(_ input: GetApplicationAccessScopeRequest, logger: Logger = .current) async throws -> GetApplicationAccessScopeResponse {
         try await self.client.execute(
             operation: "GetApplicationAccessScope", 
             path: "/", 
@@ -1333,7 +1333,7 @@ public struct SSOAdmin: AWSService {
     public func getApplicationAccessScope(
         applicationArn: String,
         scope: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationAccessScopeResponse {
         let input = GetApplicationAccessScopeRequest(
             applicationArn: applicationArn, 
@@ -1345,7 +1345,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves the configuration of PutApplicationAssignmentConfiguration.
     @Sendable
     @inlinable
-    public func getApplicationAssignmentConfiguration(_ input: GetApplicationAssignmentConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationAssignmentConfigurationResponse {
+    public func getApplicationAssignmentConfiguration(_ input: GetApplicationAssignmentConfigurationRequest, logger: Logger = .current) async throws -> GetApplicationAssignmentConfigurationResponse {
         try await self.client.execute(
             operation: "GetApplicationAssignmentConfiguration", 
             path: "/", 
@@ -1363,7 +1363,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func getApplicationAssignmentConfiguration(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationAssignmentConfigurationResponse {
         let input = GetApplicationAssignmentConfigurationRequest(
             applicationArn: applicationArn
@@ -1374,7 +1374,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves details about an authentication method used by an application.
     @Sendable
     @inlinable
-    public func getApplicationAuthenticationMethod(_ input: GetApplicationAuthenticationMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationAuthenticationMethodResponse {
+    public func getApplicationAuthenticationMethod(_ input: GetApplicationAuthenticationMethodRequest, logger: Logger = .current) async throws -> GetApplicationAuthenticationMethodResponse {
         try await self.client.execute(
             operation: "GetApplicationAuthenticationMethod", 
             path: "/", 
@@ -1394,7 +1394,7 @@ public struct SSOAdmin: AWSService {
     public func getApplicationAuthenticationMethod(
         applicationArn: String,
         authenticationMethodType: AuthenticationMethodType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationAuthenticationMethodResponse {
         let input = GetApplicationAuthenticationMethodRequest(
             applicationArn: applicationArn, 
@@ -1406,7 +1406,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves details about an application grant.
     @Sendable
     @inlinable
-    public func getApplicationGrant(_ input: GetApplicationGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationGrantResponse {
+    public func getApplicationGrant(_ input: GetApplicationGrantRequest, logger: Logger = .current) async throws -> GetApplicationGrantResponse {
         try await self.client.execute(
             operation: "GetApplicationGrant", 
             path: "/", 
@@ -1426,7 +1426,7 @@ public struct SSOAdmin: AWSService {
     public func getApplicationGrant(
         applicationArn: String,
         grantType: GrantType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationGrantResponse {
         let input = GetApplicationGrantRequest(
             applicationArn: applicationArn, 
@@ -1438,7 +1438,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves the session configuration for an application in IAM Identity Center. The session configuration determines how users can access an application. This includes whether user background sessions are enabled. User background sessions allow users to start a job on a supported Amazon Web Services managed application without having to remain signed in to an active session while the job runs.
     @Sendable
     @inlinable
-    public func getApplicationSessionConfiguration(_ input: GetApplicationSessionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationSessionConfigurationResponse {
+    public func getApplicationSessionConfiguration(_ input: GetApplicationSessionConfigurationRequest, logger: Logger = .current) async throws -> GetApplicationSessionConfigurationResponse {
         try await self.client.execute(
             operation: "GetApplicationSessionConfiguration", 
             path: "/", 
@@ -1456,7 +1456,7 @@ public struct SSOAdmin: AWSService {
     @inlinable
     public func getApplicationSessionConfiguration(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationSessionConfigurationResponse {
         let input = GetApplicationSessionConfigurationRequest(
             applicationArn: applicationArn
@@ -1467,7 +1467,7 @@ public struct SSOAdmin: AWSService {
     /// Obtains the inline policy assigned to the permission set.
     @Sendable
     @inlinable
-    public func getInlinePolicyForPermissionSet(_ input: GetInlinePolicyForPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInlinePolicyForPermissionSetResponse {
+    public func getInlinePolicyForPermissionSet(_ input: GetInlinePolicyForPermissionSetRequest, logger: Logger = .current) async throws -> GetInlinePolicyForPermissionSetResponse {
         try await self.client.execute(
             operation: "GetInlinePolicyForPermissionSet", 
             path: "/", 
@@ -1487,7 +1487,7 @@ public struct SSOAdmin: AWSService {
     public func getInlinePolicyForPermissionSet(
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInlinePolicyForPermissionSetResponse {
         let input = GetInlinePolicyForPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -1499,7 +1499,7 @@ public struct SSOAdmin: AWSService {
     /// Obtains the permissions boundary for a specified PermissionSet.
     @Sendable
     @inlinable
-    public func getPermissionsBoundaryForPermissionSet(_ input: GetPermissionsBoundaryForPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPermissionsBoundaryForPermissionSetResponse {
+    public func getPermissionsBoundaryForPermissionSet(_ input: GetPermissionsBoundaryForPermissionSetRequest, logger: Logger = .current) async throws -> GetPermissionsBoundaryForPermissionSetResponse {
         try await self.client.execute(
             operation: "GetPermissionsBoundaryForPermissionSet", 
             path: "/", 
@@ -1519,7 +1519,7 @@ public struct SSOAdmin: AWSService {
     public func getPermissionsBoundaryForPermissionSet(
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPermissionsBoundaryForPermissionSetResponse {
         let input = GetPermissionsBoundaryForPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -1531,7 +1531,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the status of the Amazon Web Services account assignment creation requests for a specified IAM Identity Center instance.
     @Sendable
     @inlinable
-    public func listAccountAssignmentCreationStatus(_ input: ListAccountAssignmentCreationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountAssignmentCreationStatusResponse {
+    public func listAccountAssignmentCreationStatus(_ input: ListAccountAssignmentCreationStatusRequest, logger: Logger = .current) async throws -> ListAccountAssignmentCreationStatusResponse {
         try await self.client.execute(
             operation: "ListAccountAssignmentCreationStatus", 
             path: "/", 
@@ -1555,7 +1555,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountAssignmentCreationStatusResponse {
         let input = ListAccountAssignmentCreationStatusRequest(
             filter: filter, 
@@ -1569,7 +1569,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the status of the Amazon Web Services account assignment deletion requests for a specified IAM Identity Center instance.
     @Sendable
     @inlinable
-    public func listAccountAssignmentDeletionStatus(_ input: ListAccountAssignmentDeletionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountAssignmentDeletionStatusResponse {
+    public func listAccountAssignmentDeletionStatus(_ input: ListAccountAssignmentDeletionStatusRequest, logger: Logger = .current) async throws -> ListAccountAssignmentDeletionStatusResponse {
         try await self.client.execute(
             operation: "ListAccountAssignmentDeletionStatus", 
             path: "/", 
@@ -1593,7 +1593,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountAssignmentDeletionStatusResponse {
         let input = ListAccountAssignmentDeletionStatusRequest(
             filter: filter, 
@@ -1607,7 +1607,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the assignee of the specified Amazon Web Services account with the specified permission set.
     @Sendable
     @inlinable
-    public func listAccountAssignments(_ input: ListAccountAssignmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountAssignmentsResponse {
+    public func listAccountAssignments(_ input: ListAccountAssignmentsRequest, logger: Logger = .current) async throws -> ListAccountAssignmentsResponse {
         try await self.client.execute(
             operation: "ListAccountAssignments", 
             path: "/", 
@@ -1633,7 +1633,7 @@ public struct SSOAdmin: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountAssignmentsResponse {
         let input = ListAccountAssignmentsRequest(
             accountId: accountId, 
@@ -1648,7 +1648,7 @@ public struct SSOAdmin: AWSService {
     /// Retrieves a list of the IAM Identity Center associated Amazon Web Services accounts that the principal has access to. This action must be called from the management account containing your organization instance of IAM Identity Center. This action is not valid for account instances of IAM Identity Center.
     @Sendable
     @inlinable
-    public func listAccountAssignmentsForPrincipal(_ input: ListAccountAssignmentsForPrincipalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountAssignmentsForPrincipalResponse {
+    public func listAccountAssignmentsForPrincipal(_ input: ListAccountAssignmentsForPrincipalRequest, logger: Logger = .current) async throws -> ListAccountAssignmentsForPrincipalResponse {
         try await self.client.execute(
             operation: "ListAccountAssignmentsForPrincipal", 
             path: "/", 
@@ -1676,7 +1676,7 @@ public struct SSOAdmin: AWSService {
         nextToken: String? = nil,
         principalId: String,
         principalType: PrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountAssignmentsForPrincipalResponse {
         let input = ListAccountAssignmentsForPrincipalRequest(
             filter: filter, 
@@ -1692,7 +1692,7 @@ public struct SSOAdmin: AWSService {
     /// Lists all the Amazon Web Services accounts where the specified permission set is provisioned.
     @Sendable
     @inlinable
-    public func listAccountsForProvisionedPermissionSet(_ input: ListAccountsForProvisionedPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountsForProvisionedPermissionSetResponse {
+    public func listAccountsForProvisionedPermissionSet(_ input: ListAccountsForProvisionedPermissionSetRequest, logger: Logger = .current) async throws -> ListAccountsForProvisionedPermissionSetResponse {
         try await self.client.execute(
             operation: "ListAccountsForProvisionedPermissionSet", 
             path: "/", 
@@ -1718,7 +1718,7 @@ public struct SSOAdmin: AWSService {
         nextToken: String? = nil,
         permissionSetArn: String,
         provisioningStatus: ProvisioningStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountsForProvisionedPermissionSetResponse {
         let input = ListAccountsForProvisionedPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -1733,7 +1733,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the access scopes and authorized targets associated with an application.
     @Sendable
     @inlinable
-    public func listApplicationAccessScopes(_ input: ListApplicationAccessScopesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationAccessScopesResponse {
+    public func listApplicationAccessScopes(_ input: ListApplicationAccessScopesRequest, logger: Logger = .current) async throws -> ListApplicationAccessScopesResponse {
         try await self.client.execute(
             operation: "ListApplicationAccessScopes", 
             path: "/", 
@@ -1755,7 +1755,7 @@ public struct SSOAdmin: AWSService {
         applicationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationAccessScopesResponse {
         let input = ListApplicationAccessScopesRequest(
             applicationArn: applicationArn, 
@@ -1768,7 +1768,7 @@ public struct SSOAdmin: AWSService {
     /// Lists Amazon Web Services account users that are assigned to an application.
     @Sendable
     @inlinable
-    public func listApplicationAssignments(_ input: ListApplicationAssignmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationAssignmentsResponse {
+    public func listApplicationAssignments(_ input: ListApplicationAssignmentsRequest, logger: Logger = .current) async throws -> ListApplicationAssignmentsResponse {
         try await self.client.execute(
             operation: "ListApplicationAssignments", 
             path: "/", 
@@ -1790,7 +1790,7 @@ public struct SSOAdmin: AWSService {
         applicationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationAssignmentsResponse {
         let input = ListApplicationAssignmentsRequest(
             applicationArn: applicationArn, 
@@ -1803,7 +1803,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the applications to which a specified principal is assigned. You must provide a filter when calling this action from a member account against your organization instance of IAM Identity Center. A filter is not required when called from the management account against an organization instance of IAM Identity Center, or from a member account against an account instance of IAM Identity Center in the same account.
     @Sendable
     @inlinable
-    public func listApplicationAssignmentsForPrincipal(_ input: ListApplicationAssignmentsForPrincipalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationAssignmentsForPrincipalResponse {
+    public func listApplicationAssignmentsForPrincipal(_ input: ListApplicationAssignmentsForPrincipalRequest, logger: Logger = .current) async throws -> ListApplicationAssignmentsForPrincipalResponse {
         try await self.client.execute(
             operation: "ListApplicationAssignmentsForPrincipal", 
             path: "/", 
@@ -1831,7 +1831,7 @@ public struct SSOAdmin: AWSService {
         nextToken: String? = nil,
         principalId: String,
         principalType: PrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationAssignmentsForPrincipalResponse {
         let input = ListApplicationAssignmentsForPrincipalRequest(
             filter: filter, 
@@ -1847,7 +1847,7 @@ public struct SSOAdmin: AWSService {
     /// Lists all of the authentication methods supported by the specified application.
     @Sendable
     @inlinable
-    public func listApplicationAuthenticationMethods(_ input: ListApplicationAuthenticationMethodsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationAuthenticationMethodsResponse {
+    public func listApplicationAuthenticationMethods(_ input: ListApplicationAuthenticationMethodsRequest, logger: Logger = .current) async throws -> ListApplicationAuthenticationMethodsResponse {
         try await self.client.execute(
             operation: "ListApplicationAuthenticationMethods", 
             path: "/", 
@@ -1867,7 +1867,7 @@ public struct SSOAdmin: AWSService {
     public func listApplicationAuthenticationMethods(
         applicationArn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationAuthenticationMethodsResponse {
         let input = ListApplicationAuthenticationMethodsRequest(
             applicationArn: applicationArn, 
@@ -1879,7 +1879,7 @@ public struct SSOAdmin: AWSService {
     /// List the grants associated with an application.
     @Sendable
     @inlinable
-    public func listApplicationGrants(_ input: ListApplicationGrantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationGrantsResponse {
+    public func listApplicationGrants(_ input: ListApplicationGrantsRequest, logger: Logger = .current) async throws -> ListApplicationGrantsResponse {
         try await self.client.execute(
             operation: "ListApplicationGrants", 
             path: "/", 
@@ -1899,7 +1899,7 @@ public struct SSOAdmin: AWSService {
     public func listApplicationGrants(
         applicationArn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationGrantsResponse {
         let input = ListApplicationGrantsRequest(
             applicationArn: applicationArn, 
@@ -1911,7 +1911,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the application providers configured in the IAM Identity Center identity store.
     @Sendable
     @inlinable
-    public func listApplicationProviders(_ input: ListApplicationProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationProvidersResponse {
+    public func listApplicationProviders(_ input: ListApplicationProvidersRequest, logger: Logger = .current) async throws -> ListApplicationProvidersResponse {
         try await self.client.execute(
             operation: "ListApplicationProviders", 
             path: "/", 
@@ -1931,7 +1931,7 @@ public struct SSOAdmin: AWSService {
     public func listApplicationProviders(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationProvidersResponse {
         let input = ListApplicationProvidersRequest(
             maxResults: maxResults, 
@@ -1943,7 +1943,7 @@ public struct SSOAdmin: AWSService {
     /// Lists all applications associated with the instance of IAM Identity Center. When listing applications for an organization instance in the management account, member accounts must use the applicationAccount parameter to filter the list to only applications created from that account. When listing applications for an account instance in the same member account, a filter is not required.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/", 
@@ -1967,7 +1967,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             filter: filter, 
@@ -1981,7 +1981,7 @@ public struct SSOAdmin: AWSService {
     /// Lists all customer managed policies attached to a specified PermissionSet.
     @Sendable
     @inlinable
-    public func listCustomerManagedPolicyReferencesInPermissionSet(_ input: ListCustomerManagedPolicyReferencesInPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomerManagedPolicyReferencesInPermissionSetResponse {
+    public func listCustomerManagedPolicyReferencesInPermissionSet(_ input: ListCustomerManagedPolicyReferencesInPermissionSetRequest, logger: Logger = .current) async throws -> ListCustomerManagedPolicyReferencesInPermissionSetResponse {
         try await self.client.execute(
             operation: "ListCustomerManagedPolicyReferencesInPermissionSet", 
             path: "/", 
@@ -2005,7 +2005,7 @@ public struct SSOAdmin: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomerManagedPolicyReferencesInPermissionSetResponse {
         let input = ListCustomerManagedPolicyReferencesInPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -2019,7 +2019,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the details of the organization and account instances of IAM Identity Center that were created in or visible to the account calling this API.
     @Sendable
     @inlinable
-    public func listInstances(_ input: ListInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstancesResponse {
+    public func listInstances(_ input: ListInstancesRequest, logger: Logger = .current) async throws -> ListInstancesResponse {
         try await self.client.execute(
             operation: "ListInstances", 
             path: "/", 
@@ -2039,7 +2039,7 @@ public struct SSOAdmin: AWSService {
     public func listInstances(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstancesResponse {
         let input = ListInstancesRequest(
             maxResults: maxResults, 
@@ -2051,7 +2051,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the Amazon Web Services managed policy that is attached to a specified permission set.
     @Sendable
     @inlinable
-    public func listManagedPoliciesInPermissionSet(_ input: ListManagedPoliciesInPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedPoliciesInPermissionSetResponse {
+    public func listManagedPoliciesInPermissionSet(_ input: ListManagedPoliciesInPermissionSetRequest, logger: Logger = .current) async throws -> ListManagedPoliciesInPermissionSetResponse {
         try await self.client.execute(
             operation: "ListManagedPoliciesInPermissionSet", 
             path: "/", 
@@ -2075,7 +2075,7 @@ public struct SSOAdmin: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedPoliciesInPermissionSetResponse {
         let input = ListManagedPoliciesInPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -2089,7 +2089,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the status of the permission set provisioning requests for a specified IAM Identity Center instance.
     @Sendable
     @inlinable
-    public func listPermissionSetProvisioningStatus(_ input: ListPermissionSetProvisioningStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPermissionSetProvisioningStatusResponse {
+    public func listPermissionSetProvisioningStatus(_ input: ListPermissionSetProvisioningStatusRequest, logger: Logger = .current) async throws -> ListPermissionSetProvisioningStatusResponse {
         try await self.client.execute(
             operation: "ListPermissionSetProvisioningStatus", 
             path: "/", 
@@ -2113,7 +2113,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPermissionSetProvisioningStatusResponse {
         let input = ListPermissionSetProvisioningStatusRequest(
             filter: filter, 
@@ -2127,7 +2127,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the PermissionSets in an IAM Identity Center instance.
     @Sendable
     @inlinable
-    public func listPermissionSets(_ input: ListPermissionSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPermissionSetsResponse {
+    public func listPermissionSets(_ input: ListPermissionSetsRequest, logger: Logger = .current) async throws -> ListPermissionSetsResponse {
         try await self.client.execute(
             operation: "ListPermissionSets", 
             path: "/", 
@@ -2149,7 +2149,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPermissionSetsResponse {
         let input = ListPermissionSetsRequest(
             instanceArn: instanceArn, 
@@ -2162,7 +2162,7 @@ public struct SSOAdmin: AWSService {
     /// Lists all the permission sets that are provisioned to a specified Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listPermissionSetsProvisionedToAccount(_ input: ListPermissionSetsProvisionedToAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPermissionSetsProvisionedToAccountResponse {
+    public func listPermissionSetsProvisionedToAccount(_ input: ListPermissionSetsProvisionedToAccountRequest, logger: Logger = .current) async throws -> ListPermissionSetsProvisionedToAccountResponse {
         try await self.client.execute(
             operation: "ListPermissionSetsProvisionedToAccount", 
             path: "/", 
@@ -2188,7 +2188,7 @@ public struct SSOAdmin: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         provisioningStatus: ProvisioningStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPermissionSetsProvisionedToAccountResponse {
         let input = ListPermissionSetsProvisionedToAccountRequest(
             accountId: accountId, 
@@ -2203,7 +2203,7 @@ public struct SSOAdmin: AWSService {
     /// Lists all enabled Regions of an IAM Identity Center instance, including those that are being added or removed. This operation returns Regions with ACTIVE, ADDING, or REMOVING status. The following actions are related to ListRegions:     AddRegion     RemoveRegion     DescribeRegion
     @Sendable
     @inlinable
-    public func listRegions(_ input: ListRegionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegionsResponse {
+    public func listRegions(_ input: ListRegionsRequest, logger: Logger = .current) async throws -> ListRegionsResponse {
         try await self.client.execute(
             operation: "ListRegions", 
             path: "/", 
@@ -2225,7 +2225,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegionsResponse {
         let input = ListRegionsRequest(
             instanceArn: instanceArn, 
@@ -2238,7 +2238,7 @@ public struct SSOAdmin: AWSService {
     /// Lists the tags that are attached to a specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2260,7 +2260,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             instanceArn: instanceArn, 
@@ -2273,7 +2273,7 @@ public struct SSOAdmin: AWSService {
     /// Lists all the trusted token issuers configured in an instance of IAM Identity Center.
     @Sendable
     @inlinable
-    public func listTrustedTokenIssuers(_ input: ListTrustedTokenIssuersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrustedTokenIssuersResponse {
+    public func listTrustedTokenIssuers(_ input: ListTrustedTokenIssuersRequest, logger: Logger = .current) async throws -> ListTrustedTokenIssuersResponse {
         try await self.client.execute(
             operation: "ListTrustedTokenIssuers", 
             path: "/", 
@@ -2295,7 +2295,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrustedTokenIssuersResponse {
         let input = ListTrustedTokenIssuersRequest(
             instanceArn: instanceArn, 
@@ -2308,7 +2308,7 @@ public struct SSOAdmin: AWSService {
     /// The process by which a specified permission set is provisioned to the specified target.
     @Sendable
     @inlinable
-    public func provisionPermissionSet(_ input: ProvisionPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProvisionPermissionSetResponse {
+    public func provisionPermissionSet(_ input: ProvisionPermissionSetRequest, logger: Logger = .current) async throws -> ProvisionPermissionSetResponse {
         try await self.client.execute(
             operation: "ProvisionPermissionSet", 
             path: "/", 
@@ -2332,7 +2332,7 @@ public struct SSOAdmin: AWSService {
         permissionSetArn: String,
         targetId: String? = nil,
         targetType: ProvisionTargetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProvisionPermissionSetResponse {
         let input = ProvisionPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -2346,7 +2346,7 @@ public struct SSOAdmin: AWSService {
     /// Adds or updates the list of authorized targets for an IAM Identity Center access scope for an application.
     @Sendable
     @inlinable
-    public func putApplicationAccessScope(_ input: PutApplicationAccessScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putApplicationAccessScope(_ input: PutApplicationAccessScopeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutApplicationAccessScope", 
             path: "/", 
@@ -2368,7 +2368,7 @@ public struct SSOAdmin: AWSService {
         applicationArn: String,
         authorizedTargets: [String]? = nil,
         scope: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutApplicationAccessScopeRequest(
             applicationArn: applicationArn, 
@@ -2381,7 +2381,7 @@ public struct SSOAdmin: AWSService {
     /// Configure how users gain access to an application. If AssignmentsRequired is true (default value), users don’t have access to the application unless an assignment is created using the CreateApplicationAssignment API. If false, all users have access to the application. If an assignment is created using CreateApplicationAssignment., the user retains access if AssignmentsRequired is set to true.
     @Sendable
     @inlinable
-    public func putApplicationAssignmentConfiguration(_ input: PutApplicationAssignmentConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutApplicationAssignmentConfigurationResponse {
+    public func putApplicationAssignmentConfiguration(_ input: PutApplicationAssignmentConfigurationRequest, logger: Logger = .current) async throws -> PutApplicationAssignmentConfigurationResponse {
         try await self.client.execute(
             operation: "PutApplicationAssignmentConfiguration", 
             path: "/", 
@@ -2401,7 +2401,7 @@ public struct SSOAdmin: AWSService {
     public func putApplicationAssignmentConfiguration(
         applicationArn: String,
         assignmentRequired: Bool = true,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutApplicationAssignmentConfigurationResponse {
         let input = PutApplicationAssignmentConfigurationRequest(
             applicationArn: applicationArn, 
@@ -2413,7 +2413,7 @@ public struct SSOAdmin: AWSService {
     /// Adds or updates an authentication method for an application.
     @Sendable
     @inlinable
-    public func putApplicationAuthenticationMethod(_ input: PutApplicationAuthenticationMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putApplicationAuthenticationMethod(_ input: PutApplicationAuthenticationMethodRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutApplicationAuthenticationMethod", 
             path: "/", 
@@ -2435,7 +2435,7 @@ public struct SSOAdmin: AWSService {
         applicationArn: String,
         authenticationMethod: AuthenticationMethod,
         authenticationMethodType: AuthenticationMethodType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutApplicationAuthenticationMethodRequest(
             applicationArn: applicationArn, 
@@ -2448,7 +2448,7 @@ public struct SSOAdmin: AWSService {
     /// Creates a configuration for an application to use grants. Conceptually grants are authorization to request actions related to tokens. This configuration will be used when parties are requesting and receiving tokens during the trusted identity propagation process. For more information on the IAM Identity Center supported grant workflows, see SAML 2.0 and OAuth 2.0. A grant is created between your applications and Identity Center instance which enables an application to use specified mechanisms to obtain tokens. These tokens are used by your applications to gain access to Amazon Web Services resources on behalf of users. The following elements are within these exchanges:    Requester - The application requesting access to Amazon Web Services resources.    Subject - Typically the user that is requesting access to Amazon Web Services resources.    Grant - Conceptually, a grant is authorization to access Amazon Web Services resources. These grants authorize token generation for authenticating access to the requester and for the request to make requests on behalf of the subjects. There are four types of grants:    AuthorizationCode - Allows an application to request authorization through a series of user-agent redirects.    JWT bearer  - Authorizes an application to exchange a JSON Web Token that came from an external identity provider. To learn more, see RFC 6479.    Refresh token - Enables application to request new access tokens to replace expiring or expired access tokens.    Exchange token - A grant that requests tokens from the authorization server by providing a ‘subject’ token with access scope authorizing trusted identity propagation to this application. To learn more, see RFC 8693.      Authorization server - IAM Identity Center requests tokens.   User credentials are never shared directly within these exchanges. Instead, applications use grants to request access tokens from IAM Identity Center. For more information, see RFC 6479.  Use cases    Connecting to custom applications.   Configuring an Amazon Web Services service to make calls to another Amazon Web Services services using JWT tokens.
     @Sendable
     @inlinable
-    public func putApplicationGrant(_ input: PutApplicationGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putApplicationGrant(_ input: PutApplicationGrantRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutApplicationGrant", 
             path: "/", 
@@ -2470,7 +2470,7 @@ public struct SSOAdmin: AWSService {
         applicationArn: String,
         grant: Grant,
         grantType: GrantType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutApplicationGrantRequest(
             applicationArn: applicationArn, 
@@ -2483,7 +2483,7 @@ public struct SSOAdmin: AWSService {
     /// Updates the session configuration for an application in IAM Identity Center. The session configuration determines how users can access an application. This includes whether user background sessions are enabled. User background sessions allow users to start a job on a supported Amazon Web Services managed application without having to remain signed in to an active session while the job runs.
     @Sendable
     @inlinable
-    public func putApplicationSessionConfiguration(_ input: PutApplicationSessionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutApplicationSessionConfigurationResponse {
+    public func putApplicationSessionConfiguration(_ input: PutApplicationSessionConfigurationRequest, logger: Logger = .current) async throws -> PutApplicationSessionConfigurationResponse {
         try await self.client.execute(
             operation: "PutApplicationSessionConfiguration", 
             path: "/", 
@@ -2503,7 +2503,7 @@ public struct SSOAdmin: AWSService {
     public func putApplicationSessionConfiguration(
         applicationArn: String,
         userBackgroundSessionApplicationStatus: UserBackgroundSessionApplicationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutApplicationSessionConfigurationResponse {
         let input = PutApplicationSessionConfigurationRequest(
             applicationArn: applicationArn, 
@@ -2515,7 +2515,7 @@ public struct SSOAdmin: AWSService {
     /// Attaches an inline policy to a permission set.  If the permission set is already referenced by one or more account assignments, you will need to call  ProvisionPermissionSet  after this action to apply the corresponding IAM policy updates to all assigned accounts.
     @Sendable
     @inlinable
-    public func putInlinePolicyToPermissionSet(_ input: PutInlinePolicyToPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInlinePolicyToPermissionSetResponse {
+    public func putInlinePolicyToPermissionSet(_ input: PutInlinePolicyToPermissionSetRequest, logger: Logger = .current) async throws -> PutInlinePolicyToPermissionSetResponse {
         try await self.client.execute(
             operation: "PutInlinePolicyToPermissionSet", 
             path: "/", 
@@ -2537,7 +2537,7 @@ public struct SSOAdmin: AWSService {
         inlinePolicy: String,
         instanceArn: String,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutInlinePolicyToPermissionSetResponse {
         let input = PutInlinePolicyToPermissionSetRequest(
             inlinePolicy: inlinePolicy, 
@@ -2550,7 +2550,7 @@ public struct SSOAdmin: AWSService {
     /// Attaches an Amazon Web Services managed or customer managed policy to the specified PermissionSet as a permissions boundary.
     @Sendable
     @inlinable
-    public func putPermissionsBoundaryToPermissionSet(_ input: PutPermissionsBoundaryToPermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPermissionsBoundaryToPermissionSetResponse {
+    public func putPermissionsBoundaryToPermissionSet(_ input: PutPermissionsBoundaryToPermissionSetRequest, logger: Logger = .current) async throws -> PutPermissionsBoundaryToPermissionSetResponse {
         try await self.client.execute(
             operation: "PutPermissionsBoundaryToPermissionSet", 
             path: "/", 
@@ -2572,7 +2572,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         permissionsBoundary: PermissionsBoundary,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPermissionsBoundaryToPermissionSetResponse {
         let input = PutPermissionsBoundaryToPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -2585,7 +2585,7 @@ public struct SSOAdmin: AWSService {
     /// Removes an additional Region from an IAM Identity Center instance. This operation initiates an asynchronous workflow to clean up IAM Identity Center resources in the specified additional Region. The Region status is set to REMOVING and the Region record is deleted when the workflow completes. The request must be made from the primary Region. The target Region cannot be the primary Region, and no other add or remove Region workflows can be in progress. The following actions are related to RemoveRegion:     AddRegion     DescribeRegion     ListRegions
     @Sendable
     @inlinable
-    public func removeRegion(_ input: RemoveRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveRegionResponse {
+    public func removeRegion(_ input: RemoveRegionRequest, logger: Logger = .current) async throws -> RemoveRegionResponse {
         try await self.client.execute(
             operation: "RemoveRegion", 
             path: "/", 
@@ -2605,7 +2605,7 @@ public struct SSOAdmin: AWSService {
     public func removeRegion(
         instanceArn: String,
         regionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveRegionResponse {
         let input = RemoveRegionRequest(
             instanceArn: instanceArn, 
@@ -2617,7 +2617,7 @@ public struct SSOAdmin: AWSService {
     /// Associates a set of tags with a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2639,7 +2639,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String? = nil,
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             instanceArn: instanceArn, 
@@ -2652,7 +2652,7 @@ public struct SSOAdmin: AWSService {
     /// Disassociates a set of tags from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2674,7 +2674,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String? = nil,
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             instanceArn: instanceArn, 
@@ -2687,7 +2687,7 @@ public struct SSOAdmin: AWSService {
     /// Updates application properties.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/", 
@@ -2713,7 +2713,7 @@ public struct SSOAdmin: AWSService {
         name: String? = nil,
         portalOptions: UpdateApplicationPortalOptions? = nil,
         status: ApplicationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationArn: applicationArn, 
@@ -2728,7 +2728,7 @@ public struct SSOAdmin: AWSService {
     /// Update the details for the instance of IAM Identity Center that is owned by the Amazon Web Services account. In a single UpdateInstance request, you can perform only one of the following operations:   Update the encryption configuration of the instance by specifying EncryptionConfiguration.   Enable permission sets for the instance by specifying PermissionSetsEnabled.   A request that specifies both EncryptionConfiguration and PermissionSetsEnabled returns a ValidationException. To perform both operations, call UpdateInstance separately for each. The two calls can be made in parallel.
     @Sendable
     @inlinable
-    public func updateInstance(_ input: UpdateInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInstanceResponse {
+    public func updateInstance(_ input: UpdateInstanceRequest, logger: Logger = .current) async throws -> UpdateInstanceResponse {
         try await self.client.execute(
             operation: "UpdateInstance", 
             path: "/", 
@@ -2752,7 +2752,7 @@ public struct SSOAdmin: AWSService {
         instanceArn: String,
         name: String? = nil,
         permissionSetsEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInstanceResponse {
         let input = UpdateInstanceRequest(
             encryptionConfiguration: encryptionConfiguration, 
@@ -2766,7 +2766,7 @@ public struct SSOAdmin: AWSService {
     /// Updates the IAM Identity Center identity store attributes that you can use with the IAM Identity Center instance for attributes-based access control (ABAC). When using an external identity provider as an identity source, you can pass attributes through the SAML assertion as an alternative to configuring attributes from the IAM Identity Center identity store. If a SAML assertion passes any of these attributes, IAM Identity Center replaces the attribute value with the value from the IAM Identity Center identity store. For more information about ABAC, see Attribute-Based Access Control in the IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func updateInstanceAccessControlAttributeConfiguration(_ input: UpdateInstanceAccessControlAttributeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInstanceAccessControlAttributeConfigurationResponse {
+    public func updateInstanceAccessControlAttributeConfiguration(_ input: UpdateInstanceAccessControlAttributeConfigurationRequest, logger: Logger = .current) async throws -> UpdateInstanceAccessControlAttributeConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateInstanceAccessControlAttributeConfiguration", 
             path: "/", 
@@ -2786,7 +2786,7 @@ public struct SSOAdmin: AWSService {
     public func updateInstanceAccessControlAttributeConfiguration(
         instanceAccessControlAttributeConfiguration: InstanceAccessControlAttributeConfiguration,
         instanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInstanceAccessControlAttributeConfigurationResponse {
         let input = UpdateInstanceAccessControlAttributeConfigurationRequest(
             instanceAccessControlAttributeConfiguration: instanceAccessControlAttributeConfiguration, 
@@ -2798,7 +2798,7 @@ public struct SSOAdmin: AWSService {
     /// Updates an existing permission set.
     @Sendable
     @inlinable
-    public func updatePermissionSet(_ input: UpdatePermissionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePermissionSetResponse {
+    public func updatePermissionSet(_ input: UpdatePermissionSetRequest, logger: Logger = .current) async throws -> UpdatePermissionSetResponse {
         try await self.client.execute(
             operation: "UpdatePermissionSet", 
             path: "/", 
@@ -2824,7 +2824,7 @@ public struct SSOAdmin: AWSService {
         permissionSetArn: String,
         relayState: String? = nil,
         sessionDuration: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePermissionSetResponse {
         let input = UpdatePermissionSetRequest(
             description: description, 
@@ -2839,7 +2839,7 @@ public struct SSOAdmin: AWSService {
     /// Updates the name of the trusted token issuer, or the path of a source attribute or destination attribute for a trusted token issuer configuration.  Updating this trusted token issuer configuration might cause users to lose access to any applications that are configured to use the trusted token issuer.
     @Sendable
     @inlinable
-    public func updateTrustedTokenIssuer(_ input: UpdateTrustedTokenIssuerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrustedTokenIssuerResponse {
+    public func updateTrustedTokenIssuer(_ input: UpdateTrustedTokenIssuerRequest, logger: Logger = .current) async throws -> UpdateTrustedTokenIssuerResponse {
         try await self.client.execute(
             operation: "UpdateTrustedTokenIssuer", 
             path: "/", 
@@ -2861,7 +2861,7 @@ public struct SSOAdmin: AWSService {
         name: String? = nil,
         trustedTokenIssuerArn: String,
         trustedTokenIssuerConfiguration: TrustedTokenIssuerUpdateConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrustedTokenIssuerResponse {
         let input = UpdateTrustedTokenIssuerRequest(
             name: name, 
@@ -2893,7 +2893,7 @@ extension SSOAdmin {
     @inlinable
     public func listAccountAssignmentCreationStatusPaginator(
         _ input: ListAccountAssignmentCreationStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountAssignmentCreationStatusRequest, ListAccountAssignmentCreationStatusResponse> {
         return .init(
             input: input,
@@ -2915,7 +2915,7 @@ extension SSOAdmin {
         filter: OperationStatusFilter? = nil,
         instanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountAssignmentCreationStatusRequest, ListAccountAssignmentCreationStatusResponse> {
         let input = ListAccountAssignmentCreationStatusRequest(
             filter: filter, 
@@ -2933,7 +2933,7 @@ extension SSOAdmin {
     @inlinable
     public func listAccountAssignmentDeletionStatusPaginator(
         _ input: ListAccountAssignmentDeletionStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountAssignmentDeletionStatusRequest, ListAccountAssignmentDeletionStatusResponse> {
         return .init(
             input: input,
@@ -2955,7 +2955,7 @@ extension SSOAdmin {
         filter: OperationStatusFilter? = nil,
         instanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountAssignmentDeletionStatusRequest, ListAccountAssignmentDeletionStatusResponse> {
         let input = ListAccountAssignmentDeletionStatusRequest(
             filter: filter, 
@@ -2973,7 +2973,7 @@ extension SSOAdmin {
     @inlinable
     public func listAccountAssignmentsPaginator(
         _ input: ListAccountAssignmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountAssignmentsRequest, ListAccountAssignmentsResponse> {
         return .init(
             input: input,
@@ -2997,7 +2997,7 @@ extension SSOAdmin {
         instanceArn: String,
         maxResults: Int? = nil,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountAssignmentsRequest, ListAccountAssignmentsResponse> {
         let input = ListAccountAssignmentsRequest(
             accountId: accountId, 
@@ -3016,7 +3016,7 @@ extension SSOAdmin {
     @inlinable
     public func listAccountAssignmentsForPrincipalPaginator(
         _ input: ListAccountAssignmentsForPrincipalRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountAssignmentsForPrincipalRequest, ListAccountAssignmentsForPrincipalResponse> {
         return .init(
             input: input,
@@ -3042,7 +3042,7 @@ extension SSOAdmin {
         maxResults: Int? = nil,
         principalId: String,
         principalType: PrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountAssignmentsForPrincipalRequest, ListAccountAssignmentsForPrincipalResponse> {
         let input = ListAccountAssignmentsForPrincipalRequest(
             filter: filter, 
@@ -3062,7 +3062,7 @@ extension SSOAdmin {
     @inlinable
     public func listAccountsForProvisionedPermissionSetPaginator(
         _ input: ListAccountsForProvisionedPermissionSetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountsForProvisionedPermissionSetRequest, ListAccountsForProvisionedPermissionSetResponse> {
         return .init(
             input: input,
@@ -3086,7 +3086,7 @@ extension SSOAdmin {
         maxResults: Int? = nil,
         permissionSetArn: String,
         provisioningStatus: ProvisioningStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountsForProvisionedPermissionSetRequest, ListAccountsForProvisionedPermissionSetResponse> {
         let input = ListAccountsForProvisionedPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -3105,7 +3105,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationAccessScopesPaginator(
         _ input: ListApplicationAccessScopesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationAccessScopesRequest, ListApplicationAccessScopesResponse> {
         return .init(
             input: input,
@@ -3125,7 +3125,7 @@ extension SSOAdmin {
     public func listApplicationAccessScopesPaginator(
         applicationArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationAccessScopesRequest, ListApplicationAccessScopesResponse> {
         let input = ListApplicationAccessScopesRequest(
             applicationArn: applicationArn, 
@@ -3142,7 +3142,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationAssignmentsPaginator(
         _ input: ListApplicationAssignmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationAssignmentsRequest, ListApplicationAssignmentsResponse> {
         return .init(
             input: input,
@@ -3162,7 +3162,7 @@ extension SSOAdmin {
     public func listApplicationAssignmentsPaginator(
         applicationArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationAssignmentsRequest, ListApplicationAssignmentsResponse> {
         let input = ListApplicationAssignmentsRequest(
             applicationArn: applicationArn, 
@@ -3179,7 +3179,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationAssignmentsForPrincipalPaginator(
         _ input: ListApplicationAssignmentsForPrincipalRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationAssignmentsForPrincipalRequest, ListApplicationAssignmentsForPrincipalResponse> {
         return .init(
             input: input,
@@ -3205,7 +3205,7 @@ extension SSOAdmin {
         maxResults: Int? = nil,
         principalId: String,
         principalType: PrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationAssignmentsForPrincipalRequest, ListApplicationAssignmentsForPrincipalResponse> {
         let input = ListApplicationAssignmentsForPrincipalRequest(
             filter: filter, 
@@ -3225,7 +3225,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationAuthenticationMethodsPaginator(
         _ input: ListApplicationAuthenticationMethodsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationAuthenticationMethodsRequest, ListApplicationAuthenticationMethodsResponse> {
         return .init(
             input: input,
@@ -3243,7 +3243,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationAuthenticationMethodsPaginator(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationAuthenticationMethodsRequest, ListApplicationAuthenticationMethodsResponse> {
         let input = ListApplicationAuthenticationMethodsRequest(
             applicationArn: applicationArn
@@ -3259,7 +3259,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationGrantsPaginator(
         _ input: ListApplicationGrantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationGrantsRequest, ListApplicationGrantsResponse> {
         return .init(
             input: input,
@@ -3277,7 +3277,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationGrantsPaginator(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationGrantsRequest, ListApplicationGrantsResponse> {
         let input = ListApplicationGrantsRequest(
             applicationArn: applicationArn
@@ -3293,7 +3293,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationProvidersPaginator(
         _ input: ListApplicationProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationProvidersRequest, ListApplicationProvidersResponse> {
         return .init(
             input: input,
@@ -3311,7 +3311,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationProvidersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationProvidersRequest, ListApplicationProvidersResponse> {
         let input = ListApplicationProvidersRequest(
             maxResults: maxResults
@@ -3327,7 +3327,7 @@ extension SSOAdmin {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -3349,7 +3349,7 @@ extension SSOAdmin {
         filter: ListApplicationsFilter? = nil,
         instanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             filter: filter, 
@@ -3367,7 +3367,7 @@ extension SSOAdmin {
     @inlinable
     public func listCustomerManagedPolicyReferencesInPermissionSetPaginator(
         _ input: ListCustomerManagedPolicyReferencesInPermissionSetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomerManagedPolicyReferencesInPermissionSetRequest, ListCustomerManagedPolicyReferencesInPermissionSetResponse> {
         return .init(
             input: input,
@@ -3389,7 +3389,7 @@ extension SSOAdmin {
         instanceArn: String,
         maxResults: Int? = nil,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomerManagedPolicyReferencesInPermissionSetRequest, ListCustomerManagedPolicyReferencesInPermissionSetResponse> {
         let input = ListCustomerManagedPolicyReferencesInPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -3407,7 +3407,7 @@ extension SSOAdmin {
     @inlinable
     public func listInstancesPaginator(
         _ input: ListInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         return .init(
             input: input,
@@ -3425,7 +3425,7 @@ extension SSOAdmin {
     @inlinable
     public func listInstancesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         let input = ListInstancesRequest(
             maxResults: maxResults
@@ -3441,7 +3441,7 @@ extension SSOAdmin {
     @inlinable
     public func listManagedPoliciesInPermissionSetPaginator(
         _ input: ListManagedPoliciesInPermissionSetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedPoliciesInPermissionSetRequest, ListManagedPoliciesInPermissionSetResponse> {
         return .init(
             input: input,
@@ -3463,7 +3463,7 @@ extension SSOAdmin {
         instanceArn: String,
         maxResults: Int? = nil,
         permissionSetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedPoliciesInPermissionSetRequest, ListManagedPoliciesInPermissionSetResponse> {
         let input = ListManagedPoliciesInPermissionSetRequest(
             instanceArn: instanceArn, 
@@ -3481,7 +3481,7 @@ extension SSOAdmin {
     @inlinable
     public func listPermissionSetProvisioningStatusPaginator(
         _ input: ListPermissionSetProvisioningStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPermissionSetProvisioningStatusRequest, ListPermissionSetProvisioningStatusResponse> {
         return .init(
             input: input,
@@ -3503,7 +3503,7 @@ extension SSOAdmin {
         filter: OperationStatusFilter? = nil,
         instanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPermissionSetProvisioningStatusRequest, ListPermissionSetProvisioningStatusResponse> {
         let input = ListPermissionSetProvisioningStatusRequest(
             filter: filter, 
@@ -3521,7 +3521,7 @@ extension SSOAdmin {
     @inlinable
     public func listPermissionSetsPaginator(
         _ input: ListPermissionSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPermissionSetsRequest, ListPermissionSetsResponse> {
         return .init(
             input: input,
@@ -3541,7 +3541,7 @@ extension SSOAdmin {
     public func listPermissionSetsPaginator(
         instanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPermissionSetsRequest, ListPermissionSetsResponse> {
         let input = ListPermissionSetsRequest(
             instanceArn: instanceArn, 
@@ -3558,7 +3558,7 @@ extension SSOAdmin {
     @inlinable
     public func listPermissionSetsProvisionedToAccountPaginator(
         _ input: ListPermissionSetsProvisionedToAccountRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPermissionSetsProvisionedToAccountRequest, ListPermissionSetsProvisionedToAccountResponse> {
         return .init(
             input: input,
@@ -3582,7 +3582,7 @@ extension SSOAdmin {
         instanceArn: String,
         maxResults: Int? = nil,
         provisioningStatus: ProvisioningStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPermissionSetsProvisionedToAccountRequest, ListPermissionSetsProvisionedToAccountResponse> {
         let input = ListPermissionSetsProvisionedToAccountRequest(
             accountId: accountId, 
@@ -3601,7 +3601,7 @@ extension SSOAdmin {
     @inlinable
     public func listRegionsPaginator(
         _ input: ListRegionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegionsRequest, ListRegionsResponse> {
         return .init(
             input: input,
@@ -3621,7 +3621,7 @@ extension SSOAdmin {
     public func listRegionsPaginator(
         instanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegionsRequest, ListRegionsResponse> {
         let input = ListRegionsRequest(
             instanceArn: instanceArn, 
@@ -3638,7 +3638,7 @@ extension SSOAdmin {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -3658,7 +3658,7 @@ extension SSOAdmin {
     public func listTagsForResourcePaginator(
         instanceArn: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             instanceArn: instanceArn, 
@@ -3675,7 +3675,7 @@ extension SSOAdmin {
     @inlinable
     public func listTrustedTokenIssuersPaginator(
         _ input: ListTrustedTokenIssuersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrustedTokenIssuersRequest, ListTrustedTokenIssuersResponse> {
         return .init(
             input: input,
@@ -3695,7 +3695,7 @@ extension SSOAdmin {
     public func listTrustedTokenIssuersPaginator(
         instanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrustedTokenIssuersRequest, ListTrustedTokenIssuersResponse> {
         let input = ListTrustedTokenIssuersRequest(
             instanceArn: instanceArn, 

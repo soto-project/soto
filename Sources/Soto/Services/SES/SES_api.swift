@@ -132,7 +132,7 @@ public struct SES: AWSService {
     /// Creates a receipt rule set by cloning an existing one. All receipt rules and configurations are copied to the new receipt rule set and are completely independent of the source rule set. For information about setting up rule sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func cloneReceiptRuleSet(_ input: CloneReceiptRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CloneReceiptRuleSetResponse {
+    public func cloneReceiptRuleSet(_ input: CloneReceiptRuleSetRequest, logger: Logger = .current) async throws -> CloneReceiptRuleSetResponse {
         try await self.client.execute(
             operation: "CloneReceiptRuleSet", 
             path: "/", 
@@ -152,7 +152,7 @@ public struct SES: AWSService {
     public func cloneReceiptRuleSet(
         originalRuleSetName: String,
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CloneReceiptRuleSetResponse {
         let input = CloneReceiptRuleSetRequest(
             originalRuleSetName: originalRuleSetName, 
@@ -164,7 +164,7 @@ public struct SES: AWSService {
     /// Creates a configuration set. Configuration sets enable you to publish email sending events. For information about using configuration sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createConfigurationSet(_ input: CreateConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationSetResponse {
+    public func createConfigurationSet(_ input: CreateConfigurationSetRequest, logger: Logger = .current) async throws -> CreateConfigurationSetResponse {
         try await self.client.execute(
             operation: "CreateConfigurationSet", 
             path: "/", 
@@ -182,7 +182,7 @@ public struct SES: AWSService {
     @inlinable
     public func createConfigurationSet(
         configurationSet: ConfigurationSet,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationSetResponse {
         let input = CreateConfigurationSetRequest(
             configurationSet: configurationSet
@@ -193,7 +193,7 @@ public struct SES: AWSService {
     /// Creates a configuration set event destination.  When you create or update an event destination, you must provide one, and only one, destination. The destination can be CloudWatch, Amazon Kinesis Firehose, or Amazon Simple Notification Service (Amazon SNS).  An event destination is the Amazon Web Services service to which Amazon SES publishes the email sending events associated with a configuration set. For information about using configuration sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createConfigurationSetEventDestination(_ input: CreateConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationSetEventDestinationResponse {
+    public func createConfigurationSetEventDestination(_ input: CreateConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> CreateConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "CreateConfigurationSetEventDestination", 
             path: "/", 
@@ -213,7 +213,7 @@ public struct SES: AWSService {
     public func createConfigurationSetEventDestination(
         configurationSetName: String,
         eventDestination: EventDestination,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationSetEventDestinationResponse {
         let input = CreateConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -225,7 +225,7 @@ public struct SES: AWSService {
     /// Creates an association between a configuration set and a custom domain for open and click event tracking.  By default, images and links used for tracking open and click events are hosted on domains operated by Amazon SES. You can configure a subdomain of your own to handle these events. For information about using custom domains, see the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func createConfigurationSetTrackingOptions(_ input: CreateConfigurationSetTrackingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationSetTrackingOptionsResponse {
+    public func createConfigurationSetTrackingOptions(_ input: CreateConfigurationSetTrackingOptionsRequest, logger: Logger = .current) async throws -> CreateConfigurationSetTrackingOptionsResponse {
         try await self.client.execute(
             operation: "CreateConfigurationSetTrackingOptions", 
             path: "/", 
@@ -245,7 +245,7 @@ public struct SES: AWSService {
     public func createConfigurationSetTrackingOptions(
         configurationSetName: String,
         trackingOptions: TrackingOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationSetTrackingOptionsResponse {
         let input = CreateConfigurationSetTrackingOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -257,7 +257,7 @@ public struct SES: AWSService {
     /// Creates a new custom verification email template. For more information about custom verification email templates, see Using Custom Verification Email Templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createCustomVerificationEmailTemplate(_ input: CreateCustomVerificationEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createCustomVerificationEmailTemplate(_ input: CreateCustomVerificationEmailTemplateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateCustomVerificationEmailTemplate", 
             path: "/", 
@@ -285,7 +285,7 @@ public struct SES: AWSService {
         templateContent: String,
         templateName: String,
         templateSubject: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateCustomVerificationEmailTemplateRequest(
             failureRedirectionURL: failureRedirectionURL, 
@@ -301,7 +301,7 @@ public struct SES: AWSService {
     /// Creates a new IP address filter. For information about setting up IP address filters, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createReceiptFilter(_ input: CreateReceiptFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReceiptFilterResponse {
+    public func createReceiptFilter(_ input: CreateReceiptFilterRequest, logger: Logger = .current) async throws -> CreateReceiptFilterResponse {
         try await self.client.execute(
             operation: "CreateReceiptFilter", 
             path: "/", 
@@ -319,7 +319,7 @@ public struct SES: AWSService {
     @inlinable
     public func createReceiptFilter(
         filter: ReceiptFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReceiptFilterResponse {
         let input = CreateReceiptFilterRequest(
             filter: filter
@@ -330,7 +330,7 @@ public struct SES: AWSService {
     /// Creates a receipt rule. For information about setting up receipt rules, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createReceiptRule(_ input: CreateReceiptRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReceiptRuleResponse {
+    public func createReceiptRule(_ input: CreateReceiptRuleRequest, logger: Logger = .current) async throws -> CreateReceiptRuleResponse {
         try await self.client.execute(
             operation: "CreateReceiptRule", 
             path: "/", 
@@ -352,7 +352,7 @@ public struct SES: AWSService {
         after: String? = nil,
         rule: ReceiptRule,
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReceiptRuleResponse {
         let input = CreateReceiptRuleRequest(
             after: after, 
@@ -365,7 +365,7 @@ public struct SES: AWSService {
     /// Creates an empty receipt rule set. For information about setting up receipt rule sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createReceiptRuleSet(_ input: CreateReceiptRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReceiptRuleSetResponse {
+    public func createReceiptRuleSet(_ input: CreateReceiptRuleSetRequest, logger: Logger = .current) async throws -> CreateReceiptRuleSetResponse {
         try await self.client.execute(
             operation: "CreateReceiptRuleSet", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct SES: AWSService {
     @inlinable
     public func createReceiptRuleSet(
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReceiptRuleSetResponse {
         let input = CreateReceiptRuleSetRequest(
             ruleSetName: ruleSetName
@@ -394,7 +394,7 @@ public struct SES: AWSService {
     /// Creates an email template. Email templates enable you to send personalized email to one or more destinations in a single operation. For more information, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateResponse {
+    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = .current) async throws -> CreateTemplateResponse {
         try await self.client.execute(
             operation: "CreateTemplate", 
             path: "/", 
@@ -412,7 +412,7 @@ public struct SES: AWSService {
     @inlinable
     public func createTemplate(
         template: Template,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateResponse {
         let input = CreateTemplateRequest(
             template: template
@@ -423,7 +423,7 @@ public struct SES: AWSService {
     /// Deletes a configuration set. Configuration sets enable you to publish email sending events. For information about using configuration sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteConfigurationSet(_ input: DeleteConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationSetResponse {
+    public func deleteConfigurationSet(_ input: DeleteConfigurationSetRequest, logger: Logger = .current) async throws -> DeleteConfigurationSetResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationSet", 
             path: "/", 
@@ -441,7 +441,7 @@ public struct SES: AWSService {
     @inlinable
     public func deleteConfigurationSet(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationSetResponse {
         let input = DeleteConfigurationSetRequest(
             configurationSetName: configurationSetName
@@ -452,7 +452,7 @@ public struct SES: AWSService {
     /// Deletes a configuration set event destination. Configuration set event destinations are associated with configuration sets, which enable you to publish email sending events. For information about using configuration sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteConfigurationSetEventDestination(_ input: DeleteConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationSetEventDestinationResponse {
+    public func deleteConfigurationSetEventDestination(_ input: DeleteConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> DeleteConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationSetEventDestination", 
             path: "/", 
@@ -472,7 +472,7 @@ public struct SES: AWSService {
     public func deleteConfigurationSetEventDestination(
         configurationSetName: String,
         eventDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationSetEventDestinationResponse {
         let input = DeleteConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -484,7 +484,7 @@ public struct SES: AWSService {
     /// Deletes an association between a configuration set and a custom domain for open and click event tracking. By default, images and links used for tracking open and click events are hosted on domains operated by Amazon SES. You can configure a subdomain of your own to handle these events. For information about using custom domains, see the Amazon SES Developer Guide.  Deleting this kind of association results in emails sent using the specified configuration set to capture open and click events using the standard, Amazon SES-operated domains.
     @Sendable
     @inlinable
-    public func deleteConfigurationSetTrackingOptions(_ input: DeleteConfigurationSetTrackingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationSetTrackingOptionsResponse {
+    public func deleteConfigurationSetTrackingOptions(_ input: DeleteConfigurationSetTrackingOptionsRequest, logger: Logger = .current) async throws -> DeleteConfigurationSetTrackingOptionsResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationSetTrackingOptions", 
             path: "/", 
@@ -502,7 +502,7 @@ public struct SES: AWSService {
     @inlinable
     public func deleteConfigurationSetTrackingOptions(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationSetTrackingOptionsResponse {
         let input = DeleteConfigurationSetTrackingOptionsRequest(
             configurationSetName: configurationSetName
@@ -513,7 +513,7 @@ public struct SES: AWSService {
     /// Deletes an existing custom verification email template.  For more information about custom verification email templates, see Using Custom Verification Email Templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteCustomVerificationEmailTemplate(_ input: DeleteCustomVerificationEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCustomVerificationEmailTemplate(_ input: DeleteCustomVerificationEmailTemplateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCustomVerificationEmailTemplate", 
             path: "/", 
@@ -531,7 +531,7 @@ public struct SES: AWSService {
     @inlinable
     public func deleteCustomVerificationEmailTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCustomVerificationEmailTemplateRequest(
             templateName: templateName
@@ -542,7 +542,7 @@ public struct SES: AWSService {
     /// Deletes the specified identity (an email address or a domain) from the list of verified identities. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteIdentity(_ input: DeleteIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdentityResponse {
+    public func deleteIdentity(_ input: DeleteIdentityRequest, logger: Logger = .current) async throws -> DeleteIdentityResponse {
         try await self.client.execute(
             operation: "DeleteIdentity", 
             path: "/", 
@@ -560,7 +560,7 @@ public struct SES: AWSService {
     @inlinable
     public func deleteIdentity(
         identity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdentityResponse {
         let input = DeleteIdentityRequest(
             identity: identity
@@ -571,7 +571,7 @@ public struct SES: AWSService {
     /// Deletes the specified sending authorization policy for the given identity (an email address or a domain). This operation returns successfully even if a policy with the specified name does not exist.  This operation is for the identity owner only. If you have not verified the identity, it returns an error.  Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteIdentityPolicy(_ input: DeleteIdentityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdentityPolicyResponse {
+    public func deleteIdentityPolicy(_ input: DeleteIdentityPolicyRequest, logger: Logger = .current) async throws -> DeleteIdentityPolicyResponse {
         try await self.client.execute(
             operation: "DeleteIdentityPolicy", 
             path: "/", 
@@ -591,7 +591,7 @@ public struct SES: AWSService {
     public func deleteIdentityPolicy(
         identity: String,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdentityPolicyResponse {
         let input = DeleteIdentityPolicyRequest(
             identity: identity, 
@@ -603,7 +603,7 @@ public struct SES: AWSService {
     /// Deletes the specified IP address filter. For information about managing IP address filters, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteReceiptFilter(_ input: DeleteReceiptFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReceiptFilterResponse {
+    public func deleteReceiptFilter(_ input: DeleteReceiptFilterRequest, logger: Logger = .current) async throws -> DeleteReceiptFilterResponse {
         try await self.client.execute(
             operation: "DeleteReceiptFilter", 
             path: "/", 
@@ -621,7 +621,7 @@ public struct SES: AWSService {
     @inlinable
     public func deleteReceiptFilter(
         filterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReceiptFilterResponse {
         let input = DeleteReceiptFilterRequest(
             filterName: filterName
@@ -632,7 +632,7 @@ public struct SES: AWSService {
     /// Deletes the specified receipt rule. For information about managing receipt rules, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteReceiptRule(_ input: DeleteReceiptRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReceiptRuleResponse {
+    public func deleteReceiptRule(_ input: DeleteReceiptRuleRequest, logger: Logger = .current) async throws -> DeleteReceiptRuleResponse {
         try await self.client.execute(
             operation: "DeleteReceiptRule", 
             path: "/", 
@@ -652,7 +652,7 @@ public struct SES: AWSService {
     public func deleteReceiptRule(
         ruleName: String,
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReceiptRuleResponse {
         let input = DeleteReceiptRuleRequest(
             ruleName: ruleName, 
@@ -664,7 +664,7 @@ public struct SES: AWSService {
     /// Deletes the specified receipt rule set and all of the receipt rules it contains.  The currently active rule set cannot be deleted.  For information about managing receipt rule sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteReceiptRuleSet(_ input: DeleteReceiptRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReceiptRuleSetResponse {
+    public func deleteReceiptRuleSet(_ input: DeleteReceiptRuleSetRequest, logger: Logger = .current) async throws -> DeleteReceiptRuleSetResponse {
         try await self.client.execute(
             operation: "DeleteReceiptRuleSet", 
             path: "/", 
@@ -682,7 +682,7 @@ public struct SES: AWSService {
     @inlinable
     public func deleteReceiptRuleSet(
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReceiptRuleSetResponse {
         let input = DeleteReceiptRuleSetRequest(
             ruleSetName: ruleSetName
@@ -693,7 +693,7 @@ public struct SES: AWSService {
     /// Deletes an email template. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTemplateResponse {
+    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = .current) async throws -> DeleteTemplateResponse {
         try await self.client.execute(
             operation: "DeleteTemplate", 
             path: "/", 
@@ -711,7 +711,7 @@ public struct SES: AWSService {
     @inlinable
     public func deleteTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTemplateResponse {
         let input = DeleteTemplateRequest(
             templateName: templateName
@@ -722,7 +722,7 @@ public struct SES: AWSService {
     /// Deprecated. Use the DeleteIdentity operation to delete email addresses and domains.
     @Sendable
     @inlinable
-    public func deleteVerifiedEmailAddress(_ input: DeleteVerifiedEmailAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVerifiedEmailAddress(_ input: DeleteVerifiedEmailAddressRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVerifiedEmailAddress", 
             path: "/", 
@@ -740,7 +740,7 @@ public struct SES: AWSService {
     @inlinable
     public func deleteVerifiedEmailAddress(
         emailAddress: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVerifiedEmailAddressRequest(
             emailAddress: emailAddress
@@ -751,7 +751,7 @@ public struct SES: AWSService {
     /// Returns the metadata and receipt rules for the receipt rule set that is currently active. For information about setting up receipt rule sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func describeActiveReceiptRuleSet(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeActiveReceiptRuleSetResponse {
+    public func describeActiveReceiptRuleSet(logger: Logger = .current) async throws -> DescribeActiveReceiptRuleSetResponse {
         try await self.client.execute(
             operation: "DescribeActiveReceiptRuleSet", 
             path: "/", 
@@ -764,7 +764,7 @@ public struct SES: AWSService {
     /// Returns the details of the specified configuration set. For information about using configuration sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func describeConfigurationSet(_ input: DescribeConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationSetResponse {
+    public func describeConfigurationSet(_ input: DescribeConfigurationSetRequest, logger: Logger = .current) async throws -> DescribeConfigurationSetResponse {
         try await self.client.execute(
             operation: "DescribeConfigurationSet", 
             path: "/", 
@@ -784,7 +784,7 @@ public struct SES: AWSService {
     public func describeConfigurationSet(
         configurationSetAttributeNames: [ConfigurationSetAttribute]? = nil,
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationSetResponse {
         let input = DescribeConfigurationSetRequest(
             configurationSetAttributeNames: configurationSetAttributeNames, 
@@ -796,7 +796,7 @@ public struct SES: AWSService {
     /// Returns the details of the specified receipt rule. For information about setting up receipt rules, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func describeReceiptRule(_ input: DescribeReceiptRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReceiptRuleResponse {
+    public func describeReceiptRule(_ input: DescribeReceiptRuleRequest, logger: Logger = .current) async throws -> DescribeReceiptRuleResponse {
         try await self.client.execute(
             operation: "DescribeReceiptRule", 
             path: "/", 
@@ -816,7 +816,7 @@ public struct SES: AWSService {
     public func describeReceiptRule(
         ruleName: String,
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReceiptRuleResponse {
         let input = DescribeReceiptRuleRequest(
             ruleName: ruleName, 
@@ -828,7 +828,7 @@ public struct SES: AWSService {
     /// Returns the details of the specified receipt rule set. For information about managing receipt rule sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func describeReceiptRuleSet(_ input: DescribeReceiptRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReceiptRuleSetResponse {
+    public func describeReceiptRuleSet(_ input: DescribeReceiptRuleSetRequest, logger: Logger = .current) async throws -> DescribeReceiptRuleSetResponse {
         try await self.client.execute(
             operation: "DescribeReceiptRuleSet", 
             path: "/", 
@@ -846,7 +846,7 @@ public struct SES: AWSService {
     @inlinable
     public func describeReceiptRuleSet(
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReceiptRuleSetResponse {
         let input = DescribeReceiptRuleSetRequest(
             ruleSetName: ruleSetName
@@ -857,7 +857,7 @@ public struct SES: AWSService {
     /// Returns the email sending status of the Amazon SES account for the current Region. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getAccountSendingEnabled(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSendingEnabledResponse {
+    public func getAccountSendingEnabled(logger: Logger = .current) async throws -> GetAccountSendingEnabledResponse {
         try await self.client.execute(
             operation: "GetAccountSendingEnabled", 
             path: "/", 
@@ -870,7 +870,7 @@ public struct SES: AWSService {
     /// Returns the custom email verification template for the template name you specify. For more information about custom verification email templates, see Using Custom Verification Email Templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getCustomVerificationEmailTemplate(_ input: GetCustomVerificationEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomVerificationEmailTemplateResponse {
+    public func getCustomVerificationEmailTemplate(_ input: GetCustomVerificationEmailTemplateRequest, logger: Logger = .current) async throws -> GetCustomVerificationEmailTemplateResponse {
         try await self.client.execute(
             operation: "GetCustomVerificationEmailTemplate", 
             path: "/", 
@@ -888,7 +888,7 @@ public struct SES: AWSService {
     @inlinable
     public func getCustomVerificationEmailTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomVerificationEmailTemplateResponse {
         let input = GetCustomVerificationEmailTemplateRequest(
             templateName: templateName
@@ -899,7 +899,7 @@ public struct SES: AWSService {
     /// Returns the current status of Easy DKIM signing for an entity. For domain name identities, this operation also returns the DKIM tokens that are required for Easy DKIM signing, and whether Amazon SES has successfully verified that these tokens have been published. This operation takes a list of identities as input and returns the following information for each:   Whether Easy DKIM signing is enabled or disabled.   A set of DKIM tokens that represent the identity. If the identity is an email address, the tokens represent the domain of that address.   Whether Amazon SES has successfully verified the DKIM tokens published in the domain's DNS. This information is only returned for domain name identities, not for email addresses.   This operation is throttled at one request per second and can only get DKIM attributes for up to 100 identities at a time. For more information about creating DNS records using DKIM tokens, go to the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func getIdentityDkimAttributes(_ input: GetIdentityDkimAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityDkimAttributesResponse {
+    public func getIdentityDkimAttributes(_ input: GetIdentityDkimAttributesRequest, logger: Logger = .current) async throws -> GetIdentityDkimAttributesResponse {
         try await self.client.execute(
             operation: "GetIdentityDkimAttributes", 
             path: "/", 
@@ -917,7 +917,7 @@ public struct SES: AWSService {
     @inlinable
     public func getIdentityDkimAttributes(
         identities: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityDkimAttributesResponse {
         let input = GetIdentityDkimAttributesRequest(
             identities: identities
@@ -928,7 +928,7 @@ public struct SES: AWSService {
     /// Returns the custom MAIL FROM attributes for a list of identities (email addresses : domains). This operation is throttled at one request per second and can only get custom MAIL FROM attributes for up to 100 identities at a time.
     @Sendable
     @inlinable
-    public func getIdentityMailFromDomainAttributes(_ input: GetIdentityMailFromDomainAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityMailFromDomainAttributesResponse {
+    public func getIdentityMailFromDomainAttributes(_ input: GetIdentityMailFromDomainAttributesRequest, logger: Logger = .current) async throws -> GetIdentityMailFromDomainAttributesResponse {
         try await self.client.execute(
             operation: "GetIdentityMailFromDomainAttributes", 
             path: "/", 
@@ -946,7 +946,7 @@ public struct SES: AWSService {
     @inlinable
     public func getIdentityMailFromDomainAttributes(
         identities: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityMailFromDomainAttributesResponse {
         let input = GetIdentityMailFromDomainAttributesRequest(
             identities: identities
@@ -957,7 +957,7 @@ public struct SES: AWSService {
     /// Given a list of verified identities (email addresses and/or domains), returns a structure describing identity notification attributes. This operation is throttled at one request per second and can only get notification attributes for up to 100 identities at a time. For more information about using notifications with Amazon SES, see the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func getIdentityNotificationAttributes(_ input: GetIdentityNotificationAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityNotificationAttributesResponse {
+    public func getIdentityNotificationAttributes(_ input: GetIdentityNotificationAttributesRequest, logger: Logger = .current) async throws -> GetIdentityNotificationAttributesResponse {
         try await self.client.execute(
             operation: "GetIdentityNotificationAttributes", 
             path: "/", 
@@ -975,7 +975,7 @@ public struct SES: AWSService {
     @inlinable
     public func getIdentityNotificationAttributes(
         identities: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityNotificationAttributesResponse {
         let input = GetIdentityNotificationAttributesRequest(
             identities: identities
@@ -986,7 +986,7 @@ public struct SES: AWSService {
     /// Returns the requested sending authorization policies for the given identity (an email address or a domain). The policies are returned as a map of policy names to policy contents. You can retrieve a maximum of 20 policies at a time.  This operation is for the identity owner only. If you have not verified the identity, it returns an error.  Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getIdentityPolicies(_ input: GetIdentityPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityPoliciesResponse {
+    public func getIdentityPolicies(_ input: GetIdentityPoliciesRequest, logger: Logger = .current) async throws -> GetIdentityPoliciesResponse {
         try await self.client.execute(
             operation: "GetIdentityPolicies", 
             path: "/", 
@@ -1006,7 +1006,7 @@ public struct SES: AWSService {
     public func getIdentityPolicies(
         identity: String,
         policyNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityPoliciesResponse {
         let input = GetIdentityPoliciesRequest(
             identity: identity, 
@@ -1018,7 +1018,7 @@ public struct SES: AWSService {
     /// Given a list of identities (email addresses and/or domains), returns the verification status and (for domain identities) the verification token for each identity. The verification status of an email address is "Pending" until the email address owner clicks the link within the verification email that Amazon SES sent to that address. If the email address owner clicks the link within 24 hours, the verification status of the email address changes to "Success". If the link is not clicked within 24 hours, the verification status changes to "Failed." In that case, to verify the email address, you must restart the verification process from the beginning. For domain identities, the domain's verification status is "Pending" as Amazon SES searches for the required TXT record in the DNS settings of the domain. When Amazon SES detects the record, the domain's verification status changes to "Success". If Amazon SES is unable to detect the record within 72 hours, the domain's verification status changes to "Failed." In that case, to verify the domain, you must restart the verification process from the beginning. This operation is throttled at one request per second and can only get verification attributes for up to 100 identities at a time.
     @Sendable
     @inlinable
-    public func getIdentityVerificationAttributes(_ input: GetIdentityVerificationAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityVerificationAttributesResponse {
+    public func getIdentityVerificationAttributes(_ input: GetIdentityVerificationAttributesRequest, logger: Logger = .current) async throws -> GetIdentityVerificationAttributesResponse {
         try await self.client.execute(
             operation: "GetIdentityVerificationAttributes", 
             path: "/", 
@@ -1036,7 +1036,7 @@ public struct SES: AWSService {
     @inlinable
     public func getIdentityVerificationAttributes(
         identities: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityVerificationAttributesResponse {
         let input = GetIdentityVerificationAttributesRequest(
             identities: identities
@@ -1047,7 +1047,7 @@ public struct SES: AWSService {
     /// Provides the sending limits for the Amazon SES account.  You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getSendQuota(logger: Logger = AWSClient.loggingDisabled) async throws -> GetSendQuotaResponse {
+    public func getSendQuota(logger: Logger = .current) async throws -> GetSendQuotaResponse {
         try await self.client.execute(
             operation: "GetSendQuota", 
             path: "/", 
@@ -1060,7 +1060,7 @@ public struct SES: AWSService {
     /// Provides sending statistics for the current Amazon Web Services Region. The result is a list of data points, representing the last two weeks of sending activity. Each data point in the list contains statistics for a 15-minute period of time. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getSendStatistics(logger: Logger = AWSClient.loggingDisabled) async throws -> GetSendStatisticsResponse {
+    public func getSendStatistics(logger: Logger = .current) async throws -> GetSendStatisticsResponse {
         try await self.client.execute(
             operation: "GetSendStatistics", 
             path: "/", 
@@ -1073,7 +1073,7 @@ public struct SES: AWSService {
     /// Displays the template object (which includes the Subject line, HTML part and text part) for the template you specify. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getTemplate(_ input: GetTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateResponse {
+    public func getTemplate(_ input: GetTemplateRequest, logger: Logger = .current) async throws -> GetTemplateResponse {
         try await self.client.execute(
             operation: "GetTemplate", 
             path: "/", 
@@ -1091,7 +1091,7 @@ public struct SES: AWSService {
     @inlinable
     public func getTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateResponse {
         let input = GetTemplateRequest(
             templateName: templateName
@@ -1102,7 +1102,7 @@ public struct SES: AWSService {
     /// Provides a list of the configuration sets associated with your Amazon SES account in the current Amazon Web Services Region. For information about using configuration sets, see Monitoring Your Amazon SES Sending Activity in the Amazon SES Developer Guide.  You can execute this operation no more than once per second. This operation returns up to 1,000 configuration sets each time it is run. If your Amazon SES account has more than 1,000 configuration sets, this operation also returns NextToken. You can then execute the ListConfigurationSets operation again, passing the NextToken parameter and the value of the NextToken element to retrieve additional results.
     @Sendable
     @inlinable
-    public func listConfigurationSets(_ input: ListConfigurationSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationSetsResponse {
+    public func listConfigurationSets(_ input: ListConfigurationSetsRequest, logger: Logger = .current) async throws -> ListConfigurationSetsResponse {
         try await self.client.execute(
             operation: "ListConfigurationSets", 
             path: "/", 
@@ -1122,7 +1122,7 @@ public struct SES: AWSService {
     public func listConfigurationSets(
         maxItems: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationSetsResponse {
         let input = ListConfigurationSetsRequest(
             maxItems: maxItems, 
@@ -1134,7 +1134,7 @@ public struct SES: AWSService {
     /// Lists the existing custom verification email templates for your account in the current Amazon Web Services Region. For more information about custom verification email templates, see Using Custom Verification Email Templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func listCustomVerificationEmailTemplates(_ input: ListCustomVerificationEmailTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomVerificationEmailTemplatesResponse {
+    public func listCustomVerificationEmailTemplates(_ input: ListCustomVerificationEmailTemplatesRequest, logger: Logger = .current) async throws -> ListCustomVerificationEmailTemplatesResponse {
         try await self.client.execute(
             operation: "ListCustomVerificationEmailTemplates", 
             path: "/", 
@@ -1154,7 +1154,7 @@ public struct SES: AWSService {
     public func listCustomVerificationEmailTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomVerificationEmailTemplatesResponse {
         let input = ListCustomVerificationEmailTemplatesRequest(
             maxResults: maxResults, 
@@ -1166,7 +1166,7 @@ public struct SES: AWSService {
     /// Returns a list containing all of the identities (email addresses and domains) for your Amazon Web Services account in the current Amazon Web Services Region, regardless of verification status. You can execute this operation no more than once per second.  It's recommended that for successive pagination calls of this API, you continue to the use the same parameter/value pairs as used in the original call, e.g., if you used IdentityType=Domain in the the original call and received a NextToken in the response, you should continue providing the IdentityType=Domain parameter for further NextToken calls; however, if you didn't provide the IdentityType parameter in the original call, then continue to not provide it for successive pagination calls. Using this protocol will ensure consistent results.
     @Sendable
     @inlinable
-    public func listIdentities(_ input: ListIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentitiesResponse {
+    public func listIdentities(_ input: ListIdentitiesRequest, logger: Logger = .current) async throws -> ListIdentitiesResponse {
         try await self.client.execute(
             operation: "ListIdentities", 
             path: "/", 
@@ -1188,7 +1188,7 @@ public struct SES: AWSService {
         identityType: IdentityType? = nil,
         maxItems: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentitiesResponse {
         let input = ListIdentitiesRequest(
             identityType: identityType, 
@@ -1201,7 +1201,7 @@ public struct SES: AWSService {
     /// Returns a list of sending authorization policies that are attached to the given identity (an email address or a domain). This operation returns only a list. To get the actual policy content, use GetIdentityPolicies.  This operation is for the identity owner only. If you have not verified the identity, it returns an error.  Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func listIdentityPolicies(_ input: ListIdentityPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentityPoliciesResponse {
+    public func listIdentityPolicies(_ input: ListIdentityPoliciesRequest, logger: Logger = .current) async throws -> ListIdentityPoliciesResponse {
         try await self.client.execute(
             operation: "ListIdentityPolicies", 
             path: "/", 
@@ -1219,7 +1219,7 @@ public struct SES: AWSService {
     @inlinable
     public func listIdentityPolicies(
         identity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentityPoliciesResponse {
         let input = ListIdentityPoliciesRequest(
             identity: identity
@@ -1230,7 +1230,7 @@ public struct SES: AWSService {
     /// Lists the IP address filters associated with your Amazon Web Services account in the current Amazon Web Services Region. For information about managing IP address filters, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func listReceiptFilters(logger: Logger = AWSClient.loggingDisabled) async throws -> ListReceiptFiltersResponse {
+    public func listReceiptFilters(logger: Logger = .current) async throws -> ListReceiptFiltersResponse {
         try await self.client.execute(
             operation: "ListReceiptFilters", 
             path: "/", 
@@ -1243,7 +1243,7 @@ public struct SES: AWSService {
     /// Lists the receipt rule sets that exist under your Amazon Web Services account in the current Amazon Web Services Region. If there are additional receipt rule sets to be retrieved, you receive a NextToken that you can provide to the next call to ListReceiptRuleSets to retrieve the additional entries. For information about managing receipt rule sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func listReceiptRuleSets(_ input: ListReceiptRuleSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReceiptRuleSetsResponse {
+    public func listReceiptRuleSets(_ input: ListReceiptRuleSetsRequest, logger: Logger = .current) async throws -> ListReceiptRuleSetsResponse {
         try await self.client.execute(
             operation: "ListReceiptRuleSets", 
             path: "/", 
@@ -1261,7 +1261,7 @@ public struct SES: AWSService {
     @inlinable
     public func listReceiptRuleSets(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReceiptRuleSetsResponse {
         let input = ListReceiptRuleSetsRequest(
             nextToken: nextToken
@@ -1272,7 +1272,7 @@ public struct SES: AWSService {
     /// Lists the email templates present in your Amazon SES account in the current Amazon Web Services Region. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplatesResponse {
+    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = .current) async throws -> ListTemplatesResponse {
         try await self.client.execute(
             operation: "ListTemplates", 
             path: "/", 
@@ -1292,7 +1292,7 @@ public struct SES: AWSService {
     public func listTemplates(
         maxItems: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplatesResponse {
         let input = ListTemplatesRequest(
             maxItems: maxItems, 
@@ -1304,7 +1304,7 @@ public struct SES: AWSService {
     /// Deprecated. Use the ListIdentities operation to list the email addresses and domains associated with your account.
     @Sendable
     @inlinable
-    public func listVerifiedEmailAddresses(logger: Logger = AWSClient.loggingDisabled) async throws -> ListVerifiedEmailAddressesResponse {
+    public func listVerifiedEmailAddresses(logger: Logger = .current) async throws -> ListVerifiedEmailAddressesResponse {
         try await self.client.execute(
             operation: "ListVerifiedEmailAddresses", 
             path: "/", 
@@ -1317,7 +1317,7 @@ public struct SES: AWSService {
     /// Adds or updates the delivery options for a configuration set.
     @Sendable
     @inlinable
-    public func putConfigurationSetDeliveryOptions(_ input: PutConfigurationSetDeliveryOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetDeliveryOptionsResponse {
+    public func putConfigurationSetDeliveryOptions(_ input: PutConfigurationSetDeliveryOptionsRequest, logger: Logger = .current) async throws -> PutConfigurationSetDeliveryOptionsResponse {
         try await self.client.execute(
             operation: "PutConfigurationSetDeliveryOptions", 
             path: "/", 
@@ -1337,7 +1337,7 @@ public struct SES: AWSService {
     public func putConfigurationSetDeliveryOptions(
         configurationSetName: String,
         deliveryOptions: DeliveryOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationSetDeliveryOptionsResponse {
         let input = PutConfigurationSetDeliveryOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -1349,7 +1349,7 @@ public struct SES: AWSService {
     /// Adds or updates a sending authorization policy for the specified identity (an email address or a domain).  This operation is for the identity owner only. If you have not verified the identity, it returns an error.  Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func putIdentityPolicy(_ input: PutIdentityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIdentityPolicyResponse {
+    public func putIdentityPolicy(_ input: PutIdentityPolicyRequest, logger: Logger = .current) async throws -> PutIdentityPolicyResponse {
         try await self.client.execute(
             operation: "PutIdentityPolicy", 
             path: "/", 
@@ -1371,7 +1371,7 @@ public struct SES: AWSService {
         identity: String,
         policy: String,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutIdentityPolicyResponse {
         let input = PutIdentityPolicyRequest(
             identity: identity, 
@@ -1384,7 +1384,7 @@ public struct SES: AWSService {
     /// Reorders the receipt rules within a receipt rule set.  All of the rules in the rule set must be represented in this request. That is, it is error if the reorder request doesn't explicitly position all of the rules.  For information about managing receipt rule sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func reorderReceiptRuleSet(_ input: ReorderReceiptRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReorderReceiptRuleSetResponse {
+    public func reorderReceiptRuleSet(_ input: ReorderReceiptRuleSetRequest, logger: Logger = .current) async throws -> ReorderReceiptRuleSetResponse {
         try await self.client.execute(
             operation: "ReorderReceiptRuleSet", 
             path: "/", 
@@ -1404,7 +1404,7 @@ public struct SES: AWSService {
     public func reorderReceiptRuleSet(
         ruleNames: [String],
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReorderReceiptRuleSetResponse {
         let input = ReorderReceiptRuleSetRequest(
             ruleNames: ruleNames, 
@@ -1416,7 +1416,7 @@ public struct SES: AWSService {
     /// Generates and sends a bounce message to the sender of an email you received through Amazon SES. You can only use this operation on an email up to 24 hours after you receive it.  You cannot use this operation to send generic bounces for mail that was not received by Amazon SES.  For information about receiving email through Amazon SES, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func sendBounce(_ input: SendBounceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendBounceResponse {
+    public func sendBounce(_ input: SendBounceRequest, logger: Logger = .current) async throws -> SendBounceResponse {
         try await self.client.execute(
             operation: "SendBounce", 
             path: "/", 
@@ -1444,7 +1444,7 @@ public struct SES: AWSService {
         explanation: String? = nil,
         messageDsn: MessageDsn? = nil,
         originalMessageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendBounceResponse {
         let input = SendBounceRequest(
             bouncedRecipientInfoList: bouncedRecipientInfoList, 
@@ -1460,7 +1460,7 @@ public struct SES: AWSService {
     /// Composes an email message to multiple destinations. The message body is created using an email template. To send email using this operation, your call must meet the following requirements:   The call must refer to an existing email template. You can create email templates using CreateTemplate.   The message must be sent from a verified email address or domain.   If your account is still in the Amazon SES sandbox, you may send only to verified addresses or domains, or to email addresses associated with the Amazon SES Mailbox Simulator. For more information, see Verifying Email Addresses and Domains in the Amazon SES Developer Guide.    The maximum message size is 10 MB.   Each Destination parameter must include at least one recipient email address. The recipient address can be a To: address, a CC: address, or a BCC: address. If a recipient email address is invalid (that is, it is not in the format UserName@[SubDomain.]Domain.TopLevelDomain), the entire message is rejected, even if the message contains other recipients that are valid.   The message may not include more than 50 recipients, across the To:, CC: and BCC: fields. If you need to send an email message to a larger audience, you can divide your recipient list into groups of 50 or fewer, and then call the SendBulkTemplatedEmail operation several times to send the message to each group.   The number of destinations you can contact in a single call can be limited by your account's maximum sending rate.
     @Sendable
     @inlinable
-    public func sendBulkTemplatedEmail(_ input: SendBulkTemplatedEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendBulkTemplatedEmailResponse {
+    public func sendBulkTemplatedEmail(_ input: SendBulkTemplatedEmailRequest, logger: Logger = .current) async throws -> SendBulkTemplatedEmailResponse {
         try await self.client.execute(
             operation: "SendBulkTemplatedEmail", 
             path: "/", 
@@ -1498,7 +1498,7 @@ public struct SES: AWSService {
         sourceArn: String? = nil,
         template: String,
         templateArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendBulkTemplatedEmailResponse {
         let input = SendBulkTemplatedEmailRequest(
             configurationSetName: configurationSetName, 
@@ -1519,7 +1519,7 @@ public struct SES: AWSService {
     /// Adds an email address to the list of identities for your Amazon SES account in the current Amazon Web Services Region and attempts to verify it. As a result of executing this operation, a customized verification email is sent to the specified address. To use this operation, you must first create a custom verification email template. For more information about creating and using custom verification email templates, see Using Custom Verification Email Templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func sendCustomVerificationEmail(_ input: SendCustomVerificationEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendCustomVerificationEmailResponse {
+    public func sendCustomVerificationEmail(_ input: SendCustomVerificationEmailRequest, logger: Logger = .current) async throws -> SendCustomVerificationEmailResponse {
         try await self.client.execute(
             operation: "SendCustomVerificationEmail", 
             path: "/", 
@@ -1541,7 +1541,7 @@ public struct SES: AWSService {
         configurationSetName: String? = nil,
         emailAddress: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendCustomVerificationEmailResponse {
         let input = SendCustomVerificationEmailRequest(
             configurationSetName: configurationSetName, 
@@ -1554,7 +1554,7 @@ public struct SES: AWSService {
     /// Composes an email message and immediately queues it for sending. To send email using this operation, your message must meet the following requirements:   The message must be sent from a verified email address or domain. If you attempt to send email using a non-verified address or domain, the operation results in an "Email address not verified" error.    If your account is still in the Amazon SES sandbox, you may only send to verified addresses or domains, or to email addresses associated with the Amazon SES Mailbox Simulator. For more information, see Verifying Email Addresses and Domains in the Amazon SES Developer Guide.    The maximum message size is 10 MB.   The message must include at least one recipient email address. The recipient address can be a To: address, a CC: address, or a BCC: address. If a recipient email address is invalid (that is, it is not in the format UserName@[SubDomain.]Domain.TopLevelDomain), the entire message is rejected, even if the message contains other recipients that are valid.   The message may not include more than 50 recipients, across the To:, CC: and BCC: fields. If you need to send an email message to a larger audience, you can divide your recipient list into groups of 50 or fewer, and then call the SendEmail operation several times to send the message to each group.    For every message that you send, the total number of recipients (including each recipient in the To:, CC: and BCC: fields) is counted against the maximum number of emails you can send in a 24-hour period (your sending quota). For more information about sending quotas in Amazon SES, see Managing Your Amazon SES Sending Limits in the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func sendEmail(_ input: SendEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendEmailResponse {
+    public func sendEmail(_ input: SendEmailRequest, logger: Logger = .current) async throws -> SendEmailResponse {
         try await self.client.execute(
             operation: "SendEmail", 
             path: "/", 
@@ -1588,7 +1588,7 @@ public struct SES: AWSService {
         source: String,
         sourceArn: String? = nil,
         tags: [MessageTag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendEmailResponse {
         let input = SendEmailRequest(
             configurationSetName: configurationSetName, 
@@ -1607,7 +1607,7 @@ public struct SES: AWSService {
     /// Composes an email message and immediately queues it for sending. This operation is more flexible than the SendEmail operation. When you use the SendRawEmail operation, you can specify the headers of the message as well as its content. This flexibility is useful, for example, when you need to send a multipart MIME email (such a message that contains both a text and an HTML version). You can also use this operation to send messages that include attachments. The SendRawEmail operation has the following requirements:   You can only send email from verified email addresses or domains. If you try to send email from an address that isn't verified, the operation results in an "Email address not verified" error.   If your account is still in the Amazon SES sandbox, you can only send email to other verified addresses in your account, or to addresses that are associated with the Amazon SES mailbox simulator.   The maximum message size, including attachments, is 10 MB.   Each message has to include at least one recipient address. A recipient address includes any address on the To:, CC:, or BCC: lines.   If you send a single message to more than one recipient address, and one of the recipient addresses isn't in a valid format (that is, it's not in the format UserName@[SubDomain.]Domain.TopLevelDomain), Amazon SES rejects the entire message, even if the other addresses are valid.   Each message can include up to 50 recipient addresses across the To:, CC:, or BCC: lines. If you need to send a single message to more than 50 recipients, you have to split the list of recipient addresses into groups of less than 50 recipients, and send separate messages to each group.   Amazon SES allows you to specify 8-bit Content-Transfer-Encoding for MIME message parts. However, if Amazon SES has to modify the contents of your message (for example, if you use open and click tracking), 8-bit content isn't preserved. For this reason, we highly recommend that you encode all content that isn't 7-bit ASCII. For more information, see MIME Encoding in the Amazon SES Developer Guide.   Additionally, keep the following considerations in mind when using the SendRawEmail operation:   Although you can customize the message headers when using the SendRawEmail operation, Amazon SES automatically applies its own Message-ID and Date headers; if you passed these headers when creating the message, they are overwritten by the values that Amazon SES provides.   If you are using sending authorization to send on behalf of another user, SendRawEmail enables you to specify the cross-account identity for the email's Source, From, and Return-Path parameters in one of two ways: you can pass optional parameters SourceArn, FromArn, and/or ReturnPathArn, or you can include the following X-headers in the header of your raw email:    X-SES-SOURCE-ARN     X-SES-FROM-ARN     X-SES-RETURN-PATH-ARN     Don't include these X-headers in the DKIM signature. Amazon SES removes these before it sends the email.  If you only specify the SourceIdentityArn parameter, Amazon SES sets the From and Return-Path addresses to the same identity that you specified. For more information about sending authorization, see the Using Sending Authorization with Amazon SES in the Amazon SES Developer Guide.    For every message that you send, the total number of recipients (including each recipient in the To:, CC: and BCC: fields) is counted against the maximum number of emails you can send in a 24-hour period (your sending quota). For more information about sending quotas in Amazon SES, see Managing Your Amazon SES Sending Limits in the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func sendRawEmail(_ input: SendRawEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendRawEmailResponse {
+    public func sendRawEmail(_ input: SendRawEmailRequest, logger: Logger = .current) async throws -> SendRawEmailResponse {
         try await self.client.execute(
             operation: "SendRawEmail", 
             path: "/", 
@@ -1639,7 +1639,7 @@ public struct SES: AWSService {
         source: String? = nil,
         sourceArn: String? = nil,
         tags: [MessageTag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendRawEmailResponse {
         let input = SendRawEmailRequest(
             configurationSetName: configurationSetName, 
@@ -1657,7 +1657,7 @@ public struct SES: AWSService {
     /// Composes an email message using an email template and immediately queues it for sending. To send email using this operation, your call must meet the following requirements:   The call must refer to an existing email template. You can create email templates using the CreateTemplate operation.   The message must be sent from a verified email address or domain.   If your account is still in the Amazon SES sandbox, you may only send to verified addresses or domains, or to email addresses associated with the Amazon SES Mailbox Simulator. For more information, see Verifying Email Addresses and Domains in the Amazon SES Developer Guide.    The maximum message size is 10 MB.   Calls to the SendTemplatedEmail operation may only include one Destination parameter. A destination is a set of recipients that receives the same version of the email. The Destination parameter can include up to 50 recipients, across the To:, CC: and BCC: fields.   The Destination parameter must include at least one recipient email address. The recipient address can be a To: address, a CC: address, or a BCC: address. If a recipient email address is invalid (that is, it is not in the format UserName@[SubDomain.]Domain.TopLevelDomain), the entire message is rejected, even if the message contains other recipients that are valid.    If your call to the SendTemplatedEmail operation includes all of the required parameters, Amazon SES accepts it and returns a Message ID. However, if Amazon SES can't render the email because the template contains errors, it doesn't send the email. Additionally, because it already accepted the message, Amazon SES doesn't return a message stating that it was unable to send the email. For these reasons, we highly recommend that you set up Amazon SES to send you notifications when Rendering Failure events occur. For more information, see Sending Personalized Email Using the Amazon SES API in the Amazon Simple Email Service Developer Guide.
     @Sendable
     @inlinable
-    public func sendTemplatedEmail(_ input: SendTemplatedEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendTemplatedEmailResponse {
+    public func sendTemplatedEmail(_ input: SendTemplatedEmailRequest, logger: Logger = .current) async throws -> SendTemplatedEmailResponse {
         try await self.client.execute(
             operation: "SendTemplatedEmail", 
             path: "/", 
@@ -1695,7 +1695,7 @@ public struct SES: AWSService {
         template: String,
         templateArn: String? = nil,
         templateData: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendTemplatedEmailResponse {
         let input = SendTemplatedEmailRequest(
             configurationSetName: configurationSetName, 
@@ -1716,7 +1716,7 @@ public struct SES: AWSService {
     /// Sets the specified receipt rule set as the active receipt rule set.  To disable your email-receiving through Amazon SES completely, you can call this operation with RuleSetName set to null.  For information about managing receipt rule sets, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func setActiveReceiptRuleSet(_ input: SetActiveReceiptRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetActiveReceiptRuleSetResponse {
+    public func setActiveReceiptRuleSet(_ input: SetActiveReceiptRuleSetRequest, logger: Logger = .current) async throws -> SetActiveReceiptRuleSetResponse {
         try await self.client.execute(
             operation: "SetActiveReceiptRuleSet", 
             path: "/", 
@@ -1734,7 +1734,7 @@ public struct SES: AWSService {
     @inlinable
     public func setActiveReceiptRuleSet(
         ruleSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetActiveReceiptRuleSetResponse {
         let input = SetActiveReceiptRuleSetRequest(
             ruleSetName: ruleSetName
@@ -1745,7 +1745,7 @@ public struct SES: AWSService {
     /// Enables or disables Easy DKIM signing of email sent from an identity. If Easy DKIM signing is enabled for a domain, then Amazon SES uses DKIM to sign all email that it sends from addresses on that domain. If Easy DKIM signing is enabled for an email address, then Amazon SES uses DKIM to sign all email it sends from that address.  For email addresses (for example, user@example.com), you can only enable DKIM signing if the corresponding domain (in this case, example.com) has been set up to use Easy DKIM.  You can enable DKIM signing for an identity at any time after you start the verification process for the identity, even if the verification process isn't complete.  You can execute this operation no more than once per second. For more information about Easy DKIM signing, go to the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func setIdentityDkimEnabled(_ input: SetIdentityDkimEnabledRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetIdentityDkimEnabledResponse {
+    public func setIdentityDkimEnabled(_ input: SetIdentityDkimEnabledRequest, logger: Logger = .current) async throws -> SetIdentityDkimEnabledResponse {
         try await self.client.execute(
             operation: "SetIdentityDkimEnabled", 
             path: "/", 
@@ -1765,7 +1765,7 @@ public struct SES: AWSService {
     public func setIdentityDkimEnabled(
         dkimEnabled: Bool = false,
         identity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetIdentityDkimEnabledResponse {
         let input = SetIdentityDkimEnabledRequest(
             dkimEnabled: dkimEnabled, 
@@ -1777,7 +1777,7 @@ public struct SES: AWSService {
     /// Given an identity (an email address or a domain), enables or disables whether Amazon SES forwards bounce and complaint notifications as email. Feedback forwarding can only be disabled when Amazon Simple Notification Service (Amazon SNS) topics are specified for both bounces and complaints.  Feedback forwarding does not apply to delivery notifications. Delivery notifications are only available through Amazon SNS.  You can execute this operation no more than once per second. For more information about using notifications with Amazon SES, see the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func setIdentityFeedbackForwardingEnabled(_ input: SetIdentityFeedbackForwardingEnabledRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetIdentityFeedbackForwardingEnabledResponse {
+    public func setIdentityFeedbackForwardingEnabled(_ input: SetIdentityFeedbackForwardingEnabledRequest, logger: Logger = .current) async throws -> SetIdentityFeedbackForwardingEnabledResponse {
         try await self.client.execute(
             operation: "SetIdentityFeedbackForwardingEnabled", 
             path: "/", 
@@ -1797,7 +1797,7 @@ public struct SES: AWSService {
     public func setIdentityFeedbackForwardingEnabled(
         forwardingEnabled: Bool = false,
         identity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetIdentityFeedbackForwardingEnabledResponse {
         let input = SetIdentityFeedbackForwardingEnabledRequest(
             forwardingEnabled: forwardingEnabled, 
@@ -1809,7 +1809,7 @@ public struct SES: AWSService {
     /// Given an identity (an email address or a domain), sets whether Amazon SES includes the original email headers in the Amazon Simple Notification Service (Amazon SNS) notifications of a specified type. You can execute this operation no more than once per second. For more information about using notifications with Amazon SES, see the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func setIdentityHeadersInNotificationsEnabled(_ input: SetIdentityHeadersInNotificationsEnabledRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetIdentityHeadersInNotificationsEnabledResponse {
+    public func setIdentityHeadersInNotificationsEnabled(_ input: SetIdentityHeadersInNotificationsEnabledRequest, logger: Logger = .current) async throws -> SetIdentityHeadersInNotificationsEnabledResponse {
         try await self.client.execute(
             operation: "SetIdentityHeadersInNotificationsEnabled", 
             path: "/", 
@@ -1831,7 +1831,7 @@ public struct SES: AWSService {
         enabled: Bool = false,
         identity: String,
         notificationType: NotificationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetIdentityHeadersInNotificationsEnabledResponse {
         let input = SetIdentityHeadersInNotificationsEnabledRequest(
             enabled: enabled, 
@@ -1844,7 +1844,7 @@ public struct SES: AWSService {
     /// Enables or disables the custom MAIL FROM domain setup for a verified identity (an email address or a domain).  To send emails using the specified MAIL FROM domain, you must add an MX record to your MAIL FROM domain's DNS settings. To ensure that your emails pass Sender Policy Framework (SPF) checks, you must also add or update an SPF record. For more information, see the Amazon SES Developer Guide.  You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func setIdentityMailFromDomain(_ input: SetIdentityMailFromDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetIdentityMailFromDomainResponse {
+    public func setIdentityMailFromDomain(_ input: SetIdentityMailFromDomainRequest, logger: Logger = .current) async throws -> SetIdentityMailFromDomainResponse {
         try await self.client.execute(
             operation: "SetIdentityMailFromDomain", 
             path: "/", 
@@ -1866,7 +1866,7 @@ public struct SES: AWSService {
         behaviorOnMXFailure: BehaviorOnMXFailure? = nil,
         identity: String,
         mailFromDomain: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetIdentityMailFromDomainResponse {
         let input = SetIdentityMailFromDomainRequest(
             behaviorOnMXFailure: behaviorOnMXFailure, 
@@ -1879,7 +1879,7 @@ public struct SES: AWSService {
     /// Sets an Amazon Simple Notification Service (Amazon SNS) topic to use when delivering notifications. When you use this operation, you specify a verified identity, such as an email address or domain. When you send an email that uses the chosen identity in the Source field, Amazon SES sends notifications to the topic you specified. You can send bounce, complaint, or delivery notifications (or any combination of the three) to the Amazon SNS topic that you specify. You can execute this operation no more than once per second. For more information about feedback notification, see the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func setIdentityNotificationTopic(_ input: SetIdentityNotificationTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetIdentityNotificationTopicResponse {
+    public func setIdentityNotificationTopic(_ input: SetIdentityNotificationTopicRequest, logger: Logger = .current) async throws -> SetIdentityNotificationTopicResponse {
         try await self.client.execute(
             operation: "SetIdentityNotificationTopic", 
             path: "/", 
@@ -1901,7 +1901,7 @@ public struct SES: AWSService {
         identity: String,
         notificationType: NotificationType,
         snsTopic: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetIdentityNotificationTopicResponse {
         let input = SetIdentityNotificationTopicRequest(
             identity: identity, 
@@ -1914,7 +1914,7 @@ public struct SES: AWSService {
     /// Sets the position of the specified receipt rule in the receipt rule set. For information about managing receipt rules, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func setReceiptRulePosition(_ input: SetReceiptRulePositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetReceiptRulePositionResponse {
+    public func setReceiptRulePosition(_ input: SetReceiptRulePositionRequest, logger: Logger = .current) async throws -> SetReceiptRulePositionResponse {
         try await self.client.execute(
             operation: "SetReceiptRulePosition", 
             path: "/", 
@@ -1936,7 +1936,7 @@ public struct SES: AWSService {
         after: String? = nil,
         ruleName: String,
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetReceiptRulePositionResponse {
         let input = SetReceiptRulePositionRequest(
             after: after, 
@@ -1949,7 +1949,7 @@ public struct SES: AWSService {
     /// Creates a preview of the MIME content of an email when provided with a template and a set of replacement data. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func testRenderTemplate(_ input: TestRenderTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestRenderTemplateResponse {
+    public func testRenderTemplate(_ input: TestRenderTemplateRequest, logger: Logger = .current) async throws -> TestRenderTemplateResponse {
         try await self.client.execute(
             operation: "TestRenderTemplate", 
             path: "/", 
@@ -1969,7 +1969,7 @@ public struct SES: AWSService {
     public func testRenderTemplate(
         templateData: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestRenderTemplateResponse {
         let input = TestRenderTemplateRequest(
             templateData: templateData, 
@@ -1981,7 +1981,7 @@ public struct SES: AWSService {
     /// Enables or disables email sending across your entire Amazon SES account in the current Amazon Web Services Region. You can use this operation in conjunction with Amazon CloudWatch alarms to temporarily pause email sending across your Amazon SES account in a given Amazon Web Services Region when reputation metrics (such as your bounce or complaint rates) reach certain thresholds. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateAccountSendingEnabled(_ input: UpdateAccountSendingEnabledRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAccountSendingEnabled(_ input: UpdateAccountSendingEnabledRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAccountSendingEnabled", 
             path: "/", 
@@ -1999,7 +1999,7 @@ public struct SES: AWSService {
     @inlinable
     public func updateAccountSendingEnabled(
         enabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAccountSendingEnabledRequest(
             enabled: enabled
@@ -2010,7 +2010,7 @@ public struct SES: AWSService {
     /// Updates the event destination of a configuration set. Event destinations are associated with configuration sets, which enable you to publish email sending events to Amazon CloudWatch, Amazon Kinesis Firehose, or Amazon Simple Notification Service (Amazon SNS). For information about using configuration sets, see Monitoring Your Amazon SES Sending Activity in the Amazon SES Developer Guide.   When you create or update an event destination, you must provide one, and only one, destination. The destination can be Amazon CloudWatch, Amazon Kinesis Firehose, or Amazon Simple Notification Service (Amazon SNS).  You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateConfigurationSetEventDestination(_ input: UpdateConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationSetEventDestinationResponse {
+    public func updateConfigurationSetEventDestination(_ input: UpdateConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> UpdateConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "UpdateConfigurationSetEventDestination", 
             path: "/", 
@@ -2030,7 +2030,7 @@ public struct SES: AWSService {
     public func updateConfigurationSetEventDestination(
         configurationSetName: String,
         eventDestination: EventDestination,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationSetEventDestinationResponse {
         let input = UpdateConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -2042,7 +2042,7 @@ public struct SES: AWSService {
     /// Enables or disables the publishing of reputation metrics for emails sent using a specific configuration set in a given Amazon Web Services Region. Reputation metrics include bounce and complaint rates. These metrics are published to Amazon CloudWatch. By using CloudWatch, you can create alarms when bounce or complaint rates exceed certain thresholds. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateConfigurationSetReputationMetricsEnabled(_ input: UpdateConfigurationSetReputationMetricsEnabledRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateConfigurationSetReputationMetricsEnabled(_ input: UpdateConfigurationSetReputationMetricsEnabledRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateConfigurationSetReputationMetricsEnabled", 
             path: "/", 
@@ -2062,7 +2062,7 @@ public struct SES: AWSService {
     public func updateConfigurationSetReputationMetricsEnabled(
         configurationSetName: String,
         enabled: Bool = false,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateConfigurationSetReputationMetricsEnabledRequest(
             configurationSetName: configurationSetName, 
@@ -2074,7 +2074,7 @@ public struct SES: AWSService {
     /// Enables or disables email sending for messages sent using a specific configuration set in a given Amazon Web Services Region. You can use this operation in conjunction with Amazon CloudWatch alarms to temporarily pause email sending for a configuration set when the reputation metrics for that configuration set (such as your bounce on complaint rate) exceed certain thresholds. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateConfigurationSetSendingEnabled(_ input: UpdateConfigurationSetSendingEnabledRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateConfigurationSetSendingEnabled(_ input: UpdateConfigurationSetSendingEnabledRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateConfigurationSetSendingEnabled", 
             path: "/", 
@@ -2094,7 +2094,7 @@ public struct SES: AWSService {
     public func updateConfigurationSetSendingEnabled(
         configurationSetName: String,
         enabled: Bool = false,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateConfigurationSetSendingEnabledRequest(
             configurationSetName: configurationSetName, 
@@ -2106,7 +2106,7 @@ public struct SES: AWSService {
     /// Modifies an association between a configuration set and a custom domain for open and click event tracking.  By default, images and links used for tracking open and click events are hosted on domains operated by Amazon SES. You can configure a subdomain of your own to handle these events. For information about using custom domains, see the Amazon SES Developer Guide.
     @Sendable
     @inlinable
-    public func updateConfigurationSetTrackingOptions(_ input: UpdateConfigurationSetTrackingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationSetTrackingOptionsResponse {
+    public func updateConfigurationSetTrackingOptions(_ input: UpdateConfigurationSetTrackingOptionsRequest, logger: Logger = .current) async throws -> UpdateConfigurationSetTrackingOptionsResponse {
         try await self.client.execute(
             operation: "UpdateConfigurationSetTrackingOptions", 
             path: "/", 
@@ -2126,7 +2126,7 @@ public struct SES: AWSService {
     public func updateConfigurationSetTrackingOptions(
         configurationSetName: String,
         trackingOptions: TrackingOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationSetTrackingOptionsResponse {
         let input = UpdateConfigurationSetTrackingOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -2138,7 +2138,7 @@ public struct SES: AWSService {
     /// Updates an existing custom verification email template. For more information about custom verification email templates, see Using Custom Verification Email Templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateCustomVerificationEmailTemplate(_ input: UpdateCustomVerificationEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCustomVerificationEmailTemplate(_ input: UpdateCustomVerificationEmailTemplateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCustomVerificationEmailTemplate", 
             path: "/", 
@@ -2166,7 +2166,7 @@ public struct SES: AWSService {
         templateContent: String? = nil,
         templateName: String,
         templateSubject: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCustomVerificationEmailTemplateRequest(
             failureRedirectionURL: failureRedirectionURL, 
@@ -2182,7 +2182,7 @@ public struct SES: AWSService {
     /// Updates a receipt rule. For information about managing receipt rules, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateReceiptRule(_ input: UpdateReceiptRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReceiptRuleResponse {
+    public func updateReceiptRule(_ input: UpdateReceiptRuleRequest, logger: Logger = .current) async throws -> UpdateReceiptRuleResponse {
         try await self.client.execute(
             operation: "UpdateReceiptRule", 
             path: "/", 
@@ -2202,7 +2202,7 @@ public struct SES: AWSService {
     public func updateReceiptRule(
         rule: ReceiptRule,
         ruleSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReceiptRuleResponse {
         let input = UpdateReceiptRuleRequest(
             rule: rule, 
@@ -2214,7 +2214,7 @@ public struct SES: AWSService {
     /// Updates an email template. Email templates enable you to send personalized email to one or more destinations in a single operation. For more information, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplateResponse {
+    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = .current) async throws -> UpdateTemplateResponse {
         try await self.client.execute(
             operation: "UpdateTemplate", 
             path: "/", 
@@ -2232,7 +2232,7 @@ public struct SES: AWSService {
     @inlinable
     public func updateTemplate(
         template: Template,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplateResponse {
         let input = UpdateTemplateRequest(
             template: template
@@ -2243,7 +2243,7 @@ public struct SES: AWSService {
     /// Returns a set of DKIM tokens for a domain identity.  When you execute the VerifyDomainDkim operation, the domain that you specify is added to the list of identities that are associated with your account. This is true even if you haven't already associated the domain with your account by using the VerifyDomainIdentity operation. However, you can't send email from the domain until you either successfully verify it or you successfully set up DKIM for it.  You use the tokens that are generated by this operation to create CNAME records. When Amazon SES detects that you've added these records to the DNS configuration for a domain, you can start sending email from that domain. You can start sending email even if you haven't added the TXT record provided by the VerifyDomainIdentity operation to the DNS configuration for your domain. All email that you send from the domain is authenticated using DKIM. To create the CNAME records for DKIM authentication, use the following values:    Name: token._domainkey.example.com     Type: CNAME    Value: token.dkim.amazonses.com   In the preceding example, replace token with one of the tokens that are generated when you execute this operation. Replace example.com with your domain. Repeat this process for each token that's generated by this operation. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func verifyDomainDkim(_ input: VerifyDomainDkimRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyDomainDkimResponse {
+    public func verifyDomainDkim(_ input: VerifyDomainDkimRequest, logger: Logger = .current) async throws -> VerifyDomainDkimResponse {
         try await self.client.execute(
             operation: "VerifyDomainDkim", 
             path: "/", 
@@ -2261,7 +2261,7 @@ public struct SES: AWSService {
     @inlinable
     public func verifyDomainDkim(
         domain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyDomainDkimResponse {
         let input = VerifyDomainDkimRequest(
             domain: domain
@@ -2272,7 +2272,7 @@ public struct SES: AWSService {
     /// Adds a domain to the list of identities for your Amazon SES account in the current Amazon Web Services Region and attempts to verify it. For more information about verifying domains, see Verifying Email Addresses and Domains in the Amazon SES Developer Guide.  You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func verifyDomainIdentity(_ input: VerifyDomainIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyDomainIdentityResponse {
+    public func verifyDomainIdentity(_ input: VerifyDomainIdentityRequest, logger: Logger = .current) async throws -> VerifyDomainIdentityResponse {
         try await self.client.execute(
             operation: "VerifyDomainIdentity", 
             path: "/", 
@@ -2290,7 +2290,7 @@ public struct SES: AWSService {
     @inlinable
     public func verifyDomainIdentity(
         domain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyDomainIdentityResponse {
         let input = VerifyDomainIdentityRequest(
             domain: domain
@@ -2301,7 +2301,7 @@ public struct SES: AWSService {
     /// Deprecated. Use the VerifyEmailIdentity operation to verify a new email address.
     @Sendable
     @inlinable
-    public func verifyEmailAddress(_ input: VerifyEmailAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func verifyEmailAddress(_ input: VerifyEmailAddressRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "VerifyEmailAddress", 
             path: "/", 
@@ -2319,7 +2319,7 @@ public struct SES: AWSService {
     @inlinable
     public func verifyEmailAddress(
         emailAddress: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = VerifyEmailAddressRequest(
             emailAddress: emailAddress
@@ -2330,7 +2330,7 @@ public struct SES: AWSService {
     /// Adds an email address to the list of identities for your Amazon SES account in the current Amazon Web Services Region and attempts to verify it. As a result of executing this operation, a verification email is sent to the specified address. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func verifyEmailIdentity(_ input: VerifyEmailIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyEmailIdentityResponse {
+    public func verifyEmailIdentity(_ input: VerifyEmailIdentityRequest, logger: Logger = .current) async throws -> VerifyEmailIdentityResponse {
         try await self.client.execute(
             operation: "VerifyEmailIdentity", 
             path: "/", 
@@ -2348,7 +2348,7 @@ public struct SES: AWSService {
     @inlinable
     public func verifyEmailIdentity(
         emailAddress: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyEmailIdentityResponse {
         let input = VerifyEmailIdentityRequest(
             emailAddress: emailAddress
@@ -2378,7 +2378,7 @@ extension SES {
     @inlinable
     public func listCustomVerificationEmailTemplatesPaginator(
         _ input: ListCustomVerificationEmailTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomVerificationEmailTemplatesRequest, ListCustomVerificationEmailTemplatesResponse> {
         return .init(
             input: input,
@@ -2396,7 +2396,7 @@ extension SES {
     @inlinable
     public func listCustomVerificationEmailTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomVerificationEmailTemplatesRequest, ListCustomVerificationEmailTemplatesResponse> {
         let input = ListCustomVerificationEmailTemplatesRequest(
             maxResults: maxResults
@@ -2412,7 +2412,7 @@ extension SES {
     @inlinable
     public func listIdentitiesPaginator(
         _ input: ListIdentitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdentitiesRequest, ListIdentitiesResponse> {
         return .init(
             input: input,
@@ -2432,7 +2432,7 @@ extension SES {
     public func listIdentitiesPaginator(
         identityType: IdentityType? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdentitiesRequest, ListIdentitiesResponse> {
         let input = ListIdentitiesRequest(
             identityType: identityType, 
@@ -2476,7 +2476,7 @@ extension SES {
     public func waitUntilIdentityExists(
         _ input: GetIdentityVerificationAttributesRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetIdentityVerificationAttributesRequest, _>(
             acceptors: [
@@ -2495,7 +2495,7 @@ extension SES {
     @inlinable
     public func waitUntilIdentityExists(
         identities: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetIdentityVerificationAttributesRequest(
             identities: identities

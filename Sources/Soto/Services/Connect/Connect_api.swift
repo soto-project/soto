@@ -127,7 +127,7 @@ public struct Connect: AWSService {
     /// Activates an evaluation form in the specified Connect Customer instance. After the evaluation form is activated, it is available to start new evaluations based on the form.
     @Sendable
     @inlinable
-    public func activateEvaluationForm(_ input: ActivateEvaluationFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateEvaluationFormResponse {
+    public func activateEvaluationForm(_ input: ActivateEvaluationFormRequest, logger: Logger = .current) async throws -> ActivateEvaluationFormResponse {
         try await self.client.execute(
             operation: "ActivateEvaluationForm", 
             path: "/evaluation-forms/{InstanceId}/{EvaluationFormId}/activate", 
@@ -149,7 +149,7 @@ public struct Connect: AWSService {
         evaluationFormId: String,
         evaluationFormVersion: Int = 0,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateEvaluationFormResponse {
         let input = ActivateEvaluationFormRequest(
             evaluationFormId: evaluationFormId, 
@@ -162,7 +162,7 @@ public struct Connect: AWSService {
     /// Associates the specified dataset for a Connect Customer instance with the target account. You can associate only one dataset in a single call.
     @Sendable
     @inlinable
-    public func associateAnalyticsDataSet(_ input: AssociateAnalyticsDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAnalyticsDataSetResponse {
+    public func associateAnalyticsDataSet(_ input: AssociateAnalyticsDataSetRequest, logger: Logger = .current) async throws -> AssociateAnalyticsDataSetResponse {
         try await self.client.execute(
             operation: "AssociateAnalyticsDataSet", 
             path: "/analytics-data/instance/{InstanceId}/association", 
@@ -184,7 +184,7 @@ public struct Connect: AWSService {
         dataSetId: String,
         instanceId: String,
         targetAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAnalyticsDataSetResponse {
         let input = AssociateAnalyticsDataSetRequest(
             dataSetId: dataSetId, 
@@ -197,7 +197,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Associates an approved origin to an Connect Customer instance.
     @Sendable
     @inlinable
-    public func associateApprovedOrigin(_ input: AssociateApprovedOriginRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateApprovedOrigin(_ input: AssociateApprovedOriginRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateApprovedOrigin", 
             path: "/instance/{InstanceId}/approved-origin", 
@@ -219,7 +219,7 @@ public struct Connect: AWSService {
         clientToken: String? = AssociateApprovedOriginRequest.idempotencyToken(),
         instanceId: String,
         origin: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateApprovedOriginRequest(
             clientToken: clientToken, 
@@ -232,7 +232,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Allows the specified Connect Customer instance to access the specified Amazon Lex or Amazon Lex V2 bot.
     @Sendable
     @inlinable
-    public func associateBot(_ input: AssociateBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateBot(_ input: AssociateBotRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateBot", 
             path: "/instance/{InstanceId}/bot", 
@@ -256,7 +256,7 @@ public struct Connect: AWSService {
         instanceId: String,
         lexBot: LexBot? = nil,
         lexV2Bot: LexV2Bot? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateBotRequest(
             clientToken: clientToken, 
@@ -270,7 +270,7 @@ public struct Connect: AWSService {
     /// Associates a queued contact with an agent.  Use cases  Following are common uses cases for this API:   Programmatically assign queued contacts to available users.   Leverage the IAM context key connect:PreferredUserArn to restrict contact association to specific preferred user.    Important things to know    Use this API with chat, email, task, and voice contacts. For voice callbacks, this API does not support customer-first mode.   This API can be used to offer a contact to an agent even if the agent is currently at maximum concurrency for the channel.   Use it to associate contacts with users regardless of their current state, including custom states. Ensure your application logic accounts for user availability before making associations.   It honors the IAM context key connect:PreferredUserArn to prevent unauthorized contact associations.   It respects the IAM context key connect:PreferredUserArn to enforce authorization controls and prevent unauthorized contact associations. Verify that your IAM policies are properly configured to support your intended use cases.   The service quota Queues per routing profile per instance applies to manually assigned queues, too. For more information about this quota, see Connect Customer quotas in the Connect Customer Administrator Guide.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func associateContactWithUser(_ input: AssociateContactWithUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateContactWithUserResponse {
+    public func associateContactWithUser(_ input: AssociateContactWithUserRequest, logger: Logger = .current) async throws -> AssociateContactWithUserResponse {
         try await self.client.execute(
             operation: "AssociateContactWithUser", 
             path: "/contacts/{InstanceId}/{ContactId}/associate-user", 
@@ -292,7 +292,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateContactWithUserResponse {
         let input = AssociateContactWithUserRequest(
             contactId: contactId, 
@@ -305,7 +305,7 @@ public struct Connect: AWSService {
     /// Associates an existing vocabulary as the default. Contact Lens for Connect Customer uses the vocabulary in post-call and real-time analysis sessions for the given language.
     @Sendable
     @inlinable
-    public func associateDefaultVocabulary(_ input: AssociateDefaultVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDefaultVocabularyResponse {
+    public func associateDefaultVocabulary(_ input: AssociateDefaultVocabularyRequest, logger: Logger = .current) async throws -> AssociateDefaultVocabularyResponse {
         try await self.client.execute(
             operation: "AssociateDefaultVocabulary", 
             path: "/default-vocabulary/{InstanceId}/{LanguageCode}", 
@@ -327,7 +327,7 @@ public struct Connect: AWSService {
         instanceId: String,
         languageCode: VocabularyLanguageCode,
         vocabularyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDefaultVocabularyResponse {
         let input = AssociateDefaultVocabularyRequest(
             instanceId: instanceId, 
@@ -340,7 +340,7 @@ public struct Connect: AWSService {
     /// Associates an email address alias with an existing email address in an Connect Customer instance. This creates a forwarding relationship where emails sent to the alias email address are automatically forwarded to the primary email address.   Use cases  Following are common uses cases for this API:    Unified customer support: Create multiple entry points (for example, support@example.com, help@example.com, customercare@example.com) that all forward to a single agent queue for streamlined management.    Department consolidation: Forward emails from legacy department addresses (for example, sales@example.com, info@example.com) to a centralized customer service email during organizational restructuring.    Brand management: Enable you to use familiar brand-specific email addresses that forward to the appropriate Connect Customer instance email address.    Important things to know    Each email address can have a maximum of one alias. You cannot create multiple aliases for the same email address.    If the alias email address already receives direct emails, it continues to receive direct emails plus forwarded emails.   You cannot chain email aliases together (that is, create an alias of an alias).    AssociateEmailAddressAlias does not return the following information:   A confirmation of the alias relationship details (you must call DescribeEmailAddress to verify).   The timestamp of when the association occurred.   The status of the forwarding configuration.    Endpoints: See Connect Customer endpoints and quotas.  Related operations     DisassociateEmailAddressAlias: Removes the alias association between two email addresses in an Connect Customer instance.    DescribeEmailAddress: View current alias configurations for an email address.    SearchEmailAddresses: Find email addresses and their alias relationships across an instance.    CreateEmailAddress: Create new email addresses that can participate in alias relationships.    DeleteEmailAddress: Remove email addresses (automatically removes any alias relationships).    UpdateEmailAddressMetadata: Modify email address properties (does not affect alias relationships).
     @Sendable
     @inlinable
-    public func associateEmailAddressAlias(_ input: AssociateEmailAddressAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateEmailAddressAliasResponse {
+    public func associateEmailAddressAlias(_ input: AssociateEmailAddressAliasRequest, logger: Logger = .current) async throws -> AssociateEmailAddressAliasResponse {
         try await self.client.execute(
             operation: "AssociateEmailAddressAlias", 
             path: "/email-addresses/{InstanceId}/{EmailAddressId}/associate-alias", 
@@ -364,7 +364,7 @@ public struct Connect: AWSService {
         clientToken: String? = AssociateEmailAddressAliasRequest.idempotencyToken(),
         emailAddressId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateEmailAddressAliasResponse {
         let input = AssociateEmailAddressAliasRequest(
             aliasConfiguration: aliasConfiguration, 
@@ -378,7 +378,7 @@ public struct Connect: AWSService {
     /// Associates a connect resource to a flow.
     @Sendable
     @inlinable
-    public func associateFlow(_ input: AssociateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateFlowResponse {
+    public func associateFlow(_ input: AssociateFlowRequest, logger: Logger = .current) async throws -> AssociateFlowResponse {
         try await self.client.execute(
             operation: "AssociateFlow", 
             path: "/flow-associations/{InstanceId}", 
@@ -402,7 +402,7 @@ public struct Connect: AWSService {
         instanceId: String,
         resourceId: String,
         resourceType: FlowAssociationResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateFlowResponse {
         let input = AssociateFlowRequest(
             flowId: flowId, 
@@ -416,7 +416,7 @@ public struct Connect: AWSService {
     /// Associates a set of hours of operations with another hours of operation. For more information about inheriting overrides from parent hours of operation, see Hours of operation overrides in the Administrator Guide.
     @Sendable
     @inlinable
-    public func associateHoursOfOperations(_ input: AssociateHoursOfOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateHoursOfOperations(_ input: AssociateHoursOfOperationsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateHoursOfOperations", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/associate-hours", 
@@ -438,7 +438,7 @@ public struct Connect: AWSService {
         hoursOfOperationId: String,
         instanceId: String,
         parentHoursOfOperationConfigs: [ParentHoursOfOperationConfig],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateHoursOfOperationsRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -451,7 +451,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Associates a storage resource type for the first time. You can only associate one type of storage configuration in a single call. This means, for example, that you can't define an instance with multiple S3 buckets for storing chat transcripts. This API does not create a resource that doesn't exist. It only associates it to the instance. Ensure that the resource being specified in the storage configuration, like an S3 bucket, exists when being used for association.
     @Sendable
     @inlinable
-    public func associateInstanceStorageConfig(_ input: AssociateInstanceStorageConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateInstanceStorageConfigResponse {
+    public func associateInstanceStorageConfig(_ input: AssociateInstanceStorageConfigRequest, logger: Logger = .current) async throws -> AssociateInstanceStorageConfigResponse {
         try await self.client.execute(
             operation: "AssociateInstanceStorageConfig", 
             path: "/instance/{InstanceId}/storage-config", 
@@ -475,7 +475,7 @@ public struct Connect: AWSService {
         instanceId: String,
         resourceType: InstanceStorageResourceType,
         storageConfig: InstanceStorageConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateInstanceStorageConfigResponse {
         let input = AssociateInstanceStorageConfigRequest(
             clientToken: clientToken, 
@@ -489,7 +489,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Allows the specified Connect Customer instance to access the specified Lambda function.
     @Sendable
     @inlinable
-    public func associateLambdaFunction(_ input: AssociateLambdaFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateLambdaFunction(_ input: AssociateLambdaFunctionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateLambdaFunction", 
             path: "/instance/{InstanceId}/lambda-function", 
@@ -511,7 +511,7 @@ public struct Connect: AWSService {
         clientToken: String? = AssociateLambdaFunctionRequest.idempotencyToken(),
         functionArn: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateLambdaFunctionRequest(
             clientToken: clientToken, 
@@ -524,7 +524,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Allows the specified Connect Customer instance to access the specified Amazon Lex V1 bot. This API only supports the association of Amazon Lex V1 bots.
     @Sendable
     @inlinable
-    public func associateLexBot(_ input: AssociateLexBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateLexBot(_ input: AssociateLexBotRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateLexBot", 
             path: "/instance/{InstanceId}/lex-bot", 
@@ -546,7 +546,7 @@ public struct Connect: AWSService {
         clientToken: String? = AssociateLexBotRequest.idempotencyToken(),
         instanceId: String,
         lexBot: LexBot,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateLexBotRequest(
             clientToken: clientToken, 
@@ -559,7 +559,7 @@ public struct Connect: AWSService {
     /// Associates a flow with a phone number claimed to your Connect Customer instance.  If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the PhoneNumberId URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.
     @Sendable
     @inlinable
-    public func associatePhoneNumberContactFlow(_ input: AssociatePhoneNumberContactFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associatePhoneNumberContactFlow(_ input: AssociatePhoneNumberContactFlowRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociatePhoneNumberContactFlow", 
             path: "/phone-number/{PhoneNumberId}/contact-flow", 
@@ -581,7 +581,7 @@ public struct Connect: AWSService {
         contactFlowId: String,
         instanceId: String,
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociatePhoneNumberContactFlowRequest(
             contactFlowId: contactFlowId, 
@@ -594,7 +594,7 @@ public struct Connect: AWSService {
     /// Associates a set of email addresses with a queue to enable agents to select different "From" (system) email addresses when replying to inbound email contacts or initiating outbound email contacts. This allows agents to handle email contacts across different brands and business units within the same queue.  Important things to know    You can associate up to 49 additional email addresses with a single queue, plus 1 default outbound email address, for a total of 50.   The email addresses must already exist in the Connect Customer instance before they can be associated with a queue.   Agents will be able to select from these associated email addresses when handling email contacts in the queue.   For inbound email contacts, agents can select from email addresses associated with the queue where the contact was accepted.   For outbound email contacts, agents can select from email addresses associated with their default outbound queue configured in their routing profile.
     @Sendable
     @inlinable
-    public func associateQueueEmailAddresses(_ input: AssociateQueueEmailAddressesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateQueueEmailAddresses(_ input: AssociateQueueEmailAddressesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateQueueEmailAddresses", 
             path: "/queues/{InstanceId}/{QueueId}/associate-email-addresses", 
@@ -618,7 +618,7 @@ public struct Connect: AWSService {
         emailAddressesConfig: [EmailAddressConfig],
         instanceId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateQueueEmailAddressesRequest(
             clientToken: clientToken, 
@@ -632,7 +632,7 @@ public struct Connect: AWSService {
     /// Associates a set of quick connects with a queue.
     @Sendable
     @inlinable
-    public func associateQueueQuickConnects(_ input: AssociateQueueQuickConnectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateQueueQuickConnects(_ input: AssociateQueueQuickConnectsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateQueueQuickConnects", 
             path: "/queues/{InstanceId}/{QueueId}/associate-quick-connects", 
@@ -654,7 +654,7 @@ public struct Connect: AWSService {
         instanceId: String,
         queueId: String,
         quickConnectIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateQueueQuickConnectsRequest(
             instanceId: instanceId, 
@@ -667,7 +667,7 @@ public struct Connect: AWSService {
     /// Associates a set of queues with a routing profile.
     @Sendable
     @inlinable
-    public func associateRoutingProfileQueues(_ input: AssociateRoutingProfileQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateRoutingProfileQueues(_ input: AssociateRoutingProfileQueuesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateRoutingProfileQueues", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/associate-queues", 
@@ -691,7 +691,7 @@ public struct Connect: AWSService {
         manualAssignmentQueueConfigs: [RoutingProfileManualAssignmentQueueConfig]? = nil,
         queueConfigs: [RoutingProfileQueueConfig]? = nil,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateRoutingProfileQueuesRequest(
             instanceId: instanceId, 
@@ -705,7 +705,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Associates a security key to the instance.
     @Sendable
     @inlinable
-    public func associateSecurityKey(_ input: AssociateSecurityKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSecurityKeyResponse {
+    public func associateSecurityKey(_ input: AssociateSecurityKeyRequest, logger: Logger = .current) async throws -> AssociateSecurityKeyResponse {
         try await self.client.execute(
             operation: "AssociateSecurityKey", 
             path: "/instance/{InstanceId}/security-key", 
@@ -727,7 +727,7 @@ public struct Connect: AWSService {
         clientToken: String? = AssociateSecurityKeyRequest.idempotencyToken(),
         instanceId: String,
         key: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSecurityKeyResponse {
         let input = AssociateSecurityKeyRequest(
             clientToken: clientToken, 
@@ -740,7 +740,7 @@ public struct Connect: AWSService {
     ///  Associate security profiles with an Entity in an Amazon Connect instance.
     @Sendable
     @inlinable
-    public func associateSecurityProfiles(_ input: AssociateSecurityProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateSecurityProfiles(_ input: AssociateSecurityProfilesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateSecurityProfiles", 
             path: "/associate-security-profiles/{InstanceId}", 
@@ -764,7 +764,7 @@ public struct Connect: AWSService {
         entityType: EntityType,
         instanceId: String,
         securityProfiles: [SecurityProfileItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateSecurityProfilesRequest(
             entityArn: entityArn, 
@@ -778,7 +778,7 @@ public struct Connect: AWSService {
     /// Associates an agent with a traffic distribution group. This API can be called only in the Region where the traffic distribution group is created.
     @Sendable
     @inlinable
-    public func associateTrafficDistributionGroupUser(_ input: AssociateTrafficDistributionGroupUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateTrafficDistributionGroupUserResponse {
+    public func associateTrafficDistributionGroupUser(_ input: AssociateTrafficDistributionGroupUserRequest, logger: Logger = .current) async throws -> AssociateTrafficDistributionGroupUserResponse {
         try await self.client.execute(
             operation: "AssociateTrafficDistributionGroupUser", 
             path: "/traffic-distribution-group/{TrafficDistributionGroupId}/user", 
@@ -800,7 +800,7 @@ public struct Connect: AWSService {
         instanceId: String,
         trafficDistributionGroupId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateTrafficDistributionGroupUserResponse {
         let input = AssociateTrafficDistributionGroupUserRequest(
             instanceId: instanceId, 
@@ -813,7 +813,7 @@ public struct Connect: AWSService {
     /// Associates a set of proficiencies with a user.
     @Sendable
     @inlinable
-    public func associateUserProficiencies(_ input: AssociateUserProficienciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateUserProficiencies(_ input: AssociateUserProficienciesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateUserProficiencies", 
             path: "/users/{InstanceId}/{UserId}/associate-proficiencies", 
@@ -835,7 +835,7 @@ public struct Connect: AWSService {
         instanceId: String,
         userId: String,
         userProficiencies: [UserProficiency],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateUserProficienciesRequest(
             instanceId: instanceId, 
@@ -848,7 +848,7 @@ public struct Connect: AWSService {
     /// Associates a workspace with one or more users or routing profiles, allowing them to access the workspace's configured views and pages.
     @Sendable
     @inlinable
-    public func associateWorkspace(_ input: AssociateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWorkspaceResponse {
+    public func associateWorkspace(_ input: AssociateWorkspaceRequest, logger: Logger = .current) async throws -> AssociateWorkspaceResponse {
         try await self.client.execute(
             operation: "AssociateWorkspace", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/associate", 
@@ -870,7 +870,7 @@ public struct Connect: AWSService {
         instanceId: String,
         resourceArns: [String],
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWorkspaceResponse {
         let input = AssociateWorkspaceRequest(
             instanceId: instanceId, 
@@ -883,7 +883,7 @@ public struct Connect: AWSService {
     /// Associates a list of analytics datasets for a given Connect Customer instance to a target account. You can associate multiple datasets in a single call.
     @Sendable
     @inlinable
-    public func batchAssociateAnalyticsDataSet(_ input: BatchAssociateAnalyticsDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateAnalyticsDataSetResponse {
+    public func batchAssociateAnalyticsDataSet(_ input: BatchAssociateAnalyticsDataSetRequest, logger: Logger = .current) async throws -> BatchAssociateAnalyticsDataSetResponse {
         try await self.client.execute(
             operation: "BatchAssociateAnalyticsDataSet", 
             path: "/analytics-data/instance/{InstanceId}/associations", 
@@ -905,7 +905,7 @@ public struct Connect: AWSService {
         dataSetIds: [String],
         instanceId: String,
         targetAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateAnalyticsDataSetResponse {
         let input = BatchAssociateAnalyticsDataSetRequest(
             dataSetIds: dataSetIds, 
@@ -918,7 +918,7 @@ public struct Connect: AWSService {
     /// Creates values for attributes in a data table. The value may be a default or it may be associated with a primary value. The value must pass all customer defined validation as well as the default validation for the value type. The operation must conform to Batch Operation API Standards. Although the standard specifies that successful and failed entities are listed separately in the response, authorization fails if any primary values or attributes are unauthorized. The combination of primary values and the attribute name serve as the identifier for the individual item request.
     @Sendable
     @inlinable
-    public func batchCreateDataTableValue(_ input: BatchCreateDataTableValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateDataTableValueResponse {
+    public func batchCreateDataTableValue(_ input: BatchCreateDataTableValueRequest, logger: Logger = .current) async throws -> BatchCreateDataTableValueResponse {
         try await self.client.execute(
             operation: "BatchCreateDataTableValue", 
             path: "/data-tables/{InstanceId}/{DataTableId}/values/create", 
@@ -940,7 +940,7 @@ public struct Connect: AWSService {
         dataTableId: String,
         instanceId: String,
         values: [DataTableValue],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateDataTableValueResponse {
         let input = BatchCreateDataTableValueRequest(
             dataTableId: dataTableId, 
@@ -953,7 +953,7 @@ public struct Connect: AWSService {
     /// Deletes multiple values from a data table. API users may delete values at any time. When deletion is requested from the admin website, a warning is shown alerting the user of the most recent time the attribute and its values were accessed. System managed values are not deletable by customers.
     @Sendable
     @inlinable
-    public func batchDeleteDataTableValue(_ input: BatchDeleteDataTableValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteDataTableValueResponse {
+    public func batchDeleteDataTableValue(_ input: BatchDeleteDataTableValueRequest, logger: Logger = .current) async throws -> BatchDeleteDataTableValueResponse {
         try await self.client.execute(
             operation: "BatchDeleteDataTableValue", 
             path: "/data-tables/{InstanceId}/{DataTableId}/values/delete", 
@@ -975,7 +975,7 @@ public struct Connect: AWSService {
         dataTableId: String,
         instanceId: String,
         values: [DataTableDeleteValueIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteDataTableValueResponse {
         let input = BatchDeleteDataTableValueRequest(
             dataTableId: dataTableId, 
@@ -988,7 +988,7 @@ public struct Connect: AWSService {
     /// Retrieves multiple values from a data table without evaluating expressions. Returns the raw stored values along with metadata such as lock versions and modification timestamps. "Describe" is a deprecated term but is allowed to maintain consistency with existing operations.
     @Sendable
     @inlinable
-    public func batchDescribeDataTableValue(_ input: BatchDescribeDataTableValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDescribeDataTableValueResponse {
+    public func batchDescribeDataTableValue(_ input: BatchDescribeDataTableValueRequest, logger: Logger = .current) async throws -> BatchDescribeDataTableValueResponse {
         try await self.client.execute(
             operation: "BatchDescribeDataTableValue", 
             path: "/data-tables/{InstanceId}/{DataTableId}/values/describe", 
@@ -1010,7 +1010,7 @@ public struct Connect: AWSService {
         dataTableId: String,
         instanceId: String,
         values: [DataTableValueIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDescribeDataTableValueResponse {
         let input = BatchDescribeDataTableValueRequest(
             dataTableId: dataTableId, 
@@ -1023,7 +1023,7 @@ public struct Connect: AWSService {
     /// Removes a list of analytics datasets associated with a given Connect Customer instance. You can disassociate multiple datasets in a single call.
     @Sendable
     @inlinable
-    public func batchDisassociateAnalyticsDataSet(_ input: BatchDisassociateAnalyticsDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateAnalyticsDataSetResponse {
+    public func batchDisassociateAnalyticsDataSet(_ input: BatchDisassociateAnalyticsDataSetRequest, logger: Logger = .current) async throws -> BatchDisassociateAnalyticsDataSetResponse {
         try await self.client.execute(
             operation: "BatchDisassociateAnalyticsDataSet", 
             path: "/analytics-data/instance/{InstanceId}/associations", 
@@ -1045,7 +1045,7 @@ public struct Connect: AWSService {
         dataSetIds: [String],
         instanceId: String,
         targetAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateAnalyticsDataSetResponse {
         let input = BatchDisassociateAnalyticsDataSetRequest(
             dataSetIds: dataSetIds, 
@@ -1058,7 +1058,7 @@ public struct Connect: AWSService {
     /// Allows you to retrieve metadata about multiple attached files on an associated resource. Each attached file provided in the input list must be associated with the input AssociatedResourceArn.
     @Sendable
     @inlinable
-    public func batchGetAttachedFileMetadata(_ input: BatchGetAttachedFileMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAttachedFileMetadataResponse {
+    public func batchGetAttachedFileMetadata(_ input: BatchGetAttachedFileMetadataRequest, logger: Logger = .current) async throws -> BatchGetAttachedFileMetadataResponse {
         try await self.client.execute(
             operation: "BatchGetAttachedFileMetadata", 
             path: "/attached-files/{InstanceId}", 
@@ -1080,7 +1080,7 @@ public struct Connect: AWSService {
         associatedResourceArn: String,
         fileIds: [String],
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAttachedFileMetadataResponse {
         let input = BatchGetAttachedFileMetadataRequest(
             associatedResourceArn: associatedResourceArn, 
@@ -1093,7 +1093,7 @@ public struct Connect: AWSService {
     /// Retrieve the flow associations for the given resources.
     @Sendable
     @inlinable
-    public func batchGetFlowAssociation(_ input: BatchGetFlowAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetFlowAssociationResponse {
+    public func batchGetFlowAssociation(_ input: BatchGetFlowAssociationRequest, logger: Logger = .current) async throws -> BatchGetFlowAssociationResponse {
         try await self.client.execute(
             operation: "BatchGetFlowAssociation", 
             path: "/flow-associations-batch/{InstanceId}", 
@@ -1115,7 +1115,7 @@ public struct Connect: AWSService {
         instanceId: String,
         resourceIds: [String],
         resourceType: ListFlowAssociationResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetFlowAssociationResponse {
         let input = BatchGetFlowAssociationRequest(
             instanceId: instanceId, 
@@ -1128,7 +1128,7 @@ public struct Connect: AWSService {
     ///  Only the Connect Customer outbound campaigns service principal is allowed to assume a role in your account and call this API.  Allows you to create a batch of contacts in Connect Customer. The outbound campaigns capability ingests dial requests via the PutDialRequestBatch API. It then uses BatchPutContact to create contacts corresponding to those dial requests. If agents are available, the dial requests are dialed out, which results in a voice call. The resulting voice call uses the same contactId that was created by BatchPutContact.
     @Sendable
     @inlinable
-    public func batchPutContact(_ input: BatchPutContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutContactResponse {
+    public func batchPutContact(_ input: BatchPutContactRequest, logger: Logger = .current) async throws -> BatchPutContactResponse {
         try await self.client.execute(
             operation: "BatchPutContact", 
             path: "/contact/batch/{InstanceId}", 
@@ -1150,7 +1150,7 @@ public struct Connect: AWSService {
         clientToken: String? = BatchPutContactRequest.idempotencyToken(),
         contactDataRequestList: [ContactDataRequest],
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutContactResponse {
         let input = BatchPutContactRequest(
             clientToken: clientToken, 
@@ -1163,7 +1163,7 @@ public struct Connect: AWSService {
     /// Updates multiple data table values using all properties from BatchCreateDataTableValue. System managed values are not modifiable by customers. The operation requires proper lock versions to prevent concurrent modification conflicts.
     @Sendable
     @inlinable
-    public func batchUpdateDataTableValue(_ input: BatchUpdateDataTableValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateDataTableValueResponse {
+    public func batchUpdateDataTableValue(_ input: BatchUpdateDataTableValueRequest, logger: Logger = .current) async throws -> BatchUpdateDataTableValueResponse {
         try await self.client.execute(
             operation: "BatchUpdateDataTableValue", 
             path: "/data-tables/{InstanceId}/{DataTableId}/values/update", 
@@ -1185,7 +1185,7 @@ public struct Connect: AWSService {
         dataTableId: String,
         instanceId: String,
         values: [DataTableValue],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateDataTableValueResponse {
         let input = BatchUpdateDataTableValueRequest(
             dataTableId: dataTableId, 
@@ -1198,7 +1198,7 @@ public struct Connect: AWSService {
     /// Claims an available phone number to your Connect Customer instance or traffic distribution group. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance or traffic distribution group was created. For more information about how to use this operation, see Claim a phone number in your country and Claim phone numbers to traffic distribution groups in the Connect Customer Administrator Guide.   You can call the SearchAvailablePhoneNumbers API for available phone numbers that you can claim. Call the DescribePhoneNumber API to verify the status of a previous ClaimPhoneNumber operation.  If you plan to claim and release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired. By default you can claim and release up to 200% of your maximum number of active phone numbers. If you claim and release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming any more numbers until 180 days past the oldest number released has expired.  For example, if you already have 99 claimed numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services support ticket.
     @Sendable
     @inlinable
-    public func claimPhoneNumber(_ input: ClaimPhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ClaimPhoneNumberResponse {
+    public func claimPhoneNumber(_ input: ClaimPhoneNumberRequest, logger: Logger = .current) async throws -> ClaimPhoneNumberResponse {
         try await self.client.execute(
             operation: "ClaimPhoneNumber", 
             path: "/phone-number/claim", 
@@ -1226,7 +1226,7 @@ public struct Connect: AWSService {
         phoneNumberDescription: String? = nil,
         tags: [String: String]? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClaimPhoneNumberResponse {
         let input = ClaimPhoneNumberRequest(
             clientToken: clientToken, 
@@ -1242,7 +1242,7 @@ public struct Connect: AWSService {
     /// Allows you to confirm that the attached file has been uploaded using the pre-signed URL provided in the StartAttachedFileUpload API.
     @Sendable
     @inlinable
-    public func completeAttachedFileUpload(_ input: CompleteAttachedFileUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteAttachedFileUploadResponse {
+    public func completeAttachedFileUpload(_ input: CompleteAttachedFileUploadRequest, logger: Logger = .current) async throws -> CompleteAttachedFileUploadResponse {
         try await self.client.execute(
             operation: "CompleteAttachedFileUpload", 
             path: "/attached-files/{InstanceId}/{FileId}", 
@@ -1264,7 +1264,7 @@ public struct Connect: AWSService {
         associatedResourceArn: String,
         fileId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteAttachedFileUploadResponse {
         let input = CompleteAttachedFileUploadRequest(
             associatedResourceArn: associatedResourceArn, 
@@ -1277,7 +1277,7 @@ public struct Connect: AWSService {
     /// Creates an agent status for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func createAgentStatus(_ input: CreateAgentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentStatusResponse {
+    public func createAgentStatus(_ input: CreateAgentStatusRequest, logger: Logger = .current) async throws -> CreateAgentStatusResponse {
         try await self.client.execute(
             operation: "CreateAgentStatus", 
             path: "/agent-status/{InstanceId}", 
@@ -1305,7 +1305,7 @@ public struct Connect: AWSService {
         name: String,
         state: AgentStatusState,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentStatusResponse {
         let input = CreateAgentStatusRequest(
             description: description, 
@@ -1321,7 +1321,7 @@ public struct Connect: AWSService {
     /// Creates an attached file for a completed voice contact by copying a recording from a source S3 URI into Connect Customer managed storage. Use this API to attach voice recordings to contacts for downstream processing such as conversational analytics.  The AssociatedResourceArn must be the ARN of a completed voice contact, FileUseCaseType must be set to VOICE_RECORDING, and FileSourceUri must be a valid S3 URI.   For example, you can call CreateContact, then CreateAttachedFile, then StartContactConversationalAnalyticsJob to create a contact, attach a recording, and run post-call analytics.
     @Sendable
     @inlinable
-    public func createAttachedFile(_ input: CreateAttachedFileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAttachedFileResponse {
+    public func createAttachedFile(_ input: CreateAttachedFileRequest, logger: Logger = .current) async throws -> CreateAttachedFileResponse {
         try await self.client.execute(
             operation: "CreateAttachedFile", 
             path: "/attached-files/{InstanceId}/files", 
@@ -1349,7 +1349,7 @@ public struct Connect: AWSService {
         fileUseCaseType: FileUseCaseType,
         instanceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAttachedFileResponse {
         let input = CreateAttachedFileRequest(
             associatedResourceArn: associatedResourceArn, 
@@ -1365,7 +1365,7 @@ public struct Connect: AWSService {
     /// Creates an authorization code for the specified Connect Customer instance. The authorization code can be used to establish a session with scoped permissions defined by the specified scope parameters.
     @Sendable
     @inlinable
-    public func createAuthCode(_ input: CreateAuthCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAuthCodeResponse {
+    public func createAuthCode(_ input: CreateAuthCodeRequest, logger: Logger = .current) async throws -> CreateAuthCodeResponse {
         try await self.client.execute(
             operation: "CreateAuthCode", 
             path: "/auth/code/{InstanceId}", 
@@ -1389,7 +1389,7 @@ public struct Connect: AWSService {
         maxSessionDurationMinutes: Int? = nil,
         scope: AuthScope,
         sessionInactivityDurationMinutes: Int = 0,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAuthCodeResponse {
         let input = CreateAuthCodeRequest(
             instanceId: instanceId, 
@@ -1403,7 +1403,7 @@ public struct Connect: AWSService {
     ///  Only the VOICE, EMAIL, and TASK channels are supported.    For VOICE: The supported initiation method is TRANSFER. The contacts created with this initiation method have a subtype connect:ExternalAudio.    For EMAIL: The supported initiation methods are OUTBOUND, AGENT_REPLY, and FLOW.    For TASK: The supported initiation method is API. Contacts created with this API have a sub-type of connect:ExternalTask.    Creates a new VOICE, EMAIL, or TASK contact.  After a contact is created, you can move it to the desired state by using the InitiateAs parameter. While you can use API to create task contacts that are in the COMPLETED state, you must contact Amazon Web Services Support before using it for bulk import use cases. Bulk import causes your requests to be throttled or fail if your CreateContact limits aren't high enough.
     @Sendable
     @inlinable
-    public func createContact(_ input: CreateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactResponse {
+    public func createContact(_ input: CreateContactRequest, logger: Logger = .current) async throws -> CreateContactResponse {
         try await self.client.execute(
             operation: "CreateContact", 
             path: "/contact/create-contact", 
@@ -1447,7 +1447,7 @@ public struct Connect: AWSService {
         relatedContactId: String? = nil,
         segmentAttributes: [String: SegmentAttributeValue]? = nil,
         userInfo: UserInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactResponse {
         let input = CreateContactRequest(
             attributes: attributes, 
@@ -1471,7 +1471,7 @@ public struct Connect: AWSService {
     /// Creates a flow for the specified Connect Customer instance. You can also create and update flows using the Connect Customer Flow language.
     @Sendable
     @inlinable
-    public func createContactFlow(_ input: CreateContactFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactFlowResponse {
+    public func createContactFlow(_ input: CreateContactFlowRequest, logger: Logger = .current) async throws -> CreateContactFlowResponse {
         try await self.client.execute(
             operation: "CreateContactFlow", 
             path: "/contact-flows/{InstanceId}", 
@@ -1501,7 +1501,7 @@ public struct Connect: AWSService {
         status: ContactFlowStatus? = nil,
         tags: [String: String]? = nil,
         type: ContactFlowType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactFlowResponse {
         let input = CreateContactFlowRequest(
             content: content, 
@@ -1518,7 +1518,7 @@ public struct Connect: AWSService {
     /// Creates a flow module for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func createContactFlowModule(_ input: CreateContactFlowModuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactFlowModuleResponse {
+    public func createContactFlowModule(_ input: CreateContactFlowModuleRequest, logger: Logger = .current) async throws -> CreateContactFlowModuleResponse {
         try await self.client.execute(
             operation: "CreateContactFlowModule", 
             path: "/contact-flow-modules/{InstanceId}", 
@@ -1550,7 +1550,7 @@ public struct Connect: AWSService {
         name: String,
         settings: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactFlowModuleResponse {
         let input = CreateContactFlowModuleRequest(
             clientToken: clientToken, 
@@ -1568,7 +1568,7 @@ public struct Connect: AWSService {
     /// Creates a named alias that points to a specific version of a contact flow module.
     @Sendable
     @inlinable
-    public func createContactFlowModuleAlias(_ input: CreateContactFlowModuleAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactFlowModuleAliasResponse {
+    public func createContactFlowModuleAlias(_ input: CreateContactFlowModuleAliasRequest, logger: Logger = .current) async throws -> CreateContactFlowModuleAliasResponse {
         try await self.client.execute(
             operation: "CreateContactFlowModuleAlias", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/alias", 
@@ -1594,7 +1594,7 @@ public struct Connect: AWSService {
         contactFlowModuleVersion: Int64,
         description: String? = nil,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactFlowModuleAliasResponse {
         let input = CreateContactFlowModuleAliasRequest(
             aliasName: aliasName, 
@@ -1609,7 +1609,7 @@ public struct Connect: AWSService {
     /// Creates an immutable snapshot of a contact flow module, preserving its content and settings at a specific point in time for version control and rollback capabilities.
     @Sendable
     @inlinable
-    public func createContactFlowModuleVersion(_ input: CreateContactFlowModuleVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactFlowModuleVersionResponse {
+    public func createContactFlowModuleVersion(_ input: CreateContactFlowModuleVersionRequest, logger: Logger = .current) async throws -> CreateContactFlowModuleVersionResponse {
         try await self.client.execute(
             operation: "CreateContactFlowModuleVersion", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/version", 
@@ -1633,7 +1633,7 @@ public struct Connect: AWSService {
         description: String? = nil,
         flowModuleContentSha256: String? = nil,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactFlowModuleVersionResponse {
         let input = CreateContactFlowModuleVersionRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -1647,7 +1647,7 @@ public struct Connect: AWSService {
     /// Publishes a new version of the flow provided. Versions are immutable and monotonically increasing. If the FlowContentSha256 provided is different from the FlowContentSha256 of the $LATEST published flow content, then an error is returned. This API only supports creating versions for flows of type Campaign.
     @Sendable
     @inlinable
-    public func createContactFlowVersion(_ input: CreateContactFlowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactFlowVersionResponse {
+    public func createContactFlowVersion(_ input: CreateContactFlowVersionRequest, logger: Logger = .current) async throws -> CreateContactFlowVersionResponse {
         try await self.client.execute(
             operation: "CreateContactFlowVersion", 
             path: "/contact-flows/{InstanceId}/{ContactFlowId}/version", 
@@ -1677,7 +1677,7 @@ public struct Connect: AWSService {
         instanceId: String,
         lastModifiedRegion: String? = nil,
         lastModifiedTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactFlowVersionResponse {
         let input = CreateContactFlowVersionRequest(
             contactFlowId: contactFlowId, 
@@ -1694,7 +1694,7 @@ public struct Connect: AWSService {
     /// Creates a new data table with the specified properties. Supports the creation of all table properties except for attributes and values. A table with no attributes and values is a valid state for a table. The number of tables per instance is limited to 100 per instance. Customers can request an increase by using Amazon Web Services Service Quotas.
     @Sendable
     @inlinable
-    public func createDataTable(_ input: CreateDataTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataTableResponse {
+    public func createDataTable(_ input: CreateDataTableRequest, logger: Logger = .current) async throws -> CreateDataTableResponse {
         try await self.client.execute(
             operation: "CreateDataTable", 
             path: "/data-tables/{InstanceId}", 
@@ -1724,7 +1724,7 @@ public struct Connect: AWSService {
         tags: [String: String]? = nil,
         timeZone: String,
         valueLockLevel: DataTableLockLevel,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataTableResponse {
         let input = CreateDataTableRequest(
             description: description, 
@@ -1741,7 +1741,7 @@ public struct Connect: AWSService {
     /// Adds an attribute to an existing data table. Creating a new primary attribute uses the empty value for the specified value type for all existing records. This should not affect uniqueness of published data tables since the existing primary values will already be unique. Creating attributes does not create any values. System managed tables may not allow customers to create new attributes.
     @Sendable
     @inlinable
-    public func createDataTableAttribute(_ input: CreateDataTableAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataTableAttributeResponse {
+    public func createDataTableAttribute(_ input: CreateDataTableAttributeRequest, logger: Logger = .current) async throws -> CreateDataTableAttributeResponse {
         try await self.client.execute(
             operation: "CreateDataTableAttribute", 
             path: "/data-tables/{InstanceId}/{DataTableId}/attributes", 
@@ -1771,7 +1771,7 @@ public struct Connect: AWSService {
         primary: Bool? = nil,
         validation: Validation? = nil,
         valueType: DataTableAttributeValueType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataTableAttributeResponse {
         let input = CreateDataTableAttributeRequest(
             dataTableId: dataTableId, 
@@ -1788,7 +1788,7 @@ public struct Connect: AWSService {
     /// Create new email address in the specified Connect Customer instance. For more information about email addresses, see Create email addresses in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func createEmailAddress(_ input: CreateEmailAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEmailAddressResponse {
+    public func createEmailAddress(_ input: CreateEmailAddressRequest, logger: Logger = .current) async throws -> CreateEmailAddressResponse {
         try await self.client.execute(
             operation: "CreateEmailAddress", 
             path: "/email-addresses/{InstanceId}", 
@@ -1816,7 +1816,7 @@ public struct Connect: AWSService {
         emailAddress: String,
         instanceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEmailAddressResponse {
         let input = CreateEmailAddressRequest(
             clientToken: clientToken, 
@@ -1832,7 +1832,7 @@ public struct Connect: AWSService {
     /// Creates an evaluation form in the specified Connect Customer instance. The form can be used to define questions related to agent performance, and create sections to organize such questions. Question and section identifiers cannot be duplicated within the same evaluation form.
     @Sendable
     @inlinable
-    public func createEvaluationForm(_ input: CreateEvaluationFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEvaluationFormResponse {
+    public func createEvaluationForm(_ input: CreateEvaluationFormRequest, logger: Logger = .current) async throws -> CreateEvaluationFormResponse {
         try await self.client.execute(
             operation: "CreateEvaluationForm", 
             path: "/evaluation-forms/{InstanceId}", 
@@ -1874,7 +1874,7 @@ public struct Connect: AWSService {
         tags: [String: String]? = nil,
         targetConfiguration: EvaluationFormTargetConfiguration? = nil,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEvaluationFormResponse {
         let input = CreateEvaluationFormRequest(
             aiVersion: aiVersion, 
@@ -1897,7 +1897,7 @@ public struct Connect: AWSService {
     /// Creates an extraction definition in the specified Connect Customer instance. An extraction definition specifies how structured data is extracted from customer interactions using generative AI, including the prompt hint that guides extraction and the behavior when a value cannot be found.
     @Sendable
     @inlinable
-    public func createExtractionDefinition(_ input: CreateExtractionDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExtractionDefinitionResponse {
+    public func createExtractionDefinition(_ input: CreateExtractionDefinitionRequest, logger: Logger = .current) async throws -> CreateExtractionDefinitionResponse {
         try await self.client.execute(
             operation: "CreateExtractionDefinition", 
             path: "/extraction-definitions/{InstanceId}", 
@@ -1925,7 +1925,7 @@ public struct Connect: AWSService {
         instanceId: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExtractionDefinitionResponse {
         let input = CreateExtractionDefinitionRequest(
             clientToken: clientToken, 
@@ -1941,7 +1941,7 @@ public struct Connect: AWSService {
     /// Creates hours of operation.
     @Sendable
     @inlinable
-    public func createHoursOfOperation(_ input: CreateHoursOfOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHoursOfOperationResponse {
+    public func createHoursOfOperation(_ input: CreateHoursOfOperationRequest, logger: Logger = .current) async throws -> CreateHoursOfOperationResponse {
         try await self.client.execute(
             operation: "CreateHoursOfOperation", 
             path: "/hours-of-operations/{InstanceId}", 
@@ -1971,7 +1971,7 @@ public struct Connect: AWSService {
         parentHoursOfOperationConfigs: [ParentHoursOfOperationConfig]? = nil,
         tags: [String: String]? = nil,
         timeZone: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHoursOfOperationResponse {
         let input = CreateHoursOfOperationRequest(
             config: config, 
@@ -1988,7 +1988,7 @@ public struct Connect: AWSService {
     /// Creates an hours of operation override in an Connect Customer hours of operation resource.
     @Sendable
     @inlinable
-    public func createHoursOfOperationOverride(_ input: CreateHoursOfOperationOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHoursOfOperationOverrideResponse {
+    public func createHoursOfOperationOverride(_ input: CreateHoursOfOperationOverrideRequest, logger: Logger = .current) async throws -> CreateHoursOfOperationOverrideResponse {
         try await self.client.execute(
             operation: "CreateHoursOfOperationOverride", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/overrides", 
@@ -2022,7 +2022,7 @@ public struct Connect: AWSService {
         name: String,
         overrideType: OverrideType? = nil,
         recurrenceConfig: RecurrenceConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHoursOfOperationOverrideResponse {
         let input = CreateHoursOfOperationOverrideRequest(
             config: config, 
@@ -2043,7 +2043,7 @@ public struct Connect: AWSService {
     /// You must wait 30 days before you can restart creating and deleting instances in your account.
     @Sendable
     @inlinable
-    public func createInstance(_ input: CreateInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstanceResponse {
+    public func createInstance(_ input: CreateInstanceRequest, logger: Logger = .current) async throws -> CreateInstanceResponse {
         try await self.client.execute(
             operation: "CreateInstance", 
             path: "/instance", 
@@ -2075,7 +2075,7 @@ public struct Connect: AWSService {
         instanceAlias: String? = nil,
         outboundCallsEnabled: Bool,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstanceResponse {
         let input = CreateInstanceRequest(
             clientToken: clientToken, 
@@ -2092,7 +2092,7 @@ public struct Connect: AWSService {
     /// Creates an Amazon Web Services resource association with an Connect Customer instance.
     @Sendable
     @inlinable
-    public func createIntegrationAssociation(_ input: CreateIntegrationAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntegrationAssociationResponse {
+    public func createIntegrationAssociation(_ input: CreateIntegrationAssociationRequest, logger: Logger = .current) async throws -> CreateIntegrationAssociationResponse {
         try await self.client.execute(
             operation: "CreateIntegrationAssociation", 
             path: "/instance/{InstanceId}/integration-associations", 
@@ -2122,7 +2122,7 @@ public struct Connect: AWSService {
         sourceApplicationUrl: String? = nil,
         sourceType: SourceType? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntegrationAssociationResponse {
         let input = CreateIntegrationAssociationRequest(
             instanceId: instanceId, 
@@ -2139,7 +2139,7 @@ public struct Connect: AWSService {
     /// Creates a new metric definition for the specified Connect Customer instance. You can create custom metrics that use formulas referencing existing Amazon Web Services-managed metrics, optionally with filters applied.
     @Sendable
     @inlinable
-    public func createMetric(_ input: CreateMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMetricResponse {
+    public func createMetric(_ input: CreateMetricRequest, logger: Logger = .current) async throws -> CreateMetricResponse {
         try await self.client.execute(
             operation: "CreateMetric", 
             path: "/metrics/definitions/{InstanceId}", 
@@ -2173,7 +2173,7 @@ public struct Connect: AWSService {
         status: MetricStatus? = nil,
         tags: [String: String]? = nil,
         unit: MetricUnit,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMetricResponse {
         let input = CreateMetricRequest(
             clientToken: clientToken, 
@@ -2192,7 +2192,7 @@ public struct Connect: AWSService {
     /// Creates a new notification to be delivered to specified recipients. Notifications can include localized content with links, and an optional expiration time. Recipients can be specified as individual user ARNs or instance ARNs to target all users in an instance.
     @Sendable
     @inlinable
-    public func createNotification(_ input: CreateNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotificationResponse {
+    public func createNotification(_ input: CreateNotificationRequest, logger: Logger = .current) async throws -> CreateNotificationResponse {
         try await self.client.execute(
             operation: "CreateNotification", 
             path: "/notifications/{InstanceId}", 
@@ -2222,7 +2222,7 @@ public struct Connect: AWSService {
         priority: ConfigurableNotificationPriority? = nil,
         recipients: [String],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotificationResponse {
         let input = CreateNotificationRequest(
             clientToken: clientToken, 
@@ -2239,7 +2239,7 @@ public struct Connect: AWSService {
     /// Adds a new participant into an on-going chat contact or webRTC call. For more information, see Customize chat flow experiences by integrating custom participants or Enable multi-user web, in-app, and video calling.
     @Sendable
     @inlinable
-    public func createParticipant(_ input: CreateParticipantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateParticipantResponse {
+    public func createParticipant(_ input: CreateParticipantRequest, logger: Logger = .current) async throws -> CreateParticipantResponse {
         try await self.client.execute(
             operation: "CreateParticipant", 
             path: "/contact/create-participant", 
@@ -2263,7 +2263,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         participantDetails: ParticipantDetailsToAdd,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateParticipantResponse {
         let input = CreateParticipantRequest(
             clientToken: clientToken, 
@@ -2277,7 +2277,7 @@ public struct Connect: AWSService {
     /// Enables rehydration of chats for the lifespan of a contact. For more information about chat rehydration, see Enable persistent chat in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func createPersistentContactAssociation(_ input: CreatePersistentContactAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePersistentContactAssociationResponse {
+    public func createPersistentContactAssociation(_ input: CreatePersistentContactAssociationRequest, logger: Logger = .current) async throws -> CreatePersistentContactAssociationResponse {
         try await self.client.execute(
             operation: "CreatePersistentContactAssociation", 
             path: "/contact/persistent-contact-association/{InstanceId}/{InitialContactId}", 
@@ -2303,7 +2303,7 @@ public struct Connect: AWSService {
         instanceId: String,
         rehydrationType: RehydrationType,
         sourceContactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePersistentContactAssociationResponse {
         let input = CreatePersistentContactAssociationRequest(
             clientToken: clientToken, 
@@ -2318,7 +2318,7 @@ public struct Connect: AWSService {
     /// Creates a new predefined attribute for the specified Connect Customer instance. A predefined attribute is made up of a name and a value. For the predefined attributes per instance quota, see Connect Customer quotas.  Use cases  Following are common uses cases for this API:   Create an attribute for routing proficiency (for example, agent certification) that has predefined values (for example, a list of possible certifications). For more information, see Create predefined attributes for routing contacts to agents.   Create an attribute for business unit name that has a list of predefined business unit names used in your organization. This is a use case where information for a contact varies between transfers or conferences. For more information, see Use contact segment attributes.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func createPredefinedAttribute(_ input: CreatePredefinedAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createPredefinedAttribute(_ input: CreatePredefinedAttributeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreatePredefinedAttribute", 
             path: "/predefined-attributes/{InstanceId}", 
@@ -2344,7 +2344,7 @@ public struct Connect: AWSService {
         name: String,
         purposes: [String]? = nil,
         values: PredefinedAttributeValues? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreatePredefinedAttributeRequest(
             attributeConfiguration: attributeConfiguration, 
@@ -2359,7 +2359,7 @@ public struct Connect: AWSService {
     /// Creates a prompt. For more information about prompts, such as supported file types and maximum length, see Create prompts in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func createPrompt(_ input: CreatePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePromptResponse {
+    public func createPrompt(_ input: CreatePromptRequest, logger: Logger = .current) async throws -> CreatePromptResponse {
         try await self.client.execute(
             operation: "CreatePrompt", 
             path: "/prompts/{InstanceId}", 
@@ -2385,7 +2385,7 @@ public struct Connect: AWSService {
         name: String,
         s3Uri: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePromptResponse {
         let input = CreatePromptRequest(
             description: description, 
@@ -2400,7 +2400,7 @@ public struct Connect: AWSService {
     /// Creates registration for a device token and a chat contact to receive real-time push notifications. For more information about push notifications, see Set up push notifications in Connect Customer for mobile chat in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func createPushNotificationRegistration(_ input: CreatePushNotificationRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePushNotificationRegistrationResponse {
+    public func createPushNotificationRegistration(_ input: CreatePushNotificationRegistrationRequest, logger: Logger = .current) async throws -> CreatePushNotificationRegistrationResponse {
         try await self.client.execute(
             operation: "CreatePushNotificationRegistration", 
             path: "/push-notification/{InstanceId}/registrations", 
@@ -2428,7 +2428,7 @@ public struct Connect: AWSService {
         deviceType: DeviceType,
         instanceId: String,
         pinpointAppArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePushNotificationRegistrationResponse {
         let input = CreatePushNotificationRegistrationRequest(
             clientToken: clientToken, 
@@ -2444,7 +2444,7 @@ public struct Connect: AWSService {
     /// Creates a new queue for the specified Connect Customer instance.    If the phone number is claimed to a traffic distribution group that was created in the same Region as the Connect Customer instance where you are calling this API, then you can use a full phone number ARN or a UUID for OutboundCallerIdNumberId. However, if the phone number is claimed to a traffic distribution group that is in one Region, and you are calling this API from an instance in another Amazon Web Services Region that is associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.   Only use the phone number ARN format that doesn't contain instance in the path, for example, arn:aws:connect:us-east-1:1234567890:phone-number/uuid. This is the same ARN format that is returned when you call the ListPhoneNumbersV2 API.   If you plan to use IAM policies to allow/deny access to this API for phone number resources claimed to a traffic distribution group, see Allow or Deny queue API actions for phone numbers in a replica Region.
     @Sendable
     @inlinable
-    public func createQueue(_ input: CreateQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueResponse {
+    public func createQueue(_ input: CreateQueueRequest, logger: Logger = .current) async throws -> CreateQueueResponse {
         try await self.client.execute(
             operation: "CreateQueue", 
             path: "/queues/{InstanceId}", 
@@ -2480,7 +2480,7 @@ public struct Connect: AWSService {
         outboundEmailConfig: OutboundEmailConfig? = nil,
         quickConnectIds: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueueResponse {
         let input = CreateQueueRequest(
             description: description, 
@@ -2500,7 +2500,7 @@ public struct Connect: AWSService {
     /// Creates a quick connect for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func createQuickConnect(_ input: CreateQuickConnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuickConnectResponse {
+    public func createQuickConnect(_ input: CreateQuickConnectRequest, logger: Logger = .current) async throws -> CreateQuickConnectResponse {
         try await self.client.execute(
             operation: "CreateQuickConnect", 
             path: "/quick-connects/{InstanceId}", 
@@ -2526,7 +2526,7 @@ public struct Connect: AWSService {
         name: String,
         quickConnectConfig: QuickConnectConfig,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQuickConnectResponse {
         let input = CreateQuickConnectRequest(
             description: description, 
@@ -2541,7 +2541,7 @@ public struct Connect: AWSService {
     /// Creates a new routing profile.
     @Sendable
     @inlinable
-    public func createRoutingProfile(_ input: CreateRoutingProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRoutingProfileResponse {
+    public func createRoutingProfile(_ input: CreateRoutingProfileRequest, logger: Logger = .current) async throws -> CreateRoutingProfileResponse {
         try await self.client.execute(
             operation: "CreateRoutingProfile", 
             path: "/routing-profiles/{InstanceId}", 
@@ -2575,7 +2575,7 @@ public struct Connect: AWSService {
         name: String,
         queueConfigs: [RoutingProfileQueueConfig]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRoutingProfileResponse {
         let input = CreateRoutingProfileRequest(
             agentAvailabilityTimer: agentAvailabilityTimer, 
@@ -2594,7 +2594,7 @@ public struct Connect: AWSService {
     /// Creates a rule for the specified Connect Customer instance. Use the Rules Function language to code conditions for the rule.
     @Sendable
     @inlinable
-    public func createRule(_ input: CreateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleResponse {
+    public func createRule(_ input: CreateRuleRequest, logger: Logger = .current) async throws -> CreateRuleResponse {
         try await self.client.execute(
             operation: "CreateRule", 
             path: "/rules/{InstanceId}", 
@@ -2628,7 +2628,7 @@ public struct Connect: AWSService {
         publishStatus: RulePublishStatus,
         tags: [String: String]? = nil,
         triggerEventSource: RuleTriggerEventSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleResponse {
         let input = CreateRuleRequest(
             actions: actions, 
@@ -2647,7 +2647,7 @@ public struct Connect: AWSService {
     /// Creates a security profile. For information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
     @Sendable
     @inlinable
-    public func createSecurityProfile(_ input: CreateSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityProfileResponse {
+    public func createSecurityProfile(_ input: CreateSecurityProfileRequest, logger: Logger = .current) async throws -> CreateSecurityProfileResponse {
         try await self.client.execute(
             operation: "CreateSecurityProfile", 
             path: "/security-profiles/{InstanceId}", 
@@ -2689,7 +2689,7 @@ public struct Connect: AWSService {
         securityProfileName: String,
         tagRestrictedResources: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityProfileResponse {
         let input = CreateSecurityProfileRequest(
             allowedAccessControlHierarchyGroupId: allowedAccessControlHierarchyGroupId, 
@@ -2712,7 +2712,7 @@ public struct Connect: AWSService {
     /// Creates a new task template in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func createTaskTemplate(_ input: CreateTaskTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTaskTemplateResponse {
+    public func createTaskTemplate(_ input: CreateTaskTemplateRequest, logger: Logger = .current) async throws -> CreateTaskTemplateResponse {
         try await self.client.execute(
             operation: "CreateTaskTemplate", 
             path: "/instance/{InstanceId}/task/template", 
@@ -2748,7 +2748,7 @@ public struct Connect: AWSService {
         name: String,
         selfAssignFlowId: String? = nil,
         status: TaskTemplateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTaskTemplateResponse {
         let input = CreateTaskTemplateRequest(
             clientToken: clientToken, 
@@ -2768,7 +2768,7 @@ public struct Connect: AWSService {
     /// Creates a test case with its content and metadata for the specified Amazon Connect instance.
     @Sendable
     @inlinable
-    public func createTestCase(_ input: CreateTestCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTestCaseResponse {
+    public func createTestCase(_ input: CreateTestCaseRequest, logger: Logger = .current) async throws -> CreateTestCaseResponse {
         try await self.client.execute(
             operation: "CreateTestCase", 
             path: "/test-cases/{InstanceId}", 
@@ -2806,7 +2806,7 @@ public struct Connect: AWSService {
         status: TestCaseStatus? = nil,
         tags: [String: String]? = nil,
         testCaseId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTestCaseResponse {
         let input = CreateTestCaseRequest(
             content: content, 
@@ -2829,7 +2829,7 @@ public struct Connect: AWSService {
     /// TrafficDistributionGroup data type). If you call UpdateTrafficDistribution with a modified SignInConfig and a non-default TrafficDistributionGroup, an InvalidRequestException is returned.  For more information about creating traffic distribution groups, see Set up traffic distribution groups in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func createTrafficDistributionGroup(_ input: CreateTrafficDistributionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrafficDistributionGroupResponse {
+    public func createTrafficDistributionGroup(_ input: CreateTrafficDistributionGroupRequest, logger: Logger = .current) async throws -> CreateTrafficDistributionGroupResponse {
         try await self.client.execute(
             operation: "CreateTrafficDistributionGroup", 
             path: "/traffic-distribution-group", 
@@ -2857,7 +2857,7 @@ public struct Connect: AWSService {
         instanceId: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrafficDistributionGroupResponse {
         let input = CreateTrafficDistributionGroupRequest(
             clientToken: clientToken, 
@@ -2872,7 +2872,7 @@ public struct Connect: AWSService {
     /// Creates a use case for an integration association.
     @Sendable
     @inlinable
-    public func createUseCase(_ input: CreateUseCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUseCaseResponse {
+    public func createUseCase(_ input: CreateUseCaseRequest, logger: Logger = .current) async throws -> CreateUseCaseResponse {
         try await self.client.execute(
             operation: "CreateUseCase", 
             path: "/instance/{InstanceId}/integration-associations/{IntegrationAssociationId}/use-cases", 
@@ -2896,7 +2896,7 @@ public struct Connect: AWSService {
         integrationAssociationId: String,
         tags: [String: String]? = nil,
         useCaseType: UseCaseType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUseCaseResponse {
         let input = CreateUseCaseRequest(
             instanceId: instanceId, 
@@ -2910,7 +2910,7 @@ public struct Connect: AWSService {
     /// Creates a user account for the specified Connect Customer instance.  Certain UserIdentityInfo parameters are required in some situations. For example, Email, FirstName and LastName are required if you are using Connect Customer or SAML for identity management.   Fields in PhoneConfig cannot be set simultaneously with their corresponding channel-specific configuration parameters. Specifically:    PhoneConfig.AutoAccept conflicts with AutoAcceptConfigs     PhoneConfig.AfterContactWorkTimeLimit conflicts with AfterContactWorkConfigs     PhoneConfig.PhoneType and PhoneConfig.PhoneNumber conflict with PhoneNumberConfigs     PhoneConfig.PersistentConnection conflicts with PersistentConnectionConfigs    We recommend using channel-specific parameters such as AutoAcceptConfigs, AfterContactWorkConfigs, PhoneNumberConfigs, PersistentConnectionConfigs, and VoiceEnhancementConfigs for per-channel configuration.  For information about how to create users using the Connect Customer admin website, see Add Users in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/users/{InstanceId}", 
@@ -2956,7 +2956,7 @@ public struct Connect: AWSService {
         tags: [String: String]? = nil,
         username: String,
         voiceEnhancementConfigs: [VoiceEnhancementConfig]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             afterContactWorkConfigs: afterContactWorkConfigs, 
@@ -2981,7 +2981,7 @@ public struct Connect: AWSService {
     /// Creates a new user hierarchy group.
     @Sendable
     @inlinable
-    public func createUserHierarchyGroup(_ input: CreateUserHierarchyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserHierarchyGroupResponse {
+    public func createUserHierarchyGroup(_ input: CreateUserHierarchyGroupRequest, logger: Logger = .current) async throws -> CreateUserHierarchyGroupResponse {
         try await self.client.execute(
             operation: "CreateUserHierarchyGroup", 
             path: "/user-hierarchy-groups/{InstanceId}", 
@@ -3005,7 +3005,7 @@ public struct Connect: AWSService {
         name: String,
         parentGroupId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserHierarchyGroupResponse {
         let input = CreateUserHierarchyGroupRequest(
             instanceId: instanceId, 
@@ -3019,7 +3019,7 @@ public struct Connect: AWSService {
     /// Creates a new view with the possible status of SAVED or PUBLISHED. The views will have a unique name for each connect instance. It performs basic content validation if the status is SAVED or full content validation if the status is set to PUBLISHED. An error is returned if validation fails. It associates either the $SAVED qualifier or both of the $SAVED and $LATEST qualifiers with the provided view content based on the status. The view is idempotent if ClientToken is provided.
     @Sendable
     @inlinable
-    public func createView(_ input: CreateViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateViewResponse {
+    public func createView(_ input: CreateViewRequest, logger: Logger = .current) async throws -> CreateViewResponse {
         try await self.client.execute(
             operation: "CreateView", 
             path: "/views/{InstanceId}", 
@@ -3049,7 +3049,7 @@ public struct Connect: AWSService {
         name: String,
         status: ViewStatus,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateViewResponse {
         let input = CreateViewRequest(
             clientToken: clientToken, 
@@ -3066,7 +3066,7 @@ public struct Connect: AWSService {
     /// Publishes a new version of the view identifier. Versions are immutable and monotonically increasing. It returns the highest version if there is no change in content compared to that version. An error is displayed if the supplied ViewContentSha256 is different from the ViewContentSha256 of the $LATEST alias.
     @Sendable
     @inlinable
-    public func createViewVersion(_ input: CreateViewVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateViewVersionResponse {
+    public func createViewVersion(_ input: CreateViewVersionRequest, logger: Logger = .current) async throws -> CreateViewVersionResponse {
         try await self.client.execute(
             operation: "CreateViewVersion", 
             path: "/views/{InstanceId}/{ViewId}/versions", 
@@ -3090,7 +3090,7 @@ public struct Connect: AWSService {
         versionDescription: String? = nil,
         viewContentSha256: String? = nil,
         viewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateViewVersionResponse {
         let input = CreateViewVersionRequest(
             instanceId: instanceId, 
@@ -3104,7 +3104,7 @@ public struct Connect: AWSService {
     /// Creates a custom vocabulary associated with your Connect Customer instance. You can set a custom vocabulary to be your default vocabulary for a given language. Contact Lens for Connect Customer uses the default vocabulary in post-call and real-time contact analysis sessions for that language.
     @Sendable
     @inlinable
-    public func createVocabulary(_ input: CreateVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVocabularyResponse {
+    public func createVocabulary(_ input: CreateVocabularyRequest, logger: Logger = .current) async throws -> CreateVocabularyResponse {
         try await self.client.execute(
             operation: "CreateVocabulary", 
             path: "/vocabulary/{InstanceId}", 
@@ -3132,7 +3132,7 @@ public struct Connect: AWSService {
         languageCode: VocabularyLanguageCode,
         tags: [String: String]? = nil,
         vocabularyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVocabularyResponse {
         let input = CreateVocabularyRequest(
             clientToken: clientToken, 
@@ -3148,7 +3148,7 @@ public struct Connect: AWSService {
     /// Creates a workspace that defines the user experience by mapping views to pages. Workspaces can be assigned to users or routing profiles.
     @Sendable
     @inlinable
-    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceResponse {
+    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = .current) async throws -> CreateWorkspaceResponse {
         try await self.client.execute(
             operation: "CreateWorkspace", 
             path: "/workspaces/{InstanceId}", 
@@ -3176,7 +3176,7 @@ public struct Connect: AWSService {
         tags: [String: String]? = nil,
         theme: WorkspaceTheme? = nil,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceResponse {
         let input = CreateWorkspaceRequest(
             description: description, 
@@ -3192,7 +3192,7 @@ public struct Connect: AWSService {
     /// Associates a view with a page in a workspace, defining what users see when they navigate to that page.
     @Sendable
     @inlinable
-    public func createWorkspacePage(_ input: CreateWorkspacePageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspacePageResponse {
+    public func createWorkspacePage(_ input: CreateWorkspacePageRequest, logger: Logger = .current) async throws -> CreateWorkspacePageResponse {
         try await self.client.execute(
             operation: "CreateWorkspacePage", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/pages", 
@@ -3220,7 +3220,7 @@ public struct Connect: AWSService {
         resourceArn: String,
         slug: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspacePageResponse {
         let input = CreateWorkspacePageRequest(
             inputData: inputData, 
@@ -3236,7 +3236,7 @@ public struct Connect: AWSService {
     /// Deactivates an evaluation form in the specified Connect Customer instance. After a form is deactivated, it is no longer available for users to start new evaluations based on the form.
     @Sendable
     @inlinable
-    public func deactivateEvaluationForm(_ input: DeactivateEvaluationFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeactivateEvaluationFormResponse {
+    public func deactivateEvaluationForm(_ input: DeactivateEvaluationFormRequest, logger: Logger = .current) async throws -> DeactivateEvaluationFormResponse {
         try await self.client.execute(
             operation: "DeactivateEvaluationForm", 
             path: "/evaluation-forms/{InstanceId}/{EvaluationFormId}/deactivate", 
@@ -3258,7 +3258,7 @@ public struct Connect: AWSService {
         evaluationFormId: String,
         evaluationFormVersion: Int = 0,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeactivateEvaluationFormResponse {
         let input = DeactivateEvaluationFormRequest(
             evaluationFormId: evaluationFormId, 
@@ -3271,7 +3271,7 @@ public struct Connect: AWSService {
     /// Deletes an attached file along with the underlying S3 Object.  The attached file is permanently deleted if S3 bucket versioning is not enabled.
     @Sendable
     @inlinable
-    public func deleteAttachedFile(_ input: DeleteAttachedFileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAttachedFileResponse {
+    public func deleteAttachedFile(_ input: DeleteAttachedFileRequest, logger: Logger = .current) async throws -> DeleteAttachedFileResponse {
         try await self.client.execute(
             operation: "DeleteAttachedFile", 
             path: "/attached-files/{InstanceId}/{FileId}", 
@@ -3293,7 +3293,7 @@ public struct Connect: AWSService {
         associatedResourceArn: String,
         fileId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAttachedFileResponse {
         let input = DeleteAttachedFileRequest(
             associatedResourceArn: associatedResourceArn, 
@@ -3306,7 +3306,7 @@ public struct Connect: AWSService {
     /// Deletes the specified fields containing personally identifiable information (PII) from a contact in the specified Connect Customer instance. We redact PII (such as customer endpoints, additional email recipients, and the email subject) from the contact and its associated contact trace record (CTR). The contact must be in a terminated state.   This deletion is permanent and cannot be undone. Performing this operation permanently deletes the specified PII. There is no retention period; you cannot recover the data after deletion. We remove only the fields that Connect Customer identifies and stores as PII. Any PII that you place in fields outside the scope of this operation remains your responsibility to remove.
     @Sendable
     @inlinable
-    public func deleteContactData(_ input: DeleteContactDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactDataResponse {
+    public func deleteContactData(_ input: DeleteContactDataRequest, logger: Logger = .current) async throws -> DeleteContactDataResponse {
         try await self.client.execute(
             operation: "DeleteContactData", 
             path: "/contact/delete/{InstanceId}/{ContactId}", 
@@ -3328,7 +3328,7 @@ public struct Connect: AWSService {
         contactFields: [ContactField],
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactDataResponse {
         let input = DeleteContactDataRequest(
             contactFields: contactFields, 
@@ -3341,7 +3341,7 @@ public struct Connect: AWSService {
     /// Deletes a contact evaluation in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func deleteContactEvaluation(_ input: DeleteContactEvaluationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteContactEvaluation(_ input: DeleteContactEvaluationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteContactEvaluation", 
             path: "/contact-evaluations/{InstanceId}/{EvaluationId}", 
@@ -3361,7 +3361,7 @@ public struct Connect: AWSService {
     public func deleteContactEvaluation(
         evaluationId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteContactEvaluationRequest(
             evaluationId: evaluationId, 
@@ -3373,7 +3373,7 @@ public struct Connect: AWSService {
     /// Deletes a flow for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func deleteContactFlow(_ input: DeleteContactFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactFlowResponse {
+    public func deleteContactFlow(_ input: DeleteContactFlowRequest, logger: Logger = .current) async throws -> DeleteContactFlowResponse {
         try await self.client.execute(
             operation: "DeleteContactFlow", 
             path: "/contact-flows/{InstanceId}/{ContactFlowId}", 
@@ -3393,7 +3393,7 @@ public struct Connect: AWSService {
     public func deleteContactFlow(
         contactFlowId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactFlowResponse {
         let input = DeleteContactFlowRequest(
             contactFlowId: contactFlowId, 
@@ -3405,7 +3405,7 @@ public struct Connect: AWSService {
     /// Deletes the specified flow module.
     @Sendable
     @inlinable
-    public func deleteContactFlowModule(_ input: DeleteContactFlowModuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactFlowModuleResponse {
+    public func deleteContactFlowModule(_ input: DeleteContactFlowModuleRequest, logger: Logger = .current) async throws -> DeleteContactFlowModuleResponse {
         try await self.client.execute(
             operation: "DeleteContactFlowModule", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}", 
@@ -3425,7 +3425,7 @@ public struct Connect: AWSService {
     public func deleteContactFlowModule(
         contactFlowModuleId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactFlowModuleResponse {
         let input = DeleteContactFlowModuleRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -3437,7 +3437,7 @@ public struct Connect: AWSService {
     /// Removes an alias reference, breaking the named connection to the underlying module version without affecting the version itself.
     @Sendable
     @inlinable
-    public func deleteContactFlowModuleAlias(_ input: DeleteContactFlowModuleAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactFlowModuleAliasResponse {
+    public func deleteContactFlowModuleAlias(_ input: DeleteContactFlowModuleAliasRequest, logger: Logger = .current) async throws -> DeleteContactFlowModuleAliasResponse {
         try await self.client.execute(
             operation: "DeleteContactFlowModuleAlias", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/alias/{AliasId}", 
@@ -3459,7 +3459,7 @@ public struct Connect: AWSService {
         aliasId: String,
         contactFlowModuleId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactFlowModuleAliasResponse {
         let input = DeleteContactFlowModuleAliasRequest(
             aliasId: aliasId, 
@@ -3472,7 +3472,7 @@ public struct Connect: AWSService {
     /// Removes a specific version of a contact flow module.
     @Sendable
     @inlinable
-    public func deleteContactFlowModuleVersion(_ input: DeleteContactFlowModuleVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactFlowModuleVersionResponse {
+    public func deleteContactFlowModuleVersion(_ input: DeleteContactFlowModuleVersionRequest, logger: Logger = .current) async throws -> DeleteContactFlowModuleVersionResponse {
         try await self.client.execute(
             operation: "DeleteContactFlowModuleVersion", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/version/{ContactFlowModuleVersion}", 
@@ -3494,7 +3494,7 @@ public struct Connect: AWSService {
         contactFlowModuleId: String,
         contactFlowModuleVersion: Int64,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactFlowModuleVersionResponse {
         let input = DeleteContactFlowModuleVersionRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -3507,7 +3507,7 @@ public struct Connect: AWSService {
     /// Deletes the particular version specified in flow version identifier.
     @Sendable
     @inlinable
-    public func deleteContactFlowVersion(_ input: DeleteContactFlowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactFlowVersionResponse {
+    public func deleteContactFlowVersion(_ input: DeleteContactFlowVersionRequest, logger: Logger = .current) async throws -> DeleteContactFlowVersionResponse {
         try await self.client.execute(
             operation: "DeleteContactFlowVersion", 
             path: "/contact-flows/{InstanceId}/{ContactFlowId}/version/{ContactFlowVersion}", 
@@ -3529,7 +3529,7 @@ public struct Connect: AWSService {
         contactFlowId: String,
         contactFlowVersion: Int64,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactFlowVersionResponse {
         let input = DeleteContactFlowVersionRequest(
             contactFlowId: contactFlowId, 
@@ -3542,7 +3542,7 @@ public struct Connect: AWSService {
     /// Deletes a data table and all associated attributes, versions, audits, and values. Does not update any references to the data table, even from other data tables. This includes dynamic values and conditional validations. System managed data tables are not deletable by customers. API users may delete the table at any time. When deletion is requested from the admin website, a warning is shown alerting the user of the most recent time the table and its values were accessed.
     @Sendable
     @inlinable
-    public func deleteDataTable(_ input: DeleteDataTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataTableResponse {
+    public func deleteDataTable(_ input: DeleteDataTableRequest, logger: Logger = .current) async throws -> DeleteDataTableResponse {
         try await self.client.execute(
             operation: "DeleteDataTable", 
             path: "/data-tables/{InstanceId}/{DataTableId}", 
@@ -3562,7 +3562,7 @@ public struct Connect: AWSService {
     public func deleteDataTable(
         dataTableId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataTableResponse {
         let input = DeleteDataTableRequest(
             dataTableId: dataTableId, 
@@ -3574,7 +3574,7 @@ public struct Connect: AWSService {
     /// Deletes an attribute and all its values from a data table.
     @Sendable
     @inlinable
-    public func deleteDataTableAttribute(_ input: DeleteDataTableAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataTableAttributeResponse {
+    public func deleteDataTableAttribute(_ input: DeleteDataTableAttributeRequest, logger: Logger = .current) async throws -> DeleteDataTableAttributeResponse {
         try await self.client.execute(
             operation: "DeleteDataTableAttribute", 
             path: "/data-tables/{InstanceId}/{DataTableId}/attributes/{AttributeName}", 
@@ -3596,7 +3596,7 @@ public struct Connect: AWSService {
         attributeName: String,
         dataTableId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataTableAttributeResponse {
         let input = DeleteDataTableAttributeRequest(
             attributeName: attributeName, 
@@ -3609,7 +3609,7 @@ public struct Connect: AWSService {
     /// Deletes email address from the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func deleteEmailAddress(_ input: DeleteEmailAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEmailAddressResponse {
+    public func deleteEmailAddress(_ input: DeleteEmailAddressRequest, logger: Logger = .current) async throws -> DeleteEmailAddressResponse {
         try await self.client.execute(
             operation: "DeleteEmailAddress", 
             path: "/email-addresses/{InstanceId}/{EmailAddressId}", 
@@ -3629,7 +3629,7 @@ public struct Connect: AWSService {
     public func deleteEmailAddress(
         emailAddressId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEmailAddressResponse {
         let input = DeleteEmailAddressRequest(
             emailAddressId: emailAddressId, 
@@ -3641,7 +3641,7 @@ public struct Connect: AWSService {
     /// Deletes an evaluation form in the specified Connect Customer instance.    If the version property is provided, only the specified version of the evaluation form is deleted.   If no version is provided, then the full form (all versions) is deleted.
     @Sendable
     @inlinable
-    public func deleteEvaluationForm(_ input: DeleteEvaluationFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEvaluationForm(_ input: DeleteEvaluationFormRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEvaluationForm", 
             path: "/evaluation-forms/{InstanceId}/{EvaluationFormId}", 
@@ -3663,7 +3663,7 @@ public struct Connect: AWSService {
         evaluationFormId: String,
         evaluationFormVersion: Int? = nil,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEvaluationFormRequest(
             evaluationFormId: evaluationFormId, 
@@ -3676,7 +3676,7 @@ public struct Connect: AWSService {
     /// Deletes an extraction definition from the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func deleteExtractionDefinition(_ input: DeleteExtractionDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExtractionDefinitionResponse {
+    public func deleteExtractionDefinition(_ input: DeleteExtractionDefinitionRequest, logger: Logger = .current) async throws -> DeleteExtractionDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteExtractionDefinition", 
             path: "/extraction-definitions/{InstanceId}/{ExtractionDefinitionId}", 
@@ -3696,7 +3696,7 @@ public struct Connect: AWSService {
     public func deleteExtractionDefinition(
         extractionDefinitionId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExtractionDefinitionResponse {
         let input = DeleteExtractionDefinitionRequest(
             extractionDefinitionId: extractionDefinitionId, 
@@ -3708,7 +3708,7 @@ public struct Connect: AWSService {
     /// Deletes an hours of operation.
     @Sendable
     @inlinable
-    public func deleteHoursOfOperation(_ input: DeleteHoursOfOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHoursOfOperation(_ input: DeleteHoursOfOperationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHoursOfOperation", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}", 
@@ -3728,7 +3728,7 @@ public struct Connect: AWSService {
     public func deleteHoursOfOperation(
         hoursOfOperationId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHoursOfOperationRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -3740,7 +3740,7 @@ public struct Connect: AWSService {
     /// Deletes an hours of operation override in an Connect Customer hours of operation resource.
     @Sendable
     @inlinable
-    public func deleteHoursOfOperationOverride(_ input: DeleteHoursOfOperationOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHoursOfOperationOverride(_ input: DeleteHoursOfOperationOverrideRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHoursOfOperationOverride", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/overrides/{HoursOfOperationOverrideId}", 
@@ -3762,7 +3762,7 @@ public struct Connect: AWSService {
         hoursOfOperationId: String,
         hoursOfOperationOverrideId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHoursOfOperationOverrideRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -3777,7 +3777,7 @@ public struct Connect: AWSService {
     /// You must wait 30 days before you can restart creating and deleting instances in your account.
     @Sendable
     @inlinable
-    public func deleteInstance(_ input: DeleteInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteInstance(_ input: DeleteInstanceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteInstance", 
             path: "/instance/{InstanceId}", 
@@ -3799,7 +3799,7 @@ public struct Connect: AWSService {
     public func deleteInstance(
         clientToken: String? = DeleteInstanceRequest.idempotencyToken(),
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteInstanceRequest(
             clientToken: clientToken, 
@@ -3811,7 +3811,7 @@ public struct Connect: AWSService {
     /// Deletes an Amazon Web Services resource association from an Connect Customer instance. The association must not have any use cases associated with it.
     @Sendable
     @inlinable
-    public func deleteIntegrationAssociation(_ input: DeleteIntegrationAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIntegrationAssociation(_ input: DeleteIntegrationAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIntegrationAssociation", 
             path: "/instance/{InstanceId}/integration-associations/{IntegrationAssociationId}", 
@@ -3831,7 +3831,7 @@ public struct Connect: AWSService {
     public func deleteIntegrationAssociation(
         instanceId: String,
         integrationAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIntegrationAssociationRequest(
             instanceId: instanceId, 
@@ -3843,7 +3843,7 @@ public struct Connect: AWSService {
     /// Deletes an existing metric from the specified Connect Customer instance. This operation fails with ResourceConflictException if the metric is currently in use in a dashboard.
     @Sendable
     @inlinable
-    public func deleteMetric(_ input: DeleteMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMetricResponse {
+    public func deleteMetric(_ input: DeleteMetricRequest, logger: Logger = .current) async throws -> DeleteMetricResponse {
         try await self.client.execute(
             operation: "DeleteMetric", 
             path: "/metrics/definitions/{InstanceId}/{MetricId}", 
@@ -3863,7 +3863,7 @@ public struct Connect: AWSService {
     public func deleteMetric(
         instanceId: String,
         metricId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMetricResponse {
         let input = DeleteMetricRequest(
             instanceId: instanceId, 
@@ -3875,7 +3875,7 @@ public struct Connect: AWSService {
     /// Deletes a notification. Once deleted, the notification is no longer visible to all users and cannot be managed through the Admin Website or APIs.
     @Sendable
     @inlinable
-    public func deleteNotification(_ input: DeleteNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNotificationResponse {
+    public func deleteNotification(_ input: DeleteNotificationRequest, logger: Logger = .current) async throws -> DeleteNotificationResponse {
         try await self.client.execute(
             operation: "DeleteNotification", 
             path: "/notifications/{InstanceId}/{NotificationId}", 
@@ -3895,7 +3895,7 @@ public struct Connect: AWSService {
     public func deleteNotification(
         instanceId: String,
         notificationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNotificationResponse {
         let input = DeleteNotificationRequest(
             instanceId: instanceId, 
@@ -3907,7 +3907,7 @@ public struct Connect: AWSService {
     /// Deletes a predefined attribute from the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func deletePredefinedAttribute(_ input: DeletePredefinedAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePredefinedAttribute(_ input: DeletePredefinedAttributeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePredefinedAttribute", 
             path: "/predefined-attributes/{InstanceId}/{Name}", 
@@ -3927,7 +3927,7 @@ public struct Connect: AWSService {
     public func deletePredefinedAttribute(
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePredefinedAttributeRequest(
             instanceId: instanceId, 
@@ -3939,7 +3939,7 @@ public struct Connect: AWSService {
     /// Deletes a prompt.
     @Sendable
     @inlinable
-    public func deletePrompt(_ input: DeletePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePrompt(_ input: DeletePromptRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePrompt", 
             path: "/prompts/{InstanceId}/{PromptId}", 
@@ -3959,7 +3959,7 @@ public struct Connect: AWSService {
     public func deletePrompt(
         instanceId: String,
         promptId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePromptRequest(
             instanceId: instanceId, 
@@ -3971,7 +3971,7 @@ public struct Connect: AWSService {
     /// Deletes registration for a device token and a chat contact.
     @Sendable
     @inlinable
-    public func deletePushNotificationRegistration(_ input: DeletePushNotificationRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePushNotificationRegistrationResponse {
+    public func deletePushNotificationRegistration(_ input: DeletePushNotificationRegistrationRequest, logger: Logger = .current) async throws -> DeletePushNotificationRegistrationResponse {
         try await self.client.execute(
             operation: "DeletePushNotificationRegistration", 
             path: "/push-notification/{InstanceId}/registrations/{RegistrationId}", 
@@ -3993,7 +3993,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         registrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePushNotificationRegistrationResponse {
         let input = DeletePushNotificationRegistrationRequest(
             contactId: contactId, 
@@ -4006,7 +4006,7 @@ public struct Connect: AWSService {
     /// Deletes a queue.
     @Sendable
     @inlinable
-    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteQueue", 
             path: "/queues/{InstanceId}/{QueueId}", 
@@ -4026,7 +4026,7 @@ public struct Connect: AWSService {
     public func deleteQueue(
         instanceId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteQueueRequest(
             instanceId: instanceId, 
@@ -4038,7 +4038,7 @@ public struct Connect: AWSService {
     /// Deletes a quick connect.   After calling DeleteUser, it's important to call DeleteQuickConnect to delete any records related to the deleted users. This will help you:   Avoid dangling resources that impact your service quotas.   Remove deleted users so they don't appear to agents as transfer options.   Avoid the disruption of other Connect Customer processes, such as instance replication and syncing if you're using Connect Customer Global Resiliency.
     @Sendable
     @inlinable
-    public func deleteQuickConnect(_ input: DeleteQuickConnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteQuickConnect(_ input: DeleteQuickConnectRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteQuickConnect", 
             path: "/quick-connects/{InstanceId}/{QuickConnectId}", 
@@ -4058,7 +4058,7 @@ public struct Connect: AWSService {
     public func deleteQuickConnect(
         instanceId: String,
         quickConnectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteQuickConnectRequest(
             instanceId: instanceId, 
@@ -4070,7 +4070,7 @@ public struct Connect: AWSService {
     /// Deletes a routing profile.
     @Sendable
     @inlinable
-    public func deleteRoutingProfile(_ input: DeleteRoutingProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRoutingProfile(_ input: DeleteRoutingProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRoutingProfile", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}", 
@@ -4090,7 +4090,7 @@ public struct Connect: AWSService {
     public func deleteRoutingProfile(
         instanceId: String,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRoutingProfileRequest(
             instanceId: instanceId, 
@@ -4102,7 +4102,7 @@ public struct Connect: AWSService {
     /// Deletes a rule for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRule", 
             path: "/rules/{InstanceId}/{RuleId}", 
@@ -4122,7 +4122,7 @@ public struct Connect: AWSService {
     public func deleteRule(
         instanceId: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRuleRequest(
             instanceId: instanceId, 
@@ -4134,7 +4134,7 @@ public struct Connect: AWSService {
     /// Deletes a security profile.
     @Sendable
     @inlinable
-    public func deleteSecurityProfile(_ input: DeleteSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSecurityProfile(_ input: DeleteSecurityProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSecurityProfile", 
             path: "/security-profiles/{InstanceId}/{SecurityProfileId}", 
@@ -4154,7 +4154,7 @@ public struct Connect: AWSService {
     public func deleteSecurityProfile(
         instanceId: String,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSecurityProfileRequest(
             instanceId: instanceId, 
@@ -4166,7 +4166,7 @@ public struct Connect: AWSService {
     /// Deletes a session for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSessionResponse {
+    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = .current) async throws -> DeleteSessionResponse {
         try await self.client.execute(
             operation: "DeleteSession", 
             path: "/auth/sessions/{InstanceId}/{SessionId}", 
@@ -4186,7 +4186,7 @@ public struct Connect: AWSService {
     public func deleteSession(
         instanceId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSessionResponse {
         let input = DeleteSessionRequest(
             instanceId: instanceId, 
@@ -4198,7 +4198,7 @@ public struct Connect: AWSService {
     /// Deletes the task template.
     @Sendable
     @inlinable
-    public func deleteTaskTemplate(_ input: DeleteTaskTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTaskTemplateResponse {
+    public func deleteTaskTemplate(_ input: DeleteTaskTemplateRequest, logger: Logger = .current) async throws -> DeleteTaskTemplateResponse {
         try await self.client.execute(
             operation: "DeleteTaskTemplate", 
             path: "/instance/{InstanceId}/task/template/{TaskTemplateId}", 
@@ -4218,7 +4218,7 @@ public struct Connect: AWSService {
     public func deleteTaskTemplate(
         instanceId: String,
         taskTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTaskTemplateResponse {
         let input = DeleteTaskTemplateRequest(
             instanceId: instanceId, 
@@ -4230,7 +4230,7 @@ public struct Connect: AWSService {
     /// Deletes the test case that has already been created for the specified Amazon Connect instance.
     @Sendable
     @inlinable
-    public func deleteTestCase(_ input: DeleteTestCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTestCaseResponse {
+    public func deleteTestCase(_ input: DeleteTestCaseRequest, logger: Logger = .current) async throws -> DeleteTestCaseResponse {
         try await self.client.execute(
             operation: "DeleteTestCase", 
             path: "/test-cases/{InstanceId}/{TestCaseId}", 
@@ -4250,7 +4250,7 @@ public struct Connect: AWSService {
     public func deleteTestCase(
         instanceId: String,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTestCaseResponse {
         let input = DeleteTestCaseRequest(
             instanceId: instanceId, 
@@ -4262,7 +4262,7 @@ public struct Connect: AWSService {
     /// Deletes a traffic distribution group. This API can be called only in the Region where the traffic distribution group is created. For more information about deleting traffic distribution groups, see Delete traffic distribution groups in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func deleteTrafficDistributionGroup(_ input: DeleteTrafficDistributionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrafficDistributionGroupResponse {
+    public func deleteTrafficDistributionGroup(_ input: DeleteTrafficDistributionGroupRequest, logger: Logger = .current) async throws -> DeleteTrafficDistributionGroupResponse {
         try await self.client.execute(
             operation: "DeleteTrafficDistributionGroup", 
             path: "/traffic-distribution-group/{TrafficDistributionGroupId}", 
@@ -4280,7 +4280,7 @@ public struct Connect: AWSService {
     @inlinable
     public func deleteTrafficDistributionGroup(
         trafficDistributionGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrafficDistributionGroupResponse {
         let input = DeleteTrafficDistributionGroupRequest(
             trafficDistributionGroupId: trafficDistributionGroupId
@@ -4291,7 +4291,7 @@ public struct Connect: AWSService {
     /// Deletes a use case from an integration association.
     @Sendable
     @inlinable
-    public func deleteUseCase(_ input: DeleteUseCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUseCase(_ input: DeleteUseCaseRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUseCase", 
             path: "/instance/{InstanceId}/integration-associations/{IntegrationAssociationId}/use-cases/{UseCaseId}", 
@@ -4313,7 +4313,7 @@ public struct Connect: AWSService {
         instanceId: String,
         integrationAssociationId: String,
         useCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUseCaseRequest(
             instanceId: instanceId, 
@@ -4326,7 +4326,7 @@ public struct Connect: AWSService {
     /// Deletes a user account from the specified Connect Customer instance. For information about what happens to a user's data when their account is deleted, see Delete Users from Your Connect Customer Instance in the Connect Customer Administrator Guide.  After calling DeleteUser, call DeleteQuickConnect to delete any records related to the deleted users. This will help you:   Avoid dangling resources that impact your service quotas.   Remove deleted users so they don't appear to agents as transfer options.   Avoid the disruption of other Connect Customer processes, such as instance replication and syncing if you're using Connect Customer Global Resiliency.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/users/{InstanceId}/{UserId}", 
@@ -4346,7 +4346,7 @@ public struct Connect: AWSService {
     public func deleteUser(
         instanceId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUserRequest(
             instanceId: instanceId, 
@@ -4358,7 +4358,7 @@ public struct Connect: AWSService {
     /// Deletes an existing user hierarchy group. It must not be associated with any agents or have any active child groups.
     @Sendable
     @inlinable
-    public func deleteUserHierarchyGroup(_ input: DeleteUserHierarchyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUserHierarchyGroup(_ input: DeleteUserHierarchyGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUserHierarchyGroup", 
             path: "/user-hierarchy-groups/{InstanceId}/{HierarchyGroupId}", 
@@ -4378,7 +4378,7 @@ public struct Connect: AWSService {
     public func deleteUserHierarchyGroup(
         hierarchyGroupId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUserHierarchyGroupRequest(
             hierarchyGroupId: hierarchyGroupId, 
@@ -4390,7 +4390,7 @@ public struct Connect: AWSService {
     /// Deletes the view entirely. It deletes the view and all associated qualifiers (versions and aliases).
     @Sendable
     @inlinable
-    public func deleteView(_ input: DeleteViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteViewResponse {
+    public func deleteView(_ input: DeleteViewRequest, logger: Logger = .current) async throws -> DeleteViewResponse {
         try await self.client.execute(
             operation: "DeleteView", 
             path: "/views/{InstanceId}/{ViewId}", 
@@ -4410,7 +4410,7 @@ public struct Connect: AWSService {
     public func deleteView(
         instanceId: String,
         viewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteViewResponse {
         let input = DeleteViewRequest(
             instanceId: instanceId, 
@@ -4422,7 +4422,7 @@ public struct Connect: AWSService {
     /// Deletes the particular version specified in ViewVersion identifier.
     @Sendable
     @inlinable
-    public func deleteViewVersion(_ input: DeleteViewVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteViewVersionResponse {
+    public func deleteViewVersion(_ input: DeleteViewVersionRequest, logger: Logger = .current) async throws -> DeleteViewVersionResponse {
         try await self.client.execute(
             operation: "DeleteViewVersion", 
             path: "/views/{InstanceId}/{ViewId}/versions/{ViewVersion}", 
@@ -4444,7 +4444,7 @@ public struct Connect: AWSService {
         instanceId: String,
         viewId: String,
         viewVersion: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteViewVersionResponse {
         let input = DeleteViewVersionRequest(
             instanceId: instanceId, 
@@ -4457,7 +4457,7 @@ public struct Connect: AWSService {
     /// Deletes the vocabulary that has the given identifier.
     @Sendable
     @inlinable
-    public func deleteVocabulary(_ input: DeleteVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVocabularyResponse {
+    public func deleteVocabulary(_ input: DeleteVocabularyRequest, logger: Logger = .current) async throws -> DeleteVocabularyResponse {
         try await self.client.execute(
             operation: "DeleteVocabulary", 
             path: "/vocabulary-remove/{InstanceId}/{VocabularyId}", 
@@ -4477,7 +4477,7 @@ public struct Connect: AWSService {
     public func deleteVocabulary(
         instanceId: String,
         vocabularyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVocabularyResponse {
         let input = DeleteVocabularyRequest(
             instanceId: instanceId, 
@@ -4489,7 +4489,7 @@ public struct Connect: AWSService {
     /// Deletes a workspace and removes all associated view and resource assignments.
     @Sendable
     @inlinable
-    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceResponse {
+    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = .current) async throws -> DeleteWorkspaceResponse {
         try await self.client.execute(
             operation: "DeleteWorkspace", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}", 
@@ -4509,7 +4509,7 @@ public struct Connect: AWSService {
     public func deleteWorkspace(
         instanceId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceResponse {
         let input = DeleteWorkspaceRequest(
             instanceId: instanceId, 
@@ -4521,7 +4521,7 @@ public struct Connect: AWSService {
     /// Deletes a media asset (such as a logo) from a workspace.
     @Sendable
     @inlinable
-    public func deleteWorkspaceMedia(_ input: DeleteWorkspaceMediaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceMediaResponse {
+    public func deleteWorkspaceMedia(_ input: DeleteWorkspaceMediaRequest, logger: Logger = .current) async throws -> DeleteWorkspaceMediaResponse {
         try await self.client.execute(
             operation: "DeleteWorkspaceMedia", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/media", 
@@ -4543,7 +4543,7 @@ public struct Connect: AWSService {
         instanceId: String,
         mediaType: MediaType,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceMediaResponse {
         let input = DeleteWorkspaceMediaRequest(
             instanceId: instanceId, 
@@ -4556,7 +4556,7 @@ public struct Connect: AWSService {
     /// Removes the association between a view and a page in a workspace. The page will display the default view after deletion.
     @Sendable
     @inlinable
-    public func deleteWorkspacePage(_ input: DeleteWorkspacePageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspacePageResponse {
+    public func deleteWorkspacePage(_ input: DeleteWorkspacePageRequest, logger: Logger = .current) async throws -> DeleteWorkspacePageResponse {
         try await self.client.execute(
             operation: "DeleteWorkspacePage", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/pages/{Page}", 
@@ -4578,7 +4578,7 @@ public struct Connect: AWSService {
         instanceId: String,
         page: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspacePageResponse {
         let input = DeleteWorkspacePageRequest(
             instanceId: instanceId, 
@@ -4591,7 +4591,7 @@ public struct Connect: AWSService {
     /// Describes an agent status.
     @Sendable
     @inlinable
-    public func describeAgentStatus(_ input: DescribeAgentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAgentStatusResponse {
+    public func describeAgentStatus(_ input: DescribeAgentStatusRequest, logger: Logger = .current) async throws -> DescribeAgentStatusResponse {
         try await self.client.execute(
             operation: "DescribeAgentStatus", 
             path: "/agent-status/{InstanceId}/{AgentStatusId}", 
@@ -4611,7 +4611,7 @@ public struct Connect: AWSService {
     public func describeAgentStatus(
         agentStatusId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAgentStatusResponse {
         let input = DescribeAgentStatusRequest(
             agentStatusId: agentStatusId, 
@@ -4623,7 +4623,7 @@ public struct Connect: AWSService {
     /// Describes the attached files configuration for the specified Connect Customer instance and attachment scope. If a custom configuration exists for the specified attachment scope, the custom configuration is returned. If no custom configuration exists, the default configuration values for that attachment scope are returned.
     @Sendable
     @inlinable
-    public func describeAttachedFilesConfiguration(_ input: DescribeAttachedFilesConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAttachedFilesConfigurationResponse {
+    public func describeAttachedFilesConfiguration(_ input: DescribeAttachedFilesConfigurationRequest, logger: Logger = .current) async throws -> DescribeAttachedFilesConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeAttachedFilesConfiguration", 
             path: "/attached-files-configurations/{InstanceId}/{AttachmentScope}", 
@@ -4643,7 +4643,7 @@ public struct Connect: AWSService {
     public func describeAttachedFilesConfiguration(
         attachmentScope: AttachmentScope,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAttachedFilesConfigurationResponse {
         let input = DescribeAttachedFilesConfigurationRequest(
             attachmentScope: attachmentScope, 
@@ -4656,7 +4656,7 @@ public struct Connect: AWSService {
     /// request access to this API, contact Amazon Web Services Support. Describes the target authentication profile.
     @Sendable
     @inlinable
-    public func describeAuthenticationProfile(_ input: DescribeAuthenticationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAuthenticationProfileResponse {
+    public func describeAuthenticationProfile(_ input: DescribeAuthenticationProfileRequest, logger: Logger = .current) async throws -> DescribeAuthenticationProfileResponse {
         try await self.client.execute(
             operation: "DescribeAuthenticationProfile", 
             path: "/authentication-profiles/{InstanceId}/{AuthenticationProfileId}", 
@@ -4677,7 +4677,7 @@ public struct Connect: AWSService {
     public func describeAuthenticationProfile(
         authenticationProfileId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAuthenticationProfileResponse {
         let input = DescribeAuthenticationProfileRequest(
             authenticationProfileId: authenticationProfileId, 
@@ -4689,7 +4689,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Describes the specified contact.   Use cases  Following are common uses cases for this API:   Retrieve contact information such as the caller's phone number and the specific number the caller dialed to integrate into custom monitoring or custom agent experience solutions.   Detect when a customer chat session disconnects due to a network issue on the agent's end. Use the DisconnectReason field in the ContactTraceRecord to detect this event and then re-queue the chat for followup.   Identify after contact work (ACW) duration and call recordings information when a COMPLETED event is received by using the contact event stream.     Important things to know     SystemEndpoint is not populated for contacts with initiation method of MONITOR, QUEUE_TRANSFER, or CALLBACK   Contact information remains available in Connect Customer for 24 months from the InitiationTimestamp, and then it is deleted. Only contact information that is available in Connect Customer is returned by this API.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func describeContact(_ input: DescribeContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContactResponse {
+    public func describeContact(_ input: DescribeContactRequest, logger: Logger = .current) async throws -> DescribeContactResponse {
         try await self.client.execute(
             operation: "DescribeContact", 
             path: "/contacts/{InstanceId}/{ContactId}", 
@@ -4709,7 +4709,7 @@ public struct Connect: AWSService {
     public func describeContact(
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContactResponse {
         let input = DescribeContactRequest(
             contactId: contactId, 
@@ -4721,7 +4721,7 @@ public struct Connect: AWSService {
     /// Describes a contact evaluation in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func describeContactEvaluation(_ input: DescribeContactEvaluationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContactEvaluationResponse {
+    public func describeContactEvaluation(_ input: DescribeContactEvaluationRequest, logger: Logger = .current) async throws -> DescribeContactEvaluationResponse {
         try await self.client.execute(
             operation: "DescribeContactEvaluation", 
             path: "/contact-evaluations/{InstanceId}/{EvaluationId}", 
@@ -4741,7 +4741,7 @@ public struct Connect: AWSService {
     public func describeContactEvaluation(
         evaluationId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContactEvaluationResponse {
         let input = DescribeContactEvaluationRequest(
             evaluationId: evaluationId, 
@@ -4753,7 +4753,7 @@ public struct Connect: AWSService {
     /// Describes the specified flow. You can also create and update flows using the Connect Customer Flow language. Use the $SAVED alias in the request to describe the SAVED content of a Flow. For example, arn:aws:.../contact-flow/{id}:$SAVED. After a flow is published, $SAVED needs to be supplied to view saved content that has not been published. Use arn:aws:.../contact-flow/{id}:{version} to retrieve the content of a specific flow version. In the response, Status indicates the flow status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. SAVED does not initiate validation of the content. SAVED | PUBLISHED
     @Sendable
     @inlinable
-    public func describeContactFlow(_ input: DescribeContactFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContactFlowResponse {
+    public func describeContactFlow(_ input: DescribeContactFlowRequest, logger: Logger = .current) async throws -> DescribeContactFlowResponse {
         try await self.client.execute(
             operation: "DescribeContactFlow", 
             path: "/contact-flows/{InstanceId}/{ContactFlowId}", 
@@ -4773,7 +4773,7 @@ public struct Connect: AWSService {
     public func describeContactFlow(
         contactFlowId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContactFlowResponse {
         let input = DescribeContactFlowRequest(
             contactFlowId: contactFlowId, 
@@ -4785,7 +4785,7 @@ public struct Connect: AWSService {
     /// Describes the specified flow module. Use the $SAVED alias in the request to describe the SAVED content of a Flow. For example, arn:aws:.../contact-flow/{id}:$SAVED. After a flow is published, $SAVED needs to be supplied to view saved content that has not been published.
     @Sendable
     @inlinable
-    public func describeContactFlowModule(_ input: DescribeContactFlowModuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContactFlowModuleResponse {
+    public func describeContactFlowModule(_ input: DescribeContactFlowModuleRequest, logger: Logger = .current) async throws -> DescribeContactFlowModuleResponse {
         try await self.client.execute(
             operation: "DescribeContactFlowModule", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}", 
@@ -4805,7 +4805,7 @@ public struct Connect: AWSService {
     public func describeContactFlowModule(
         contactFlowModuleId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContactFlowModuleResponse {
         let input = DescribeContactFlowModuleRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -4817,7 +4817,7 @@ public struct Connect: AWSService {
     /// Retrieves detailed information about a specific alias, including which version it currently points to and its metadata.
     @Sendable
     @inlinable
-    public func describeContactFlowModuleAlias(_ input: DescribeContactFlowModuleAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContactFlowModuleAliasResponse {
+    public func describeContactFlowModuleAlias(_ input: DescribeContactFlowModuleAliasRequest, logger: Logger = .current) async throws -> DescribeContactFlowModuleAliasResponse {
         try await self.client.execute(
             operation: "DescribeContactFlowModuleAlias", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/alias/{AliasId}", 
@@ -4839,7 +4839,7 @@ public struct Connect: AWSService {
         aliasId: String,
         contactFlowModuleId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContactFlowModuleAliasResponse {
         let input = DescribeContactFlowModuleAliasRequest(
             aliasId: aliasId, 
@@ -4852,7 +4852,7 @@ public struct Connect: AWSService {
     /// Returns all properties for a data table except for attributes and values. All properties from CreateDataTable are returned as well as properties for region replication, versioning, and system tables. "Describe" is a deprecated term but is allowed to maintain consistency with existing operations.
     @Sendable
     @inlinable
-    public func describeDataTable(_ input: DescribeDataTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataTableResponse {
+    public func describeDataTable(_ input: DescribeDataTableRequest, logger: Logger = .current) async throws -> DescribeDataTableResponse {
         try await self.client.execute(
             operation: "DescribeDataTable", 
             path: "/data-tables/{InstanceId}/{DataTableId}", 
@@ -4872,7 +4872,7 @@ public struct Connect: AWSService {
     public func describeDataTable(
         dataTableId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataTableResponse {
         let input = DescribeDataTableRequest(
             dataTableId: dataTableId, 
@@ -4884,7 +4884,7 @@ public struct Connect: AWSService {
     /// Returns detailed information for a specific data table attribute including its configuration, validation rules, and metadata. "Describe" is a deprecated term but is allowed to maintain consistency with existing operations.
     @Sendable
     @inlinable
-    public func describeDataTableAttribute(_ input: DescribeDataTableAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataTableAttributeResponse {
+    public func describeDataTableAttribute(_ input: DescribeDataTableAttributeRequest, logger: Logger = .current) async throws -> DescribeDataTableAttributeResponse {
         try await self.client.execute(
             operation: "DescribeDataTableAttribute", 
             path: "/data-tables/{InstanceId}/{DataTableId}/attributes/{AttributeName}", 
@@ -4906,7 +4906,7 @@ public struct Connect: AWSService {
         attributeName: String,
         dataTableId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataTableAttributeResponse {
         let input = DescribeDataTableAttributeRequest(
             attributeName: attributeName, 
@@ -4919,7 +4919,7 @@ public struct Connect: AWSService {
     /// Describe email address form the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func describeEmailAddress(_ input: DescribeEmailAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEmailAddressResponse {
+    public func describeEmailAddress(_ input: DescribeEmailAddressRequest, logger: Logger = .current) async throws -> DescribeEmailAddressResponse {
         try await self.client.execute(
             operation: "DescribeEmailAddress", 
             path: "/email-addresses/{InstanceId}/{EmailAddressId}", 
@@ -4939,7 +4939,7 @@ public struct Connect: AWSService {
     public func describeEmailAddress(
         emailAddressId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEmailAddressResponse {
         let input = DescribeEmailAddressRequest(
             emailAddressId: emailAddressId, 
@@ -4951,7 +4951,7 @@ public struct Connect: AWSService {
     /// Describes an evaluation form in the specified Connect Customer instance. If the version property is not provided, the latest version of the evaluation form is described.
     @Sendable
     @inlinable
-    public func describeEvaluationForm(_ input: DescribeEvaluationFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEvaluationFormResponse {
+    public func describeEvaluationForm(_ input: DescribeEvaluationFormRequest, logger: Logger = .current) async throws -> DescribeEvaluationFormResponse {
         try await self.client.execute(
             operation: "DescribeEvaluationForm", 
             path: "/evaluation-forms/{InstanceId}/{EvaluationFormId}", 
@@ -4973,7 +4973,7 @@ public struct Connect: AWSService {
         evaluationFormId: String,
         evaluationFormVersion: Int? = nil,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEvaluationFormResponse {
         let input = DescribeEvaluationFormRequest(
             evaluationFormId: evaluationFormId, 
@@ -4986,7 +4986,7 @@ public struct Connect: AWSService {
     /// Describes an extraction definition in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func describeExtractionDefinition(_ input: DescribeExtractionDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExtractionDefinitionResponse {
+    public func describeExtractionDefinition(_ input: DescribeExtractionDefinitionRequest, logger: Logger = .current) async throws -> DescribeExtractionDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeExtractionDefinition", 
             path: "/extraction-definitions/{InstanceId}/{ExtractionDefinitionId}", 
@@ -5006,7 +5006,7 @@ public struct Connect: AWSService {
     public func describeExtractionDefinition(
         extractionDefinitionId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExtractionDefinitionResponse {
         let input = DescribeExtractionDefinitionRequest(
             extractionDefinitionId: extractionDefinitionId, 
@@ -5018,7 +5018,7 @@ public struct Connect: AWSService {
     /// Describes the hours of operation.
     @Sendable
     @inlinable
-    public func describeHoursOfOperation(_ input: DescribeHoursOfOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHoursOfOperationResponse {
+    public func describeHoursOfOperation(_ input: DescribeHoursOfOperationRequest, logger: Logger = .current) async throws -> DescribeHoursOfOperationResponse {
         try await self.client.execute(
             operation: "DescribeHoursOfOperation", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}", 
@@ -5038,7 +5038,7 @@ public struct Connect: AWSService {
     public func describeHoursOfOperation(
         hoursOfOperationId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHoursOfOperationResponse {
         let input = DescribeHoursOfOperationRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -5050,7 +5050,7 @@ public struct Connect: AWSService {
     /// Describes the hours of operation override.
     @Sendable
     @inlinable
-    public func describeHoursOfOperationOverride(_ input: DescribeHoursOfOperationOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHoursOfOperationOverrideResponse {
+    public func describeHoursOfOperationOverride(_ input: DescribeHoursOfOperationOverrideRequest, logger: Logger = .current) async throws -> DescribeHoursOfOperationOverrideResponse {
         try await self.client.execute(
             operation: "DescribeHoursOfOperationOverride", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/overrides/{HoursOfOperationOverrideId}", 
@@ -5072,7 +5072,7 @@ public struct Connect: AWSService {
         hoursOfOperationId: String,
         hoursOfOperationOverrideId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHoursOfOperationOverrideResponse {
         let input = DescribeHoursOfOperationOverrideRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -5085,7 +5085,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Returns the current state of the specified instance identifier. It tracks the instance while it is being created and returns an error status, if applicable.  If an instance is not created successfully, the instance status reason field returns details relevant to the reason. The instance in a failed state is returned only for 24 hours after the CreateInstance API was invoked.
     @Sendable
     @inlinable
-    public func describeInstance(_ input: DescribeInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceResponse {
+    public func describeInstance(_ input: DescribeInstanceRequest, logger: Logger = .current) async throws -> DescribeInstanceResponse {
         try await self.client.execute(
             operation: "DescribeInstance", 
             path: "/instance/{InstanceId}", 
@@ -5103,7 +5103,7 @@ public struct Connect: AWSService {
     @inlinable
     public func describeInstance(
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceResponse {
         let input = DescribeInstanceRequest(
             instanceId: instanceId
@@ -5114,7 +5114,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Describes the specified instance attribute.
     @Sendable
     @inlinable
-    public func describeInstanceAttribute(_ input: DescribeInstanceAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceAttributeResponse {
+    public func describeInstanceAttribute(_ input: DescribeInstanceAttributeRequest, logger: Logger = .current) async throws -> DescribeInstanceAttributeResponse {
         try await self.client.execute(
             operation: "DescribeInstanceAttribute", 
             path: "/instance/{InstanceId}/attribute/{AttributeType}", 
@@ -5134,7 +5134,7 @@ public struct Connect: AWSService {
     public func describeInstanceAttribute(
         attributeType: InstanceAttributeType,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceAttributeResponse {
         let input = DescribeInstanceAttributeRequest(
             attributeType: attributeType, 
@@ -5146,7 +5146,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Retrieves the current storage configurations for the specified resource type, association ID, and instance ID.
     @Sendable
     @inlinable
-    public func describeInstanceStorageConfig(_ input: DescribeInstanceStorageConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceStorageConfigResponse {
+    public func describeInstanceStorageConfig(_ input: DescribeInstanceStorageConfigRequest, logger: Logger = .current) async throws -> DescribeInstanceStorageConfigResponse {
         try await self.client.execute(
             operation: "DescribeInstanceStorageConfig", 
             path: "/instance/{InstanceId}/storage-config/{AssociationId}", 
@@ -5168,7 +5168,7 @@ public struct Connect: AWSService {
         associationId: String,
         instanceId: String,
         resourceType: InstanceStorageResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceStorageConfigResponse {
         let input = DescribeInstanceStorageConfigRequest(
             associationId: associationId, 
@@ -5181,7 +5181,7 @@ public struct Connect: AWSService {
     /// Retrieves the full definition of an existing metric from the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func describeMetric(_ input: DescribeMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetricResponse {
+    public func describeMetric(_ input: DescribeMetricRequest, logger: Logger = .current) async throws -> DescribeMetricResponse {
         try await self.client.execute(
             operation: "DescribeMetric", 
             path: "/metrics/definitions/{InstanceId}/{MetricId}", 
@@ -5201,7 +5201,7 @@ public struct Connect: AWSService {
     public func describeMetric(
         instanceId: String,
         metricId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetricResponse {
         let input = DescribeMetricRequest(
             instanceId: instanceId, 
@@ -5213,7 +5213,7 @@ public struct Connect: AWSService {
     /// Retrieves detailed information about a specific notification, including its content, priority, recipients, and metadata.
     @Sendable
     @inlinable
-    public func describeNotification(_ input: DescribeNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotificationResponse {
+    public func describeNotification(_ input: DescribeNotificationRequest, logger: Logger = .current) async throws -> DescribeNotificationResponse {
         try await self.client.execute(
             operation: "DescribeNotification", 
             path: "/notifications/{InstanceId}/{NotificationId}", 
@@ -5233,7 +5233,7 @@ public struct Connect: AWSService {
     public func describeNotification(
         instanceId: String,
         notificationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotificationResponse {
         let input = DescribeNotificationRequest(
             instanceId: instanceId, 
@@ -5245,7 +5245,7 @@ public struct Connect: AWSService {
     /// Gets details and status of a phone number that’s claimed to your Connect Customer instance or traffic distribution group.  If the number is claimed to a traffic distribution group, and you are calling in the Amazon Web Services Region where the traffic distribution group was created, you can use either a phone number ARN or UUID value for the PhoneNumberId URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you receive a ResourceNotFoundException.
     @Sendable
     @inlinable
-    public func describePhoneNumber(_ input: DescribePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePhoneNumberResponse {
+    public func describePhoneNumber(_ input: DescribePhoneNumberRequest, logger: Logger = .current) async throws -> DescribePhoneNumberResponse {
         try await self.client.execute(
             operation: "DescribePhoneNumber", 
             path: "/phone-number/{PhoneNumberId}", 
@@ -5263,7 +5263,7 @@ public struct Connect: AWSService {
     @inlinable
     public func describePhoneNumber(
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePhoneNumberResponse {
         let input = DescribePhoneNumberRequest(
             phoneNumberId: phoneNumberId
@@ -5274,7 +5274,7 @@ public struct Connect: AWSService {
     /// Describes a predefined attribute for the specified Connect Customer instance. A predefined attribute is made up of a name and a value. You can use predefined attributes for:   Routing proficiency (for example, agent certification) that has predefined values (for example, a list of possible certifications). For more information, see Create predefined attributes for routing contacts to agents.   Contact information that varies between transfers or conferences, such as the name of the business unit handling the contact. For more information, see Use contact segment attributes.   For the predefined attributes per instance quota, see Connect Customer quotas.  Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func describePredefinedAttribute(_ input: DescribePredefinedAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePredefinedAttributeResponse {
+    public func describePredefinedAttribute(_ input: DescribePredefinedAttributeRequest, logger: Logger = .current) async throws -> DescribePredefinedAttributeResponse {
         try await self.client.execute(
             operation: "DescribePredefinedAttribute", 
             path: "/predefined-attributes/{InstanceId}/{Name}", 
@@ -5294,7 +5294,7 @@ public struct Connect: AWSService {
     public func describePredefinedAttribute(
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePredefinedAttributeResponse {
         let input = DescribePredefinedAttributeRequest(
             instanceId: instanceId, 
@@ -5306,7 +5306,7 @@ public struct Connect: AWSService {
     /// Describes the prompt.
     @Sendable
     @inlinable
-    public func describePrompt(_ input: DescribePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePromptResponse {
+    public func describePrompt(_ input: DescribePromptRequest, logger: Logger = .current) async throws -> DescribePromptResponse {
         try await self.client.execute(
             operation: "DescribePrompt", 
             path: "/prompts/{InstanceId}/{PromptId}", 
@@ -5326,7 +5326,7 @@ public struct Connect: AWSService {
     public func describePrompt(
         instanceId: String,
         promptId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePromptResponse {
         let input = DescribePromptRequest(
             instanceId: instanceId, 
@@ -5338,7 +5338,7 @@ public struct Connect: AWSService {
     /// Describes the specified queue.
     @Sendable
     @inlinable
-    public func describeQueue(_ input: DescribeQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQueueResponse {
+    public func describeQueue(_ input: DescribeQueueRequest, logger: Logger = .current) async throws -> DescribeQueueResponse {
         try await self.client.execute(
             operation: "DescribeQueue", 
             path: "/queues/{InstanceId}/{QueueId}", 
@@ -5358,7 +5358,7 @@ public struct Connect: AWSService {
     public func describeQueue(
         instanceId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQueueResponse {
         let input = DescribeQueueRequest(
             instanceId: instanceId, 
@@ -5370,7 +5370,7 @@ public struct Connect: AWSService {
     /// Describes the quick connect.
     @Sendable
     @inlinable
-    public func describeQuickConnect(_ input: DescribeQuickConnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQuickConnectResponse {
+    public func describeQuickConnect(_ input: DescribeQuickConnectRequest, logger: Logger = .current) async throws -> DescribeQuickConnectResponse {
         try await self.client.execute(
             operation: "DescribeQuickConnect", 
             path: "/quick-connects/{InstanceId}/{QuickConnectId}", 
@@ -5390,7 +5390,7 @@ public struct Connect: AWSService {
     public func describeQuickConnect(
         instanceId: String,
         quickConnectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQuickConnectResponse {
         let input = DescribeQuickConnectRequest(
             instanceId: instanceId, 
@@ -5402,7 +5402,7 @@ public struct Connect: AWSService {
     /// Describes the specified routing profile.   DescribeRoutingProfile does not populate AssociatedQueueIds in its response. The example Response Syntax shown on this page is incorrect; we are working to update it. SearchRoutingProfiles does include AssociatedQueueIds.
     @Sendable
     @inlinable
-    public func describeRoutingProfile(_ input: DescribeRoutingProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRoutingProfileResponse {
+    public func describeRoutingProfile(_ input: DescribeRoutingProfileRequest, logger: Logger = .current) async throws -> DescribeRoutingProfileResponse {
         try await self.client.execute(
             operation: "DescribeRoutingProfile", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}", 
@@ -5422,7 +5422,7 @@ public struct Connect: AWSService {
     public func describeRoutingProfile(
         instanceId: String,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRoutingProfileResponse {
         let input = DescribeRoutingProfileRequest(
             instanceId: instanceId, 
@@ -5434,7 +5434,7 @@ public struct Connect: AWSService {
     /// Describes a rule for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func describeRule(_ input: DescribeRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRuleResponse {
+    public func describeRule(_ input: DescribeRuleRequest, logger: Logger = .current) async throws -> DescribeRuleResponse {
         try await self.client.execute(
             operation: "DescribeRule", 
             path: "/rules/{InstanceId}/{RuleId}", 
@@ -5454,7 +5454,7 @@ public struct Connect: AWSService {
     public func describeRule(
         instanceId: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRuleResponse {
         let input = DescribeRuleRequest(
             instanceId: instanceId, 
@@ -5466,7 +5466,7 @@ public struct Connect: AWSService {
     /// Gets basic information about the security profile. For information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
     @Sendable
     @inlinable
-    public func describeSecurityProfile(_ input: DescribeSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecurityProfileResponse {
+    public func describeSecurityProfile(_ input: DescribeSecurityProfileRequest, logger: Logger = .current) async throws -> DescribeSecurityProfileResponse {
         try await self.client.execute(
             operation: "DescribeSecurityProfile", 
             path: "/security-profiles/{InstanceId}/{SecurityProfileId}", 
@@ -5486,7 +5486,7 @@ public struct Connect: AWSService {
     public func describeSecurityProfile(
         instanceId: String,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSecurityProfileResponse {
         let input = DescribeSecurityProfileRequest(
             instanceId: instanceId, 
@@ -5498,7 +5498,7 @@ public struct Connect: AWSService {
     /// Describes the specified test case and allows you to get the content and metadata of the test case for the specified Amazon Connect instance.
     @Sendable
     @inlinable
-    public func describeTestCase(_ input: DescribeTestCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTestCaseResponse {
+    public func describeTestCase(_ input: DescribeTestCaseRequest, logger: Logger = .current) async throws -> DescribeTestCaseResponse {
         try await self.client.execute(
             operation: "DescribeTestCase", 
             path: "/test-cases/{InstanceId}/{TestCaseId}", 
@@ -5520,7 +5520,7 @@ public struct Connect: AWSService {
         instanceId: String,
         status: TestCaseStatus? = nil,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTestCaseResponse {
         let input = DescribeTestCaseRequest(
             instanceId: instanceId, 
@@ -5533,7 +5533,7 @@ public struct Connect: AWSService {
     /// Gets details and status of a traffic distribution group.
     @Sendable
     @inlinable
-    public func describeTrafficDistributionGroup(_ input: DescribeTrafficDistributionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrafficDistributionGroupResponse {
+    public func describeTrafficDistributionGroup(_ input: DescribeTrafficDistributionGroupRequest, logger: Logger = .current) async throws -> DescribeTrafficDistributionGroupResponse {
         try await self.client.execute(
             operation: "DescribeTrafficDistributionGroup", 
             path: "/traffic-distribution-group/{TrafficDistributionGroupId}", 
@@ -5551,7 +5551,7 @@ public struct Connect: AWSService {
     @inlinable
     public func describeTrafficDistributionGroup(
         trafficDistributionGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrafficDistributionGroupResponse {
         let input = DescribeTrafficDistributionGroupRequest(
             trafficDistributionGroupId: trafficDistributionGroupId
@@ -5562,7 +5562,7 @@ public struct Connect: AWSService {
     /// Describes the specified user. You can find the instance ID in the Connect Customer console (it’s the final part of the ARN). The console does not display the user IDs. Instead, list the users and note the IDs provided in the output.
     @Sendable
     @inlinable
-    public func describeUser(_ input: DescribeUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserResponse {
+    public func describeUser(_ input: DescribeUserRequest, logger: Logger = .current) async throws -> DescribeUserResponse {
         try await self.client.execute(
             operation: "DescribeUser", 
             path: "/users/{InstanceId}/{UserId}", 
@@ -5582,7 +5582,7 @@ public struct Connect: AWSService {
     public func describeUser(
         instanceId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserResponse {
         let input = DescribeUserRequest(
             instanceId: instanceId, 
@@ -5594,7 +5594,7 @@ public struct Connect: AWSService {
     /// Describes the specified hierarchy group.
     @Sendable
     @inlinable
-    public func describeUserHierarchyGroup(_ input: DescribeUserHierarchyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserHierarchyGroupResponse {
+    public func describeUserHierarchyGroup(_ input: DescribeUserHierarchyGroupRequest, logger: Logger = .current) async throws -> DescribeUserHierarchyGroupResponse {
         try await self.client.execute(
             operation: "DescribeUserHierarchyGroup", 
             path: "/user-hierarchy-groups/{InstanceId}/{HierarchyGroupId}", 
@@ -5614,7 +5614,7 @@ public struct Connect: AWSService {
     public func describeUserHierarchyGroup(
         hierarchyGroupId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserHierarchyGroupResponse {
         let input = DescribeUserHierarchyGroupRequest(
             hierarchyGroupId: hierarchyGroupId, 
@@ -5626,7 +5626,7 @@ public struct Connect: AWSService {
     /// Describes the hierarchy structure of the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func describeUserHierarchyStructure(_ input: DescribeUserHierarchyStructureRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserHierarchyStructureResponse {
+    public func describeUserHierarchyStructure(_ input: DescribeUserHierarchyStructureRequest, logger: Logger = .current) async throws -> DescribeUserHierarchyStructureResponse {
         try await self.client.execute(
             operation: "DescribeUserHierarchyStructure", 
             path: "/user-hierarchy-structure/{InstanceId}", 
@@ -5644,7 +5644,7 @@ public struct Connect: AWSService {
     @inlinable
     public func describeUserHierarchyStructure(
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserHierarchyStructureResponse {
         let input = DescribeUserHierarchyStructureRequest(
             instanceId: instanceId
@@ -5655,7 +5655,7 @@ public struct Connect: AWSService {
     /// Retrieves the view for the specified Connect Customer instance and view identifier. The view identifier can be supplied as a ViewId or ARN.  $SAVED needs to be supplied if a view is unpublished. The view identifier can contain an optional qualifier, for example, :$SAVED, which is either an actual version number or an Connect Customer managed qualifier $SAVED | $LATEST. If it is not supplied, then $LATEST is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.
     @Sendable
     @inlinable
-    public func describeView(_ input: DescribeViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeViewResponse {
+    public func describeView(_ input: DescribeViewRequest, logger: Logger = .current) async throws -> DescribeViewResponse {
         try await self.client.execute(
             operation: "DescribeView", 
             path: "/views/{InstanceId}/{ViewId}", 
@@ -5675,7 +5675,7 @@ public struct Connect: AWSService {
     public func describeView(
         instanceId: String,
         viewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeViewResponse {
         let input = DescribeViewRequest(
             instanceId: instanceId, 
@@ -5687,7 +5687,7 @@ public struct Connect: AWSService {
     /// Describes the specified vocabulary.
     @Sendable
     @inlinable
-    public func describeVocabulary(_ input: DescribeVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVocabularyResponse {
+    public func describeVocabulary(_ input: DescribeVocabularyRequest, logger: Logger = .current) async throws -> DescribeVocabularyResponse {
         try await self.client.execute(
             operation: "DescribeVocabulary", 
             path: "/vocabulary/{InstanceId}/{VocabularyId}", 
@@ -5707,7 +5707,7 @@ public struct Connect: AWSService {
     public func describeVocabulary(
         instanceId: String,
         vocabularyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVocabularyResponse {
         let input = DescribeVocabularyRequest(
             instanceId: instanceId, 
@@ -5719,7 +5719,7 @@ public struct Connect: AWSService {
     /// Retrieves details about a workspace, including its configuration and metadata.
     @Sendable
     @inlinable
-    public func describeWorkspace(_ input: DescribeWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceResponse {
+    public func describeWorkspace(_ input: DescribeWorkspaceRequest, logger: Logger = .current) async throws -> DescribeWorkspaceResponse {
         try await self.client.execute(
             operation: "DescribeWorkspace", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}", 
@@ -5739,7 +5739,7 @@ public struct Connect: AWSService {
     public func describeWorkspace(
         instanceId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceResponse {
         let input = DescribeWorkspaceRequest(
             instanceId: instanceId, 
@@ -5751,7 +5751,7 @@ public struct Connect: AWSService {
     /// Removes the dataset ID associated with a given Connect Customer instance.
     @Sendable
     @inlinable
-    public func disassociateAnalyticsDataSet(_ input: DisassociateAnalyticsDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateAnalyticsDataSet(_ input: DisassociateAnalyticsDataSetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateAnalyticsDataSet", 
             path: "/analytics-data/instance/{InstanceId}/association", 
@@ -5773,7 +5773,7 @@ public struct Connect: AWSService {
         dataSetId: String,
         instanceId: String,
         targetAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateAnalyticsDataSetRequest(
             dataSetId: dataSetId, 
@@ -5786,7 +5786,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Revokes access to integrated applications from Connect Customer.
     @Sendable
     @inlinable
-    public func disassociateApprovedOrigin(_ input: DisassociateApprovedOriginRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateApprovedOrigin(_ input: DisassociateApprovedOriginRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateApprovedOrigin", 
             path: "/instance/{InstanceId}/approved-origin", 
@@ -5808,7 +5808,7 @@ public struct Connect: AWSService {
         clientToken: String? = DisassociateApprovedOriginRequest.idempotencyToken(),
         instanceId: String,
         origin: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateApprovedOriginRequest(
             clientToken: clientToken, 
@@ -5821,7 +5821,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Revokes authorization from the specified instance to access the specified Amazon Lex or Amazon Lex V2 bot.
     @Sendable
     @inlinable
-    public func disassociateBot(_ input: DisassociateBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateBot(_ input: DisassociateBotRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateBot", 
             path: "/instance/{InstanceId}/bot", 
@@ -5845,7 +5845,7 @@ public struct Connect: AWSService {
         instanceId: String,
         lexBot: LexBot? = nil,
         lexV2Bot: LexV2Bot? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateBotRequest(
             clientToken: clientToken, 
@@ -5859,7 +5859,7 @@ public struct Connect: AWSService {
     /// Removes the alias association between two email addresses in an Connect Customer instance. After disassociation, emails sent to the former alias email address are no longer forwarded to the primary email address. Both email addresses continue to exist independently and can receive emails directly.  Use cases  Following are common uses cases for this API:    Department separation: Remove alias relationships when splitting a consolidated support queue back into separate department-specific queues.    Email address retirement: Cleanly remove forwarding relationships before decommissioning old email addresses.    Organizational restructuring: Reconfigure email routing when business processes change and aliases are no longer needed.    Important things to know    Concurrent operations: This API uses distributed locking, so concurrent operations on the same email addresses may be temporarily blocked.   Emails sent to the former alias address are still delivered directly to that address if it exists.   You do not need to delete the email addresses after disassociation. Both addresses remain active independently.   After a successful disassociation, you can immediately create a new alias relationship with the same addresses.   200 status means alias was successfully disassociated.    DisassociateEmailAddressAlias does not return the following information:   Details in the response about the email that was disassociated. The response returns an empty body.   The timestamp of when the disassociation occurred.    Endpoints: See Connect Customer endpoints and quotas.  Related operations     AssociateEmailAddressAlias: Associates an email address alias with an existing email address in an Connect Customer instance.    DescribeEmailAddress: View current alias configurations for an email address.    SearchEmailAddresses: Find email addresses and their alias relationships across an instance.    CreateEmailAddress: Create new email addresses that can participate in alias relationships.    DeleteEmailAddress: Remove email addresses (automatically removes any alias relationships).    UpdateEmailAddressMetadata: Modify email address properties (does not affect alias relationships).
     @Sendable
     @inlinable
-    public func disassociateEmailAddressAlias(_ input: DisassociateEmailAddressAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateEmailAddressAliasResponse {
+    public func disassociateEmailAddressAlias(_ input: DisassociateEmailAddressAliasRequest, logger: Logger = .current) async throws -> DisassociateEmailAddressAliasResponse {
         try await self.client.execute(
             operation: "DisassociateEmailAddressAlias", 
             path: "/email-addresses/{InstanceId}/{EmailAddressId}/disassociate-alias", 
@@ -5883,7 +5883,7 @@ public struct Connect: AWSService {
         clientToken: String? = DisassociateEmailAddressAliasRequest.idempotencyToken(),
         emailAddressId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateEmailAddressAliasResponse {
         let input = DisassociateEmailAddressAliasRequest(
             aliasConfiguration: aliasConfiguration, 
@@ -5897,7 +5897,7 @@ public struct Connect: AWSService {
     /// Disassociates a connect resource from a flow.
     @Sendable
     @inlinable
-    public func disassociateFlow(_ input: DisassociateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFlowResponse {
+    public func disassociateFlow(_ input: DisassociateFlowRequest, logger: Logger = .current) async throws -> DisassociateFlowResponse {
         try await self.client.execute(
             operation: "DisassociateFlow", 
             path: "/flow-associations/{InstanceId}/{ResourceId}/{ResourceType}", 
@@ -5919,7 +5919,7 @@ public struct Connect: AWSService {
         instanceId: String,
         resourceId: String,
         resourceType: FlowAssociationResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFlowResponse {
         let input = DisassociateFlowRequest(
             instanceId: instanceId, 
@@ -5932,7 +5932,7 @@ public struct Connect: AWSService {
     /// Disassociates a set of hours of operations with another hours of operation. For more information about inheriting overrides from parent hours of operation, see Hours of operation overrides in the Administrator Guide.
     @Sendable
     @inlinable
-    public func disassociateHoursOfOperations(_ input: DisassociateHoursOfOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateHoursOfOperations(_ input: DisassociateHoursOfOperationsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateHoursOfOperations", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/disassociate-hours", 
@@ -5954,7 +5954,7 @@ public struct Connect: AWSService {
         hoursOfOperationId: String,
         instanceId: String,
         parentHoursOfOperationIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateHoursOfOperationsRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -5967,7 +5967,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Removes the storage type configurations for the specified resource type and association ID.
     @Sendable
     @inlinable
-    public func disassociateInstanceStorageConfig(_ input: DisassociateInstanceStorageConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateInstanceStorageConfig(_ input: DisassociateInstanceStorageConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateInstanceStorageConfig", 
             path: "/instance/{InstanceId}/storage-config/{AssociationId}", 
@@ -5991,7 +5991,7 @@ public struct Connect: AWSService {
         clientToken: String? = DisassociateInstanceStorageConfigRequest.idempotencyToken(),
         instanceId: String,
         resourceType: InstanceStorageResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateInstanceStorageConfigRequest(
             associationId: associationId, 
@@ -6005,7 +6005,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Remove the Lambda function from the dropdown options available in the relevant flow blocks.
     @Sendable
     @inlinable
-    public func disassociateLambdaFunction(_ input: DisassociateLambdaFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateLambdaFunction(_ input: DisassociateLambdaFunctionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateLambdaFunction", 
             path: "/instance/{InstanceId}/lambda-function", 
@@ -6027,7 +6027,7 @@ public struct Connect: AWSService {
         clientToken: String? = DisassociateLambdaFunctionRequest.idempotencyToken(),
         functionArn: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateLambdaFunctionRequest(
             clientToken: clientToken, 
@@ -6040,7 +6040,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Revokes authorization from the specified instance to access the specified Amazon Lex bot.
     @Sendable
     @inlinable
-    public func disassociateLexBot(_ input: DisassociateLexBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateLexBot(_ input: DisassociateLexBotRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateLexBot", 
             path: "/instance/{InstanceId}/lex-bot", 
@@ -6064,7 +6064,7 @@ public struct Connect: AWSService {
         clientToken: String? = DisassociateLexBotRequest.idempotencyToken(),
         instanceId: String,
         lexRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateLexBotRequest(
             botName: botName, 
@@ -6078,7 +6078,7 @@ public struct Connect: AWSService {
     /// Removes the flow association from a phone number claimed to your Connect Customer instance.  If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the PhoneNumberId URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.
     @Sendable
     @inlinable
-    public func disassociatePhoneNumberContactFlow(_ input: DisassociatePhoneNumberContactFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociatePhoneNumberContactFlow(_ input: DisassociatePhoneNumberContactFlowRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociatePhoneNumberContactFlow", 
             path: "/phone-number/{PhoneNumberId}/contact-flow", 
@@ -6098,7 +6098,7 @@ public struct Connect: AWSService {
     public func disassociatePhoneNumberContactFlow(
         instanceId: String,
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociatePhoneNumberContactFlowRequest(
             instanceId: instanceId, 
@@ -6110,7 +6110,7 @@ public struct Connect: AWSService {
     /// Removes the association between a set of email addresses and a queue. After disassociation, agents will no longer be able to select these email addresses as "From" addresses when replying to inbound email contacts or initiating outbound email contacts in this queue.  Important things to know    Agents will no longer see these email addresses in their "From" address selection options for this queue.   The email addresses themselves are not deleted from the instance, only their availability for agent selection in this queue is removed.   Changes take effect immediately and will affect the agent experience in the Contact Control Panel (CCP).
     @Sendable
     @inlinable
-    public func disassociateQueueEmailAddresses(_ input: DisassociateQueueEmailAddressesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateQueueEmailAddresses(_ input: DisassociateQueueEmailAddressesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateQueueEmailAddresses", 
             path: "/queues/{InstanceId}/{QueueId}/disassociate-email-addresses", 
@@ -6134,7 +6134,7 @@ public struct Connect: AWSService {
         emailAddressesId: [String],
         instanceId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateQueueEmailAddressesRequest(
             clientToken: clientToken, 
@@ -6148,7 +6148,7 @@ public struct Connect: AWSService {
     /// Disassociates a set of quick connects from a queue.
     @Sendable
     @inlinable
-    public func disassociateQueueQuickConnects(_ input: DisassociateQueueQuickConnectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateQueueQuickConnects(_ input: DisassociateQueueQuickConnectsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateQueueQuickConnects", 
             path: "/queues/{InstanceId}/{QueueId}/disassociate-quick-connects", 
@@ -6170,7 +6170,7 @@ public struct Connect: AWSService {
         instanceId: String,
         queueId: String,
         quickConnectIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateQueueQuickConnectsRequest(
             instanceId: instanceId, 
@@ -6183,7 +6183,7 @@ public struct Connect: AWSService {
     /// Disassociates a set of queues from a routing profile. Up to 10 queue references can be disassociated in a single API call. More than 10 queue references results in a single call results in an InvalidParameterException.
     @Sendable
     @inlinable
-    public func disassociateRoutingProfileQueues(_ input: DisassociateRoutingProfileQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateRoutingProfileQueues(_ input: DisassociateRoutingProfileQueuesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateRoutingProfileQueues", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/disassociate-queues", 
@@ -6207,7 +6207,7 @@ public struct Connect: AWSService {
         manualAssignmentQueueReferences: [RoutingProfileQueueReference]? = nil,
         queueReferences: [RoutingProfileQueueReference]? = nil,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateRoutingProfileQueuesRequest(
             instanceId: instanceId, 
@@ -6221,7 +6221,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Deletes the specified security key.
     @Sendable
     @inlinable
-    public func disassociateSecurityKey(_ input: DisassociateSecurityKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateSecurityKey(_ input: DisassociateSecurityKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateSecurityKey", 
             path: "/instance/{InstanceId}/security-key/{AssociationId}", 
@@ -6243,7 +6243,7 @@ public struct Connect: AWSService {
         associationId: String,
         clientToken: String? = DisassociateSecurityKeyRequest.idempotencyToken(),
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateSecurityKeyRequest(
             associationId: associationId, 
@@ -6256,7 +6256,7 @@ public struct Connect: AWSService {
     ///  Disassociates a security profile attached to a Q in Connect AI Agent Entity in an Amazon Connect instance.
     @Sendable
     @inlinable
-    public func disassociateSecurityProfiles(_ input: DisassociateSecurityProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateSecurityProfiles(_ input: DisassociateSecurityProfilesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateSecurityProfiles", 
             path: "/disassociate-security-profiles/{InstanceId}", 
@@ -6280,7 +6280,7 @@ public struct Connect: AWSService {
         entityType: EntityType,
         instanceId: String,
         securityProfiles: [SecurityProfileItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateSecurityProfilesRequest(
             entityArn: entityArn, 
@@ -6294,7 +6294,7 @@ public struct Connect: AWSService {
     /// Disassociates an agent from a traffic distribution group. This API can be called only in the Region where the traffic distribution group is created.
     @Sendable
     @inlinable
-    public func disassociateTrafficDistributionGroupUser(_ input: DisassociateTrafficDistributionGroupUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateTrafficDistributionGroupUserResponse {
+    public func disassociateTrafficDistributionGroupUser(_ input: DisassociateTrafficDistributionGroupUserRequest, logger: Logger = .current) async throws -> DisassociateTrafficDistributionGroupUserResponse {
         try await self.client.execute(
             operation: "DisassociateTrafficDistributionGroupUser", 
             path: "/traffic-distribution-group/{TrafficDistributionGroupId}/user", 
@@ -6316,7 +6316,7 @@ public struct Connect: AWSService {
         instanceId: String,
         trafficDistributionGroupId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateTrafficDistributionGroupUserResponse {
         let input = DisassociateTrafficDistributionGroupUserRequest(
             instanceId: instanceId, 
@@ -6329,7 +6329,7 @@ public struct Connect: AWSService {
     /// Disassociates a set of proficiencies from a user.
     @Sendable
     @inlinable
-    public func disassociateUserProficiencies(_ input: DisassociateUserProficienciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateUserProficiencies(_ input: DisassociateUserProficienciesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateUserProficiencies", 
             path: "/users/{InstanceId}/{UserId}/disassociate-proficiencies", 
@@ -6351,7 +6351,7 @@ public struct Connect: AWSService {
         instanceId: String,
         userId: String,
         userProficiencies: [UserProficiencyDisassociate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateUserProficienciesRequest(
             instanceId: instanceId, 
@@ -6364,7 +6364,7 @@ public struct Connect: AWSService {
     /// Removes the association between a workspace and one or more users or routing profiles.
     @Sendable
     @inlinable
-    public func disassociateWorkspace(_ input: DisassociateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWorkspaceResponse {
+    public func disassociateWorkspace(_ input: DisassociateWorkspaceRequest, logger: Logger = .current) async throws -> DisassociateWorkspaceResponse {
         try await self.client.execute(
             operation: "DisassociateWorkspace", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/disassociate", 
@@ -6386,7 +6386,7 @@ public struct Connect: AWSService {
         instanceId: String,
         resourceArns: [String],
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWorkspaceResponse {
         let input = DisassociateWorkspaceRequest(
             instanceId: instanceId, 
@@ -6399,7 +6399,7 @@ public struct Connect: AWSService {
     /// Dismisses contacts from an agent’s CCP and returns the agent to an available state, which allows the agent to receive a new routed contact. Contacts can only be dismissed if they are in a MISSED, ERROR, ENDED, or REJECTED state in the Agent Event Stream.
     @Sendable
     @inlinable
-    public func dismissUserContact(_ input: DismissUserContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DismissUserContactResponse {
+    public func dismissUserContact(_ input: DismissUserContactRequest, logger: Logger = .current) async throws -> DismissUserContactResponse {
         try await self.client.execute(
             operation: "DismissUserContact", 
             path: "/users/{InstanceId}/{UserId}/contact", 
@@ -6421,7 +6421,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DismissUserContactResponse {
         let input = DismissUserContactRequest(
             contactId: contactId, 
@@ -6434,7 +6434,7 @@ public struct Connect: AWSService {
     /// Evaluates values at the time of the request and returns them. It considers the request's timezone or the table's timezone, in that order, when accessing time based tables. When a value is accessed, the accessor's identity and the time of access are saved alongside the value to help identify values that are actively in use. The term "Batch" is not included in the operation name since it does not meet all the criteria for a batch operation as specified in Batch Operations: Amazon Web Services API Standards.
     @Sendable
     @inlinable
-    public func evaluateDataTableValues(_ input: EvaluateDataTableValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EvaluateDataTableValuesResponse {
+    public func evaluateDataTableValues(_ input: EvaluateDataTableValuesRequest, logger: Logger = .current) async throws -> EvaluateDataTableValuesResponse {
         try await self.client.execute(
             operation: "EvaluateDataTableValues", 
             path: "/data-tables/{InstanceId}/{DataTableId}/values/evaluate", 
@@ -6462,7 +6462,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         timeZone: String? = nil,
         values: [DataTableValueEvaluationSet],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EvaluateDataTableValuesResponse {
         let input = EvaluateDataTableValuesRequest(
             dataTableId: dataTableId, 
@@ -6478,7 +6478,7 @@ public struct Connect: AWSService {
     /// Provides a pre-signed URL for download of an approved attached file. This API also returns metadata about the attached file. It will only return a downloadURL if the status of the attached file is APPROVED.
     @Sendable
     @inlinable
-    public func getAttachedFile(_ input: GetAttachedFileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAttachedFileResponse {
+    public func getAttachedFile(_ input: GetAttachedFileRequest, logger: Logger = .current) async throws -> GetAttachedFileResponse {
         try await self.client.execute(
             operation: "GetAttachedFile", 
             path: "/attached-files/{InstanceId}/{FileId}", 
@@ -6502,7 +6502,7 @@ public struct Connect: AWSService {
         fileId: String,
         instanceId: String,
         urlExpiryInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAttachedFileResponse {
         let input = GetAttachedFileRequest(
             associatedResourceArn: associatedResourceArn, 
@@ -6516,7 +6516,7 @@ public struct Connect: AWSService {
     /// Retrieves the contact attributes for the specified contact.
     @Sendable
     @inlinable
-    public func getContactAttributes(_ input: GetContactAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactAttributesResponse {
+    public func getContactAttributes(_ input: GetContactAttributesRequest, logger: Logger = .current) async throws -> GetContactAttributesResponse {
         try await self.client.execute(
             operation: "GetContactAttributes", 
             path: "/contact/attributes/{InstanceId}/{InitialContactId}", 
@@ -6536,7 +6536,7 @@ public struct Connect: AWSService {
     public func getContactAttributes(
         initialContactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactAttributesResponse {
         let input = GetContactAttributesRequest(
             initialContactId: initialContactId, 
@@ -6548,7 +6548,7 @@ public struct Connect: AWSService {
     /// Retrieves contact metric data for a specified contact.  Use cases  Following are common use cases for position in queue and estimated wait time:   Customer-Facing Wait Time Announcements - Display or announce the estimated wait time and position in queue to customers before or during their queue experience.    Callback Offerings - Offer customers a callback option when the estimated wait time or position in queue exceeds a defined threshold.    Queue Routing Decisions - Route incoming contacts to less congested queues by comparing estimated wait time and position in queue across multiple queues.    Self-Service Deflection - Redirect customers to self-service options like chatbots or FAQs when estimated wait time is high or position in queue is unfavorable.     Important things to know    Metrics are only available while the contact is actively in queue.   For more information, see the Position in queue metric in the Connect Customer Administrator Guide.     Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func getContactMetrics(_ input: GetContactMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactMetricsResponse {
+    public func getContactMetrics(_ input: GetContactMetricsRequest, logger: Logger = .current) async throws -> GetContactMetricsResponse {
         try await self.client.execute(
             operation: "GetContactMetrics", 
             path: "/metrics/contact", 
@@ -6570,7 +6570,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         metrics: [ContactMetricInfo],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactMetricsResponse {
         let input = GetContactMetricsRequest(
             contactId: contactId, 
@@ -6583,7 +6583,7 @@ public struct Connect: AWSService {
     /// Retrieves the current cross-region routing configuration for an Amazon Connect Global Resiliency instance enabled for global routing. This operation returns whether cross-region routing is currently enabled or disabled (isolated) for the instance.  This operation is available only for Amazon Connect Global Resiliency instances enabled for global routing.
     @Sendable
     @inlinable
-    public func getCrossRegionRouting(_ input: GetCrossRegionRoutingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCrossRegionRoutingResponse {
+    public func getCrossRegionRouting(_ input: GetCrossRegionRoutingRequest, logger: Logger = .current) async throws -> GetCrossRegionRoutingResponse {
         try await self.client.execute(
             operation: "GetCrossRegionRouting", 
             path: "/cross-region-routing/{InstanceId}", 
@@ -6601,7 +6601,7 @@ public struct Connect: AWSService {
     @inlinable
     public func getCrossRegionRouting(
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCrossRegionRoutingResponse {
         let input = GetCrossRegionRoutingRequest(
             instanceId: instanceId
@@ -6612,7 +6612,7 @@ public struct Connect: AWSService {
     /// Gets the real-time metric data from the specified Connect Customer instance. For a description of each metric, see Metrics definitions in the Connect Customer Administrator Guide.  When you make a successful API request, you can expect the following metric values in the response:    Metric value is null: The calculation cannot be performed due to divide by zero or insufficient data    Metric value is a number (including 0) of defined type: The number provided is the calculation result    MetricResult list is empty: The request cannot find any data in the system   The following guidelines can help you work with the API:   Each dimension in the metric response must contain a value   Each item in MetricResult must include all requested metrics   If the response is slow due to large result sets, try these approaches:   Add filters to reduce the amount of data returned
     @Sendable
     @inlinable
-    public func getCurrentMetricData(_ input: GetCurrentMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCurrentMetricDataResponse {
+    public func getCurrentMetricData(_ input: GetCurrentMetricDataRequest, logger: Logger = .current) async throws -> GetCurrentMetricDataResponse {
         try await self.client.execute(
             operation: "GetCurrentMetricData", 
             path: "/metrics/current/{InstanceId}", 
@@ -6642,7 +6642,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: [CurrentMetricSortCriteria]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCurrentMetricDataResponse {
         let input = GetCurrentMetricDataRequest(
             currentMetrics: currentMetrics, 
@@ -6659,7 +6659,7 @@ public struct Connect: AWSService {
     /// Gets the real-time active user data from the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func getCurrentUserData(_ input: GetCurrentUserDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCurrentUserDataResponse {
+    public func getCurrentUserData(_ input: GetCurrentUserDataRequest, logger: Logger = .current) async throws -> GetCurrentUserDataResponse {
         try await self.client.execute(
             operation: "GetCurrentUserData", 
             path: "/metrics/userdata/{InstanceId}", 
@@ -6683,7 +6683,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCurrentUserDataResponse {
         let input = GetCurrentUserDataRequest(
             filters: filters, 
@@ -6697,7 +6697,7 @@ public struct Connect: AWSService {
     /// Get the hours of operations with the effective override applied.
     @Sendable
     @inlinable
-    public func getEffectiveHoursOfOperations(_ input: GetEffectiveHoursOfOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEffectiveHoursOfOperationsResponse {
+    public func getEffectiveHoursOfOperations(_ input: GetEffectiveHoursOfOperationsRequest, logger: Logger = .current) async throws -> GetEffectiveHoursOfOperationsResponse {
         try await self.client.execute(
             operation: "GetEffectiveHoursOfOperations", 
             path: "/effective-hours-of-operations/{InstanceId}/{HoursOfOperationId}", 
@@ -6721,7 +6721,7 @@ public struct Connect: AWSService {
         hoursOfOperationId: String,
         instanceId: String,
         toDate: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEffectiveHoursOfOperationsResponse {
         let input = GetEffectiveHoursOfOperationsRequest(
             fromDate: fromDate, 
@@ -6735,7 +6735,7 @@ public struct Connect: AWSService {
     /// Retrieves the status and results of a validation process started by StartEvaluationFormValidation. Returns the current execution status (IN_PROGRESS, COMPLETED, or FAILED), the validated form version, and when completed, a list of findings that identify structural issues and quality improvements for the evaluation form, and may include suggested fixes. If the validation failed, a reason is provided indicating the cause of the failure.
     @Sendable
     @inlinable
-    public func getEvaluationFormValidation(_ input: GetEvaluationFormValidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvaluationFormValidationResponse {
+    public func getEvaluationFormValidation(_ input: GetEvaluationFormValidationRequest, logger: Logger = .current) async throws -> GetEvaluationFormValidationResponse {
         try await self.client.execute(
             operation: "GetEvaluationFormValidation", 
             path: "/evaluation-forms/{InstanceId}/{EvaluationFormId}/validation-results", 
@@ -6757,7 +6757,7 @@ public struct Connect: AWSService {
         evaluationFormId: String,
         evaluationFormVersion: Int? = nil,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvaluationFormValidationResponse {
         let input = GetEvaluationFormValidationRequest(
             evaluationFormId: evaluationFormId, 
@@ -6770,7 +6770,7 @@ public struct Connect: AWSService {
     /// Supports SAML sign-in for Connect Customer. Retrieves a token for federation. The token is for the Connect Customer user which corresponds to the IAM credentials that were used to invoke this action.  For more information about how SAML sign-in works in Connect Customer, see Configure SAML with IAM for Connect Customer in the Connect Customer Administrator Guide.   This API doesn't support root users. If you try to invoke GetFederationToken with root credentials, an error message similar to the following one appears:   Provided identity: Principal: .... User: .... cannot be used for federation with Connect Customer
     @Sendable
     @inlinable
-    public func getFederationToken(_ input: GetFederationTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFederationTokenResponse {
+    public func getFederationToken(_ input: GetFederationTokenRequest, logger: Logger = .current) async throws -> GetFederationTokenResponse {
         try await self.client.execute(
             operation: "GetFederationToken", 
             path: "/user/federate/{InstanceId}", 
@@ -6788,7 +6788,7 @@ public struct Connect: AWSService {
     @inlinable
     public func getFederationToken(
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFederationTokenResponse {
         let input = GetFederationTokenRequest(
             instanceId: instanceId
@@ -6799,7 +6799,7 @@ public struct Connect: AWSService {
     /// Retrieves the flow associated for a given resource.
     @Sendable
     @inlinable
-    public func getFlowAssociation(_ input: GetFlowAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowAssociationResponse {
+    public func getFlowAssociation(_ input: GetFlowAssociationRequest, logger: Logger = .current) async throws -> GetFlowAssociationResponse {
         try await self.client.execute(
             operation: "GetFlowAssociation", 
             path: "/flow-associations/{InstanceId}/{ResourceId}/{ResourceType}", 
@@ -6821,7 +6821,7 @@ public struct Connect: AWSService {
         instanceId: String,
         resourceId: String,
         resourceType: FlowAssociationResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowAssociationResponse {
         let input = GetFlowAssociationRequest(
             instanceId: instanceId, 
@@ -6834,7 +6834,7 @@ public struct Connect: AWSService {
     /// Gets historical metric data from the specified Connect Customer instance. For a description of each historical metric, see Metrics definitions in the Connect Customer Administrator Guide.  We recommend using the GetMetricDataV2 API. It provides more flexibility, features, and the ability to query longer time ranges than GetMetricData. Use it to retrieve historical agent and contact metrics for the last 3 months, at varying intervals. You can also use it to build custom dashboards to measure historical queue and agent performance. For example, you can track the number of incoming contacts for the last 7 days, with data split by day, to see how contact volume changed per day of the week.
     @Sendable
     @inlinable
-    public func getMetricData(_ input: GetMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricDataResponse {
+    public func getMetricData(_ input: GetMetricDataRequest, logger: Logger = .current) async throws -> GetMetricDataResponse {
         try await self.client.execute(
             operation: "GetMetricData", 
             path: "/metrics/historical/{InstanceId}", 
@@ -6866,7 +6866,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetricDataResponse {
         let input = GetMetricDataRequest(
             endTime: endTime, 
@@ -6884,7 +6884,7 @@ public struct Connect: AWSService {
     /// Gets metric data from the specified Connect Customer instance.   GetMetricDataV2 offers more features than GetMetricData, the previous version of this API. It has new metrics, offers filtering at a metric level, and offers the ability to filter and group data by channels, queues, routing profiles, agents, and agent hierarchy levels. It can retrieve historical data for the last 3 months, at varying intervals. It does not support agent queues. For a description of the historical metrics that are supported by GetMetricDataV2 and GetMetricData, see Metrics definitions in the Connect Customer Administrator Guide.  When you make a successful API request, you can expect the following metric values in the response:    Metric value is null: The calculation cannot be performed due to divide by zero or insufficient data    Metric value is a number (including 0) of defined type: The number provided is the calculation result    MetricResult list is empty: The request cannot find any data in the system   The following guidelines can help you work with the API:   Each dimension in the metric response must contain a value   Each item in MetricResult must include all requested metrics   If the response is slow due to large result sets, try these approaches:   Narrow the time range of your request   Add filters to reduce the amount of data returned
     @Sendable
     @inlinable
-    public func getMetricDataV2(_ input: GetMetricDataV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricDataV2Response {
+    public func getMetricDataV2(_ input: GetMetricDataV2Request, logger: Logger = .current) async throws -> GetMetricDataV2Response {
         try await self.client.execute(
             operation: "GetMetricDataV2", 
             path: "/metrics/data", 
@@ -6918,7 +6918,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         resourceArn: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetricDataV2Response {
         let input = GetMetricDataV2Request(
             endTime: endTime, 
@@ -6937,7 +6937,7 @@ public struct Connect: AWSService {
     /// Gets the prompt file.
     @Sendable
     @inlinable
-    public func getPromptFile(_ input: GetPromptFileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPromptFileResponse {
+    public func getPromptFile(_ input: GetPromptFileRequest, logger: Logger = .current) async throws -> GetPromptFileResponse {
         try await self.client.execute(
             operation: "GetPromptFile", 
             path: "/prompts/{InstanceId}/{PromptId}/file", 
@@ -6957,7 +6957,7 @@ public struct Connect: AWSService {
     public func getPromptFile(
         instanceId: String,
         promptId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPromptFileResponse {
         let input = GetPromptFileRequest(
             instanceId: instanceId, 
@@ -6969,7 +6969,7 @@ public struct Connect: AWSService {
     /// Gets details about a specific task template in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func getTaskTemplate(_ input: GetTaskTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTaskTemplateResponse {
+    public func getTaskTemplate(_ input: GetTaskTemplateRequest, logger: Logger = .current) async throws -> GetTaskTemplateResponse {
         try await self.client.execute(
             operation: "GetTaskTemplate", 
             path: "/instance/{InstanceId}/task/template/{TaskTemplateId}", 
@@ -6991,7 +6991,7 @@ public struct Connect: AWSService {
         instanceId: String,
         snapshotVersion: String? = nil,
         taskTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTaskTemplateResponse {
         let input = GetTaskTemplateRequest(
             instanceId: instanceId, 
@@ -7004,7 +7004,7 @@ public struct Connect: AWSService {
     /// Retrieves an overview of a test execution that includes the status of the execution, start and end time, and observation summary.
     @Sendable
     @inlinable
-    public func getTestCaseExecutionSummary(_ input: GetTestCaseExecutionSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTestCaseExecutionSummaryResponse {
+    public func getTestCaseExecutionSummary(_ input: GetTestCaseExecutionSummaryRequest, logger: Logger = .current) async throws -> GetTestCaseExecutionSummaryResponse {
         try await self.client.execute(
             operation: "GetTestCaseExecutionSummary", 
             path: "/test-cases/{InstanceId}/{TestCaseId}/{TestCaseExecutionId}/summary", 
@@ -7026,7 +7026,7 @@ public struct Connect: AWSService {
         instanceId: String,
         testCaseExecutionId: String,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTestCaseExecutionSummaryResponse {
         let input = GetTestCaseExecutionSummaryRequest(
             instanceId: instanceId, 
@@ -7039,7 +7039,7 @@ public struct Connect: AWSService {
     /// Retrieves the current traffic distribution for a given traffic distribution group.
     @Sendable
     @inlinable
-    public func getTrafficDistribution(_ input: GetTrafficDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrafficDistributionResponse {
+    public func getTrafficDistribution(_ input: GetTrafficDistributionRequest, logger: Logger = .current) async throws -> GetTrafficDistributionResponse {
         try await self.client.execute(
             operation: "GetTrafficDistribution", 
             path: "/traffic-distribution/{Id}", 
@@ -7057,7 +7057,7 @@ public struct Connect: AWSService {
     @inlinable
     public func getTrafficDistribution(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrafficDistributionResponse {
         let input = GetTrafficDistributionRequest(
             id: id
@@ -7068,7 +7068,7 @@ public struct Connect: AWSService {
     /// Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into an Connect Customer instance. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance was created.  Call the DescribePhoneNumber API to verify the status of a previous ImportPhoneNumber operation.   If you plan to claim or import numbers and then release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired.  By default you can claim or import and then release up to 200% of your maximum number of active phone numbers. If you claim or import and then release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming or importing any more numbers until 180 days past the oldest number released has expired.  For example, if you already have 99 claimed or imported numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services Support ticket.
     @Sendable
     @inlinable
-    public func importPhoneNumber(_ input: ImportPhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportPhoneNumberResponse {
+    public func importPhoneNumber(_ input: ImportPhoneNumberRequest, logger: Logger = .current) async throws -> ImportPhoneNumberResponse {
         try await self.client.execute(
             operation: "ImportPhoneNumber", 
             path: "/phone-number/import", 
@@ -7094,7 +7094,7 @@ public struct Connect: AWSService {
         phoneNumberDescription: String? = nil,
         sourcePhoneNumberArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportPhoneNumberResponse {
         let input = ImportPhoneNumberRequest(
             clientToken: clientToken, 
@@ -7109,7 +7109,7 @@ public struct Connect: AWSService {
     /// Imports a media asset (such as a logo) for use in a workspace.
     @Sendable
     @inlinable
-    public func importWorkspaceMedia(_ input: ImportWorkspaceMediaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportWorkspaceMediaResponse {
+    public func importWorkspaceMedia(_ input: ImportWorkspaceMediaRequest, logger: Logger = .current) async throws -> ImportWorkspaceMediaResponse {
         try await self.client.execute(
             operation: "ImportWorkspaceMedia", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/media", 
@@ -7133,7 +7133,7 @@ public struct Connect: AWSService {
         mediaSource: String,
         mediaType: MediaType,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportWorkspaceMediaResponse {
         let input = ImportWorkspaceMediaRequest(
             instanceId: instanceId, 
@@ -7147,7 +7147,7 @@ public struct Connect: AWSService {
     /// Lists agent statuses.
     @Sendable
     @inlinable
-    public func listAgentStatuses(_ input: ListAgentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentStatusResponse {
+    public func listAgentStatuses(_ input: ListAgentStatusRequest, logger: Logger = .current) async throws -> ListAgentStatusResponse {
         try await self.client.execute(
             operation: "ListAgentStatuses", 
             path: "/agent-status/{InstanceId}", 
@@ -7171,7 +7171,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentStatusResponse {
         let input = ListAgentStatusRequest(
             agentStatusTypes: agentStatusTypes, 
@@ -7185,7 +7185,7 @@ public struct Connect: AWSService {
     /// Lists the association status of requested dataset ID for a given Connect Customer instance.
     @Sendable
     @inlinable
-    public func listAnalyticsDataAssociations(_ input: ListAnalyticsDataAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalyticsDataAssociationsResponse {
+    public func listAnalyticsDataAssociations(_ input: ListAnalyticsDataAssociationsRequest, logger: Logger = .current) async throws -> ListAnalyticsDataAssociationsResponse {
         try await self.client.execute(
             operation: "ListAnalyticsDataAssociations", 
             path: "/analytics-data/instance/{InstanceId}/association", 
@@ -7209,7 +7209,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalyticsDataAssociationsResponse {
         let input = ListAnalyticsDataAssociationsRequest(
             dataSetId: dataSetId, 
@@ -7223,7 +7223,7 @@ public struct Connect: AWSService {
     /// Lists the data lake datasets available to associate with for a given Connect Customer instance.
     @Sendable
     @inlinable
-    public func listAnalyticsDataLakeDataSets(_ input: ListAnalyticsDataLakeDataSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalyticsDataLakeDataSetsResponse {
+    public func listAnalyticsDataLakeDataSets(_ input: ListAnalyticsDataLakeDataSetsRequest, logger: Logger = .current) async throws -> ListAnalyticsDataLakeDataSetsResponse {
         try await self.client.execute(
             operation: "ListAnalyticsDataLakeDataSets", 
             path: "/analytics-data/instance/{InstanceId}/datasets", 
@@ -7245,7 +7245,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalyticsDataLakeDataSetsResponse {
         let input = ListAnalyticsDataLakeDataSetsRequest(
             instanceId: instanceId, 
@@ -7258,7 +7258,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Returns a paginated list of all approved origins associated with the instance.
     @Sendable
     @inlinable
-    public func listApprovedOrigins(_ input: ListApprovedOriginsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApprovedOriginsResponse {
+    public func listApprovedOrigins(_ input: ListApprovedOriginsRequest, logger: Logger = .current) async throws -> ListApprovedOriginsResponse {
         try await self.client.execute(
             operation: "ListApprovedOrigins", 
             path: "/instance/{InstanceId}/approved-origins", 
@@ -7280,7 +7280,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApprovedOriginsResponse {
         let input = ListApprovedOriginsRequest(
             instanceId: instanceId, 
@@ -7293,7 +7293,7 @@ public struct Connect: AWSService {
     /// Provides information about contact tree, a list of associated contacts with a unique identifier.
     @Sendable
     @inlinable
-    public func listAssociatedContacts(_ input: ListAssociatedContactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedContactsResponse {
+    public func listAssociatedContacts(_ input: ListAssociatedContactsRequest, logger: Logger = .current) async throws -> ListAssociatedContactsResponse {
         try await self.client.execute(
             operation: "ListAssociatedContacts", 
             path: "/contact/associated/{InstanceId}", 
@@ -7317,7 +7317,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedContactsResponse {
         let input = ListAssociatedContactsRequest(
             contactId: contactId, 
@@ -7331,7 +7331,7 @@ public struct Connect: AWSService {
     /// Provides summary information about the attached files configurations for the specified Connect Customer instance. This API returns effective configurations (custom overrides or defaults) for each attachment scope. If no custom configuration exists for a scope, the default configuration values are returned.
     @Sendable
     @inlinable
-    public func listAttachedFilesConfigurations(_ input: ListAttachedFilesConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachedFilesConfigurationsResponse {
+    public func listAttachedFilesConfigurations(_ input: ListAttachedFilesConfigurationsRequest, logger: Logger = .current) async throws -> ListAttachedFilesConfigurationsResponse {
         try await self.client.execute(
             operation: "ListAttachedFilesConfigurations", 
             path: "/attached-files-configurations/{InstanceId}", 
@@ -7353,7 +7353,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttachedFilesConfigurationsResponse {
         let input = ListAttachedFilesConfigurationsRequest(
             instanceId: instanceId, 
@@ -7367,7 +7367,7 @@ public struct Connect: AWSService {
     /// request access to this API, contact Amazon Web Services Support. Provides summary information about the authentication profiles in a specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listAuthenticationProfiles(_ input: ListAuthenticationProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAuthenticationProfilesResponse {
+    public func listAuthenticationProfiles(_ input: ListAuthenticationProfilesRequest, logger: Logger = .current) async throws -> ListAuthenticationProfilesResponse {
         try await self.client.execute(
             operation: "ListAuthenticationProfiles", 
             path: "/authentication-profiles-summary/{InstanceId}", 
@@ -7390,7 +7390,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAuthenticationProfilesResponse {
         let input = ListAuthenticationProfilesRequest(
             instanceId: instanceId, 
@@ -7403,7 +7403,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. For the specified version of Amazon Lex, returns a paginated list of all the Amazon Lex bots currently associated with the instance. Use this API to return both Amazon Lex V1 and V2 bots.
     @Sendable
     @inlinable
-    public func listBots(_ input: ListBotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotsResponse {
+    public func listBots(_ input: ListBotsRequest, logger: Logger = .current) async throws -> ListBotsResponse {
         try await self.client.execute(
             operation: "ListBots", 
             path: "/instance/{InstanceId}/bots", 
@@ -7427,7 +7427,7 @@ public struct Connect: AWSService {
         lexVersion: LexVersion,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotsResponse {
         let input = ListBotsRequest(
             instanceId: instanceId, 
@@ -7441,7 +7441,7 @@ public struct Connect: AWSService {
     /// Provides information about the child hours of operations for the specified parent hours of operation. For more information about child hours of operations, see Link overrides from different hours of operation in the Administrator Guide.
     @Sendable
     @inlinable
-    public func listChildHoursOfOperations(_ input: ListChildHoursOfOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChildHoursOfOperationsResponse {
+    public func listChildHoursOfOperations(_ input: ListChildHoursOfOperationsRequest, logger: Logger = .current) async throws -> ListChildHoursOfOperationsResponse {
         try await self.client.execute(
             operation: "ListChildHoursOfOperations", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/hours", 
@@ -7465,7 +7465,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChildHoursOfOperationsResponse {
         let input = ListChildHoursOfOperationsRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -7479,7 +7479,7 @@ public struct Connect: AWSService {
     /// Lists contact evaluations in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listContactEvaluations(_ input: ListContactEvaluationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactEvaluationsResponse {
+    public func listContactEvaluations(_ input: ListContactEvaluationsRequest, logger: Logger = .current) async throws -> ListContactEvaluationsResponse {
         try await self.client.execute(
             operation: "ListContactEvaluations", 
             path: "/contact-evaluations/{InstanceId}", 
@@ -7501,7 +7501,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactEvaluationsResponse {
         let input = ListContactEvaluationsRequest(
             contactId: contactId, 
@@ -7514,7 +7514,7 @@ public struct Connect: AWSService {
     /// Lists all aliases associated with a contact flow module, showing their current version mappings and metadata.
     @Sendable
     @inlinable
-    public func listContactFlowModuleAliases(_ input: ListContactFlowModuleAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactFlowModuleAliasesResponse {
+    public func listContactFlowModuleAliases(_ input: ListContactFlowModuleAliasesRequest, logger: Logger = .current) async throws -> ListContactFlowModuleAliasesResponse {
         try await self.client.execute(
             operation: "ListContactFlowModuleAliases", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/aliases", 
@@ -7538,7 +7538,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactFlowModuleAliasesResponse {
         let input = ListContactFlowModuleAliasesRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -7552,7 +7552,7 @@ public struct Connect: AWSService {
     /// Retrieves a paginated list of all versions for a specific contact flow module.
     @Sendable
     @inlinable
-    public func listContactFlowModuleVersions(_ input: ListContactFlowModuleVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactFlowModuleVersionsResponse {
+    public func listContactFlowModuleVersions(_ input: ListContactFlowModuleVersionsRequest, logger: Logger = .current) async throws -> ListContactFlowModuleVersionsResponse {
         try await self.client.execute(
             operation: "ListContactFlowModuleVersions", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/versions", 
@@ -7576,7 +7576,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactFlowModuleVersionsResponse {
         let input = ListContactFlowModuleVersionsRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -7590,7 +7590,7 @@ public struct Connect: AWSService {
     /// Provides information about the flow modules for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listContactFlowModules(_ input: ListContactFlowModulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactFlowModulesResponse {
+    public func listContactFlowModules(_ input: ListContactFlowModulesRequest, logger: Logger = .current) async throws -> ListContactFlowModulesResponse {
         try await self.client.execute(
             operation: "ListContactFlowModules", 
             path: "/contact-flow-modules-summary/{InstanceId}", 
@@ -7614,7 +7614,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactFlowModulesResponse {
         let input = ListContactFlowModulesRequest(
             contactFlowModuleState: contactFlowModuleState, 
@@ -7628,7 +7628,7 @@ public struct Connect: AWSService {
     /// Returns all the available versions for the specified Connect Customer instance and flow identifier.
     @Sendable
     @inlinable
-    public func listContactFlowVersions(_ input: ListContactFlowVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactFlowVersionsResponse {
+    public func listContactFlowVersions(_ input: ListContactFlowVersionsRequest, logger: Logger = .current) async throws -> ListContactFlowVersionsResponse {
         try await self.client.execute(
             operation: "ListContactFlowVersions", 
             path: "/contact-flows/{InstanceId}/{ContactFlowId}/versions", 
@@ -7652,7 +7652,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactFlowVersionsResponse {
         let input = ListContactFlowVersionsRequest(
             contactFlowId: contactFlowId, 
@@ -7666,7 +7666,7 @@ public struct Connect: AWSService {
     /// Provides information about the flows for the specified Connect Customer instance. You can also create and update flows using the Connect Customer Flow language. For more information about flows, see Flows in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func listContactFlows(_ input: ListContactFlowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactFlowsResponse {
+    public func listContactFlows(_ input: ListContactFlowsRequest, logger: Logger = .current) async throws -> ListContactFlowsResponse {
         try await self.client.execute(
             operation: "ListContactFlows", 
             path: "/contact-flows-summary/{InstanceId}", 
@@ -7690,7 +7690,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactFlowsResponse {
         let input = ListContactFlowsRequest(
             contactFlowTypes: contactFlowTypes, 
@@ -7704,7 +7704,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. For the specified referenceTypes, returns a list of references associated with the contact. References are links to documents that are related to a contact, such as emails, attachments, or URLs.
     @Sendable
     @inlinable
-    public func listContactReferences(_ input: ListContactReferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactReferencesResponse {
+    public func listContactReferences(_ input: ListContactReferencesRequest, logger: Logger = .current) async throws -> ListContactReferencesResponse {
         try await self.client.execute(
             operation: "ListContactReferences", 
             path: "/contact/references/{InstanceId}/{ContactId}", 
@@ -7728,7 +7728,7 @@ public struct Connect: AWSService {
         instanceId: String,
         nextToken: String? = nil,
         referenceTypes: [ReferenceType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactReferencesResponse {
         let input = ListContactReferencesRequest(
             contactId: contactId, 
@@ -7742,7 +7742,7 @@ public struct Connect: AWSService {
     /// Returns all attributes for a specified data table. A maximum of 100 attributes per data table is allowed. Customers can request an increase by using Amazon Web Services Service Quotas. The response can be filtered by specific attribute IDs for CloudFormation integration.
     @Sendable
     @inlinable
-    public func listDataTableAttributes(_ input: ListDataTableAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataTableAttributesResponse {
+    public func listDataTableAttributes(_ input: ListDataTableAttributesRequest, logger: Logger = .current) async throws -> ListDataTableAttributesResponse {
         try await self.client.execute(
             operation: "ListDataTableAttributes", 
             path: "/data-tables/{InstanceId}/{DataTableId}/attributes", 
@@ -7768,7 +7768,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataTableAttributesResponse {
         let input = ListDataTableAttributesRequest(
             attributeIds: attributeIds, 
@@ -7783,7 +7783,7 @@ public struct Connect: AWSService {
     /// Lists all primary value combinations for a given data table. Returns the unique combinations of primary attribute values that identify records in the table. Up to 100 records are returned per request.
     @Sendable
     @inlinable
-    public func listDataTablePrimaryValues(_ input: ListDataTablePrimaryValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataTablePrimaryValuesResponse {
+    public func listDataTablePrimaryValues(_ input: ListDataTablePrimaryValuesRequest, logger: Logger = .current) async throws -> ListDataTablePrimaryValuesResponse {
         try await self.client.execute(
             operation: "ListDataTablePrimaryValues", 
             path: "/data-tables/{InstanceId}/{DataTableId}/values/list-primary", 
@@ -7811,7 +7811,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         primaryAttributeValues: [PrimaryAttributeValueFilter]? = nil,
         recordIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataTablePrimaryValuesResponse {
         let input = ListDataTablePrimaryValuesRequest(
             dataTableId: dataTableId, 
@@ -7827,7 +7827,7 @@ public struct Connect: AWSService {
     /// Lists values stored in a data table with optional filtering by record IDs or primary attribute values. Returns the raw stored values along with metadata such as lock versions and modification timestamps.
     @Sendable
     @inlinable
-    public func listDataTableValues(_ input: ListDataTableValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataTableValuesResponse {
+    public func listDataTableValues(_ input: ListDataTableValuesRequest, logger: Logger = .current) async throws -> ListDataTableValuesResponse {
         try await self.client.execute(
             operation: "ListDataTableValues", 
             path: "/data-tables/{InstanceId}/{DataTableId}/values/list", 
@@ -7855,7 +7855,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         primaryAttributeValues: [PrimaryAttributeValueFilter]? = nil,
         recordIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataTableValuesResponse {
         let input = ListDataTableValuesRequest(
             dataTableId: dataTableId, 
@@ -7871,7 +7871,7 @@ public struct Connect: AWSService {
     /// Lists all data tables for the specified Amazon Connect instance. Returns summary information for each table including basic metadata and modification details.
     @Sendable
     @inlinable
-    public func listDataTables(_ input: ListDataTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataTablesResponse {
+    public func listDataTables(_ input: ListDataTablesRequest, logger: Logger = .current) async throws -> ListDataTablesResponse {
         try await self.client.execute(
             operation: "ListDataTables", 
             path: "/data-tables/{InstanceId}", 
@@ -7893,7 +7893,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataTablesResponse {
         let input = ListDataTablesRequest(
             instanceId: instanceId, 
@@ -7906,7 +7906,7 @@ public struct Connect: AWSService {
     /// Lists the default vocabularies for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listDefaultVocabularies(_ input: ListDefaultVocabulariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDefaultVocabulariesResponse {
+    public func listDefaultVocabularies(_ input: ListDefaultVocabulariesRequest, logger: Logger = .current) async throws -> ListDefaultVocabulariesResponse {
         try await self.client.execute(
             operation: "ListDefaultVocabularies", 
             path: "/default-vocabulary-summary/{InstanceId}", 
@@ -7930,7 +7930,7 @@ public struct Connect: AWSService {
         languageCode: VocabularyLanguageCode? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDefaultVocabulariesResponse {
         let input = ListDefaultVocabulariesRequest(
             instanceId: instanceId, 
@@ -7944,7 +7944,7 @@ public struct Connect: AWSService {
     ///  Lists all security profiles attached to a Q in Connect AIAgent Entity in an Amazon Connect instance.
     @Sendable
     @inlinable
-    public func listEntitySecurityProfiles(_ input: ListEntitySecurityProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitySecurityProfilesResponse {
+    public func listEntitySecurityProfiles(_ input: ListEntitySecurityProfilesRequest, logger: Logger = .current) async throws -> ListEntitySecurityProfilesResponse {
         try await self.client.execute(
             operation: "ListEntitySecurityProfiles", 
             path: "/entity-security-profiles-summary/{InstanceId}", 
@@ -7970,7 +7970,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitySecurityProfilesResponse {
         let input = ListEntitySecurityProfilesRequest(
             entityArn: entityArn, 
@@ -7985,7 +7985,7 @@ public struct Connect: AWSService {
     /// Lists the available AI versions for evaluation forms in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listEvaluationFormAIVersions(_ input: ListEvaluationFormAIVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEvaluationFormAIVersionsResponse {
+    public func listEvaluationFormAIVersions(_ input: ListEvaluationFormAIVersionsRequest, logger: Logger = .current) async throws -> ListEvaluationFormAIVersionsResponse {
         try await self.client.execute(
             operation: "ListEvaluationFormAIVersions", 
             path: "/instances/{InstanceId}/evaluation-form-ai-versions", 
@@ -8009,7 +8009,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEvaluationFormAIVersionsResponse {
         let input = ListEvaluationFormAIVersionsRequest(
             contactInteractionType: contactInteractionType, 
@@ -8023,7 +8023,7 @@ public struct Connect: AWSService {
     /// Lists versions of an evaluation form in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listEvaluationFormVersions(_ input: ListEvaluationFormVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEvaluationFormVersionsResponse {
+    public func listEvaluationFormVersions(_ input: ListEvaluationFormVersionsRequest, logger: Logger = .current) async throws -> ListEvaluationFormVersionsResponse {
         try await self.client.execute(
             operation: "ListEvaluationFormVersions", 
             path: "/evaluation-forms/{InstanceId}/{EvaluationFormId}/versions", 
@@ -8047,7 +8047,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEvaluationFormVersionsResponse {
         let input = ListEvaluationFormVersionsRequest(
             evaluationFormId: evaluationFormId, 
@@ -8061,7 +8061,7 @@ public struct Connect: AWSService {
     /// Lists evaluation forms in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listEvaluationForms(_ input: ListEvaluationFormsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEvaluationFormsResponse {
+    public func listEvaluationForms(_ input: ListEvaluationFormsRequest, logger: Logger = .current) async throws -> ListEvaluationFormsResponse {
         try await self.client.execute(
             operation: "ListEvaluationForms", 
             path: "/evaluation-forms/{InstanceId}", 
@@ -8083,7 +8083,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEvaluationFormsResponse {
         let input = ListEvaluationFormsRequest(
             instanceId: instanceId, 
@@ -8096,7 +8096,7 @@ public struct Connect: AWSService {
     /// Lists extraction definitions in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listExtractionDefinitions(_ input: ListExtractionDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExtractionDefinitionsResponse {
+    public func listExtractionDefinitions(_ input: ListExtractionDefinitionsRequest, logger: Logger = .current) async throws -> ListExtractionDefinitionsResponse {
         try await self.client.execute(
             operation: "ListExtractionDefinitions", 
             path: "/extraction-definitions/{InstanceId}", 
@@ -8118,7 +8118,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExtractionDefinitionsResponse {
         let input = ListExtractionDefinitionsRequest(
             instanceId: instanceId, 
@@ -8131,7 +8131,7 @@ public struct Connect: AWSService {
     /// List the flow association based on the filters.
     @Sendable
     @inlinable
-    public func listFlowAssociations(_ input: ListFlowAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowAssociationsResponse {
+    public func listFlowAssociations(_ input: ListFlowAssociationsRequest, logger: Logger = .current) async throws -> ListFlowAssociationsResponse {
         try await self.client.execute(
             operation: "ListFlowAssociations", 
             path: "/flow-associations-summary/{InstanceId}", 
@@ -8155,7 +8155,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: ListFlowAssociationResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowAssociationsResponse {
         let input = ListFlowAssociationsRequest(
             instanceId: instanceId, 
@@ -8169,7 +8169,7 @@ public struct Connect: AWSService {
     /// List the hours of operation overrides.
     @Sendable
     @inlinable
-    public func listHoursOfOperationOverrides(_ input: ListHoursOfOperationOverridesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHoursOfOperationOverridesResponse {
+    public func listHoursOfOperationOverrides(_ input: ListHoursOfOperationOverridesRequest, logger: Logger = .current) async throws -> ListHoursOfOperationOverridesResponse {
         try await self.client.execute(
             operation: "ListHoursOfOperationOverrides", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/overrides", 
@@ -8193,7 +8193,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHoursOfOperationOverridesResponse {
         let input = ListHoursOfOperationOverridesRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -8207,7 +8207,7 @@ public struct Connect: AWSService {
     /// Provides information about the hours of operation for the specified Connect Customer instance. For more information about hours of operation, see Set the Hours of Operation for a Queue in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func listHoursOfOperations(_ input: ListHoursOfOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHoursOfOperationsResponse {
+    public func listHoursOfOperations(_ input: ListHoursOfOperationsRequest, logger: Logger = .current) async throws -> ListHoursOfOperationsResponse {
         try await self.client.execute(
             operation: "ListHoursOfOperations", 
             path: "/hours-of-operations-summary/{InstanceId}", 
@@ -8229,7 +8229,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHoursOfOperationsResponse {
         let input = ListHoursOfOperationsRequest(
             instanceId: instanceId, 
@@ -8242,7 +8242,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Returns a paginated list of all attribute types for the given instance.
     @Sendable
     @inlinable
-    public func listInstanceAttributes(_ input: ListInstanceAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstanceAttributesResponse {
+    public func listInstanceAttributes(_ input: ListInstanceAttributesRequest, logger: Logger = .current) async throws -> ListInstanceAttributesResponse {
         try await self.client.execute(
             operation: "ListInstanceAttributes", 
             path: "/instance/{InstanceId}/attributes", 
@@ -8264,7 +8264,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstanceAttributesResponse {
         let input = ListInstanceAttributesRequest(
             instanceId: instanceId, 
@@ -8277,7 +8277,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Returns a paginated list of storage configs for the identified instance and resource type.
     @Sendable
     @inlinable
-    public func listInstanceStorageConfigs(_ input: ListInstanceStorageConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstanceStorageConfigsResponse {
+    public func listInstanceStorageConfigs(_ input: ListInstanceStorageConfigsRequest, logger: Logger = .current) async throws -> ListInstanceStorageConfigsResponse {
         try await self.client.execute(
             operation: "ListInstanceStorageConfigs", 
             path: "/instance/{InstanceId}/storage-configs", 
@@ -8301,7 +8301,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: InstanceStorageResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstanceStorageConfigsResponse {
         let input = ListInstanceStorageConfigsRequest(
             instanceId: instanceId, 
@@ -8315,7 +8315,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Return a list of instances which are in active state, creation-in-progress state, and failed state. Instances that aren't successfully created (they are in a failed state) are returned only for 24 hours after the CreateInstance API was invoked.
     @Sendable
     @inlinable
-    public func listInstances(_ input: ListInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstancesResponse {
+    public func listInstances(_ input: ListInstancesRequest, logger: Logger = .current) async throws -> ListInstancesResponse {
         try await self.client.execute(
             operation: "ListInstances", 
             path: "/instance", 
@@ -8335,7 +8335,7 @@ public struct Connect: AWSService {
     public func listInstances(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstancesResponse {
         let input = ListInstancesRequest(
             maxResults: maxResults, 
@@ -8347,7 +8347,7 @@ public struct Connect: AWSService {
     /// Provides summary information about the Amazon Web Services resource associations for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listIntegrationAssociations(_ input: ListIntegrationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntegrationAssociationsResponse {
+    public func listIntegrationAssociations(_ input: ListIntegrationAssociationsRequest, logger: Logger = .current) async throws -> ListIntegrationAssociationsResponse {
         try await self.client.execute(
             operation: "ListIntegrationAssociations", 
             path: "/instance/{InstanceId}/integration-associations", 
@@ -8373,7 +8373,7 @@ public struct Connect: AWSService {
         integrationType: IntegrationType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntegrationAssociationsResponse {
         let input = ListIntegrationAssociationsRequest(
             instanceId: instanceId, 
@@ -8388,7 +8388,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Returns a paginated list of all Lambda functions that display in the dropdown options in the relevant flow blocks.
     @Sendable
     @inlinable
-    public func listLambdaFunctions(_ input: ListLambdaFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLambdaFunctionsResponse {
+    public func listLambdaFunctions(_ input: ListLambdaFunctionsRequest, logger: Logger = .current) async throws -> ListLambdaFunctionsResponse {
         try await self.client.execute(
             operation: "ListLambdaFunctions", 
             path: "/instance/{InstanceId}/lambda-functions", 
@@ -8410,7 +8410,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLambdaFunctionsResponse {
         let input = ListLambdaFunctionsRequest(
             instanceId: instanceId, 
@@ -8423,7 +8423,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Returns a paginated list of all the Amazon Lex V1 bots currently associated with the instance. To return both Amazon Lex V1 and V2 bots, use the ListBots API.
     @Sendable
     @inlinable
-    public func listLexBots(_ input: ListLexBotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLexBotsResponse {
+    public func listLexBots(_ input: ListLexBotsRequest, logger: Logger = .current) async throws -> ListLexBotsResponse {
         try await self.client.execute(
             operation: "ListLexBots", 
             path: "/instance/{InstanceId}/lex-bots", 
@@ -8445,7 +8445,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLexBotsResponse {
         let input = ListLexBotsRequest(
             instanceId: instanceId, 
@@ -8458,7 +8458,7 @@ public struct Connect: AWSService {
     /// Retrieves a paginated list of metric summaries for the specified Connect Customer instance. Use pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listMetrics(_ input: ListMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMetricsResponse {
+    public func listMetrics(_ input: ListMetricsRequest, logger: Logger = .current) async throws -> ListMetricsResponse {
         try await self.client.execute(
             operation: "ListMetrics", 
             path: "/metrics/definitions/{InstanceId}", 
@@ -8482,7 +8482,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: MetricType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMetricsResponse {
         let input = ListMetricsRequest(
             instanceId: instanceId, 
@@ -8496,7 +8496,7 @@ public struct Connect: AWSService {
     /// Retrieves a paginated list of all notifications in the Amazon Connect instance.
     @Sendable
     @inlinable
-    public func listNotifications(_ input: ListNotificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationsResponse {
+    public func listNotifications(_ input: ListNotificationsRequest, logger: Logger = .current) async throws -> ListNotificationsResponse {
         try await self.client.execute(
             operation: "ListNotifications", 
             path: "/notifications/{InstanceId}", 
@@ -8518,7 +8518,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationsResponse {
         let input = ListNotificationsRequest(
             instanceId: instanceId, 
@@ -8531,7 +8531,7 @@ public struct Connect: AWSService {
     /// Provides information about the phone numbers for the specified Connect Customer instance.  For more information about phone numbers, see Set Up Phone Numbers for Your Contact Center in the Connect Customer Administrator Guide.    We recommend using ListPhoneNumbersV2 to return phone number types. ListPhoneNumbers doesn't support number types UIFN, SHARED, THIRD_PARTY_TF, and THIRD_PARTY_DID. While it returns numbers of those types, it incorrectly lists them as TOLL_FREE or DID.    The phone number Arn value that is returned from each of the items in the PhoneNumberSummaryList cannot be used to tag phone number resources. It will fail with a ResourceNotFoundException. Instead, use the ListPhoneNumbersV2 API. It returns the new phone number ARN that can be used to tag phone number resources.
     @Sendable
     @inlinable
-    public func listPhoneNumbers(_ input: ListPhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPhoneNumbersResponse {
+    public func listPhoneNumbers(_ input: ListPhoneNumbersRequest, logger: Logger = .current) async throws -> ListPhoneNumbersResponse {
         try await self.client.execute(
             operation: "ListPhoneNumbers", 
             path: "/phone-numbers-summary/{InstanceId}", 
@@ -8557,7 +8557,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         phoneNumberCountryCodes: [PhoneNumberCountryCode]? = nil,
         phoneNumberTypes: [PhoneNumberType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPhoneNumbersResponse {
         let input = ListPhoneNumbersRequest(
             instanceId: instanceId, 
@@ -8572,7 +8572,7 @@ public struct Connect: AWSService {
     /// Lists phone numbers claimed to your Connect Customer instance or traffic distribution group. If the provided TargetArn is a traffic distribution group, you can call this API in both Amazon Web Services Regions associated with traffic distribution group. For more information about phone numbers, see Set Up Phone Numbers for Your Contact Center in the Connect Customer Administrator Guide.    When given an instance ARN, ListPhoneNumbersV2 returns only the phone numbers claimed to the instance.   When given a traffic distribution group ARN ListPhoneNumbersV2 returns only the phone numbers claimed to the traffic distribution group.
     @Sendable
     @inlinable
-    public func listPhoneNumbersV2(_ input: ListPhoneNumbersV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPhoneNumbersV2Response {
+    public func listPhoneNumbersV2(_ input: ListPhoneNumbersV2Request, logger: Logger = .current) async throws -> ListPhoneNumbersV2Response {
         try await self.client.execute(
             operation: "ListPhoneNumbersV2", 
             path: "/phone-number/list", 
@@ -8602,7 +8602,7 @@ public struct Connect: AWSService {
         phoneNumberPrefix: String? = nil,
         phoneNumberTypes: [PhoneNumberType]? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPhoneNumbersV2Response {
         let input = ListPhoneNumbersV2Request(
             instanceId: instanceId, 
@@ -8619,7 +8619,7 @@ public struct Connect: AWSService {
     /// Lists predefined attributes for the specified Connect Customer instance. A predefined attribute is made up of a name and a value. You can use predefined attributes for:   Routing proficiency (for example, agent certification) that has predefined values (for example, a list of possible certifications). For more information, see Create predefined attributes for routing contacts to agents.   Contact information that varies between transfers or conferences, such as the name of the business unit handling the contact. For more information, see Use contact segment attributes.   For the predefined attributes per instance quota, see Connect Customer quotas.  Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func listPredefinedAttributes(_ input: ListPredefinedAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPredefinedAttributesResponse {
+    public func listPredefinedAttributes(_ input: ListPredefinedAttributesRequest, logger: Logger = .current) async throws -> ListPredefinedAttributesResponse {
         try await self.client.execute(
             operation: "ListPredefinedAttributes", 
             path: "/predefined-attributes/{InstanceId}", 
@@ -8641,7 +8641,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPredefinedAttributesResponse {
         let input = ListPredefinedAttributesRequest(
             instanceId: instanceId, 
@@ -8654,7 +8654,7 @@ public struct Connect: AWSService {
     /// Provides information about the prompts for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listPrompts(_ input: ListPromptsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPromptsResponse {
+    public func listPrompts(_ input: ListPromptsRequest, logger: Logger = .current) async throws -> ListPromptsResponse {
         try await self.client.execute(
             operation: "ListPrompts", 
             path: "/prompts-summary/{InstanceId}", 
@@ -8676,7 +8676,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPromptsResponse {
         let input = ListPromptsRequest(
             instanceId: instanceId, 
@@ -8689,7 +8689,7 @@ public struct Connect: AWSService {
     /// Lists all email addresses that are currently associated with a specific queue, providing details about which "From" email addresses agents can select when handling email contacts. This helps administrators manage agent email address options and understand the available choices for different brands and business units.  Important things to know    The response includes metadata about each email address available for agent selection, including whether it's configured as the default outbound email.   Agents can select from these email addresses when replying to inbound contacts or initiating outbound contacts in this queue.   The list includes both explicitly associated email addresses and any default outbound email address configured for the queue.   Results are paginated to handle queues with many associated email addresses (up to 50 per queue).
     @Sendable
     @inlinable
-    public func listQueueEmailAddresses(_ input: ListQueueEmailAddressesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueueEmailAddressesResponse {
+    public func listQueueEmailAddresses(_ input: ListQueueEmailAddressesRequest, logger: Logger = .current) async throws -> ListQueueEmailAddressesResponse {
         try await self.client.execute(
             operation: "ListQueueEmailAddresses", 
             path: "/queues/{InstanceId}/{QueueId}/email-addresses", 
@@ -8713,7 +8713,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueueEmailAddressesResponse {
         let input = ListQueueEmailAddressesRequest(
             instanceId: instanceId, 
@@ -8727,7 +8727,7 @@ public struct Connect: AWSService {
     /// Lists the quick connects associated with a queue.
     @Sendable
     @inlinable
-    public func listQueueQuickConnects(_ input: ListQueueQuickConnectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueueQuickConnectsResponse {
+    public func listQueueQuickConnects(_ input: ListQueueQuickConnectsRequest, logger: Logger = .current) async throws -> ListQueueQuickConnectsResponse {
         try await self.client.execute(
             operation: "ListQueueQuickConnects", 
             path: "/queues/{InstanceId}/{QueueId}/quick-connects", 
@@ -8751,7 +8751,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueueQuickConnectsResponse {
         let input = ListQueueQuickConnectsRequest(
             instanceId: instanceId, 
@@ -8765,7 +8765,7 @@ public struct Connect: AWSService {
     /// Provides information about the queues for the specified Connect Customer instance. If you do not specify a QueueTypes parameter, both standard and agent queues are returned. This might cause an unexpected truncation of results if you have more than 1000 agents and you limit the number of results of the API call in code. For more information about queues, see Queues: Standard and Agent in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func listQueues(_ input: ListQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueuesResponse {
+    public func listQueues(_ input: ListQueuesRequest, logger: Logger = .current) async throws -> ListQueuesResponse {
         try await self.client.execute(
             operation: "ListQueues", 
             path: "/queues-summary/{InstanceId}", 
@@ -8789,7 +8789,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueTypes: [QueueType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueuesResponse {
         let input = ListQueuesRequest(
             instanceId: instanceId, 
@@ -8803,7 +8803,7 @@ public struct Connect: AWSService {
     /// Provides information about the quick connects for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listQuickConnects(_ input: ListQuickConnectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuickConnectsResponse {
+    public func listQuickConnects(_ input: ListQuickConnectsRequest, logger: Logger = .current) async throws -> ListQuickConnectsResponse {
         try await self.client.execute(
             operation: "ListQuickConnects", 
             path: "/quick-connects/{InstanceId}", 
@@ -8827,7 +8827,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         quickConnectTypes: [QuickConnectType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQuickConnectsResponse {
         let input = ListQuickConnectsRequest(
             instanceId: instanceId, 
@@ -8841,7 +8841,7 @@ public struct Connect: AWSService {
     /// Provides a list of analysis segments for a real-time chat analysis session. This API supports CHAT channels only.   This API does not support VOICE. If you attempt to use it for VOICE, an InvalidRequestException occurs.
     @Sendable
     @inlinable
-    public func listRealtimeContactAnalysisSegmentsV2(_ input: ListRealtimeContactAnalysisSegmentsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRealtimeContactAnalysisSegmentsV2Response {
+    public func listRealtimeContactAnalysisSegmentsV2(_ input: ListRealtimeContactAnalysisSegmentsV2Request, logger: Logger = .current) async throws -> ListRealtimeContactAnalysisSegmentsV2Response {
         try await self.client.execute(
             operation: "ListRealtimeContactAnalysisSegmentsV2", 
             path: "/contact/list-real-time-analysis-segments-v2/{InstanceId}/{ContactId}", 
@@ -8869,7 +8869,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         outputType: RealTimeContactAnalysisOutputType,
         segmentTypes: [RealTimeContactAnalysisSegmentType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRealtimeContactAnalysisSegmentsV2Response {
         let input = ListRealtimeContactAnalysisSegmentsV2Request(
             contactId: contactId, 
@@ -8885,7 +8885,7 @@ public struct Connect: AWSService {
     /// Lists the manual assignment queues associated with a routing profile.  Use cases  Following are common uses cases for this API:   This API returns list of queues where contacts can be manually assigned or picked by an agent who has access to the Worklist app. The user can additionally filter on queues, if they have access to those queues (otherwise a invalid request exception will be thrown). For information about how manual contact assignment works in the agent workspace, see the Access the Worklist app in the Connect Customer agent workspace in the Connect Customer Administrator Guide.     Important things to know    This API only returns the manual assignment queues associated with a routing profile. Use the ListRoutingProfileQueues API to list the auto assignment queues for the routing profile.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func listRoutingProfileManualAssignmentQueues(_ input: ListRoutingProfileManualAssignmentQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoutingProfileManualAssignmentQueuesResponse {
+    public func listRoutingProfileManualAssignmentQueues(_ input: ListRoutingProfileManualAssignmentQueuesRequest, logger: Logger = .current) async throws -> ListRoutingProfileManualAssignmentQueuesResponse {
         try await self.client.execute(
             operation: "ListRoutingProfileManualAssignmentQueues", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/manual-assignment-queues", 
@@ -8909,7 +8909,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoutingProfileManualAssignmentQueuesResponse {
         let input = ListRoutingProfileManualAssignmentQueuesRequest(
             instanceId: instanceId, 
@@ -8923,7 +8923,7 @@ public struct Connect: AWSService {
     /// Lists the queues associated with a routing profile.
     @Sendable
     @inlinable
-    public func listRoutingProfileQueues(_ input: ListRoutingProfileQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoutingProfileQueuesResponse {
+    public func listRoutingProfileQueues(_ input: ListRoutingProfileQueuesRequest, logger: Logger = .current) async throws -> ListRoutingProfileQueuesResponse {
         try await self.client.execute(
             operation: "ListRoutingProfileQueues", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/queues", 
@@ -8947,7 +8947,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoutingProfileQueuesResponse {
         let input = ListRoutingProfileQueuesRequest(
             instanceId: instanceId, 
@@ -8961,7 +8961,7 @@ public struct Connect: AWSService {
     /// Provides summary information about the routing profiles for the specified Connect Customer instance. For more information about routing profiles, see Routing Profiles and Create a Routing Profile in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func listRoutingProfiles(_ input: ListRoutingProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoutingProfilesResponse {
+    public func listRoutingProfiles(_ input: ListRoutingProfilesRequest, logger: Logger = .current) async throws -> ListRoutingProfilesResponse {
         try await self.client.execute(
             operation: "ListRoutingProfiles", 
             path: "/routing-profiles-summary/{InstanceId}", 
@@ -8983,7 +8983,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoutingProfilesResponse {
         let input = ListRoutingProfilesRequest(
             instanceId: instanceId, 
@@ -8996,7 +8996,7 @@ public struct Connect: AWSService {
     /// List all rules for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listRules(_ input: ListRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRulesResponse {
+    public func listRules(_ input: ListRulesRequest, logger: Logger = .current) async throws -> ListRulesResponse {
         try await self.client.execute(
             operation: "ListRules", 
             path: "/rules/{InstanceId}", 
@@ -9022,7 +9022,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         publishStatus: RulePublishStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRulesResponse {
         let input = ListRulesRequest(
             eventSourceName: eventSourceName, 
@@ -9037,7 +9037,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Returns a paginated list of all security keys associated with the instance.
     @Sendable
     @inlinable
-    public func listSecurityKeys(_ input: ListSecurityKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityKeysResponse {
+    public func listSecurityKeys(_ input: ListSecurityKeysRequest, logger: Logger = .current) async throws -> ListSecurityKeysResponse {
         try await self.client.execute(
             operation: "ListSecurityKeys", 
             path: "/instance/{InstanceId}/security-keys", 
@@ -9059,7 +9059,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityKeysResponse {
         let input = ListSecurityKeysRequest(
             instanceId: instanceId, 
@@ -9072,7 +9072,7 @@ public struct Connect: AWSService {
     /// Returns a list of the allowed AI agents in a specific security profile.
     @Sendable
     @inlinable
-    public func listSecurityProfileAIAgents(_ input: ListSecurityProfileAIAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityProfileAIAgentsResponse {
+    public func listSecurityProfileAIAgents(_ input: ListSecurityProfileAIAgentsRequest, logger: Logger = .current) async throws -> ListSecurityProfileAIAgentsResponse {
         try await self.client.execute(
             operation: "ListSecurityProfileAIAgents", 
             path: "/security-profiles-ai-agents/{InstanceId}/{SecurityProfileId}", 
@@ -9096,7 +9096,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityProfileAIAgentsResponse {
         let input = ListSecurityProfileAIAgentsRequest(
             instanceId: instanceId, 
@@ -9110,7 +9110,7 @@ public struct Connect: AWSService {
     /// Returns a list of third-party applications or MCP Servers in a specific security profile.
     @Sendable
     @inlinable
-    public func listSecurityProfileApplications(_ input: ListSecurityProfileApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityProfileApplicationsResponse {
+    public func listSecurityProfileApplications(_ input: ListSecurityProfileApplicationsRequest, logger: Logger = .current) async throws -> ListSecurityProfileApplicationsResponse {
         try await self.client.execute(
             operation: "ListSecurityProfileApplications", 
             path: "/security-profiles-applications/{InstanceId}/{SecurityProfileId}", 
@@ -9134,7 +9134,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityProfileApplicationsResponse {
         let input = ListSecurityProfileApplicationsRequest(
             instanceId: instanceId, 
@@ -9148,7 +9148,7 @@ public struct Connect: AWSService {
     ///  A list of Flow Modules an AI Agent can invoke as a tool
     @Sendable
     @inlinable
-    public func listSecurityProfileFlowModules(_ input: ListSecurityProfileFlowModulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityProfileFlowModulesResponse {
+    public func listSecurityProfileFlowModules(_ input: ListSecurityProfileFlowModulesRequest, logger: Logger = .current) async throws -> ListSecurityProfileFlowModulesResponse {
         try await self.client.execute(
             operation: "ListSecurityProfileFlowModules", 
             path: "/security-profiles-flow-modules/{InstanceId}/{SecurityProfileId}", 
@@ -9172,7 +9172,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityProfileFlowModulesResponse {
         let input = ListSecurityProfileFlowModulesRequest(
             instanceId: instanceId, 
@@ -9186,7 +9186,7 @@ public struct Connect: AWSService {
     /// Lists the permissions granted to a security profile. For information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
     @Sendable
     @inlinable
-    public func listSecurityProfilePermissions(_ input: ListSecurityProfilePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityProfilePermissionsResponse {
+    public func listSecurityProfilePermissions(_ input: ListSecurityProfilePermissionsRequest, logger: Logger = .current) async throws -> ListSecurityProfilePermissionsResponse {
         try await self.client.execute(
             operation: "ListSecurityProfilePermissions", 
             path: "/security-profiles-permissions/{InstanceId}/{SecurityProfileId}", 
@@ -9210,7 +9210,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityProfilePermissionsResponse {
         let input = ListSecurityProfilePermissionsRequest(
             instanceId: instanceId, 
@@ -9224,7 +9224,7 @@ public struct Connect: AWSService {
     /// Provides summary information about the security profiles for the specified Connect Customer instance. For more information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
     @Sendable
     @inlinable
-    public func listSecurityProfiles(_ input: ListSecurityProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityProfilesResponse {
+    public func listSecurityProfiles(_ input: ListSecurityProfilesRequest, logger: Logger = .current) async throws -> ListSecurityProfilesResponse {
         try await self.client.execute(
             operation: "ListSecurityProfiles", 
             path: "/security-profiles-summary/{InstanceId}", 
@@ -9246,7 +9246,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityProfilesResponse {
         let input = ListSecurityProfilesRequest(
             instanceId: instanceId, 
@@ -9259,7 +9259,7 @@ public struct Connect: AWSService {
     /// Lists the tags for the specified resource. For sample policies that use tags, see Connect Customer Identity-Based Policy Examples in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -9277,7 +9277,7 @@ public struct Connect: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -9288,7 +9288,7 @@ public struct Connect: AWSService {
     /// Lists task templates for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listTaskTemplates(_ input: ListTaskTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTaskTemplatesResponse {
+    public func listTaskTemplates(_ input: ListTaskTemplatesRequest, logger: Logger = .current) async throws -> ListTaskTemplatesResponse {
         try await self.client.execute(
             operation: "ListTaskTemplates", 
             path: "/instance/{InstanceId}/task/template", 
@@ -9314,7 +9314,7 @@ public struct Connect: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         status: TaskTemplateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTaskTemplatesResponse {
         let input = ListTaskTemplatesRequest(
             instanceId: instanceId, 
@@ -9329,7 +9329,7 @@ public struct Connect: AWSService {
     /// Lists detailed steps of test case execution that includes all observations along with actions taken and data associated in the specified Amazon Connect instance.
     @Sendable
     @inlinable
-    public func listTestCaseExecutionRecords(_ input: ListTestCaseExecutionRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestCaseExecutionRecordsResponse {
+    public func listTestCaseExecutionRecords(_ input: ListTestCaseExecutionRecordsRequest, logger: Logger = .current) async throws -> ListTestCaseExecutionRecordsResponse {
         try await self.client.execute(
             operation: "ListTestCaseExecutionRecords", 
             path: "/test-cases/{InstanceId}/{TestCaseId}/{TestCaseExecutionId}/records", 
@@ -9357,7 +9357,7 @@ public struct Connect: AWSService {
         status: TestCaseExecutionStatus? = nil,
         testCaseExecutionId: String,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestCaseExecutionRecordsResponse {
         let input = ListTestCaseExecutionRecordsRequest(
             instanceId: instanceId, 
@@ -9373,7 +9373,7 @@ public struct Connect: AWSService {
     /// Lists all test case executions and allows filtering by test case id, test case name, start time, end time or status of the execution for the specified Amazon Connect instance.
     @Sendable
     @inlinable
-    public func listTestCaseExecutions(_ input: ListTestCaseExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestCaseExecutionsResponse {
+    public func listTestCaseExecutions(_ input: ListTestCaseExecutionsRequest, logger: Logger = .current) async throws -> ListTestCaseExecutionsResponse {
         try await self.client.execute(
             operation: "ListTestCaseExecutions", 
             path: "/test-case-executions/{InstanceId}", 
@@ -9405,7 +9405,7 @@ public struct Connect: AWSService {
         status: TestCaseExecutionStatus? = nil,
         testCaseId: String? = nil,
         testCaseName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestCaseExecutionsResponse {
         let input = ListTestCaseExecutionsRequest(
             endTime: endTime, 
@@ -9423,7 +9423,7 @@ public struct Connect: AWSService {
     /// Lists the test cases present in the specific Amazon Connect instance.
     @Sendable
     @inlinable
-    public func listTestCases(_ input: ListTestCasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestCasesResponse {
+    public func listTestCases(_ input: ListTestCasesRequest, logger: Logger = .current) async throws -> ListTestCasesResponse {
         try await self.client.execute(
             operation: "ListTestCases", 
             path: "/test-cases-summary/{InstanceId}", 
@@ -9445,7 +9445,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestCasesResponse {
         let input = ListTestCasesRequest(
             instanceId: instanceId, 
@@ -9458,7 +9458,7 @@ public struct Connect: AWSService {
     /// Lists traffic distribution group users.
     @Sendable
     @inlinable
-    public func listTrafficDistributionGroupUsers(_ input: ListTrafficDistributionGroupUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrafficDistributionGroupUsersResponse {
+    public func listTrafficDistributionGroupUsers(_ input: ListTrafficDistributionGroupUsersRequest, logger: Logger = .current) async throws -> ListTrafficDistributionGroupUsersResponse {
         try await self.client.execute(
             operation: "ListTrafficDistributionGroupUsers", 
             path: "/traffic-distribution-group/{TrafficDistributionGroupId}/user", 
@@ -9480,7 +9480,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         trafficDistributionGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrafficDistributionGroupUsersResponse {
         let input = ListTrafficDistributionGroupUsersRequest(
             maxResults: maxResults, 
@@ -9493,7 +9493,7 @@ public struct Connect: AWSService {
     /// Lists traffic distribution groups.
     @Sendable
     @inlinable
-    public func listTrafficDistributionGroups(_ input: ListTrafficDistributionGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrafficDistributionGroupsResponse {
+    public func listTrafficDistributionGroups(_ input: ListTrafficDistributionGroupsRequest, logger: Logger = .current) async throws -> ListTrafficDistributionGroupsResponse {
         try await self.client.execute(
             operation: "ListTrafficDistributionGroups", 
             path: "/traffic-distribution-groups", 
@@ -9515,7 +9515,7 @@ public struct Connect: AWSService {
         instanceId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrafficDistributionGroupsResponse {
         let input = ListTrafficDistributionGroupsRequest(
             instanceId: instanceId, 
@@ -9528,7 +9528,7 @@ public struct Connect: AWSService {
     /// Lists the use cases for the integration association.
     @Sendable
     @inlinable
-    public func listUseCases(_ input: ListUseCasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUseCasesResponse {
+    public func listUseCases(_ input: ListUseCasesRequest, logger: Logger = .current) async throws -> ListUseCasesResponse {
         try await self.client.execute(
             operation: "ListUseCases", 
             path: "/instance/{InstanceId}/integration-associations/{IntegrationAssociationId}/use-cases", 
@@ -9552,7 +9552,7 @@ public struct Connect: AWSService {
         integrationAssociationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUseCasesResponse {
         let input = ListUseCasesRequest(
             instanceId: instanceId, 
@@ -9566,7 +9566,7 @@ public struct Connect: AWSService {
     /// Provides summary information about the hierarchy groups for the specified Connect Customer instance. For more information about agent hierarchies, see Set Up Agent Hierarchies in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func listUserHierarchyGroups(_ input: ListUserHierarchyGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserHierarchyGroupsResponse {
+    public func listUserHierarchyGroups(_ input: ListUserHierarchyGroupsRequest, logger: Logger = .current) async throws -> ListUserHierarchyGroupsResponse {
         try await self.client.execute(
             operation: "ListUserHierarchyGroups", 
             path: "/user-hierarchy-groups-summary/{InstanceId}", 
@@ -9588,7 +9588,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserHierarchyGroupsResponse {
         let input = ListUserHierarchyGroupsRequest(
             instanceId: instanceId, 
@@ -9601,7 +9601,7 @@ public struct Connect: AWSService {
     /// Retrieves a paginated list of notifications for a specific user, including the notification status for that user.
     @Sendable
     @inlinable
-    public func listUserNotifications(_ input: ListUserNotificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserNotificationsResponse {
+    public func listUserNotifications(_ input: ListUserNotificationsRequest, logger: Logger = .current) async throws -> ListUserNotificationsResponse {
         try await self.client.execute(
             operation: "ListUserNotifications", 
             path: "/users/{InstanceId}/{UserId}/notifications", 
@@ -9625,7 +9625,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserNotificationsResponse {
         let input = ListUserNotificationsRequest(
             instanceId: instanceId, 
@@ -9639,7 +9639,7 @@ public struct Connect: AWSService {
     /// Lists proficiencies associated with a user.
     @Sendable
     @inlinable
-    public func listUserProficiencies(_ input: ListUserProficienciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserProficienciesResponse {
+    public func listUserProficiencies(_ input: ListUserProficienciesRequest, logger: Logger = .current) async throws -> ListUserProficienciesResponse {
         try await self.client.execute(
             operation: "ListUserProficiencies", 
             path: "/users/{InstanceId}/{UserId}/proficiencies", 
@@ -9663,7 +9663,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserProficienciesResponse {
         let input = ListUserProficienciesRequest(
             instanceId: instanceId, 
@@ -9677,7 +9677,7 @@ public struct Connect: AWSService {
     /// Provides summary information about the users for the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/users-summary/{InstanceId}", 
@@ -9699,7 +9699,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             instanceId: instanceId, 
@@ -9712,7 +9712,7 @@ public struct Connect: AWSService {
     /// Returns all the available versions for the specified Connect Customer instance and view identifier. Results will be sorted from highest to lowest.
     @Sendable
     @inlinable
-    public func listViewVersions(_ input: ListViewVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListViewVersionsResponse {
+    public func listViewVersions(_ input: ListViewVersionsRequest, logger: Logger = .current) async throws -> ListViewVersionsResponse {
         try await self.client.execute(
             operation: "ListViewVersions", 
             path: "/views/{InstanceId}/{ViewId}/versions", 
@@ -9736,7 +9736,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         viewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListViewVersionsResponse {
         let input = ListViewVersionsRequest(
             instanceId: instanceId, 
@@ -9750,7 +9750,7 @@ public struct Connect: AWSService {
     /// Returns views in the given instance. Results are sorted primarily by type, and secondarily by name.
     @Sendable
     @inlinable
-    public func listViews(_ input: ListViewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListViewsResponse {
+    public func listViews(_ input: ListViewsRequest, logger: Logger = .current) async throws -> ListViewsResponse {
         try await self.client.execute(
             operation: "ListViews", 
             path: "/views/{InstanceId}", 
@@ -9774,7 +9774,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: ViewType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListViewsResponse {
         let input = ListViewsRequest(
             instanceId: instanceId, 
@@ -9788,7 +9788,7 @@ public struct Connect: AWSService {
     /// Lists media assets (such as logos) associated with a workspace.
     @Sendable
     @inlinable
-    public func listWorkspaceMedia(_ input: ListWorkspaceMediaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspaceMediaResponse {
+    public func listWorkspaceMedia(_ input: ListWorkspaceMediaRequest, logger: Logger = .current) async throws -> ListWorkspaceMediaResponse {
         try await self.client.execute(
             operation: "ListWorkspaceMedia", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/media", 
@@ -9808,7 +9808,7 @@ public struct Connect: AWSService {
     public func listWorkspaceMedia(
         instanceId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspaceMediaResponse {
         let input = ListWorkspaceMediaRequest(
             instanceId: instanceId, 
@@ -9820,7 +9820,7 @@ public struct Connect: AWSService {
     /// Lists the page configurations in a workspace, including the views assigned to each page.
     @Sendable
     @inlinable
-    public func listWorkspacePages(_ input: ListWorkspacePagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspacePagesResponse {
+    public func listWorkspacePages(_ input: ListWorkspacePagesRequest, logger: Logger = .current) async throws -> ListWorkspacePagesResponse {
         try await self.client.execute(
             operation: "ListWorkspacePages", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/pages", 
@@ -9844,7 +9844,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspacePagesResponse {
         let input = ListWorkspacePagesRequest(
             instanceId: instanceId, 
@@ -9858,7 +9858,7 @@ public struct Connect: AWSService {
     /// Lists the workspaces in an Amazon Connect instance.
     @Sendable
     @inlinable
-    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspacesResponse {
+    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = .current) async throws -> ListWorkspacesResponse {
         try await self.client.execute(
             operation: "ListWorkspaces", 
             path: "/workspaces/{InstanceId}", 
@@ -9880,7 +9880,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspacesResponse {
         let input = ListWorkspacesRequest(
             instanceId: instanceId, 
@@ -9893,7 +9893,7 @@ public struct Connect: AWSService {
     /// Initiates silent monitoring of a contact. The Contact Control Panel (CCP) of the user specified by userId will be set to silent monitoring mode on the contact.
     @Sendable
     @inlinable
-    public func monitorContact(_ input: MonitorContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MonitorContactResponse {
+    public func monitorContact(_ input: MonitorContactRequest, logger: Logger = .current) async throws -> MonitorContactResponse {
         try await self.client.execute(
             operation: "MonitorContact", 
             path: "/contact/monitor", 
@@ -9919,7 +9919,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MonitorContactResponse {
         let input = MonitorContactRequest(
             allowedMonitorCapabilities: allowedMonitorCapabilities, 
@@ -9934,7 +9934,7 @@ public struct Connect: AWSService {
     /// Allows pausing an ongoing task contact.
     @Sendable
     @inlinable
-    public func pauseContact(_ input: PauseContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PauseContactResponse {
+    public func pauseContact(_ input: PauseContactRequest, logger: Logger = .current) async throws -> PauseContactResponse {
         try await self.client.execute(
             operation: "PauseContact", 
             path: "/contact/pause", 
@@ -9956,7 +9956,7 @@ public struct Connect: AWSService {
         contactFlowId: String? = nil,
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PauseContactResponse {
         let input = PauseContactRequest(
             contactFlowId: contactFlowId, 
@@ -9969,7 +9969,7 @@ public struct Connect: AWSService {
     /// Changes the current status of a user or agent in Connect Customer. If the agent is currently handling a contact, this sets the agent's next status. For more information, see Agent status and Set your next status in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func putUserStatus(_ input: PutUserStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutUserStatusResponse {
+    public func putUserStatus(_ input: PutUserStatusRequest, logger: Logger = .current) async throws -> PutUserStatusResponse {
         try await self.client.execute(
             operation: "PutUserStatus", 
             path: "/users/{InstanceId}/{UserId}/status", 
@@ -9991,7 +9991,7 @@ public struct Connect: AWSService {
         agentStatusId: String,
         instanceId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutUserStatusResponse {
         let input = PutUserStatusRequest(
             agentStatusId: agentStatusId, 
@@ -10004,7 +10004,7 @@ public struct Connect: AWSService {
     /// Releases a phone number previously claimed to an Connect Customer instance or traffic distribution group. You can call this API only in the Amazon Web Services Region where the number was claimed.  To release phone numbers from a traffic distribution group, use the ReleasePhoneNumber API, not the Connect Customer admin website. After releasing a phone number, the phone number enters into a cooldown period for up to 180 days. It cannot be searched for or claimed again until the period has ended. If you accidentally release a phone number, contact Amazon Web Services Support.  If you plan to claim and release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired. By default you can claim and release up to 200% of your maximum number of active phone numbers. If you claim and release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming any more numbers until 180 days past the oldest number released has expired.  For example, if you already have 99 claimed numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services support ticket.
     @Sendable
     @inlinable
-    public func releasePhoneNumber(_ input: ReleasePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func releasePhoneNumber(_ input: ReleasePhoneNumberRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ReleasePhoneNumber", 
             path: "/phone-number/{PhoneNumberId}", 
@@ -10024,7 +10024,7 @@ public struct Connect: AWSService {
     public func releasePhoneNumber(
         clientToken: String? = ReleasePhoneNumberRequest.idempotencyToken(),
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ReleasePhoneNumberRequest(
             clientToken: clientToken, 
@@ -10036,7 +10036,7 @@ public struct Connect: AWSService {
     /// Replicates an Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect Customer resources across Amazon Web Services Regions.  For more information about replicating an Connect Customer instance, see Create a replica of your existing Connect Customer instance in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func replicateInstance(_ input: ReplicateInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicateInstanceResponse {
+    public func replicateInstance(_ input: ReplicateInstanceRequest, logger: Logger = .current) async throws -> ReplicateInstanceResponse {
         try await self.client.execute(
             operation: "ReplicateInstance", 
             path: "/instance/{InstanceId}/replicate", 
@@ -10060,7 +10060,7 @@ public struct Connect: AWSService {
         instanceId: String,
         replicaAlias: String? = nil,
         replicaRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicateInstanceResponse {
         let input = ReplicateInstanceRequest(
             clientToken: clientToken, 
@@ -10074,7 +10074,7 @@ public struct Connect: AWSService {
     /// Allows resuming a task contact in a paused state.
     @Sendable
     @inlinable
-    public func resumeContact(_ input: ResumeContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResumeContactResponse {
+    public func resumeContact(_ input: ResumeContactRequest, logger: Logger = .current) async throws -> ResumeContactResponse {
         try await self.client.execute(
             operation: "ResumeContact", 
             path: "/contact/resume", 
@@ -10096,7 +10096,7 @@ public struct Connect: AWSService {
         contactFlowId: String? = nil,
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResumeContactResponse {
         let input = ResumeContactRequest(
             contactFlowId: contactFlowId, 
@@ -10109,7 +10109,7 @@ public struct Connect: AWSService {
     /// When a contact is being recorded, and the recording has been suspended using SuspendContactRecording, this API resumes recording whatever recording is selected in the flow configuration: call, screen, or both. If only call recording or only screen recording is enabled, then it would resume. Voice and screen recordings are supported.
     @Sendable
     @inlinable
-    public func resumeContactRecording(_ input: ResumeContactRecordingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResumeContactRecordingResponse {
+    public func resumeContactRecording(_ input: ResumeContactRecordingRequest, logger: Logger = .current) async throws -> ResumeContactRecordingResponse {
         try await self.client.execute(
             operation: "ResumeContactRecording", 
             path: "/contact/resume-recording", 
@@ -10133,7 +10133,7 @@ public struct Connect: AWSService {
         contactRecordingType: ContactRecordingType? = nil,
         initialContactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResumeContactRecordingResponse {
         let input = ResumeContactRecordingRequest(
             contactId: contactId, 
@@ -10147,7 +10147,7 @@ public struct Connect: AWSService {
     /// Searches AgentStatuses in an Connect Customer instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchAgentStatuses(_ input: SearchAgentStatusesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAgentStatusesResponse {
+    public func searchAgentStatuses(_ input: SearchAgentStatusesRequest, logger: Logger = .current) async throws -> SearchAgentStatusesResponse {
         try await self.client.execute(
             operation: "SearchAgentStatuses", 
             path: "/search-agent-statuses", 
@@ -10173,7 +10173,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: AgentStatusSearchCriteria? = nil,
         searchFilter: AgentStatusSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAgentStatusesResponse {
         let input = SearchAgentStatusesRequest(
             instanceId: instanceId, 
@@ -10188,7 +10188,7 @@ public struct Connect: AWSService {
     /// Searches for available phone numbers that you can claim to your Connect Customer instance or traffic distribution group. If the provided TargetArn is a traffic distribution group, you can call this API in both Amazon Web Services Regions associated with the traffic distribution group.
     @Sendable
     @inlinable
-    public func searchAvailablePhoneNumbers(_ input: SearchAvailablePhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAvailablePhoneNumbersResponse {
+    public func searchAvailablePhoneNumbers(_ input: SearchAvailablePhoneNumbersRequest, logger: Logger = .current) async throws -> SearchAvailablePhoneNumbersResponse {
         try await self.client.execute(
             operation: "SearchAvailablePhoneNumbers", 
             path: "/phone-number/search-available", 
@@ -10218,7 +10218,7 @@ public struct Connect: AWSService {
         phoneNumberPrefix: String? = nil,
         phoneNumberType: PhoneNumberType,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAvailablePhoneNumbersResponse {
         let input = SearchAvailablePhoneNumbersRequest(
             instanceId: instanceId, 
@@ -10235,7 +10235,7 @@ public struct Connect: AWSService {
     /// Searches contact evaluations in an Connect Customer instance, with optional filtering.   Use cases  Following are common uses cases for this API:   Find contact evaluations by using specific search criteria.   Find contact evaluations that are tagged with a specific set of tags.    Important things to know    A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func searchContactEvaluations(_ input: SearchContactEvaluationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchContactEvaluationsResponse {
+    public func searchContactEvaluations(_ input: SearchContactEvaluationsRequest, logger: Logger = .current) async throws -> SearchContactEvaluationsResponse {
         try await self.client.execute(
             operation: "SearchContactEvaluations", 
             path: "/search-contact-evaluations", 
@@ -10261,7 +10261,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: EvaluationSearchCriteria? = nil,
         searchFilter: EvaluationSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchContactEvaluationsResponse {
         let input = SearchContactEvaluationsRequest(
             instanceId: instanceId, 
@@ -10276,7 +10276,7 @@ public struct Connect: AWSService {
     /// Searches the flow modules in an Connect Customer instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchContactFlowModules(_ input: SearchContactFlowModulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchContactFlowModulesResponse {
+    public func searchContactFlowModules(_ input: SearchContactFlowModulesRequest, logger: Logger = .current) async throws -> SearchContactFlowModulesResponse {
         try await self.client.execute(
             operation: "SearchContactFlowModules", 
             path: "/search-contact-flow-modules", 
@@ -10302,7 +10302,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: ContactFlowModuleSearchCriteria? = nil,
         searchFilter: ContactFlowModuleSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchContactFlowModulesResponse {
         let input = SearchContactFlowModulesRequest(
             instanceId: instanceId, 
@@ -10317,7 +10317,7 @@ public struct Connect: AWSService {
     /// Searches the flows in an Connect Customer instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchContactFlows(_ input: SearchContactFlowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchContactFlowsResponse {
+    public func searchContactFlows(_ input: SearchContactFlowsRequest, logger: Logger = .current) async throws -> SearchContactFlowsResponse {
         try await self.client.execute(
             operation: "SearchContactFlows", 
             path: "/search-contact-flows", 
@@ -10343,7 +10343,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: ContactFlowSearchCriteria? = nil,
         searchFilter: ContactFlowSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchContactFlowsResponse {
         let input = SearchContactFlowsRequest(
             instanceId: instanceId, 
@@ -10358,7 +10358,7 @@ public struct Connect: AWSService {
     /// Searches contacts in an Connect Customer instance.
     @Sendable
     @inlinable
-    public func searchContacts(_ input: SearchContactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchContactsResponse {
+    public func searchContacts(_ input: SearchContactsRequest, logger: Logger = .current) async throws -> SearchContactsResponse {
         try await self.client.execute(
             operation: "SearchContacts", 
             path: "/search-contacts", 
@@ -10386,7 +10386,7 @@ public struct Connect: AWSService {
         searchCriteria: SearchCriteria? = nil,
         sort: Sort? = nil,
         timeRange: SearchContactsTimeRange,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchContactsResponse {
         let input = SearchContactsRequest(
             instanceId: instanceId, 
@@ -10402,7 +10402,7 @@ public struct Connect: AWSService {
     /// Searches for data tables based on the table's ID, name, and description. In the future, this operation can support searching on attribute names and possibly primary values. Follows other search operations closely and supports both search criteria and filters.
     @Sendable
     @inlinable
-    public func searchDataTables(_ input: SearchDataTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchDataTablesResponse {
+    public func searchDataTables(_ input: SearchDataTablesRequest, logger: Logger = .current) async throws -> SearchDataTablesResponse {
         try await self.client.execute(
             operation: "SearchDataTables", 
             path: "/search-data-tables", 
@@ -10428,7 +10428,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: DataTableSearchCriteria? = nil,
         searchFilter: DataTableSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchDataTablesResponse {
         let input = SearchDataTablesRequest(
             instanceId: instanceId, 
@@ -10443,7 +10443,7 @@ public struct Connect: AWSService {
     /// Searches email address in an instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchEmailAddresses(_ input: SearchEmailAddressesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchEmailAddressesResponse {
+    public func searchEmailAddresses(_ input: SearchEmailAddressesRequest, logger: Logger = .current) async throws -> SearchEmailAddressesResponse {
         try await self.client.execute(
             operation: "SearchEmailAddresses", 
             path: "/search-email-addresses", 
@@ -10469,7 +10469,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: EmailAddressSearchCriteria? = nil,
         searchFilter: EmailAddressSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchEmailAddressesResponse {
         let input = SearchEmailAddressesRequest(
             instanceId: instanceId, 
@@ -10484,7 +10484,7 @@ public struct Connect: AWSService {
     /// Searches evaluation forms in an Connect Customer instance, with optional filtering.  Use cases  Following are common uses cases for this API:   List all evaluation forms in an instance.   Find all evaluation forms that meet specific criteria, such as Title, Description, Status, and more.   Find all evaluation forms that are tagged with a specific set of tags.    Important things to know    A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func searchEvaluationForms(_ input: SearchEvaluationFormsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchEvaluationFormsResponse {
+    public func searchEvaluationForms(_ input: SearchEvaluationFormsRequest, logger: Logger = .current) async throws -> SearchEvaluationFormsResponse {
         try await self.client.execute(
             operation: "SearchEvaluationForms", 
             path: "/search-evaluation-forms", 
@@ -10510,7 +10510,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: EvaluationFormSearchCriteria? = nil,
         searchFilter: EvaluationFormSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchEvaluationFormsResponse {
         let input = SearchEvaluationFormsRequest(
             instanceId: instanceId, 
@@ -10525,7 +10525,7 @@ public struct Connect: AWSService {
     /// Searches the hours of operation overrides.
     @Sendable
     @inlinable
-    public func searchHoursOfOperationOverrides(_ input: SearchHoursOfOperationOverridesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchHoursOfOperationOverridesResponse {
+    public func searchHoursOfOperationOverrides(_ input: SearchHoursOfOperationOverridesRequest, logger: Logger = .current) async throws -> SearchHoursOfOperationOverridesResponse {
         try await self.client.execute(
             operation: "SearchHoursOfOperationOverrides", 
             path: "/search-hours-of-operation-overrides", 
@@ -10551,7 +10551,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: HoursOfOperationOverrideSearchCriteria? = nil,
         searchFilter: HoursOfOperationSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchHoursOfOperationOverridesResponse {
         let input = SearchHoursOfOperationOverridesRequest(
             instanceId: instanceId, 
@@ -10566,7 +10566,7 @@ public struct Connect: AWSService {
     /// Searches the hours of operation in an Connect Customer instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchHoursOfOperations(_ input: SearchHoursOfOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchHoursOfOperationsResponse {
+    public func searchHoursOfOperations(_ input: SearchHoursOfOperationsRequest, logger: Logger = .current) async throws -> SearchHoursOfOperationsResponse {
         try await self.client.execute(
             operation: "SearchHoursOfOperations", 
             path: "/search-hours-of-operations", 
@@ -10592,7 +10592,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: HoursOfOperationSearchCriteria? = nil,
         searchFilter: HoursOfOperationSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchHoursOfOperationsResponse {
         let input = SearchHoursOfOperationsRequest(
             instanceId: instanceId, 
@@ -10607,7 +10607,7 @@ public struct Connect: AWSService {
     /// Searches for metrics in the specified Connect Customer instance using search criteria and optional tag-based filters. Use pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func searchMetrics(_ input: SearchMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchMetricsResponse {
+    public func searchMetrics(_ input: SearchMetricsRequest, logger: Logger = .current) async throws -> SearchMetricsResponse {
         try await self.client.execute(
             operation: "SearchMetrics", 
             path: "/search-metrics", 
@@ -10633,7 +10633,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: MetricSearchCriteria? = nil,
         searchFilter: MetricSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchMetricsResponse {
         let input = SearchMetricsRequest(
             instanceId: instanceId, 
@@ -10648,7 +10648,7 @@ public struct Connect: AWSService {
     /// Searches for notifications based on specified criteria and filters. Returns a paginated list of notifications matching the search parameters, ordered by descending creation time. Supports filtering by content and tags.
     @Sendable
     @inlinable
-    public func searchNotifications(_ input: SearchNotificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchNotificationsResponse {
+    public func searchNotifications(_ input: SearchNotificationsRequest, logger: Logger = .current) async throws -> SearchNotificationsResponse {
         try await self.client.execute(
             operation: "SearchNotifications", 
             path: "/search-notifications", 
@@ -10674,7 +10674,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: NotificationSearchCriteria? = nil,
         searchFilter: NotificationSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchNotificationsResponse {
         let input = SearchNotificationsRequest(
             instanceId: instanceId, 
@@ -10689,7 +10689,7 @@ public struct Connect: AWSService {
     /// Searches predefined attributes that meet certain criteria. A predefined attribute is made up of a name and a value. You can use predefined attributes for:   Routing proficiency (for example, agent certification) that has predefined values (for example, a list of possible certifications). For more information, see Create predefined attributes for routing contacts to agents.   Contact information that varies between transfers or conferences, such as the name of the business unit handling the contact. For more information, see Use contact segment attributes.   For the predefined attributes per instance quota, see Connect Customer quotas.  Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func searchPredefinedAttributes(_ input: SearchPredefinedAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchPredefinedAttributesResponse {
+    public func searchPredefinedAttributes(_ input: SearchPredefinedAttributesRequest, logger: Logger = .current) async throws -> SearchPredefinedAttributesResponse {
         try await self.client.execute(
             operation: "SearchPredefinedAttributes", 
             path: "/search-predefined-attributes", 
@@ -10713,7 +10713,7 @@ public struct Connect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchCriteria: PredefinedAttributeSearchCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchPredefinedAttributesResponse {
         let input = SearchPredefinedAttributesRequest(
             instanceId: instanceId, 
@@ -10727,7 +10727,7 @@ public struct Connect: AWSService {
     /// Searches prompts in an Connect Customer instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchPrompts(_ input: SearchPromptsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchPromptsResponse {
+    public func searchPrompts(_ input: SearchPromptsRequest, logger: Logger = .current) async throws -> SearchPromptsResponse {
         try await self.client.execute(
             operation: "SearchPrompts", 
             path: "/search-prompts", 
@@ -10753,7 +10753,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: PromptSearchCriteria? = nil,
         searchFilter: PromptSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchPromptsResponse {
         let input = SearchPromptsRequest(
             instanceId: instanceId, 
@@ -10768,7 +10768,7 @@ public struct Connect: AWSService {
     /// Searches queues in an Connect Customer instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchQueues(_ input: SearchQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchQueuesResponse {
+    public func searchQueues(_ input: SearchQueuesRequest, logger: Logger = .current) async throws -> SearchQueuesResponse {
         try await self.client.execute(
             operation: "SearchQueues", 
             path: "/search-queues", 
@@ -10794,7 +10794,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: QueueSearchCriteria? = nil,
         searchFilter: QueueSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchQueuesResponse {
         let input = SearchQueuesRequest(
             instanceId: instanceId, 
@@ -10809,7 +10809,7 @@ public struct Connect: AWSService {
     /// Searches quick connects in an Connect Customer instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchQuickConnects(_ input: SearchQuickConnectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchQuickConnectsResponse {
+    public func searchQuickConnects(_ input: SearchQuickConnectsRequest, logger: Logger = .current) async throws -> SearchQuickConnectsResponse {
         try await self.client.execute(
             operation: "SearchQuickConnects", 
             path: "/search-quick-connects", 
@@ -10835,7 +10835,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: QuickConnectSearchCriteria? = nil,
         searchFilter: QuickConnectSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchQuickConnectsResponse {
         let input = SearchQuickConnectsRequest(
             instanceId: instanceId, 
@@ -10850,7 +10850,7 @@ public struct Connect: AWSService {
     /// Searches tags used in an Connect Customer instance using optional search criteria.
     @Sendable
     @inlinable
-    public func searchResourceTags(_ input: SearchResourceTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchResourceTagsResponse {
+    public func searchResourceTags(_ input: SearchResourceTagsRequest, logger: Logger = .current) async throws -> SearchResourceTagsResponse {
         try await self.client.execute(
             operation: "SearchResourceTags", 
             path: "/search-resource-tags", 
@@ -10876,7 +10876,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         resourceTypes: [String]? = nil,
         searchCriteria: ResourceTagsSearchCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchResourceTagsResponse {
         let input = SearchResourceTagsRequest(
             instanceId: instanceId, 
@@ -10891,7 +10891,7 @@ public struct Connect: AWSService {
     /// Searches routing profiles in an Connect Customer instance, with optional filtering.   SearchRoutingProfiles does not populate LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response, but DescribeRoutingProfile does.
     @Sendable
     @inlinable
-    public func searchRoutingProfiles(_ input: SearchRoutingProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchRoutingProfilesResponse {
+    public func searchRoutingProfiles(_ input: SearchRoutingProfilesRequest, logger: Logger = .current) async throws -> SearchRoutingProfilesResponse {
         try await self.client.execute(
             operation: "SearchRoutingProfiles", 
             path: "/search-routing-profiles", 
@@ -10917,7 +10917,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: RoutingProfileSearchCriteria? = nil,
         searchFilter: RoutingProfileSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchRoutingProfilesResponse {
         let input = SearchRoutingProfilesRequest(
             instanceId: instanceId, 
@@ -10932,7 +10932,7 @@ public struct Connect: AWSService {
     /// Searches rules in an Connect Customer instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchRules(_ input: SearchRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchRulesResponse {
+    public func searchRules(_ input: SearchRulesRequest, logger: Logger = .current) async throws -> SearchRulesResponse {
         try await self.client.execute(
             operation: "SearchRules", 
             path: "/search-rules", 
@@ -10958,7 +10958,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: RulesSearchCriteria? = nil,
         searchFilter: RulesSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchRulesResponse {
         let input = SearchRulesRequest(
             instanceId: instanceId, 
@@ -10973,7 +10973,7 @@ public struct Connect: AWSService {
     /// Searches security profiles in an Connect Customer instance, with optional filtering. For information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
     @Sendable
     @inlinable
-    public func searchSecurityProfiles(_ input: SearchSecurityProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSecurityProfilesResponse {
+    public func searchSecurityProfiles(_ input: SearchSecurityProfilesRequest, logger: Logger = .current) async throws -> SearchSecurityProfilesResponse {
         try await self.client.execute(
             operation: "SearchSecurityProfiles", 
             path: "/search-security-profiles", 
@@ -10999,7 +10999,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: SecurityProfileSearchCriteria? = nil,
         searchFilter: SecurityProfilesSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSecurityProfilesResponse {
         let input = SearchSecurityProfilesRequest(
             instanceId: instanceId, 
@@ -11014,7 +11014,7 @@ public struct Connect: AWSService {
     /// Searches for test cases in the specified Amazon Connect instance, with optional filtering.
     @Sendable
     @inlinable
-    public func searchTestCases(_ input: SearchTestCasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTestCasesResponse {
+    public func searchTestCases(_ input: SearchTestCasesRequest, logger: Logger = .current) async throws -> SearchTestCasesResponse {
         try await self.client.execute(
             operation: "SearchTestCases", 
             path: "/search-test-cases", 
@@ -11040,7 +11040,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: TestCaseSearchCriteria? = nil,
         searchFilter: TestCaseSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTestCasesResponse {
         let input = SearchTestCasesRequest(
             instanceId: instanceId, 
@@ -11055,7 +11055,7 @@ public struct Connect: AWSService {
     /// Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.  The UserHierarchyGroup with "LevelId": "0" is the foundation for building levels on top of an instance. It is not user-definable, nor is it visible in the UI.
     @Sendable
     @inlinable
-    public func searchUserHierarchyGroups(_ input: SearchUserHierarchyGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchUserHierarchyGroupsResponse {
+    public func searchUserHierarchyGroups(_ input: SearchUserHierarchyGroupsRequest, logger: Logger = .current) async throws -> SearchUserHierarchyGroupsResponse {
         try await self.client.execute(
             operation: "SearchUserHierarchyGroups", 
             path: "/search-user-hierarchy-groups", 
@@ -11081,7 +11081,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: UserHierarchyGroupSearchCriteria? = nil,
         searchFilter: UserHierarchyGroupSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchUserHierarchyGroupsResponse {
         let input = SearchUserHierarchyGroupsRequest(
             instanceId: instanceId, 
@@ -11096,7 +11096,7 @@ public struct Connect: AWSService {
     /// Searches users in an Connect Customer instance, with optional filtering.    AfterContactWorkTimeLimit is returned in milliseconds.
     @Sendable
     @inlinable
-    public func searchUsers(_ input: SearchUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchUsersResponse {
+    public func searchUsers(_ input: SearchUsersRequest, logger: Logger = .current) async throws -> SearchUsersResponse {
         try await self.client.execute(
             operation: "SearchUsers", 
             path: "/search-users", 
@@ -11122,7 +11122,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: UserSearchCriteria? = nil,
         searchFilter: UserSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchUsersResponse {
         let input = SearchUsersRequest(
             instanceId: instanceId, 
@@ -11137,7 +11137,7 @@ public struct Connect: AWSService {
     /// Searches views based on name, description, or tags.
     @Sendable
     @inlinable
-    public func searchViews(_ input: SearchViewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchViewsResponse {
+    public func searchViews(_ input: SearchViewsRequest, logger: Logger = .current) async throws -> SearchViewsResponse {
         try await self.client.execute(
             operation: "SearchViews", 
             path: "/search-views", 
@@ -11163,7 +11163,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: ViewSearchCriteria? = nil,
         searchFilter: ViewSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchViewsResponse {
         let input = SearchViewsRequest(
             instanceId: instanceId, 
@@ -11178,7 +11178,7 @@ public struct Connect: AWSService {
     /// Searches for vocabularies within a specific Connect Customer instance using State, NameStartsWith, and LanguageCode.
     @Sendable
     @inlinable
-    public func searchVocabularies(_ input: SearchVocabulariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchVocabulariesResponse {
+    public func searchVocabularies(_ input: SearchVocabulariesRequest, logger: Logger = .current) async throws -> SearchVocabulariesResponse {
         try await self.client.execute(
             operation: "SearchVocabularies", 
             path: "/vocabulary-summary/{InstanceId}", 
@@ -11206,7 +11206,7 @@ public struct Connect: AWSService {
         nameStartsWith: String? = nil,
         nextToken: String? = nil,
         state: VocabularyState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchVocabulariesResponse {
         let input = SearchVocabulariesRequest(
             instanceId: instanceId, 
@@ -11222,7 +11222,7 @@ public struct Connect: AWSService {
     /// Searches for workspace associations with users or routing profiles based on various criteria.
     @Sendable
     @inlinable
-    public func searchWorkspaceAssociations(_ input: SearchWorkspaceAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchWorkspaceAssociationsResponse {
+    public func searchWorkspaceAssociations(_ input: SearchWorkspaceAssociationsRequest, logger: Logger = .current) async throws -> SearchWorkspaceAssociationsResponse {
         try await self.client.execute(
             operation: "SearchWorkspaceAssociations", 
             path: "/search-workspace-associations", 
@@ -11248,7 +11248,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: WorkspaceAssociationSearchCriteria? = nil,
         searchFilter: WorkspaceAssociationSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchWorkspaceAssociationsResponse {
         let input = SearchWorkspaceAssociationsRequest(
             instanceId: instanceId, 
@@ -11263,7 +11263,7 @@ public struct Connect: AWSService {
     /// Searches workspaces based on name, description, visibility, or tags.
     @Sendable
     @inlinable
-    public func searchWorkspaces(_ input: SearchWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchWorkspacesResponse {
+    public func searchWorkspaces(_ input: SearchWorkspacesRequest, logger: Logger = .current) async throws -> SearchWorkspacesResponse {
         try await self.client.execute(
             operation: "SearchWorkspaces", 
             path: "/search-workspaces", 
@@ -11289,7 +11289,7 @@ public struct Connect: AWSService {
         nextToken: String? = nil,
         searchCriteria: WorkspaceSearchCriteria? = nil,
         searchFilter: WorkspaceSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchWorkspacesResponse {
         let input = SearchWorkspacesRequest(
             instanceId: instanceId, 
@@ -11304,7 +11304,7 @@ public struct Connect: AWSService {
     /// Processes chat integration events from Amazon Web Services or external integrations to Connect Customer. A chat integration event includes:   SourceId, DestinationId, and Subtype: a set of identifiers, uniquely representing a chat   ChatEvent: details of the chat action to perform such as sending a message, event, or disconnecting from a chat   When a chat integration event is sent with chat identifiers that do not map to an active chat contact, a new chat contact is also created before handling chat action.  Access to this API is currently restricted to Amazon Web Services End User Messaging for supporting SMS integration.
     @Sendable
     @inlinable
-    public func sendChatIntegrationEvent(_ input: SendChatIntegrationEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendChatIntegrationEventResponse {
+    public func sendChatIntegrationEvent(_ input: SendChatIntegrationEventRequest, logger: Logger = .current) async throws -> SendChatIntegrationEventResponse {
         try await self.client.execute(
             operation: "SendChatIntegrationEvent", 
             path: "/chat-integration-event", 
@@ -11330,7 +11330,7 @@ public struct Connect: AWSService {
         newSessionDetails: NewSessionDetails? = nil,
         sourceId: String,
         subtype: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendChatIntegrationEventResponse {
         let input = SendChatIntegrationEventRequest(
             destinationId: destinationId, 
@@ -11345,7 +11345,7 @@ public struct Connect: AWSService {
     /// Send outbound email for outbound campaigns. For more information about outbound campaigns, see Set up Connect Customer outbound campaigns.  Only the Connect Customer outbound campaigns service principal is allowed to assume a role in your account and call this API.
     @Sendable
     @inlinable
-    public func sendOutboundEmail(_ input: SendOutboundEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendOutboundEmailResponse {
+    public func sendOutboundEmail(_ input: SendOutboundEmailRequest, logger: Logger = .current) async throws -> SendOutboundEmailResponse {
         try await self.client.execute(
             operation: "SendOutboundEmail", 
             path: "/instance/{InstanceId}/outbound-email", 
@@ -11377,7 +11377,7 @@ public struct Connect: AWSService {
         instanceId: String,
         sourceCampaign: SourceCampaign? = nil,
         trafficType: TrafficType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendOutboundEmailResponse {
         let input = SendOutboundEmailRequest(
             additionalRecipients: additionalRecipients, 
@@ -11395,7 +11395,7 @@ public struct Connect: AWSService {
     /// Sends an outbound web notification to a customer's web browser for outbound campaigns. For more information about outbound campaigns, see Set up Connect Customer outbound campaigns.  Only the Connect Customer outbound campaigns service principal is allowed to assume a role in your account and call this API.
     @Sendable
     @inlinable
-    public func sendOutboundWebNotification(_ input: SendOutboundWebNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendOutboundWebNotificationResponse {
+    public func sendOutboundWebNotification(_ input: SendOutboundWebNotificationRequest, logger: Logger = .current) async throws -> SendOutboundWebNotificationResponse {
         try await self.client.execute(
             operation: "SendOutboundWebNotification", 
             path: "/instance/{InstanceId}/outbound-web-notification", 
@@ -11427,7 +11427,7 @@ public struct Connect: AWSService {
         instanceId: String,
         sessionId: String,
         source: WebNotificationSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendOutboundWebNotificationResponse {
         let input = SendOutboundWebNotificationRequest(
             browserId: browserId, 
@@ -11445,7 +11445,7 @@ public struct Connect: AWSService {
     /// Starts a chat contact with an AI agent. Use the returned ParticipantToken with the CreateParticipantConnection operation. For more information about chat, see the following topics in the Connect Customer Administrator Guide:     Concepts: Web and mobile messaging capabilities in Connect Customer     Connect Customer Chat security best practices
     @Sendable
     @inlinable
-    public func startAssistantContact(_ input: StartAssistantContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAssistantContactResponse {
+    public func startAssistantContact(_ input: StartAssistantContactRequest, logger: Logger = .current) async throws -> StartAssistantContactResponse {
         try await self.client.execute(
             operation: "StartAssistantContact", 
             path: "/contact/assistant", 
@@ -11477,7 +11477,7 @@ public struct Connect: AWSService {
         participantDetails: ParticipantDetails,
         persistentChat: PersistentChat? = nil,
         relatedContactId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAssistantContactResponse {
         let input = StartAssistantContactRequest(
             aiAgent: aiAgent, 
@@ -11495,7 +11495,7 @@ public struct Connect: AWSService {
     /// Provides a pre-signed Amazon S3 URL in response for uploading your content.  You may only use this API to upload attachments to a Connect Customer Case, Connect Customer Email, or Connect Customer Task.
     @Sendable
     @inlinable
-    public func startAttachedFileUpload(_ input: StartAttachedFileUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAttachedFileUploadResponse {
+    public func startAttachedFileUpload(_ input: StartAttachedFileUploadRequest, logger: Logger = .current) async throws -> StartAttachedFileUploadResponse {
         try await self.client.execute(
             operation: "StartAttachedFileUpload", 
             path: "/attached-files/{InstanceId}", 
@@ -11529,7 +11529,7 @@ public struct Connect: AWSService {
         instanceId: String,
         tags: [String: String]? = nil,
         urlExpiryInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAttachedFileUploadResponse {
         let input = StartAttachedFileUploadRequest(
             associatedResourceArn: associatedResourceArn, 
@@ -11548,7 +11548,7 @@ public struct Connect: AWSService {
     /// Initiates a flow to start a new chat for the customer. Response of this API provides a token required to obtain credentials from the CreateParticipantConnection API in the Connect Customer Participant Service. When a new chat contact is successfully created, clients must subscribe to the participant’s connection for the created chat within 5 minutes. This is achieved by invoking CreateParticipantConnection with WEBSOCKET and CONNECTION_CREDENTIALS.  To receive connection information directly in the response, set ConnectionTypes on the request. To initiate real-time message streaming when the chat is created, set ChatStreamingConfiguration on the request. Both parameters are optional. A 429 error occurs in the following situations:   API rate limit is exceeded. API TPS throttling returns a TooManyRequests exception.   The quota for concurrent active chats is exceeded. Active chat throttling returns a LimitExceededException.   If you use the ChatDurationInMinutes parameter and receive a 400 error, your account may not support the ability to configure custom chat durations. For more information, contact Amazon Web Services Support.  For more information about chat, see the following topics in the Connect Customer Administrator Guide:     Concepts: Web and mobile messaging capabilities in Connect Customer     Connect Customer Chat security best practices
     @Sendable
     @inlinable
-    public func startChatContact(_ input: StartChatContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartChatContactResponse {
+    public func startChatContact(_ input: StartChatContactRequest, logger: Logger = .current) async throws -> StartChatContactResponse {
         try await self.client.execute(
             operation: "StartChatContact", 
             path: "/contact/chat", 
@@ -11596,7 +11596,7 @@ public struct Connect: AWSService {
         relatedContactId: String? = nil,
         segmentAttributes: [String: SegmentAttributeValue]? = nil,
         supportedMessagingContentTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartChatContactResponse {
         let input = StartChatContactRequest(
             attributes: attributes, 
@@ -11622,7 +11622,7 @@ public struct Connect: AWSService {
     /// Starts a Contact Lens post-call analytics job for the specified contact. This API runs Conversational Analytics post-contact analysis on a voice recording that is already attached to the contact, generating transcription, sentiment analysis, redaction, and summarization results based on the provided configuration.  A voice recording must already be attached to the contact before calling this API. Use CreateAttachedFile to attach a recording from an S3 source URI.   For example, you can call CreateContact, then CreateAttachedFile, then StartContactConversationalAnalyticsJob to create a contact, attach a recording, and run post-call analytics.
     @Sendable
     @inlinable
-    public func startContactConversationalAnalyticsJob(_ input: StartContactConversationalAnalyticsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartContactConversationalAnalyticsJobResponse {
+    public func startContactConversationalAnalyticsJob(_ input: StartContactConversationalAnalyticsJobRequest, logger: Logger = .current) async throws -> StartContactConversationalAnalyticsJobResponse {
         try await self.client.execute(
             operation: "StartContactConversationalAnalyticsJob", 
             path: "/contact/start-conversational-analytics-job/{InstanceId}/{ContactId}", 
@@ -11648,7 +11648,7 @@ public struct Connect: AWSService {
         clientToken: String? = nil,
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartContactConversationalAnalyticsJobResponse {
         let input = StartContactConversationalAnalyticsJobRequest(
             analyticsConfiguration: analyticsConfiguration, 
@@ -11663,7 +11663,7 @@ public struct Connect: AWSService {
     /// Starts an empty evaluation in the specified Connect Customer instance, using the given evaluation form for the particular contact. The evaluation form version used for the contact evaluation corresponds to the currently activated version. If no version is activated for the evaluation form, the contact evaluation cannot be started.
     @Sendable
     @inlinable
-    public func startContactEvaluation(_ input: StartContactEvaluationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartContactEvaluationResponse {
+    public func startContactEvaluation(_ input: StartContactEvaluationRequest, logger: Logger = .current) async throws -> StartContactEvaluationResponse {
         try await self.client.execute(
             operation: "StartContactEvaluation", 
             path: "/contact-evaluations/{InstanceId}", 
@@ -11691,7 +11691,7 @@ public struct Connect: AWSService {
         evaluationFormId: String,
         instanceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartContactEvaluationResponse {
         let input = StartContactEvaluationRequest(
             autoEvaluationConfiguration: autoEvaluationConfiguration, 
@@ -11707,7 +11707,7 @@ public struct Connect: AWSService {
     ///  Enables in-flight message processing for an ongoing chat session. Message processing will stay active for the rest of the chat, even if an individual contact segment ends.
     @Sendable
     @inlinable
-    public func startContactMediaProcessing(_ input: StartContactMediaProcessingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartContactMediaProcessingResponse {
+    public func startContactMediaProcessing(_ input: StartContactMediaProcessingRequest, logger: Logger = .current) async throws -> StartContactMediaProcessingResponse {
         try await self.client.execute(
             operation: "StartContactMediaProcessing", 
             path: "/contact/start-contact-media-processing", 
@@ -11731,7 +11731,7 @@ public struct Connect: AWSService {
         failureMode: ContactMediaProcessingFailureMode? = nil,
         instanceId: String? = nil,
         processorArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartContactMediaProcessingResponse {
         let input = StartContactMediaProcessingRequest(
             contactId: contactId, 
@@ -11745,7 +11745,7 @@ public struct Connect: AWSService {
     /// Starts recording the contact:    If the API is called before the agent joins the call, recording starts when the agent joins the call.   If the API is called after the agent joins the call, recording starts at the time of the API call.   StartContactRecording is a one-time action. For example, if you use StopContactRecording to stop recording an ongoing call, you can't use StartContactRecording to restart it. For scenarios where the recording has started and you want to suspend and resume it, such as when collecting sensitive information (for example, a credit card number), use SuspendContactRecording and ResumeContactRecording. You can use this API to override the recording behavior configured in the Set recording behavior block. Only voice recordings are supported at this time.
     @Sendable
     @inlinable
-    public func startContactRecording(_ input: StartContactRecordingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartContactRecordingResponse {
+    public func startContactRecording(_ input: StartContactRecordingRequest, logger: Logger = .current) async throws -> StartContactRecordingResponse {
         try await self.client.execute(
             operation: "StartContactRecording", 
             path: "/contact/start-recording", 
@@ -11769,7 +11769,7 @@ public struct Connect: AWSService {
         initialContactId: String,
         instanceId: String,
         voiceRecordingConfiguration: VoiceRecordingConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartContactRecordingResponse {
         let input = StartContactRecordingRequest(
             contactId: contactId, 
@@ -11783,7 +11783,7 @@ public struct Connect: AWSService {
     ///  Initiates real-time message streaming for a new chat contact. For more information about message streaming, see Enable real-time chat message streaming in the Connect Customer Administrator Guide. For more information about chat, see the following topics in the Connect Customer Administrator Guide:     Concepts: Web and mobile messaging capabilities in Connect Customer     Connect Customer Chat security best practices
     @Sendable
     @inlinable
-    public func startContactStreaming(_ input: StartContactStreamingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartContactStreamingResponse {
+    public func startContactStreaming(_ input: StartContactStreamingRequest, logger: Logger = .current) async throws -> StartContactStreamingResponse {
         try await self.client.execute(
             operation: "StartContactStreaming", 
             path: "/contact/start-streaming", 
@@ -11807,7 +11807,7 @@ public struct Connect: AWSService {
         clientToken: String = StartContactStreamingRequest.idempotencyToken(),
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartContactStreamingResponse {
         let input = StartContactStreamingRequest(
             chatStreamingConfiguration: chatStreamingConfiguration, 
@@ -11821,7 +11821,7 @@ public struct Connect: AWSService {
     /// Creates an inbound email contact and initiates a flow to start the email contact for the customer. Response of this API provides the ContactId of the email contact created.
     @Sendable
     @inlinable
-    public func startEmailContact(_ input: StartEmailContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEmailContactResponse {
+    public func startEmailContact(_ input: StartEmailContactRequest, logger: Logger = .current) async throws -> StartEmailContactResponse {
         try await self.client.execute(
             operation: "StartEmailContact", 
             path: "/contact/email", 
@@ -11865,7 +11865,7 @@ public struct Connect: AWSService {
         references: [String: Reference]? = nil,
         relatedContactId: String? = nil,
         segmentAttributes: [String: SegmentAttributeValue]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEmailContactResponse {
         let input = StartEmailContactRequest(
             additionalRecipients: additionalRecipients, 
@@ -11889,7 +11889,7 @@ public struct Connect: AWSService {
     /// Starts an asynchronous validation process for an evaluation form version in the specified Connect Customer instance. The validation first performs structural checks on the form content (such as verifying required fields, valid scoring configuration, and correct conditional logic), then asynchronously analyzes questions configured for generative AI evaluation against a set of best practices. Use GetEvaluationFormValidation to retrieve the status and results once the validation completes.
     @Sendable
     @inlinable
-    public func startEvaluationFormValidation(_ input: StartEvaluationFormValidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEvaluationFormValidationResponse {
+    public func startEvaluationFormValidation(_ input: StartEvaluationFormValidationRequest, logger: Logger = .current) async throws -> StartEvaluationFormValidationResponse {
         try await self.client.execute(
             operation: "StartEvaluationFormValidation", 
             path: "/evaluation-forms/{InstanceId}/{EvaluationFormId}/validate", 
@@ -11911,7 +11911,7 @@ public struct Connect: AWSService {
         evaluationFormId: String,
         evaluationFormVersion: Int = 0,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEvaluationFormValidationResponse {
         let input = StartEvaluationFormValidationRequest(
             evaluationFormId: evaluationFormId, 
@@ -11924,7 +11924,7 @@ public struct Connect: AWSService {
     /// Initiates a new outbound SMS or WhatsApp contact to a customer. Response of this API provides the ContactId of the outbound SMS or WhatsApp contact created.  SourceEndpoint only supports Endpoints with CONNECT_PHONENUMBER_ARN as Type and DestinationEndpoint only supports Endpoints with TELEPHONE_NUMBER as Type. ContactFlowId initiates the flow to manage the new contact created. This API can be used to initiate outbound SMS or WhatsApp contacts for an agent, or it can also deflect an ongoing contact to an outbound SMS or WhatsApp contact by using the StartOutboundChatContact Flow Action. For more information about using SMS or WhatsApp in Connect Customer, see the following topics in the Connect Customer Administrator Guide:    Set up SMS messaging     Request an SMS-enabled phone number through Amazon Web Services End User Messaging SMS     Set up WhatsApp Business messaging
     @Sendable
     @inlinable
-    public func startOutboundChatContact(_ input: StartOutboundChatContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartOutboundChatContactResponse {
+    public func startOutboundChatContact(_ input: StartOutboundChatContactRequest, logger: Logger = .current) async throws -> StartOutboundChatContactResponse {
         try await self.client.execute(
             operation: "StartOutboundChatContact", 
             path: "/contact/outbound-chat", 
@@ -11966,7 +11966,7 @@ public struct Connect: AWSService {
         segmentAttributes: [String: SegmentAttributeValue],
         sourceEndpoint: Endpoint,
         supportedMessagingContentTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartOutboundChatContactResponse {
         let input = StartOutboundChatContactRequest(
             attributes: attributes, 
@@ -11989,7 +11989,7 @@ public struct Connect: AWSService {
     /// Initiates a flow to send an agent reply or outbound email contact (created from the CreateContact API) to a customer.
     @Sendable
     @inlinable
-    public func startOutboundEmailContact(_ input: StartOutboundEmailContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartOutboundEmailContactResponse {
+    public func startOutboundEmailContact(_ input: StartOutboundEmailContactRequest, logger: Logger = .current) async throws -> StartOutboundEmailContactResponse {
         try await self.client.execute(
             operation: "StartOutboundEmailContact", 
             path: "/contact/outbound-email", 
@@ -12019,7 +12019,7 @@ public struct Connect: AWSService {
         emailMessage: OutboundEmailContent,
         fromEmailAddress: EmailAddressInfo? = nil,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartOutboundEmailContactResponse {
         let input = StartOutboundEmailContactRequest(
             additionalRecipients: additionalRecipients, 
@@ -12036,7 +12036,7 @@ public struct Connect: AWSService {
     /// Places an outbound call to a contact, and then initiates the flow. It performs the actions in the flow that's specified (in ContactFlowId). Agents do not initiate the outbound API, which means that they do not dial the contact. If the flow places an outbound call to a contact, and then puts the contact in queue, the call is then routed to the agent, like any other inbound case. Dialing timeout for this operation can be configured with the “RingTimeoutInSeconds” parameter. If not specified, the default dialing timeout will be 60 seconds which means if the call is not connected within 60 seconds, it fails.  UK numbers with a 447 prefix are not allowed by default. Before you can dial these UK mobile numbers, you must submit a service quota increase request. For more information, see Connect Customer Service Quotas in the Connect Customer Administrator Guide.    Campaign calls are not allowed by default. Before you can make a call with TrafficType = CAMPAIGN, you must submit a service quota increase request to the quota Connect Customer campaigns.    For Preview dialing mode, only the Amazon Connect outbound campaigns service principal is allowed to assume a role in your account and call this API with OutboundStrategy.
     @Sendable
     @inlinable
-    public func startOutboundVoiceContact(_ input: StartOutboundVoiceContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartOutboundVoiceContactResponse {
+    public func startOutboundVoiceContact(_ input: StartOutboundVoiceContactRequest, logger: Logger = .current) async throws -> StartOutboundVoiceContactResponse {
         try await self.client.execute(
             operation: "StartOutboundVoiceContact", 
             path: "/contact/outbound-voice", 
@@ -12084,7 +12084,7 @@ public struct Connect: AWSService {
         ringTimeoutInSeconds: Int? = nil,
         sourcePhoneNumber: String? = nil,
         trafficType: TrafficType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartOutboundVoiceContactResponse {
         let input = StartOutboundVoiceContactRequest(
             answerMachineDetectionConfig: answerMachineDetectionConfig, 
@@ -12110,7 +12110,7 @@ public struct Connect: AWSService {
     /// Starts screen sharing for a contact. For more information about screen sharing, see Set up in-app, web, video calling, and screen sharing capabilities in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func startScreenSharing(_ input: StartScreenSharingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartScreenSharingResponse {
+    public func startScreenSharing(_ input: StartScreenSharingRequest, logger: Logger = .current) async throws -> StartScreenSharingResponse {
         try await self.client.execute(
             operation: "StartScreenSharing", 
             path: "/contact/screen-sharing", 
@@ -12132,7 +12132,7 @@ public struct Connect: AWSService {
         clientToken: String? = StartScreenSharingRequest.idempotencyToken(),
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartScreenSharingResponse {
         let input = StartScreenSharingRequest(
             clientToken: clientToken, 
@@ -12145,7 +12145,7 @@ public struct Connect: AWSService {
     /// Initiates a flow to start a new task contact. For more information about task contacts, see Concepts: Tasks in Connect Customer in the Connect Customer Administrator Guide.  When using PreviousContactId and RelatedContactId input parameters, note the following:    PreviousContactId    Any updates to user-defined task contact attributes on any contact linked through the same PreviousContactId will affect every contact in the chain.   There can be a maximum of 12 linked task contacts in a chain. That is, 12 task contacts can be created that share the same PreviousContactId.      RelatedContactId    Copies contact attributes from the related task contact to the new contact.   Any update on attributes in a new task contact does not update attributes on previous contact.   There’s no limit on the number of task contacts that can be created that use the same RelatedContactId.     In addition, when calling StartTaskContact include only one of these parameters: ContactFlowID, QuickConnectID, or TaskTemplateID. Only one parameter is required as long as the task template has a flow configured to run it. If more than one parameter is specified, or only the TaskTemplateID is specified but it does not have a flow configured, the request returns an error because Connect Customer cannot identify the unique flow to run when the task is created. A ServiceQuotaExceededException occurs when the number of open tasks exceeds the active tasks quota or there are already 12 tasks referencing the same PreviousContactId. For more information about service quotas for task contacts, see Connect Customer service quotas in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func startTaskContact(_ input: StartTaskContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTaskContactResponse {
+    public func startTaskContact(_ input: StartTaskContactRequest, logger: Logger = .current) async throws -> StartTaskContactResponse {
         try await self.client.execute(
             operation: "StartTaskContact", 
             path: "/contact/task", 
@@ -12189,7 +12189,7 @@ public struct Connect: AWSService {
         scheduledTime: Date? = nil,
         segmentAttributes: [String: SegmentAttributeValue]? = nil,
         taskTemplateId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTaskContactResponse {
         let input = StartTaskContactRequest(
             attachments: attachments, 
@@ -12213,7 +12213,7 @@ public struct Connect: AWSService {
     /// Starts executing a published test case.
     @Sendable
     @inlinable
-    public func startTestCaseExecution(_ input: StartTestCaseExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTestCaseExecutionResponse {
+    public func startTestCaseExecution(_ input: StartTestCaseExecutionRequest, logger: Logger = .current) async throws -> StartTestCaseExecutionResponse {
         try await self.client.execute(
             operation: "StartTestCaseExecution", 
             path: "/test-cases/{InstanceId}/{TestCaseId}/start-execution", 
@@ -12235,7 +12235,7 @@ public struct Connect: AWSService {
         clientToken: String? = StartTestCaseExecutionRequest.idempotencyToken(),
         instanceId: String,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTestCaseExecutionResponse {
         let input = StartTestCaseExecutionRequest(
             clientToken: clientToken, 
@@ -12248,7 +12248,7 @@ public struct Connect: AWSService {
     /// Places an inbound in-app, web, or video call to a contact, and then initiates the flow. It performs the actions in the flow that are specified (in ContactFlowId) and present in the Connect Customer instance (specified as InstanceId).
     @Sendable
     @inlinable
-    public func startWebRTCContact(_ input: StartWebRTCContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartWebRTCContactResponse {
+    public func startWebRTCContact(_ input: StartWebRTCContactRequest, logger: Logger = .current) async throws -> StartWebRTCContactResponse {
         try await self.client.execute(
             operation: "StartWebRTCContact", 
             path: "/contact/webrtc", 
@@ -12284,7 +12284,7 @@ public struct Connect: AWSService {
         references: [String: Reference]? = nil,
         relatedContactId: String? = nil,
         segmentAttributes: [String: SegmentAttributeValue]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartWebRTCContactResponse {
         let input = StartWebRTCContactRequest(
             allowedCapabilities: allowedCapabilities, 
@@ -12304,7 +12304,7 @@ public struct Connect: AWSService {
     /// Ends the specified contact. Use this API to stop queued callbacks. It does not work for voice contacts that use the following initiation methods:   DISCONNECT   TRANSFER   QUEUE_TRANSFER   EXTERNAL_OUTBOUND   MONITOR   Chat and task contacts can be terminated in any state, regardless of initiation method.
     @Sendable
     @inlinable
-    public func stopContact(_ input: StopContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopContactResponse {
+    public func stopContact(_ input: StopContactRequest, logger: Logger = .current) async throws -> StopContactResponse {
         try await self.client.execute(
             operation: "StopContact", 
             path: "/contact/stop", 
@@ -12326,7 +12326,7 @@ public struct Connect: AWSService {
         contactId: String,
         disconnectReason: DisconnectReason? = nil,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopContactResponse {
         let input = StopContactRequest(
             contactId: contactId, 
@@ -12339,7 +12339,7 @@ public struct Connect: AWSService {
     ///  Stops in-flight message processing for an ongoing chat session.
     @Sendable
     @inlinable
-    public func stopContactMediaProcessing(_ input: StopContactMediaProcessingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopContactMediaProcessingResponse {
+    public func stopContactMediaProcessing(_ input: StopContactMediaProcessingRequest, logger: Logger = .current) async throws -> StopContactMediaProcessingResponse {
         try await self.client.execute(
             operation: "StopContactMediaProcessing", 
             path: "/contact/stop-contact-media-processing", 
@@ -12359,7 +12359,7 @@ public struct Connect: AWSService {
     public func stopContactMediaProcessing(
         contactId: String? = nil,
         instanceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopContactMediaProcessingResponse {
         let input = StopContactMediaProcessingRequest(
             contactId: contactId, 
@@ -12371,7 +12371,7 @@ public struct Connect: AWSService {
     /// Stops recording a call when a contact is being recorded. StopContactRecording is a one-time action. If you use StopContactRecording to stop recording an ongoing call, you can't use StartContactRecording to restart it. For scenarios where the recording has started and you want to suspend it for sensitive information (for example, to collect a credit card number), and then restart it, use SuspendContactRecording and ResumeContactRecording. Only voice recordings are supported at this time.
     @Sendable
     @inlinable
-    public func stopContactRecording(_ input: StopContactRecordingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopContactRecordingResponse {
+    public func stopContactRecording(_ input: StopContactRecordingRequest, logger: Logger = .current) async throws -> StopContactRecordingResponse {
         try await self.client.execute(
             operation: "StopContactRecording", 
             path: "/contact/stop-recording", 
@@ -12395,7 +12395,7 @@ public struct Connect: AWSService {
         contactRecordingType: ContactRecordingType? = nil,
         initialContactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopContactRecordingResponse {
         let input = StopContactRecordingRequest(
             contactId: contactId, 
@@ -12409,7 +12409,7 @@ public struct Connect: AWSService {
     ///  Ends message streaming on a specified contact. To restart message streaming on that contact, call the StartContactStreaming API.
     @Sendable
     @inlinable
-    public func stopContactStreaming(_ input: StopContactStreamingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopContactStreamingResponse {
+    public func stopContactStreaming(_ input: StopContactStreamingRequest, logger: Logger = .current) async throws -> StopContactStreamingResponse {
         try await self.client.execute(
             operation: "StopContactStreaming", 
             path: "/contact/stop-streaming", 
@@ -12431,7 +12431,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         streamingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopContactStreamingResponse {
         let input = StopContactStreamingRequest(
             contactId: contactId, 
@@ -12444,7 +12444,7 @@ public struct Connect: AWSService {
     /// Stops a running test execution.
     @Sendable
     @inlinable
-    public func stopTestCaseExecution(_ input: StopTestCaseExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTestCaseExecutionResponse {
+    public func stopTestCaseExecution(_ input: StopTestCaseExecutionRequest, logger: Logger = .current) async throws -> StopTestCaseExecutionResponse {
         try await self.client.execute(
             operation: "StopTestCaseExecution", 
             path: "/test-cases/{InstanceId}/{TestCaseId}/{TestCaseExecutionId}/stop-execution", 
@@ -12468,7 +12468,7 @@ public struct Connect: AWSService {
         instanceId: String,
         testCaseExecutionId: String,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTestCaseExecutionResponse {
         let input = StopTestCaseExecutionRequest(
             clientToken: clientToken, 
@@ -12482,7 +12482,7 @@ public struct Connect: AWSService {
     /// Submits a contact evaluation in the specified Connect Customer instance. Answers included in the request are merged with existing answers for the given evaluation. If no answers or notes are passed, the evaluation is submitted with the existing answers and notes. You can delete an answer or note by passing an empty object ({}) to the question identifier.  If a contact evaluation is already in submitted state, this operation will trigger a resubmission.
     @Sendable
     @inlinable
-    public func submitContactEvaluation(_ input: SubmitContactEvaluationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubmitContactEvaluationResponse {
+    public func submitContactEvaluation(_ input: SubmitContactEvaluationRequest, logger: Logger = .current) async throws -> SubmitContactEvaluationResponse {
         try await self.client.execute(
             operation: "SubmitContactEvaluation", 
             path: "/contact-evaluations/{InstanceId}/{EvaluationId}/submit", 
@@ -12508,7 +12508,7 @@ public struct Connect: AWSService {
         instanceId: String,
         notes: [String: EvaluationNote]? = nil,
         submittedBy: EvaluatorUserUnion? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubmitContactEvaluationResponse {
         let input = SubmitContactEvaluationRequest(
             answers: answers, 
@@ -12523,7 +12523,7 @@ public struct Connect: AWSService {
     /// When a contact is being recorded, this API suspends recording whatever is selected in the flow configuration: call (IVR or agent), screen, or both. If only call recording or only screen recording is enabled, then it would be suspended. For example, you might suspend the screen recording while collecting sensitive information, such as a credit card number. Then use ResumeContactRecording to restart recording the screen. The period of time that the recording is suspended is filled with silence in the final recording.  Voice (IVR, agent) and screen recordings are supported.
     @Sendable
     @inlinable
-    public func suspendContactRecording(_ input: SuspendContactRecordingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SuspendContactRecordingResponse {
+    public func suspendContactRecording(_ input: SuspendContactRecordingRequest, logger: Logger = .current) async throws -> SuspendContactRecordingResponse {
         try await self.client.execute(
             operation: "SuspendContactRecording", 
             path: "/contact/suspend-recording", 
@@ -12547,7 +12547,7 @@ public struct Connect: AWSService {
         contactRecordingType: ContactRecordingType? = nil,
         initialContactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SuspendContactRecordingResponse {
         let input = SuspendContactRecordingRequest(
             contactId: contactId, 
@@ -12561,7 +12561,7 @@ public struct Connect: AWSService {
     /// Adds the specified tags to the contact resource. For more information about this API is used, see Set up granular billing for a detailed view of your Connect Customer usage.
     @Sendable
     @inlinable
-    public func tagContact(_ input: TagContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagContactResponse {
+    public func tagContact(_ input: TagContactRequest, logger: Logger = .current) async throws -> TagContactResponse {
         try await self.client.execute(
             operation: "TagContact", 
             path: "/contact/tags", 
@@ -12583,7 +12583,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagContactResponse {
         let input = TagContactRequest(
             contactId: contactId, 
@@ -12596,7 +12596,7 @@ public struct Connect: AWSService {
     /// Adds the specified tags to the specified resource. Some of the supported resource types are agents, routing profiles, queues, quick connects, flows, agent statuses, hours of operation, phone numbers, security profiles, task templates, and custom metrics. For a complete list, see Tagging resources in Connect Customer. For sample policies that use tags, see Connect Customer Identity-Based Policy Examples in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -12616,7 +12616,7 @@ public struct Connect: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -12628,7 +12628,7 @@ public struct Connect: AWSService {
     /// Transfers TASK or EMAIL contacts from one agent or queue to another agent or queue at any point after a contact is created. You can transfer a contact to another queue by providing the flow which orchestrates the contact to the destination queue. This gives you more control over contact handling and helps you adhere to the service level agreement (SLA) guaranteed to your customers. Note the following requirements:   Transfer is only supported for TASK and EMAIL contacts.   Do not use both QueueId and UserId in the same call.   The following flow types are supported: Inbound flow, Transfer to agent flow, and Transfer to queue flow.   The TransferContact API can be called only on active contacts.   A contact cannot be transferred more than 11 times.
     @Sendable
     @inlinable
-    public func transferContact(_ input: TransferContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TransferContactResponse {
+    public func transferContact(_ input: TransferContactRequest, logger: Logger = .current) async throws -> TransferContactResponse {
         try await self.client.execute(
             operation: "TransferContact", 
             path: "/contact/transfer", 
@@ -12656,7 +12656,7 @@ public struct Connect: AWSService {
         instanceId: String,
         queueId: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TransferContactResponse {
         let input = TransferContactRequest(
             clientToken: clientToken, 
@@ -12672,7 +12672,7 @@ public struct Connect: AWSService {
     /// Removes the specified tags from the contact resource. For more information about this API is used, see Set up granular billing for a detailed view of your Connect Customer usage.
     @Sendable
     @inlinable
-    public func untagContact(_ input: UntagContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagContactResponse {
+    public func untagContact(_ input: UntagContactRequest, logger: Logger = .current) async throws -> UntagContactResponse {
         try await self.client.execute(
             operation: "UntagContact", 
             path: "/contact/tags/{InstanceId}/{ContactId}", 
@@ -12694,7 +12694,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagContactResponse {
         let input = UntagContactRequest(
             contactId: contactId, 
@@ -12707,7 +12707,7 @@ public struct Connect: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -12727,7 +12727,7 @@ public struct Connect: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -12739,7 +12739,7 @@ public struct Connect: AWSService {
     /// Updates agent status.
     @Sendable
     @inlinable
-    public func updateAgentStatus(_ input: UpdateAgentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAgentStatus(_ input: UpdateAgentStatusRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAgentStatus", 
             path: "/agent-status/{InstanceId}/{AgentStatusId}", 
@@ -12769,7 +12769,7 @@ public struct Connect: AWSService {
         name: String? = nil,
         resetOrderNumber: Bool? = nil,
         state: AgentStatusState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAgentStatusRequest(
             agentStatusId: agentStatusId, 
@@ -12786,7 +12786,7 @@ public struct Connect: AWSService {
     /// Updates the attached files configuration for the specified Connect Customer instance and attachment scope. If no instance-specific configuration exists, this operation creates one. Partial updates are supported—only specified fields are updated, while unspecified fields retain their current values.
     @Sendable
     @inlinable
-    public func updateAttachedFilesConfiguration(_ input: UpdateAttachedFilesConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAttachedFilesConfigurationResponse {
+    public func updateAttachedFilesConfiguration(_ input: UpdateAttachedFilesConfigurationRequest, logger: Logger = .current) async throws -> UpdateAttachedFilesConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateAttachedFilesConfiguration", 
             path: "/attached-files-configurations/{InstanceId}/{AttachmentScope}", 
@@ -12810,7 +12810,7 @@ public struct Connect: AWSService {
         extensionConfiguration: ExtensionConfiguration? = nil,
         instanceId: String,
         maximumSizeLimitInBytes: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAttachedFilesConfigurationResponse {
         let input = UpdateAttachedFilesConfigurationRequest(
             attachmentScope: attachmentScope, 
@@ -12825,7 +12825,7 @@ public struct Connect: AWSService {
     /// request access to this API, contact Amazon Web Services Support. Updates the selected authentication profile.
     @Sendable
     @inlinable
-    public func updateAuthenticationProfile(_ input: UpdateAuthenticationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAuthenticationProfile(_ input: UpdateAuthenticationProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAuthenticationProfile", 
             path: "/authentication-profiles/{InstanceId}/{AuthenticationProfileId}", 
@@ -12858,7 +12858,7 @@ public struct Connect: AWSService {
         name: String? = nil,
         sessionInactivityDuration: Int? = nil,
         sessionInactivityHandlingEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAuthenticationProfileRequest(
             allowedIps: allowedIps, 
@@ -12876,7 +12876,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Adds or updates user-defined contact information associated with the specified contact. At least one field to be updated must be present in the request.  You can add or update user-defined contact information for both ongoing and completed contacts.
     @Sendable
     @inlinable
-    public func updateContact(_ input: UpdateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactResponse {
+    public func updateContact(_ input: UpdateContactRequest, logger: Logger = .current) async throws -> UpdateContactResponse {
         try await self.client.execute(
             operation: "UpdateContact", 
             path: "/contacts/{InstanceId}/{ContactId}", 
@@ -12912,7 +12912,7 @@ public struct Connect: AWSService {
         segmentAttributes: [String: SegmentAttributeValue]? = nil,
         systemEndpoint: Endpoint? = nil,
         userInfo: UserInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactResponse {
         let input = UpdateContactRequest(
             contactId: contactId, 
@@ -12932,7 +12932,7 @@ public struct Connect: AWSService {
     /// Creates or updates user-defined contact attributes associated with the specified contact. You can create or update user-defined attributes for both ongoing and completed contacts. For example, while the call is active, you can update the customer's name or the reason the customer called. You can add notes about steps that the agent took during the call that display to the next agent that takes the call. You can also update attributes for a contact using data from your CRM application and save the data with the contact in Connect Customer. You could also flag calls for additional analysis, such as legal review or to identify abusive callers. Contact attributes are available in Connect Customer for 24 months, and are then deleted. For information about contact record retention and the maximum size of the contact record attributes section, see Feature specifications in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func updateContactAttributes(_ input: UpdateContactAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactAttributesResponse {
+    public func updateContactAttributes(_ input: UpdateContactAttributesRequest, logger: Logger = .current) async throws -> UpdateContactAttributesResponse {
         try await self.client.execute(
             operation: "UpdateContactAttributes", 
             path: "/contact/attributes", 
@@ -12954,7 +12954,7 @@ public struct Connect: AWSService {
         attributes: [String: String],
         initialContactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactAttributesResponse {
         let input = UpdateContactAttributesRequest(
             attributes: attributes, 
@@ -12967,7 +12967,7 @@ public struct Connect: AWSService {
     /// Updates details about a contact evaluation in the specified Connect Customer instance. A contact evaluation must be in draft state. Answers included in the request are merged with existing answers for the given evaluation. An answer or note can be deleted by passing an empty object ({}) to the question identifier.
     @Sendable
     @inlinable
-    public func updateContactEvaluation(_ input: UpdateContactEvaluationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactEvaluationResponse {
+    public func updateContactEvaluation(_ input: UpdateContactEvaluationRequest, logger: Logger = .current) async throws -> UpdateContactEvaluationResponse {
         try await self.client.execute(
             operation: "UpdateContactEvaluation", 
             path: "/contact-evaluations/{InstanceId}/{EvaluationId}", 
@@ -12993,7 +12993,7 @@ public struct Connect: AWSService {
         instanceId: String,
         notes: [String: EvaluationNote]? = nil,
         updatedBy: EvaluatorUserUnion? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactEvaluationResponse {
         let input = UpdateContactEvaluationRequest(
             answers: answers, 
@@ -13008,7 +13008,7 @@ public struct Connect: AWSService {
     /// Updates the specified flow. You can also create and update flows using the Connect Customer Flow language. Use the $SAVED alias in the request to describe the SAVED content of a Flow. For example, arn:aws:.../contact-flow/{id}:$SAVED. After a flow is published, $SAVED needs to be supplied to view saved content that has not been published.
     @Sendable
     @inlinable
-    public func updateContactFlowContent(_ input: UpdateContactFlowContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactFlowContentResponse {
+    public func updateContactFlowContent(_ input: UpdateContactFlowContentRequest, logger: Logger = .current) async throws -> UpdateContactFlowContentResponse {
         try await self.client.execute(
             operation: "UpdateContactFlowContent", 
             path: "/contact-flows/{InstanceId}/{ContactFlowId}/content", 
@@ -13030,7 +13030,7 @@ public struct Connect: AWSService {
         contactFlowId: String,
         content: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactFlowContentResponse {
         let input = UpdateContactFlowContentRequest(
             contactFlowId: contactFlowId, 
@@ -13043,7 +13043,7 @@ public struct Connect: AWSService {
     /// Updates metadata about specified flow.
     @Sendable
     @inlinable
-    public func updateContactFlowMetadata(_ input: UpdateContactFlowMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactFlowMetadataResponse {
+    public func updateContactFlowMetadata(_ input: UpdateContactFlowMetadataRequest, logger: Logger = .current) async throws -> UpdateContactFlowMetadataResponse {
         try await self.client.execute(
             operation: "UpdateContactFlowMetadata", 
             path: "/contact-flows/{InstanceId}/{ContactFlowId}/metadata", 
@@ -13069,7 +13069,7 @@ public struct Connect: AWSService {
         description: String? = nil,
         instanceId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactFlowMetadataResponse {
         let input = UpdateContactFlowMetadataRequest(
             contactFlowId: contactFlowId, 
@@ -13084,7 +13084,7 @@ public struct Connect: AWSService {
     /// Updates a specific Aliases metadata, including the version it’s tied to, it’s name, and description.
     @Sendable
     @inlinable
-    public func updateContactFlowModuleAlias(_ input: UpdateContactFlowModuleAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactFlowModuleAliasResponse {
+    public func updateContactFlowModuleAlias(_ input: UpdateContactFlowModuleAliasRequest, logger: Logger = .current) async throws -> UpdateContactFlowModuleAliasResponse {
         try await self.client.execute(
             operation: "UpdateContactFlowModuleAlias", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/alias/{AliasId}", 
@@ -13112,7 +13112,7 @@ public struct Connect: AWSService {
         description: String? = nil,
         instanceId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactFlowModuleAliasResponse {
         let input = UpdateContactFlowModuleAliasRequest(
             aliasId: aliasId, 
@@ -13128,7 +13128,7 @@ public struct Connect: AWSService {
     /// Updates specified flow module for the specified Connect Customer instance.  Use the $SAVED alias in the request to describe the SAVED content of a Flow. For example, arn:aws:.../contact-flow/{id}:$SAVED. After a flow is published, $SAVED needs to be supplied to view saved content that has not been published.
     @Sendable
     @inlinable
-    public func updateContactFlowModuleContent(_ input: UpdateContactFlowModuleContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactFlowModuleContentResponse {
+    public func updateContactFlowModuleContent(_ input: UpdateContactFlowModuleContentRequest, logger: Logger = .current) async throws -> UpdateContactFlowModuleContentResponse {
         try await self.client.execute(
             operation: "UpdateContactFlowModuleContent", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/content", 
@@ -13152,7 +13152,7 @@ public struct Connect: AWSService {
         content: String? = nil,
         instanceId: String,
         settings: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactFlowModuleContentResponse {
         let input = UpdateContactFlowModuleContentRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -13166,7 +13166,7 @@ public struct Connect: AWSService {
     /// Updates metadata about specified flow module.
     @Sendable
     @inlinable
-    public func updateContactFlowModuleMetadata(_ input: UpdateContactFlowModuleMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactFlowModuleMetadataResponse {
+    public func updateContactFlowModuleMetadata(_ input: UpdateContactFlowModuleMetadataRequest, logger: Logger = .current) async throws -> UpdateContactFlowModuleMetadataResponse {
         try await self.client.execute(
             operation: "UpdateContactFlowModuleMetadata", 
             path: "/contact-flow-modules/{InstanceId}/{ContactFlowModuleId}/metadata", 
@@ -13192,7 +13192,7 @@ public struct Connect: AWSService {
         instanceId: String,
         name: String? = nil,
         state: ContactFlowModuleState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactFlowModuleMetadataResponse {
         let input = UpdateContactFlowModuleMetadataRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -13207,7 +13207,7 @@ public struct Connect: AWSService {
     /// The name of the flow. You can also create and update flows using the Connect Customer Flow language.
     @Sendable
     @inlinable
-    public func updateContactFlowName(_ input: UpdateContactFlowNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactFlowNameResponse {
+    public func updateContactFlowName(_ input: UpdateContactFlowNameRequest, logger: Logger = .current) async throws -> UpdateContactFlowNameResponse {
         try await self.client.execute(
             operation: "UpdateContactFlowName", 
             path: "/contact-flows/{InstanceId}/{ContactFlowId}/name", 
@@ -13231,7 +13231,7 @@ public struct Connect: AWSService {
         description: String? = nil,
         instanceId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactFlowNameResponse {
         let input = UpdateContactFlowNameRequest(
             contactFlowId: contactFlowId, 
@@ -13245,7 +13245,7 @@ public struct Connect: AWSService {
     /// Updates routing priority and age on the contact (QueuePriority and QueueTimeAdjustmentInSeconds). These properties can be used to change a customer's position in the queue. For example, you can move a contact to the back of the queue by setting a lower routing priority relative to other contacts in queue; or you can move a contact to the front of the queue by increasing the routing age which will make the contact look artificially older and therefore higher up in the first-in-first-out routing order. Note that adjusting the routing age of a contact affects only its position in queue, and not its actual queue wait time as reported through metrics. These properties can also be updated by using the Set routing priority / age flow block.  Either QueuePriority or QueueTimeAdjustmentInSeconds should be provided within the request body, but not both.
     @Sendable
     @inlinable
-    public func updateContactRoutingData(_ input: UpdateContactRoutingDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactRoutingDataResponse {
+    public func updateContactRoutingData(_ input: UpdateContactRoutingDataRequest, logger: Logger = .current) async throws -> UpdateContactRoutingDataResponse {
         try await self.client.execute(
             operation: "UpdateContactRoutingData", 
             path: "/contacts/{InstanceId}/{ContactId}/routing-data", 
@@ -13271,7 +13271,7 @@ public struct Connect: AWSService {
         queuePriority: Int64? = nil,
         queueTimeAdjustmentSeconds: Int? = nil,
         routingCriteria: RoutingCriteriaInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactRoutingDataResponse {
         let input = UpdateContactRoutingDataRequest(
             contactId: contactId, 
@@ -13286,7 +13286,7 @@ public struct Connect: AWSService {
     /// Updates the scheduled time of a task contact that is already scheduled.
     @Sendable
     @inlinable
-    public func updateContactSchedule(_ input: UpdateContactScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactScheduleResponse {
+    public func updateContactSchedule(_ input: UpdateContactScheduleRequest, logger: Logger = .current) async throws -> UpdateContactScheduleResponse {
         try await self.client.execute(
             operation: "UpdateContactSchedule", 
             path: "/contact/schedule", 
@@ -13308,7 +13308,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         scheduledTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactScheduleResponse {
         let input = UpdateContactScheduleRequest(
             contactId: contactId, 
@@ -13321,7 +13321,7 @@ public struct Connect: AWSService {
     /// Updates the task template association on an existing task contact. You can update the task template on a contact before assignment to support tasks that are created without a template (for example Rules or disconnect flows) or change the agent interaction form to represent the latest task data (for example an initial request that was submitted as a refund gets updated to an account cancellation and requires a new template). This operation can only be used with task contacts that are in progress and not connected to an agent. A task template can be updated a maximum of 5 times per contact. The task's references must be compatible with the fields of the target task template. If the target template has a required field, the task must have a corresponding reference with a matching name and compatible type. The following task template field types map to reference types:    TEXT, TEXT_AREA, BOOLEAN, and SINGLE_SELECT map to references of type STRING.    NUMBER maps to references of type NUMBER.    DATE_TIME maps to references of type DATE.    URL maps to references of type URL.    EMAIL maps to references of type EMAIL.   References corresponding to TEXT fields must be fewer than 512 characters. TEXT_AREA fields must be fewer than 4,096 characters. BOOLEAN fields must have a value of true or false. An InvalidRequestException occurs when UpdateContactTaskTemplate is called on a connected or terminated task, when it is called on non-task contacts, and when the task contact already uses the provided task template. A PropertyValidationException occurs when the task's references conflict with the task template's fields, for example if the task is missing a reference that matches a required field, or if the task has a reference that matches a required field's name but not its datatype.
     @Sendable
     @inlinable
-    public func updateContactTaskTemplate(_ input: UpdateContactTaskTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactTaskTemplateResponse {
+    public func updateContactTaskTemplate(_ input: UpdateContactTaskTemplateRequest, logger: Logger = .current) async throws -> UpdateContactTaskTemplateResponse {
         try await self.client.execute(
             operation: "UpdateContactTaskTemplate", 
             path: "/contact/task-template", 
@@ -13343,7 +13343,7 @@ public struct Connect: AWSService {
         contactId: String,
         instanceId: String,
         taskTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactTaskTemplateResponse {
         let input = UpdateContactTaskTemplateRequest(
             contactId: contactId, 
@@ -13356,7 +13356,7 @@ public struct Connect: AWSService {
     /// Updates the cross-region routing configuration for an Amazon Connect Global Resiliency instance enabled for global routing. When invoked with IsolatedAll set to true, this operation disables cross-region routing, meaning contacts originating in one Region will no longer be routed to agents in another Region.  This operation is available only for Amazon Connect Global Resiliency instances enabled for global routing. Reporting and contact search continue to operate globally after you use this operation.
     @Sendable
     @inlinable
-    public func updateCrossRegionRouting(_ input: UpdateCrossRegionRoutingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCrossRegionRoutingResponse {
+    public func updateCrossRegionRouting(_ input: UpdateCrossRegionRoutingRequest, logger: Logger = .current) async throws -> UpdateCrossRegionRoutingResponse {
         try await self.client.execute(
             operation: "UpdateCrossRegionRouting", 
             path: "/cross-region-routing/{InstanceId}", 
@@ -13376,7 +13376,7 @@ public struct Connect: AWSService {
     public func updateCrossRegionRouting(
         instanceId: String,
         isolatedAll: Bool = false,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCrossRegionRoutingResponse {
         let input = UpdateCrossRegionRoutingRequest(
             instanceId: instanceId, 
@@ -13388,7 +13388,7 @@ public struct Connect: AWSService {
     /// Updates all properties for an attribute using all properties from CreateDataTableAttribute. There are no other granular update endpoints. It does not act as a patch operation - all properties must be provided. System managed attributes are not mutable by customers. Changing an attribute's validation does not invalidate existing values since validation only runs when values are created or updated.
     @Sendable
     @inlinable
-    public func updateDataTableAttribute(_ input: UpdateDataTableAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataTableAttributeResponse {
+    public func updateDataTableAttribute(_ input: UpdateDataTableAttributeRequest, logger: Logger = .current) async throws -> UpdateDataTableAttributeResponse {
         try await self.client.execute(
             operation: "UpdateDataTableAttribute", 
             path: "/data-tables/{InstanceId}/{DataTableId}/attributes/{AttributeName}", 
@@ -13420,7 +13420,7 @@ public struct Connect: AWSService {
         primary: Bool? = nil,
         validation: Validation? = nil,
         valueType: DataTableAttributeValueType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataTableAttributeResponse {
         let input = UpdateDataTableAttributeRequest(
             attributeName: attributeName, 
@@ -13438,7 +13438,7 @@ public struct Connect: AWSService {
     /// Updates the metadata properties of a data table. Accepts all fields similar to CreateDataTable, except for fields and tags. There are no other granular update endpoints. It does not act as a patch operation - all properties must be provided or defaults will be used. Fields follow the same requirements as CreateDataTable.
     @Sendable
     @inlinable
-    public func updateDataTableMetadata(_ input: UpdateDataTableMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataTableMetadataResponse {
+    public func updateDataTableMetadata(_ input: UpdateDataTableMetadataRequest, logger: Logger = .current) async throws -> UpdateDataTableMetadataResponse {
         try await self.client.execute(
             operation: "UpdateDataTableMetadata", 
             path: "/data-tables/{InstanceId}/{DataTableId}", 
@@ -13466,7 +13466,7 @@ public struct Connect: AWSService {
         name: String,
         timeZone: String,
         valueLockLevel: DataTableLockLevel,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataTableMetadataResponse {
         let input = UpdateDataTableMetadataRequest(
             dataTableId: dataTableId, 
@@ -13482,7 +13482,7 @@ public struct Connect: AWSService {
     /// Updates the primary values for a record. This operation affects all existing values that are currently associated to the record and its primary values. Users that have restrictions on attributes and/or primary values are not authorized to use this endpoint. The combination of new primary values must be unique within the table.
     @Sendable
     @inlinable
-    public func updateDataTablePrimaryValues(_ input: UpdateDataTablePrimaryValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataTablePrimaryValuesResponse {
+    public func updateDataTablePrimaryValues(_ input: UpdateDataTablePrimaryValuesRequest, logger: Logger = .current) async throws -> UpdateDataTablePrimaryValuesResponse {
         try await self.client.execute(
             operation: "UpdateDataTablePrimaryValues", 
             path: "/data-tables/{InstanceId}/{DataTableId}/values/update-primary", 
@@ -13508,7 +13508,7 @@ public struct Connect: AWSService {
         lockVersion: DataTableLockVersion,
         newPrimaryValues: [PrimaryValue],
         primaryValues: [PrimaryValue],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataTablePrimaryValuesResponse {
         let input = UpdateDataTablePrimaryValuesRequest(
             dataTableId: dataTableId, 
@@ -13523,7 +13523,7 @@ public struct Connect: AWSService {
     /// Updates an email address metadata. For more information about email addresses, see Create email addresses in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func updateEmailAddressMetadata(_ input: UpdateEmailAddressMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEmailAddressMetadataResponse {
+    public func updateEmailAddressMetadata(_ input: UpdateEmailAddressMetadataRequest, logger: Logger = .current) async throws -> UpdateEmailAddressMetadataResponse {
         try await self.client.execute(
             operation: "UpdateEmailAddressMetadata", 
             path: "/email-addresses/{InstanceId}/{EmailAddressId}", 
@@ -13549,7 +13549,7 @@ public struct Connect: AWSService {
         displayName: String? = nil,
         emailAddressId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEmailAddressMetadataResponse {
         let input = UpdateEmailAddressMetadataRequest(
             clientToken: clientToken, 
@@ -13564,7 +13564,7 @@ public struct Connect: AWSService {
     /// Updates details about a specific evaluation form version in the specified Connect Customer instance. Question and section identifiers cannot be duplicated within the same evaluation form. This operation does not support partial updates. Instead it does a full update of evaluation form content.
     @Sendable
     @inlinable
-    public func updateEvaluationForm(_ input: UpdateEvaluationFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEvaluationFormResponse {
+    public func updateEvaluationForm(_ input: UpdateEvaluationFormRequest, logger: Logger = .current) async throws -> UpdateEvaluationFormResponse {
         try await self.client.execute(
             operation: "UpdateEvaluationForm", 
             path: "/evaluation-forms/{InstanceId}/{EvaluationFormId}", 
@@ -13610,7 +13610,7 @@ public struct Connect: AWSService {
         scoringStrategy: EvaluationFormScoringStrategy? = nil,
         targetConfiguration: EvaluationFormTargetConfiguration? = nil,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEvaluationFormResponse {
         let input = UpdateEvaluationFormRequest(
             aiVersion: aiVersion, 
@@ -13635,7 +13635,7 @@ public struct Connect: AWSService {
     /// Updates an extraction definition in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func updateExtractionDefinition(_ input: UpdateExtractionDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateExtractionDefinitionResponse {
+    public func updateExtractionDefinition(_ input: UpdateExtractionDefinitionRequest, logger: Logger = .current) async throws -> UpdateExtractionDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateExtractionDefinition", 
             path: "/extraction-definitions/{InstanceId}/{ExtractionDefinitionId}", 
@@ -13663,7 +13663,7 @@ public struct Connect: AWSService {
         extractionDefinitionId: String,
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateExtractionDefinitionResponse {
         let input = UpdateExtractionDefinitionRequest(
             clientToken: clientToken, 
@@ -13679,7 +13679,7 @@ public struct Connect: AWSService {
     /// Updates the hours of operation.
     @Sendable
     @inlinable
-    public func updateHoursOfOperation(_ input: UpdateHoursOfOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateHoursOfOperation(_ input: UpdateHoursOfOperationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateHoursOfOperation", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}", 
@@ -13707,7 +13707,7 @@ public struct Connect: AWSService {
         instanceId: String,
         name: String? = nil,
         timeZone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateHoursOfOperationRequest(
             config: config, 
@@ -13723,7 +13723,7 @@ public struct Connect: AWSService {
     /// Update the hours of operation override.
     @Sendable
     @inlinable
-    public func updateHoursOfOperationOverride(_ input: UpdateHoursOfOperationOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateHoursOfOperationOverride(_ input: UpdateHoursOfOperationOverrideRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateHoursOfOperationOverride", 
             path: "/hours-of-operations/{InstanceId}/{HoursOfOperationId}/overrides/{HoursOfOperationOverrideId}", 
@@ -13759,7 +13759,7 @@ public struct Connect: AWSService {
         name: String? = nil,
         overrideType: OverrideType? = nil,
         recurrenceConfig: RecurrenceConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateHoursOfOperationOverrideRequest(
             config: config, 
@@ -13779,7 +13779,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Updates the value for the specified attribute type.
     @Sendable
     @inlinable
-    public func updateInstanceAttribute(_ input: UpdateInstanceAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateInstanceAttribute(_ input: UpdateInstanceAttributeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateInstanceAttribute", 
             path: "/instance/{InstanceId}/attribute/{AttributeType}", 
@@ -13803,7 +13803,7 @@ public struct Connect: AWSService {
         clientToken: String? = UpdateInstanceAttributeRequest.idempotencyToken(),
         instanceId: String,
         value: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateInstanceAttributeRequest(
             attributeType: attributeType, 
@@ -13817,7 +13817,7 @@ public struct Connect: AWSService {
     /// This API is in preview release for Connect Customer and is subject to change. Updates an existing configuration for a resource type. This API is idempotent.
     @Sendable
     @inlinable
-    public func updateInstanceStorageConfig(_ input: UpdateInstanceStorageConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateInstanceStorageConfig(_ input: UpdateInstanceStorageConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateInstanceStorageConfig", 
             path: "/instance/{InstanceId}/storage-config/{AssociationId}", 
@@ -13843,7 +13843,7 @@ public struct Connect: AWSService {
         instanceId: String,
         resourceType: InstanceStorageResourceType,
         storageConfig: InstanceStorageConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateInstanceStorageConfigRequest(
             associationId: associationId, 
@@ -13858,7 +13858,7 @@ public struct Connect: AWSService {
     /// Updates the calculation, unit, and/or trend indicator of an existing metric in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func updateMetricContent(_ input: UpdateMetricContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMetricContentResponse {
+    public func updateMetricContent(_ input: UpdateMetricContentRequest, logger: Logger = .current) async throws -> UpdateMetricContentResponse {
         try await self.client.execute(
             operation: "UpdateMetricContent", 
             path: "/metrics/definitions/{InstanceId}/{MetricId}/content", 
@@ -13884,7 +13884,7 @@ public struct Connect: AWSService {
         metricId: String,
         positiveTrendIndicator: TrendIndicator? = nil,
         unit: MetricUnit? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMetricContentResponse {
         let input = UpdateMetricContentRequest(
             instanceId: instanceId, 
@@ -13899,7 +13899,7 @@ public struct Connect: AWSService {
     /// Updates the name and/or description of an existing metric in the specified Connect Customer instance.
     @Sendable
     @inlinable
-    public func updateMetricMetadata(_ input: UpdateMetricMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMetricMetadataResponse {
+    public func updateMetricMetadata(_ input: UpdateMetricMetadataRequest, logger: Logger = .current) async throws -> UpdateMetricMetadataResponse {
         try await self.client.execute(
             operation: "UpdateMetricMetadata", 
             path: "/metrics/definitions/{InstanceId}/{MetricId}/metadata", 
@@ -13923,7 +13923,7 @@ public struct Connect: AWSService {
         instanceId: String,
         metricId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMetricMetadataResponse {
         let input = UpdateMetricMetadataRequest(
             description: description, 
@@ -13937,7 +13937,7 @@ public struct Connect: AWSService {
     /// Updates the localized content of an existing notification. This operation applies to all users for whom the notification was sent.
     @Sendable
     @inlinable
-    public func updateNotificationContent(_ input: UpdateNotificationContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotificationContentResponse {
+    public func updateNotificationContent(_ input: UpdateNotificationContentRequest, logger: Logger = .current) async throws -> UpdateNotificationContentResponse {
         try await self.client.execute(
             operation: "UpdateNotificationContent", 
             path: "/notifications/{InstanceId}/{NotificationId}", 
@@ -13959,7 +13959,7 @@ public struct Connect: AWSService {
         content: [LocaleCode: String],
         instanceId: String,
         notificationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotificationContentResponse {
         let input = UpdateNotificationContentRequest(
             content: content, 
@@ -13972,7 +13972,7 @@ public struct Connect: AWSService {
     /// Instructs Connect Customer to resume the authentication process. The subsequent actions depend on the request body contents:    If a code is provided: Connect retrieves the identity information from Amazon Cognito and imports it into Connect Customer Profiles.    If an error is provided: The error branch of the Authenticate Customer block is executed.    The API returns a success response to acknowledge the request. However, the interaction and exchange of identity information occur asynchronously after the response is returned.
     @Sendable
     @inlinable
-    public func updateParticipantAuthentication(_ input: UpdateParticipantAuthenticationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateParticipantAuthenticationResponse {
+    public func updateParticipantAuthentication(_ input: UpdateParticipantAuthenticationRequest, logger: Logger = .current) async throws -> UpdateParticipantAuthenticationResponse {
         try await self.client.execute(
             operation: "UpdateParticipantAuthentication", 
             path: "/contact/update-participant-authentication", 
@@ -13998,7 +13998,7 @@ public struct Connect: AWSService {
         errorDescription: String? = nil,
         instanceId: String,
         state: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateParticipantAuthenticationResponse {
         let input = UpdateParticipantAuthenticationRequest(
             code: code, 
@@ -14013,7 +14013,7 @@ public struct Connect: AWSService {
     /// Updates timeouts for when human chat participants are to be considered idle, and when agents are automatically disconnected from a chat due to idleness. You can set four timers:   Customer idle timeout   Customer auto-disconnect timeout   Agent idle timeout   Agent auto-disconnect timeout   For more information about how chat timeouts work, see  Set up chat timeouts for human participants.
     @Sendable
     @inlinable
-    public func updateParticipantRoleConfig(_ input: UpdateParticipantRoleConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateParticipantRoleConfigResponse {
+    public func updateParticipantRoleConfig(_ input: UpdateParticipantRoleConfigRequest, logger: Logger = .current) async throws -> UpdateParticipantRoleConfigResponse {
         try await self.client.execute(
             operation: "UpdateParticipantRoleConfig", 
             path: "/contact/participant-role-config/{InstanceId}/{ContactId}", 
@@ -14035,7 +14035,7 @@ public struct Connect: AWSService {
         channelConfiguration: UpdateParticipantRoleConfigChannelInfo,
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateParticipantRoleConfigResponse {
         let input = UpdateParticipantRoleConfigRequest(
             channelConfiguration: channelConfiguration, 
@@ -14048,7 +14048,7 @@ public struct Connect: AWSService {
     /// Updates your claimed phone number from its current Connect Customer instance or traffic distribution group to another Connect Customer instance or traffic distribution group in the same Amazon Web Services Region.  After using this API, you must verify that the phone number is attached to the correct flow in the target instance or traffic distribution group. You need to do this because the API switches only the phone number to a new instance or traffic distribution group. It doesn't migrate the flow configuration of the phone number, too. You can call DescribePhoneNumber API to verify the status of a previous UpdatePhoneNumber operation.
     @Sendable
     @inlinable
-    public func updatePhoneNumber(_ input: UpdatePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePhoneNumberResponse {
+    public func updatePhoneNumber(_ input: UpdatePhoneNumberRequest, logger: Logger = .current) async throws -> UpdatePhoneNumberResponse {
         try await self.client.execute(
             operation: "UpdatePhoneNumber", 
             path: "/phone-number/{PhoneNumberId}", 
@@ -14072,7 +14072,7 @@ public struct Connect: AWSService {
         instanceId: String? = nil,
         phoneNumberId: String,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePhoneNumberResponse {
         let input = UpdatePhoneNumberRequest(
             clientToken: clientToken, 
@@ -14086,7 +14086,7 @@ public struct Connect: AWSService {
     /// Updates a phone number’s metadata.  To verify the status of a previous UpdatePhoneNumberMetadata operation, call the DescribePhoneNumber API.
     @Sendable
     @inlinable
-    public func updatePhoneNumberMetadata(_ input: UpdatePhoneNumberMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updatePhoneNumberMetadata(_ input: UpdatePhoneNumberMetadataRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdatePhoneNumberMetadata", 
             path: "/phone-number/{PhoneNumberId}/metadata", 
@@ -14108,7 +14108,7 @@ public struct Connect: AWSService {
         clientToken: String? = UpdatePhoneNumberMetadataRequest.idempotencyToken(),
         phoneNumberDescription: String? = nil,
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdatePhoneNumberMetadataRequest(
             clientToken: clientToken, 
@@ -14121,7 +14121,7 @@ public struct Connect: AWSService {
     /// Updates a predefined attribute for the specified Connect Customer instance. A predefined attribute is made up of a name and a value. For the predefined attributes per instance quota, see Connect Customer quotas.  Use cases  Following are common uses cases for this API:   Update routing proficiency (for example, agent certification) that has predefined values (for example, a list of possible certifications). For more information, see Create predefined attributes for routing contacts to agents.   Update an attribute for business unit name that has a list of predefined business unit names used in your organization. This is a use case where information for a contact varies between transfers or conferences. For more information, see Use contact segment attributes.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
-    public func updatePredefinedAttribute(_ input: UpdatePredefinedAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updatePredefinedAttribute(_ input: UpdatePredefinedAttributeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdatePredefinedAttribute", 
             path: "/predefined-attributes/{InstanceId}/{Name}", 
@@ -14147,7 +14147,7 @@ public struct Connect: AWSService {
         name: String,
         purposes: [String]? = nil,
         values: PredefinedAttributeValues? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdatePredefinedAttributeRequest(
             attributeConfiguration: attributeConfiguration, 
@@ -14162,7 +14162,7 @@ public struct Connect: AWSService {
     /// Updates a prompt.
     @Sendable
     @inlinable
-    public func updatePrompt(_ input: UpdatePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePromptResponse {
+    public func updatePrompt(_ input: UpdatePromptRequest, logger: Logger = .current) async throws -> UpdatePromptResponse {
         try await self.client.execute(
             operation: "UpdatePrompt", 
             path: "/prompts/{InstanceId}/{PromptId}", 
@@ -14188,7 +14188,7 @@ public struct Connect: AWSService {
         name: String? = nil,
         promptId: String,
         s3Uri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePromptResponse {
         let input = UpdatePromptRequest(
             description: description, 
@@ -14203,7 +14203,7 @@ public struct Connect: AWSService {
     /// Updates the hours of operation for the specified queue.
     @Sendable
     @inlinable
-    public func updateQueueHoursOfOperation(_ input: UpdateQueueHoursOfOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQueueHoursOfOperation(_ input: UpdateQueueHoursOfOperationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQueueHoursOfOperation", 
             path: "/queues/{InstanceId}/{QueueId}/hours-of-operation", 
@@ -14225,7 +14225,7 @@ public struct Connect: AWSService {
         hoursOfOperationId: String,
         instanceId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQueueHoursOfOperationRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -14238,7 +14238,7 @@ public struct Connect: AWSService {
     /// Updates the maximum number of contacts allowed in a queue before it is considered full.
     @Sendable
     @inlinable
-    public func updateQueueMaxContacts(_ input: UpdateQueueMaxContactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQueueMaxContacts(_ input: UpdateQueueMaxContactsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQueueMaxContacts", 
             path: "/queues/{InstanceId}/{QueueId}/max-contacts", 
@@ -14260,7 +14260,7 @@ public struct Connect: AWSService {
         instanceId: String,
         maxContacts: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQueueMaxContactsRequest(
             instanceId: instanceId, 
@@ -14273,7 +14273,7 @@ public struct Connect: AWSService {
     /// Updates the name and description of a queue. At least Name or Description must be provided.
     @Sendable
     @inlinable
-    public func updateQueueName(_ input: UpdateQueueNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQueueName(_ input: UpdateQueueNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQueueName", 
             path: "/queues/{InstanceId}/{QueueId}/name", 
@@ -14297,7 +14297,7 @@ public struct Connect: AWSService {
         instanceId: String,
         name: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQueueNameRequest(
             description: description, 
@@ -14311,7 +14311,7 @@ public struct Connect: AWSService {
     /// Updates the outbound caller ID name, number, and outbound whisper flow for a specified queue.    If the phone number is claimed to a traffic distribution group that was created in the same Region as the Connect Customer instance where you are calling this API, then you can use a full phone number ARN or a UUID for OutboundCallerIdNumberId. However, if the phone number is claimed to a traffic distribution group that is in one Region, and you are calling this API from an instance in another Amazon Web Services Region that is associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.   Only use the phone number ARN format that doesn't contain instance in the path, for example, arn:aws:connect:us-east-1:1234567890:phone-number/uuid. This is the same ARN format that is returned when you call the ListPhoneNumbersV2 API.   If you plan to use IAM policies to allow/deny access to this API for phone number resources claimed to a traffic distribution group, see Allow or Deny queue API actions for phone numbers in a replica Region.
     @Sendable
     @inlinable
-    public func updateQueueOutboundCallerConfig(_ input: UpdateQueueOutboundCallerConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQueueOutboundCallerConfig(_ input: UpdateQueueOutboundCallerConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQueueOutboundCallerConfig", 
             path: "/queues/{InstanceId}/{QueueId}/outbound-caller-config", 
@@ -14333,7 +14333,7 @@ public struct Connect: AWSService {
         instanceId: String,
         outboundCallerConfig: OutboundCallerConfig,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQueueOutboundCallerConfigRequest(
             instanceId: instanceId, 
@@ -14346,7 +14346,7 @@ public struct Connect: AWSService {
     /// Updates the outbound email address Id for a specified queue.
     @Sendable
     @inlinable
-    public func updateQueueOutboundEmailConfig(_ input: UpdateQueueOutboundEmailConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQueueOutboundEmailConfig(_ input: UpdateQueueOutboundEmailConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQueueOutboundEmailConfig", 
             path: "/queues/{InstanceId}/{QueueId}/outbound-email-config", 
@@ -14368,7 +14368,7 @@ public struct Connect: AWSService {
         instanceId: String,
         outboundEmailConfig: OutboundEmailConfig,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQueueOutboundEmailConfigRequest(
             instanceId: instanceId, 
@@ -14381,7 +14381,7 @@ public struct Connect: AWSService {
     /// Updates the status of the queue.
     @Sendable
     @inlinable
-    public func updateQueueStatus(_ input: UpdateQueueStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQueueStatus(_ input: UpdateQueueStatusRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQueueStatus", 
             path: "/queues/{InstanceId}/{QueueId}/status", 
@@ -14403,7 +14403,7 @@ public struct Connect: AWSService {
         instanceId: String,
         queueId: String,
         status: QueueStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQueueStatusRequest(
             instanceId: instanceId, 
@@ -14416,7 +14416,7 @@ public struct Connect: AWSService {
     /// Updates the configuration settings for the specified quick connect.
     @Sendable
     @inlinable
-    public func updateQuickConnectConfig(_ input: UpdateQuickConnectConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQuickConnectConfig(_ input: UpdateQuickConnectConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQuickConnectConfig", 
             path: "/quick-connects/{InstanceId}/{QuickConnectId}/config", 
@@ -14438,7 +14438,7 @@ public struct Connect: AWSService {
         instanceId: String,
         quickConnectConfig: QuickConnectConfig,
         quickConnectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQuickConnectConfigRequest(
             instanceId: instanceId, 
@@ -14451,7 +14451,7 @@ public struct Connect: AWSService {
     /// Updates the name and description of a quick connect. The request accepts the following data in JSON format. At least Name or Description must be provided.
     @Sendable
     @inlinable
-    public func updateQuickConnectName(_ input: UpdateQuickConnectNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQuickConnectName(_ input: UpdateQuickConnectNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQuickConnectName", 
             path: "/quick-connects/{InstanceId}/{QuickConnectId}/name", 
@@ -14475,7 +14475,7 @@ public struct Connect: AWSService {
         instanceId: String,
         name: String? = nil,
         quickConnectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQuickConnectNameRequest(
             description: description, 
@@ -14489,7 +14489,7 @@ public struct Connect: AWSService {
     /// Whether agents with this routing profile will have their routing order calculated based on time since their last inbound contact or longest idle time.
     @Sendable
     @inlinable
-    public func updateRoutingProfileAgentAvailabilityTimer(_ input: UpdateRoutingProfileAgentAvailabilityTimerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRoutingProfileAgentAvailabilityTimer(_ input: UpdateRoutingProfileAgentAvailabilityTimerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRoutingProfileAgentAvailabilityTimer", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/agent-availability-timer", 
@@ -14511,7 +14511,7 @@ public struct Connect: AWSService {
         agentAvailabilityTimer: AgentAvailabilityTimer,
         instanceId: String,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRoutingProfileAgentAvailabilityTimerRequest(
             agentAvailabilityTimer: agentAvailabilityTimer, 
@@ -14524,7 +14524,7 @@ public struct Connect: AWSService {
     /// Updates the channels that agents can handle in the Contact Control Panel (CCP) for a routing profile.
     @Sendable
     @inlinable
-    public func updateRoutingProfileConcurrency(_ input: UpdateRoutingProfileConcurrencyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRoutingProfileConcurrency(_ input: UpdateRoutingProfileConcurrencyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRoutingProfileConcurrency", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/concurrency", 
@@ -14546,7 +14546,7 @@ public struct Connect: AWSService {
         instanceId: String,
         mediaConcurrencies: [MediaConcurrency],
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRoutingProfileConcurrencyRequest(
             instanceId: instanceId, 
@@ -14559,7 +14559,7 @@ public struct Connect: AWSService {
     /// Updates the default outbound queue of a routing profile.
     @Sendable
     @inlinable
-    public func updateRoutingProfileDefaultOutboundQueue(_ input: UpdateRoutingProfileDefaultOutboundQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRoutingProfileDefaultOutboundQueue(_ input: UpdateRoutingProfileDefaultOutboundQueueRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRoutingProfileDefaultOutboundQueue", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/default-outbound-queue", 
@@ -14581,7 +14581,7 @@ public struct Connect: AWSService {
         defaultOutboundQueueId: String,
         instanceId: String,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRoutingProfileDefaultOutboundQueueRequest(
             defaultOutboundQueueId: defaultOutboundQueueId, 
@@ -14594,7 +14594,7 @@ public struct Connect: AWSService {
     /// Updates the name and description of a routing profile. The request accepts the following data in JSON format. At least Name or Description must be provided.
     @Sendable
     @inlinable
-    public func updateRoutingProfileName(_ input: UpdateRoutingProfileNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRoutingProfileName(_ input: UpdateRoutingProfileNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRoutingProfileName", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/name", 
@@ -14618,7 +14618,7 @@ public struct Connect: AWSService {
         instanceId: String,
         name: String? = nil,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRoutingProfileNameRequest(
             description: description, 
@@ -14632,7 +14632,7 @@ public struct Connect: AWSService {
     /// Updates the properties associated with a set of queues for a routing profile.
     @Sendable
     @inlinable
-    public func updateRoutingProfileQueues(_ input: UpdateRoutingProfileQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRoutingProfileQueues(_ input: UpdateRoutingProfileQueuesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRoutingProfileQueues", 
             path: "/routing-profiles/{InstanceId}/{RoutingProfileId}/queues", 
@@ -14654,7 +14654,7 @@ public struct Connect: AWSService {
         instanceId: String,
         queueConfigs: [RoutingProfileQueueConfig],
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRoutingProfileQueuesRequest(
             instanceId: instanceId, 
@@ -14667,7 +14667,7 @@ public struct Connect: AWSService {
     /// Updates a rule for the specified Connect Customer instance. Use the Rules Function language to code conditions for the rule.
     @Sendable
     @inlinable
-    public func updateRule(_ input: UpdateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRule(_ input: UpdateRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRule", 
             path: "/rules/{InstanceId}/{RuleId}", 
@@ -14697,7 +14697,7 @@ public struct Connect: AWSService {
         preEvaluationFilters: PreEvaluationFilters? = nil,
         publishStatus: RulePublishStatus,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRuleRequest(
             actions: actions, 
@@ -14714,7 +14714,7 @@ public struct Connect: AWSService {
     /// Updates a security profile. For information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
     @Sendable
     @inlinable
-    public func updateSecurityProfile(_ input: UpdateSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateSecurityProfile(_ input: UpdateSecurityProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateSecurityProfile", 
             path: "/security-profiles/{InstanceId}/{SecurityProfileId}", 
@@ -14754,7 +14754,7 @@ public struct Connect: AWSService {
         permissions: [String]? = nil,
         securityProfileId: String,
         tagRestrictedResources: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateSecurityProfileRequest(
             allowedAccessControlHierarchyGroupId: allowedAccessControlHierarchyGroupId, 
@@ -14776,7 +14776,7 @@ public struct Connect: AWSService {
     /// Updates details about a specific task template in the specified Connect Customer instance. This operation does not support partial updates. Instead it does a full update of template content.
     @Sendable
     @inlinable
-    public func updateTaskTemplate(_ input: UpdateTaskTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTaskTemplateResponse {
+    public func updateTaskTemplate(_ input: UpdateTaskTemplateRequest, logger: Logger = .current) async throws -> UpdateTaskTemplateResponse {
         try await self.client.execute(
             operation: "UpdateTaskTemplate", 
             path: "/instance/{InstanceId}/task/template/{TaskTemplateId}", 
@@ -14812,7 +14812,7 @@ public struct Connect: AWSService {
         selfAssignFlowId: String? = nil,
         status: TaskTemplateStatus? = nil,
         taskTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTaskTemplateResponse {
         let input = UpdateTaskTemplateRequest(
             constraints: constraints, 
@@ -14832,7 +14832,7 @@ public struct Connect: AWSService {
     /// Updates any of the metadata for a test case, such as the name, description, and status or content of an existing test case. This API doesn't allow customers to update the tags of the test case resource for the specified Amazon Connect instance.
     @Sendable
     @inlinable
-    public func updateTestCase(_ input: UpdateTestCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTestCaseResponse {
+    public func updateTestCase(_ input: UpdateTestCaseRequest, logger: Logger = .current) async throws -> UpdateTestCaseResponse {
         try await self.client.execute(
             operation: "UpdateTestCase", 
             path: "/test-cases/{InstanceId}/{TestCaseId}", 
@@ -14868,7 +14868,7 @@ public struct Connect: AWSService {
         name: String? = nil,
         status: TestCaseStatus? = nil,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTestCaseResponse {
         let input = UpdateTestCaseRequest(
             content: content, 
@@ -14890,7 +14890,7 @@ public struct Connect: AWSService {
     /// TrafficDistributionGroup data type). If you call UpdateTrafficDistribution with a modified SignInConfig and a non-default TrafficDistributionGroup, an InvalidRequestException is returned.  For more information about updating a traffic distribution group, see Update telephony traffic distribution across Amazon Web Services Regions in the Connect Customer Administrator Guide.   Important things to know    Invoke the UpdateTrafficDistribution API in the region that should handle traffic.
     @Sendable
     @inlinable
-    public func updateTrafficDistribution(_ input: UpdateTrafficDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrafficDistributionResponse {
+    public func updateTrafficDistribution(_ input: UpdateTrafficDistributionRequest, logger: Logger = .current) async throws -> UpdateTrafficDistributionResponse {
         try await self.client.execute(
             operation: "UpdateTrafficDistribution", 
             path: "/traffic-distribution/{Id}", 
@@ -14916,7 +14916,7 @@ public struct Connect: AWSService {
         id: String,
         signInConfig: SignInConfig? = nil,
         telephonyConfig: TelephonyConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrafficDistributionResponse {
         let input = UpdateTrafficDistributionRequest(
             agentConfig: agentConfig, 
@@ -14930,7 +14930,7 @@ public struct Connect: AWSService {
     /// Updates the configuration settings for the specified user, including per-channel auto-accept and after contact work (ACW) timeout settings.  This operation replaces the UpdateUserPhoneConfig API. While UpdateUserPhoneConfig applies the same ACW timeout to all channels, UpdateUserConfig allows you to set different auto-accept and ACW timeout values for each channel type.
     @Sendable
     @inlinable
-    public func updateUserConfig(_ input: UpdateUserConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserConfig(_ input: UpdateUserConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserConfig", 
             path: "/users/{InstanceId}/{UserId}/config", 
@@ -14960,7 +14960,7 @@ public struct Connect: AWSService {
         phoneNumberConfigs: [PhoneNumberConfig]? = nil,
         userId: String,
         voiceEnhancementConfigs: [VoiceEnhancementConfig]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserConfigRequest(
             afterContactWorkConfigs: afterContactWorkConfigs, 
@@ -14977,7 +14977,7 @@ public struct Connect: AWSService {
     /// Assigns the specified hierarchy group to the specified user.
     @Sendable
     @inlinable
-    public func updateUserHierarchy(_ input: UpdateUserHierarchyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserHierarchy(_ input: UpdateUserHierarchyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserHierarchy", 
             path: "/users/{InstanceId}/{UserId}/hierarchy", 
@@ -14999,7 +14999,7 @@ public struct Connect: AWSService {
         hierarchyGroupId: String? = nil,
         instanceId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserHierarchyRequest(
             hierarchyGroupId: hierarchyGroupId, 
@@ -15012,7 +15012,7 @@ public struct Connect: AWSService {
     /// Updates the name of the user hierarchy group.
     @Sendable
     @inlinable
-    public func updateUserHierarchyGroupName(_ input: UpdateUserHierarchyGroupNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserHierarchyGroupName(_ input: UpdateUserHierarchyGroupNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserHierarchyGroupName", 
             path: "/user-hierarchy-groups/{InstanceId}/{HierarchyGroupId}/name", 
@@ -15034,7 +15034,7 @@ public struct Connect: AWSService {
         hierarchyGroupId: String,
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserHierarchyGroupNameRequest(
             hierarchyGroupId: hierarchyGroupId, 
@@ -15047,7 +15047,7 @@ public struct Connect: AWSService {
     /// Updates the user hierarchy structure: add, remove, and rename user hierarchy levels.
     @Sendable
     @inlinable
-    public func updateUserHierarchyStructure(_ input: UpdateUserHierarchyStructureRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserHierarchyStructure(_ input: UpdateUserHierarchyStructureRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserHierarchyStructure", 
             path: "/user-hierarchy-structure/{InstanceId}", 
@@ -15067,7 +15067,7 @@ public struct Connect: AWSService {
     public func updateUserHierarchyStructure(
         hierarchyStructure: HierarchyStructureUpdate,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserHierarchyStructureRequest(
             hierarchyStructure: hierarchyStructure, 
@@ -15079,7 +15079,7 @@ public struct Connect: AWSService {
     /// Updates the identity information for the specified user.  We strongly recommend limiting who has the ability to invoke UpdateUserIdentityInfo. Someone with that ability can change the login credentials of other users by changing their email address. This poses a security risk to your organization. They can change the email address of a user to the attacker's email address, and then reset the password through email. For more information, see Best Practices for Security Profiles in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func updateUserIdentityInfo(_ input: UpdateUserIdentityInfoRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserIdentityInfo(_ input: UpdateUserIdentityInfoRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserIdentityInfo", 
             path: "/users/{InstanceId}/{UserId}/identity-info", 
@@ -15101,7 +15101,7 @@ public struct Connect: AWSService {
         identityInfo: UserIdentityInfo,
         instanceId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserIdentityInfoRequest(
             identityInfo: identityInfo, 
@@ -15114,7 +15114,7 @@ public struct Connect: AWSService {
     /// Updates the status of a notification for a specific user, such as marking it as read or hidden. Users can only update notification status for notifications that have been sent to them. READ status deprioritizes the notification and greys it out, while HIDDEN status removes it from the notification widget.
     @Sendable
     @inlinable
-    public func updateUserNotificationStatus(_ input: UpdateUserNotificationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserNotificationStatusResponse {
+    public func updateUserNotificationStatus(_ input: UpdateUserNotificationStatusRequest, logger: Logger = .current) async throws -> UpdateUserNotificationStatusResponse {
         try await self.client.execute(
             operation: "UpdateUserNotificationStatus", 
             path: "/users/{InstanceId}/{UserId}/notifications/{NotificationId}", 
@@ -15142,7 +15142,7 @@ public struct Connect: AWSService {
         notificationId: String,
         status: NotificationStatus,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserNotificationStatusResponse {
         let input = UpdateUserNotificationStatusRequest(
             instanceId: instanceId, 
@@ -15158,7 +15158,7 @@ public struct Connect: AWSService {
     /// Updates the phone configuration settings for the specified user.  We recommend using the UpdateUserConfig API, which supports additional functionality that is not available in the UpdateUserPhoneConfig API, such as voice enhancement settings and per-channel configuration for auto-accept and After Contact Work (ACW) timeouts. In comparison, the UpdateUserPhoneConfig API will always set the same ACW timeouts to all channels the user handles.
     @Sendable
     @inlinable
-    public func updateUserPhoneConfig(_ input: UpdateUserPhoneConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserPhoneConfig(_ input: UpdateUserPhoneConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserPhoneConfig", 
             path: "/users/{InstanceId}/{UserId}/phone-config", 
@@ -15180,7 +15180,7 @@ public struct Connect: AWSService {
         instanceId: String,
         phoneConfig: UserPhoneConfig,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserPhoneConfigRequest(
             instanceId: instanceId, 
@@ -15193,7 +15193,7 @@ public struct Connect: AWSService {
     /// Updates the properties associated with the proficiencies of a user.
     @Sendable
     @inlinable
-    public func updateUserProficiencies(_ input: UpdateUserProficienciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserProficiencies(_ input: UpdateUserProficienciesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserProficiencies", 
             path: "/users/{InstanceId}/{UserId}/proficiencies", 
@@ -15215,7 +15215,7 @@ public struct Connect: AWSService {
         instanceId: String,
         userId: String,
         userProficiencies: [UserProficiency],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserProficienciesRequest(
             instanceId: instanceId, 
@@ -15228,7 +15228,7 @@ public struct Connect: AWSService {
     /// Assigns the specified routing profile to the specified user.
     @Sendable
     @inlinable
-    public func updateUserRoutingProfile(_ input: UpdateUserRoutingProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserRoutingProfile(_ input: UpdateUserRoutingProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserRoutingProfile", 
             path: "/users/{InstanceId}/{UserId}/routing-profile", 
@@ -15250,7 +15250,7 @@ public struct Connect: AWSService {
         instanceId: String,
         routingProfileId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserRoutingProfileRequest(
             instanceId: instanceId, 
@@ -15263,7 +15263,7 @@ public struct Connect: AWSService {
     /// Assigns the specified security profiles to the specified user.
     @Sendable
     @inlinable
-    public func updateUserSecurityProfiles(_ input: UpdateUserSecurityProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserSecurityProfiles(_ input: UpdateUserSecurityProfilesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserSecurityProfiles", 
             path: "/users/{InstanceId}/{UserId}/security-profiles", 
@@ -15285,7 +15285,7 @@ public struct Connect: AWSService {
         instanceId: String,
         securityProfileIds: [String],
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserSecurityProfilesRequest(
             instanceId: instanceId, 
@@ -15298,7 +15298,7 @@ public struct Connect: AWSService {
     /// Updates the view content of the given view identifier in the specified Connect Customer instance. It performs content validation if Status is set to SAVED and performs full content validation if Status is PUBLISHED. Note that the $SAVED alias' content will always be updated, but the $LATEST alias' content will only be updated if Status is PUBLISHED.
     @Sendable
     @inlinable
-    public func updateViewContent(_ input: UpdateViewContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateViewContentResponse {
+    public func updateViewContent(_ input: UpdateViewContentRequest, logger: Logger = .current) async throws -> UpdateViewContentResponse {
         try await self.client.execute(
             operation: "UpdateViewContent", 
             path: "/views/{InstanceId}/{ViewId}", 
@@ -15322,7 +15322,7 @@ public struct Connect: AWSService {
         instanceId: String,
         status: ViewStatus,
         viewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateViewContentResponse {
         let input = UpdateViewContentRequest(
             content: content, 
@@ -15336,7 +15336,7 @@ public struct Connect: AWSService {
     /// Updates the view metadata. Note that either Name or Description must be provided.
     @Sendable
     @inlinable
-    public func updateViewMetadata(_ input: UpdateViewMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateViewMetadataResponse {
+    public func updateViewMetadata(_ input: UpdateViewMetadataRequest, logger: Logger = .current) async throws -> UpdateViewMetadataResponse {
         try await self.client.execute(
             operation: "UpdateViewMetadata", 
             path: "/views/{InstanceId}/{ViewId}/metadata", 
@@ -15360,7 +15360,7 @@ public struct Connect: AWSService {
         instanceId: String,
         name: String? = nil,
         viewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateViewMetadataResponse {
         let input = UpdateViewMetadataRequest(
             description: description, 
@@ -15374,7 +15374,7 @@ public struct Connect: AWSService {
     /// Updates the metadata of a workspace, such as its name and description.
     @Sendable
     @inlinable
-    public func updateWorkspaceMetadata(_ input: UpdateWorkspaceMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceMetadataResponse {
+    public func updateWorkspaceMetadata(_ input: UpdateWorkspaceMetadataRequest, logger: Logger = .current) async throws -> UpdateWorkspaceMetadataResponse {
         try await self.client.execute(
             operation: "UpdateWorkspaceMetadata", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/metadata", 
@@ -15400,7 +15400,7 @@ public struct Connect: AWSService {
         name: String? = nil,
         title: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceMetadataResponse {
         let input = UpdateWorkspaceMetadataRequest(
             description: description, 
@@ -15415,7 +15415,7 @@ public struct Connect: AWSService {
     /// Updates the configuration of a page in a workspace, including the associated view and input data.
     @Sendable
     @inlinable
-    public func updateWorkspacePage(_ input: UpdateWorkspacePageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspacePageResponse {
+    public func updateWorkspacePage(_ input: UpdateWorkspacePageRequest, logger: Logger = .current) async throws -> UpdateWorkspacePageResponse {
         try await self.client.execute(
             operation: "UpdateWorkspacePage", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/pages/{Page}", 
@@ -15445,7 +15445,7 @@ public struct Connect: AWSService {
         resourceArn: String? = nil,
         slug: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspacePageResponse {
         let input = UpdateWorkspacePageRequest(
             inputData: inputData, 
@@ -15462,7 +15462,7 @@ public struct Connect: AWSService {
     /// Updates the theme configuration for a workspace, including colors and styling.
     @Sendable
     @inlinable
-    public func updateWorkspaceTheme(_ input: UpdateWorkspaceThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceThemeResponse {
+    public func updateWorkspaceTheme(_ input: UpdateWorkspaceThemeRequest, logger: Logger = .current) async throws -> UpdateWorkspaceThemeResponse {
         try await self.client.execute(
             operation: "UpdateWorkspaceTheme", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/theme", 
@@ -15484,7 +15484,7 @@ public struct Connect: AWSService {
         instanceId: String,
         theme: WorkspaceTheme? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceThemeResponse {
         let input = UpdateWorkspaceThemeRequest(
             instanceId: instanceId, 
@@ -15497,7 +15497,7 @@ public struct Connect: AWSService {
     /// Updates the visibility setting of a workspace, controlling whether it is available to all users, assigned users only, or none.
     @Sendable
     @inlinable
-    public func updateWorkspaceVisibility(_ input: UpdateWorkspaceVisibilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceVisibilityResponse {
+    public func updateWorkspaceVisibility(_ input: UpdateWorkspaceVisibilityRequest, logger: Logger = .current) async throws -> UpdateWorkspaceVisibilityResponse {
         try await self.client.execute(
             operation: "UpdateWorkspaceVisibility", 
             path: "/workspaces/{InstanceId}/{WorkspaceId}/visibility", 
@@ -15519,7 +15519,7 @@ public struct Connect: AWSService {
         instanceId: String,
         visibility: Visibility,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceVisibilityResponse {
         let input = UpdateWorkspaceVisibilityRequest(
             instanceId: instanceId, 
@@ -15551,7 +15551,7 @@ extension Connect {
     @inlinable
     public func evaluateDataTableValuesPaginator(
         _ input: EvaluateDataTableValuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<EvaluateDataTableValuesRequest, EvaluateDataTableValuesResponse> {
         return .init(
             input: input,
@@ -15577,7 +15577,7 @@ extension Connect {
         maxResults: Int? = nil,
         timeZone: String? = nil,
         values: [DataTableValueEvaluationSet],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<EvaluateDataTableValuesRequest, EvaluateDataTableValuesResponse> {
         let input = EvaluateDataTableValuesRequest(
             dataTableId: dataTableId, 
@@ -15597,7 +15597,7 @@ extension Connect {
     @inlinable
     public func getCurrentMetricDataPaginator(
         _ input: GetCurrentMetricDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCurrentMetricDataRequest, GetCurrentMetricDataResponse> {
         return .init(
             input: input,
@@ -15625,7 +15625,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         sortCriteria: [CurrentMetricSortCriteria]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCurrentMetricDataRequest, GetCurrentMetricDataResponse> {
         let input = GetCurrentMetricDataRequest(
             currentMetrics: currentMetrics, 
@@ -15646,7 +15646,7 @@ extension Connect {
     @inlinable
     public func getCurrentUserDataPaginator(
         _ input: GetCurrentUserDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCurrentUserDataRequest, GetCurrentUserDataResponse> {
         return .init(
             input: input,
@@ -15668,7 +15668,7 @@ extension Connect {
         filters: UserDataFilters,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCurrentUserDataRequest, GetCurrentUserDataResponse> {
         let input = GetCurrentUserDataRequest(
             filters: filters, 
@@ -15686,7 +15686,7 @@ extension Connect {
     @inlinable
     public func getMetricDataPaginator(
         _ input: GetMetricDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetMetricDataRequest, GetMetricDataResponse> {
         return .init(
             input: input,
@@ -15716,7 +15716,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetMetricDataRequest, GetMetricDataResponse> {
         let input = GetMetricDataRequest(
             endTime: endTime, 
@@ -15738,7 +15738,7 @@ extension Connect {
     @inlinable
     public func getMetricDataV2Paginator(
         _ input: GetMetricDataV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetMetricDataV2Request, GetMetricDataV2Response> {
         return .init(
             input: input,
@@ -15770,7 +15770,7 @@ extension Connect {
         metrics: [MetricV2],
         resourceArn: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetMetricDataV2Request, GetMetricDataV2Response> {
         let input = GetMetricDataV2Request(
             endTime: endTime, 
@@ -15793,7 +15793,7 @@ extension Connect {
     @inlinable
     public func listAgentStatusesPaginator(
         _ input: ListAgentStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentStatusRequest, ListAgentStatusResponse> {
         return .init(
             input: input,
@@ -15815,7 +15815,7 @@ extension Connect {
         agentStatusTypes: [AgentStatusType]? = nil,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentStatusRequest, ListAgentStatusResponse> {
         let input = ListAgentStatusRequest(
             agentStatusTypes: agentStatusTypes, 
@@ -15833,7 +15833,7 @@ extension Connect {
     @inlinable
     public func listApprovedOriginsPaginator(
         _ input: ListApprovedOriginsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApprovedOriginsRequest, ListApprovedOriginsResponse> {
         return .init(
             input: input,
@@ -15853,7 +15853,7 @@ extension Connect {
     public func listApprovedOriginsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApprovedOriginsRequest, ListApprovedOriginsResponse> {
         let input = ListApprovedOriginsRequest(
             instanceId: instanceId, 
@@ -15870,7 +15870,7 @@ extension Connect {
     @inlinable
     public func listAttachedFilesConfigurationsPaginator(
         _ input: ListAttachedFilesConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttachedFilesConfigurationsRequest, ListAttachedFilesConfigurationsResponse> {
         return .init(
             input: input,
@@ -15890,7 +15890,7 @@ extension Connect {
     public func listAttachedFilesConfigurationsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttachedFilesConfigurationsRequest, ListAttachedFilesConfigurationsResponse> {
         let input = ListAttachedFilesConfigurationsRequest(
             instanceId: instanceId, 
@@ -15907,7 +15907,7 @@ extension Connect {
     @inlinable
     public func listAuthenticationProfilesPaginator(
         _ input: ListAuthenticationProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAuthenticationProfilesRequest, ListAuthenticationProfilesResponse> {
         return .init(
             input: input,
@@ -15927,7 +15927,7 @@ extension Connect {
     public func listAuthenticationProfilesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAuthenticationProfilesRequest, ListAuthenticationProfilesResponse> {
         let input = ListAuthenticationProfilesRequest(
             instanceId: instanceId, 
@@ -15944,7 +15944,7 @@ extension Connect {
     @inlinable
     public func listBotsPaginator(
         _ input: ListBotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotsRequest, ListBotsResponse> {
         return .init(
             input: input,
@@ -15966,7 +15966,7 @@ extension Connect {
         instanceId: String,
         lexVersion: LexVersion,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotsRequest, ListBotsResponse> {
         let input = ListBotsRequest(
             instanceId: instanceId, 
@@ -15984,7 +15984,7 @@ extension Connect {
     @inlinable
     public func listChildHoursOfOperationsPaginator(
         _ input: ListChildHoursOfOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChildHoursOfOperationsRequest, ListChildHoursOfOperationsResponse> {
         return .init(
             input: input,
@@ -16006,7 +16006,7 @@ extension Connect {
         hoursOfOperationId: String,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChildHoursOfOperationsRequest, ListChildHoursOfOperationsResponse> {
         let input = ListChildHoursOfOperationsRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -16024,7 +16024,7 @@ extension Connect {
     @inlinable
     public func listContactEvaluationsPaginator(
         _ input: ListContactEvaluationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactEvaluationsRequest, ListContactEvaluationsResponse> {
         return .init(
             input: input,
@@ -16044,7 +16044,7 @@ extension Connect {
     public func listContactEvaluationsPaginator(
         contactId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactEvaluationsRequest, ListContactEvaluationsResponse> {
         let input = ListContactEvaluationsRequest(
             contactId: contactId, 
@@ -16061,7 +16061,7 @@ extension Connect {
     @inlinable
     public func listContactFlowModuleAliasesPaginator(
         _ input: ListContactFlowModuleAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactFlowModuleAliasesRequest, ListContactFlowModuleAliasesResponse> {
         return .init(
             input: input,
@@ -16083,7 +16083,7 @@ extension Connect {
         contactFlowModuleId: String,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactFlowModuleAliasesRequest, ListContactFlowModuleAliasesResponse> {
         let input = ListContactFlowModuleAliasesRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -16101,7 +16101,7 @@ extension Connect {
     @inlinable
     public func listContactFlowModuleVersionsPaginator(
         _ input: ListContactFlowModuleVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactFlowModuleVersionsRequest, ListContactFlowModuleVersionsResponse> {
         return .init(
             input: input,
@@ -16123,7 +16123,7 @@ extension Connect {
         contactFlowModuleId: String,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactFlowModuleVersionsRequest, ListContactFlowModuleVersionsResponse> {
         let input = ListContactFlowModuleVersionsRequest(
             contactFlowModuleId: contactFlowModuleId, 
@@ -16141,7 +16141,7 @@ extension Connect {
     @inlinable
     public func listContactFlowModulesPaginator(
         _ input: ListContactFlowModulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactFlowModulesRequest, ListContactFlowModulesResponse> {
         return .init(
             input: input,
@@ -16163,7 +16163,7 @@ extension Connect {
         contactFlowModuleState: ContactFlowModuleState? = nil,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactFlowModulesRequest, ListContactFlowModulesResponse> {
         let input = ListContactFlowModulesRequest(
             contactFlowModuleState: contactFlowModuleState, 
@@ -16181,7 +16181,7 @@ extension Connect {
     @inlinable
     public func listContactFlowVersionsPaginator(
         _ input: ListContactFlowVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactFlowVersionsRequest, ListContactFlowVersionsResponse> {
         return .init(
             input: input,
@@ -16203,7 +16203,7 @@ extension Connect {
         contactFlowId: String,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactFlowVersionsRequest, ListContactFlowVersionsResponse> {
         let input = ListContactFlowVersionsRequest(
             contactFlowId: contactFlowId, 
@@ -16221,7 +16221,7 @@ extension Connect {
     @inlinable
     public func listContactFlowsPaginator(
         _ input: ListContactFlowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactFlowsRequest, ListContactFlowsResponse> {
         return .init(
             input: input,
@@ -16243,7 +16243,7 @@ extension Connect {
         contactFlowTypes: [ContactFlowType]? = nil,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactFlowsRequest, ListContactFlowsResponse> {
         let input = ListContactFlowsRequest(
             contactFlowTypes: contactFlowTypes, 
@@ -16261,7 +16261,7 @@ extension Connect {
     @inlinable
     public func listContactReferencesPaginator(
         _ input: ListContactReferencesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactReferencesRequest, ListContactReferencesResponse> {
         return .init(
             input: input,
@@ -16283,7 +16283,7 @@ extension Connect {
         contactId: String,
         instanceId: String,
         referenceTypes: [ReferenceType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactReferencesRequest, ListContactReferencesResponse> {
         let input = ListContactReferencesRequest(
             contactId: contactId, 
@@ -16301,7 +16301,7 @@ extension Connect {
     @inlinable
     public func listDataTableAttributesPaginator(
         _ input: ListDataTableAttributesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataTableAttributesRequest, ListDataTableAttributesResponse> {
         return .init(
             input: input,
@@ -16325,7 +16325,7 @@ extension Connect {
         dataTableId: String,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataTableAttributesRequest, ListDataTableAttributesResponse> {
         let input = ListDataTableAttributesRequest(
             attributeIds: attributeIds, 
@@ -16344,7 +16344,7 @@ extension Connect {
     @inlinable
     public func listDataTablePrimaryValuesPaginator(
         _ input: ListDataTablePrimaryValuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataTablePrimaryValuesRequest, ListDataTablePrimaryValuesResponse> {
         return .init(
             input: input,
@@ -16370,7 +16370,7 @@ extension Connect {
         maxResults: Int? = nil,
         primaryAttributeValues: [PrimaryAttributeValueFilter]? = nil,
         recordIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataTablePrimaryValuesRequest, ListDataTablePrimaryValuesResponse> {
         let input = ListDataTablePrimaryValuesRequest(
             dataTableId: dataTableId, 
@@ -16390,7 +16390,7 @@ extension Connect {
     @inlinable
     public func listDataTableValuesPaginator(
         _ input: ListDataTableValuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataTableValuesRequest, ListDataTableValuesResponse> {
         return .init(
             input: input,
@@ -16416,7 +16416,7 @@ extension Connect {
         maxResults: Int? = nil,
         primaryAttributeValues: [PrimaryAttributeValueFilter]? = nil,
         recordIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataTableValuesRequest, ListDataTableValuesResponse> {
         let input = ListDataTableValuesRequest(
             dataTableId: dataTableId, 
@@ -16436,7 +16436,7 @@ extension Connect {
     @inlinable
     public func listDataTablesPaginator(
         _ input: ListDataTablesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataTablesRequest, ListDataTablesResponse> {
         return .init(
             input: input,
@@ -16456,7 +16456,7 @@ extension Connect {
     public func listDataTablesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataTablesRequest, ListDataTablesResponse> {
         let input = ListDataTablesRequest(
             instanceId: instanceId, 
@@ -16473,7 +16473,7 @@ extension Connect {
     @inlinable
     public func listDefaultVocabulariesPaginator(
         _ input: ListDefaultVocabulariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDefaultVocabulariesRequest, ListDefaultVocabulariesResponse> {
         return .init(
             input: input,
@@ -16495,7 +16495,7 @@ extension Connect {
         instanceId: String,
         languageCode: VocabularyLanguageCode? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDefaultVocabulariesRequest, ListDefaultVocabulariesResponse> {
         let input = ListDefaultVocabulariesRequest(
             instanceId: instanceId, 
@@ -16513,7 +16513,7 @@ extension Connect {
     @inlinable
     public func listEntitySecurityProfilesPaginator(
         _ input: ListEntitySecurityProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntitySecurityProfilesRequest, ListEntitySecurityProfilesResponse> {
         return .init(
             input: input,
@@ -16537,7 +16537,7 @@ extension Connect {
         entityType: EntityType,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntitySecurityProfilesRequest, ListEntitySecurityProfilesResponse> {
         let input = ListEntitySecurityProfilesRequest(
             entityArn: entityArn, 
@@ -16556,7 +16556,7 @@ extension Connect {
     @inlinable
     public func listEvaluationFormAIVersionsPaginator(
         _ input: ListEvaluationFormAIVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEvaluationFormAIVersionsRequest, ListEvaluationFormAIVersionsResponse> {
         return .init(
             input: input,
@@ -16578,7 +16578,7 @@ extension Connect {
         contactInteractionType: ContactInteractionType,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEvaluationFormAIVersionsRequest, ListEvaluationFormAIVersionsResponse> {
         let input = ListEvaluationFormAIVersionsRequest(
             contactInteractionType: contactInteractionType, 
@@ -16596,7 +16596,7 @@ extension Connect {
     @inlinable
     public func listEvaluationFormVersionsPaginator(
         _ input: ListEvaluationFormVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEvaluationFormVersionsRequest, ListEvaluationFormVersionsResponse> {
         return .init(
             input: input,
@@ -16618,7 +16618,7 @@ extension Connect {
         evaluationFormId: String,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEvaluationFormVersionsRequest, ListEvaluationFormVersionsResponse> {
         let input = ListEvaluationFormVersionsRequest(
             evaluationFormId: evaluationFormId, 
@@ -16636,7 +16636,7 @@ extension Connect {
     @inlinable
     public func listEvaluationFormsPaginator(
         _ input: ListEvaluationFormsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEvaluationFormsRequest, ListEvaluationFormsResponse> {
         return .init(
             input: input,
@@ -16656,7 +16656,7 @@ extension Connect {
     public func listEvaluationFormsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEvaluationFormsRequest, ListEvaluationFormsResponse> {
         let input = ListEvaluationFormsRequest(
             instanceId: instanceId, 
@@ -16673,7 +16673,7 @@ extension Connect {
     @inlinable
     public func listExtractionDefinitionsPaginator(
         _ input: ListExtractionDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExtractionDefinitionsRequest, ListExtractionDefinitionsResponse> {
         return .init(
             input: input,
@@ -16693,7 +16693,7 @@ extension Connect {
     public func listExtractionDefinitionsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExtractionDefinitionsRequest, ListExtractionDefinitionsResponse> {
         let input = ListExtractionDefinitionsRequest(
             instanceId: instanceId, 
@@ -16710,7 +16710,7 @@ extension Connect {
     @inlinable
     public func listFlowAssociationsPaginator(
         _ input: ListFlowAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowAssociationsRequest, ListFlowAssociationsResponse> {
         return .init(
             input: input,
@@ -16732,7 +16732,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         resourceType: ListFlowAssociationResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowAssociationsRequest, ListFlowAssociationsResponse> {
         let input = ListFlowAssociationsRequest(
             instanceId: instanceId, 
@@ -16750,7 +16750,7 @@ extension Connect {
     @inlinable
     public func listHoursOfOperationOverridesPaginator(
         _ input: ListHoursOfOperationOverridesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHoursOfOperationOverridesRequest, ListHoursOfOperationOverridesResponse> {
         return .init(
             input: input,
@@ -16772,7 +16772,7 @@ extension Connect {
         hoursOfOperationId: String,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHoursOfOperationOverridesRequest, ListHoursOfOperationOverridesResponse> {
         let input = ListHoursOfOperationOverridesRequest(
             hoursOfOperationId: hoursOfOperationId, 
@@ -16790,7 +16790,7 @@ extension Connect {
     @inlinable
     public func listHoursOfOperationsPaginator(
         _ input: ListHoursOfOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHoursOfOperationsRequest, ListHoursOfOperationsResponse> {
         return .init(
             input: input,
@@ -16810,7 +16810,7 @@ extension Connect {
     public func listHoursOfOperationsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHoursOfOperationsRequest, ListHoursOfOperationsResponse> {
         let input = ListHoursOfOperationsRequest(
             instanceId: instanceId, 
@@ -16827,7 +16827,7 @@ extension Connect {
     @inlinable
     public func listInstanceAttributesPaginator(
         _ input: ListInstanceAttributesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstanceAttributesRequest, ListInstanceAttributesResponse> {
         return .init(
             input: input,
@@ -16847,7 +16847,7 @@ extension Connect {
     public func listInstanceAttributesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstanceAttributesRequest, ListInstanceAttributesResponse> {
         let input = ListInstanceAttributesRequest(
             instanceId: instanceId, 
@@ -16864,7 +16864,7 @@ extension Connect {
     @inlinable
     public func listInstanceStorageConfigsPaginator(
         _ input: ListInstanceStorageConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstanceStorageConfigsRequest, ListInstanceStorageConfigsResponse> {
         return .init(
             input: input,
@@ -16886,7 +16886,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         resourceType: InstanceStorageResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstanceStorageConfigsRequest, ListInstanceStorageConfigsResponse> {
         let input = ListInstanceStorageConfigsRequest(
             instanceId: instanceId, 
@@ -16904,7 +16904,7 @@ extension Connect {
     @inlinable
     public func listInstancesPaginator(
         _ input: ListInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         return .init(
             input: input,
@@ -16922,7 +16922,7 @@ extension Connect {
     @inlinable
     public func listInstancesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         let input = ListInstancesRequest(
             maxResults: maxResults
@@ -16938,7 +16938,7 @@ extension Connect {
     @inlinable
     public func listIntegrationAssociationsPaginator(
         _ input: ListIntegrationAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntegrationAssociationsRequest, ListIntegrationAssociationsResponse> {
         return .init(
             input: input,
@@ -16962,7 +16962,7 @@ extension Connect {
         integrationArn: String? = nil,
         integrationType: IntegrationType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntegrationAssociationsRequest, ListIntegrationAssociationsResponse> {
         let input = ListIntegrationAssociationsRequest(
             instanceId: instanceId, 
@@ -16981,7 +16981,7 @@ extension Connect {
     @inlinable
     public func listLambdaFunctionsPaginator(
         _ input: ListLambdaFunctionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLambdaFunctionsRequest, ListLambdaFunctionsResponse> {
         return .init(
             input: input,
@@ -17001,7 +17001,7 @@ extension Connect {
     public func listLambdaFunctionsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLambdaFunctionsRequest, ListLambdaFunctionsResponse> {
         let input = ListLambdaFunctionsRequest(
             instanceId: instanceId, 
@@ -17018,7 +17018,7 @@ extension Connect {
     @inlinable
     public func listLexBotsPaginator(
         _ input: ListLexBotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLexBotsRequest, ListLexBotsResponse> {
         return .init(
             input: input,
@@ -17038,7 +17038,7 @@ extension Connect {
     public func listLexBotsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLexBotsRequest, ListLexBotsResponse> {
         let input = ListLexBotsRequest(
             instanceId: instanceId, 
@@ -17055,7 +17055,7 @@ extension Connect {
     @inlinable
     public func listMetricsPaginator(
         _ input: ListMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMetricsRequest, ListMetricsResponse> {
         return .init(
             input: input,
@@ -17077,7 +17077,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         type: MetricType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMetricsRequest, ListMetricsResponse> {
         let input = ListMetricsRequest(
             instanceId: instanceId, 
@@ -17095,7 +17095,7 @@ extension Connect {
     @inlinable
     public func listPhoneNumbersPaginator(
         _ input: ListPhoneNumbersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPhoneNumbersRequest, ListPhoneNumbersResponse> {
         return .init(
             input: input,
@@ -17119,7 +17119,7 @@ extension Connect {
         maxResults: Int? = nil,
         phoneNumberCountryCodes: [PhoneNumberCountryCode]? = nil,
         phoneNumberTypes: [PhoneNumberType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPhoneNumbersRequest, ListPhoneNumbersResponse> {
         let input = ListPhoneNumbersRequest(
             instanceId: instanceId, 
@@ -17138,7 +17138,7 @@ extension Connect {
     @inlinable
     public func listPhoneNumbersV2Paginator(
         _ input: ListPhoneNumbersV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPhoneNumbersV2Request, ListPhoneNumbersV2Response> {
         return .init(
             input: input,
@@ -17166,7 +17166,7 @@ extension Connect {
         phoneNumberPrefix: String? = nil,
         phoneNumberTypes: [PhoneNumberType]? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPhoneNumbersV2Request, ListPhoneNumbersV2Response> {
         let input = ListPhoneNumbersV2Request(
             instanceId: instanceId, 
@@ -17187,7 +17187,7 @@ extension Connect {
     @inlinable
     public func listPredefinedAttributesPaginator(
         _ input: ListPredefinedAttributesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPredefinedAttributesRequest, ListPredefinedAttributesResponse> {
         return .init(
             input: input,
@@ -17207,7 +17207,7 @@ extension Connect {
     public func listPredefinedAttributesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPredefinedAttributesRequest, ListPredefinedAttributesResponse> {
         let input = ListPredefinedAttributesRequest(
             instanceId: instanceId, 
@@ -17224,7 +17224,7 @@ extension Connect {
     @inlinable
     public func listPromptsPaginator(
         _ input: ListPromptsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPromptsRequest, ListPromptsResponse> {
         return .init(
             input: input,
@@ -17244,7 +17244,7 @@ extension Connect {
     public func listPromptsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPromptsRequest, ListPromptsResponse> {
         let input = ListPromptsRequest(
             instanceId: instanceId, 
@@ -17261,7 +17261,7 @@ extension Connect {
     @inlinable
     public func listQueueQuickConnectsPaginator(
         _ input: ListQueueQuickConnectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueueQuickConnectsRequest, ListQueueQuickConnectsResponse> {
         return .init(
             input: input,
@@ -17283,7 +17283,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueueQuickConnectsRequest, ListQueueQuickConnectsResponse> {
         let input = ListQueueQuickConnectsRequest(
             instanceId: instanceId, 
@@ -17301,7 +17301,7 @@ extension Connect {
     @inlinable
     public func listQueuesPaginator(
         _ input: ListQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResponse> {
         return .init(
             input: input,
@@ -17323,7 +17323,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         queueTypes: [QueueType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResponse> {
         let input = ListQueuesRequest(
             instanceId: instanceId, 
@@ -17341,7 +17341,7 @@ extension Connect {
     @inlinable
     public func listQuickConnectsPaginator(
         _ input: ListQuickConnectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQuickConnectsRequest, ListQuickConnectsResponse> {
         return .init(
             input: input,
@@ -17363,7 +17363,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         quickConnectTypes: [QuickConnectType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQuickConnectsRequest, ListQuickConnectsResponse> {
         let input = ListQuickConnectsRequest(
             instanceId: instanceId, 
@@ -17381,7 +17381,7 @@ extension Connect {
     @inlinable
     public func listRealtimeContactAnalysisSegmentsV2Paginator(
         _ input: ListRealtimeContactAnalysisSegmentsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRealtimeContactAnalysisSegmentsV2Request, ListRealtimeContactAnalysisSegmentsV2Response> {
         return .init(
             input: input,
@@ -17407,7 +17407,7 @@ extension Connect {
         maxResults: Int? = nil,
         outputType: RealTimeContactAnalysisOutputType,
         segmentTypes: [RealTimeContactAnalysisSegmentType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRealtimeContactAnalysisSegmentsV2Request, ListRealtimeContactAnalysisSegmentsV2Response> {
         let input = ListRealtimeContactAnalysisSegmentsV2Request(
             contactId: contactId, 
@@ -17427,7 +17427,7 @@ extension Connect {
     @inlinable
     public func listRoutingProfileManualAssignmentQueuesPaginator(
         _ input: ListRoutingProfileManualAssignmentQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoutingProfileManualAssignmentQueuesRequest, ListRoutingProfileManualAssignmentQueuesResponse> {
         return .init(
             input: input,
@@ -17449,7 +17449,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoutingProfileManualAssignmentQueuesRequest, ListRoutingProfileManualAssignmentQueuesResponse> {
         let input = ListRoutingProfileManualAssignmentQueuesRequest(
             instanceId: instanceId, 
@@ -17467,7 +17467,7 @@ extension Connect {
     @inlinable
     public func listRoutingProfileQueuesPaginator(
         _ input: ListRoutingProfileQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoutingProfileQueuesRequest, ListRoutingProfileQueuesResponse> {
         return .init(
             input: input,
@@ -17489,7 +17489,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         routingProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoutingProfileQueuesRequest, ListRoutingProfileQueuesResponse> {
         let input = ListRoutingProfileQueuesRequest(
             instanceId: instanceId, 
@@ -17507,7 +17507,7 @@ extension Connect {
     @inlinable
     public func listRoutingProfilesPaginator(
         _ input: ListRoutingProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoutingProfilesRequest, ListRoutingProfilesResponse> {
         return .init(
             input: input,
@@ -17527,7 +17527,7 @@ extension Connect {
     public func listRoutingProfilesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoutingProfilesRequest, ListRoutingProfilesResponse> {
         let input = ListRoutingProfilesRequest(
             instanceId: instanceId, 
@@ -17544,7 +17544,7 @@ extension Connect {
     @inlinable
     public func listRulesPaginator(
         _ input: ListRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRulesRequest, ListRulesResponse> {
         return .init(
             input: input,
@@ -17568,7 +17568,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         publishStatus: RulePublishStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRulesRequest, ListRulesResponse> {
         let input = ListRulesRequest(
             eventSourceName: eventSourceName, 
@@ -17587,7 +17587,7 @@ extension Connect {
     @inlinable
     public func listSecurityKeysPaginator(
         _ input: ListSecurityKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityKeysRequest, ListSecurityKeysResponse> {
         return .init(
             input: input,
@@ -17607,7 +17607,7 @@ extension Connect {
     public func listSecurityKeysPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityKeysRequest, ListSecurityKeysResponse> {
         let input = ListSecurityKeysRequest(
             instanceId: instanceId, 
@@ -17624,7 +17624,7 @@ extension Connect {
     @inlinable
     public func listSecurityProfileAIAgentsPaginator(
         _ input: ListSecurityProfileAIAgentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityProfileAIAgentsRequest, ListSecurityProfileAIAgentsResponse> {
         return .init(
             input: input,
@@ -17646,7 +17646,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityProfileAIAgentsRequest, ListSecurityProfileAIAgentsResponse> {
         let input = ListSecurityProfileAIAgentsRequest(
             instanceId: instanceId, 
@@ -17664,7 +17664,7 @@ extension Connect {
     @inlinable
     public func listSecurityProfileApplicationsPaginator(
         _ input: ListSecurityProfileApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityProfileApplicationsRequest, ListSecurityProfileApplicationsResponse> {
         return .init(
             input: input,
@@ -17686,7 +17686,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityProfileApplicationsRequest, ListSecurityProfileApplicationsResponse> {
         let input = ListSecurityProfileApplicationsRequest(
             instanceId: instanceId, 
@@ -17704,7 +17704,7 @@ extension Connect {
     @inlinable
     public func listSecurityProfileFlowModulesPaginator(
         _ input: ListSecurityProfileFlowModulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityProfileFlowModulesRequest, ListSecurityProfileFlowModulesResponse> {
         return .init(
             input: input,
@@ -17726,7 +17726,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityProfileFlowModulesRequest, ListSecurityProfileFlowModulesResponse> {
         let input = ListSecurityProfileFlowModulesRequest(
             instanceId: instanceId, 
@@ -17744,7 +17744,7 @@ extension Connect {
     @inlinable
     public func listSecurityProfilePermissionsPaginator(
         _ input: ListSecurityProfilePermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityProfilePermissionsRequest, ListSecurityProfilePermissionsResponse> {
         return .init(
             input: input,
@@ -17766,7 +17766,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         securityProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityProfilePermissionsRequest, ListSecurityProfilePermissionsResponse> {
         let input = ListSecurityProfilePermissionsRequest(
             instanceId: instanceId, 
@@ -17784,7 +17784,7 @@ extension Connect {
     @inlinable
     public func listSecurityProfilesPaginator(
         _ input: ListSecurityProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityProfilesRequest, ListSecurityProfilesResponse> {
         return .init(
             input: input,
@@ -17804,7 +17804,7 @@ extension Connect {
     public func listSecurityProfilesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityProfilesRequest, ListSecurityProfilesResponse> {
         let input = ListSecurityProfilesRequest(
             instanceId: instanceId, 
@@ -17821,7 +17821,7 @@ extension Connect {
     @inlinable
     public func listTaskTemplatesPaginator(
         _ input: ListTaskTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTaskTemplatesRequest, ListTaskTemplatesResponse> {
         return .init(
             input: input,
@@ -17845,7 +17845,7 @@ extension Connect {
         maxResults: Int? = nil,
         name: String? = nil,
         status: TaskTemplateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTaskTemplatesRequest, ListTaskTemplatesResponse> {
         let input = ListTaskTemplatesRequest(
             instanceId: instanceId, 
@@ -17864,7 +17864,7 @@ extension Connect {
     @inlinable
     public func listTestCasesPaginator(
         _ input: ListTestCasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestCasesRequest, ListTestCasesResponse> {
         return .init(
             input: input,
@@ -17884,7 +17884,7 @@ extension Connect {
     public func listTestCasesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestCasesRequest, ListTestCasesResponse> {
         let input = ListTestCasesRequest(
             instanceId: instanceId, 
@@ -17901,7 +17901,7 @@ extension Connect {
     @inlinable
     public func listTrafficDistributionGroupUsersPaginator(
         _ input: ListTrafficDistributionGroupUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrafficDistributionGroupUsersRequest, ListTrafficDistributionGroupUsersResponse> {
         return .init(
             input: input,
@@ -17921,7 +17921,7 @@ extension Connect {
     public func listTrafficDistributionGroupUsersPaginator(
         maxResults: Int? = nil,
         trafficDistributionGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrafficDistributionGroupUsersRequest, ListTrafficDistributionGroupUsersResponse> {
         let input = ListTrafficDistributionGroupUsersRequest(
             maxResults: maxResults, 
@@ -17938,7 +17938,7 @@ extension Connect {
     @inlinable
     public func listTrafficDistributionGroupsPaginator(
         _ input: ListTrafficDistributionGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrafficDistributionGroupsRequest, ListTrafficDistributionGroupsResponse> {
         return .init(
             input: input,
@@ -17958,7 +17958,7 @@ extension Connect {
     public func listTrafficDistributionGroupsPaginator(
         instanceId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrafficDistributionGroupsRequest, ListTrafficDistributionGroupsResponse> {
         let input = ListTrafficDistributionGroupsRequest(
             instanceId: instanceId, 
@@ -17975,7 +17975,7 @@ extension Connect {
     @inlinable
     public func listUseCasesPaginator(
         _ input: ListUseCasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUseCasesRequest, ListUseCasesResponse> {
         return .init(
             input: input,
@@ -17997,7 +17997,7 @@ extension Connect {
         instanceId: String,
         integrationAssociationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUseCasesRequest, ListUseCasesResponse> {
         let input = ListUseCasesRequest(
             instanceId: instanceId, 
@@ -18015,7 +18015,7 @@ extension Connect {
     @inlinable
     public func listUserHierarchyGroupsPaginator(
         _ input: ListUserHierarchyGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserHierarchyGroupsRequest, ListUserHierarchyGroupsResponse> {
         return .init(
             input: input,
@@ -18035,7 +18035,7 @@ extension Connect {
     public func listUserHierarchyGroupsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserHierarchyGroupsRequest, ListUserHierarchyGroupsResponse> {
         let input = ListUserHierarchyGroupsRequest(
             instanceId: instanceId, 
@@ -18052,7 +18052,7 @@ extension Connect {
     @inlinable
     public func listUserProficienciesPaginator(
         _ input: ListUserProficienciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserProficienciesRequest, ListUserProficienciesResponse> {
         return .init(
             input: input,
@@ -18074,7 +18074,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserProficienciesRequest, ListUserProficienciesResponse> {
         let input = ListUserProficienciesRequest(
             instanceId: instanceId, 
@@ -18092,7 +18092,7 @@ extension Connect {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -18112,7 +18112,7 @@ extension Connect {
     public func listUsersPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             instanceId: instanceId, 
@@ -18129,7 +18129,7 @@ extension Connect {
     @inlinable
     public func listViewVersionsPaginator(
         _ input: ListViewVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListViewVersionsRequest, ListViewVersionsResponse> {
         return .init(
             input: input,
@@ -18151,7 +18151,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         viewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListViewVersionsRequest, ListViewVersionsResponse> {
         let input = ListViewVersionsRequest(
             instanceId: instanceId, 
@@ -18169,7 +18169,7 @@ extension Connect {
     @inlinable
     public func listViewsPaginator(
         _ input: ListViewsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListViewsRequest, ListViewsResponse> {
         return .init(
             input: input,
@@ -18191,7 +18191,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         type: ViewType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListViewsRequest, ListViewsResponse> {
         let input = ListViewsRequest(
             instanceId: instanceId, 
@@ -18209,7 +18209,7 @@ extension Connect {
     @inlinable
     public func listWorkspacePagesPaginator(
         _ input: ListWorkspacePagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspacePagesRequest, ListWorkspacePagesResponse> {
         return .init(
             input: input,
@@ -18231,7 +18231,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspacePagesRequest, ListWorkspacePagesResponse> {
         let input = ListWorkspacePagesRequest(
             instanceId: instanceId, 
@@ -18249,7 +18249,7 @@ extension Connect {
     @inlinable
     public func listWorkspacesPaginator(
         _ input: ListWorkspacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         return .init(
             input: input,
@@ -18269,7 +18269,7 @@ extension Connect {
     public func listWorkspacesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         let input = ListWorkspacesRequest(
             instanceId: instanceId, 
@@ -18286,7 +18286,7 @@ extension Connect {
     @inlinable
     public func searchAgentStatusesPaginator(
         _ input: SearchAgentStatusesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAgentStatusesRequest, SearchAgentStatusesResponse> {
         return .init(
             input: input,
@@ -18310,7 +18310,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: AgentStatusSearchCriteria? = nil,
         searchFilter: AgentStatusSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAgentStatusesRequest, SearchAgentStatusesResponse> {
         let input = SearchAgentStatusesRequest(
             instanceId: instanceId, 
@@ -18329,7 +18329,7 @@ extension Connect {
     @inlinable
     public func searchAvailablePhoneNumbersPaginator(
         _ input: SearchAvailablePhoneNumbersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAvailablePhoneNumbersRequest, SearchAvailablePhoneNumbersResponse> {
         return .init(
             input: input,
@@ -18357,7 +18357,7 @@ extension Connect {
         phoneNumberPrefix: String? = nil,
         phoneNumberType: PhoneNumberType,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAvailablePhoneNumbersRequest, SearchAvailablePhoneNumbersResponse> {
         let input = SearchAvailablePhoneNumbersRequest(
             instanceId: instanceId, 
@@ -18378,7 +18378,7 @@ extension Connect {
     @inlinable
     public func searchContactFlowModulesPaginator(
         _ input: SearchContactFlowModulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchContactFlowModulesRequest, SearchContactFlowModulesResponse> {
         return .init(
             input: input,
@@ -18402,7 +18402,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: ContactFlowModuleSearchCriteria? = nil,
         searchFilter: ContactFlowModuleSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchContactFlowModulesRequest, SearchContactFlowModulesResponse> {
         let input = SearchContactFlowModulesRequest(
             instanceId: instanceId, 
@@ -18421,7 +18421,7 @@ extension Connect {
     @inlinable
     public func searchContactFlowsPaginator(
         _ input: SearchContactFlowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchContactFlowsRequest, SearchContactFlowsResponse> {
         return .init(
             input: input,
@@ -18445,7 +18445,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: ContactFlowSearchCriteria? = nil,
         searchFilter: ContactFlowSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchContactFlowsRequest, SearchContactFlowsResponse> {
         let input = SearchContactFlowsRequest(
             instanceId: instanceId, 
@@ -18464,7 +18464,7 @@ extension Connect {
     @inlinable
     public func searchContactsPaginator(
         _ input: SearchContactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchContactsRequest, SearchContactsResponse> {
         return .init(
             input: input,
@@ -18490,7 +18490,7 @@ extension Connect {
         searchCriteria: SearchCriteria? = nil,
         sort: Sort? = nil,
         timeRange: SearchContactsTimeRange,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchContactsRequest, SearchContactsResponse> {
         let input = SearchContactsRequest(
             instanceId: instanceId, 
@@ -18510,7 +18510,7 @@ extension Connect {
     @inlinable
     public func searchDataTablesPaginator(
         _ input: SearchDataTablesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchDataTablesRequest, SearchDataTablesResponse> {
         return .init(
             input: input,
@@ -18534,7 +18534,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: DataTableSearchCriteria? = nil,
         searchFilter: DataTableSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchDataTablesRequest, SearchDataTablesResponse> {
         let input = SearchDataTablesRequest(
             instanceId: instanceId, 
@@ -18553,7 +18553,7 @@ extension Connect {
     @inlinable
     public func searchHoursOfOperationOverridesPaginator(
         _ input: SearchHoursOfOperationOverridesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchHoursOfOperationOverridesRequest, SearchHoursOfOperationOverridesResponse> {
         return .init(
             input: input,
@@ -18577,7 +18577,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: HoursOfOperationOverrideSearchCriteria? = nil,
         searchFilter: HoursOfOperationSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchHoursOfOperationOverridesRequest, SearchHoursOfOperationOverridesResponse> {
         let input = SearchHoursOfOperationOverridesRequest(
             instanceId: instanceId, 
@@ -18596,7 +18596,7 @@ extension Connect {
     @inlinable
     public func searchHoursOfOperationsPaginator(
         _ input: SearchHoursOfOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchHoursOfOperationsRequest, SearchHoursOfOperationsResponse> {
         return .init(
             input: input,
@@ -18620,7 +18620,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: HoursOfOperationSearchCriteria? = nil,
         searchFilter: HoursOfOperationSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchHoursOfOperationsRequest, SearchHoursOfOperationsResponse> {
         let input = SearchHoursOfOperationsRequest(
             instanceId: instanceId, 
@@ -18639,7 +18639,7 @@ extension Connect {
     @inlinable
     public func searchMetricsPaginator(
         _ input: SearchMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchMetricsRequest, SearchMetricsResponse> {
         return .init(
             input: input,
@@ -18663,7 +18663,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: MetricSearchCriteria? = nil,
         searchFilter: MetricSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchMetricsRequest, SearchMetricsResponse> {
         let input = SearchMetricsRequest(
             instanceId: instanceId, 
@@ -18682,7 +18682,7 @@ extension Connect {
     @inlinable
     public func searchPredefinedAttributesPaginator(
         _ input: SearchPredefinedAttributesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchPredefinedAttributesRequest, SearchPredefinedAttributesResponse> {
         return .init(
             input: input,
@@ -18704,7 +18704,7 @@ extension Connect {
         instanceId: String,
         maxResults: Int? = nil,
         searchCriteria: PredefinedAttributeSearchCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchPredefinedAttributesRequest, SearchPredefinedAttributesResponse> {
         let input = SearchPredefinedAttributesRequest(
             instanceId: instanceId, 
@@ -18722,7 +18722,7 @@ extension Connect {
     @inlinable
     public func searchPromptsPaginator(
         _ input: SearchPromptsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchPromptsRequest, SearchPromptsResponse> {
         return .init(
             input: input,
@@ -18746,7 +18746,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: PromptSearchCriteria? = nil,
         searchFilter: PromptSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchPromptsRequest, SearchPromptsResponse> {
         let input = SearchPromptsRequest(
             instanceId: instanceId, 
@@ -18765,7 +18765,7 @@ extension Connect {
     @inlinable
     public func searchQueuesPaginator(
         _ input: SearchQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchQueuesRequest, SearchQueuesResponse> {
         return .init(
             input: input,
@@ -18789,7 +18789,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: QueueSearchCriteria? = nil,
         searchFilter: QueueSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchQueuesRequest, SearchQueuesResponse> {
         let input = SearchQueuesRequest(
             instanceId: instanceId, 
@@ -18808,7 +18808,7 @@ extension Connect {
     @inlinable
     public func searchQuickConnectsPaginator(
         _ input: SearchQuickConnectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchQuickConnectsRequest, SearchQuickConnectsResponse> {
         return .init(
             input: input,
@@ -18832,7 +18832,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: QuickConnectSearchCriteria? = nil,
         searchFilter: QuickConnectSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchQuickConnectsRequest, SearchQuickConnectsResponse> {
         let input = SearchQuickConnectsRequest(
             instanceId: instanceId, 
@@ -18851,7 +18851,7 @@ extension Connect {
     @inlinable
     public func searchResourceTagsPaginator(
         _ input: SearchResourceTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchResourceTagsRequest, SearchResourceTagsResponse> {
         return .init(
             input: input,
@@ -18875,7 +18875,7 @@ extension Connect {
         maxResults: Int? = nil,
         resourceTypes: [String]? = nil,
         searchCriteria: ResourceTagsSearchCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchResourceTagsRequest, SearchResourceTagsResponse> {
         let input = SearchResourceTagsRequest(
             instanceId: instanceId, 
@@ -18894,7 +18894,7 @@ extension Connect {
     @inlinable
     public func searchRoutingProfilesPaginator(
         _ input: SearchRoutingProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchRoutingProfilesRequest, SearchRoutingProfilesResponse> {
         return .init(
             input: input,
@@ -18918,7 +18918,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: RoutingProfileSearchCriteria? = nil,
         searchFilter: RoutingProfileSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchRoutingProfilesRequest, SearchRoutingProfilesResponse> {
         let input = SearchRoutingProfilesRequest(
             instanceId: instanceId, 
@@ -18937,7 +18937,7 @@ extension Connect {
     @inlinable
     public func searchRulesPaginator(
         _ input: SearchRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchRulesRequest, SearchRulesResponse> {
         return .init(
             input: input,
@@ -18961,7 +18961,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: RulesSearchCriteria? = nil,
         searchFilter: RulesSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchRulesRequest, SearchRulesResponse> {
         let input = SearchRulesRequest(
             instanceId: instanceId, 
@@ -18980,7 +18980,7 @@ extension Connect {
     @inlinable
     public func searchSecurityProfilesPaginator(
         _ input: SearchSecurityProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchSecurityProfilesRequest, SearchSecurityProfilesResponse> {
         return .init(
             input: input,
@@ -19004,7 +19004,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: SecurityProfileSearchCriteria? = nil,
         searchFilter: SecurityProfilesSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchSecurityProfilesRequest, SearchSecurityProfilesResponse> {
         let input = SearchSecurityProfilesRequest(
             instanceId: instanceId, 
@@ -19023,7 +19023,7 @@ extension Connect {
     @inlinable
     public func searchTestCasesPaginator(
         _ input: SearchTestCasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchTestCasesRequest, SearchTestCasesResponse> {
         return .init(
             input: input,
@@ -19047,7 +19047,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: TestCaseSearchCriteria? = nil,
         searchFilter: TestCaseSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchTestCasesRequest, SearchTestCasesResponse> {
         let input = SearchTestCasesRequest(
             instanceId: instanceId, 
@@ -19066,7 +19066,7 @@ extension Connect {
     @inlinable
     public func searchUserHierarchyGroupsPaginator(
         _ input: SearchUserHierarchyGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchUserHierarchyGroupsRequest, SearchUserHierarchyGroupsResponse> {
         return .init(
             input: input,
@@ -19090,7 +19090,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: UserHierarchyGroupSearchCriteria? = nil,
         searchFilter: UserHierarchyGroupSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchUserHierarchyGroupsRequest, SearchUserHierarchyGroupsResponse> {
         let input = SearchUserHierarchyGroupsRequest(
             instanceId: instanceId, 
@@ -19109,7 +19109,7 @@ extension Connect {
     @inlinable
     public func searchUsersPaginator(
         _ input: SearchUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchUsersRequest, SearchUsersResponse> {
         return .init(
             input: input,
@@ -19133,7 +19133,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: UserSearchCriteria? = nil,
         searchFilter: UserSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchUsersRequest, SearchUsersResponse> {
         let input = SearchUsersRequest(
             instanceId: instanceId, 
@@ -19152,7 +19152,7 @@ extension Connect {
     @inlinable
     public func searchViewsPaginator(
         _ input: SearchViewsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchViewsRequest, SearchViewsResponse> {
         return .init(
             input: input,
@@ -19176,7 +19176,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: ViewSearchCriteria? = nil,
         searchFilter: ViewSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchViewsRequest, SearchViewsResponse> {
         let input = SearchViewsRequest(
             instanceId: instanceId, 
@@ -19195,7 +19195,7 @@ extension Connect {
     @inlinable
     public func searchVocabulariesPaginator(
         _ input: SearchVocabulariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchVocabulariesRequest, SearchVocabulariesResponse> {
         return .init(
             input: input,
@@ -19221,7 +19221,7 @@ extension Connect {
         maxResults: Int? = nil,
         nameStartsWith: String? = nil,
         state: VocabularyState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchVocabulariesRequest, SearchVocabulariesResponse> {
         let input = SearchVocabulariesRequest(
             instanceId: instanceId, 
@@ -19241,7 +19241,7 @@ extension Connect {
     @inlinable
     public func searchWorkspaceAssociationsPaginator(
         _ input: SearchWorkspaceAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchWorkspaceAssociationsRequest, SearchWorkspaceAssociationsResponse> {
         return .init(
             input: input,
@@ -19265,7 +19265,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: WorkspaceAssociationSearchCriteria? = nil,
         searchFilter: WorkspaceAssociationSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchWorkspaceAssociationsRequest, SearchWorkspaceAssociationsResponse> {
         let input = SearchWorkspaceAssociationsRequest(
             instanceId: instanceId, 
@@ -19284,7 +19284,7 @@ extension Connect {
     @inlinable
     public func searchWorkspacesPaginator(
         _ input: SearchWorkspacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchWorkspacesRequest, SearchWorkspacesResponse> {
         return .init(
             input: input,
@@ -19308,7 +19308,7 @@ extension Connect {
         maxResults: Int? = nil,
         searchCriteria: WorkspaceSearchCriteria? = nil,
         searchFilter: WorkspaceSearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchWorkspacesRequest, SearchWorkspacesResponse> {
         let input = SearchWorkspacesRequest(
             instanceId: instanceId, 

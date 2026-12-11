@@ -127,7 +127,7 @@ public struct RDSData: AWSService {
     /// Runs a batch SQL statement over an array of data. You can run bulk update and insert operations for multiple records using a DML statement with different parameter sets. Bulk operations can provide a significant performance improvement over individual insert and update operations.  If a call isn't part of a transaction because it doesn't include the transactionID parameter, changes that result from the call are committed automatically. There isn't a fixed upper limit on the number of parameter sets. However, the maximum size of the HTTP request submitted through the Data API is 4 MiB. If the request exceeds this limit, the Data API returns an error and doesn't process the request. This 4-MiB limit includes the size of the HTTP headers and the JSON notation in the request. Thus, the number of parameter sets that you can include depends on a combination of factors, such as the size of the SQL statement and the size of each parameter set. The response size limit is 1 MiB. If the call returns more than 1 MiB of response data, the call is terminated.
     @Sendable
     @inlinable
-    public func batchExecuteStatement(_ input: BatchExecuteStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchExecuteStatementResponse {
+    public func batchExecuteStatement(_ input: BatchExecuteStatementRequest, logger: Logger = .current) async throws -> BatchExecuteStatementResponse {
         try await self.client.execute(
             operation: "BatchExecuteStatement", 
             path: "/BatchExecute", 
@@ -157,7 +157,7 @@ public struct RDSData: AWSService {
         secretArn: String,
         sql: String,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchExecuteStatementResponse {
         let input = BatchExecuteStatementRequest(
             database: database, 
@@ -174,7 +174,7 @@ public struct RDSData: AWSService {
     /// Starts a SQL transaction.  A transaction can run for a maximum of 24 hours. A transaction is terminated and rolled back automatically after 24 hours. A transaction times out if no calls use its transaction ID in three minutes. If a transaction times out before it's committed, it's rolled back automatically. For Aurora MySQL, DDL statements inside a transaction cause an implicit commit. We recommend that you run each MySQL DDL statement in a separate ExecuteStatement call with continueAfterTimeout enabled.
     @Sendable
     @inlinable
-    public func beginTransaction(_ input: BeginTransactionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BeginTransactionResponse {
+    public func beginTransaction(_ input: BeginTransactionRequest, logger: Logger = .current) async throws -> BeginTransactionResponse {
         try await self.client.execute(
             operation: "BeginTransaction", 
             path: "/BeginTransaction", 
@@ -198,7 +198,7 @@ public struct RDSData: AWSService {
         resourceArn: String,
         schema: String? = nil,
         secretArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BeginTransactionResponse {
         let input = BeginTransactionRequest(
             database: database, 
@@ -212,7 +212,7 @@ public struct RDSData: AWSService {
     /// Ends a SQL transaction started with the BeginTransaction operation and commits the changes.
     @Sendable
     @inlinable
-    public func commitTransaction(_ input: CommitTransactionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CommitTransactionResponse {
+    public func commitTransaction(_ input: CommitTransactionRequest, logger: Logger = .current) async throws -> CommitTransactionResponse {
         try await self.client.execute(
             operation: "CommitTransaction", 
             path: "/CommitTransaction", 
@@ -234,7 +234,7 @@ public struct RDSData: AWSService {
         resourceArn: String,
         secretArn: String,
         transactionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CommitTransactionResponse {
         let input = CommitTransactionRequest(
             resourceArn: resourceArn, 
@@ -248,7 +248,7 @@ public struct RDSData: AWSService {
     @available(*, deprecated, message: "The ExecuteSql API is deprecated, please use the ExecuteStatement API.")
     @Sendable
     @inlinable
-    public func executeSql(_ input: ExecuteSqlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteSqlResponse {
+    public func executeSql(_ input: ExecuteSqlRequest, logger: Logger = .current) async throws -> ExecuteSqlResponse {
         try await self.client.execute(
             operation: "ExecuteSql", 
             path: "/ExecuteSql", 
@@ -275,7 +275,7 @@ public struct RDSData: AWSService {
         dbClusterOrInstanceArn: String,
         schema: String? = nil,
         sqlStatements: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteSqlResponse {
         let input = ExecuteSqlRequest(
             awsSecretStoreArn: awsSecretStoreArn, 
@@ -290,7 +290,7 @@ public struct RDSData: AWSService {
     /// Runs a SQL statement against a database.  If a call isn't part of a transaction because it doesn't include the transactionID parameter, changes that result from the call are committed automatically. If the binary response data from the database is more than 1 MB, the call is terminated.
     @Sendable
     @inlinable
-    public func executeStatement(_ input: ExecuteStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteStatementResponse {
+    public func executeStatement(_ input: ExecuteStatementRequest, logger: Logger = .current) async throws -> ExecuteStatementResponse {
         try await self.client.execute(
             operation: "ExecuteStatement", 
             path: "/Execute", 
@@ -328,7 +328,7 @@ public struct RDSData: AWSService {
         secretArn: String,
         sql: String,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteStatementResponse {
         let input = ExecuteStatementRequest(
             continueAfterTimeout: continueAfterTimeout, 
@@ -349,7 +349,7 @@ public struct RDSData: AWSService {
     /// Performs a rollback of a transaction. Rolling back a transaction cancels its changes.
     @Sendable
     @inlinable
-    public func rollbackTransaction(_ input: RollbackTransactionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RollbackTransactionResponse {
+    public func rollbackTransaction(_ input: RollbackTransactionRequest, logger: Logger = .current) async throws -> RollbackTransactionResponse {
         try await self.client.execute(
             operation: "RollbackTransaction", 
             path: "/RollbackTransaction", 
@@ -371,7 +371,7 @@ public struct RDSData: AWSService {
         resourceArn: String,
         secretArn: String,
         transactionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RollbackTransactionResponse {
         let input = RollbackTransactionRequest(
             resourceArn: resourceArn, 

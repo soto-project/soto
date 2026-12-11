@@ -129,7 +129,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows buyers (acceptors) to accept a cancellation request that is in PENDING_APPROVAL status. Once accepted, the cancellation request transitions to APPROVED status and the agreement cancellation will be processed.  Only cancellation requests in PENDING_APPROVAL status can be accepted. A ConflictException is thrown if the cancellation request is in any other status.
     @Sendable
     @inlinable
-    public func acceptAgreementCancellationRequest(_ input: AcceptAgreementCancellationRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptAgreementCancellationRequestOutput {
+    public func acceptAgreementCancellationRequest(_ input: AcceptAgreementCancellationRequestInput, logger: Logger = .current) async throws -> AcceptAgreementCancellationRequestOutput {
         try await self.client.execute(
             operation: "AcceptAgreementCancellationRequest", 
             path: "/", 
@@ -149,7 +149,7 @@ public struct MarketplaceAgreement: AWSService {
     public func acceptAgreementCancellationRequest(
         agreementCancellationRequestId: String,
         agreementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptAgreementCancellationRequestOutput {
         let input = AcceptAgreementCancellationRequestInput(
             agreementCancellationRequestId: agreementCancellationRequestId, 
@@ -161,7 +161,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows buyers (acceptors) to accept a payment request that is in PENDING_APPROVAL status. Once accepted, the payment request transitions to APPROVED status and the charge will be processed. Buyers can optionally provide a purchase order reference for their internal tracking.  Only payment requests in PENDING_APPROVAL status can be accepted. A ConflictException is thrown if the payment request is in any other status.
     @Sendable
     @inlinable
-    public func acceptAgreementPaymentRequest(_ input: AcceptAgreementPaymentRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptAgreementPaymentRequestOutput {
+    public func acceptAgreementPaymentRequest(_ input: AcceptAgreementPaymentRequestInput, logger: Logger = .current) async throws -> AcceptAgreementPaymentRequestOutput {
         try await self.client.execute(
             operation: "AcceptAgreementPaymentRequest", 
             path: "/", 
@@ -183,7 +183,7 @@ public struct MarketplaceAgreement: AWSService {
         agreementId: String,
         paymentRequestId: String,
         purchaseOrderReference: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptAgreementPaymentRequestOutput {
         let input = AcceptAgreementPaymentRequestInput(
             agreementId: agreementId, 
@@ -196,7 +196,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Accepts an agreement request to finalize the agreement. The acceptor can optionally provide purchase orders to associate with the agreement charges.
     @Sendable
     @inlinable
-    public func acceptAgreementRequest(_ input: AcceptAgreementRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptAgreementRequestOutput {
+    public func acceptAgreementRequest(_ input: AcceptAgreementRequestInput, logger: Logger = .current) async throws -> AcceptAgreementRequestOutput {
         try await self.client.execute(
             operation: "AcceptAgreementRequest", 
             path: "/", 
@@ -216,7 +216,7 @@ public struct MarketplaceAgreement: AWSService {
     public func acceptAgreementRequest(
         agreementRequestId: String,
         purchaseOrders: [PurchaseOrder]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptAgreementRequestOutput {
         let input = AcceptAgreementRequestInput(
             agreementRequestId: agreementRequestId, 
@@ -228,7 +228,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows sellers (proposers) to submit billing adjustment requests for one or more invoices within an agreement. Each entry in the batch specifies an invoice and the adjustment amount. The operation returns successfully created adjustment request IDs and any errors for entries that failed to process.  Each entry requires a unique clientToken for idempotency.
     @Sendable
     @inlinable
-    public func batchCreateBillingAdjustmentRequest(_ input: BatchCreateBillingAdjustmentRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateBillingAdjustmentRequestOutput {
+    public func batchCreateBillingAdjustmentRequest(_ input: BatchCreateBillingAdjustmentRequestInput, logger: Logger = .current) async throws -> BatchCreateBillingAdjustmentRequestOutput {
         try await self.client.execute(
             operation: "BatchCreateBillingAdjustmentRequest", 
             path: "/", 
@@ -246,7 +246,7 @@ public struct MarketplaceAgreement: AWSService {
     @inlinable
     public func batchCreateBillingAdjustmentRequest(
         billingAdjustmentRequestEntries: [BatchCreateBillingAdjustmentRequestEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateBillingAdjustmentRequestOutput {
         let input = BatchCreateBillingAdjustmentRequestInput(
             billingAdjustmentRequestEntries: billingAdjustmentRequestEntries
@@ -257,7 +257,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows an acceptor to cancel an active agreement. Not all agreements are eligible for cancellation. Use the error response to determine why a cancellation request was rejected.
     @Sendable
     @inlinable
-    public func cancelAgreement(_ input: CancelAgreementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelAgreementOutput {
+    public func cancelAgreement(_ input: CancelAgreementInput, logger: Logger = .current) async throws -> CancelAgreementOutput {
         try await self.client.execute(
             operation: "CancelAgreement", 
             path: "/", 
@@ -275,7 +275,7 @@ public struct MarketplaceAgreement: AWSService {
     @inlinable
     public func cancelAgreement(
         agreementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelAgreementOutput {
         let input = CancelAgreementInput(
             agreementId: agreementId
@@ -286,7 +286,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows sellers (proposers) to withdraw an existing agreement cancellation request that is in a pending state. Once cancelled, the cancellation request transitions to CANCELLED status and can no longer be approved or rejected by the buyer.  Only cancellation requests in PENDING_APPROVAL status can be cancelled. A ConflictException is thrown if the cancellation request is in any other status.
     @Sendable
     @inlinable
-    public func cancelAgreementCancellationRequest(_ input: CancelAgreementCancellationRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelAgreementCancellationRequestOutput {
+    public func cancelAgreementCancellationRequest(_ input: CancelAgreementCancellationRequestInput, logger: Logger = .current) async throws -> CancelAgreementCancellationRequestOutput {
         try await self.client.execute(
             operation: "CancelAgreementCancellationRequest", 
             path: "/", 
@@ -308,7 +308,7 @@ public struct MarketplaceAgreement: AWSService {
         agreementCancellationRequestId: String,
         agreementId: String,
         cancellationReason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelAgreementCancellationRequestOutput {
         let input = CancelAgreementCancellationRequestInput(
             agreementCancellationRequestId: agreementCancellationRequestId, 
@@ -321,7 +321,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows sellers (proposers) to cancel a payment request that is in PENDING_APPROVAL status. Once cancelled, the payment request transitions to CANCELLED status and can no longer be accepted or rejected by the buyer.  Only payment requests in PENDING_APPROVAL status can be cancelled. A ConflictException is thrown if the payment request is in any other status.
     @Sendable
     @inlinable
-    public func cancelAgreementPaymentRequest(_ input: CancelAgreementPaymentRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelAgreementPaymentRequestOutput {
+    public func cancelAgreementPaymentRequest(_ input: CancelAgreementPaymentRequestInput, logger: Logger = .current) async throws -> CancelAgreementPaymentRequestOutput {
         try await self.client.execute(
             operation: "CancelAgreementPaymentRequest", 
             path: "/", 
@@ -341,7 +341,7 @@ public struct MarketplaceAgreement: AWSService {
     public func cancelAgreementPaymentRequest(
         agreementId: String,
         paymentRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelAgreementPaymentRequestOutput {
         let input = CancelAgreementPaymentRequestInput(
             agreementId: agreementId, 
@@ -353,7 +353,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Creates an agreement request that acts as a quote for the terms you want to accept. The agreement request captures the requested terms, calculates charges, and returns a summary. Use AcceptAgreementRequest with the returned agreementRequestId to finalize the agreement.
     @Sendable
     @inlinable
-    public func createAgreementRequest(_ input: CreateAgreementRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgreementRequestOutput {
+    public func createAgreementRequest(_ input: CreateAgreementRequestInput, logger: Logger = .current) async throws -> CreateAgreementRequestOutput {
         try await self.client.execute(
             operation: "CreateAgreementRequest", 
             path: "/", 
@@ -381,7 +381,7 @@ public struct MarketplaceAgreement: AWSService {
         requestedTerms: [RequestedTerm],
         sourceAgreementIdentifier: String? = nil,
         taxConfiguration: TaxConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgreementRequestOutput {
         let input = CreateAgreementRequestInput(
             agreementProposalIdentifier: agreementProposalIdentifier, 
@@ -397,7 +397,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Provides details about an agreement, such as the proposer, acceptor, start date, and end date.
     @Sendable
     @inlinable
-    public func describeAgreement(_ input: DescribeAgreementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAgreementOutput {
+    public func describeAgreement(_ input: DescribeAgreementInput, logger: Logger = .current) async throws -> DescribeAgreementOutput {
         try await self.client.execute(
             operation: "DescribeAgreement", 
             path: "/", 
@@ -415,7 +415,7 @@ public struct MarketplaceAgreement: AWSService {
     @inlinable
     public func describeAgreement(
         agreementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAgreementOutput {
         let input = DescribeAgreementInput(
             agreementId: agreementId
@@ -426,7 +426,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Retrieves detailed information about a specific agreement cancellation request. Both sellers (proposers) and buyers (acceptors) can use this operation to view cancellation requests associated with their agreements.
     @Sendable
     @inlinable
-    public func getAgreementCancellationRequest(_ input: GetAgreementCancellationRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementCancellationRequestOutput {
+    public func getAgreementCancellationRequest(_ input: GetAgreementCancellationRequestInput, logger: Logger = .current) async throws -> GetAgreementCancellationRequestOutput {
         try await self.client.execute(
             operation: "GetAgreementCancellationRequest", 
             path: "/", 
@@ -446,7 +446,7 @@ public struct MarketplaceAgreement: AWSService {
     public func getAgreementCancellationRequest(
         agreementCancellationRequestId: String,
         agreementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgreementCancellationRequestOutput {
         let input = GetAgreementCancellationRequestInput(
             agreementCancellationRequestId: agreementCancellationRequestId, 
@@ -458,7 +458,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Obtains details about the entitlements of an agreement.
     @Sendable
     @inlinable
-    public func getAgreementEntitlements(_ input: GetAgreementEntitlementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementEntitlementsOutput {
+    public func getAgreementEntitlements(_ input: GetAgreementEntitlementsInput, logger: Logger = .current) async throws -> GetAgreementEntitlementsOutput {
         try await self.client.execute(
             operation: "GetAgreementEntitlements", 
             path: "/", 
@@ -480,7 +480,7 @@ public struct MarketplaceAgreement: AWSService {
         agreementId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgreementEntitlementsOutput {
         let input = GetAgreementEntitlementsInput(
             agreementId: agreementId, 
@@ -493,7 +493,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Retrieves detailed information about a specific payment request. Both sellers (proposers) and buyers (acceptors) can use this operation to view payment requests associated with their agreements. The response includes the current status, charge details, timestamps, and the charge ID if the request has been approved.  The calling identity must be either the acceptor or proposer of the payment request. A ResourceNotFoundException is returned if the payment request does not exist.
     @Sendable
     @inlinable
-    public func getAgreementPaymentRequest(_ input: GetAgreementPaymentRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementPaymentRequestOutput {
+    public func getAgreementPaymentRequest(_ input: GetAgreementPaymentRequestInput, logger: Logger = .current) async throws -> GetAgreementPaymentRequestOutput {
         try await self.client.execute(
             operation: "GetAgreementPaymentRequest", 
             path: "/", 
@@ -513,7 +513,7 @@ public struct MarketplaceAgreement: AWSService {
     public func getAgreementPaymentRequest(
         agreementId: String,
         paymentRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgreementPaymentRequestOutput {
         let input = GetAgreementPaymentRequestInput(
             agreementId: agreementId, 
@@ -525,7 +525,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Obtains details about the terms in an agreement that you participated in as proposer or acceptor. The details include:    TermType – The type of term, such as LegalTerm, RenewalTerm, or ConfigurableUpfrontPricingTerm.    TermID – The ID of the particular term, which is common between offer and agreement.    TermPayload – The key information contained in the term, such as the EULA for LegalTerm or pricing and dimensions for various pricing terms, such as ConfigurableUpfrontPricingTerm or UsageBasedPricingTerm.      Configuration – The buyer/acceptor's selection at the time of agreement creation, such as the number of units purchased for a dimension or setting the EnableAutoRenew flag.
     @Sendable
     @inlinable
-    public func getAgreementTerms(_ input: GetAgreementTermsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementTermsOutput {
+    public func getAgreementTerms(_ input: GetAgreementTermsInput, logger: Logger = .current) async throws -> GetAgreementTermsOutput {
         try await self.client.execute(
             operation: "GetAgreementTerms", 
             path: "/", 
@@ -547,7 +547,7 @@ public struct MarketplaceAgreement: AWSService {
         agreementId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgreementTermsOutput {
         let input = GetAgreementTermsInput(
             agreementId: agreementId, 
@@ -560,7 +560,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Retrieves detailed information about a specific billing adjustment request. Sellers (proposers) can use this operation to view the status and details of a billing adjustment request they submitted.
     @Sendable
     @inlinable
-    public func getBillingAdjustmentRequest(_ input: GetBillingAdjustmentRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillingAdjustmentRequestOutput {
+    public func getBillingAdjustmentRequest(_ input: GetBillingAdjustmentRequestInput, logger: Logger = .current) async throws -> GetBillingAdjustmentRequestOutput {
         try await self.client.execute(
             operation: "GetBillingAdjustmentRequest", 
             path: "/", 
@@ -580,7 +580,7 @@ public struct MarketplaceAgreement: AWSService {
     public func getBillingAdjustmentRequest(
         agreementId: String,
         billingAdjustmentRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBillingAdjustmentRequestOutput {
         let input = GetBillingAdjustmentRequestInput(
             agreementId: agreementId, 
@@ -592,7 +592,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Lists agreement cancellation requests available to you as a seller or buyer. Both sellers (proposers) and buyers (acceptors) can use this operation to find cancellation requests by specifying their party type and applying optional filters.   PartyType is a required parameter. A ValidationException is returned if PartyType is not provided.
     @Sendable
     @inlinable
-    public func listAgreementCancellationRequests(_ input: ListAgreementCancellationRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgreementCancellationRequestsOutput {
+    public func listAgreementCancellationRequests(_ input: ListAgreementCancellationRequestsInput, logger: Logger = .current) async throws -> ListAgreementCancellationRequestsOutput {
         try await self.client.execute(
             operation: "ListAgreementCancellationRequests", 
             path: "/", 
@@ -622,7 +622,7 @@ public struct MarketplaceAgreement: AWSService {
         nextToken: String? = nil,
         partyType: String,
         status: AgreementCancellationRequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgreementCancellationRequestsOutput {
         let input = ListAgreementCancellationRequestsInput(
             agreementId: agreementId, 
@@ -639,7 +639,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows acceptors to view charges and purchase orders that are associated with an agreement. The response includes details about all charges regardless of whether a purchase order is linked to each charge.
     @Sendable
     @inlinable
-    public func listAgreementCharges(_ input: ListAgreementChargesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgreementChargesOutput {
+    public func listAgreementCharges(_ input: ListAgreementChargesInput, logger: Logger = .current) async throws -> ListAgreementChargesOutput {
         try await self.client.execute(
             operation: "ListAgreementCharges", 
             path: "/", 
@@ -665,7 +665,7 @@ public struct MarketplaceAgreement: AWSService {
         catalog: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgreementChargesOutput {
         let input = ListAgreementChargesInput(
             agreementId: agreementId, 
@@ -680,7 +680,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows sellers (proposers) to retrieve aggregated billing data from AWS Marketplace agreements using flexible grouping. Supports invoice-level aggregation with filtering by billing period, invoice type, and issued date.  The groupBy parameter is required and supports only INVOICE_ID as a value. The agreementId parameter is required.
     @Sendable
     @inlinable
-    public func listAgreementInvoiceLineItems(_ input: ListAgreementInvoiceLineItemsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgreementInvoiceLineItemsOutput {
+    public func listAgreementInvoiceLineItems(_ input: ListAgreementInvoiceLineItemsInput, logger: Logger = .current) async throws -> ListAgreementInvoiceLineItemsOutput {
         try await self.client.execute(
             operation: "ListAgreementInvoiceLineItems", 
             path: "/", 
@@ -714,7 +714,7 @@ public struct MarketplaceAgreement: AWSService {
         invoiceType: InvoiceType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgreementInvoiceLineItemsOutput {
         let input = ListAgreementInvoiceLineItemsInput(
             afterIssuedTime: afterIssuedTime, 
@@ -733,7 +733,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Lists payment requests available to you as a seller or buyer. Both sellers (proposers) and buyers (acceptors) can use this operation to find payment requests by specifying their party type and applying optional parameters.   PartyType is a required parameter. A ValidationException is returned if PartyType is not provided. Pagination is supported through maxResults (1-50, default 50) and nextToken parameters.
     @Sendable
     @inlinable
-    public func listAgreementPaymentRequests(_ input: ListAgreementPaymentRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgreementPaymentRequestsOutput {
+    public func listAgreementPaymentRequests(_ input: ListAgreementPaymentRequestsInput, logger: Logger = .current) async throws -> ListAgreementPaymentRequestsOutput {
         try await self.client.execute(
             operation: "ListAgreementPaymentRequests", 
             path: "/", 
@@ -763,7 +763,7 @@ public struct MarketplaceAgreement: AWSService {
         nextToken: String? = nil,
         partyType: String,
         status: PaymentRequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgreementPaymentRequestsOutput {
         let input = ListAgreementPaymentRequestsInput(
             agreementId: agreementId, 
@@ -780,7 +780,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Lists billing adjustment requests for a specific agreement. Sellers (proposers) can use this operation to view all billing adjustment requests associated with an agreement.
     @Sendable
     @inlinable
-    public func listBillingAdjustmentRequests(_ input: ListBillingAdjustmentRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillingAdjustmentRequestsOutput {
+    public func listBillingAdjustmentRequests(_ input: ListBillingAdjustmentRequestsInput, logger: Logger = .current) async throws -> ListBillingAdjustmentRequestsOutput {
         try await self.client.execute(
             operation: "ListBillingAdjustmentRequests", 
             path: "/", 
@@ -812,7 +812,7 @@ public struct MarketplaceAgreement: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: BillingAdjustmentStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillingAdjustmentRequestsOutput {
         let input = ListBillingAdjustmentRequestsInput(
             agreementId: agreementId, 
@@ -830,7 +830,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows buyers (acceptors) to reject a cancellation request that is in PENDING_APPROVAL status. Once rejected, the cancellation request transitions to REJECTED status and the agreement remains active. Buyers must provide a reason for the rejection.  Only cancellation requests in PENDING_APPROVAL status can be rejected. A ConflictException is thrown if the cancellation request is in any other status.
     @Sendable
     @inlinable
-    public func rejectAgreementCancellationRequest(_ input: RejectAgreementCancellationRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectAgreementCancellationRequestOutput {
+    public func rejectAgreementCancellationRequest(_ input: RejectAgreementCancellationRequestInput, logger: Logger = .current) async throws -> RejectAgreementCancellationRequestOutput {
         try await self.client.execute(
             operation: "RejectAgreementCancellationRequest", 
             path: "/", 
@@ -852,7 +852,7 @@ public struct MarketplaceAgreement: AWSService {
         agreementCancellationRequestId: String,
         agreementId: String,
         rejectionReason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectAgreementCancellationRequestOutput {
         let input = RejectAgreementCancellationRequestInput(
             agreementCancellationRequestId: agreementCancellationRequestId, 
@@ -865,7 +865,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows buyers (acceptors) to reject a payment request that is in PENDING_APPROVAL status. Once rejected, the payment request transitions to REJECTED status and cannot be accepted. Buyers can optionally provide a reason for the rejection.  Only payment requests in PENDING_APPROVAL status can be rejected. A ConflictException is thrown if the payment request is in any other status.
     @Sendable
     @inlinable
-    public func rejectAgreementPaymentRequest(_ input: RejectAgreementPaymentRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectAgreementPaymentRequestOutput {
+    public func rejectAgreementPaymentRequest(_ input: RejectAgreementPaymentRequestInput, logger: Logger = .current) async throws -> RejectAgreementPaymentRequestOutput {
         try await self.client.execute(
             operation: "RejectAgreementPaymentRequest", 
             path: "/", 
@@ -887,7 +887,7 @@ public struct MarketplaceAgreement: AWSService {
         agreementId: String,
         paymentRequestId: String,
         rejectionReason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectAgreementPaymentRequestOutput {
         let input = RejectAgreementPaymentRequestInput(
             agreementId: agreementId, 
@@ -900,7 +900,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Searches across all agreements that a proposer or an acceptor has in AWS Marketplace. The search returns a list of agreements with basic agreement information.
     @Sendable
     @inlinable
-    public func searchAgreements(_ input: SearchAgreementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAgreementsOutput {
+    public func searchAgreements(_ input: SearchAgreementsInput, logger: Logger = .current) async throws -> SearchAgreementsOutput {
         try await self.client.execute(
             operation: "SearchAgreements", 
             path: "/", 
@@ -926,7 +926,7 @@ public struct MarketplaceAgreement: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sort: Sort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAgreementsOutput {
         let input = SearchAgreementsInput(
             catalog: catalog, 
@@ -941,7 +941,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows sellers (proposers) to submit a cancellation request for an active agreement. The cancellation request is created in PENDING_APPROVAL status, at which point the buyer can review it.
     @Sendable
     @inlinable
-    public func sendAgreementCancellationRequest(_ input: SendAgreementCancellationRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SendAgreementCancellationRequestOutput {
+    public func sendAgreementCancellationRequest(_ input: SendAgreementCancellationRequestInput, logger: Logger = .current) async throws -> SendAgreementCancellationRequestOutput {
         try await self.client.execute(
             operation: "SendAgreementCancellationRequest", 
             path: "/", 
@@ -965,7 +965,7 @@ public struct MarketplaceAgreement: AWSService {
         clientToken: String? = SendAgreementCancellationRequestInput.idempotencyToken(),
         description: String? = nil,
         reasonCode: AgreementCancellationRequestReasonCode,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendAgreementCancellationRequestOutput {
         let input = SendAgreementCancellationRequestInput(
             agreementId: agreementId, 
@@ -979,7 +979,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows sellers (proposers) to submit a payment request to buyers (acceptors) for a specific charge amount for an agreement that includes a VariablePaymentTerm. The payment request is created in PENDING_APPROVAL status, at which point the buyer can accept or reject it.  The agreement must be active and have a VariablePaymentTerm to support payment requests. The chargeAmount must not exceed the remaining available balance under the VariablePaymentTerm maxTotalChargeAmount.
     @Sendable
     @inlinable
-    public func sendAgreementPaymentRequest(_ input: SendAgreementPaymentRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SendAgreementPaymentRequestOutput {
+    public func sendAgreementPaymentRequest(_ input: SendAgreementPaymentRequestInput, logger: Logger = .current) async throws -> SendAgreementPaymentRequestOutput {
         try await self.client.execute(
             operation: "SendAgreementPaymentRequest", 
             path: "/", 
@@ -1007,7 +1007,7 @@ public struct MarketplaceAgreement: AWSService {
         description: String? = nil,
         name: String,
         termId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendAgreementPaymentRequestOutput {
         let input = SendAgreementPaymentRequestInput(
             agreementId: agreementId, 
@@ -1023,7 +1023,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Allows acceptors to associate purchase orders with agreement charges after an agreement is created.
     @Sendable
     @inlinable
-    public func updatePurchaseOrders(_ input: UpdatePurchaseOrdersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePurchaseOrdersOutput {
+    public func updatePurchaseOrders(_ input: UpdatePurchaseOrdersInput, logger: Logger = .current) async throws -> UpdatePurchaseOrdersOutput {
         try await self.client.execute(
             operation: "UpdatePurchaseOrders", 
             path: "/", 
@@ -1041,7 +1041,7 @@ public struct MarketplaceAgreement: AWSService {
     @inlinable
     public func updatePurchaseOrders(
         purchaseOrders: [PurchaseOrder],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePurchaseOrdersOutput {
         let input = UpdatePurchaseOrdersInput(
             purchaseOrders: purchaseOrders
@@ -1071,7 +1071,7 @@ extension MarketplaceAgreement {
     @inlinable
     public func getAgreementEntitlementsPaginator(
         _ input: GetAgreementEntitlementsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAgreementEntitlementsInput, GetAgreementEntitlementsOutput> {
         return .init(
             input: input,
@@ -1091,7 +1091,7 @@ extension MarketplaceAgreement {
     public func getAgreementEntitlementsPaginator(
         agreementId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAgreementEntitlementsInput, GetAgreementEntitlementsOutput> {
         let input = GetAgreementEntitlementsInput(
             agreementId: agreementId, 
@@ -1108,7 +1108,7 @@ extension MarketplaceAgreement {
     @inlinable
     public func getAgreementTermsPaginator(
         _ input: GetAgreementTermsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAgreementTermsInput, GetAgreementTermsOutput> {
         return .init(
             input: input,
@@ -1128,7 +1128,7 @@ extension MarketplaceAgreement {
     public func getAgreementTermsPaginator(
         agreementId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAgreementTermsInput, GetAgreementTermsOutput> {
         let input = GetAgreementTermsInput(
             agreementId: agreementId, 
@@ -1145,7 +1145,7 @@ extension MarketplaceAgreement {
     @inlinable
     public func listAgreementCancellationRequestsPaginator(
         _ input: ListAgreementCancellationRequestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgreementCancellationRequestsInput, ListAgreementCancellationRequestsOutput> {
         return .init(
             input: input,
@@ -1173,7 +1173,7 @@ extension MarketplaceAgreement {
         maxResults: Int? = nil,
         partyType: String,
         status: AgreementCancellationRequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgreementCancellationRequestsInput, ListAgreementCancellationRequestsOutput> {
         let input = ListAgreementCancellationRequestsInput(
             agreementId: agreementId, 
@@ -1194,7 +1194,7 @@ extension MarketplaceAgreement {
     @inlinable
     public func listAgreementChargesPaginator(
         _ input: ListAgreementChargesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgreementChargesInput, ListAgreementChargesOutput> {
         return .init(
             input: input,
@@ -1218,7 +1218,7 @@ extension MarketplaceAgreement {
         agreementType: String? = nil,
         catalog: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgreementChargesInput, ListAgreementChargesOutput> {
         let input = ListAgreementChargesInput(
             agreementId: agreementId, 
@@ -1237,7 +1237,7 @@ extension MarketplaceAgreement {
     @inlinable
     public func listAgreementInvoiceLineItemsPaginator(
         _ input: ListAgreementInvoiceLineItemsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgreementInvoiceLineItemsInput, ListAgreementInvoiceLineItemsOutput> {
         return .init(
             input: input,
@@ -1269,7 +1269,7 @@ extension MarketplaceAgreement {
         invoiceId: String? = nil,
         invoiceType: InvoiceType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgreementInvoiceLineItemsInput, ListAgreementInvoiceLineItemsOutput> {
         let input = ListAgreementInvoiceLineItemsInput(
             afterIssuedTime: afterIssuedTime, 
@@ -1292,7 +1292,7 @@ extension MarketplaceAgreement {
     @inlinable
     public func listAgreementPaymentRequestsPaginator(
         _ input: ListAgreementPaymentRequestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgreementPaymentRequestsInput, ListAgreementPaymentRequestsOutput> {
         return .init(
             input: input,
@@ -1320,7 +1320,7 @@ extension MarketplaceAgreement {
         maxResults: Int? = nil,
         partyType: String,
         status: PaymentRequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgreementPaymentRequestsInput, ListAgreementPaymentRequestsOutput> {
         let input = ListAgreementPaymentRequestsInput(
             agreementId: agreementId, 
@@ -1341,7 +1341,7 @@ extension MarketplaceAgreement {
     @inlinable
     public func listBillingAdjustmentRequestsPaginator(
         _ input: ListBillingAdjustmentRequestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillingAdjustmentRequestsInput, ListBillingAdjustmentRequestsOutput> {
         return .init(
             input: input,
@@ -1371,7 +1371,7 @@ extension MarketplaceAgreement {
         createdBefore: Date? = nil,
         maxResults: Int? = nil,
         status: BillingAdjustmentStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillingAdjustmentRequestsInput, ListBillingAdjustmentRequestsOutput> {
         let input = ListBillingAdjustmentRequestsInput(
             agreementId: agreementId, 
@@ -1393,7 +1393,7 @@ extension MarketplaceAgreement {
     @inlinable
     public func searchAgreementsPaginator(
         _ input: SearchAgreementsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAgreementsInput, SearchAgreementsOutput> {
         return .init(
             input: input,
@@ -1417,7 +1417,7 @@ extension MarketplaceAgreement {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         sort: Sort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAgreementsInput, SearchAgreementsOutput> {
         let input = SearchAgreementsInput(
             catalog: catalog, 

@@ -133,7 +133,7 @@ public struct SSM: AWSService {
     /// Adds or overwrites one or more tags for the specified resource. Tags are metadata that you can assign to your automations, documents, managed nodes, maintenance windows, Parameter Store parameters, and patch baselines. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment. Each tag consists of a key and an optional value, both of which you define. For example, you could define a set of tags for your account's managed nodes that helps you track each node's owner and stack level. For example:    Key=Owner,Value=DbAdmin     Key=Owner,Value=SysAdmin     Key=Owner,Value=Dev     Key=Stack,Value=Production     Key=Stack,Value=Pre-Production     Key=Stack,Value=Test    Most resources can have a maximum of 50 tags. Automations can have a maximum of 5 tags. We recommend that you devise a set of tag keys that meets your needs for each resource type. Using a consistent set of tag keys makes it easier for you to manage your resources. You can search and filter the resources based on the tags you add. Tags don't have any semantic meaning to and are interpreted strictly as a string of characters. For more information about using tags with Amazon Elastic Compute Cloud (Amazon EC2) instances, see Tag your Amazon EC2 resources in the Amazon EC2 User Guide.
     @Sendable
     @inlinable
-    public func addTagsToResource(_ input: AddTagsToResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsToResourceResult {
+    public func addTagsToResource(_ input: AddTagsToResourceRequest, logger: Logger = .current) async throws -> AddTagsToResourceResult {
         try await self.client.execute(
             operation: "AddTagsToResource", 
             path: "/", 
@@ -155,7 +155,7 @@ public struct SSM: AWSService {
         resourceId: String,
         resourceType: ResourceTypeForTagging,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsToResourceResult {
         let input = AddTagsToResourceRequest(
             resourceId: resourceId, 
@@ -168,7 +168,7 @@ public struct SSM: AWSService {
     /// Associates a related item to a Systems Manager OpsCenter OpsItem. For example, you can associate an Incident Manager incident or analysis with an OpsItem. Incident Manager and OpsCenter are tools in Amazon Web Services Systems Manager.
     @Sendable
     @inlinable
-    public func associateOpsItemRelatedItem(_ input: AssociateOpsItemRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateOpsItemRelatedItemResponse {
+    public func associateOpsItemRelatedItem(_ input: AssociateOpsItemRelatedItemRequest, logger: Logger = .current) async throws -> AssociateOpsItemRelatedItemResponse {
         try await self.client.execute(
             operation: "AssociateOpsItemRelatedItem", 
             path: "/", 
@@ -192,7 +192,7 @@ public struct SSM: AWSService {
         opsItemId: String,
         resourceType: String,
         resourceUri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateOpsItemRelatedItemResponse {
         let input = AssociateOpsItemRelatedItemRequest(
             associationType: associationType, 
@@ -206,7 +206,7 @@ public struct SSM: AWSService {
     /// Attempts to cancel the command specified by the Command ID. There is no guarantee that the command will be terminated and the underlying process stopped.
     @Sendable
     @inlinable
-    public func cancelCommand(_ input: CancelCommandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelCommandResult {
+    public func cancelCommand(_ input: CancelCommandRequest, logger: Logger = .current) async throws -> CancelCommandResult {
         try await self.client.execute(
             operation: "CancelCommand", 
             path: "/", 
@@ -226,7 +226,7 @@ public struct SSM: AWSService {
     public func cancelCommand(
         commandId: String,
         instanceIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelCommandResult {
         let input = CancelCommandRequest(
             commandId: commandId, 
@@ -238,7 +238,7 @@ public struct SSM: AWSService {
     /// Stops a maintenance window execution that is already in progress and cancels any tasks in the window that haven't already starting running. Tasks already in progress will continue to completion.
     @Sendable
     @inlinable
-    public func cancelMaintenanceWindowExecution(_ input: CancelMaintenanceWindowExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMaintenanceWindowExecutionResult {
+    public func cancelMaintenanceWindowExecution(_ input: CancelMaintenanceWindowExecutionRequest, logger: Logger = .current) async throws -> CancelMaintenanceWindowExecutionResult {
         try await self.client.execute(
             operation: "CancelMaintenanceWindowExecution", 
             path: "/", 
@@ -256,7 +256,7 @@ public struct SSM: AWSService {
     @inlinable
     public func cancelMaintenanceWindowExecution(
         windowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMaintenanceWindowExecutionResult {
         let input = CancelMaintenanceWindowExecutionRequest(
             windowExecutionId: windowExecutionId
@@ -267,7 +267,7 @@ public struct SSM: AWSService {
     /// Generates an activation code and activation ID you can use to register your on-premises servers, edge devices, or virtual machine (VM) with Amazon Web Services Systems Manager. Registering these machines with Systems Manager makes it possible to manage them using Systems Manager tools. You use the activation code and ID when installing SSM Agent on machines in your hybrid environment. For more information about requirements for managing on-premises machines using Systems Manager, see Using Amazon Web Services Systems Manager in hybrid and multicloud environments in the Amazon Web Services Systems Manager User Guide.   Amazon Elastic Compute Cloud (Amazon EC2) instances, edge devices, and on-premises servers and VMs that are configured for Systems Manager are all called managed nodes.
     @Sendable
     @inlinable
-    public func createActivation(_ input: CreateActivationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateActivationResult {
+    public func createActivation(_ input: CreateActivationRequest, logger: Logger = .current) async throws -> CreateActivationResult {
         try await self.client.execute(
             operation: "CreateActivation", 
             path: "/", 
@@ -297,7 +297,7 @@ public struct SSM: AWSService {
         registrationLimit: Int? = nil,
         registrationMetadata: [RegistrationMetadataItem]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateActivationResult {
         let input = CreateActivationRequest(
             defaultInstanceName: defaultInstanceName, 
@@ -314,7 +314,7 @@ public struct SSM: AWSService {
     /// A State Manager association defines the state that you want to maintain on your managed nodes. For example, an association can specify that anti-virus software must be installed and running on your managed nodes, or that certain ports must be closed. For static targets, the association specifies a schedule for when the configuration is reapplied. For dynamic targets, such as an Amazon Web Services resource group or an Amazon Web Services autoscaling group, State Manager, a tool in Amazon Web Services Systems Manager applies the configuration when new managed nodes are added to the group. The association also specifies actions to take when applying the configuration. For example, an association for anti-virus software might run once a day. If the software isn't installed, then State Manager installs it. If the software is installed, but the service isn't running, then the association might instruct State Manager to start the service.
     @Sendable
     @inlinable
-    public func createAssociation(_ input: CreateAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssociationResult {
+    public func createAssociation(_ input: CreateAssociationRequest, logger: Logger = .current) async throws -> CreateAssociationResult {
         try await self.client.execute(
             operation: "CreateAssociation", 
             path: "/", 
@@ -374,7 +374,7 @@ public struct SSM: AWSService {
         targetLocations: [TargetLocation]? = nil,
         targetMaps: [[String: [String]]]? = nil,
         targets: [Target]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssociationResult {
         let input = CreateAssociationRequest(
             alarmConfiguration: alarmConfiguration, 
@@ -406,7 +406,7 @@ public struct SSM: AWSService {
     /// Associates the specified Amazon Web Services Systems Manager document (SSM document) with the specified managed nodes or targets. When you associate a document with one or more managed nodes using IDs or tags, Amazon Web Services Systems Manager Agent (SSM Agent) running on the managed node processes the document and configures the node as specified. If you associate a document with a managed node that already has an associated document, the system returns the AssociationAlreadyExists exception.
     @Sendable
     @inlinable
-    public func createAssociationBatch(_ input: CreateAssociationBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssociationBatchResult {
+    public func createAssociationBatch(_ input: CreateAssociationBatchRequest, logger: Logger = .current) async throws -> CreateAssociationBatchResult {
         try await self.client.execute(
             operation: "CreateAssociationBatch", 
             path: "/", 
@@ -426,7 +426,7 @@ public struct SSM: AWSService {
     public func createAssociationBatch(
         associationDispatchAssumeRole: String? = nil,
         entries: [CreateAssociationBatchRequestEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssociationBatchResult {
         let input = CreateAssociationBatchRequest(
             associationDispatchAssumeRole: associationDispatchAssumeRole, 
@@ -438,7 +438,7 @@ public struct SSM: AWSService {
     /// Creates a cloud connector that establishes a connection between Systems Manager and a third-party cloud environment.
     @Sendable
     @inlinable
-    public func createCloudConnector(_ input: CreateCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudConnectorResult {
+    public func createCloudConnector(_ input: CreateCloudConnectorRequest, logger: Logger = .current) async throws -> CreateCloudConnectorResult {
         try await self.client.execute(
             operation: "CreateCloudConnector", 
             path: "/", 
@@ -466,7 +466,7 @@ public struct SSM: AWSService {
         displayName: String,
         roleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudConnectorResult {
         let input = CreateCloudConnectorRequest(
             configConnectorArn: configConnectorArn, 
@@ -482,7 +482,7 @@ public struct SSM: AWSService {
     /// Creates a Amazon Web Services Systems Manager (SSM document). An SSM document defines the actions that Systems Manager performs on your managed nodes. For more information about SSM documents, including information about supported schemas, features, and syntax, see Amazon Web Services Systems Manager Documents in the Amazon Web Services Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func createDocument(_ input: CreateDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDocumentResult {
+    public func createDocument(_ input: CreateDocumentRequest, logger: Logger = .current) async throws -> CreateDocumentResult {
         try await self.client.execute(
             operation: "CreateDocument", 
             path: "/", 
@@ -518,7 +518,7 @@ public struct SSM: AWSService {
         tags: [Tag]? = nil,
         targetType: String? = nil,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDocumentResult {
         let input = CreateDocumentRequest(
             attachments: attachments, 
@@ -538,7 +538,7 @@ public struct SSM: AWSService {
     /// Creates a new maintenance window.  The value you specify for Duration determines the specific end time for the maintenance window based on the time it begins. No maintenance window tasks are permitted to start after the resulting endtime minus the number of hours you specify for Cutoff. For example, if the maintenance window starts at 3 PM, the duration is three hours, and the value you specify for Cutoff is one hour, no maintenance window tasks can start after 5 PM.
     @Sendable
     @inlinable
-    public func createMaintenanceWindow(_ input: CreateMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMaintenanceWindowResult {
+    public func createMaintenanceWindow(_ input: CreateMaintenanceWindowRequest, logger: Logger = .current) async throws -> CreateMaintenanceWindowResult {
         try await self.client.execute(
             operation: "CreateMaintenanceWindow", 
             path: "/", 
@@ -578,7 +578,7 @@ public struct SSM: AWSService {
         scheduleTimezone: String? = nil,
         startDate: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMaintenanceWindowResult {
         let input = CreateMaintenanceWindowRequest(
             allowUnassociatedTargets: allowUnassociatedTargets, 
@@ -600,7 +600,7 @@ public struct SSM: AWSService {
     /// Creates a new OpsItem. You must have permission in Identity and Access Management (IAM) to create a new OpsItem. For more information, see Set up OpsCenter in the Amazon Web Services Systems Manager User Guide. Operations engineers and IT professionals use Amazon Web Services Systems Manager OpsCenter to view, investigate, and remediate operational issues impacting the performance and health of their Amazon Web Services resources. For more information, see Amazon Web Services Systems Manager OpsCenter in the Amazon Web Services Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func createOpsItem(_ input: CreateOpsItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOpsItemResponse {
+    public func createOpsItem(_ input: CreateOpsItemRequest, logger: Logger = .current) async throws -> CreateOpsItemResponse {
         try await self.client.execute(
             operation: "CreateOpsItem", 
             path: "/", 
@@ -648,7 +648,7 @@ public struct SSM: AWSService {
         source: String,
         tags: [Tag]? = nil,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOpsItemResponse {
         let input = CreateOpsItemRequest(
             accountId: accountId, 
@@ -674,7 +674,7 @@ public struct SSM: AWSService {
     /// If you create a new application in Application Manager, Amazon Web Services Systems Manager calls this API operation to specify information about the new application, including the application type.
     @Sendable
     @inlinable
-    public func createOpsMetadata(_ input: CreateOpsMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOpsMetadataResult {
+    public func createOpsMetadata(_ input: CreateOpsMetadataRequest, logger: Logger = .current) async throws -> CreateOpsMetadataResult {
         try await self.client.execute(
             operation: "CreateOpsMetadata", 
             path: "/", 
@@ -696,7 +696,7 @@ public struct SSM: AWSService {
         metadata: [String: MetadataValue]? = nil,
         resourceId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOpsMetadataResult {
         let input = CreateOpsMetadataRequest(
             metadata: metadata, 
@@ -709,7 +709,7 @@ public struct SSM: AWSService {
     /// Creates a patch baseline.  For information about valid key-value pairs in PatchFilters for each supported operating system type, see PatchFilter.
     @Sendable
     @inlinable
-    public func createPatchBaseline(_ input: CreatePatchBaselineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePatchBaselineResult {
+    public func createPatchBaseline(_ input: CreatePatchBaselineRequest, logger: Logger = .current) async throws -> CreatePatchBaselineResult {
         try await self.client.execute(
             operation: "CreatePatchBaseline", 
             path: "/", 
@@ -753,7 +753,7 @@ public struct SSM: AWSService {
         rejectedPatchesAction: PatchAction? = nil,
         sources: [PatchSource]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePatchBaselineResult {
         let input = CreatePatchBaselineRequest(
             approvalRules: approvalRules, 
@@ -777,7 +777,7 @@ public struct SSM: AWSService {
     /// A resource data sync helps you view data from multiple sources in a single location. Amazon Web Services Systems Manager offers two types of resource data sync: SyncToDestination and SyncFromSource. You can configure Systems Manager Inventory to use the SyncToDestination type to synchronize Inventory data from multiple Amazon Web Services Regions to a single Amazon Simple Storage Service (Amazon S3) bucket. For more information, see Creating a resource data sync for Inventory in the Amazon Web Services Systems Manager User Guide. You can configure Systems Manager Explorer to use the SyncFromSource type to synchronize operational work items (OpsItems) and operational data (OpsData) from multiple Amazon Web Services Regions to a single Amazon S3 bucket. This type can synchronize OpsItems and OpsData from multiple Amazon Web Services accounts and Amazon Web Services Regions or EntireOrganization by using Organizations. For more information, see Setting up Systems Manager Explorer to display data from multiple accounts and Regions in the Amazon Web Services Systems Manager User Guide. A resource data sync is an asynchronous operation that returns immediately. After a successful initial sync is completed, the system continuously syncs data. To check the status of a sync, use the ListResourceDataSync.  By default, data isn't encrypted in Amazon S3. We strongly recommend that you enable encryption in Amazon S3 to ensure secure data storage. We also recommend that you secure access to the Amazon S3 bucket by creating a restrictive bucket policy.
     @Sendable
     @inlinable
-    public func createResourceDataSync(_ input: CreateResourceDataSyncRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceDataSyncResult {
+    public func createResourceDataSync(_ input: CreateResourceDataSyncRequest, logger: Logger = .current) async throws -> CreateResourceDataSyncResult {
         try await self.client.execute(
             operation: "CreateResourceDataSync", 
             path: "/", 
@@ -801,7 +801,7 @@ public struct SSM: AWSService {
         syncName: String,
         syncSource: ResourceDataSyncSource? = nil,
         syncType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceDataSyncResult {
         let input = CreateResourceDataSyncRequest(
             s3Destination: s3Destination, 
@@ -815,7 +815,7 @@ public struct SSM: AWSService {
     /// Deletes an activation. You aren't required to delete an activation. If you delete an activation, you can no longer use it to register additional managed nodes. Deleting an activation doesn't de-register managed nodes. You must manually de-register managed nodes.
     @Sendable
     @inlinable
-    public func deleteActivation(_ input: DeleteActivationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteActivationResult {
+    public func deleteActivation(_ input: DeleteActivationRequest, logger: Logger = .current) async throws -> DeleteActivationResult {
         try await self.client.execute(
             operation: "DeleteActivation", 
             path: "/", 
@@ -833,7 +833,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deleteActivation(
         activationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteActivationResult {
         let input = DeleteActivationRequest(
             activationId: activationId
@@ -844,7 +844,7 @@ public struct SSM: AWSService {
     /// Disassociates the specified Amazon Web Services Systems Manager document (SSM document) from the specified managed node. If you created the association by using the Targets parameter, then you must delete the association by using the association ID. When you disassociate a document from a managed node, it doesn't change the configuration of the node. To change the configuration state of a managed node after you disassociate a document, you must create a new document with the desired configuration and associate it with the node.
     @Sendable
     @inlinable
-    public func deleteAssociation(_ input: DeleteAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssociationResult {
+    public func deleteAssociation(_ input: DeleteAssociationRequest, logger: Logger = .current) async throws -> DeleteAssociationResult {
         try await self.client.execute(
             operation: "DeleteAssociation", 
             path: "/", 
@@ -866,7 +866,7 @@ public struct SSM: AWSService {
         associationId: String? = nil,
         instanceId: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssociationResult {
         let input = DeleteAssociationRequest(
             associationId: associationId, 
@@ -879,7 +879,7 @@ public struct SSM: AWSService {
     /// Deletes a cloud connector.
     @Sendable
     @inlinable
-    public func deleteCloudConnector(_ input: DeleteCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCloudConnectorResult {
+    public func deleteCloudConnector(_ input: DeleteCloudConnectorRequest, logger: Logger = .current) async throws -> DeleteCloudConnectorResult {
         try await self.client.execute(
             operation: "DeleteCloudConnector", 
             path: "/", 
@@ -897,7 +897,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deleteCloudConnector(
         cloudConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCloudConnectorResult {
         let input = DeleteCloudConnectorRequest(
             cloudConnectorId: cloudConnectorId
@@ -908,7 +908,7 @@ public struct SSM: AWSService {
     /// Deletes the Amazon Web Services Systems Manager document (SSM document) and all managed node associations to the document. Before you delete the document, we recommend that you use DeleteAssociation to disassociate all managed nodes that are associated with the document.
     @Sendable
     @inlinable
-    public func deleteDocument(_ input: DeleteDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDocumentResult {
+    public func deleteDocument(_ input: DeleteDocumentRequest, logger: Logger = .current) async throws -> DeleteDocumentResult {
         try await self.client.execute(
             operation: "DeleteDocument", 
             path: "/", 
@@ -932,7 +932,7 @@ public struct SSM: AWSService {
         force: Bool? = nil,
         name: String,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDocumentResult {
         let input = DeleteDocumentRequest(
             documentVersion: documentVersion, 
@@ -946,7 +946,7 @@ public struct SSM: AWSService {
     /// Delete a custom inventory type or the data associated with a custom Inventory type. Deleting a custom inventory type is also referred to as deleting a custom inventory schema.
     @Sendable
     @inlinable
-    public func deleteInventory(_ input: DeleteInventoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInventoryResult {
+    public func deleteInventory(_ input: DeleteInventoryRequest, logger: Logger = .current) async throws -> DeleteInventoryResult {
         try await self.client.execute(
             operation: "DeleteInventory", 
             path: "/", 
@@ -970,7 +970,7 @@ public struct SSM: AWSService {
         dryRun: Bool? = nil,
         schemaDeleteOption: InventorySchemaDeleteOption? = nil,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInventoryResult {
         let input = DeleteInventoryRequest(
             clientToken: clientToken, 
@@ -984,7 +984,7 @@ public struct SSM: AWSService {
     /// Deletes a maintenance window.
     @Sendable
     @inlinable
-    public func deleteMaintenanceWindow(_ input: DeleteMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMaintenanceWindowResult {
+    public func deleteMaintenanceWindow(_ input: DeleteMaintenanceWindowRequest, logger: Logger = .current) async throws -> DeleteMaintenanceWindowResult {
         try await self.client.execute(
             operation: "DeleteMaintenanceWindow", 
             path: "/", 
@@ -1002,7 +1002,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deleteMaintenanceWindow(
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMaintenanceWindowResult {
         let input = DeleteMaintenanceWindowRequest(
             windowId: windowId
@@ -1013,7 +1013,7 @@ public struct SSM: AWSService {
     /// Delete an OpsItem. You must have permission in Identity and Access Management (IAM) to delete an OpsItem.   Note the following important information about this operation.   Deleting an OpsItem is irreversible. You can't restore a deleted OpsItem.   This operation uses an eventual consistency model, which means the system can take a few minutes to complete this operation. If you delete an OpsItem and immediately call, for example, GetOpsItem, the deleted OpsItem might still appear in the response.    This operation is idempotent. The system doesn't throw an exception if you repeatedly call this operation for the same OpsItem. If the first call is successful, all additional calls return the same successful response as the first call.   This operation doesn't support cross-account calls. A delegated administrator or management account can't delete OpsItems in other accounts, even if OpsCenter has been set up for cross-account administration. For more information about cross-account administration, see Setting up OpsCenter to centrally manage OpsItems across accounts in the Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func deleteOpsItem(_ input: DeleteOpsItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOpsItemResponse {
+    public func deleteOpsItem(_ input: DeleteOpsItemRequest, logger: Logger = .current) async throws -> DeleteOpsItemResponse {
         try await self.client.execute(
             operation: "DeleteOpsItem", 
             path: "/", 
@@ -1031,7 +1031,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deleteOpsItem(
         opsItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOpsItemResponse {
         let input = DeleteOpsItemRequest(
             opsItemId: opsItemId
@@ -1042,7 +1042,7 @@ public struct SSM: AWSService {
     /// Delete OpsMetadata related to an application.
     @Sendable
     @inlinable
-    public func deleteOpsMetadata(_ input: DeleteOpsMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOpsMetadataResult {
+    public func deleteOpsMetadata(_ input: DeleteOpsMetadataRequest, logger: Logger = .current) async throws -> DeleteOpsMetadataResult {
         try await self.client.execute(
             operation: "DeleteOpsMetadata", 
             path: "/", 
@@ -1060,7 +1060,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deleteOpsMetadata(
         opsMetadataArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOpsMetadataResult {
         let input = DeleteOpsMetadataRequest(
             opsMetadataArn: opsMetadataArn
@@ -1071,7 +1071,7 @@ public struct SSM: AWSService {
     /// Delete a parameter from the system. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
     @Sendable
     @inlinable
-    public func deleteParameter(_ input: DeleteParameterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteParameterResult {
+    public func deleteParameter(_ input: DeleteParameterRequest, logger: Logger = .current) async throws -> DeleteParameterResult {
         try await self.client.execute(
             operation: "DeleteParameter", 
             path: "/", 
@@ -1089,7 +1089,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deleteParameter(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteParameterResult {
         let input = DeleteParameterRequest(
             name: name
@@ -1100,7 +1100,7 @@ public struct SSM: AWSService {
     /// Delete a list of parameters. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
     @Sendable
     @inlinable
-    public func deleteParameters(_ input: DeleteParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteParametersResult {
+    public func deleteParameters(_ input: DeleteParametersRequest, logger: Logger = .current) async throws -> DeleteParametersResult {
         try await self.client.execute(
             operation: "DeleteParameters", 
             path: "/", 
@@ -1118,7 +1118,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deleteParameters(
         names: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteParametersResult {
         let input = DeleteParametersRequest(
             names: names
@@ -1129,7 +1129,7 @@ public struct SSM: AWSService {
     /// Deletes a patch baseline.
     @Sendable
     @inlinable
-    public func deletePatchBaseline(_ input: DeletePatchBaselineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePatchBaselineResult {
+    public func deletePatchBaseline(_ input: DeletePatchBaselineRequest, logger: Logger = .current) async throws -> DeletePatchBaselineResult {
         try await self.client.execute(
             operation: "DeletePatchBaseline", 
             path: "/", 
@@ -1147,7 +1147,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deletePatchBaseline(
         baselineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePatchBaselineResult {
         let input = DeletePatchBaselineRequest(
             baselineId: baselineId
@@ -1158,7 +1158,7 @@ public struct SSM: AWSService {
     /// Deletes a resource data sync configuration. After the configuration is deleted, changes to data on managed nodes are no longer synced to or from the target. Deleting a sync configuration doesn't delete data.
     @Sendable
     @inlinable
-    public func deleteResourceDataSync(_ input: DeleteResourceDataSyncRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceDataSyncResult {
+    public func deleteResourceDataSync(_ input: DeleteResourceDataSyncRequest, logger: Logger = .current) async throws -> DeleteResourceDataSyncResult {
         try await self.client.execute(
             operation: "DeleteResourceDataSync", 
             path: "/", 
@@ -1178,7 +1178,7 @@ public struct SSM: AWSService {
     public func deleteResourceDataSync(
         syncName: String,
         syncType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourceDataSyncResult {
         let input = DeleteResourceDataSyncRequest(
             syncName: syncName, 
@@ -1190,7 +1190,7 @@ public struct SSM: AWSService {
     /// Deletes a Systems Manager resource policy. A resource policy helps you to define the IAM entity (for example, an Amazon Web Services account) that can manage your Systems Manager resources. The following resources support Systems Manager resource policies.    OpsItemGroup - The resource policy for OpsItemGroup enables Amazon Web Services accounts to view and interact with OpsCenter operational work items (OpsItems).    Parameter - The resource policy is used to share a parameter with other accounts using Resource Access Manager (RAM). For more information about cross-account sharing of parameters, see Working with shared parameters in the Amazon Web Services Systems Manager User Guide.    Document – Shares the document using Resource Access Manager (RAM). For more information about sharing documents, see Sharing Systems Manager documents in the Amazon Web Services Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -1214,7 +1214,7 @@ public struct SSM: AWSService {
         policyHash: String,
         policyId: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             deletionMode: deletionMode, 
@@ -1228,7 +1228,7 @@ public struct SSM: AWSService {
     /// Removes the server or virtual machine from the list of registered servers. If you want to reregister an on-premises server, edge device, or VM, you must use a different Activation Code and Activation ID than used to register the machine previously. The Activation Code and Activation ID must not have already been used on the maximum number of activations specified when they were created. For more information, see Deregistering managed nodes in a hybrid and multicloud environment in the Amazon Web Services Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func deregisterManagedInstance(_ input: DeregisterManagedInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterManagedInstanceResult {
+    public func deregisterManagedInstance(_ input: DeregisterManagedInstanceRequest, logger: Logger = .current) async throws -> DeregisterManagedInstanceResult {
         try await self.client.execute(
             operation: "DeregisterManagedInstance", 
             path: "/", 
@@ -1246,7 +1246,7 @@ public struct SSM: AWSService {
     @inlinable
     public func deregisterManagedInstance(
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterManagedInstanceResult {
         let input = DeregisterManagedInstanceRequest(
             instanceId: instanceId
@@ -1257,7 +1257,7 @@ public struct SSM: AWSService {
     /// Removes a patch group from a patch baseline.
     @Sendable
     @inlinable
-    public func deregisterPatchBaselineForPatchGroup(_ input: DeregisterPatchBaselineForPatchGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterPatchBaselineForPatchGroupResult {
+    public func deregisterPatchBaselineForPatchGroup(_ input: DeregisterPatchBaselineForPatchGroupRequest, logger: Logger = .current) async throws -> DeregisterPatchBaselineForPatchGroupResult {
         try await self.client.execute(
             operation: "DeregisterPatchBaselineForPatchGroup", 
             path: "/", 
@@ -1277,7 +1277,7 @@ public struct SSM: AWSService {
     public func deregisterPatchBaselineForPatchGroup(
         baselineId: String,
         patchGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterPatchBaselineForPatchGroupResult {
         let input = DeregisterPatchBaselineForPatchGroupRequest(
             baselineId: baselineId, 
@@ -1289,7 +1289,7 @@ public struct SSM: AWSService {
     /// Removes a target from a maintenance window.
     @Sendable
     @inlinable
-    public func deregisterTargetFromMaintenanceWindow(_ input: DeregisterTargetFromMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterTargetFromMaintenanceWindowResult {
+    public func deregisterTargetFromMaintenanceWindow(_ input: DeregisterTargetFromMaintenanceWindowRequest, logger: Logger = .current) async throws -> DeregisterTargetFromMaintenanceWindowResult {
         try await self.client.execute(
             operation: "DeregisterTargetFromMaintenanceWindow", 
             path: "/", 
@@ -1311,7 +1311,7 @@ public struct SSM: AWSService {
         safe: Bool? = nil,
         windowId: String,
         windowTargetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterTargetFromMaintenanceWindowResult {
         let input = DeregisterTargetFromMaintenanceWindowRequest(
             safe: safe, 
@@ -1324,7 +1324,7 @@ public struct SSM: AWSService {
     /// Removes a task from a maintenance window.
     @Sendable
     @inlinable
-    public func deregisterTaskFromMaintenanceWindow(_ input: DeregisterTaskFromMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterTaskFromMaintenanceWindowResult {
+    public func deregisterTaskFromMaintenanceWindow(_ input: DeregisterTaskFromMaintenanceWindowRequest, logger: Logger = .current) async throws -> DeregisterTaskFromMaintenanceWindowResult {
         try await self.client.execute(
             operation: "DeregisterTaskFromMaintenanceWindow", 
             path: "/", 
@@ -1344,7 +1344,7 @@ public struct SSM: AWSService {
     public func deregisterTaskFromMaintenanceWindow(
         windowId: String,
         windowTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterTaskFromMaintenanceWindowResult {
         let input = DeregisterTaskFromMaintenanceWindowRequest(
             windowId: windowId, 
@@ -1356,7 +1356,7 @@ public struct SSM: AWSService {
     /// Describes details about the activation, such as the date and time the activation was created, its expiration date, the Identity and Access Management (IAM) role assigned to the managed nodes in the activation, and the number of nodes registered by using this activation.
     @Sendable
     @inlinable
-    public func describeActivations(_ input: DescribeActivationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeActivationsResult {
+    public func describeActivations(_ input: DescribeActivationsRequest, logger: Logger = .current) async throws -> DescribeActivationsResult {
         try await self.client.execute(
             operation: "DescribeActivations", 
             path: "/", 
@@ -1378,7 +1378,7 @@ public struct SSM: AWSService {
         filters: [DescribeActivationsFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeActivationsResult {
         let input = DescribeActivationsRequest(
             filters: filters, 
@@ -1391,7 +1391,7 @@ public struct SSM: AWSService {
     /// Describes the association for the specified target or managed node. If you created the association by using the Targets parameter, then you must retrieve the association by using the association ID.
     @Sendable
     @inlinable
-    public func describeAssociation(_ input: DescribeAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssociationResult {
+    public func describeAssociation(_ input: DescribeAssociationRequest, logger: Logger = .current) async throws -> DescribeAssociationResult {
         try await self.client.execute(
             operation: "DescribeAssociation", 
             path: "/", 
@@ -1415,7 +1415,7 @@ public struct SSM: AWSService {
         associationVersion: String? = nil,
         instanceId: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssociationResult {
         let input = DescribeAssociationRequest(
             associationId: associationId, 
@@ -1429,7 +1429,7 @@ public struct SSM: AWSService {
     /// Views information about a specific execution of a specific association.
     @Sendable
     @inlinable
-    public func describeAssociationExecutionTargets(_ input: DescribeAssociationExecutionTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssociationExecutionTargetsResult {
+    public func describeAssociationExecutionTargets(_ input: DescribeAssociationExecutionTargetsRequest, logger: Logger = .current) async throws -> DescribeAssociationExecutionTargetsResult {
         try await self.client.execute(
             operation: "DescribeAssociationExecutionTargets", 
             path: "/", 
@@ -1455,7 +1455,7 @@ public struct SSM: AWSService {
         filters: [AssociationExecutionTargetsFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssociationExecutionTargetsResult {
         let input = DescribeAssociationExecutionTargetsRequest(
             associationId: associationId, 
@@ -1470,7 +1470,7 @@ public struct SSM: AWSService {
     /// Views all executions for a specific association ID.
     @Sendable
     @inlinable
-    public func describeAssociationExecutions(_ input: DescribeAssociationExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssociationExecutionsResult {
+    public func describeAssociationExecutions(_ input: DescribeAssociationExecutionsRequest, logger: Logger = .current) async throws -> DescribeAssociationExecutionsResult {
         try await self.client.execute(
             operation: "DescribeAssociationExecutions", 
             path: "/", 
@@ -1494,7 +1494,7 @@ public struct SSM: AWSService {
         filters: [AssociationExecutionFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssociationExecutionsResult {
         let input = DescribeAssociationExecutionsRequest(
             associationId: associationId, 
@@ -1508,7 +1508,7 @@ public struct SSM: AWSService {
     /// Provides details about all active and terminated Automation executions.
     @Sendable
     @inlinable
-    public func describeAutomationExecutions(_ input: DescribeAutomationExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAutomationExecutionsResult {
+    public func describeAutomationExecutions(_ input: DescribeAutomationExecutionsRequest, logger: Logger = .current) async throws -> DescribeAutomationExecutionsResult {
         try await self.client.execute(
             operation: "DescribeAutomationExecutions", 
             path: "/", 
@@ -1530,7 +1530,7 @@ public struct SSM: AWSService {
         filters: [AutomationExecutionFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAutomationExecutionsResult {
         let input = DescribeAutomationExecutionsRequest(
             filters: filters, 
@@ -1543,7 +1543,7 @@ public struct SSM: AWSService {
     /// Information about all active and terminated step executions in an Automation workflow.
     @Sendable
     @inlinable
-    public func describeAutomationStepExecutions(_ input: DescribeAutomationStepExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAutomationStepExecutionsResult {
+    public func describeAutomationStepExecutions(_ input: DescribeAutomationStepExecutionsRequest, logger: Logger = .current) async throws -> DescribeAutomationStepExecutionsResult {
         try await self.client.execute(
             operation: "DescribeAutomationStepExecutions", 
             path: "/", 
@@ -1569,7 +1569,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAutomationStepExecutionsResult {
         let input = DescribeAutomationStepExecutionsRequest(
             automationExecutionId: automationExecutionId, 
@@ -1584,7 +1584,7 @@ public struct SSM: AWSService {
     /// Lists all patches eligible to be included in a patch baseline.  Currently, DescribeAvailablePatches supports only the Amazon Linux 1, Amazon Linux 2, and Windows Server operating systems.
     @Sendable
     @inlinable
-    public func describeAvailablePatches(_ input: DescribeAvailablePatchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAvailablePatchesResult {
+    public func describeAvailablePatches(_ input: DescribeAvailablePatchesRequest, logger: Logger = .current) async throws -> DescribeAvailablePatchesResult {
         try await self.client.execute(
             operation: "DescribeAvailablePatches", 
             path: "/", 
@@ -1606,7 +1606,7 @@ public struct SSM: AWSService {
         filters: [PatchOrchestratorFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAvailablePatchesResult {
         let input = DescribeAvailablePatchesRequest(
             filters: filters, 
@@ -1619,7 +1619,7 @@ public struct SSM: AWSService {
     /// Describes the specified Amazon Web Services Systems Manager document (SSM document).
     @Sendable
     @inlinable
-    public func describeDocument(_ input: DescribeDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDocumentResult {
+    public func describeDocument(_ input: DescribeDocumentRequest, logger: Logger = .current) async throws -> DescribeDocumentResult {
         try await self.client.execute(
             operation: "DescribeDocument", 
             path: "/", 
@@ -1641,7 +1641,7 @@ public struct SSM: AWSService {
         documentVersion: String? = nil,
         name: String,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDocumentResult {
         let input = DescribeDocumentRequest(
             documentVersion: documentVersion, 
@@ -1654,7 +1654,7 @@ public struct SSM: AWSService {
     /// Describes the permissions for a Amazon Web Services Systems Manager document (SSM document). If you created the document, you are the owner. If a document is shared, it can either be shared privately (by specifying a user's Amazon Web Services account ID) or publicly (All).
     @Sendable
     @inlinable
-    public func describeDocumentPermission(_ input: DescribeDocumentPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDocumentPermissionResponse {
+    public func describeDocumentPermission(_ input: DescribeDocumentPermissionRequest, logger: Logger = .current) async throws -> DescribeDocumentPermissionResponse {
         try await self.client.execute(
             operation: "DescribeDocumentPermission", 
             path: "/", 
@@ -1678,7 +1678,7 @@ public struct SSM: AWSService {
         name: String,
         nextToken: String? = nil,
         permissionType: DocumentPermissionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDocumentPermissionResponse {
         let input = DescribeDocumentPermissionRequest(
             maxResults: maxResults, 
@@ -1692,7 +1692,7 @@ public struct SSM: AWSService {
     /// All associations for the managed nodes.
     @Sendable
     @inlinable
-    public func describeEffectiveInstanceAssociations(_ input: DescribeEffectiveInstanceAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEffectiveInstanceAssociationsResult {
+    public func describeEffectiveInstanceAssociations(_ input: DescribeEffectiveInstanceAssociationsRequest, logger: Logger = .current) async throws -> DescribeEffectiveInstanceAssociationsResult {
         try await self.client.execute(
             operation: "DescribeEffectiveInstanceAssociations", 
             path: "/", 
@@ -1714,7 +1714,7 @@ public struct SSM: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEffectiveInstanceAssociationsResult {
         let input = DescribeEffectiveInstanceAssociationsRequest(
             instanceId: instanceId, 
@@ -1727,7 +1727,7 @@ public struct SSM: AWSService {
     /// Retrieves the current effective patches (the patch and the approval state) for the specified patch baseline. Applies to patch baselines for Windows only.
     @Sendable
     @inlinable
-    public func describeEffectivePatchesForPatchBaseline(_ input: DescribeEffectivePatchesForPatchBaselineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEffectivePatchesForPatchBaselineResult {
+    public func describeEffectivePatchesForPatchBaseline(_ input: DescribeEffectivePatchesForPatchBaselineRequest, logger: Logger = .current) async throws -> DescribeEffectivePatchesForPatchBaselineResult {
         try await self.client.execute(
             operation: "DescribeEffectivePatchesForPatchBaseline", 
             path: "/", 
@@ -1749,7 +1749,7 @@ public struct SSM: AWSService {
         baselineId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEffectivePatchesForPatchBaselineResult {
         let input = DescribeEffectivePatchesForPatchBaselineRequest(
             baselineId: baselineId, 
@@ -1762,7 +1762,7 @@ public struct SSM: AWSService {
     /// The status of the associations for the managed nodes.
     @Sendable
     @inlinable
-    public func describeInstanceAssociationsStatus(_ input: DescribeInstanceAssociationsStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceAssociationsStatusResult {
+    public func describeInstanceAssociationsStatus(_ input: DescribeInstanceAssociationsStatusRequest, logger: Logger = .current) async throws -> DescribeInstanceAssociationsStatusResult {
         try await self.client.execute(
             operation: "DescribeInstanceAssociationsStatus", 
             path: "/", 
@@ -1784,7 +1784,7 @@ public struct SSM: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceAssociationsStatusResult {
         let input = DescribeInstanceAssociationsStatusRequest(
             instanceId: instanceId, 
@@ -1797,7 +1797,7 @@ public struct SSM: AWSService {
     /// Provides information about one or more of your managed nodes, including the operating system platform, SSM Agent version, association status, and IP address. This operation does not return information for nodes that are either Stopped or Terminated. If you specify one or more node IDs, the operation returns information for those managed nodes. If you don't specify node IDs, it returns information for all your managed nodes. If you specify a node ID that isn't valid or a node that you don't own, you receive an error.  The IamRole field returned for this API operation is the role assigned to an Amazon EC2 instance configured with a Systems Manager Quick Setup host management configuration or the role assigned to an on-premises managed node.
     @Sendable
     @inlinable
-    public func describeInstanceInformation(_ input: DescribeInstanceInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceInformationResult {
+    public func describeInstanceInformation(_ input: DescribeInstanceInformationRequest, logger: Logger = .current) async throws -> DescribeInstanceInformationResult {
         try await self.client.execute(
             operation: "DescribeInstanceInformation", 
             path: "/", 
@@ -1821,7 +1821,7 @@ public struct SSM: AWSService {
         instanceInformationFilterList: [InstanceInformationFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceInformationResult {
         let input = DescribeInstanceInformationRequest(
             filters: filters, 
@@ -1835,7 +1835,7 @@ public struct SSM: AWSService {
     /// Retrieves the high-level patch state of one or more managed nodes.
     @Sendable
     @inlinable
-    public func describeInstancePatchStates(_ input: DescribeInstancePatchStatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstancePatchStatesResult {
+    public func describeInstancePatchStates(_ input: DescribeInstancePatchStatesRequest, logger: Logger = .current) async throws -> DescribeInstancePatchStatesResult {
         try await self.client.execute(
             operation: "DescribeInstancePatchStates", 
             path: "/", 
@@ -1857,7 +1857,7 @@ public struct SSM: AWSService {
         instanceIds: [String],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstancePatchStatesResult {
         let input = DescribeInstancePatchStatesRequest(
             instanceIds: instanceIds, 
@@ -1870,7 +1870,7 @@ public struct SSM: AWSService {
     /// Retrieves the high-level patch state for the managed nodes in the specified patch group.
     @Sendable
     @inlinable
-    public func describeInstancePatchStatesForPatchGroup(_ input: DescribeInstancePatchStatesForPatchGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstancePatchStatesForPatchGroupResult {
+    public func describeInstancePatchStatesForPatchGroup(_ input: DescribeInstancePatchStatesForPatchGroupRequest, logger: Logger = .current) async throws -> DescribeInstancePatchStatesForPatchGroupResult {
         try await self.client.execute(
             operation: "DescribeInstancePatchStatesForPatchGroup", 
             path: "/", 
@@ -1894,7 +1894,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         patchGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstancePatchStatesForPatchGroupResult {
         let input = DescribeInstancePatchStatesForPatchGroupRequest(
             filters: filters, 
@@ -1908,7 +1908,7 @@ public struct SSM: AWSService {
     /// Retrieves information about the patches on the specified managed node and their state relative to the patch baseline being used for the node.
     @Sendable
     @inlinable
-    public func describeInstancePatches(_ input: DescribeInstancePatchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstancePatchesResult {
+    public func describeInstancePatches(_ input: DescribeInstancePatchesRequest, logger: Logger = .current) async throws -> DescribeInstancePatchesResult {
         try await self.client.execute(
             operation: "DescribeInstancePatches", 
             path: "/", 
@@ -1932,7 +1932,7 @@ public struct SSM: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstancePatchesResult {
         let input = DescribeInstancePatchesRequest(
             filters: filters, 
@@ -1946,7 +1946,7 @@ public struct SSM: AWSService {
     /// An API operation used by the Systems Manager console to display information about Systems Manager managed nodes.
     @Sendable
     @inlinable
-    public func describeInstanceProperties(_ input: DescribeInstancePropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstancePropertiesResult {
+    public func describeInstanceProperties(_ input: DescribeInstancePropertiesRequest, logger: Logger = .current) async throws -> DescribeInstancePropertiesResult {
         try await self.client.execute(
             operation: "DescribeInstanceProperties", 
             path: "/", 
@@ -1970,7 +1970,7 @@ public struct SSM: AWSService {
         instancePropertyFilterList: [InstancePropertyFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstancePropertiesResult {
         let input = DescribeInstancePropertiesRequest(
             filtersWithOperator: filtersWithOperator, 
@@ -1984,7 +1984,7 @@ public struct SSM: AWSService {
     /// Describes a specific delete inventory operation.
     @Sendable
     @inlinable
-    public func describeInventoryDeletions(_ input: DescribeInventoryDeletionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInventoryDeletionsResult {
+    public func describeInventoryDeletions(_ input: DescribeInventoryDeletionsRequest, logger: Logger = .current) async throws -> DescribeInventoryDeletionsResult {
         try await self.client.execute(
             operation: "DescribeInventoryDeletions", 
             path: "/", 
@@ -2006,7 +2006,7 @@ public struct SSM: AWSService {
         deletionId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInventoryDeletionsResult {
         let input = DescribeInventoryDeletionsRequest(
             deletionId: deletionId, 
@@ -2019,7 +2019,7 @@ public struct SSM: AWSService {
     /// Retrieves the individual task executions (one per target) for a particular task run as part of a maintenance window execution.
     @Sendable
     @inlinable
-    public func describeMaintenanceWindowExecutionTaskInvocations(_ input: DescribeMaintenanceWindowExecutionTaskInvocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceWindowExecutionTaskInvocationsResult {
+    public func describeMaintenanceWindowExecutionTaskInvocations(_ input: DescribeMaintenanceWindowExecutionTaskInvocationsRequest, logger: Logger = .current) async throws -> DescribeMaintenanceWindowExecutionTaskInvocationsResult {
         try await self.client.execute(
             operation: "DescribeMaintenanceWindowExecutionTaskInvocations", 
             path: "/", 
@@ -2045,7 +2045,7 @@ public struct SSM: AWSService {
         nextToken: String? = nil,
         taskId: String,
         windowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceWindowExecutionTaskInvocationsResult {
         let input = DescribeMaintenanceWindowExecutionTaskInvocationsRequest(
             filters: filters, 
@@ -2060,7 +2060,7 @@ public struct SSM: AWSService {
     /// For a given maintenance window execution, lists the tasks that were run.
     @Sendable
     @inlinable
-    public func describeMaintenanceWindowExecutionTasks(_ input: DescribeMaintenanceWindowExecutionTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceWindowExecutionTasksResult {
+    public func describeMaintenanceWindowExecutionTasks(_ input: DescribeMaintenanceWindowExecutionTasksRequest, logger: Logger = .current) async throws -> DescribeMaintenanceWindowExecutionTasksResult {
         try await self.client.execute(
             operation: "DescribeMaintenanceWindowExecutionTasks", 
             path: "/", 
@@ -2084,7 +2084,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         windowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceWindowExecutionTasksResult {
         let input = DescribeMaintenanceWindowExecutionTasksRequest(
             filters: filters, 
@@ -2098,7 +2098,7 @@ public struct SSM: AWSService {
     /// Lists the executions of a maintenance window. This includes information about when the maintenance window was scheduled to be active, and information about tasks registered and run with the maintenance window.
     @Sendable
     @inlinable
-    public func describeMaintenanceWindowExecutions(_ input: DescribeMaintenanceWindowExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceWindowExecutionsResult {
+    public func describeMaintenanceWindowExecutions(_ input: DescribeMaintenanceWindowExecutionsRequest, logger: Logger = .current) async throws -> DescribeMaintenanceWindowExecutionsResult {
         try await self.client.execute(
             operation: "DescribeMaintenanceWindowExecutions", 
             path: "/", 
@@ -2122,7 +2122,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceWindowExecutionsResult {
         let input = DescribeMaintenanceWindowExecutionsRequest(
             filters: filters, 
@@ -2136,7 +2136,7 @@ public struct SSM: AWSService {
     /// Retrieves information about upcoming executions of a maintenance window.
     @Sendable
     @inlinable
-    public func describeMaintenanceWindowSchedule(_ input: DescribeMaintenanceWindowScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceWindowScheduleResult {
+    public func describeMaintenanceWindowSchedule(_ input: DescribeMaintenanceWindowScheduleRequest, logger: Logger = .current) async throws -> DescribeMaintenanceWindowScheduleResult {
         try await self.client.execute(
             operation: "DescribeMaintenanceWindowSchedule", 
             path: "/", 
@@ -2164,7 +2164,7 @@ public struct SSM: AWSService {
         resourceType: MaintenanceWindowResourceType? = nil,
         targets: [Target]? = nil,
         windowId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceWindowScheduleResult {
         let input = DescribeMaintenanceWindowScheduleRequest(
             filters: filters, 
@@ -2180,7 +2180,7 @@ public struct SSM: AWSService {
     /// Lists the targets registered with the maintenance window.
     @Sendable
     @inlinable
-    public func describeMaintenanceWindowTargets(_ input: DescribeMaintenanceWindowTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceWindowTargetsResult {
+    public func describeMaintenanceWindowTargets(_ input: DescribeMaintenanceWindowTargetsRequest, logger: Logger = .current) async throws -> DescribeMaintenanceWindowTargetsResult {
         try await self.client.execute(
             operation: "DescribeMaintenanceWindowTargets", 
             path: "/", 
@@ -2204,7 +2204,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceWindowTargetsResult {
         let input = DescribeMaintenanceWindowTargetsRequest(
             filters: filters, 
@@ -2218,7 +2218,7 @@ public struct SSM: AWSService {
     /// Lists the tasks in a maintenance window.  For maintenance window tasks without a specified target, you can't supply values for --max-errors and --max-concurrency. Instead, the system inserts a placeholder value of 1, which may be reported in the response to this command. These values don't affect the running of your task and can be ignored.
     @Sendable
     @inlinable
-    public func describeMaintenanceWindowTasks(_ input: DescribeMaintenanceWindowTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceWindowTasksResult {
+    public func describeMaintenanceWindowTasks(_ input: DescribeMaintenanceWindowTasksRequest, logger: Logger = .current) async throws -> DescribeMaintenanceWindowTasksResult {
         try await self.client.execute(
             operation: "DescribeMaintenanceWindowTasks", 
             path: "/", 
@@ -2242,7 +2242,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceWindowTasksResult {
         let input = DescribeMaintenanceWindowTasksRequest(
             filters: filters, 
@@ -2256,7 +2256,7 @@ public struct SSM: AWSService {
     /// Retrieves the maintenance windows in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeMaintenanceWindows(_ input: DescribeMaintenanceWindowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceWindowsResult {
+    public func describeMaintenanceWindows(_ input: DescribeMaintenanceWindowsRequest, logger: Logger = .current) async throws -> DescribeMaintenanceWindowsResult {
         try await self.client.execute(
             operation: "DescribeMaintenanceWindows", 
             path: "/", 
@@ -2278,7 +2278,7 @@ public struct SSM: AWSService {
         filters: [MaintenanceWindowFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceWindowsResult {
         let input = DescribeMaintenanceWindowsRequest(
             filters: filters, 
@@ -2291,7 +2291,7 @@ public struct SSM: AWSService {
     /// Retrieves information about the maintenance window targets or tasks that a managed node is associated with.
     @Sendable
     @inlinable
-    public func describeMaintenanceWindowsForTarget(_ input: DescribeMaintenanceWindowsForTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMaintenanceWindowsForTargetResult {
+    public func describeMaintenanceWindowsForTarget(_ input: DescribeMaintenanceWindowsForTargetRequest, logger: Logger = .current) async throws -> DescribeMaintenanceWindowsForTargetResult {
         try await self.client.execute(
             operation: "DescribeMaintenanceWindowsForTarget", 
             path: "/", 
@@ -2315,7 +2315,7 @@ public struct SSM: AWSService {
         nextToken: String? = nil,
         resourceType: MaintenanceWindowResourceType,
         targets: [Target],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMaintenanceWindowsForTargetResult {
         let input = DescribeMaintenanceWindowsForTargetRequest(
             maxResults: maxResults, 
@@ -2329,7 +2329,7 @@ public struct SSM: AWSService {
     /// Query a set of OpsItems. You must have permission in Identity and Access Management (IAM) to query a list of OpsItems. For more information, see Set up OpsCenter in the Amazon Web Services Systems Manager User Guide. Operations engineers and IT professionals use Amazon Web Services Systems Manager OpsCenter to view, investigate, and remediate operational issues impacting the performance and health of their Amazon Web Services resources. For more information, see Amazon Web Services Systems Manager OpsCenter in the Amazon Web Services Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func describeOpsItems(_ input: DescribeOpsItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOpsItemsResponse {
+    public func describeOpsItems(_ input: DescribeOpsItemsRequest, logger: Logger = .current) async throws -> DescribeOpsItemsResponse {
         try await self.client.execute(
             operation: "DescribeOpsItems", 
             path: "/", 
@@ -2351,7 +2351,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         opsItemFilters: [OpsItemFilter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOpsItemsResponse {
         let input = DescribeOpsItemsRequest(
             maxResults: maxResults, 
@@ -2364,7 +2364,7 @@ public struct SSM: AWSService {
     /// Lists the parameters in your Amazon Web Services account or the parameters shared with you when you enable the Shared option. Request results are returned on a best-effort basis. If you specify MaxResults in the request, the response includes information up to the limit specified. The number of items returned, however, can be between zero and the value of MaxResults. If the service reaches an internal limit while processing the results, it stops the operation and returns the matching values up to that point and a NextToken. You can specify the NextToken in a subsequent call to get the next set of results. Parameter names can't contain spaces. The service removes any spaces specified for the beginning or end of a parameter name. If the specified name for a parameter contains spaces between characters, the request fails with a ValidationException error.  If you change the KMS key alias for the KMS key used to encrypt a parameter, then you must also update the key alias the parameter uses to reference KMS. Otherwise, DescribeParameters retrieves whatever the original key alias was referencing.
     @Sendable
     @inlinable
-    public func describeParameters(_ input: DescribeParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeParametersResult {
+    public func describeParameters(_ input: DescribeParametersRequest, logger: Logger = .current) async throws -> DescribeParametersResult {
         try await self.client.execute(
             operation: "DescribeParameters", 
             path: "/", 
@@ -2390,7 +2390,7 @@ public struct SSM: AWSService {
         nextToken: String? = nil,
         parameterFilters: [ParameterStringFilter]? = nil,
         shared: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeParametersResult {
         let input = DescribeParametersRequest(
             filters: filters, 
@@ -2405,7 +2405,7 @@ public struct SSM: AWSService {
     /// Lists the patch baselines in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describePatchBaselines(_ input: DescribePatchBaselinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePatchBaselinesResult {
+    public func describePatchBaselines(_ input: DescribePatchBaselinesRequest, logger: Logger = .current) async throws -> DescribePatchBaselinesResult {
         try await self.client.execute(
             operation: "DescribePatchBaselines", 
             path: "/", 
@@ -2427,7 +2427,7 @@ public struct SSM: AWSService {
         filters: [PatchOrchestratorFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePatchBaselinesResult {
         let input = DescribePatchBaselinesRequest(
             filters: filters, 
@@ -2440,7 +2440,7 @@ public struct SSM: AWSService {
     /// Returns high-level aggregated patch compliance state information for a patch group.
     @Sendable
     @inlinable
-    public func describePatchGroupState(_ input: DescribePatchGroupStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePatchGroupStateResult {
+    public func describePatchGroupState(_ input: DescribePatchGroupStateRequest, logger: Logger = .current) async throws -> DescribePatchGroupStateResult {
         try await self.client.execute(
             operation: "DescribePatchGroupState", 
             path: "/", 
@@ -2458,7 +2458,7 @@ public struct SSM: AWSService {
     @inlinable
     public func describePatchGroupState(
         patchGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePatchGroupStateResult {
         let input = DescribePatchGroupStateRequest(
             patchGroup: patchGroup
@@ -2469,7 +2469,7 @@ public struct SSM: AWSService {
     /// Lists all patch groups that have been registered with patch baselines.
     @Sendable
     @inlinable
-    public func describePatchGroups(_ input: DescribePatchGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePatchGroupsResult {
+    public func describePatchGroups(_ input: DescribePatchGroupsRequest, logger: Logger = .current) async throws -> DescribePatchGroupsResult {
         try await self.client.execute(
             operation: "DescribePatchGroups", 
             path: "/", 
@@ -2491,7 +2491,7 @@ public struct SSM: AWSService {
         filters: [PatchOrchestratorFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePatchGroupsResult {
         let input = DescribePatchGroupsRequest(
             filters: filters, 
@@ -2504,7 +2504,7 @@ public struct SSM: AWSService {
     /// Lists the properties of available patches organized by product, product family, classification, severity, and other properties of available patches. You can use the reported properties in the filters you specify in requests for operations such as CreatePatchBaseline, UpdatePatchBaseline, DescribeAvailablePatches, and DescribePatchBaselines. The following section lists the properties that can be used in filters for each major operating system type:  AMAZON_LINUX  Valid properties: PRODUCT | CLASSIFICATION | SEVERITY   AMAZON_LINUX_2  Valid properties: PRODUCT | CLASSIFICATION | SEVERITY   AMAZON_LINUX_2023  Valid properties: PRODUCT | CLASSIFICATION | SEVERITY   CENTOS  Valid properties: PRODUCT | CLASSIFICATION | SEVERITY   DEBIAN  Valid properties: PRODUCT | PRIORITY   MACOS  Valid properties: PRODUCT | CLASSIFICATION   ORACLE_LINUX  Valid properties: PRODUCT | CLASSIFICATION | SEVERITY   REDHAT_ENTERPRISE_LINUX  Valid properties: PRODUCT | CLASSIFICATION | SEVERITY   SUSE  Valid properties: PRODUCT | CLASSIFICATION | SEVERITY   UBUNTU  Valid properties: PRODUCT | PRIORITY   WINDOWS  Valid properties: PRODUCT | PRODUCT_FAMILY | CLASSIFICATION | MSRC_SEVERITY
     @Sendable
     @inlinable
-    public func describePatchProperties(_ input: DescribePatchPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePatchPropertiesResult {
+    public func describePatchProperties(_ input: DescribePatchPropertiesRequest, logger: Logger = .current) async throws -> DescribePatchPropertiesResult {
         try await self.client.execute(
             operation: "DescribePatchProperties", 
             path: "/", 
@@ -2530,7 +2530,7 @@ public struct SSM: AWSService {
         operatingSystem: OperatingSystem,
         patchSet: PatchSet? = nil,
         property: PatchProperty,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePatchPropertiesResult {
         let input = DescribePatchPropertiesRequest(
             maxResults: maxResults, 
@@ -2545,7 +2545,7 @@ public struct SSM: AWSService {
     /// Retrieves a list of all active sessions (both connected and disconnected) or terminated sessions from the past 30 days.
     @Sendable
     @inlinable
-    public func describeSessions(_ input: DescribeSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSessionsResponse {
+    public func describeSessions(_ input: DescribeSessionsRequest, logger: Logger = .current) async throws -> DescribeSessionsResponse {
         try await self.client.execute(
             operation: "DescribeSessions", 
             path: "/", 
@@ -2569,7 +2569,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         state: SessionState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSessionsResponse {
         let input = DescribeSessionsRequest(
             filters: filters, 
@@ -2583,7 +2583,7 @@ public struct SSM: AWSService {
     /// Deletes the association between an OpsItem and a related item. For example, this API operation can delete an Incident Manager incident from an OpsItem. Incident Manager is a tool in Amazon Web Services Systems Manager.
     @Sendable
     @inlinable
-    public func disassociateOpsItemRelatedItem(_ input: DisassociateOpsItemRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateOpsItemRelatedItemResponse {
+    public func disassociateOpsItemRelatedItem(_ input: DisassociateOpsItemRelatedItemRequest, logger: Logger = .current) async throws -> DisassociateOpsItemRelatedItemResponse {
         try await self.client.execute(
             operation: "DisassociateOpsItemRelatedItem", 
             path: "/", 
@@ -2603,7 +2603,7 @@ public struct SSM: AWSService {
     public func disassociateOpsItemRelatedItem(
         associationId: String,
         opsItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateOpsItemRelatedItemResponse {
         let input = DisassociateOpsItemRelatedItemRequest(
             associationId: associationId, 
@@ -2615,7 +2615,7 @@ public struct SSM: AWSService {
     /// Returns a credentials set to be used with just-in-time node access.
     @Sendable
     @inlinable
-    public func getAccessToken(_ input: GetAccessTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessTokenResponse {
+    public func getAccessToken(_ input: GetAccessTokenRequest, logger: Logger = .current) async throws -> GetAccessTokenResponse {
         try await self.client.execute(
             operation: "GetAccessToken", 
             path: "/", 
@@ -2633,7 +2633,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getAccessToken(
         accessRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessTokenResponse {
         let input = GetAccessTokenRequest(
             accessRequestId: accessRequestId
@@ -2644,7 +2644,7 @@ public struct SSM: AWSService {
     /// Get detailed information about a particular Automation execution.
     @Sendable
     @inlinable
-    public func getAutomationExecution(_ input: GetAutomationExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomationExecutionResult {
+    public func getAutomationExecution(_ input: GetAutomationExecutionRequest, logger: Logger = .current) async throws -> GetAutomationExecutionResult {
         try await self.client.execute(
             operation: "GetAutomationExecution", 
             path: "/", 
@@ -2662,7 +2662,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getAutomationExecution(
         automationExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomationExecutionResult {
         let input = GetAutomationExecutionRequest(
             automationExecutionId: automationExecutionId
@@ -2673,7 +2673,7 @@ public struct SSM: AWSService {
     /// Gets the state of a Amazon Web Services Systems Manager change calendar at the current time or a specified time. If you specify a time, GetCalendarState returns the state of the calendar at that specific time, and returns the next time that the change calendar state will transition. If you don't specify a time, GetCalendarState uses the current time. Change Calendar entries have two possible states: OPEN or CLOSED. If you specify more than one calendar in a request, the command returns the status of OPEN only if all calendars in the request are open. If one or more calendars in the request are closed, the status returned is CLOSED. For more information about Change Calendar, a tool in Amazon Web Services Systems Manager, see Amazon Web Services Systems Manager Change Calendar in the Amazon Web Services Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func getCalendarState(_ input: GetCalendarStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCalendarStateResponse {
+    public func getCalendarState(_ input: GetCalendarStateRequest, logger: Logger = .current) async throws -> GetCalendarStateResponse {
         try await self.client.execute(
             operation: "GetCalendarState", 
             path: "/", 
@@ -2693,7 +2693,7 @@ public struct SSM: AWSService {
     public func getCalendarState(
         atTime: String? = nil,
         calendarNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCalendarStateResponse {
         let input = GetCalendarStateRequest(
             atTime: atTime, 
@@ -2705,7 +2705,7 @@ public struct SSM: AWSService {
     /// Returns detailed information about a cloud connector.
     @Sendable
     @inlinable
-    public func getCloudConnector(_ input: GetCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudConnectorResult {
+    public func getCloudConnector(_ input: GetCloudConnectorRequest, logger: Logger = .current) async throws -> GetCloudConnectorResult {
         try await self.client.execute(
             operation: "GetCloudConnector", 
             path: "/", 
@@ -2723,7 +2723,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getCloudConnector(
         cloudConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudConnectorResult {
         let input = GetCloudConnectorRequest(
             cloudConnectorId: cloudConnectorId
@@ -2734,7 +2734,7 @@ public struct SSM: AWSService {
     /// Returns detailed information about command execution for an invocation or plugin. The Run Command API follows an eventual consistency model, due to the distributed nature of the system supporting the API. This means that the result of an API command you run that affects your resources might not be immediately visible to all subsequent commands you run. You should keep this in mind when you carry out an API command that immediately follows a previous API command.  GetCommandInvocation only gives the execution status of a plugin in a document. To get the command execution status on a specific managed node, use ListCommandInvocations. To get the command execution status across managed nodes, use ListCommands.
     @Sendable
     @inlinable
-    public func getCommandInvocation(_ input: GetCommandInvocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommandInvocationResult {
+    public func getCommandInvocation(_ input: GetCommandInvocationRequest, logger: Logger = .current) async throws -> GetCommandInvocationResult {
         try await self.client.execute(
             operation: "GetCommandInvocation", 
             path: "/", 
@@ -2756,7 +2756,7 @@ public struct SSM: AWSService {
         commandId: String,
         instanceId: String,
         pluginName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommandInvocationResult {
         let input = GetCommandInvocationRequest(
             commandId: commandId, 
@@ -2769,7 +2769,7 @@ public struct SSM: AWSService {
     /// Retrieves the Session Manager connection status for a managed node to determine whether it is running and ready to receive Session Manager connections.
     @Sendable
     @inlinable
-    public func getConnectionStatus(_ input: GetConnectionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionStatusResponse {
+    public func getConnectionStatus(_ input: GetConnectionStatusRequest, logger: Logger = .current) async throws -> GetConnectionStatusResponse {
         try await self.client.execute(
             operation: "GetConnectionStatus", 
             path: "/", 
@@ -2787,7 +2787,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getConnectionStatus(
         target: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionStatusResponse {
         let input = GetConnectionStatusRequest(
             target: target
@@ -2798,7 +2798,7 @@ public struct SSM: AWSService {
     /// Retrieves the default patch baseline. Amazon Web Services Systems Manager supports creating multiple default patch baselines. For example, you can create a default patch baseline for each operating system. If you don't specify an operating system value, the default patch baseline for Windows is returned.
     @Sendable
     @inlinable
-    public func getDefaultPatchBaseline(_ input: GetDefaultPatchBaselineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDefaultPatchBaselineResult {
+    public func getDefaultPatchBaseline(_ input: GetDefaultPatchBaselineRequest, logger: Logger = .current) async throws -> GetDefaultPatchBaselineResult {
         try await self.client.execute(
             operation: "GetDefaultPatchBaseline", 
             path: "/", 
@@ -2816,7 +2816,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getDefaultPatchBaseline(
         operatingSystem: OperatingSystem? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDefaultPatchBaselineResult {
         let input = GetDefaultPatchBaselineRequest(
             operatingSystem: operatingSystem
@@ -2827,7 +2827,7 @@ public struct SSM: AWSService {
     /// Retrieves the current snapshot for the patch baseline the managed node uses. This API is primarily used by the AWS-RunPatchBaseline Systems Manager document (SSM document).  If you run the command locally, such as with the Command Line Interface (CLI), the system attempts to use your local Amazon Web Services credentials and the operation fails. To avoid this, you can run the command in the Amazon Web Services Systems Manager console. Use Run Command, a tool in Amazon Web Services Systems Manager, with an SSM document that enables you to target a managed node with a script or command. For example, run the command using the AWS-RunShellScript document or the AWS-RunPowerShellScript document.
     @Sendable
     @inlinable
-    public func getDeployablePatchSnapshotForInstance(_ input: GetDeployablePatchSnapshotForInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeployablePatchSnapshotForInstanceResult {
+    public func getDeployablePatchSnapshotForInstance(_ input: GetDeployablePatchSnapshotForInstanceRequest, logger: Logger = .current) async throws -> GetDeployablePatchSnapshotForInstanceResult {
         try await self.client.execute(
             operation: "GetDeployablePatchSnapshotForInstance", 
             path: "/", 
@@ -2851,7 +2851,7 @@ public struct SSM: AWSService {
         instanceId: String,
         snapshotId: String,
         useS3DualStackEndpoint: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeployablePatchSnapshotForInstanceResult {
         let input = GetDeployablePatchSnapshotForInstanceRequest(
             baselineOverride: baselineOverride, 
@@ -2865,7 +2865,7 @@ public struct SSM: AWSService {
     /// Gets the contents of the specified Amazon Web Services Systems Manager document (SSM document).
     @Sendable
     @inlinable
-    public func getDocument(_ input: GetDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDocumentResult {
+    public func getDocument(_ input: GetDocumentRequest, logger: Logger = .current) async throws -> GetDocumentResult {
         try await self.client.execute(
             operation: "GetDocument", 
             path: "/", 
@@ -2889,7 +2889,7 @@ public struct SSM: AWSService {
         documentVersion: String? = nil,
         name: String,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDocumentResult {
         let input = GetDocumentRequest(
             documentFormat: documentFormat, 
@@ -2903,7 +2903,7 @@ public struct SSM: AWSService {
     /// Initiates the process of retrieving an existing preview that shows the effects that running a specified Automation runbook would have on the targeted resources.
     @Sendable
     @inlinable
-    public func getExecutionPreview(_ input: GetExecutionPreviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExecutionPreviewResponse {
+    public func getExecutionPreview(_ input: GetExecutionPreviewRequest, logger: Logger = .current) async throws -> GetExecutionPreviewResponse {
         try await self.client.execute(
             operation: "GetExecutionPreview", 
             path: "/", 
@@ -2921,7 +2921,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getExecutionPreview(
         executionPreviewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExecutionPreviewResponse {
         let input = GetExecutionPreviewRequest(
             executionPreviewId: executionPreviewId
@@ -2932,7 +2932,7 @@ public struct SSM: AWSService {
     /// Query inventory information. This includes managed node status, such as Stopped or Terminated.
     @Sendable
     @inlinable
-    public func getInventory(_ input: GetInventoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInventoryResult {
+    public func getInventory(_ input: GetInventoryRequest, logger: Logger = .current) async throws -> GetInventoryResult {
         try await self.client.execute(
             operation: "GetInventory", 
             path: "/", 
@@ -2958,7 +2958,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resultAttributes: [ResultAttribute]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInventoryResult {
         let input = GetInventoryRequest(
             aggregators: aggregators, 
@@ -2973,7 +2973,7 @@ public struct SSM: AWSService {
     /// Return a list of inventory type names for the account, or return a list of attribute names for a specific Inventory item type.
     @Sendable
     @inlinable
-    public func getInventorySchema(_ input: GetInventorySchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInventorySchemaResult {
+    public func getInventorySchema(_ input: GetInventorySchemaRequest, logger: Logger = .current) async throws -> GetInventorySchemaResult {
         try await self.client.execute(
             operation: "GetInventorySchema", 
             path: "/", 
@@ -2999,7 +2999,7 @@ public struct SSM: AWSService {
         nextToken: String? = nil,
         subType: Bool? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInventorySchemaResult {
         let input = GetInventorySchemaRequest(
             aggregator: aggregator, 
@@ -3014,7 +3014,7 @@ public struct SSM: AWSService {
     /// Retrieves a maintenance window.
     @Sendable
     @inlinable
-    public func getMaintenanceWindow(_ input: GetMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMaintenanceWindowResult {
+    public func getMaintenanceWindow(_ input: GetMaintenanceWindowRequest, logger: Logger = .current) async throws -> GetMaintenanceWindowResult {
         try await self.client.execute(
             operation: "GetMaintenanceWindow", 
             path: "/", 
@@ -3032,7 +3032,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getMaintenanceWindow(
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMaintenanceWindowResult {
         let input = GetMaintenanceWindowRequest(
             windowId: windowId
@@ -3043,7 +3043,7 @@ public struct SSM: AWSService {
     /// Retrieves details about a specific a maintenance window execution.
     @Sendable
     @inlinable
-    public func getMaintenanceWindowExecution(_ input: GetMaintenanceWindowExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMaintenanceWindowExecutionResult {
+    public func getMaintenanceWindowExecution(_ input: GetMaintenanceWindowExecutionRequest, logger: Logger = .current) async throws -> GetMaintenanceWindowExecutionResult {
         try await self.client.execute(
             operation: "GetMaintenanceWindowExecution", 
             path: "/", 
@@ -3061,7 +3061,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getMaintenanceWindowExecution(
         windowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMaintenanceWindowExecutionResult {
         let input = GetMaintenanceWindowExecutionRequest(
             windowExecutionId: windowExecutionId
@@ -3072,7 +3072,7 @@ public struct SSM: AWSService {
     /// Retrieves the details about a specific task run as part of a maintenance window execution.
     @Sendable
     @inlinable
-    public func getMaintenanceWindowExecutionTask(_ input: GetMaintenanceWindowExecutionTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMaintenanceWindowExecutionTaskResult {
+    public func getMaintenanceWindowExecutionTask(_ input: GetMaintenanceWindowExecutionTaskRequest, logger: Logger = .current) async throws -> GetMaintenanceWindowExecutionTaskResult {
         try await self.client.execute(
             operation: "GetMaintenanceWindowExecutionTask", 
             path: "/", 
@@ -3092,7 +3092,7 @@ public struct SSM: AWSService {
     public func getMaintenanceWindowExecutionTask(
         taskId: String,
         windowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMaintenanceWindowExecutionTaskResult {
         let input = GetMaintenanceWindowExecutionTaskRequest(
             taskId: taskId, 
@@ -3104,7 +3104,7 @@ public struct SSM: AWSService {
     /// Retrieves information about a specific task running on a specific target.
     @Sendable
     @inlinable
-    public func getMaintenanceWindowExecutionTaskInvocation(_ input: GetMaintenanceWindowExecutionTaskInvocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMaintenanceWindowExecutionTaskInvocationResult {
+    public func getMaintenanceWindowExecutionTaskInvocation(_ input: GetMaintenanceWindowExecutionTaskInvocationRequest, logger: Logger = .current) async throws -> GetMaintenanceWindowExecutionTaskInvocationResult {
         try await self.client.execute(
             operation: "GetMaintenanceWindowExecutionTaskInvocation", 
             path: "/", 
@@ -3126,7 +3126,7 @@ public struct SSM: AWSService {
         invocationId: String,
         taskId: String,
         windowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMaintenanceWindowExecutionTaskInvocationResult {
         let input = GetMaintenanceWindowExecutionTaskInvocationRequest(
             invocationId: invocationId, 
@@ -3139,7 +3139,7 @@ public struct SSM: AWSService {
     /// Retrieves the details of a maintenance window task.  For maintenance window tasks without a specified target, you can't supply values for --max-errors and --max-concurrency. Instead, the system inserts a placeholder value of 1, which may be reported in the response to this command. These values don't affect the running of your task and can be ignored.  To retrieve a list of tasks in a maintenance window, instead use the DescribeMaintenanceWindowTasks command.
     @Sendable
     @inlinable
-    public func getMaintenanceWindowTask(_ input: GetMaintenanceWindowTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMaintenanceWindowTaskResult {
+    public func getMaintenanceWindowTask(_ input: GetMaintenanceWindowTaskRequest, logger: Logger = .current) async throws -> GetMaintenanceWindowTaskResult {
         try await self.client.execute(
             operation: "GetMaintenanceWindowTask", 
             path: "/", 
@@ -3159,7 +3159,7 @@ public struct SSM: AWSService {
     public func getMaintenanceWindowTask(
         windowId: String,
         windowTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMaintenanceWindowTaskResult {
         let input = GetMaintenanceWindowTaskRequest(
             windowId: windowId, 
@@ -3171,7 +3171,7 @@ public struct SSM: AWSService {
     /// Get information about an OpsItem by using the ID. You must have permission in Identity and Access Management (IAM) to view information about an OpsItem. For more information, see Set up OpsCenter in the Amazon Web Services Systems Manager User Guide. Operations engineers and IT professionals use Amazon Web Services Systems Manager OpsCenter to view, investigate, and remediate operational issues impacting the performance and health of their Amazon Web Services resources. For more information, see Amazon Web Services Systems Manager OpsCenter in the Amazon Web Services Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func getOpsItem(_ input: GetOpsItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOpsItemResponse {
+    public func getOpsItem(_ input: GetOpsItemRequest, logger: Logger = .current) async throws -> GetOpsItemResponse {
         try await self.client.execute(
             operation: "GetOpsItem", 
             path: "/", 
@@ -3191,7 +3191,7 @@ public struct SSM: AWSService {
     public func getOpsItem(
         opsItemArn: String? = nil,
         opsItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOpsItemResponse {
         let input = GetOpsItemRequest(
             opsItemArn: opsItemArn, 
@@ -3203,7 +3203,7 @@ public struct SSM: AWSService {
     /// View operational metadata related to an application in Application Manager.
     @Sendable
     @inlinable
-    public func getOpsMetadata(_ input: GetOpsMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOpsMetadataResult {
+    public func getOpsMetadata(_ input: GetOpsMetadataRequest, logger: Logger = .current) async throws -> GetOpsMetadataResult {
         try await self.client.execute(
             operation: "GetOpsMetadata", 
             path: "/", 
@@ -3225,7 +3225,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         opsMetadataArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOpsMetadataResult {
         let input = GetOpsMetadataRequest(
             maxResults: maxResults, 
@@ -3238,7 +3238,7 @@ public struct SSM: AWSService {
     /// View a summary of operations metadata (OpsData) based on specified filters and aggregators. OpsData can include information about Amazon Web Services Systems Manager OpsCenter operational workitems (OpsItems) as well as information about any Amazon Web Services resource or service configured to report OpsData to Amazon Web Services Systems Manager Explorer.
     @Sendable
     @inlinable
-    public func getOpsSummary(_ input: GetOpsSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOpsSummaryResult {
+    public func getOpsSummary(_ input: GetOpsSummaryRequest, logger: Logger = .current) async throws -> GetOpsSummaryResult {
         try await self.client.execute(
             operation: "GetOpsSummary", 
             path: "/", 
@@ -3266,7 +3266,7 @@ public struct SSM: AWSService {
         nextToken: String? = nil,
         resultAttributes: [OpsResultAttribute]? = nil,
         syncName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOpsSummaryResult {
         let input = GetOpsSummaryRequest(
             aggregators: aggregators, 
@@ -3282,7 +3282,7 @@ public struct SSM: AWSService {
     /// Get information about a single parameter by specifying the parameter name. Parameter names can't contain spaces. The service removes any spaces specified for the beginning or end of a parameter name. If the specified name for a parameter contains spaces between characters, the request fails with a ValidationException error.  To get information about more than one parameter at a time, use the GetParameters operation.   Parameter Store throughput defines the number of API transactions per second (TPS) that Systems Manager can process. This applies to GetParameter, GetParameters, and PutParameter API calls for your Amazon Web Services account and Amazon Web Services Region. By default, Parameter Store is configured with a standard throughput quota suitable for low- to moderate-volume workloads. Applications that retrieve configuration data infrequently or operate at smaller scale can use this default setting without additional cost. For higher-volume workloads, you can enable higher throughput. This increases the maximum number of supported transactions per second for your account and Region. Increased throughput supports applications and workloads that need concurrent access to multiple parameters. If you experience ThrottlingException: Rate exceeded errors, enable higher throughput. For more information, see Changing Parameter Store throughput.
     @Sendable
     @inlinable
-    public func getParameter(_ input: GetParameterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetParameterResult {
+    public func getParameter(_ input: GetParameterRequest, logger: Logger = .current) async throws -> GetParameterResult {
         try await self.client.execute(
             operation: "GetParameter", 
             path: "/", 
@@ -3302,7 +3302,7 @@ public struct SSM: AWSService {
     public func getParameter(
         name: String,
         withDecryption: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetParameterResult {
         let input = GetParameterRequest(
             name: name, 
@@ -3314,7 +3314,7 @@ public struct SSM: AWSService {
     /// Retrieves the history of all changes to a parameter. Parameter names can't contain spaces. The service removes any spaces specified for the beginning or end of a parameter name. If the specified name for a parameter contains spaces between characters, the request fails with a ValidationException error.  If you change the KMS key alias for the KMS key used to encrypt a parameter, then you must also update the key alias the parameter uses to reference KMS. Otherwise, GetParameterHistory retrieves whatever the original key alias was referencing.
     @Sendable
     @inlinable
-    public func getParameterHistory(_ input: GetParameterHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetParameterHistoryResult {
+    public func getParameterHistory(_ input: GetParameterHistoryRequest, logger: Logger = .current) async throws -> GetParameterHistoryResult {
         try await self.client.execute(
             operation: "GetParameterHistory", 
             path: "/", 
@@ -3338,7 +3338,7 @@ public struct SSM: AWSService {
         name: String,
         nextToken: String? = nil,
         withDecryption: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetParameterHistoryResult {
         let input = GetParameterHistoryRequest(
             maxResults: maxResults, 
@@ -3352,7 +3352,7 @@ public struct SSM: AWSService {
     /// Get information about one or more parameters by specifying multiple parameter names.  To get information about a single parameter, you can use the GetParameter operation instead.  Parameter names can't contain spaces. The service removes any spaces specified for the beginning or end of a parameter name. If the specified name for a parameter contains spaces between characters, the request fails with a ValidationException error.  Parameter Store throughput defines the number of API transactions per second (TPS) that Systems Manager can process. This applies to GetParameter, GetParameters, and PutParameter API calls for your Amazon Web Services account and Amazon Web Services Region. By default, Parameter Store is configured with a standard throughput quota suitable for low- to moderate-volume workloads. Applications that retrieve configuration data infrequently or operate at smaller scale can use this default setting without additional cost. For higher-volume workloads, you can enable higher throughput. This increases the maximum number of supported transactions per second for your account and Region. Increased throughput supports applications and workloads that need concurrent access to multiple parameters. If you experience ThrottlingException: Rate exceeded errors, enable higher throughput. For more information, see Changing Parameter Store throughput.
     @Sendable
     @inlinable
-    public func getParameters(_ input: GetParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetParametersResult {
+    public func getParameters(_ input: GetParametersRequest, logger: Logger = .current) async throws -> GetParametersResult {
         try await self.client.execute(
             operation: "GetParameters", 
             path: "/", 
@@ -3372,7 +3372,7 @@ public struct SSM: AWSService {
     public func getParameters(
         names: [String],
         withDecryption: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetParametersResult {
         let input = GetParametersRequest(
             names: names, 
@@ -3384,7 +3384,7 @@ public struct SSM: AWSService {
     /// Retrieve information about one or more parameters under a specified level in a hierarchy.  Request results are returned on a best-effort basis. If you specify MaxResults in the request, the response includes information up to the limit specified. The number of items returned, however, can be between zero and the value of MaxResults. If the service reaches an internal limit while processing the results, it stops the operation and returns the matching values up to that point and a NextToken. You can specify the NextToken in a subsequent call to get the next set of results. Parameter names can't contain spaces. The service removes any spaces specified for the beginning or end of a parameter name. If the specified name for a parameter contains spaces between characters, the request fails with a ValidationException error.
     @Sendable
     @inlinable
-    public func getParametersByPath(_ input: GetParametersByPathRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetParametersByPathResult {
+    public func getParametersByPath(_ input: GetParametersByPathRequest, logger: Logger = .current) async throws -> GetParametersByPathResult {
         try await self.client.execute(
             operation: "GetParametersByPath", 
             path: "/", 
@@ -3412,7 +3412,7 @@ public struct SSM: AWSService {
         path: String,
         recursive: Bool? = nil,
         withDecryption: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetParametersByPathResult {
         let input = GetParametersByPathRequest(
             maxResults: maxResults, 
@@ -3428,7 +3428,7 @@ public struct SSM: AWSService {
     /// Retrieves information about a patch baseline.
     @Sendable
     @inlinable
-    public func getPatchBaseline(_ input: GetPatchBaselineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPatchBaselineResult {
+    public func getPatchBaseline(_ input: GetPatchBaselineRequest, logger: Logger = .current) async throws -> GetPatchBaselineResult {
         try await self.client.execute(
             operation: "GetPatchBaseline", 
             path: "/", 
@@ -3446,7 +3446,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getPatchBaseline(
         baselineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPatchBaselineResult {
         let input = GetPatchBaselineRequest(
             baselineId: baselineId
@@ -3457,7 +3457,7 @@ public struct SSM: AWSService {
     /// Retrieves the patch baseline that should be used for the specified patch group.
     @Sendable
     @inlinable
-    public func getPatchBaselineForPatchGroup(_ input: GetPatchBaselineForPatchGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPatchBaselineForPatchGroupResult {
+    public func getPatchBaselineForPatchGroup(_ input: GetPatchBaselineForPatchGroupRequest, logger: Logger = .current) async throws -> GetPatchBaselineForPatchGroupResult {
         try await self.client.execute(
             operation: "GetPatchBaselineForPatchGroup", 
             path: "/", 
@@ -3477,7 +3477,7 @@ public struct SSM: AWSService {
     public func getPatchBaselineForPatchGroup(
         operatingSystem: OperatingSystem? = nil,
         patchGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPatchBaselineForPatchGroupResult {
         let input = GetPatchBaselineForPatchGroupRequest(
             operatingSystem: operatingSystem, 
@@ -3489,7 +3489,7 @@ public struct SSM: AWSService {
     /// Returns an array of the Policy object.
     @Sendable
     @inlinable
-    public func getResourcePolicies(_ input: GetResourcePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePoliciesResponse {
+    public func getResourcePolicies(_ input: GetResourcePoliciesRequest, logger: Logger = .current) async throws -> GetResourcePoliciesResponse {
         try await self.client.execute(
             operation: "GetResourcePolicies", 
             path: "/", 
@@ -3511,7 +3511,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePoliciesResponse {
         let input = GetResourcePoliciesRequest(
             maxResults: maxResults, 
@@ -3524,7 +3524,7 @@ public struct SSM: AWSService {
     ///  ServiceSetting is an account-level setting for an Amazon Web Services service. This setting defines how a user interacts with or uses a service or a feature of a service. For example, if an Amazon Web Services service charges money to the account based on feature or service usage, then the Amazon Web Services service team might create a default setting of false. This means the user can't use this feature unless they change the setting to true and intentionally opt in for a paid feature. Services map a SettingId object to a setting value. Amazon Web Services services teams define the default value for a SettingId. You can't create a new SettingId, but you can overwrite the default value if you have the ssm:UpdateServiceSetting permission for the setting. Use the UpdateServiceSetting API operation to change the default setting. Or use the ResetServiceSetting to change the value back to the original value defined by the Amazon Web Services service team. Query the current service setting for the Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getServiceSetting(_ input: GetServiceSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceSettingResult {
+    public func getServiceSetting(_ input: GetServiceSettingRequest, logger: Logger = .current) async throws -> GetServiceSettingResult {
         try await self.client.execute(
             operation: "GetServiceSetting", 
             path: "/", 
@@ -3542,7 +3542,7 @@ public struct SSM: AWSService {
     @inlinable
     public func getServiceSetting(
         settingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceSettingResult {
         let input = GetServiceSettingRequest(
             settingId: settingId
@@ -3553,7 +3553,7 @@ public struct SSM: AWSService {
     /// A parameter label is a user-defined alias to help you manage different versions of a parameter. When you modify a parameter, Amazon Web Services Systems Manager automatically saves a new version and increments the version number by one. A label can help you remember the purpose of a parameter when there are multiple versions.  Parameter labels have the following requirements and restrictions.   A version of a parameter can have a maximum of 10 labels.   You can't attach the same label to different versions of the same parameter. For example, if version 1 has the label Production, then you can't attach Production to version 2.   You can move a label from one version of a parameter to another.   You can't create a label when you create a new parameter. You must attach a label to a specific version of a parameter.   If you no longer want to use a parameter label, then you can either delete it or move it to a different version of a parameter.   A label can have a maximum of 100 characters.   Labels can contain letters (case sensitive), numbers, periods (.), hyphens (-), or underscores (_).   Labels can't begin with a number, "aws" or "ssm" (not case sensitive). If a label fails to meet these requirements, then the label isn't associated with a parameter and the system displays it in the list of InvalidLabels.   Parameter names can't contain spaces. The service removes any spaces specified for the beginning or end of a parameter name. If the specified name for a parameter contains spaces between characters, the request fails with a ValidationException error.
     @Sendable
     @inlinable
-    public func labelParameterVersion(_ input: LabelParameterVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LabelParameterVersionResult {
+    public func labelParameterVersion(_ input: LabelParameterVersionRequest, logger: Logger = .current) async throws -> LabelParameterVersionResult {
         try await self.client.execute(
             operation: "LabelParameterVersion", 
             path: "/", 
@@ -3575,7 +3575,7 @@ public struct SSM: AWSService {
         labels: [String],
         name: String,
         parameterVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LabelParameterVersionResult {
         let input = LabelParameterVersionRequest(
             labels: labels, 
@@ -3588,7 +3588,7 @@ public struct SSM: AWSService {
     /// Retrieves all versions of an association for a specific association ID.
     @Sendable
     @inlinable
-    public func listAssociationVersions(_ input: ListAssociationVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociationVersionsResult {
+    public func listAssociationVersions(_ input: ListAssociationVersionsRequest, logger: Logger = .current) async throws -> ListAssociationVersionsResult {
         try await self.client.execute(
             operation: "ListAssociationVersions", 
             path: "/", 
@@ -3610,7 +3610,7 @@ public struct SSM: AWSService {
         associationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociationVersionsResult {
         let input = ListAssociationVersionsRequest(
             associationId: associationId, 
@@ -3623,7 +3623,7 @@ public struct SSM: AWSService {
     /// Returns all State Manager associations in the current Amazon Web Services account and Amazon Web Services Region. You can limit the results to a specific State Manager association document or managed node by specifying a filter. State Manager is a tool in Amazon Web Services Systems Manager.
     @Sendable
     @inlinable
-    public func listAssociations(_ input: ListAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociationsResult {
+    public func listAssociations(_ input: ListAssociationsRequest, logger: Logger = .current) async throws -> ListAssociationsResult {
         try await self.client.execute(
             operation: "ListAssociations", 
             path: "/", 
@@ -3645,7 +3645,7 @@ public struct SSM: AWSService {
         associationFilterList: [AssociationFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociationsResult {
         let input = ListAssociationsRequest(
             associationFilterList: associationFilterList, 
@@ -3658,7 +3658,7 @@ public struct SSM: AWSService {
     /// Returns a list of cloud connectors in the current Amazon Web Services account and Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listCloudConnectors(_ input: ListCloudConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCloudConnectorsResult {
+    public func listCloudConnectors(_ input: ListCloudConnectorsRequest, logger: Logger = .current) async throws -> ListCloudConnectorsResult {
         try await self.client.execute(
             operation: "ListCloudConnectors", 
             path: "/", 
@@ -3680,7 +3680,7 @@ public struct SSM: AWSService {
         filters: [CloudConnectorFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCloudConnectorsResult {
         let input = ListCloudConnectorsRequest(
             filters: filters, 
@@ -3693,7 +3693,7 @@ public struct SSM: AWSService {
     /// An invocation is copy of a command sent to a specific managed node. A command can apply to one or more managed nodes. A command invocation applies to one managed node. For example, if a user runs SendCommand against three managed nodes, then a command invocation is created for each requested managed node ID. ListCommandInvocations provide status about command execution.
     @Sendable
     @inlinable
-    public func listCommandInvocations(_ input: ListCommandInvocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCommandInvocationsResult {
+    public func listCommandInvocations(_ input: ListCommandInvocationsRequest, logger: Logger = .current) async throws -> ListCommandInvocationsResult {
         try await self.client.execute(
             operation: "ListCommandInvocations", 
             path: "/", 
@@ -3721,7 +3721,7 @@ public struct SSM: AWSService {
         instanceId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCommandInvocationsResult {
         let input = ListCommandInvocationsRequest(
             commandId: commandId, 
@@ -3737,7 +3737,7 @@ public struct SSM: AWSService {
     /// Lists the commands requested by users of the Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listCommands(_ input: ListCommandsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCommandsResult {
+    public func listCommands(_ input: ListCommandsRequest, logger: Logger = .current) async throws -> ListCommandsResult {
         try await self.client.execute(
             operation: "ListCommands", 
             path: "/", 
@@ -3763,7 +3763,7 @@ public struct SSM: AWSService {
         instanceId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCommandsResult {
         let input = ListCommandsRequest(
             commandId: commandId, 
@@ -3778,7 +3778,7 @@ public struct SSM: AWSService {
     /// For a specified resource ID, this API operation returns a list of compliance statuses for different resource types. Currently, you can only specify one resource ID per call. List results depend on the criteria specified in the filter.
     @Sendable
     @inlinable
-    public func listComplianceItems(_ input: ListComplianceItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComplianceItemsResult {
+    public func listComplianceItems(_ input: ListComplianceItemsRequest, logger: Logger = .current) async throws -> ListComplianceItemsResult {
         try await self.client.execute(
             operation: "ListComplianceItems", 
             path: "/", 
@@ -3804,7 +3804,7 @@ public struct SSM: AWSService {
         nextToken: String? = nil,
         resourceIds: [String]? = nil,
         resourceTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComplianceItemsResult {
         let input = ListComplianceItemsRequest(
             filters: filters, 
@@ -3819,7 +3819,7 @@ public struct SSM: AWSService {
     /// Returns a summary count of compliant and non-compliant resources for a compliance type. For example, this call can return State Manager associations, patches, or custom compliance types according to the filter criteria that you specify.
     @Sendable
     @inlinable
-    public func listComplianceSummaries(_ input: ListComplianceSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComplianceSummariesResult {
+    public func listComplianceSummaries(_ input: ListComplianceSummariesRequest, logger: Logger = .current) async throws -> ListComplianceSummariesResult {
         try await self.client.execute(
             operation: "ListComplianceSummaries", 
             path: "/", 
@@ -3841,7 +3841,7 @@ public struct SSM: AWSService {
         filters: [ComplianceStringFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComplianceSummariesResult {
         let input = ListComplianceSummariesRequest(
             filters: filters, 
@@ -3855,7 +3855,7 @@ public struct SSM: AWSService {
     /// Amazon Web Services Systems Manager Change Manager availability change.  Information about approval reviews for a version of a change template in Change Manager.
     @Sendable
     @inlinable
-    public func listDocumentMetadataHistory(_ input: ListDocumentMetadataHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDocumentMetadataHistoryResponse {
+    public func listDocumentMetadataHistory(_ input: ListDocumentMetadataHistoryRequest, logger: Logger = .current) async throws -> ListDocumentMetadataHistoryResponse {
         try await self.client.execute(
             operation: "ListDocumentMetadataHistory", 
             path: "/", 
@@ -3882,7 +3882,7 @@ public struct SSM: AWSService {
         metadata: DocumentMetadataEnum,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDocumentMetadataHistoryResponse {
         let input = ListDocumentMetadataHistoryRequest(
             documentVersion: documentVersion, 
@@ -3897,7 +3897,7 @@ public struct SSM: AWSService {
     /// List all versions for a document.
     @Sendable
     @inlinable
-    public func listDocumentVersions(_ input: ListDocumentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDocumentVersionsResult {
+    public func listDocumentVersions(_ input: ListDocumentVersionsRequest, logger: Logger = .current) async throws -> ListDocumentVersionsResult {
         try await self.client.execute(
             operation: "ListDocumentVersions", 
             path: "/", 
@@ -3919,7 +3919,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDocumentVersionsResult {
         let input = ListDocumentVersionsRequest(
             maxResults: maxResults, 
@@ -3932,7 +3932,7 @@ public struct SSM: AWSService {
     /// Returns all Systems Manager (SSM) documents in the current Amazon Web Services account and Amazon Web Services Region. You can limit the results of this request by using a filter.
     @Sendable
     @inlinable
-    public func listDocuments(_ input: ListDocumentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDocumentsResult {
+    public func listDocuments(_ input: ListDocumentsRequest, logger: Logger = .current) async throws -> ListDocumentsResult {
         try await self.client.execute(
             operation: "ListDocuments", 
             path: "/", 
@@ -3956,7 +3956,7 @@ public struct SSM: AWSService {
         filters: [DocumentKeyValuesFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDocumentsResult {
         let input = ListDocumentsRequest(
             documentFilterList: documentFilterList, 
@@ -3970,7 +3970,7 @@ public struct SSM: AWSService {
     /// A list of inventory items returned by the request.
     @Sendable
     @inlinable
-    public func listInventoryEntries(_ input: ListInventoryEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInventoryEntriesResult {
+    public func listInventoryEntries(_ input: ListInventoryEntriesRequest, logger: Logger = .current) async throws -> ListInventoryEntriesResult {
         try await self.client.execute(
             operation: "ListInventoryEntries", 
             path: "/", 
@@ -3996,7 +3996,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInventoryEntriesResult {
         let input = ListInventoryEntriesRequest(
             filters: filters, 
@@ -4011,7 +4011,7 @@ public struct SSM: AWSService {
     /// Takes in filters and returns a list of managed nodes matching the filter criteria.
     @Sendable
     @inlinable
-    public func listNodes(_ input: ListNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNodesResult {
+    public func listNodes(_ input: ListNodesRequest, logger: Logger = .current) async throws -> ListNodesResult {
         try await self.client.execute(
             operation: "ListNodes", 
             path: "/", 
@@ -4035,7 +4035,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         syncName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNodesResult {
         let input = ListNodesRequest(
             filters: filters, 
@@ -4049,7 +4049,7 @@ public struct SSM: AWSService {
     /// Generates a summary of managed instance/node metadata based on the filters and aggregators you specify. Results are grouped by the input aggregator you specify.
     @Sendable
     @inlinable
-    public func listNodesSummary(_ input: ListNodesSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNodesSummaryResult {
+    public func listNodesSummary(_ input: ListNodesSummaryRequest, logger: Logger = .current) async throws -> ListNodesSummaryResult {
         try await self.client.execute(
             operation: "ListNodesSummary", 
             path: "/", 
@@ -4075,7 +4075,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         syncName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNodesSummaryResult {
         let input = ListNodesSummaryRequest(
             aggregators: aggregators, 
@@ -4090,7 +4090,7 @@ public struct SSM: AWSService {
     /// Returns a list of all OpsItem events in the current Amazon Web Services Region and Amazon Web Services account. You can limit the results to events associated with specific OpsItems by specifying a filter.
     @Sendable
     @inlinable
-    public func listOpsItemEvents(_ input: ListOpsItemEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOpsItemEventsResponse {
+    public func listOpsItemEvents(_ input: ListOpsItemEventsRequest, logger: Logger = .current) async throws -> ListOpsItemEventsResponse {
         try await self.client.execute(
             operation: "ListOpsItemEvents", 
             path: "/", 
@@ -4112,7 +4112,7 @@ public struct SSM: AWSService {
         filters: [OpsItemEventFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOpsItemEventsResponse {
         let input = ListOpsItemEventsRequest(
             filters: filters, 
@@ -4125,7 +4125,7 @@ public struct SSM: AWSService {
     /// Lists all related-item resources associated with a Systems Manager OpsCenter OpsItem. OpsCenter is a tool in Amazon Web Services Systems Manager.
     @Sendable
     @inlinable
-    public func listOpsItemRelatedItems(_ input: ListOpsItemRelatedItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOpsItemRelatedItemsResponse {
+    public func listOpsItemRelatedItems(_ input: ListOpsItemRelatedItemsRequest, logger: Logger = .current) async throws -> ListOpsItemRelatedItemsResponse {
         try await self.client.execute(
             operation: "ListOpsItemRelatedItems", 
             path: "/", 
@@ -4149,7 +4149,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         opsItemId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOpsItemRelatedItemsResponse {
         let input = ListOpsItemRelatedItemsRequest(
             filters: filters, 
@@ -4163,7 +4163,7 @@ public struct SSM: AWSService {
     /// Amazon Web Services Systems Manager calls this API operation when displaying all Application Manager OpsMetadata objects or blobs.
     @Sendable
     @inlinable
-    public func listOpsMetadata(_ input: ListOpsMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOpsMetadataResult {
+    public func listOpsMetadata(_ input: ListOpsMetadataRequest, logger: Logger = .current) async throws -> ListOpsMetadataResult {
         try await self.client.execute(
             operation: "ListOpsMetadata", 
             path: "/", 
@@ -4185,7 +4185,7 @@ public struct SSM: AWSService {
         filters: [OpsMetadataFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOpsMetadataResult {
         let input = ListOpsMetadataRequest(
             filters: filters, 
@@ -4198,7 +4198,7 @@ public struct SSM: AWSService {
     /// Returns a resource-level summary count. The summary includes information about compliant and non-compliant statuses and detailed compliance-item severity counts, according to the filter criteria you specify.
     @Sendable
     @inlinable
-    public func listResourceComplianceSummaries(_ input: ListResourceComplianceSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceComplianceSummariesResult {
+    public func listResourceComplianceSummaries(_ input: ListResourceComplianceSummariesRequest, logger: Logger = .current) async throws -> ListResourceComplianceSummariesResult {
         try await self.client.execute(
             operation: "ListResourceComplianceSummaries", 
             path: "/", 
@@ -4220,7 +4220,7 @@ public struct SSM: AWSService {
         filters: [ComplianceStringFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceComplianceSummariesResult {
         let input = ListResourceComplianceSummariesRequest(
             filters: filters, 
@@ -4233,7 +4233,7 @@ public struct SSM: AWSService {
     /// Lists your resource data sync configurations. Includes information about the last time a sync attempted to start, the last sync status, and the last time a sync successfully completed. The number of sync configurations might be too large to return using a single call to ListResourceDataSync. You can limit the number of sync configurations returned by using the MaxResults parameter. To determine whether there are more sync configurations to list, check the value of NextToken in the output. If there are more sync configurations to list, you can request them by specifying the NextToken returned in the call to the parameter of a subsequent call.
     @Sendable
     @inlinable
-    public func listResourceDataSync(_ input: ListResourceDataSyncRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceDataSyncResult {
+    public func listResourceDataSync(_ input: ListResourceDataSyncRequest, logger: Logger = .current) async throws -> ListResourceDataSyncResult {
         try await self.client.execute(
             operation: "ListResourceDataSync", 
             path: "/", 
@@ -4255,7 +4255,7 @@ public struct SSM: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         syncType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceDataSyncResult {
         let input = ListResourceDataSyncRequest(
             maxResults: maxResults, 
@@ -4268,7 +4268,7 @@ public struct SSM: AWSService {
     /// Returns a list of the tags assigned to the specified resource. For information about the ID format for each supported resource type, see AddTagsToResource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResult {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResult {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -4288,7 +4288,7 @@ public struct SSM: AWSService {
     public func listTagsForResource(
         resourceId: String,
         resourceType: ResourceTypeForTagging,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResult {
         let input = ListTagsForResourceRequest(
             resourceId: resourceId, 
@@ -4300,7 +4300,7 @@ public struct SSM: AWSService {
     /// Shares a Amazon Web Services Systems Manager document (SSM document)publicly or privately. If you share a document privately, you must specify the Amazon Web Services user IDs for those people who can use the document. If you share a document publicly, you must specify All as the account ID.
     @Sendable
     @inlinable
-    public func modifyDocumentPermission(_ input: ModifyDocumentPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDocumentPermissionResponse {
+    public func modifyDocumentPermission(_ input: ModifyDocumentPermissionRequest, logger: Logger = .current) async throws -> ModifyDocumentPermissionResponse {
         try await self.client.execute(
             operation: "ModifyDocumentPermission", 
             path: "/", 
@@ -4326,7 +4326,7 @@ public struct SSM: AWSService {
         name: String,
         permissionType: DocumentPermissionType,
         sharedDocumentVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyDocumentPermissionResponse {
         let input = ModifyDocumentPermissionRequest(
             accountIdsToAdd: accountIdsToAdd, 
@@ -4341,7 +4341,7 @@ public struct SSM: AWSService {
     /// Registers a compliance type and other compliance details on a designated resource. This operation lets you register custom compliance details with a resource. This call overwrites existing compliance information on the resource, so you must provide a full list of compliance items each time that you send the request. ComplianceType can be one of the following:   ExecutionId: The execution ID when the patch, association, or custom compliance item was applied.   ExecutionType: Specify patch, association, or Custom:string.   ExecutionTime. The time the patch, association, or custom compliance item was applied to the managed node.  For State Manager associations, this represents the time when compliance status was captured by the Systems Manager service during its internal compliance aggregation workflow, not necessarily when the association was executed on the managed node. State Manager updates compliance information for all associations on an instance whenever any association executes, which may result in multiple associations showing the same execution time.    Id: The patch, association, or custom compliance ID.   Title: A title.   Status: The status of the compliance item. For example, approved for patches, or Failed for associations.   Severity: A patch severity. For example, Critical.   DocumentName: An SSM document name. For example, AWS-RunPatchBaseline.   DocumentVersion: An SSM document version number. For example, 4.   Classification: A patch classification. For example, security updates.   PatchBaselineId: A patch baseline ID.   PatchSeverity: A patch severity. For example, Critical.   PatchState: A patch state. For example, InstancesWithFailedPatches.   PatchGroup: The name of a patch group.   InstalledTime: The time the association, patch, or custom compliance item was applied to the resource. Specify the time by using the following format: yyyy-MM-dd'T'HH:mm:ss'Z'
     @Sendable
     @inlinable
-    public func putComplianceItems(_ input: PutComplianceItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutComplianceItemsResult {
+    public func putComplianceItems(_ input: PutComplianceItemsRequest, logger: Logger = .current) async throws -> PutComplianceItemsResult {
         try await self.client.execute(
             operation: "PutComplianceItems", 
             path: "/", 
@@ -4371,7 +4371,7 @@ public struct SSM: AWSService {
         resourceId: String,
         resourceType: String,
         uploadType: ComplianceUploadType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutComplianceItemsResult {
         let input = PutComplianceItemsRequest(
             complianceType: complianceType, 
@@ -4388,7 +4388,7 @@ public struct SSM: AWSService {
     /// Bulk update custom inventory items on one or more managed nodes. The request adds an inventory item, if it doesn't already exist, or updates an inventory item, if it does exist.
     @Sendable
     @inlinable
-    public func putInventory(_ input: PutInventoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInventoryResult {
+    public func putInventory(_ input: PutInventoryRequest, logger: Logger = .current) async throws -> PutInventoryResult {
         try await self.client.execute(
             operation: "PutInventory", 
             path: "/", 
@@ -4408,7 +4408,7 @@ public struct SSM: AWSService {
     public func putInventory(
         instanceId: String,
         items: [InventoryItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutInventoryResult {
         let input = PutInventoryRequest(
             instanceId: instanceId, 
@@ -4420,7 +4420,7 @@ public struct SSM: AWSService {
     /// Create or update a parameter in Parameter Store.  Parameter Store throughput defines the number of API transactions per second (TPS) that Systems Manager can process. This applies to GetParameter, GetParameters, and PutParameter API calls for your Amazon Web Services account and Amazon Web Services Region. By default, Parameter Store is configured with a standard throughput quota suitable for low- to moderate-volume workloads. Applications that retrieve configuration data infrequently or operate at smaller scale can use this default setting without additional cost. For higher-volume workloads, you can enable higher throughput. This increases the maximum number of supported transactions per second for your account and Region. Increased throughput supports applications and workloads that need concurrent access to multiple parameters. If you experience ThrottlingException: Rate exceeded errors, enable higher throughput. For more information, see Changing Parameter Store throughput.
     @Sendable
     @inlinable
-    public func putParameter(_ input: PutParameterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutParameterResult {
+    public func putParameter(_ input: PutParameterRequest, logger: Logger = .current) async throws -> PutParameterResult {
         try await self.client.execute(
             operation: "PutParameter", 
             path: "/", 
@@ -4458,7 +4458,7 @@ public struct SSM: AWSService {
         tier: ParameterTier? = nil,
         type: ParameterType? = nil,
         value: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutParameterResult {
         let input = PutParameterRequest(
             allowedPattern: allowedPattern, 
@@ -4479,7 +4479,7 @@ public struct SSM: AWSService {
     /// Creates or updates a Systems Manager resource policy. A resource policy helps you to define the IAM entity (for example, an Amazon Web Services account) that can manage your Systems Manager resources. The following resources support Systems Manager resource policies.    OpsItemGroup - The resource policy for OpsItemGroup enables Amazon Web Services accounts to view and interact with OpsCenter operational work items (OpsItems).    Parameter - The resource policy is used to share a parameter with other accounts using Resource Access Manager (RAM).  To share a parameter, it must be in the advanced parameter tier. For information about parameter tiers, see Managing parameter tiers. For information about changing an existing standard parameter to an advanced parameter, see Changing a standard parameter to an advanced parameter. To share a SecureString parameter, it must be encrypted with a customer managed key, and you must share the key separately through Key Management Service. Amazon Web Services managed keys cannot be shared. Parameters encrypted with the default Amazon Web Services managed key can be updated to use a customer managed key instead. For KMS key definitions, see KMS concepts in the Key Management Service Developer Guide.  While you can share a parameter using the Systems Manager PutResourcePolicy operation, we recommend using Resource Access Manager (RAM) instead. This is because using PutResourcePolicy requires the extra step of promoting the parameter to a standard RAM Resource Share using the RAM PromoteResourceShareCreatedFromPolicy API operation. Otherwise, the parameter won't be returned by the Systems Manager DescribeParameters API operation using the --shared option. For more information, see Sharing a parameter in the Amazon Web Services Systems Manager User Guide      Document – Shares the document using Resource Access Manager (RAM). For more information about sharing documents, see Sharing Systems Manager documents in the Amazon Web Services Systems Manager User Guide.    While you can share a document using the Systems Manager PutResourcePolicy operation, we recommend using Resource Access Manager (RAM) instead. Using PutResourcePolicy requires an extra step. You must promote the document to a standard RAM Resource Share using the RAM PromoteResourceShareCreatedFromPolicy API operation. Otherwise, the Systems Manager ListDocuments API operation won't return the document when filtering for shared documents. The Amazon Web Services Config PutRemediationConfigurations API operation also can't use the document.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -4503,7 +4503,7 @@ public struct SSM: AWSService {
         policyHash: String? = nil,
         policyId: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -4517,7 +4517,7 @@ public struct SSM: AWSService {
     /// Defines the default patch baseline for the relevant operating system. To reset the Amazon Web Services-predefined patch baseline as the default, specify the full patch baseline Amazon Resource Name (ARN) as the baseline ID value. For example, for CentOS, specify arn:aws:ssm:us-east-2:733109147000:patchbaseline/pb-0574b43a65ea646ed instead of pb-0574b43a65ea646ed.
     @Sendable
     @inlinable
-    public func registerDefaultPatchBaseline(_ input: RegisterDefaultPatchBaselineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterDefaultPatchBaselineResult {
+    public func registerDefaultPatchBaseline(_ input: RegisterDefaultPatchBaselineRequest, logger: Logger = .current) async throws -> RegisterDefaultPatchBaselineResult {
         try await self.client.execute(
             operation: "RegisterDefaultPatchBaseline", 
             path: "/", 
@@ -4535,7 +4535,7 @@ public struct SSM: AWSService {
     @inlinable
     public func registerDefaultPatchBaseline(
         baselineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterDefaultPatchBaselineResult {
         let input = RegisterDefaultPatchBaselineRequest(
             baselineId: baselineId
@@ -4546,7 +4546,7 @@ public struct SSM: AWSService {
     /// Registers a patch baseline for a patch group.
     @Sendable
     @inlinable
-    public func registerPatchBaselineForPatchGroup(_ input: RegisterPatchBaselineForPatchGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterPatchBaselineForPatchGroupResult {
+    public func registerPatchBaselineForPatchGroup(_ input: RegisterPatchBaselineForPatchGroupRequest, logger: Logger = .current) async throws -> RegisterPatchBaselineForPatchGroupResult {
         try await self.client.execute(
             operation: "RegisterPatchBaselineForPatchGroup", 
             path: "/", 
@@ -4566,7 +4566,7 @@ public struct SSM: AWSService {
     public func registerPatchBaselineForPatchGroup(
         baselineId: String,
         patchGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterPatchBaselineForPatchGroupResult {
         let input = RegisterPatchBaselineForPatchGroupRequest(
             baselineId: baselineId, 
@@ -4578,7 +4578,7 @@ public struct SSM: AWSService {
     /// Registers a target with a maintenance window.
     @Sendable
     @inlinable
-    public func registerTargetWithMaintenanceWindow(_ input: RegisterTargetWithMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterTargetWithMaintenanceWindowResult {
+    public func registerTargetWithMaintenanceWindow(_ input: RegisterTargetWithMaintenanceWindowRequest, logger: Logger = .current) async throws -> RegisterTargetWithMaintenanceWindowResult {
         try await self.client.execute(
             operation: "RegisterTargetWithMaintenanceWindow", 
             path: "/", 
@@ -4608,7 +4608,7 @@ public struct SSM: AWSService {
         resourceType: MaintenanceWindowResourceType,
         targets: [Target],
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterTargetWithMaintenanceWindowResult {
         let input = RegisterTargetWithMaintenanceWindowRequest(
             clientToken: clientToken, 
@@ -4625,7 +4625,7 @@ public struct SSM: AWSService {
     /// Adds a new task to a maintenance window.
     @Sendable
     @inlinable
-    public func registerTaskWithMaintenanceWindow(_ input: RegisterTaskWithMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterTaskWithMaintenanceWindowResult {
+    public func registerTaskWithMaintenanceWindow(_ input: RegisterTaskWithMaintenanceWindowRequest, logger: Logger = .current) async throws -> RegisterTaskWithMaintenanceWindowResult {
         try await self.client.execute(
             operation: "RegisterTaskWithMaintenanceWindow", 
             path: "/", 
@@ -4673,7 +4673,7 @@ public struct SSM: AWSService {
         taskParameters: [String: MaintenanceWindowTaskParameterValueExpression]? = nil,
         taskType: MaintenanceWindowTaskType,
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterTaskWithMaintenanceWindowResult {
         let input = RegisterTaskWithMaintenanceWindowRequest(
             alarmConfiguration: alarmConfiguration, 
@@ -4699,7 +4699,7 @@ public struct SSM: AWSService {
     /// Removes tag keys from the specified resource.
     @Sendable
     @inlinable
-    public func removeTagsFromResource(_ input: RemoveTagsFromResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsFromResourceResult {
+    public func removeTagsFromResource(_ input: RemoveTagsFromResourceRequest, logger: Logger = .current) async throws -> RemoveTagsFromResourceResult {
         try await self.client.execute(
             operation: "RemoveTagsFromResource", 
             path: "/", 
@@ -4721,7 +4721,7 @@ public struct SSM: AWSService {
         resourceId: String,
         resourceType: ResourceTypeForTagging,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsFromResourceResult {
         let input = RemoveTagsFromResourceRequest(
             resourceId: resourceId, 
@@ -4734,7 +4734,7 @@ public struct SSM: AWSService {
     ///  ServiceSetting is an account-level setting for an Amazon Web Services service. This setting defines how a user interacts with or uses a service or a feature of a service. For example, if an Amazon Web Services service charges money to the account based on feature or service usage, then the Amazon Web Services service team might create a default setting of "false". This means the user can't use this feature unless they change the setting to "true" and intentionally opt in for a paid feature. Services map a SettingId object to a setting value. Amazon Web Services services teams define the default value for a SettingId. You can't create a new SettingId, but you can overwrite the default value if you have the ssm:UpdateServiceSetting permission for the setting. Use the GetServiceSetting API operation to view the current value. Use the UpdateServiceSetting API operation to change the default setting.  Reset the service setting for the account to the default value as provisioned by the Amazon Web Services service team.
     @Sendable
     @inlinable
-    public func resetServiceSetting(_ input: ResetServiceSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetServiceSettingResult {
+    public func resetServiceSetting(_ input: ResetServiceSettingRequest, logger: Logger = .current) async throws -> ResetServiceSettingResult {
         try await self.client.execute(
             operation: "ResetServiceSetting", 
             path: "/", 
@@ -4752,7 +4752,7 @@ public struct SSM: AWSService {
     @inlinable
     public func resetServiceSetting(
         settingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetServiceSettingResult {
         let input = ResetServiceSettingRequest(
             settingId: settingId
@@ -4763,7 +4763,7 @@ public struct SSM: AWSService {
     /// Reconnects a session to a managed node after it has been disconnected. Connections can be resumed for disconnected sessions, but not terminated sessions.  This command is primarily for use by client machines to automatically reconnect during intermittent network issues. It isn't intended for any other use.
     @Sendable
     @inlinable
-    public func resumeSession(_ input: ResumeSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResumeSessionResponse {
+    public func resumeSession(_ input: ResumeSessionRequest, logger: Logger = .current) async throws -> ResumeSessionResponse {
         try await self.client.execute(
             operation: "ResumeSession", 
             path: "/", 
@@ -4781,7 +4781,7 @@ public struct SSM: AWSService {
     @inlinable
     public func resumeSession(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResumeSessionResponse {
         let input = ResumeSessionRequest(
             sessionId: sessionId
@@ -4792,7 +4792,7 @@ public struct SSM: AWSService {
     /// Sends a signal to an Automation execution to change the current behavior or status of the execution.
     @Sendable
     @inlinable
-    public func sendAutomationSignal(_ input: SendAutomationSignalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendAutomationSignalResult {
+    public func sendAutomationSignal(_ input: SendAutomationSignalRequest, logger: Logger = .current) async throws -> SendAutomationSignalResult {
         try await self.client.execute(
             operation: "SendAutomationSignal", 
             path: "/", 
@@ -4814,7 +4814,7 @@ public struct SSM: AWSService {
         automationExecutionId: String,
         payload: [String: [String]]? = nil,
         signalType: SignalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendAutomationSignalResult {
         let input = SendAutomationSignalRequest(
             automationExecutionId: automationExecutionId, 
@@ -4827,7 +4827,7 @@ public struct SSM: AWSService {
     /// Runs commands on one or more managed nodes.
     @Sendable
     @inlinable
-    public func sendCommand(_ input: SendCommandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendCommandResult {
+    public func sendCommand(_ input: SendCommandRequest, logger: Logger = .current) async throws -> SendCommandResult {
         try await self.client.execute(
             operation: "SendCommand", 
             path: "/", 
@@ -4879,7 +4879,7 @@ public struct SSM: AWSService {
         serviceRoleArn: String? = nil,
         targets: [Target]? = nil,
         timeoutSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendCommandResult {
         let input = SendCommandRequest(
             alarmConfiguration: alarmConfiguration, 
@@ -4907,7 +4907,7 @@ public struct SSM: AWSService {
     /// Starts the workflow for just-in-time node access sessions.
     @Sendable
     @inlinable
-    public func startAccessRequest(_ input: StartAccessRequestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAccessRequestResponse {
+    public func startAccessRequest(_ input: StartAccessRequestRequest, logger: Logger = .current) async throws -> StartAccessRequestResponse {
         try await self.client.execute(
             operation: "StartAccessRequest", 
             path: "/", 
@@ -4929,7 +4929,7 @@ public struct SSM: AWSService {
         reason: String,
         tags: [Tag]? = nil,
         targets: [Target],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAccessRequestResponse {
         let input = StartAccessRequestRequest(
             reason: reason, 
@@ -4942,7 +4942,7 @@ public struct SSM: AWSService {
     /// Runs an association immediately and only one time. This operation can be helpful when troubleshooting associations.
     @Sendable
     @inlinable
-    public func startAssociationsOnce(_ input: StartAssociationsOnceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAssociationsOnceResult {
+    public func startAssociationsOnce(_ input: StartAssociationsOnceRequest, logger: Logger = .current) async throws -> StartAssociationsOnceResult {
         try await self.client.execute(
             operation: "StartAssociationsOnce", 
             path: "/", 
@@ -4960,7 +4960,7 @@ public struct SSM: AWSService {
     @inlinable
     public func startAssociationsOnce(
         associationIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAssociationsOnceResult {
         let input = StartAssociationsOnceRequest(
             associationIds: associationIds
@@ -4971,7 +4971,7 @@ public struct SSM: AWSService {
     /// Initiates execution of an Automation runbook.
     @Sendable
     @inlinable
-    public func startAutomationExecution(_ input: StartAutomationExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAutomationExecutionResult {
+    public func startAutomationExecution(_ input: StartAutomationExecutionRequest, logger: Logger = .current) async throws -> StartAutomationExecutionResult {
         try await self.client.execute(
             operation: "StartAutomationExecution", 
             path: "/", 
@@ -5015,7 +5015,7 @@ public struct SSM: AWSService {
         targetMaps: [[String: [String]]]? = nil,
         targetParameterName: String? = nil,
         targets: [Target]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAutomationExecutionResult {
         let input = StartAutomationExecutionRequest(
             alarmConfiguration: alarmConfiguration, 
@@ -5040,7 +5040,7 @@ public struct SSM: AWSService {
     /// Amazon Web Services Systems Manager Change Manager availability change.  Creates a change request for Change Manager. The Automation runbooks specified in the change request run only after all required approvals for the change request have been received.
     @Sendable
     @inlinable
-    public func startChangeRequestExecution(_ input: StartChangeRequestExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartChangeRequestExecutionResult {
+    public func startChangeRequestExecution(_ input: StartChangeRequestExecutionRequest, logger: Logger = .current) async throws -> StartChangeRequestExecutionResult {
         try await self.client.execute(
             operation: "StartChangeRequestExecution", 
             path: "/", 
@@ -5079,7 +5079,7 @@ public struct SSM: AWSService {
         scheduledEndTime: Date? = nil,
         scheduledTime: Date? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartChangeRequestExecutionResult {
         let input = StartChangeRequestExecutionRequest(
             autoApprove: autoApprove, 
@@ -5100,7 +5100,7 @@ public struct SSM: AWSService {
     /// Initiates the process of creating a preview showing the effects that running a specified Automation runbook would have on the targeted resources.
     @Sendable
     @inlinable
-    public func startExecutionPreview(_ input: StartExecutionPreviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartExecutionPreviewResponse {
+    public func startExecutionPreview(_ input: StartExecutionPreviewRequest, logger: Logger = .current) async throws -> StartExecutionPreviewResponse {
         try await self.client.execute(
             operation: "StartExecutionPreview", 
             path: "/", 
@@ -5122,7 +5122,7 @@ public struct SSM: AWSService {
         documentName: String,
         documentVersion: String? = nil,
         executionInputs: ExecutionInputs? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartExecutionPreviewResponse {
         let input = StartExecutionPreviewRequest(
             documentName: documentName, 
@@ -5135,7 +5135,7 @@ public struct SSM: AWSService {
     /// Initiates a connection to a target (for example, a managed node) for a Session Manager session. Returns a URL and token that can be used to open a WebSocket connection for sending input and receiving outputs.  Amazon Web Services CLI usage: start-session is an interactive command that requires the Session Manager plugin to be installed on the client machine making the call. For information, see Install the Session Manager plugin for the Amazon Web Services CLI in the Amazon Web Services Systems Manager User Guide. Amazon Web Services Tools for PowerShell usage: Start-SSMSession isn't currently supported by Amazon Web Services Tools for PowerShell on Windows local machines.
     @Sendable
     @inlinable
-    public func startSession(_ input: StartSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSessionResponse {
+    public func startSession(_ input: StartSessionRequest, logger: Logger = .current) async throws -> StartSessionResponse {
         try await self.client.execute(
             operation: "StartSession", 
             path: "/", 
@@ -5159,7 +5159,7 @@ public struct SSM: AWSService {
         parameters: [String: [String]]? = nil,
         reason: String? = nil,
         target: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSessionResponse {
         let input = StartSessionRequest(
             documentName: documentName, 
@@ -5173,7 +5173,7 @@ public struct SSM: AWSService {
     /// Stop an Automation that is currently running.
     @Sendable
     @inlinable
-    public func stopAutomationExecution(_ input: StopAutomationExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAutomationExecutionResult {
+    public func stopAutomationExecution(_ input: StopAutomationExecutionRequest, logger: Logger = .current) async throws -> StopAutomationExecutionResult {
         try await self.client.execute(
             operation: "StopAutomationExecution", 
             path: "/", 
@@ -5193,7 +5193,7 @@ public struct SSM: AWSService {
     public func stopAutomationExecution(
         automationExecutionId: String,
         type: StopType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAutomationExecutionResult {
         let input = StopAutomationExecutionRequest(
             automationExecutionId: automationExecutionId, 
@@ -5205,7 +5205,7 @@ public struct SSM: AWSService {
     /// Permanently ends a session and closes the data connection between the Session Manager client and SSM Agent on the managed node. A terminated session can't be resumed.
     @Sendable
     @inlinable
-    public func terminateSession(_ input: TerminateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateSessionResponse {
+    public func terminateSession(_ input: TerminateSessionRequest, logger: Logger = .current) async throws -> TerminateSessionResponse {
         try await self.client.execute(
             operation: "TerminateSession", 
             path: "/", 
@@ -5223,7 +5223,7 @@ public struct SSM: AWSService {
     @inlinable
     public func terminateSession(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateSessionResponse {
         let input = TerminateSessionRequest(
             sessionId: sessionId
@@ -5234,7 +5234,7 @@ public struct SSM: AWSService {
     /// Remove a label or labels from a parameter. Parameter names can't contain spaces. The service removes any spaces specified for the beginning or end of a parameter name. If the specified name for a parameter contains spaces between characters, the request fails with a ValidationException error.
     @Sendable
     @inlinable
-    public func unlabelParameterVersion(_ input: UnlabelParameterVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UnlabelParameterVersionResult {
+    public func unlabelParameterVersion(_ input: UnlabelParameterVersionRequest, logger: Logger = .current) async throws -> UnlabelParameterVersionResult {
         try await self.client.execute(
             operation: "UnlabelParameterVersion", 
             path: "/", 
@@ -5256,7 +5256,7 @@ public struct SSM: AWSService {
         labels: [String],
         name: String,
         parameterVersion: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UnlabelParameterVersionResult {
         let input = UnlabelParameterVersionRequest(
             labels: labels, 
@@ -5269,7 +5269,7 @@ public struct SSM: AWSService {
     /// Updates an association. You can update the association name and version, the document version, schedule, parameters, and Amazon Simple Storage Service (Amazon S3) output. When you call UpdateAssociation, the system removes all optional parameters from the request and overwrites the association with null values for those parameters. This is by design. You must specify all optional parameters in the call, even if you are not changing the parameters. This includes the Name parameter. Before calling this API action, we recommend that you call the DescribeAssociation API operation and make a note of all optional parameters required for your UpdateAssociation call. In order to call this API operation, a user, group, or role must be granted permission to call the DescribeAssociation API operation. If you don't have permission to call DescribeAssociation, then you receive the following error: An error occurred (AccessDeniedException) when calling the UpdateAssociation operation: User: isn't authorized to perform: ssm:DescribeAssociation on resource:    When you update an association, the association immediately runs against the specified targets. You can add the ApplyOnlyAtCronInterval parameter to run the association during the next schedule run.
     @Sendable
     @inlinable
-    public func updateAssociation(_ input: UpdateAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssociationResult {
+    public func updateAssociation(_ input: UpdateAssociationRequest, logger: Logger = .current) async throws -> UpdateAssociationResult {
         try await self.client.execute(
             operation: "UpdateAssociation", 
             path: "/", 
@@ -5329,7 +5329,7 @@ public struct SSM: AWSService {
         targetLocations: [TargetLocation]? = nil,
         targetMaps: [[String: [String]]]? = nil,
         targets: [Target]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssociationResult {
         let input = UpdateAssociationRequest(
             alarmConfiguration: alarmConfiguration, 
@@ -5361,7 +5361,7 @@ public struct SSM: AWSService {
     /// Updates the status of the Amazon Web Services Systems Manager document (SSM document) associated with the specified managed node.  UpdateAssociationStatus is primarily used by the Amazon Web Services Systems Manager Agent (SSM Agent) to report status updates about your associations and is only used for associations created with the InstanceId legacy parameter.
     @Sendable
     @inlinable
-    public func updateAssociationStatus(_ input: UpdateAssociationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssociationStatusResult {
+    public func updateAssociationStatus(_ input: UpdateAssociationStatusRequest, logger: Logger = .current) async throws -> UpdateAssociationStatusResult {
         try await self.client.execute(
             operation: "UpdateAssociationStatus", 
             path: "/", 
@@ -5383,7 +5383,7 @@ public struct SSM: AWSService {
         associationStatus: AssociationStatus,
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssociationStatusResult {
         let input = UpdateAssociationStatusRequest(
             associationStatus: associationStatus, 
@@ -5396,7 +5396,7 @@ public struct SSM: AWSService {
     /// Updates an existing cloud connector with new configuration details.
     @Sendable
     @inlinable
-    public func updateCloudConnector(_ input: UpdateCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCloudConnectorResult {
+    public func updateCloudConnector(_ input: UpdateCloudConnectorRequest, logger: Logger = .current) async throws -> UpdateCloudConnectorResult {
         try await self.client.execute(
             operation: "UpdateCloudConnector", 
             path: "/", 
@@ -5420,7 +5420,7 @@ public struct SSM: AWSService {
         configuration: CloudConnectorConfiguration? = nil,
         description: String? = nil,
         displayName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCloudConnectorResult {
         let input = UpdateCloudConnectorRequest(
             cloudConnectorId: cloudConnectorId, 
@@ -5434,7 +5434,7 @@ public struct SSM: AWSService {
     /// Updates one or more values for an SSM document.
     @Sendable
     @inlinable
-    public func updateDocument(_ input: UpdateDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDocumentResult {
+    public func updateDocument(_ input: UpdateDocumentRequest, logger: Logger = .current) async throws -> UpdateDocumentResult {
         try await self.client.execute(
             operation: "UpdateDocument", 
             path: "/", 
@@ -5466,7 +5466,7 @@ public struct SSM: AWSService {
         name: String,
         targetType: String? = nil,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDocumentResult {
         let input = UpdateDocumentRequest(
             attachments: attachments, 
@@ -5484,7 +5484,7 @@ public struct SSM: AWSService {
     /// Set the default version of a document.   If you change a document version for a State Manager association, Systems Manager immediately runs the association unless you previously specifed the apply-only-at-cron-interval parameter.
     @Sendable
     @inlinable
-    public func updateDocumentDefaultVersion(_ input: UpdateDocumentDefaultVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDocumentDefaultVersionResult {
+    public func updateDocumentDefaultVersion(_ input: UpdateDocumentDefaultVersionRequest, logger: Logger = .current) async throws -> UpdateDocumentDefaultVersionResult {
         try await self.client.execute(
             operation: "UpdateDocumentDefaultVersion", 
             path: "/", 
@@ -5504,7 +5504,7 @@ public struct SSM: AWSService {
     public func updateDocumentDefaultVersion(
         documentVersion: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDocumentDefaultVersionResult {
         let input = UpdateDocumentDefaultVersionRequest(
             documentVersion: documentVersion, 
@@ -5517,7 +5517,7 @@ public struct SSM: AWSService {
     /// Amazon Web Services Systems Manager Change Manager availability change.  Updates information related to approval reviews for a specific version of a change template in Change Manager.
     @Sendable
     @inlinable
-    public func updateDocumentMetadata(_ input: UpdateDocumentMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDocumentMetadataResponse {
+    public func updateDocumentMetadata(_ input: UpdateDocumentMetadataRequest, logger: Logger = .current) async throws -> UpdateDocumentMetadataResponse {
         try await self.client.execute(
             operation: "UpdateDocumentMetadata", 
             path: "/", 
@@ -5540,7 +5540,7 @@ public struct SSM: AWSService {
         documentReviews: DocumentReviews,
         documentVersion: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDocumentMetadataResponse {
         let input = UpdateDocumentMetadataRequest(
             documentReviews: documentReviews, 
@@ -5553,7 +5553,7 @@ public struct SSM: AWSService {
     /// Updates an existing maintenance window. Only specified parameters are modified.  The value you specify for Duration determines the specific end time for the maintenance window based on the time it begins. No maintenance window tasks are permitted to start after the resulting endtime minus the number of hours you specify for Cutoff. For example, if the maintenance window starts at 3 PM, the duration is three hours, and the value you specify for Cutoff is one hour, no maintenance window tasks can start after 5 PM.
     @Sendable
     @inlinable
-    public func updateMaintenanceWindow(_ input: UpdateMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMaintenanceWindowResult {
+    public func updateMaintenanceWindow(_ input: UpdateMaintenanceWindowRequest, logger: Logger = .current) async throws -> UpdateMaintenanceWindowResult {
         try await self.client.execute(
             operation: "UpdateMaintenanceWindow", 
             path: "/", 
@@ -5595,7 +5595,7 @@ public struct SSM: AWSService {
         scheduleTimezone: String? = nil,
         startDate: String? = nil,
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMaintenanceWindowResult {
         let input = UpdateMaintenanceWindowRequest(
             allowUnassociatedTargets: allowUnassociatedTargets, 
@@ -5618,7 +5618,7 @@ public struct SSM: AWSService {
     /// Modifies the target of an existing maintenance window. You can change the following:   Name   Description   Owner   IDs for an ID target   Tags for a Tag target   From any supported tag type to another. The three supported tag types are ID target, Tag target, and resource group. For more information, see Target.    If a parameter is null, then the corresponding field isn't modified.
     @Sendable
     @inlinable
-    public func updateMaintenanceWindowTarget(_ input: UpdateMaintenanceWindowTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMaintenanceWindowTargetResult {
+    public func updateMaintenanceWindowTarget(_ input: UpdateMaintenanceWindowTargetRequest, logger: Logger = .current) async throws -> UpdateMaintenanceWindowTargetResult {
         try await self.client.execute(
             operation: "UpdateMaintenanceWindowTarget", 
             path: "/", 
@@ -5648,7 +5648,7 @@ public struct SSM: AWSService {
         targets: [Target]? = nil,
         windowId: String,
         windowTargetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMaintenanceWindowTargetResult {
         let input = UpdateMaintenanceWindowTargetRequest(
             description: description, 
@@ -5665,7 +5665,7 @@ public struct SSM: AWSService {
     /// Modifies a task assigned to a maintenance window. You can't change the task type, but you can change the following values:    TaskARN. For example, you can change a RUN_COMMAND task from AWS-RunPowerShellScript to AWS-RunShellScript.    ServiceRoleArn     TaskInvocationParameters     Priority     MaxConcurrency     MaxErrors     One or more targets must be specified for maintenance window Run Command-type tasks. Depending on the task, targets are optional for other maintenance window task types (Automation, Lambda, and Step Functions). For more information about running tasks that don't specify targets, see Registering maintenance window tasks without targets in the Amazon Web Services Systems Manager User Guide.  If the value for a parameter in UpdateMaintenanceWindowTask is null, then the corresponding field isn't modified. If you set Replace to true, then all fields required by the RegisterTaskWithMaintenanceWindow operation are required for this request. Optional fields that aren't specified are set to null.  When you update a maintenance window task that has options specified in TaskInvocationParameters, you must provide again all the TaskInvocationParameters values that you want to retain. The values you don't specify again are removed. For example, suppose that when you registered a Run Command task, you specified TaskInvocationParameters values for Comment, NotificationConfig, and OutputS3BucketName. If you update the maintenance window task and specify only a different OutputS3BucketName value, the values for Comment and NotificationConfig are removed.
     @Sendable
     @inlinable
-    public func updateMaintenanceWindowTask(_ input: UpdateMaintenanceWindowTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMaintenanceWindowTaskResult {
+    public func updateMaintenanceWindowTask(_ input: UpdateMaintenanceWindowTaskRequest, logger: Logger = .current) async throws -> UpdateMaintenanceWindowTaskResult {
         try await self.client.execute(
             operation: "UpdateMaintenanceWindowTask", 
             path: "/", 
@@ -5713,7 +5713,7 @@ public struct SSM: AWSService {
         taskParameters: [String: MaintenanceWindowTaskParameterValueExpression]? = nil,
         windowId: String,
         windowTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMaintenanceWindowTaskResult {
         let input = UpdateMaintenanceWindowTaskRequest(
             alarmConfiguration: alarmConfiguration, 
@@ -5739,7 +5739,7 @@ public struct SSM: AWSService {
     /// Changes the Identity and Access Management (IAM) role that is assigned to the on-premises server, edge device, or virtual machines (VM). IAM roles are first assigned to these hybrid nodes during the activation process. For more information, see CreateActivation.
     @Sendable
     @inlinable
-    public func updateManagedInstanceRole(_ input: UpdateManagedInstanceRoleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateManagedInstanceRoleResult {
+    public func updateManagedInstanceRole(_ input: UpdateManagedInstanceRoleRequest, logger: Logger = .current) async throws -> UpdateManagedInstanceRoleResult {
         try await self.client.execute(
             operation: "UpdateManagedInstanceRole", 
             path: "/", 
@@ -5759,7 +5759,7 @@ public struct SSM: AWSService {
     public func updateManagedInstanceRole(
         iamRole: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateManagedInstanceRoleResult {
         let input = UpdateManagedInstanceRoleRequest(
             iamRole: iamRole, 
@@ -5771,7 +5771,7 @@ public struct SSM: AWSService {
     /// Edit or change an OpsItem. You must have permission in Identity and Access Management (IAM) to update an OpsItem. For more information, see Set up OpsCenter in the Amazon Web Services Systems Manager User Guide. Operations engineers and IT professionals use Amazon Web Services Systems Manager OpsCenter to view, investigate, and remediate operational issues impacting the performance and health of their Amazon Web Services resources. For more information, see Amazon Web Services Systems Manager OpsCenter in the Amazon Web Services Systems Manager User Guide.
     @Sendable
     @inlinable
-    public func updateOpsItem(_ input: UpdateOpsItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOpsItemResponse {
+    public func updateOpsItem(_ input: UpdateOpsItemRequest, logger: Logger = .current) async throws -> UpdateOpsItemResponse {
         try await self.client.execute(
             operation: "UpdateOpsItem", 
             path: "/", 
@@ -5819,7 +5819,7 @@ public struct SSM: AWSService {
         severity: String? = nil,
         status: OpsItemStatus? = nil,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOpsItemResponse {
         let input = UpdateOpsItemRequest(
             actualEndTime: actualEndTime, 
@@ -5845,7 +5845,7 @@ public struct SSM: AWSService {
     /// Amazon Web Services Systems Manager calls this API operation when you edit OpsMetadata in Application Manager.
     @Sendable
     @inlinable
-    public func updateOpsMetadata(_ input: UpdateOpsMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOpsMetadataResult {
+    public func updateOpsMetadata(_ input: UpdateOpsMetadataRequest, logger: Logger = .current) async throws -> UpdateOpsMetadataResult {
         try await self.client.execute(
             operation: "UpdateOpsMetadata", 
             path: "/", 
@@ -5867,7 +5867,7 @@ public struct SSM: AWSService {
         keysToDelete: [String]? = nil,
         metadataToUpdate: [String: MetadataValue]? = nil,
         opsMetadataArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOpsMetadataResult {
         let input = UpdateOpsMetadataRequest(
             keysToDelete: keysToDelete, 
@@ -5880,7 +5880,7 @@ public struct SSM: AWSService {
     /// Modifies an existing patch baseline. Fields not specified in the request are left unchanged.  For information about valid key-value pairs in PatchFilters for each supported operating system type, see PatchFilter.
     @Sendable
     @inlinable
-    public func updatePatchBaseline(_ input: UpdatePatchBaselineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePatchBaselineResult {
+    public func updatePatchBaseline(_ input: UpdatePatchBaselineRequest, logger: Logger = .current) async throws -> UpdatePatchBaselineResult {
         try await self.client.execute(
             operation: "UpdatePatchBaseline", 
             path: "/", 
@@ -5922,7 +5922,7 @@ public struct SSM: AWSService {
         rejectedPatchesAction: PatchAction? = nil,
         replace: Bool? = nil,
         sources: [PatchSource]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePatchBaselineResult {
         let input = UpdatePatchBaselineRequest(
             approvalRules: approvalRules, 
@@ -5945,7 +5945,7 @@ public struct SSM: AWSService {
     /// Update a resource data sync. After you create a resource data sync for a Region, you can't change the account options for that sync. For example, if you create a sync in the us-east-2 (Ohio) Region and you choose the Include only the current account option, you can't edit that sync later and choose the Include all accounts from my Organizations configuration option. Instead, you must delete the first resource data sync, and create a new one.  This API operation only supports a resource data sync that was created with a SyncFromSource SyncType.
     @Sendable
     @inlinable
-    public func updateResourceDataSync(_ input: UpdateResourceDataSyncRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceDataSyncResult {
+    public func updateResourceDataSync(_ input: UpdateResourceDataSyncRequest, logger: Logger = .current) async throws -> UpdateResourceDataSyncResult {
         try await self.client.execute(
             operation: "UpdateResourceDataSync", 
             path: "/", 
@@ -5967,7 +5967,7 @@ public struct SSM: AWSService {
         syncName: String,
         syncSource: ResourceDataSyncSource,
         syncType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceDataSyncResult {
         let input = UpdateResourceDataSyncRequest(
             syncName: syncName, 
@@ -5980,7 +5980,7 @@ public struct SSM: AWSService {
     ///  ServiceSetting is an account-level setting for an Amazon Web Services service. This setting defines how a user interacts with or uses a service or a feature of a service. For example, if an Amazon Web Services service charges money to the account based on feature or service usage, then the Amazon Web Services service team might create a default setting of "false". This means the user can't use this feature unless they change the setting to "true" and intentionally opt in for a paid feature. Services map a SettingId object to a setting value. Amazon Web Services services teams define the default value for a SettingId. You can't create a new SettingId, but you can overwrite the default value if you have the ssm:UpdateServiceSetting permission for the setting. Use the GetServiceSetting API operation to view the current value. Or, use the ResetServiceSetting to change the value back to the original value defined by the Amazon Web Services service team. Update the service setting for the account.
     @Sendable
     @inlinable
-    public func updateServiceSetting(_ input: UpdateServiceSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceSettingResult {
+    public func updateServiceSetting(_ input: UpdateServiceSettingRequest, logger: Logger = .current) async throws -> UpdateServiceSettingResult {
         try await self.client.execute(
             operation: "UpdateServiceSetting", 
             path: "/", 
@@ -6000,7 +6000,7 @@ public struct SSM: AWSService {
     public func updateServiceSetting(
         settingId: String,
         settingValue: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceSettingResult {
         let input = UpdateServiceSettingRequest(
             settingId: settingId, 
@@ -6012,7 +6012,7 @@ public struct SSM: AWSService {
     /// Validates the configuration and connectivity of a cloud connector.
     @Sendable
     @inlinable
-    public func validateCloudConnector(_ input: ValidateCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateCloudConnectorResult {
+    public func validateCloudConnector(_ input: ValidateCloudConnectorRequest, logger: Logger = .current) async throws -> ValidateCloudConnectorResult {
         try await self.client.execute(
             operation: "ValidateCloudConnector", 
             path: "/", 
@@ -6034,7 +6034,7 @@ public struct SSM: AWSService {
         cloudConnectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateCloudConnectorResult {
         let input = ValidateCloudConnectorRequest(
             cloudConnectorId: cloudConnectorId, 
@@ -6066,7 +6066,7 @@ extension SSM {
     @inlinable
     public func describeActivationsPaginator(
         _ input: DescribeActivationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeActivationsRequest, DescribeActivationsResult> {
         return .init(
             input: input,
@@ -6086,7 +6086,7 @@ extension SSM {
     public func describeActivationsPaginator(
         filters: [DescribeActivationsFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeActivationsRequest, DescribeActivationsResult> {
         let input = DescribeActivationsRequest(
             filters: filters, 
@@ -6103,7 +6103,7 @@ extension SSM {
     @inlinable
     public func describeAssociationExecutionTargetsPaginator(
         _ input: DescribeAssociationExecutionTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAssociationExecutionTargetsRequest, DescribeAssociationExecutionTargetsResult> {
         return .init(
             input: input,
@@ -6127,7 +6127,7 @@ extension SSM {
         executionId: String,
         filters: [AssociationExecutionTargetsFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAssociationExecutionTargetsRequest, DescribeAssociationExecutionTargetsResult> {
         let input = DescribeAssociationExecutionTargetsRequest(
             associationId: associationId, 
@@ -6146,7 +6146,7 @@ extension SSM {
     @inlinable
     public func describeAssociationExecutionsPaginator(
         _ input: DescribeAssociationExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAssociationExecutionsRequest, DescribeAssociationExecutionsResult> {
         return .init(
             input: input,
@@ -6168,7 +6168,7 @@ extension SSM {
         associationId: String,
         filters: [AssociationExecutionFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAssociationExecutionsRequest, DescribeAssociationExecutionsResult> {
         let input = DescribeAssociationExecutionsRequest(
             associationId: associationId, 
@@ -6186,7 +6186,7 @@ extension SSM {
     @inlinable
     public func describeAutomationExecutionsPaginator(
         _ input: DescribeAutomationExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAutomationExecutionsRequest, DescribeAutomationExecutionsResult> {
         return .init(
             input: input,
@@ -6206,7 +6206,7 @@ extension SSM {
     public func describeAutomationExecutionsPaginator(
         filters: [AutomationExecutionFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAutomationExecutionsRequest, DescribeAutomationExecutionsResult> {
         let input = DescribeAutomationExecutionsRequest(
             filters: filters, 
@@ -6223,7 +6223,7 @@ extension SSM {
     @inlinable
     public func describeAutomationStepExecutionsPaginator(
         _ input: DescribeAutomationStepExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAutomationStepExecutionsRequest, DescribeAutomationStepExecutionsResult> {
         return .init(
             input: input,
@@ -6247,7 +6247,7 @@ extension SSM {
         filters: [StepExecutionFilter]? = nil,
         maxResults: Int? = nil,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAutomationStepExecutionsRequest, DescribeAutomationStepExecutionsResult> {
         let input = DescribeAutomationStepExecutionsRequest(
             automationExecutionId: automationExecutionId, 
@@ -6266,7 +6266,7 @@ extension SSM {
     @inlinable
     public func describeAvailablePatchesPaginator(
         _ input: DescribeAvailablePatchesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAvailablePatchesRequest, DescribeAvailablePatchesResult> {
         return .init(
             input: input,
@@ -6286,7 +6286,7 @@ extension SSM {
     public func describeAvailablePatchesPaginator(
         filters: [PatchOrchestratorFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAvailablePatchesRequest, DescribeAvailablePatchesResult> {
         let input = DescribeAvailablePatchesRequest(
             filters: filters, 
@@ -6303,7 +6303,7 @@ extension SSM {
     @inlinable
     public func describeEffectiveInstanceAssociationsPaginator(
         _ input: DescribeEffectiveInstanceAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEffectiveInstanceAssociationsRequest, DescribeEffectiveInstanceAssociationsResult> {
         return .init(
             input: input,
@@ -6323,7 +6323,7 @@ extension SSM {
     public func describeEffectiveInstanceAssociationsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEffectiveInstanceAssociationsRequest, DescribeEffectiveInstanceAssociationsResult> {
         let input = DescribeEffectiveInstanceAssociationsRequest(
             instanceId: instanceId, 
@@ -6340,7 +6340,7 @@ extension SSM {
     @inlinable
     public func describeEffectivePatchesForPatchBaselinePaginator(
         _ input: DescribeEffectivePatchesForPatchBaselineRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEffectivePatchesForPatchBaselineRequest, DescribeEffectivePatchesForPatchBaselineResult> {
         return .init(
             input: input,
@@ -6360,7 +6360,7 @@ extension SSM {
     public func describeEffectivePatchesForPatchBaselinePaginator(
         baselineId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEffectivePatchesForPatchBaselineRequest, DescribeEffectivePatchesForPatchBaselineResult> {
         let input = DescribeEffectivePatchesForPatchBaselineRequest(
             baselineId: baselineId, 
@@ -6377,7 +6377,7 @@ extension SSM {
     @inlinable
     public func describeInstanceAssociationsStatusPaginator(
         _ input: DescribeInstanceAssociationsStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInstanceAssociationsStatusRequest, DescribeInstanceAssociationsStatusResult> {
         return .init(
             input: input,
@@ -6397,7 +6397,7 @@ extension SSM {
     public func describeInstanceAssociationsStatusPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInstanceAssociationsStatusRequest, DescribeInstanceAssociationsStatusResult> {
         let input = DescribeInstanceAssociationsStatusRequest(
             instanceId: instanceId, 
@@ -6414,7 +6414,7 @@ extension SSM {
     @inlinable
     public func describeInstanceInformationPaginator(
         _ input: DescribeInstanceInformationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInstanceInformationRequest, DescribeInstanceInformationResult> {
         return .init(
             input: input,
@@ -6436,7 +6436,7 @@ extension SSM {
         filters: [InstanceInformationStringFilter]? = nil,
         instanceInformationFilterList: [InstanceInformationFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInstanceInformationRequest, DescribeInstanceInformationResult> {
         let input = DescribeInstanceInformationRequest(
             filters: filters, 
@@ -6454,7 +6454,7 @@ extension SSM {
     @inlinable
     public func describeInstancePatchStatesPaginator(
         _ input: DescribeInstancePatchStatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInstancePatchStatesRequest, DescribeInstancePatchStatesResult> {
         return .init(
             input: input,
@@ -6474,7 +6474,7 @@ extension SSM {
     public func describeInstancePatchStatesPaginator(
         instanceIds: [String],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInstancePatchStatesRequest, DescribeInstancePatchStatesResult> {
         let input = DescribeInstancePatchStatesRequest(
             instanceIds: instanceIds, 
@@ -6491,7 +6491,7 @@ extension SSM {
     @inlinable
     public func describeInstancePatchStatesForPatchGroupPaginator(
         _ input: DescribeInstancePatchStatesForPatchGroupRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInstancePatchStatesForPatchGroupRequest, DescribeInstancePatchStatesForPatchGroupResult> {
         return .init(
             input: input,
@@ -6513,7 +6513,7 @@ extension SSM {
         filters: [InstancePatchStateFilter]? = nil,
         maxResults: Int? = nil,
         patchGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInstancePatchStatesForPatchGroupRequest, DescribeInstancePatchStatesForPatchGroupResult> {
         let input = DescribeInstancePatchStatesForPatchGroupRequest(
             filters: filters, 
@@ -6531,7 +6531,7 @@ extension SSM {
     @inlinable
     public func describeInstancePatchesPaginator(
         _ input: DescribeInstancePatchesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInstancePatchesRequest, DescribeInstancePatchesResult> {
         return .init(
             input: input,
@@ -6553,7 +6553,7 @@ extension SSM {
         filters: [PatchOrchestratorFilter]? = nil,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInstancePatchesRequest, DescribeInstancePatchesResult> {
         let input = DescribeInstancePatchesRequest(
             filters: filters, 
@@ -6571,7 +6571,7 @@ extension SSM {
     @inlinable
     public func describeInstancePropertiesPaginator(
         _ input: DescribeInstancePropertiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInstancePropertiesRequest, DescribeInstancePropertiesResult> {
         return .init(
             input: input,
@@ -6593,7 +6593,7 @@ extension SSM {
         filtersWithOperator: [InstancePropertyStringFilter]? = nil,
         instancePropertyFilterList: [InstancePropertyFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInstancePropertiesRequest, DescribeInstancePropertiesResult> {
         let input = DescribeInstancePropertiesRequest(
             filtersWithOperator: filtersWithOperator, 
@@ -6611,7 +6611,7 @@ extension SSM {
     @inlinable
     public func describeInventoryDeletionsPaginator(
         _ input: DescribeInventoryDeletionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInventoryDeletionsRequest, DescribeInventoryDeletionsResult> {
         return .init(
             input: input,
@@ -6631,7 +6631,7 @@ extension SSM {
     public func describeInventoryDeletionsPaginator(
         deletionId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInventoryDeletionsRequest, DescribeInventoryDeletionsResult> {
         let input = DescribeInventoryDeletionsRequest(
             deletionId: deletionId, 
@@ -6648,7 +6648,7 @@ extension SSM {
     @inlinable
     public func describeMaintenanceWindowExecutionTaskInvocationsPaginator(
         _ input: DescribeMaintenanceWindowExecutionTaskInvocationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowExecutionTaskInvocationsRequest, DescribeMaintenanceWindowExecutionTaskInvocationsResult> {
         return .init(
             input: input,
@@ -6672,7 +6672,7 @@ extension SSM {
         maxResults: Int? = nil,
         taskId: String,
         windowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowExecutionTaskInvocationsRequest, DescribeMaintenanceWindowExecutionTaskInvocationsResult> {
         let input = DescribeMaintenanceWindowExecutionTaskInvocationsRequest(
             filters: filters, 
@@ -6691,7 +6691,7 @@ extension SSM {
     @inlinable
     public func describeMaintenanceWindowExecutionTasksPaginator(
         _ input: DescribeMaintenanceWindowExecutionTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowExecutionTasksRequest, DescribeMaintenanceWindowExecutionTasksResult> {
         return .init(
             input: input,
@@ -6713,7 +6713,7 @@ extension SSM {
         filters: [MaintenanceWindowFilter]? = nil,
         maxResults: Int? = nil,
         windowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowExecutionTasksRequest, DescribeMaintenanceWindowExecutionTasksResult> {
         let input = DescribeMaintenanceWindowExecutionTasksRequest(
             filters: filters, 
@@ -6731,7 +6731,7 @@ extension SSM {
     @inlinable
     public func describeMaintenanceWindowExecutionsPaginator(
         _ input: DescribeMaintenanceWindowExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowExecutionsRequest, DescribeMaintenanceWindowExecutionsResult> {
         return .init(
             input: input,
@@ -6753,7 +6753,7 @@ extension SSM {
         filters: [MaintenanceWindowFilter]? = nil,
         maxResults: Int? = nil,
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowExecutionsRequest, DescribeMaintenanceWindowExecutionsResult> {
         let input = DescribeMaintenanceWindowExecutionsRequest(
             filters: filters, 
@@ -6771,7 +6771,7 @@ extension SSM {
     @inlinable
     public func describeMaintenanceWindowSchedulePaginator(
         _ input: DescribeMaintenanceWindowScheduleRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowScheduleRequest, DescribeMaintenanceWindowScheduleResult> {
         return .init(
             input: input,
@@ -6797,7 +6797,7 @@ extension SSM {
         resourceType: MaintenanceWindowResourceType? = nil,
         targets: [Target]? = nil,
         windowId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowScheduleRequest, DescribeMaintenanceWindowScheduleResult> {
         let input = DescribeMaintenanceWindowScheduleRequest(
             filters: filters, 
@@ -6817,7 +6817,7 @@ extension SSM {
     @inlinable
     public func describeMaintenanceWindowTargetsPaginator(
         _ input: DescribeMaintenanceWindowTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowTargetsRequest, DescribeMaintenanceWindowTargetsResult> {
         return .init(
             input: input,
@@ -6839,7 +6839,7 @@ extension SSM {
         filters: [MaintenanceWindowFilter]? = nil,
         maxResults: Int? = nil,
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowTargetsRequest, DescribeMaintenanceWindowTargetsResult> {
         let input = DescribeMaintenanceWindowTargetsRequest(
             filters: filters, 
@@ -6857,7 +6857,7 @@ extension SSM {
     @inlinable
     public func describeMaintenanceWindowTasksPaginator(
         _ input: DescribeMaintenanceWindowTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowTasksRequest, DescribeMaintenanceWindowTasksResult> {
         return .init(
             input: input,
@@ -6879,7 +6879,7 @@ extension SSM {
         filters: [MaintenanceWindowFilter]? = nil,
         maxResults: Int? = nil,
         windowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowTasksRequest, DescribeMaintenanceWindowTasksResult> {
         let input = DescribeMaintenanceWindowTasksRequest(
             filters: filters, 
@@ -6897,7 +6897,7 @@ extension SSM {
     @inlinable
     public func describeMaintenanceWindowsPaginator(
         _ input: DescribeMaintenanceWindowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowsRequest, DescribeMaintenanceWindowsResult> {
         return .init(
             input: input,
@@ -6917,7 +6917,7 @@ extension SSM {
     public func describeMaintenanceWindowsPaginator(
         filters: [MaintenanceWindowFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowsRequest, DescribeMaintenanceWindowsResult> {
         let input = DescribeMaintenanceWindowsRequest(
             filters: filters, 
@@ -6934,7 +6934,7 @@ extension SSM {
     @inlinable
     public func describeMaintenanceWindowsForTargetPaginator(
         _ input: DescribeMaintenanceWindowsForTargetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowsForTargetRequest, DescribeMaintenanceWindowsForTargetResult> {
         return .init(
             input: input,
@@ -6956,7 +6956,7 @@ extension SSM {
         maxResults: Int? = nil,
         resourceType: MaintenanceWindowResourceType,
         targets: [Target],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMaintenanceWindowsForTargetRequest, DescribeMaintenanceWindowsForTargetResult> {
         let input = DescribeMaintenanceWindowsForTargetRequest(
             maxResults: maxResults, 
@@ -6974,7 +6974,7 @@ extension SSM {
     @inlinable
     public func describeOpsItemsPaginator(
         _ input: DescribeOpsItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOpsItemsRequest, DescribeOpsItemsResponse> {
         return .init(
             input: input,
@@ -6994,7 +6994,7 @@ extension SSM {
     public func describeOpsItemsPaginator(
         maxResults: Int? = nil,
         opsItemFilters: [OpsItemFilter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOpsItemsRequest, DescribeOpsItemsResponse> {
         let input = DescribeOpsItemsRequest(
             maxResults: maxResults, 
@@ -7011,7 +7011,7 @@ extension SSM {
     @inlinable
     public func describeParametersPaginator(
         _ input: DescribeParametersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeParametersRequest, DescribeParametersResult> {
         return .init(
             input: input,
@@ -7035,7 +7035,7 @@ extension SSM {
         maxResults: Int? = nil,
         parameterFilters: [ParameterStringFilter]? = nil,
         shared: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeParametersRequest, DescribeParametersResult> {
         let input = DescribeParametersRequest(
             filters: filters, 
@@ -7054,7 +7054,7 @@ extension SSM {
     @inlinable
     public func describePatchBaselinesPaginator(
         _ input: DescribePatchBaselinesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePatchBaselinesRequest, DescribePatchBaselinesResult> {
         return .init(
             input: input,
@@ -7074,7 +7074,7 @@ extension SSM {
     public func describePatchBaselinesPaginator(
         filters: [PatchOrchestratorFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePatchBaselinesRequest, DescribePatchBaselinesResult> {
         let input = DescribePatchBaselinesRequest(
             filters: filters, 
@@ -7091,7 +7091,7 @@ extension SSM {
     @inlinable
     public func describePatchGroupsPaginator(
         _ input: DescribePatchGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePatchGroupsRequest, DescribePatchGroupsResult> {
         return .init(
             input: input,
@@ -7111,7 +7111,7 @@ extension SSM {
     public func describePatchGroupsPaginator(
         filters: [PatchOrchestratorFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePatchGroupsRequest, DescribePatchGroupsResult> {
         let input = DescribePatchGroupsRequest(
             filters: filters, 
@@ -7128,7 +7128,7 @@ extension SSM {
     @inlinable
     public func describePatchPropertiesPaginator(
         _ input: DescribePatchPropertiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePatchPropertiesRequest, DescribePatchPropertiesResult> {
         return .init(
             input: input,
@@ -7152,7 +7152,7 @@ extension SSM {
         operatingSystem: OperatingSystem,
         patchSet: PatchSet? = nil,
         property: PatchProperty,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePatchPropertiesRequest, DescribePatchPropertiesResult> {
         let input = DescribePatchPropertiesRequest(
             maxResults: maxResults, 
@@ -7171,7 +7171,7 @@ extension SSM {
     @inlinable
     public func describeSessionsPaginator(
         _ input: DescribeSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSessionsRequest, DescribeSessionsResponse> {
         return .init(
             input: input,
@@ -7193,7 +7193,7 @@ extension SSM {
         filters: [SessionFilter]? = nil,
         maxResults: Int? = nil,
         state: SessionState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSessionsRequest, DescribeSessionsResponse> {
         let input = DescribeSessionsRequest(
             filters: filters, 
@@ -7211,7 +7211,7 @@ extension SSM {
     @inlinable
     public func getInventoryPaginator(
         _ input: GetInventoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetInventoryRequest, GetInventoryResult> {
         return .init(
             input: input,
@@ -7235,7 +7235,7 @@ extension SSM {
         filters: [InventoryFilter]? = nil,
         maxResults: Int? = nil,
         resultAttributes: [ResultAttribute]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetInventoryRequest, GetInventoryResult> {
         let input = GetInventoryRequest(
             aggregators: aggregators, 
@@ -7254,7 +7254,7 @@ extension SSM {
     @inlinable
     public func getInventorySchemaPaginator(
         _ input: GetInventorySchemaRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetInventorySchemaRequest, GetInventorySchemaResult> {
         return .init(
             input: input,
@@ -7278,7 +7278,7 @@ extension SSM {
         maxResults: Int? = nil,
         subType: Bool? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetInventorySchemaRequest, GetInventorySchemaResult> {
         let input = GetInventorySchemaRequest(
             aggregator: aggregator, 
@@ -7297,7 +7297,7 @@ extension SSM {
     @inlinable
     public func getOpsSummaryPaginator(
         _ input: GetOpsSummaryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOpsSummaryRequest, GetOpsSummaryResult> {
         return .init(
             input: input,
@@ -7323,7 +7323,7 @@ extension SSM {
         maxResults: Int? = nil,
         resultAttributes: [OpsResultAttribute]? = nil,
         syncName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOpsSummaryRequest, GetOpsSummaryResult> {
         let input = GetOpsSummaryRequest(
             aggregators: aggregators, 
@@ -7343,7 +7343,7 @@ extension SSM {
     @inlinable
     public func getParameterHistoryPaginator(
         _ input: GetParameterHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetParameterHistoryRequest, GetParameterHistoryResult> {
         return .init(
             input: input,
@@ -7365,7 +7365,7 @@ extension SSM {
         maxResults: Int? = nil,
         name: String,
         withDecryption: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetParameterHistoryRequest, GetParameterHistoryResult> {
         let input = GetParameterHistoryRequest(
             maxResults: maxResults, 
@@ -7383,7 +7383,7 @@ extension SSM {
     @inlinable
     public func getParametersByPathPaginator(
         _ input: GetParametersByPathRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetParametersByPathRequest, GetParametersByPathResult> {
         return .init(
             input: input,
@@ -7409,7 +7409,7 @@ extension SSM {
         path: String,
         recursive: Bool? = nil,
         withDecryption: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetParametersByPathRequest, GetParametersByPathResult> {
         let input = GetParametersByPathRequest(
             maxResults: maxResults, 
@@ -7429,7 +7429,7 @@ extension SSM {
     @inlinable
     public func getResourcePoliciesPaginator(
         _ input: GetResourcePoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourcePoliciesRequest, GetResourcePoliciesResponse> {
         return .init(
             input: input,
@@ -7449,7 +7449,7 @@ extension SSM {
     public func getResourcePoliciesPaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourcePoliciesRequest, GetResourcePoliciesResponse> {
         let input = GetResourcePoliciesRequest(
             maxResults: maxResults, 
@@ -7466,7 +7466,7 @@ extension SSM {
     @inlinable
     public func listAssociationVersionsPaginator(
         _ input: ListAssociationVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociationVersionsRequest, ListAssociationVersionsResult> {
         return .init(
             input: input,
@@ -7486,7 +7486,7 @@ extension SSM {
     public func listAssociationVersionsPaginator(
         associationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociationVersionsRequest, ListAssociationVersionsResult> {
         let input = ListAssociationVersionsRequest(
             associationId: associationId, 
@@ -7503,7 +7503,7 @@ extension SSM {
     @inlinable
     public func listAssociationsPaginator(
         _ input: ListAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociationsRequest, ListAssociationsResult> {
         return .init(
             input: input,
@@ -7523,7 +7523,7 @@ extension SSM {
     public func listAssociationsPaginator(
         associationFilterList: [AssociationFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociationsRequest, ListAssociationsResult> {
         let input = ListAssociationsRequest(
             associationFilterList: associationFilterList, 
@@ -7540,7 +7540,7 @@ extension SSM {
     @inlinable
     public func listCloudConnectorsPaginator(
         _ input: ListCloudConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCloudConnectorsRequest, ListCloudConnectorsResult> {
         return .init(
             input: input,
@@ -7560,7 +7560,7 @@ extension SSM {
     public func listCloudConnectorsPaginator(
         filters: [CloudConnectorFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCloudConnectorsRequest, ListCloudConnectorsResult> {
         let input = ListCloudConnectorsRequest(
             filters: filters, 
@@ -7577,7 +7577,7 @@ extension SSM {
     @inlinable
     public func listCommandInvocationsPaginator(
         _ input: ListCommandInvocationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCommandInvocationsRequest, ListCommandInvocationsResult> {
         return .init(
             input: input,
@@ -7603,7 +7603,7 @@ extension SSM {
         filters: [CommandFilter]? = nil,
         instanceId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCommandInvocationsRequest, ListCommandInvocationsResult> {
         let input = ListCommandInvocationsRequest(
             commandId: commandId, 
@@ -7623,7 +7623,7 @@ extension SSM {
     @inlinable
     public func listCommandsPaginator(
         _ input: ListCommandsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCommandsRequest, ListCommandsResult> {
         return .init(
             input: input,
@@ -7647,7 +7647,7 @@ extension SSM {
         filters: [CommandFilter]? = nil,
         instanceId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCommandsRequest, ListCommandsResult> {
         let input = ListCommandsRequest(
             commandId: commandId, 
@@ -7666,7 +7666,7 @@ extension SSM {
     @inlinable
     public func listComplianceItemsPaginator(
         _ input: ListComplianceItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComplianceItemsRequest, ListComplianceItemsResult> {
         return .init(
             input: input,
@@ -7690,7 +7690,7 @@ extension SSM {
         maxResults: Int? = nil,
         resourceIds: [String]? = nil,
         resourceTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComplianceItemsRequest, ListComplianceItemsResult> {
         let input = ListComplianceItemsRequest(
             filters: filters, 
@@ -7709,7 +7709,7 @@ extension SSM {
     @inlinable
     public func listComplianceSummariesPaginator(
         _ input: ListComplianceSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComplianceSummariesRequest, ListComplianceSummariesResult> {
         return .init(
             input: input,
@@ -7729,7 +7729,7 @@ extension SSM {
     public func listComplianceSummariesPaginator(
         filters: [ComplianceStringFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComplianceSummariesRequest, ListComplianceSummariesResult> {
         let input = ListComplianceSummariesRequest(
             filters: filters, 
@@ -7746,7 +7746,7 @@ extension SSM {
     @inlinable
     public func listDocumentVersionsPaginator(
         _ input: ListDocumentVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDocumentVersionsRequest, ListDocumentVersionsResult> {
         return .init(
             input: input,
@@ -7766,7 +7766,7 @@ extension SSM {
     public func listDocumentVersionsPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDocumentVersionsRequest, ListDocumentVersionsResult> {
         let input = ListDocumentVersionsRequest(
             maxResults: maxResults, 
@@ -7783,7 +7783,7 @@ extension SSM {
     @inlinable
     public func listDocumentsPaginator(
         _ input: ListDocumentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDocumentsRequest, ListDocumentsResult> {
         return .init(
             input: input,
@@ -7805,7 +7805,7 @@ extension SSM {
         documentFilterList: [DocumentFilter]? = nil,
         filters: [DocumentKeyValuesFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDocumentsRequest, ListDocumentsResult> {
         let input = ListDocumentsRequest(
             documentFilterList: documentFilterList, 
@@ -7823,7 +7823,7 @@ extension SSM {
     @inlinable
     public func listNodesPaginator(
         _ input: ListNodesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNodesRequest, ListNodesResult> {
         return .init(
             input: input,
@@ -7845,7 +7845,7 @@ extension SSM {
         filters: [NodeFilter]? = nil,
         maxResults: Int? = nil,
         syncName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNodesRequest, ListNodesResult> {
         let input = ListNodesRequest(
             filters: filters, 
@@ -7863,7 +7863,7 @@ extension SSM {
     @inlinable
     public func listNodesSummaryPaginator(
         _ input: ListNodesSummaryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNodesSummaryRequest, ListNodesSummaryResult> {
         return .init(
             input: input,
@@ -7887,7 +7887,7 @@ extension SSM {
         filters: [NodeFilter]? = nil,
         maxResults: Int? = nil,
         syncName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNodesSummaryRequest, ListNodesSummaryResult> {
         let input = ListNodesSummaryRequest(
             aggregators: aggregators, 
@@ -7906,7 +7906,7 @@ extension SSM {
     @inlinable
     public func listOpsItemEventsPaginator(
         _ input: ListOpsItemEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOpsItemEventsRequest, ListOpsItemEventsResponse> {
         return .init(
             input: input,
@@ -7926,7 +7926,7 @@ extension SSM {
     public func listOpsItemEventsPaginator(
         filters: [OpsItemEventFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOpsItemEventsRequest, ListOpsItemEventsResponse> {
         let input = ListOpsItemEventsRequest(
             filters: filters, 
@@ -7943,7 +7943,7 @@ extension SSM {
     @inlinable
     public func listOpsItemRelatedItemsPaginator(
         _ input: ListOpsItemRelatedItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOpsItemRelatedItemsRequest, ListOpsItemRelatedItemsResponse> {
         return .init(
             input: input,
@@ -7965,7 +7965,7 @@ extension SSM {
         filters: [OpsItemRelatedItemsFilter]? = nil,
         maxResults: Int? = nil,
         opsItemId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOpsItemRelatedItemsRequest, ListOpsItemRelatedItemsResponse> {
         let input = ListOpsItemRelatedItemsRequest(
             filters: filters, 
@@ -7983,7 +7983,7 @@ extension SSM {
     @inlinable
     public func listOpsMetadataPaginator(
         _ input: ListOpsMetadataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOpsMetadataRequest, ListOpsMetadataResult> {
         return .init(
             input: input,
@@ -8003,7 +8003,7 @@ extension SSM {
     public func listOpsMetadataPaginator(
         filters: [OpsMetadataFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOpsMetadataRequest, ListOpsMetadataResult> {
         let input = ListOpsMetadataRequest(
             filters: filters, 
@@ -8020,7 +8020,7 @@ extension SSM {
     @inlinable
     public func listResourceComplianceSummariesPaginator(
         _ input: ListResourceComplianceSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceComplianceSummariesRequest, ListResourceComplianceSummariesResult> {
         return .init(
             input: input,
@@ -8040,7 +8040,7 @@ extension SSM {
     public func listResourceComplianceSummariesPaginator(
         filters: [ComplianceStringFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceComplianceSummariesRequest, ListResourceComplianceSummariesResult> {
         let input = ListResourceComplianceSummariesRequest(
             filters: filters, 
@@ -8057,7 +8057,7 @@ extension SSM {
     @inlinable
     public func listResourceDataSyncPaginator(
         _ input: ListResourceDataSyncRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceDataSyncRequest, ListResourceDataSyncResult> {
         return .init(
             input: input,
@@ -8077,7 +8077,7 @@ extension SSM {
     public func listResourceDataSyncPaginator(
         maxResults: Int? = nil,
         syncType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceDataSyncRequest, ListResourceDataSyncResult> {
         let input = ListResourceDataSyncRequest(
             maxResults: maxResults, 
@@ -8094,7 +8094,7 @@ extension SSM {
     @inlinable
     public func validateCloudConnectorPaginator(
         _ input: ValidateCloudConnectorRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ValidateCloudConnectorRequest, ValidateCloudConnectorResult> {
         return .init(
             input: input,
@@ -8114,7 +8114,7 @@ extension SSM {
     public func validateCloudConnectorPaginator(
         cloudConnectorId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ValidateCloudConnectorRequest, ValidateCloudConnectorResult> {
         let input = ValidateCloudConnectorRequest(
             cloudConnectorId: cloudConnectorId, 
@@ -8756,7 +8756,7 @@ extension SSM {
     public func waitUntilCommandExecuted(
         _ input: GetCommandInvocationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetCommandInvocationRequest, _>(
             acceptors: [
@@ -8787,7 +8787,7 @@ extension SSM {
         commandId: String,
         instanceId: String,
         pluginName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetCommandInvocationRequest(
             commandId: commandId, 

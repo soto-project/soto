@@ -129,7 +129,7 @@ public struct ResourceGroups: AWSService {
     /// Cancels the specified tag-sync task.   Minimum permissions  To run this command, you must have the following permissions:    resource-groups:CancelTagSyncTask on the application group    resource-groups:DeleteGroup
     @Sendable
     @inlinable
-    public func cancelTagSyncTask(_ input: CancelTagSyncTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelTagSyncTask(_ input: CancelTagSyncTaskInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelTagSyncTask", 
             path: "/cancel-tag-sync-task", 
@@ -147,7 +147,7 @@ public struct ResourceGroups: AWSService {
     @inlinable
     public func cancelTagSyncTask(
         taskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelTagSyncTaskInput(
             taskArn: taskArn
@@ -158,7 +158,7 @@ public struct ResourceGroups: AWSService {
     /// Creates a resource group with the specified name and description. You can optionally include either a resource query or a service configuration. For more information about constructing a resource query, see Build queries and groups in Resource Groups in the Resource Groups User Guide. For more information about service-linked groups and service configurations, see Service configurations for Resource Groups.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:CreateGroup
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupOutput {
+    public func createGroup(_ input: CreateGroupInput, logger: Logger = .current) async throws -> CreateGroupOutput {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/groups", 
@@ -190,7 +190,7 @@ public struct ResourceGroups: AWSService {
         owner: String? = nil,
         resourceQuery: ResourceQuery? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupOutput {
         let input = CreateGroupInput(
             configuration: configuration, 
@@ -208,7 +208,7 @@ public struct ResourceGroups: AWSService {
     /// Deletes the specified resource group. Deleting a resource group does not delete any resources that are members of the group; it only deletes the group structure.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:DeleteGroup
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupOutput {
+    public func deleteGroup(_ input: DeleteGroupInput, logger: Logger = .current) async throws -> DeleteGroupOutput {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/delete-group", 
@@ -226,7 +226,7 @@ public struct ResourceGroups: AWSService {
     @inlinable
     public func deleteGroup(
         group: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupOutput {
         let input = DeleteGroupInput(
             group: group
@@ -237,7 +237,7 @@ public struct ResourceGroups: AWSService {
     /// Retrieves the current status of optional features in Resource Groups.
     @Sendable
     @inlinable
-    public func getAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingsOutput {
+    public func getAccountSettings(logger: Logger = .current) async throws -> GetAccountSettingsOutput {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/get-account-settings", 
@@ -250,7 +250,7 @@ public struct ResourceGroups: AWSService {
     /// Returns information about a specified resource group.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:GetGroup
     @Sendable
     @inlinable
-    public func getGroup(_ input: GetGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupOutput {
+    public func getGroup(_ input: GetGroupInput, logger: Logger = .current) async throws -> GetGroupOutput {
         try await self.client.execute(
             operation: "GetGroup", 
             path: "/get-group", 
@@ -268,7 +268,7 @@ public struct ResourceGroups: AWSService {
     @inlinable
     public func getGroup(
         group: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupOutput {
         let input = GetGroupInput(
             group: group
@@ -279,7 +279,7 @@ public struct ResourceGroups: AWSService {
     /// Retrieves the service configuration associated with the specified resource group. For details about the service configuration syntax, see Service configurations for Resource Groups.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:GetGroupConfiguration
     @Sendable
     @inlinable
-    public func getGroupConfiguration(_ input: GetGroupConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupConfigurationOutput {
+    public func getGroupConfiguration(_ input: GetGroupConfigurationInput, logger: Logger = .current) async throws -> GetGroupConfigurationOutput {
         try await self.client.execute(
             operation: "GetGroupConfiguration", 
             path: "/get-group-configuration", 
@@ -297,7 +297,7 @@ public struct ResourceGroups: AWSService {
     @inlinable
     public func getGroupConfiguration(
         group: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupConfigurationOutput {
         let input = GetGroupConfigurationInput(
             group: group
@@ -308,7 +308,7 @@ public struct ResourceGroups: AWSService {
     /// Retrieves the resource query associated with the specified resource group. For more information about resource queries, see Create a tag-based group in Resource Groups.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:GetGroupQuery
     @Sendable
     @inlinable
-    public func getGroupQuery(_ input: GetGroupQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupQueryOutput {
+    public func getGroupQuery(_ input: GetGroupQueryInput, logger: Logger = .current) async throws -> GetGroupQueryOutput {
         try await self.client.execute(
             operation: "GetGroupQuery", 
             path: "/get-group-query", 
@@ -326,7 +326,7 @@ public struct ResourceGroups: AWSService {
     @inlinable
     public func getGroupQuery(
         group: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupQueryOutput {
         let input = GetGroupQueryInput(
             group: group
@@ -337,7 +337,7 @@ public struct ResourceGroups: AWSService {
     /// Returns information about a specified tag-sync task.   Minimum permissions  To run this command, you must have the following permissions:    resource-groups:GetTagSyncTask on the application group
     @Sendable
     @inlinable
-    public func getTagSyncTask(_ input: GetTagSyncTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTagSyncTaskOutput {
+    public func getTagSyncTask(_ input: GetTagSyncTaskInput, logger: Logger = .current) async throws -> GetTagSyncTaskOutput {
         try await self.client.execute(
             operation: "GetTagSyncTask", 
             path: "/get-tag-sync-task", 
@@ -355,7 +355,7 @@ public struct ResourceGroups: AWSService {
     @inlinable
     public func getTagSyncTask(
         taskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTagSyncTaskOutput {
         let input = GetTagSyncTaskInput(
             taskArn: taskArn
@@ -366,7 +366,7 @@ public struct ResourceGroups: AWSService {
     /// Returns a list of tags that are associated with a resource group, specified by an Amazon resource name (ARN).  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:GetTags
     @Sendable
     @inlinable
-    public func getTags(_ input: GetTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTagsOutput {
+    public func getTags(_ input: GetTagsInput, logger: Logger = .current) async throws -> GetTagsOutput {
         try await self.client.execute(
             operation: "GetTags", 
             path: "/resources/{Arn}/tags", 
@@ -384,7 +384,7 @@ public struct ResourceGroups: AWSService {
     @inlinable
     public func getTags(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTagsOutput {
         let input = GetTagsInput(
             arn: arn
@@ -395,7 +395,7 @@ public struct ResourceGroups: AWSService {
     /// Adds the specified resources to the specified group.  You can only use this operation with the following groups:    AWS::EC2::HostManagement     AWS::EC2::CapacityReservationPool     AWS::ResourceGroups::ApplicationGroup    Other resource group types and resource types are not currently supported by this operation.   Minimum permissions  To run this command, you must have the following permissions:    resource-groups:GroupResources
     @Sendable
     @inlinable
-    public func groupResources(_ input: GroupResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GroupResourcesOutput {
+    public func groupResources(_ input: GroupResourcesInput, logger: Logger = .current) async throws -> GroupResourcesOutput {
         try await self.client.execute(
             operation: "GroupResources", 
             path: "/group-resources", 
@@ -415,7 +415,7 @@ public struct ResourceGroups: AWSService {
     public func groupResources(
         group: String,
         resourceArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GroupResourcesOutput {
         let input = GroupResourcesInput(
             group: group, 
@@ -427,7 +427,7 @@ public struct ResourceGroups: AWSService {
     /// Returns a list of Amazon resource names (ARNs) of the resources that are members of a specified resource group.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:ListGroupResources     cloudformation:DescribeStacks     cloudformation:ListStackResources     tag:GetResources
     @Sendable
     @inlinable
-    public func listGroupResources(_ input: ListGroupResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupResourcesOutput {
+    public func listGroupResources(_ input: ListGroupResourcesInput, logger: Logger = .current) async throws -> ListGroupResourcesOutput {
         try await self.client.execute(
             operation: "ListGroupResources", 
             path: "/list-group-resources", 
@@ -451,7 +451,7 @@ public struct ResourceGroups: AWSService {
         group: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupResourcesOutput {
         let input = ListGroupResourcesInput(
             filters: filters, 
@@ -465,7 +465,7 @@ public struct ResourceGroups: AWSService {
     /// Returns the status of the last grouping or ungrouping action for  each resource in the specified application group.
     @Sendable
     @inlinable
-    public func listGroupingStatuses(_ input: ListGroupingStatusesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupingStatusesOutput {
+    public func listGroupingStatuses(_ input: ListGroupingStatusesInput, logger: Logger = .current) async throws -> ListGroupingStatusesOutput {
         try await self.client.execute(
             operation: "ListGroupingStatuses", 
             path: "/list-grouping-statuses", 
@@ -489,7 +489,7 @@ public struct ResourceGroups: AWSService {
         group: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupingStatusesOutput {
         let input = ListGroupingStatusesInput(
             filters: filters, 
@@ -503,7 +503,7 @@ public struct ResourceGroups: AWSService {
     /// Returns a list of existing Resource Groups in your account.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:ListGroups
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsOutput {
+    public func listGroups(_ input: ListGroupsInput, logger: Logger = .current) async throws -> ListGroupsOutput {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/groups-list", 
@@ -525,7 +525,7 @@ public struct ResourceGroups: AWSService {
         filters: [GroupFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsOutput {
         let input = ListGroupsInput(
             filters: filters, 
@@ -538,7 +538,7 @@ public struct ResourceGroups: AWSService {
     /// Returns a list of tag-sync tasks.   Minimum permissions  To run this command, you must have the following permissions:    resource-groups:ListTagSyncTasks with the group passed in the filters as the resource  or * if using no filters
     @Sendable
     @inlinable
-    public func listTagSyncTasks(_ input: ListTagSyncTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagSyncTasksOutput {
+    public func listTagSyncTasks(_ input: ListTagSyncTasksInput, logger: Logger = .current) async throws -> ListTagSyncTasksOutput {
         try await self.client.execute(
             operation: "ListTagSyncTasks", 
             path: "/list-tag-sync-tasks", 
@@ -560,7 +560,7 @@ public struct ResourceGroups: AWSService {
         filters: [ListTagSyncTasksFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagSyncTasksOutput {
         let input = ListTagSyncTasksInput(
             filters: filters, 
@@ -573,7 +573,7 @@ public struct ResourceGroups: AWSService {
     /// Attaches a service configuration to the specified group. This occurs asynchronously, and can take time to complete. You can use GetGroupConfiguration to check the status of the update.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:PutGroupConfiguration
     @Sendable
     @inlinable
-    public func putGroupConfiguration(_ input: PutGroupConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutGroupConfigurationOutput {
+    public func putGroupConfiguration(_ input: PutGroupConfigurationInput, logger: Logger = .current) async throws -> PutGroupConfigurationOutput {
         try await self.client.execute(
             operation: "PutGroupConfiguration", 
             path: "/put-group-configuration", 
@@ -593,7 +593,7 @@ public struct ResourceGroups: AWSService {
     public func putGroupConfiguration(
         configuration: [GroupConfigurationItem]? = nil,
         group: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutGroupConfigurationOutput {
         let input = PutGroupConfigurationInput(
             configuration: configuration, 
@@ -605,7 +605,7 @@ public struct ResourceGroups: AWSService {
     /// Returns a list of Amazon Web Services resource identifiers that matches the specified query. The query uses the same format as a resource query in a CreateGroup or UpdateGroupQuery operation.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:SearchResources     cloudformation:DescribeStacks     cloudformation:ListStackResources     tag:GetResources
     @Sendable
     @inlinable
-    public func searchResources(_ input: SearchResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchResourcesOutput {
+    public func searchResources(_ input: SearchResourcesInput, logger: Logger = .current) async throws -> SearchResourcesOutput {
         try await self.client.execute(
             operation: "SearchResources", 
             path: "/resources/search", 
@@ -627,7 +627,7 @@ public struct ResourceGroups: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceQuery: ResourceQuery,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchResourcesOutput {
         let input = SearchResourcesInput(
             maxResults: maxResults, 
@@ -640,7 +640,7 @@ public struct ResourceGroups: AWSService {
     /// Creates a new tag-sync task to onboard and sync resources tagged with a specific tag key-value pair to an  application. To start a tag-sync task, you need a resource tagging role.  The resource tagging role grants permissions to tag and untag applications resources and must include a  trust policy that allows Resource Groups to assume the role and perform resource tagging tasks on your behalf.  For instructions on creating a tag-sync task, see Create a tag-sync  using the Resource Groups API in the Amazon Web Services Service Catalog AppRegistry Administrator Guide.    Minimum permissions  To run this command, you must have the following permissions:    resource-groups:StartTagSyncTask on the application group    resource-groups:CreateGroup     iam:PassRole on the role provided in the request
     @Sendable
     @inlinable
-    public func startTagSyncTask(_ input: StartTagSyncTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTagSyncTaskOutput {
+    public func startTagSyncTask(_ input: StartTagSyncTaskInput, logger: Logger = .current) async throws -> StartTagSyncTaskOutput {
         try await self.client.execute(
             operation: "StartTagSyncTask", 
             path: "/start-tag-sync-task", 
@@ -666,7 +666,7 @@ public struct ResourceGroups: AWSService {
         roleArn: String,
         tagKey: String? = nil,
         tagValue: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTagSyncTaskOutput {
         let input = StartTagSyncTaskInput(
             group: group, 
@@ -681,7 +681,7 @@ public struct ResourceGroups: AWSService {
     /// Adds tags to a resource group with the specified Amazon resource name (ARN). Existing tags on a resource group are not changed if they are not specified in the request parameters.  Do not store personally identifiable information (PII) or other confidential or sensitive information in tags. We use tags to provide you with billing and administration services. Tags are not intended to be used for private or sensitive data.   Minimum permissions  To run this command, you must have the following permissions:    resource-groups:Tag
     @Sendable
     @inlinable
-    public func tag(_ input: TagInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagOutput {
+    public func tag(_ input: TagInput, logger: Logger = .current) async throws -> TagOutput {
         try await self.client.execute(
             operation: "Tag", 
             path: "/resources/{Arn}/tags", 
@@ -701,7 +701,7 @@ public struct ResourceGroups: AWSService {
     public func tag(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagOutput {
         let input = TagInput(
             arn: arn, 
@@ -713,7 +713,7 @@ public struct ResourceGroups: AWSService {
     /// Removes the specified resources from the specified group. This operation works only with static groups that you populated using the GroupResources operation. It doesn't work with any resource groups that are automatically populated by tag-based or CloudFormation stack-based queries.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:UngroupResources
     @Sendable
     @inlinable
-    public func ungroupResources(_ input: UngroupResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UngroupResourcesOutput {
+    public func ungroupResources(_ input: UngroupResourcesInput, logger: Logger = .current) async throws -> UngroupResourcesOutput {
         try await self.client.execute(
             operation: "UngroupResources", 
             path: "/ungroup-resources", 
@@ -733,7 +733,7 @@ public struct ResourceGroups: AWSService {
     public func ungroupResources(
         group: String,
         resourceArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UngroupResourcesOutput {
         let input = UngroupResourcesInput(
             group: group, 
@@ -745,7 +745,7 @@ public struct ResourceGroups: AWSService {
     /// Deletes tags from a specified resource group.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:Untag
     @Sendable
     @inlinable
-    public func untag(_ input: UntagInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagOutput {
+    public func untag(_ input: UntagInput, logger: Logger = .current) async throws -> UntagOutput {
         try await self.client.execute(
             operation: "Untag", 
             path: "/resources/{Arn}/tags", 
@@ -765,7 +765,7 @@ public struct ResourceGroups: AWSService {
     public func untag(
         arn: String,
         keys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagOutput {
         let input = UntagInput(
             arn: arn, 
@@ -777,7 +777,7 @@ public struct ResourceGroups: AWSService {
     /// Turns on or turns off optional features in Resource Groups. The preceding example shows that the request to turn on group lifecycle events is IN_PROGRESS. You can call the GetAccountSettings operation to check for completion by looking for GroupLifecycleEventsStatus to change to ACTIVE.
     @Sendable
     @inlinable
-    public func updateAccountSettings(_ input: UpdateAccountSettingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountSettingsOutput {
+    public func updateAccountSettings(_ input: UpdateAccountSettingsInput, logger: Logger = .current) async throws -> UpdateAccountSettingsOutput {
         try await self.client.execute(
             operation: "UpdateAccountSettings", 
             path: "/update-account-settings", 
@@ -795,7 +795,7 @@ public struct ResourceGroups: AWSService {
     @inlinable
     public func updateAccountSettings(
         groupLifecycleEventsDesiredStatus: GroupLifecycleEventsDesiredStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountSettingsOutput {
         let input = UpdateAccountSettingsInput(
             groupLifecycleEventsDesiredStatus: groupLifecycleEventsDesiredStatus
@@ -806,7 +806,7 @@ public struct ResourceGroups: AWSService {
     /// Updates the description for an existing group. You cannot update the name of a resource group.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:UpdateGroup
     @Sendable
     @inlinable
-    public func updateGroup(_ input: UpdateGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupOutput {
+    public func updateGroup(_ input: UpdateGroupInput, logger: Logger = .current) async throws -> UpdateGroupOutput {
         try await self.client.execute(
             operation: "UpdateGroup", 
             path: "/update-group", 
@@ -832,7 +832,7 @@ public struct ResourceGroups: AWSService {
         displayName: String? = nil,
         group: String? = nil,
         owner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupOutput {
         let input = UpdateGroupInput(
             criticality: criticality, 
@@ -847,7 +847,7 @@ public struct ResourceGroups: AWSService {
     /// Updates the resource query of a group. For more information about resource queries, see Create a tag-based group in Resource Groups.  Minimum permissions  To run this command, you must have the following permissions:    resource-groups:UpdateGroupQuery
     @Sendable
     @inlinable
-    public func updateGroupQuery(_ input: UpdateGroupQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupQueryOutput {
+    public func updateGroupQuery(_ input: UpdateGroupQueryInput, logger: Logger = .current) async throws -> UpdateGroupQueryOutput {
         try await self.client.execute(
             operation: "UpdateGroupQuery", 
             path: "/update-group-query", 
@@ -867,7 +867,7 @@ public struct ResourceGroups: AWSService {
     public func updateGroupQuery(
         group: String? = nil,
         resourceQuery: ResourceQuery,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupQueryOutput {
         let input = UpdateGroupQueryInput(
             group: group, 
@@ -898,7 +898,7 @@ extension ResourceGroups {
     @inlinable
     public func listGroupResourcesPaginator(
         _ input: ListGroupResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupResourcesInput, ListGroupResourcesOutput> {
         return .init(
             input: input,
@@ -920,7 +920,7 @@ extension ResourceGroups {
         filters: [ResourceFilter]? = nil,
         group: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupResourcesInput, ListGroupResourcesOutput> {
         let input = ListGroupResourcesInput(
             filters: filters, 
@@ -938,7 +938,7 @@ extension ResourceGroups {
     @inlinable
     public func listGroupingStatusesPaginator(
         _ input: ListGroupingStatusesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupingStatusesInput, ListGroupingStatusesOutput> {
         return .init(
             input: input,
@@ -960,7 +960,7 @@ extension ResourceGroups {
         filters: [ListGroupingStatusesFilter]? = nil,
         group: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupingStatusesInput, ListGroupingStatusesOutput> {
         let input = ListGroupingStatusesInput(
             filters: filters, 
@@ -978,7 +978,7 @@ extension ResourceGroups {
     @inlinable
     public func listGroupsPaginator(
         _ input: ListGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsInput, ListGroupsOutput> {
         return .init(
             input: input,
@@ -998,7 +998,7 @@ extension ResourceGroups {
     public func listGroupsPaginator(
         filters: [GroupFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsInput, ListGroupsOutput> {
         let input = ListGroupsInput(
             filters: filters, 
@@ -1015,7 +1015,7 @@ extension ResourceGroups {
     @inlinable
     public func listTagSyncTasksPaginator(
         _ input: ListTagSyncTasksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagSyncTasksInput, ListTagSyncTasksOutput> {
         return .init(
             input: input,
@@ -1035,7 +1035,7 @@ extension ResourceGroups {
     public func listTagSyncTasksPaginator(
         filters: [ListTagSyncTasksFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagSyncTasksInput, ListTagSyncTasksOutput> {
         let input = ListTagSyncTasksInput(
             filters: filters, 
@@ -1052,7 +1052,7 @@ extension ResourceGroups {
     @inlinable
     public func searchResourcesPaginator(
         _ input: SearchResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchResourcesInput, SearchResourcesOutput> {
         return .init(
             input: input,
@@ -1072,7 +1072,7 @@ extension ResourceGroups {
     public func searchResourcesPaginator(
         maxResults: Int? = nil,
         resourceQuery: ResourceQuery,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchResourcesInput, SearchResourcesOutput> {
         let input = SearchResourcesInput(
             maxResults: maxResults, 

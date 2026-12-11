@@ -118,7 +118,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Creates a centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func createCentralizationRuleForOrganization(_ input: CreateCentralizationRuleForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCentralizationRuleForOrganizationOutput {
+    public func createCentralizationRuleForOrganization(_ input: CreateCentralizationRuleForOrganizationInput, logger: Logger = .current) async throws -> CreateCentralizationRuleForOrganizationOutput {
         try await self.client.execute(
             operation: "CreateCentralizationRuleForOrganization", 
             path: "/CreateCentralizationRuleForOrganization", 
@@ -140,7 +140,7 @@ public struct ObservabilityAdmin: AWSService {
         rule: CentralizationRule,
         ruleName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCentralizationRuleForOrganizationOutput {
         let input = CreateCentralizationRuleForOrganizationInput(
             rule: rule, 
@@ -153,7 +153,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Creates a dataset integration for the caller's account in the current region and returns its ARN. To use this operation, you must have permission to access the dataset integration resources through the IAM role specified in the RoleArn parameter. If a dataset integration already exists for the account, this operation fails with a ConflictException.
     @Sendable
     @inlinable
-    public func createDatasetIntegration(_ input: CreateDatasetIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetIntegrationOutput {
+    public func createDatasetIntegration(_ input: CreateDatasetIntegrationInput, logger: Logger = .current) async throws -> CreateDatasetIntegrationOutput {
         try await self.client.execute(
             operation: "CreateDatasetIntegration", 
             path: "/CreateDatasetIntegration", 
@@ -173,7 +173,7 @@ public struct ObservabilityAdmin: AWSService {
     public func createDatasetIntegration(
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetIntegrationOutput {
         let input = CreateDatasetIntegrationInput(
             roleArn: roleArn, 
@@ -185,7 +185,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Creates an integration between CloudWatch and S3 Tables for analytics. This integration enables querying CloudWatch telemetry data using analytics engines like Amazon Athena, Amazon Redshift, and Apache Spark.
     @Sendable
     @inlinable
-    public func createS3TableIntegration(_ input: CreateS3TableIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateS3TableIntegrationOutput {
+    public func createS3TableIntegration(_ input: CreateS3TableIntegrationInput, logger: Logger = .current) async throws -> CreateS3TableIntegrationOutput {
         try await self.client.execute(
             operation: "CreateS3TableIntegration", 
             path: "/CreateS3TableIntegration", 
@@ -207,7 +207,7 @@ public struct ObservabilityAdmin: AWSService {
         encryption: Encryption,
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateS3TableIntegrationOutput {
         let input = CreateS3TableIntegrationInput(
             encryption: encryption, 
@@ -220,7 +220,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Creates a telemetry pipeline for processing and transforming telemetry data. The pipeline defines how data flows from sources through processors to destinations, enabling data transformation and delivering capabilities.
     @Sendable
     @inlinable
-    public func createTelemetryPipeline(_ input: CreateTelemetryPipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTelemetryPipelineOutput {
+    public func createTelemetryPipeline(_ input: CreateTelemetryPipelineInput, logger: Logger = .current) async throws -> CreateTelemetryPipelineOutput {
         try await self.client.execute(
             operation: "CreateTelemetryPipeline", 
             path: "/CreateTelemetryPipeline", 
@@ -242,7 +242,7 @@ public struct ObservabilityAdmin: AWSService {
         configuration: TelemetryPipelineConfiguration,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTelemetryPipelineOutput {
         let input = CreateTelemetryPipelineInput(
             configuration: configuration, 
@@ -255,7 +255,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Creates a telemetry rule that defines how telemetry should be configured for Amazon Web Services resources in your account. The rule specifies which resources should have telemetry enabled and how that telemetry data should be collected based on resource type, telemetry type, and selection criteria.
     @Sendable
     @inlinable
-    public func createTelemetryRule(_ input: CreateTelemetryRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTelemetryRuleOutput {
+    public func createTelemetryRule(_ input: CreateTelemetryRuleInput, logger: Logger = .current) async throws -> CreateTelemetryRuleOutput {
         try await self.client.execute(
             operation: "CreateTelemetryRule", 
             path: "/CreateTelemetryRule", 
@@ -277,7 +277,7 @@ public struct ObservabilityAdmin: AWSService {
         rule: TelemetryRule,
         ruleName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTelemetryRuleOutput {
         let input = CreateTelemetryRuleInput(
             rule: rule, 
@@ -290,7 +290,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Creates a telemetry rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func createTelemetryRuleForOrganization(_ input: CreateTelemetryRuleForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTelemetryRuleForOrganizationOutput {
+    public func createTelemetryRuleForOrganization(_ input: CreateTelemetryRuleForOrganizationInput, logger: Logger = .current) async throws -> CreateTelemetryRuleForOrganizationOutput {
         try await self.client.execute(
             operation: "CreateTelemetryRuleForOrganization", 
             path: "/CreateTelemetryRuleForOrganization", 
@@ -312,7 +312,7 @@ public struct ObservabilityAdmin: AWSService {
         rule: TelemetryRule,
         ruleName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTelemetryRuleForOrganizationOutput {
         let input = CreateTelemetryRuleForOrganizationInput(
             rule: rule, 
@@ -325,7 +325,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Deletes an organization-wide centralization rule. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func deleteCentralizationRuleForOrganization(_ input: DeleteCentralizationRuleForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCentralizationRuleForOrganization(_ input: DeleteCentralizationRuleForOrganizationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCentralizationRuleForOrganization", 
             path: "/DeleteCentralizationRuleForOrganization", 
@@ -343,7 +343,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func deleteCentralizationRuleForOrganization(
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCentralizationRuleForOrganizationInput(
             ruleIdentifier: ruleIdentifier
@@ -354,7 +354,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Deletes a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same delete more than once, each call succeeds.
     @Sendable
     @inlinable
-    public func deleteDatasetIntegration(_ input: DeleteDatasetIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDatasetIntegration(_ input: DeleteDatasetIntegrationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDatasetIntegration", 
             path: "/DeleteDatasetIntegration", 
@@ -372,7 +372,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func deleteDatasetIntegration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDatasetIntegrationInput(
             arn: arn
@@ -383,7 +383,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Deletes an S3 Table integration and its associated data. This operation removes the connection between CloudWatch Observability Admin and S3 Tables.
     @Sendable
     @inlinable
-    public func deleteS3TableIntegration(_ input: DeleteS3TableIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteS3TableIntegration(_ input: DeleteS3TableIntegrationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteS3TableIntegration", 
             path: "/DeleteS3TableIntegration", 
@@ -401,7 +401,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func deleteS3TableIntegration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteS3TableIntegrationInput(
             arn: arn
@@ -412,7 +412,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Deletes a telemetry pipeline and its associated resources. This operation stops data processing and removes the pipeline configuration.
     @Sendable
     @inlinable
-    public func deleteTelemetryPipeline(_ input: DeleteTelemetryPipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTelemetryPipelineOutput {
+    public func deleteTelemetryPipeline(_ input: DeleteTelemetryPipelineInput, logger: Logger = .current) async throws -> DeleteTelemetryPipelineOutput {
         try await self.client.execute(
             operation: "DeleteTelemetryPipeline", 
             path: "/DeleteTelemetryPipeline", 
@@ -430,7 +430,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func deleteTelemetryPipeline(
         pipelineIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTelemetryPipelineOutput {
         let input = DeleteTelemetryPipelineInput(
             pipelineIdentifier: pipelineIdentifier
@@ -441,7 +441,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Deletes a telemetry rule from your account. Any telemetry configurations previously created by the rule will remain but no new resources will be configured by this rule.
     @Sendable
     @inlinable
-    public func deleteTelemetryRule(_ input: DeleteTelemetryRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTelemetryRule(_ input: DeleteTelemetryRuleInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTelemetryRule", 
             path: "/DeleteTelemetryRule", 
@@ -459,7 +459,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func deleteTelemetryRule(
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTelemetryRuleInput(
             ruleIdentifier: ruleIdentifier
@@ -470,7 +470,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Deletes an organization-wide telemetry rule. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func deleteTelemetryRuleForOrganization(_ input: DeleteTelemetryRuleForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTelemetryRuleForOrganization(_ input: DeleteTelemetryRuleForOrganizationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTelemetryRuleForOrganization", 
             path: "/DeleteTelemetryRuleForOrganization", 
@@ -488,7 +488,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func deleteTelemetryRuleForOrganization(
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTelemetryRuleForOrganizationInput(
             ruleIdentifier: ruleIdentifier
@@ -499,7 +499,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Retrieves the details of a specific organization centralization rule. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func getCentralizationRuleForOrganization(_ input: GetCentralizationRuleForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCentralizationRuleForOrganizationOutput {
+    public func getCentralizationRuleForOrganization(_ input: GetCentralizationRuleForOrganizationInput, logger: Logger = .current) async throws -> GetCentralizationRuleForOrganizationOutput {
         try await self.client.execute(
             operation: "GetCentralizationRuleForOrganization", 
             path: "/GetCentralizationRuleForOrganization", 
@@ -517,7 +517,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func getCentralizationRuleForOrganization(
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCentralizationRuleForOrganizationOutput {
         let input = GetCentralizationRuleForOrganizationInput(
             ruleIdentifier: ruleIdentifier
@@ -528,7 +528,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Returns the dataset integration for the caller's account in the current region.
     @Sendable
     @inlinable
-    public func getDatasetIntegration(_ input: GetDatasetIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatasetIntegrationOutput {
+    public func getDatasetIntegration(_ input: GetDatasetIntegrationInput, logger: Logger = .current) async throws -> GetDatasetIntegrationOutput {
         try await self.client.execute(
             operation: "GetDatasetIntegration", 
             path: "/GetDatasetIntegration", 
@@ -546,7 +546,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func getDatasetIntegration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatasetIntegrationOutput {
         let input = GetDatasetIntegrationInput(
             arn: arn
@@ -557,7 +557,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Retrieves information about a specific S3 Table integration, including its configuration, status, and metadata.
     @Sendable
     @inlinable
-    public func getS3TableIntegration(_ input: GetS3TableIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetS3TableIntegrationOutput {
+    public func getS3TableIntegration(_ input: GetS3TableIntegrationInput, logger: Logger = .current) async throws -> GetS3TableIntegrationOutput {
         try await self.client.execute(
             operation: "GetS3TableIntegration", 
             path: "/GetS3TableIntegration", 
@@ -575,7 +575,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func getS3TableIntegration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetS3TableIntegrationOutput {
         let input = GetS3TableIntegrationInput(
             arn: arn
@@ -586,7 +586,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Returns the current status of the resource tags for telemetry feature, which enhances telemetry data with additional resource metadata from Resource Explorer.
     @Sendable
     @inlinable
-    public func getTelemetryEnrichmentStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetTelemetryEnrichmentStatusOutput {
+    public func getTelemetryEnrichmentStatus(logger: Logger = .current) async throws -> GetTelemetryEnrichmentStatusOutput {
         try await self.client.execute(
             operation: "GetTelemetryEnrichmentStatus", 
             path: "/GetTelemetryEnrichmentStatus", 
@@ -599,7 +599,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Returns the current onboarding status of the telemetry config feature, including the status of the feature and reason the feature failed to start or stop.
     @Sendable
     @inlinable
-    public func getTelemetryEvaluationStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetTelemetryEvaluationStatusOutput {
+    public func getTelemetryEvaluationStatus(logger: Logger = .current) async throws -> GetTelemetryEvaluationStatusOutput {
         try await self.client.execute(
             operation: "GetTelemetryEvaluationStatus", 
             path: "/GetTelemetryEvaluationStatus", 
@@ -612,7 +612,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  This returns the onboarding status of the telemetry configuration feature for the organization. It can only be called by a Management Account of an Amazon Web Services Organization or an assigned Delegated Admin Account of Amazon CloudWatch telemetry config.
     @Sendable
     @inlinable
-    public func getTelemetryEvaluationStatusForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws -> GetTelemetryEvaluationStatusForOrganizationOutput {
+    public func getTelemetryEvaluationStatusForOrganization(logger: Logger = .current) async throws -> GetTelemetryEvaluationStatusForOrganizationOutput {
         try await self.client.execute(
             operation: "GetTelemetryEvaluationStatusForOrganization", 
             path: "/GetTelemetryEvaluationStatusForOrganization", 
@@ -625,7 +625,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Retrieves information about a specific telemetry pipeline, including its configuration, status, and metadata.
     @Sendable
     @inlinable
-    public func getTelemetryPipeline(_ input: GetTelemetryPipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTelemetryPipelineOutput {
+    public func getTelemetryPipeline(_ input: GetTelemetryPipelineInput, logger: Logger = .current) async throws -> GetTelemetryPipelineOutput {
         try await self.client.execute(
             operation: "GetTelemetryPipeline", 
             path: "/GetTelemetryPipeline", 
@@ -643,7 +643,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func getTelemetryPipeline(
         pipelineIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTelemetryPipelineOutput {
         let input = GetTelemetryPipelineInput(
             pipelineIdentifier: pipelineIdentifier
@@ -654,7 +654,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Retrieves the details of a specific telemetry rule in your account.
     @Sendable
     @inlinable
-    public func getTelemetryRule(_ input: GetTelemetryRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTelemetryRuleOutput {
+    public func getTelemetryRule(_ input: GetTelemetryRuleInput, logger: Logger = .current) async throws -> GetTelemetryRuleOutput {
         try await self.client.execute(
             operation: "GetTelemetryRule", 
             path: "/GetTelemetryRule", 
@@ -672,7 +672,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func getTelemetryRule(
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTelemetryRuleOutput {
         let input = GetTelemetryRuleInput(
             ruleIdentifier: ruleIdentifier
@@ -683,7 +683,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Retrieves the details of a specific organization telemetry rule. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func getTelemetryRuleForOrganization(_ input: GetTelemetryRuleForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTelemetryRuleForOrganizationOutput {
+    public func getTelemetryRuleForOrganization(_ input: GetTelemetryRuleForOrganizationInput, logger: Logger = .current) async throws -> GetTelemetryRuleForOrganizationOutput {
         try await self.client.execute(
             operation: "GetTelemetryRuleForOrganization", 
             path: "/GetTelemetryRuleForOrganization", 
@@ -701,7 +701,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func getTelemetryRuleForOrganization(
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTelemetryRuleForOrganizationOutput {
         let input = GetTelemetryRuleForOrganizationInput(
             ruleIdentifier: ruleIdentifier
@@ -712,7 +712,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Lists all centralization rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func listCentralizationRulesForOrganization(_ input: ListCentralizationRulesForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCentralizationRulesForOrganizationOutput {
+    public func listCentralizationRulesForOrganization(_ input: ListCentralizationRulesForOrganizationInput, logger: Logger = .current) async throws -> ListCentralizationRulesForOrganizationOutput {
         try await self.client.execute(
             operation: "ListCentralizationRulesForOrganization", 
             path: "/ListCentralizationRulesForOrganization", 
@@ -736,7 +736,7 @@ public struct ObservabilityAdmin: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         ruleNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCentralizationRulesForOrganizationOutput {
         let input = ListCentralizationRulesForOrganizationInput(
             allRegions: allRegions, 
@@ -750,7 +750,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Returns the dataset integrations in your account.
     @Sendable
     @inlinable
-    public func listDatasetIntegrations(_ input: ListDatasetIntegrationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetIntegrationsOutput {
+    public func listDatasetIntegrations(_ input: ListDatasetIntegrationsInput, logger: Logger = .current) async throws -> ListDatasetIntegrationsOutput {
         try await self.client.execute(
             operation: "ListDatasetIntegrations", 
             path: "/ListDatasetIntegrations", 
@@ -770,7 +770,7 @@ public struct ObservabilityAdmin: AWSService {
     public func listDatasetIntegrations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetIntegrationsOutput {
         let input = ListDatasetIntegrationsInput(
             maxResults: maxResults, 
@@ -782,7 +782,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Returns a list of telemetry configurations for Amazon Web Services resources supported by telemetry config. For more information, see Auditing CloudWatch telemetry configurations.
     @Sendable
     @inlinable
-    public func listResourceTelemetry(_ input: ListResourceTelemetryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceTelemetryOutput {
+    public func listResourceTelemetry(_ input: ListResourceTelemetryInput, logger: Logger = .current) async throws -> ListResourceTelemetryOutput {
         try await self.client.execute(
             operation: "ListResourceTelemetry", 
             path: "/ListResourceTelemetry", 
@@ -810,7 +810,7 @@ public struct ObservabilityAdmin: AWSService {
         resourceTags: [String: String]? = nil,
         resourceTypes: [ResourceType]? = nil,
         telemetryConfigurationState: [TelemetryType: TelemetryState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceTelemetryOutput {
         let input = ListResourceTelemetryInput(
             maxResults: maxResults, 
@@ -826,7 +826,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Returns a list of telemetry configurations for Amazon Web Services resources supported by telemetry config in the organization.
     @Sendable
     @inlinable
-    public func listResourceTelemetryForOrganization(_ input: ListResourceTelemetryForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceTelemetryForOrganizationOutput {
+    public func listResourceTelemetryForOrganization(_ input: ListResourceTelemetryForOrganizationInput, logger: Logger = .current) async throws -> ListResourceTelemetryForOrganizationOutput {
         try await self.client.execute(
             operation: "ListResourceTelemetryForOrganization", 
             path: "/ListResourceTelemetryForOrganization", 
@@ -856,7 +856,7 @@ public struct ObservabilityAdmin: AWSService {
         resourceTags: [String: String]? = nil,
         resourceTypes: [ResourceType]? = nil,
         telemetryConfigurationState: [TelemetryType: TelemetryState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceTelemetryForOrganizationOutput {
         let input = ListResourceTelemetryForOrganizationInput(
             accountIdentifiers: accountIdentifiers, 
@@ -873,7 +873,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Lists all S3 Table integrations in your account. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listS3TableIntegrations(_ input: ListS3TableIntegrationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListS3TableIntegrationsOutput {
+    public func listS3TableIntegrations(_ input: ListS3TableIntegrationsInput, logger: Logger = .current) async throws -> ListS3TableIntegrationsOutput {
         try await self.client.execute(
             operation: "ListS3TableIntegrations", 
             path: "/ListS3TableIntegrations", 
@@ -893,7 +893,7 @@ public struct ObservabilityAdmin: AWSService {
     public func listS3TableIntegrations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListS3TableIntegrationsOutput {
         let input = ListS3TableIntegrationsInput(
             maxResults: maxResults, 
@@ -905,7 +905,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Lists all tags attached to the specified resource. Supports telemetry rule resources and telemetry pipeline resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/ListTagsForResource", 
@@ -923,7 +923,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceARN: resourceARN
@@ -934,7 +934,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Returns a list of telemetry pipelines in your account. Returns up to 100 results. If more than 100 telemetry pipelines exist, include the NextToken value from the response to retrieve the next set of results.
     @Sendable
     @inlinable
-    public func listTelemetryPipelines(_ input: ListTelemetryPipelinesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTelemetryPipelinesOutput {
+    public func listTelemetryPipelines(_ input: ListTelemetryPipelinesInput, logger: Logger = .current) async throws -> ListTelemetryPipelinesOutput {
         try await self.client.execute(
             operation: "ListTelemetryPipelines", 
             path: "/ListTelemetryPipelines", 
@@ -954,7 +954,7 @@ public struct ObservabilityAdmin: AWSService {
     public func listTelemetryPipelines(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTelemetryPipelinesOutput {
         let input = ListTelemetryPipelinesInput(
             maxResults: maxResults, 
@@ -966,7 +966,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Lists all telemetry rules in your account. You can filter the results by specifying a rule name prefix.
     @Sendable
     @inlinable
-    public func listTelemetryRules(_ input: ListTelemetryRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTelemetryRulesOutput {
+    public func listTelemetryRules(_ input: ListTelemetryRulesInput, logger: Logger = .current) async throws -> ListTelemetryRulesOutput {
         try await self.client.execute(
             operation: "ListTelemetryRules", 
             path: "/ListTelemetryRules", 
@@ -988,7 +988,7 @@ public struct ObservabilityAdmin: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         ruleNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTelemetryRulesOutput {
         let input = ListTelemetryRulesInput(
             maxResults: maxResults, 
@@ -1001,7 +1001,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Lists all telemetry rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func listTelemetryRulesForOrganization(_ input: ListTelemetryRulesForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTelemetryRulesForOrganizationOutput {
+    public func listTelemetryRulesForOrganization(_ input: ListTelemetryRulesForOrganizationInput, logger: Logger = .current) async throws -> ListTelemetryRulesForOrganizationOutput {
         try await self.client.execute(
             operation: "ListTelemetryRulesForOrganization", 
             path: "/ListTelemetryRulesForOrganization", 
@@ -1027,7 +1027,7 @@ public struct ObservabilityAdmin: AWSService {
         ruleNamePrefix: String? = nil,
         sourceAccountIds: [String]? = nil,
         sourceOrganizationUnitIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTelemetryRulesForOrganizationOutput {
         let input = ListTelemetryRulesForOrganizationInput(
             maxResults: maxResults, 
@@ -1042,7 +1042,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Enables the resource tags for telemetry feature for your account, which enhances telemetry data with additional resource metadata from Resource Explorer to provide richer context for monitoring and observability.
     @Sendable
     @inlinable
-    public func startTelemetryEnrichment(logger: Logger = AWSClient.loggingDisabled) async throws -> StartTelemetryEnrichmentOutput {
+    public func startTelemetryEnrichment(logger: Logger = .current) async throws -> StartTelemetryEnrichmentOutput {
         try await self.client.execute(
             operation: "StartTelemetryEnrichment", 
             path: "/StartTelemetryEnrichment", 
@@ -1055,7 +1055,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  This action begins onboarding the caller Amazon Web Services account to the telemetry config feature.
     @Sendable
     @inlinable
-    public func startTelemetryEvaluation(_ input: StartTelemetryEvaluationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startTelemetryEvaluation(_ input: StartTelemetryEvaluationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartTelemetryEvaluation", 
             path: "/StartTelemetryEvaluation", 
@@ -1075,7 +1075,7 @@ public struct ObservabilityAdmin: AWSService {
     public func startTelemetryEvaluation(
         allRegions: Bool? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartTelemetryEvaluationInput(
             allRegions: allRegions, 
@@ -1087,7 +1087,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  This actions begins onboarding the organization and all member accounts to the telemetry config feature.
     @Sendable
     @inlinable
-    public func startTelemetryEvaluationForOrganization(_ input: StartTelemetryEvaluationForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startTelemetryEvaluationForOrganization(_ input: StartTelemetryEvaluationForOrganizationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartTelemetryEvaluationForOrganization", 
             path: "/StartTelemetryEvaluationForOrganization", 
@@ -1107,7 +1107,7 @@ public struct ObservabilityAdmin: AWSService {
     public func startTelemetryEvaluationForOrganization(
         allRegions: Bool? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartTelemetryEvaluationForOrganizationInput(
             allRegions: allRegions, 
@@ -1119,7 +1119,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Disables the resource tags for telemetry feature for your account, stopping the enhancement of telemetry data with additional resource metadata.
     @Sendable
     @inlinable
-    public func stopTelemetryEnrichment(logger: Logger = AWSClient.loggingDisabled) async throws -> StopTelemetryEnrichmentOutput {
+    public func stopTelemetryEnrichment(logger: Logger = .current) async throws -> StopTelemetryEnrichmentOutput {
         try await self.client.execute(
             operation: "StopTelemetryEnrichment", 
             path: "/StopTelemetryEnrichment", 
@@ -1132,7 +1132,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  This action begins offboarding the caller Amazon Web Services account from the telemetry config feature.
     @Sendable
     @inlinable
-    public func stopTelemetryEvaluation(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopTelemetryEvaluation(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopTelemetryEvaluation", 
             path: "/StopTelemetryEvaluation", 
@@ -1145,7 +1145,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  This action offboards the Organization of the caller Amazon Web Services account from the telemetry config feature.
     @Sendable
     @inlinable
-    public func stopTelemetryEvaluationForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopTelemetryEvaluationForOrganization(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopTelemetryEvaluationForOrganization", 
             path: "/StopTelemetryEvaluationForOrganization", 
@@ -1158,7 +1158,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Adds or updates tags for a resource. Supports telemetry rule resources and telemetry pipeline resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/TagResource", 
@@ -1178,7 +1178,7 @@ public struct ObservabilityAdmin: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceInput(
             resourceARN: resourceARN, 
@@ -1190,7 +1190,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Tests a pipeline configuration with sample records to validate data processing before deployment. This operation helps ensure your pipeline configuration works as expected.
     @Sendable
     @inlinable
-    public func testTelemetryPipeline(_ input: TestTelemetryPipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TestTelemetryPipelineOutput {
+    public func testTelemetryPipeline(_ input: TestTelemetryPipelineInput, logger: Logger = .current) async throws -> TestTelemetryPipelineOutput {
         try await self.client.execute(
             operation: "TestTelemetryPipeline", 
             path: "/TestTelemetryPipeline", 
@@ -1212,7 +1212,7 @@ public struct ObservabilityAdmin: AWSService {
         configuration: TelemetryPipelineConfiguration,
         records: [Record],
         signalType: SignalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestTelemetryPipelineOutput {
         let input = TestTelemetryPipelineInput(
             configuration: configuration, 
@@ -1225,7 +1225,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Removes tags from a resource. Supports telemetry rule resources and telemetry pipeline resources.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/UntagResource", 
@@ -1245,7 +1245,7 @@ public struct ObservabilityAdmin: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceInput(
             resourceARN: resourceARN, 
@@ -1257,7 +1257,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Updates an existing centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func updateCentralizationRuleForOrganization(_ input: UpdateCentralizationRuleForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCentralizationRuleForOrganizationOutput {
+    public func updateCentralizationRuleForOrganization(_ input: UpdateCentralizationRuleForOrganizationInput, logger: Logger = .current) async throws -> UpdateCentralizationRuleForOrganizationOutput {
         try await self.client.execute(
             operation: "UpdateCentralizationRuleForOrganization", 
             path: "/UpdateCentralizationRuleForOrganization", 
@@ -1277,7 +1277,7 @@ public struct ObservabilityAdmin: AWSService {
     public func updateCentralizationRuleForOrganization(
         rule: CentralizationRule,
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCentralizationRuleForOrganizationOutput {
         let input = UpdateCentralizationRuleForOrganizationInput(
             rule: rule, 
@@ -1289,7 +1289,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Updates a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same update more than once, each call succeeds.
     @Sendable
     @inlinable
-    public func updateDatasetIntegration(_ input: UpdateDatasetIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatasetIntegrationOutput {
+    public func updateDatasetIntegration(_ input: UpdateDatasetIntegrationInput, logger: Logger = .current) async throws -> UpdateDatasetIntegrationOutput {
         try await self.client.execute(
             operation: "UpdateDatasetIntegration", 
             path: "/UpdateDatasetIntegration", 
@@ -1309,7 +1309,7 @@ public struct ObservabilityAdmin: AWSService {
     public func updateDatasetIntegration(
         arn: String,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatasetIntegrationOutput {
         let input = UpdateDatasetIntegrationInput(
             arn: arn, 
@@ -1321,7 +1321,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Updates the configuration of an existing telemetry pipeline.  The following attributes cannot be updated after pipeline creation:    Pipeline name - The pipeline name is immutable    Pipeline ARN - The ARN is automatically generated and cannot be changed    Source type - Once a pipeline is created with a specific source type (such as S3, CloudWatch Logs, GitHub, or third-party sources), it cannot be changed to a different source type   Processors can be added, removed, or modified. However, some processors are not supported for third-party pipelines and cannot be added through updates.   Source-Specific Update Rules   CloudWatch Logs Sources (Vended and Custom)   Updatable: sts_role_arn   Fixed: data_source_name, data_source_type, sink (must remain @original)  S3 Sources (Crowdstrike, Zscaler, SentinelOne, Custom)   Updatable: All SQS configuration parameters, sts_role_arn, codec settings, compression type, bucket ownership settings, sink log group  Fixed: notification_type, aws.region   GitHub Audit Logs   Updatable: All Amazon Web Services Secrets Manager attributes, scope (can switch between ORGANIZATION/ENTERPRISE), organization or enterprise name, range, authentication credentials (PAT or GitHub App)  Microsoft Sources (Entra ID, Office365, Windows)   Updatable: All Amazon Web Services Secrets Manager attributes, tenant_id, workspace_id (Windows only), OAuth2 credentials (client_id, client_secret)  Okta Sources (SSO, Auth0)   Updatable: All Amazon Web Services Secrets Manager attributes, domain, range, OAuth2 credentials (client_id, client_secret)  Palo Alto Networks   Updatable: All Amazon Web Services Secrets Manager attributes, hostname, basic authentication credentials (username, password)  ServiceNow CMDB   Updatable: All Amazon Web Services Secrets Manager attributes, instance_url, range, OAuth2 credentials (client_id, client_secret)  Wiz CNAPP   Updatable: All Amazon Web Services Secrets Manager attributes, region, range, OAuth2 credentials (client_id, client_secret)
     @Sendable
     @inlinable
-    public func updateTelemetryPipeline(_ input: UpdateTelemetryPipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTelemetryPipelineOutput {
+    public func updateTelemetryPipeline(_ input: UpdateTelemetryPipelineInput, logger: Logger = .current) async throws -> UpdateTelemetryPipelineOutput {
         try await self.client.execute(
             operation: "UpdateTelemetryPipeline", 
             path: "/UpdateTelemetryPipeline", 
@@ -1341,7 +1341,7 @@ public struct ObservabilityAdmin: AWSService {
     public func updateTelemetryPipeline(
         configuration: TelemetryPipelineConfiguration,
         pipelineIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTelemetryPipelineOutput {
         let input = UpdateTelemetryPipelineInput(
             configuration: configuration, 
@@ -1353,7 +1353,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Updates an existing telemetry rule in your account. If multiple users attempt to modify the same telemetry rule simultaneously, a ConflictException is returned to provide specific error information for concurrent modification scenarios.
     @Sendable
     @inlinable
-    public func updateTelemetryRule(_ input: UpdateTelemetryRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTelemetryRuleOutput {
+    public func updateTelemetryRule(_ input: UpdateTelemetryRuleInput, logger: Logger = .current) async throws -> UpdateTelemetryRuleOutput {
         try await self.client.execute(
             operation: "UpdateTelemetryRule", 
             path: "/UpdateTelemetryRule", 
@@ -1373,7 +1373,7 @@ public struct ObservabilityAdmin: AWSService {
     public func updateTelemetryRule(
         rule: TelemetryRule,
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTelemetryRuleOutput {
         let input = UpdateTelemetryRuleInput(
             rule: rule, 
@@ -1385,7 +1385,7 @@ public struct ObservabilityAdmin: AWSService {
     ///  Updates an existing telemetry rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
-    public func updateTelemetryRuleForOrganization(_ input: UpdateTelemetryRuleForOrganizationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTelemetryRuleForOrganizationOutput {
+    public func updateTelemetryRuleForOrganization(_ input: UpdateTelemetryRuleForOrganizationInput, logger: Logger = .current) async throws -> UpdateTelemetryRuleForOrganizationOutput {
         try await self.client.execute(
             operation: "UpdateTelemetryRuleForOrganization", 
             path: "/UpdateTelemetryRuleForOrganization", 
@@ -1405,7 +1405,7 @@ public struct ObservabilityAdmin: AWSService {
     public func updateTelemetryRuleForOrganization(
         rule: TelemetryRule,
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTelemetryRuleForOrganizationOutput {
         let input = UpdateTelemetryRuleForOrganizationInput(
             rule: rule, 
@@ -1417,7 +1417,7 @@ public struct ObservabilityAdmin: AWSService {
     /// Validates a pipeline configuration without creating the pipeline. This operation checks the configuration for syntax errors and compatibility issues.
     @Sendable
     @inlinable
-    public func validateTelemetryPipelineConfiguration(_ input: ValidateTelemetryPipelineConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateTelemetryPipelineConfigurationOutput {
+    public func validateTelemetryPipelineConfiguration(_ input: ValidateTelemetryPipelineConfigurationInput, logger: Logger = .current) async throws -> ValidateTelemetryPipelineConfigurationOutput {
         try await self.client.execute(
             operation: "ValidateTelemetryPipelineConfiguration", 
             path: "/ValidateTelemetryPipelineConfiguration", 
@@ -1435,7 +1435,7 @@ public struct ObservabilityAdmin: AWSService {
     @inlinable
     public func validateTelemetryPipelineConfiguration(
         configuration: TelemetryPipelineConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateTelemetryPipelineConfigurationOutput {
         let input = ValidateTelemetryPipelineConfigurationInput(
             configuration: configuration
@@ -1465,7 +1465,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listCentralizationRulesForOrganizationPaginator(
         _ input: ListCentralizationRulesForOrganizationInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCentralizationRulesForOrganizationInput, ListCentralizationRulesForOrganizationOutput> {
         return .init(
             input: input,
@@ -1487,7 +1487,7 @@ extension ObservabilityAdmin {
         allRegions: Bool? = nil,
         maxResults: Int? = nil,
         ruleNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCentralizationRulesForOrganizationInput, ListCentralizationRulesForOrganizationOutput> {
         let input = ListCentralizationRulesForOrganizationInput(
             allRegions: allRegions, 
@@ -1505,7 +1505,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listDatasetIntegrationsPaginator(
         _ input: ListDatasetIntegrationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetIntegrationsInput, ListDatasetIntegrationsOutput> {
         return .init(
             input: input,
@@ -1523,7 +1523,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listDatasetIntegrationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetIntegrationsInput, ListDatasetIntegrationsOutput> {
         let input = ListDatasetIntegrationsInput(
             maxResults: maxResults
@@ -1539,7 +1539,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listResourceTelemetryPaginator(
         _ input: ListResourceTelemetryInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceTelemetryInput, ListResourceTelemetryOutput> {
         return .init(
             input: input,
@@ -1565,7 +1565,7 @@ extension ObservabilityAdmin {
         resourceTags: [String: String]? = nil,
         resourceTypes: [ResourceType]? = nil,
         telemetryConfigurationState: [TelemetryType: TelemetryState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceTelemetryInput, ListResourceTelemetryOutput> {
         let input = ListResourceTelemetryInput(
             maxResults: maxResults, 
@@ -1585,7 +1585,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listResourceTelemetryForOrganizationPaginator(
         _ input: ListResourceTelemetryForOrganizationInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceTelemetryForOrganizationInput, ListResourceTelemetryForOrganizationOutput> {
         return .init(
             input: input,
@@ -1613,7 +1613,7 @@ extension ObservabilityAdmin {
         resourceTags: [String: String]? = nil,
         resourceTypes: [ResourceType]? = nil,
         telemetryConfigurationState: [TelemetryType: TelemetryState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceTelemetryForOrganizationInput, ListResourceTelemetryForOrganizationOutput> {
         let input = ListResourceTelemetryForOrganizationInput(
             accountIdentifiers: accountIdentifiers, 
@@ -1634,7 +1634,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listS3TableIntegrationsPaginator(
         _ input: ListS3TableIntegrationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListS3TableIntegrationsInput, ListS3TableIntegrationsOutput> {
         return .init(
             input: input,
@@ -1652,7 +1652,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listS3TableIntegrationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListS3TableIntegrationsInput, ListS3TableIntegrationsOutput> {
         let input = ListS3TableIntegrationsInput(
             maxResults: maxResults
@@ -1668,7 +1668,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listTelemetryPipelinesPaginator(
         _ input: ListTelemetryPipelinesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTelemetryPipelinesInput, ListTelemetryPipelinesOutput> {
         return .init(
             input: input,
@@ -1686,7 +1686,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listTelemetryPipelinesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTelemetryPipelinesInput, ListTelemetryPipelinesOutput> {
         let input = ListTelemetryPipelinesInput(
             maxResults: maxResults
@@ -1702,7 +1702,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listTelemetryRulesPaginator(
         _ input: ListTelemetryRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTelemetryRulesInput, ListTelemetryRulesOutput> {
         return .init(
             input: input,
@@ -1722,7 +1722,7 @@ extension ObservabilityAdmin {
     public func listTelemetryRulesPaginator(
         maxResults: Int? = nil,
         ruleNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTelemetryRulesInput, ListTelemetryRulesOutput> {
         let input = ListTelemetryRulesInput(
             maxResults: maxResults, 
@@ -1739,7 +1739,7 @@ extension ObservabilityAdmin {
     @inlinable
     public func listTelemetryRulesForOrganizationPaginator(
         _ input: ListTelemetryRulesForOrganizationInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTelemetryRulesForOrganizationInput, ListTelemetryRulesForOrganizationOutput> {
         return .init(
             input: input,
@@ -1763,7 +1763,7 @@ extension ObservabilityAdmin {
         ruleNamePrefix: String? = nil,
         sourceAccountIds: [String]? = nil,
         sourceOrganizationUnitIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTelemetryRulesForOrganizationInput, ListTelemetryRulesForOrganizationOutput> {
         let input = ListTelemetryRulesForOrganizationInput(
             maxResults: maxResults, 

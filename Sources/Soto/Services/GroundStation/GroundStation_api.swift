@@ -145,7 +145,7 @@ public struct GroundStation: AWSService {
     /// Cancels or stops a contact with a specified contact ID based on its position in the contact lifecycle. For contacts that:   Have yet to start, the contact will be cancelled.   Have started but have yet to finish, the contact will be stopped.
     @Sendable
     @inlinable
-    public func cancelContact(_ input: CancelContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ContactIdResponse {
+    public func cancelContact(_ input: CancelContactRequest, logger: Logger = .current) async throws -> ContactIdResponse {
         try await self.client.execute(
             operation: "CancelContact", 
             path: "/contact/{contactId}", 
@@ -163,7 +163,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func cancelContact(
         contactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ContactIdResponse {
         let input = CancelContactRequest(
             contactId: contactId
@@ -174,7 +174,7 @@ public struct GroundStation: AWSService {
     /// Creates a Config with the specified configData parameters. Only one type of configData can be specified.
     @Sendable
     @inlinable
-    public func createConfig(_ input: CreateConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigIdResponse {
+    public func createConfig(_ input: CreateConfigRequest, logger: Logger = .current) async throws -> ConfigIdResponse {
         try await self.client.execute(
             operation: "CreateConfig", 
             path: "/config", 
@@ -196,7 +196,7 @@ public struct GroundStation: AWSService {
         configData: ConfigTypeData,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigIdResponse {
         let input = CreateConfigRequest(
             configData: configData, 
@@ -209,7 +209,7 @@ public struct GroundStation: AWSService {
     /// Creates a DataflowEndpoint group containing the specified list of  DataflowEndpoint objects. The name field in each endpoint is used in your mission profile  DataflowEndpointConfig to specify which endpoints to use during a contact. When a contact uses multiple DataflowEndpointConfig objects, each  Config must match a DataflowEndpoint in the same group.
     @Sendable
     @inlinable
-    public func createDataflowEndpointGroup(_ input: CreateDataflowEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DataflowEndpointGroupIdResponse {
+    public func createDataflowEndpointGroup(_ input: CreateDataflowEndpointGroupRequest, logger: Logger = .current) async throws -> DataflowEndpointGroupIdResponse {
         try await self.client.execute(
             operation: "CreateDataflowEndpointGroup", 
             path: "/dataflowEndpointGroup", 
@@ -233,7 +233,7 @@ public struct GroundStation: AWSService {
         contactPrePassDurationSeconds: Int? = nil,
         endpointDetails: [EndpointDetails],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DataflowEndpointGroupIdResponse {
         let input = CreateDataflowEndpointGroupRequest(
             contactPostPassDurationSeconds: contactPostPassDurationSeconds, 
@@ -247,7 +247,7 @@ public struct GroundStation: AWSService {
     /// Creates a DataflowEndpoint group containing the specified list of Ground Station Agent based endpoints. The name field in each endpoint is used in your mission profile  DataflowEndpointConfig to specify which endpoints to use during a contact. When a contact uses multiple DataflowEndpointConfig objects, each  Config must match a DataflowEndpoint in the same group.
     @Sendable
     @inlinable
-    public func createDataflowEndpointGroupV2(_ input: CreateDataflowEndpointGroupV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataflowEndpointGroupV2Response {
+    public func createDataflowEndpointGroupV2(_ input: CreateDataflowEndpointGroupV2Request, logger: Logger = .current) async throws -> CreateDataflowEndpointGroupV2Response {
         try await self.client.execute(
             operation: "CreateDataflowEndpointGroupV2", 
             path: "/dataflowEndpointGroupV2", 
@@ -271,7 +271,7 @@ public struct GroundStation: AWSService {
         contactPrePassDurationSeconds: Int? = nil,
         endpoints: [CreateEndpointDetails],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataflowEndpointGroupV2Response {
         let input = CreateDataflowEndpointGroupV2Request(
             contactPostPassDurationSeconds: contactPostPassDurationSeconds, 
@@ -285,7 +285,7 @@ public struct GroundStation: AWSService {
     /// Create an ephemeris with your specified EphemerisData.
     @Sendable
     @inlinable
-    public func createEphemeris(_ input: CreateEphemerisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EphemerisIdResponse {
+    public func createEphemeris(_ input: CreateEphemerisRequest, logger: Logger = .current) async throws -> EphemerisIdResponse {
         try await self.client.execute(
             operation: "CreateEphemeris", 
             path: "/ephemeris", 
@@ -317,7 +317,7 @@ public struct GroundStation: AWSService {
         priority: Int? = nil,
         satelliteId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EphemerisIdResponse {
         let input = CreateEphemerisRequest(
             enabled: enabled, 
@@ -335,7 +335,7 @@ public struct GroundStation: AWSService {
     /// Creates a mission profile.  dataflowEdges is a list of lists of strings. Each lower level list of strings has two elements: a from ARN and a to ARN.
     @Sendable
     @inlinable
-    public func createMissionProfile(_ input: CreateMissionProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MissionProfileIdResponse {
+    public func createMissionProfile(_ input: CreateMissionProfileRequest, logger: Logger = .current) async throws -> MissionProfileIdResponse {
         try await self.client.execute(
             operation: "CreateMissionProfile", 
             path: "/missionprofile", 
@@ -371,7 +371,7 @@ public struct GroundStation: AWSService {
         tags: [String: String]? = nil,
         telemetrySinkConfigArn: String? = nil,
         trackingConfigArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MissionProfileIdResponse {
         let input = CreateMissionProfileRequest(
             contactPostPassDurationSeconds: contactPostPassDurationSeconds, 
@@ -391,7 +391,7 @@ public struct GroundStation: AWSService {
     /// Deletes a Config.
     @Sendable
     @inlinable
-    public func deleteConfig(_ input: DeleteConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigIdResponse {
+    public func deleteConfig(_ input: DeleteConfigRequest, logger: Logger = .current) async throws -> ConfigIdResponse {
         try await self.client.execute(
             operation: "DeleteConfig", 
             path: "/config/{configType}/{configId}", 
@@ -411,7 +411,7 @@ public struct GroundStation: AWSService {
     public func deleteConfig(
         configId: String,
         configType: ConfigCapabilityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigIdResponse {
         let input = DeleteConfigRequest(
             configId: configId, 
@@ -423,7 +423,7 @@ public struct GroundStation: AWSService {
     /// Deletes a dataflow endpoint group.
     @Sendable
     @inlinable
-    public func deleteDataflowEndpointGroup(_ input: DeleteDataflowEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DataflowEndpointGroupIdResponse {
+    public func deleteDataflowEndpointGroup(_ input: DeleteDataflowEndpointGroupRequest, logger: Logger = .current) async throws -> DataflowEndpointGroupIdResponse {
         try await self.client.execute(
             operation: "DeleteDataflowEndpointGroup", 
             path: "/dataflowEndpointGroup/{dataflowEndpointGroupId}", 
@@ -441,7 +441,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func deleteDataflowEndpointGroup(
         dataflowEndpointGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DataflowEndpointGroupIdResponse {
         let input = DeleteDataflowEndpointGroupRequest(
             dataflowEndpointGroupId: dataflowEndpointGroupId
@@ -452,7 +452,7 @@ public struct GroundStation: AWSService {
     /// Delete an ephemeris.
     @Sendable
     @inlinable
-    public func deleteEphemeris(_ input: DeleteEphemerisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EphemerisIdResponse {
+    public func deleteEphemeris(_ input: DeleteEphemerisRequest, logger: Logger = .current) async throws -> EphemerisIdResponse {
         try await self.client.execute(
             operation: "DeleteEphemeris", 
             path: "/ephemeris/{ephemerisId}", 
@@ -470,7 +470,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func deleteEphemeris(
         ephemerisId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EphemerisIdResponse {
         let input = DeleteEphemerisRequest(
             ephemerisId: ephemerisId
@@ -481,7 +481,7 @@ public struct GroundStation: AWSService {
     /// Deletes a mission profile.
     @Sendable
     @inlinable
-    public func deleteMissionProfile(_ input: DeleteMissionProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MissionProfileIdResponse {
+    public func deleteMissionProfile(_ input: DeleteMissionProfileRequest, logger: Logger = .current) async throws -> MissionProfileIdResponse {
         try await self.client.execute(
             operation: "DeleteMissionProfile", 
             path: "/missionprofile/{missionProfileId}", 
@@ -499,7 +499,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func deleteMissionProfile(
         missionProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MissionProfileIdResponse {
         let input = DeleteMissionProfileRequest(
             missionProfileId: missionProfileId
@@ -510,7 +510,7 @@ public struct GroundStation: AWSService {
     /// Describes an existing contact.
     @Sendable
     @inlinable
-    public func describeContact(_ input: DescribeContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContactResponse {
+    public func describeContact(_ input: DescribeContactRequest, logger: Logger = .current) async throws -> DescribeContactResponse {
         try await self.client.execute(
             operation: "DescribeContact", 
             path: "/contact/{contactId}", 
@@ -528,7 +528,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func describeContact(
         contactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContactResponse {
         let input = DescribeContactRequest(
             contactId: contactId
@@ -539,7 +539,7 @@ public struct GroundStation: AWSService {
     /// Describes a specific version of a contact.
     @Sendable
     @inlinable
-    public func describeContactVersion(_ input: DescribeContactVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContactVersionResponse {
+    public func describeContactVersion(_ input: DescribeContactVersionRequest, logger: Logger = .current) async throws -> DescribeContactVersionResponse {
         try await self.client.execute(
             operation: "DescribeContactVersion", 
             path: "/contact/{contactId}/versions/{versionId}", 
@@ -559,7 +559,7 @@ public struct GroundStation: AWSService {
     public func describeContactVersion(
         contactId: String,
         versionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContactVersionResponse {
         let input = DescribeContactVersionRequest(
             contactId: contactId, 
@@ -571,7 +571,7 @@ public struct GroundStation: AWSService {
     /// Retrieve information about an existing ephemeris.
     @Sendable
     @inlinable
-    public func describeEphemeris(_ input: DescribeEphemerisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEphemerisResponse {
+    public func describeEphemeris(_ input: DescribeEphemerisRequest, logger: Logger = .current) async throws -> DescribeEphemerisResponse {
         try await self.client.execute(
             operation: "DescribeEphemeris", 
             path: "/ephemeris/{ephemerisId}", 
@@ -589,7 +589,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func describeEphemeris(
         ephemerisId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEphemerisResponse {
         let input = DescribeEphemerisRequest(
             ephemerisId: ephemerisId
@@ -600,7 +600,7 @@ public struct GroundStation: AWSService {
     ///   For use by AWS Ground Station Agent and shouldn't be called directly.  Gets the latest configuration information for a registered agent.
     @Sendable
     @inlinable
-    public func getAgentConfiguration(_ input: GetAgentConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentConfigurationResponse {
+    public func getAgentConfiguration(_ input: GetAgentConfigurationRequest, logger: Logger = .current) async throws -> GetAgentConfigurationResponse {
         try await self.client.execute(
             operation: "GetAgentConfiguration", 
             path: "/agent/{agentId}/configuration", 
@@ -618,7 +618,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func getAgentConfiguration(
         agentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentConfigurationResponse {
         let input = GetAgentConfigurationRequest(
             agentId: agentId
@@ -629,7 +629,7 @@ public struct GroundStation: AWSService {
     ///   For use by AWS Ground Station Agent and shouldn't be called directly.  Gets a presigned URL for uploading agent task response logs.
     @Sendable
     @inlinable
-    public func getAgentTaskResponseUrl(_ input: GetAgentTaskResponseUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentTaskResponseUrlResponse {
+    public func getAgentTaskResponseUrl(_ input: GetAgentTaskResponseUrlRequest, logger: Logger = .current) async throws -> GetAgentTaskResponseUrlResponse {
         try await self.client.execute(
             operation: "GetAgentTaskResponseUrl", 
             path: "/agentResponseUrl/{agentId}/{taskId}", 
@@ -649,7 +649,7 @@ public struct GroundStation: AWSService {
     public func getAgentTaskResponseUrl(
         agentId: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentTaskResponseUrlResponse {
         let input = GetAgentTaskResponseUrlRequest(
             agentId: agentId, 
@@ -661,7 +661,7 @@ public struct GroundStation: AWSService {
     /// Returns Config information. Only one Config response can be returned.
     @Sendable
     @inlinable
-    public func getConfig(_ input: GetConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigResponse {
+    public func getConfig(_ input: GetConfigRequest, logger: Logger = .current) async throws -> GetConfigResponse {
         try await self.client.execute(
             operation: "GetConfig", 
             path: "/config/{configType}/{configId}", 
@@ -681,7 +681,7 @@ public struct GroundStation: AWSService {
     public func getConfig(
         configId: String,
         configType: ConfigCapabilityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigResponse {
         let input = GetConfigRequest(
             configId: configId, 
@@ -693,7 +693,7 @@ public struct GroundStation: AWSService {
     /// Returns the dataflow endpoint group.
     @Sendable
     @inlinable
-    public func getDataflowEndpointGroup(_ input: GetDataflowEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataflowEndpointGroupResponse {
+    public func getDataflowEndpointGroup(_ input: GetDataflowEndpointGroupRequest, logger: Logger = .current) async throws -> GetDataflowEndpointGroupResponse {
         try await self.client.execute(
             operation: "GetDataflowEndpointGroup", 
             path: "/dataflowEndpointGroup/{dataflowEndpointGroupId}", 
@@ -711,7 +711,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func getDataflowEndpointGroup(
         dataflowEndpointGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataflowEndpointGroupResponse {
         let input = GetDataflowEndpointGroupRequest(
             dataflowEndpointGroupId: dataflowEndpointGroupId
@@ -722,7 +722,7 @@ public struct GroundStation: AWSService {
     /// Returns the number of reserved minutes used by account.
     @Sendable
     @inlinable
-    public func getMinuteUsage(_ input: GetMinuteUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMinuteUsageResponse {
+    public func getMinuteUsage(_ input: GetMinuteUsageRequest, logger: Logger = .current) async throws -> GetMinuteUsageResponse {
         try await self.client.execute(
             operation: "GetMinuteUsage", 
             path: "/minute-usage", 
@@ -742,7 +742,7 @@ public struct GroundStation: AWSService {
     public func getMinuteUsage(
         month: Int,
         year: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMinuteUsageResponse {
         let input = GetMinuteUsageRequest(
             month: month, 
@@ -754,7 +754,7 @@ public struct GroundStation: AWSService {
     /// Returns a mission profile.
     @Sendable
     @inlinable
-    public func getMissionProfile(_ input: GetMissionProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMissionProfileResponse {
+    public func getMissionProfile(_ input: GetMissionProfileRequest, logger: Logger = .current) async throws -> GetMissionProfileResponse {
         try await self.client.execute(
             operation: "GetMissionProfile", 
             path: "/missionprofile/{missionProfileId}", 
@@ -772,7 +772,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func getMissionProfile(
         missionProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMissionProfileResponse {
         let input = GetMissionProfileRequest(
             missionProfileId: missionProfileId
@@ -783,7 +783,7 @@ public struct GroundStation: AWSService {
     /// Returns a satellite.
     @Sendable
     @inlinable
-    public func getSatellite(_ input: GetSatelliteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSatelliteResponse {
+    public func getSatellite(_ input: GetSatelliteRequest, logger: Logger = .current) async throws -> GetSatelliteResponse {
         try await self.client.execute(
             operation: "GetSatellite", 
             path: "/satellite/{satelliteId}", 
@@ -801,7 +801,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func getSatellite(
         satelliteId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSatelliteResponse {
         let input = GetSatelliteRequest(
             satelliteId: satelliteId
@@ -812,7 +812,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of antennas at a specified ground station.
     @Sendable
     @inlinable
-    public func listAntennas(_ input: ListAntennasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAntennasResponse {
+    public func listAntennas(_ input: ListAntennasRequest, logger: Logger = .current) async throws -> ListAntennasResponse {
         try await self.client.execute(
             operation: "ListAntennas", 
             path: "/groundstation/{groundStationId}/antenna", 
@@ -834,7 +834,7 @@ public struct GroundStation: AWSService {
         groundStationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAntennasResponse {
         let input = ListAntennasRequest(
             groundStationId: groundStationId, 
@@ -847,7 +847,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of Config objects.
     @Sendable
     @inlinable
-    public func listConfigs(_ input: ListConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigsResponse {
+    public func listConfigs(_ input: ListConfigsRequest, logger: Logger = .current) async throws -> ListConfigsResponse {
         try await self.client.execute(
             operation: "ListConfigs", 
             path: "/config", 
@@ -867,7 +867,7 @@ public struct GroundStation: AWSService {
     public func listConfigs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigsResponse {
         let input = ListConfigsRequest(
             maxResults: maxResults, 
@@ -879,7 +879,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of versions for a specified contact.
     @Sendable
     @inlinable
-    public func listContactVersions(_ input: ListContactVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactVersionsResponse {
+    public func listContactVersions(_ input: ListContactVersionsRequest, logger: Logger = .current) async throws -> ListContactVersionsResponse {
         try await self.client.execute(
             operation: "ListContactVersions", 
             path: "/contact/{contactId}/versions", 
@@ -901,7 +901,7 @@ public struct GroundStation: AWSService {
         contactId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactVersionsResponse {
         let input = ListContactVersionsRequest(
             contactId: contactId, 
@@ -914,7 +914,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of contacts. If statusList contains AVAILABLE, the request must include  groundStation, missionprofileArn, and satelliteArn.
     @Sendable
     @inlinable
-    public func listContacts(_ input: ListContactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactsResponse {
+    public func listContacts(_ input: ListContactsRequest, logger: Logger = .current) async throws -> ListContactsResponse {
         try await self.client.execute(
             operation: "ListContacts", 
             path: "/contacts", 
@@ -948,7 +948,7 @@ public struct GroundStation: AWSService {
         satelliteArn: String? = nil,
         startTime: Date,
         statusList: [ContactStatus],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactsResponse {
         let input = ListContactsRequest(
             endTime: endTime, 
@@ -967,7 +967,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of DataflowEndpoint groups.
     @Sendable
     @inlinable
-    public func listDataflowEndpointGroups(_ input: ListDataflowEndpointGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataflowEndpointGroupsResponse {
+    public func listDataflowEndpointGroups(_ input: ListDataflowEndpointGroupsRequest, logger: Logger = .current) async throws -> ListDataflowEndpointGroupsResponse {
         try await self.client.execute(
             operation: "ListDataflowEndpointGroups", 
             path: "/dataflowEndpointGroup", 
@@ -987,7 +987,7 @@ public struct GroundStation: AWSService {
     public func listDataflowEndpointGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataflowEndpointGroupsResponse {
         let input = ListDataflowEndpointGroupsRequest(
             maxResults: maxResults, 
@@ -999,7 +999,7 @@ public struct GroundStation: AWSService {
     /// List your existing ephemerides.
     @Sendable
     @inlinable
-    public func listEphemerides(_ input: ListEphemeridesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEphemeridesResponse {
+    public func listEphemerides(_ input: ListEphemeridesRequest, logger: Logger = .current) async throws -> ListEphemeridesResponse {
         try await self.client.execute(
             operation: "ListEphemerides", 
             path: "/ephemerides", 
@@ -1029,7 +1029,7 @@ public struct GroundStation: AWSService {
         satelliteId: String? = nil,
         startTime: Date,
         statusList: [EphemerisStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEphemeridesResponse {
         let input = ListEphemeridesRequest(
             endTime: endTime, 
@@ -1046,7 +1046,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of reservations for a specified ground station.
     @Sendable
     @inlinable
-    public func listGroundStationReservations(_ input: ListGroundStationReservationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroundStationReservationsResponse {
+    public func listGroundStationReservations(_ input: ListGroundStationReservationsRequest, logger: Logger = .current) async throws -> ListGroundStationReservationsResponse {
         try await self.client.execute(
             operation: "ListGroundStationReservations", 
             path: "/groundstation/{groundStationId}/reservation", 
@@ -1074,7 +1074,7 @@ public struct GroundStation: AWSService {
         nextToken: String? = nil,
         reservationTypes: [ReservationType]? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroundStationReservationsResponse {
         let input = ListGroundStationReservationsRequest(
             endTime: endTime, 
@@ -1090,7 +1090,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of ground stations.
     @Sendable
     @inlinable
-    public func listGroundStations(_ input: ListGroundStationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroundStationsResponse {
+    public func listGroundStations(_ input: ListGroundStationsRequest, logger: Logger = .current) async throws -> ListGroundStationsResponse {
         try await self.client.execute(
             operation: "ListGroundStations", 
             path: "/groundstation", 
@@ -1112,7 +1112,7 @@ public struct GroundStation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         satelliteId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroundStationsResponse {
         let input = ListGroundStationsRequest(
             maxResults: maxResults, 
@@ -1125,7 +1125,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of mission profiles.
     @Sendable
     @inlinable
-    public func listMissionProfiles(_ input: ListMissionProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMissionProfilesResponse {
+    public func listMissionProfiles(_ input: ListMissionProfilesRequest, logger: Logger = .current) async throws -> ListMissionProfilesResponse {
         try await self.client.execute(
             operation: "ListMissionProfiles", 
             path: "/missionprofile", 
@@ -1145,7 +1145,7 @@ public struct GroundStation: AWSService {
     public func listMissionProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMissionProfilesResponse {
         let input = ListMissionProfilesRequest(
             maxResults: maxResults, 
@@ -1157,7 +1157,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of satellites.
     @Sendable
     @inlinable
-    public func listSatellites(_ input: ListSatellitesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSatellitesResponse {
+    public func listSatellites(_ input: ListSatellitesRequest, logger: Logger = .current) async throws -> ListSatellitesResponse {
         try await self.client.execute(
             operation: "ListSatellites", 
             path: "/satellite", 
@@ -1177,7 +1177,7 @@ public struct GroundStation: AWSService {
     public func listSatellites(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSatellitesResponse {
         let input = ListSatellitesRequest(
             maxResults: maxResults, 
@@ -1189,7 +1189,7 @@ public struct GroundStation: AWSService {
     /// Returns a list of tags for a specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1207,7 +1207,7 @@ public struct GroundStation: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1218,7 +1218,7 @@ public struct GroundStation: AWSService {
     ///   For use by AWS Ground Station Agent and shouldn't be called directly.   Registers a new agent with AWS Ground Station.
     @Sendable
     @inlinable
-    public func registerAgent(_ input: RegisterAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterAgentResponse {
+    public func registerAgent(_ input: RegisterAgentRequest, logger: Logger = .current) async throws -> RegisterAgentResponse {
         try await self.client.execute(
             operation: "RegisterAgent", 
             path: "/agent", 
@@ -1240,7 +1240,7 @@ public struct GroundStation: AWSService {
         agentDetails: AgentDetails,
         discoveryData: DiscoveryData,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterAgentResponse {
         let input = RegisterAgentRequest(
             agentDetails: agentDetails, 
@@ -1253,7 +1253,7 @@ public struct GroundStation: AWSService {
     /// Reserves a contact using specified parameters.
     @Sendable
     @inlinable
-    public func reserveContact(_ input: ReserveContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ContactIdResponse {
+    public func reserveContact(_ input: ReserveContactRequest, logger: Logger = .current) async throws -> ContactIdResponse {
         try await self.client.execute(
             operation: "ReserveContact", 
             path: "/contact", 
@@ -1283,7 +1283,7 @@ public struct GroundStation: AWSService {
         startTime: Date,
         tags: [String: String]? = nil,
         trackingOverrides: TrackingOverrides? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ContactIdResponse {
         let input = ReserveContactRequest(
             endTime: endTime, 
@@ -1300,7 +1300,7 @@ public struct GroundStation: AWSService {
     /// Assigns a tag to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1320,7 +1320,7 @@ public struct GroundStation: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1332,7 +1332,7 @@ public struct GroundStation: AWSService {
     /// Deassigns a resource tag.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1352,7 +1352,7 @@ public struct GroundStation: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1364,7 +1364,7 @@ public struct GroundStation: AWSService {
     ///   For use by AWS Ground Station Agent and shouldn't be called directly.  Update the status of the agent.
     @Sendable
     @inlinable
-    public func updateAgentStatus(_ input: UpdateAgentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentStatusResponse {
+    public func updateAgentStatus(_ input: UpdateAgentStatusRequest, logger: Logger = .current) async throws -> UpdateAgentStatusResponse {
         try await self.client.execute(
             operation: "UpdateAgentStatus", 
             path: "/agent/{agentId}", 
@@ -1388,7 +1388,7 @@ public struct GroundStation: AWSService {
         aggregateStatus: AggregateStatus,
         componentStatuses: [ComponentStatusData],
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentStatusResponse {
         let input = UpdateAgentStatusRequest(
             agentId: agentId, 
@@ -1402,7 +1402,7 @@ public struct GroundStation: AWSService {
     /// Updates the Config used when scheduling contacts. Updating a Config will not update the execution parameters for existing future contacts scheduled with this Config.
     @Sendable
     @inlinable
-    public func updateConfig(_ input: UpdateConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigIdResponse {
+    public func updateConfig(_ input: UpdateConfigRequest, logger: Logger = .current) async throws -> ConfigIdResponse {
         try await self.client.execute(
             operation: "UpdateConfig", 
             path: "/config/{configType}/{configId}", 
@@ -1426,7 +1426,7 @@ public struct GroundStation: AWSService {
         configId: String,
         configType: ConfigCapabilityType,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigIdResponse {
         let input = UpdateConfigRequest(
             configData: configData, 
@@ -1440,7 +1440,7 @@ public struct GroundStation: AWSService {
     /// Updates a specific contact.
     @Sendable
     @inlinable
-    public func updateContact(_ input: UpdateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactResponse {
+    public func updateContact(_ input: UpdateContactRequest, logger: Logger = .current) async throws -> UpdateContactResponse {
         try await self.client.execute(
             operation: "UpdateContact", 
             path: "/contact/{contactId}/versions", 
@@ -1464,7 +1464,7 @@ public struct GroundStation: AWSService {
         contactId: String,
         satelliteArn: String? = nil,
         trackingOverrides: TrackingOverrides? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactResponse {
         let input = UpdateContactRequest(
             clientToken: clientToken, 
@@ -1478,7 +1478,7 @@ public struct GroundStation: AWSService {
     /// Update an existing ephemeris.
     @Sendable
     @inlinable
-    public func updateEphemeris(_ input: UpdateEphemerisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EphemerisIdResponse {
+    public func updateEphemeris(_ input: UpdateEphemerisRequest, logger: Logger = .current) async throws -> EphemerisIdResponse {
         try await self.client.execute(
             operation: "UpdateEphemeris", 
             path: "/ephemeris/{ephemerisId}", 
@@ -1502,7 +1502,7 @@ public struct GroundStation: AWSService {
         ephemerisId: String,
         name: String? = nil,
         priority: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EphemerisIdResponse {
         let input = UpdateEphemerisRequest(
             enabled: enabled, 
@@ -1516,7 +1516,7 @@ public struct GroundStation: AWSService {
     /// Updates a mission profile. Updating a mission profile will not update the execution parameters for existing future contacts.
     @Sendable
     @inlinable
-    public func updateMissionProfile(_ input: UpdateMissionProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MissionProfileIdResponse {
+    public func updateMissionProfile(_ input: UpdateMissionProfileRequest, logger: Logger = .current) async throws -> MissionProfileIdResponse {
         try await self.client.execute(
             operation: "UpdateMissionProfile", 
             path: "/missionprofile/{missionProfileId}", 
@@ -1552,7 +1552,7 @@ public struct GroundStation: AWSService {
         streamsKmsRole: String? = nil,
         telemetrySinkConfigArn: String? = nil,
         trackingConfigArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MissionProfileIdResponse {
         let input = UpdateMissionProfileRequest(
             contactPostPassDurationSeconds: contactPostPassDurationSeconds, 
@@ -1591,7 +1591,7 @@ extension GroundStation {
     @inlinable
     public func listAntennasPaginator(
         _ input: ListAntennasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAntennasRequest, ListAntennasResponse> {
         return .init(
             input: input,
@@ -1611,7 +1611,7 @@ extension GroundStation {
     public func listAntennasPaginator(
         groundStationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAntennasRequest, ListAntennasResponse> {
         let input = ListAntennasRequest(
             groundStationId: groundStationId, 
@@ -1628,7 +1628,7 @@ extension GroundStation {
     @inlinable
     public func listConfigsPaginator(
         _ input: ListConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigsRequest, ListConfigsResponse> {
         return .init(
             input: input,
@@ -1646,7 +1646,7 @@ extension GroundStation {
     @inlinable
     public func listConfigsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigsRequest, ListConfigsResponse> {
         let input = ListConfigsRequest(
             maxResults: maxResults
@@ -1662,7 +1662,7 @@ extension GroundStation {
     @inlinable
     public func listContactVersionsPaginator(
         _ input: ListContactVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactVersionsRequest, ListContactVersionsResponse> {
         return .init(
             input: input,
@@ -1682,7 +1682,7 @@ extension GroundStation {
     public func listContactVersionsPaginator(
         contactId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactVersionsRequest, ListContactVersionsResponse> {
         let input = ListContactVersionsRequest(
             contactId: contactId, 
@@ -1699,7 +1699,7 @@ extension GroundStation {
     @inlinable
     public func listContactsPaginator(
         _ input: ListContactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactsRequest, ListContactsResponse> {
         return .init(
             input: input,
@@ -1731,7 +1731,7 @@ extension GroundStation {
         satelliteArn: String? = nil,
         startTime: Date,
         statusList: [ContactStatus],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactsRequest, ListContactsResponse> {
         let input = ListContactsRequest(
             endTime: endTime, 
@@ -1754,7 +1754,7 @@ extension GroundStation {
     @inlinable
     public func listDataflowEndpointGroupsPaginator(
         _ input: ListDataflowEndpointGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataflowEndpointGroupsRequest, ListDataflowEndpointGroupsResponse> {
         return .init(
             input: input,
@@ -1772,7 +1772,7 @@ extension GroundStation {
     @inlinable
     public func listDataflowEndpointGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataflowEndpointGroupsRequest, ListDataflowEndpointGroupsResponse> {
         let input = ListDataflowEndpointGroupsRequest(
             maxResults: maxResults
@@ -1788,7 +1788,7 @@ extension GroundStation {
     @inlinable
     public func listEphemeridesPaginator(
         _ input: ListEphemeridesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEphemeridesRequest, ListEphemeridesResponse> {
         return .init(
             input: input,
@@ -1816,7 +1816,7 @@ extension GroundStation {
         satelliteId: String? = nil,
         startTime: Date,
         statusList: [EphemerisStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEphemeridesRequest, ListEphemeridesResponse> {
         let input = ListEphemeridesRequest(
             endTime: endTime, 
@@ -1837,7 +1837,7 @@ extension GroundStation {
     @inlinable
     public func listGroundStationReservationsPaginator(
         _ input: ListGroundStationReservationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroundStationReservationsRequest, ListGroundStationReservationsResponse> {
         return .init(
             input: input,
@@ -1863,7 +1863,7 @@ extension GroundStation {
         maxResults: Int? = nil,
         reservationTypes: [ReservationType]? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroundStationReservationsRequest, ListGroundStationReservationsResponse> {
         let input = ListGroundStationReservationsRequest(
             endTime: endTime, 
@@ -1883,7 +1883,7 @@ extension GroundStation {
     @inlinable
     public func listGroundStationsPaginator(
         _ input: ListGroundStationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroundStationsRequest, ListGroundStationsResponse> {
         return .init(
             input: input,
@@ -1903,7 +1903,7 @@ extension GroundStation {
     public func listGroundStationsPaginator(
         maxResults: Int? = nil,
         satelliteId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroundStationsRequest, ListGroundStationsResponse> {
         let input = ListGroundStationsRequest(
             maxResults: maxResults, 
@@ -1920,7 +1920,7 @@ extension GroundStation {
     @inlinable
     public func listMissionProfilesPaginator(
         _ input: ListMissionProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMissionProfilesRequest, ListMissionProfilesResponse> {
         return .init(
             input: input,
@@ -1938,7 +1938,7 @@ extension GroundStation {
     @inlinable
     public func listMissionProfilesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMissionProfilesRequest, ListMissionProfilesResponse> {
         let input = ListMissionProfilesRequest(
             maxResults: maxResults
@@ -1954,7 +1954,7 @@ extension GroundStation {
     @inlinable
     public func listSatellitesPaginator(
         _ input: ListSatellitesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSatellitesRequest, ListSatellitesResponse> {
         return .init(
             input: input,
@@ -1972,7 +1972,7 @@ extension GroundStation {
     @inlinable
     public func listSatellitesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSatellitesRequest, ListSatellitesResponse> {
         let input = ListSatellitesRequest(
             maxResults: maxResults
@@ -2113,7 +2113,7 @@ extension GroundStation {
     public func waitUntilContactScheduled(
         _ input: DescribeContactRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeContactRequest, _>(
             acceptors: [
@@ -2134,7 +2134,7 @@ extension GroundStation {
     @inlinable
     public func waitUntilContactScheduled(
         contactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeContactRequest(
             contactId: contactId
@@ -2151,7 +2151,7 @@ extension GroundStation {
     public func waitUntilContactUpdated(
         _ input: DescribeContactVersionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeContactVersionRequest, _>(
             acceptors: [
@@ -2174,7 +2174,7 @@ extension GroundStation {
     public func waitUntilContactUpdated(
         contactId: String,
         versionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeContactVersionRequest(
             contactId: contactId, 

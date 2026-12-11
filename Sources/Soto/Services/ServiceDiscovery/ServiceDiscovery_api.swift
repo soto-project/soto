@@ -180,7 +180,7 @@ public struct ServiceDiscovery: AWSService {
     /// Creates an HTTP namespace. Service instances registered using an HTTP namespace can be discovered using a DiscoverInstances request but can't be discovered using DNS. For the current quota on the number of namespaces that you can create using the same Amazon Web Services account, see Cloud Map quotas in the Cloud Map Developer Guide.
     @Sendable
     @inlinable
-    public func createHttpNamespace(_ input: CreateHttpNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHttpNamespaceResponse {
+    public func createHttpNamespace(_ input: CreateHttpNamespaceRequest, logger: Logger = .current) async throws -> CreateHttpNamespaceResponse {
         try await self.client.execute(
             operation: "CreateHttpNamespace", 
             path: "/", 
@@ -204,7 +204,7 @@ public struct ServiceDiscovery: AWSService {
         description: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHttpNamespaceResponse {
         let input = CreateHttpNamespaceRequest(
             creatorRequestId: creatorRequestId, 
@@ -218,7 +218,7 @@ public struct ServiceDiscovery: AWSService {
     /// Creates a private namespace based on DNS, which is visible only inside a specified Amazon VPC. The namespace defines your service naming scheme. For example, if you name your namespace example.com and name your service backend, the resulting DNS name for the service is backend.example.com. Service instances that are registered using a private DNS namespace can be discovered using either a DiscoverInstances request or using DNS. For the current quota on the number of namespaces that you can create using the same Amazon Web Services account, see Cloud Map quotas in the Cloud Map Developer Guide.
     @Sendable
     @inlinable
-    public func createPrivateDnsNamespace(_ input: CreatePrivateDnsNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePrivateDnsNamespaceResponse {
+    public func createPrivateDnsNamespace(_ input: CreatePrivateDnsNamespaceRequest, logger: Logger = .current) async throws -> CreatePrivateDnsNamespaceResponse {
         try await self.client.execute(
             operation: "CreatePrivateDnsNamespace", 
             path: "/", 
@@ -246,7 +246,7 @@ public struct ServiceDiscovery: AWSService {
         properties: PrivateDnsNamespaceProperties? = nil,
         tags: [Tag]? = nil,
         vpc: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePrivateDnsNamespaceResponse {
         let input = CreatePrivateDnsNamespaceRequest(
             creatorRequestId: creatorRequestId, 
@@ -262,7 +262,7 @@ public struct ServiceDiscovery: AWSService {
     /// Creates a public namespace based on DNS, which is visible on the internet. The namespace defines your service naming scheme. For example, if you name your namespace example.com and name your service backend, the resulting DNS name for the service is backend.example.com. You can discover instances that were registered with a public DNS namespace by using either a DiscoverInstances request or using DNS. For the current quota on the number of namespaces that you can create using the same Amazon Web Services account, see Cloud Map quotas in the Cloud Map Developer Guide.  The CreatePublicDnsNamespace API operation is not supported in the Amazon Web Services GovCloud (US) Regions.
     @Sendable
     @inlinable
-    public func createPublicDnsNamespace(_ input: CreatePublicDnsNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePublicDnsNamespaceResponse {
+    public func createPublicDnsNamespace(_ input: CreatePublicDnsNamespaceRequest, logger: Logger = .current) async throws -> CreatePublicDnsNamespaceResponse {
         try await self.client.execute(
             operation: "CreatePublicDnsNamespace", 
             path: "/", 
@@ -288,7 +288,7 @@ public struct ServiceDiscovery: AWSService {
         name: String,
         properties: PublicDnsNamespaceProperties? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePublicDnsNamespaceResponse {
         let input = CreatePublicDnsNamespaceRequest(
             creatorRequestId: creatorRequestId, 
@@ -303,7 +303,7 @@ public struct ServiceDiscovery: AWSService {
     /// Creates a service. This action defines the configuration for the following entities:   For public and private DNS namespaces, one of the following combinations of DNS records in Amazon Route 53:    A     AAAA     A and AAAA     SRV     CNAME      Optionally, a health check   After you create the service, you can submit a RegisterInstance request, and Cloud Map uses the values in the configuration to create the specified entities. For the current quota on the number of instances that you can register using the same namespace and using the same service, see Cloud Map quotas in the Cloud Map Developer Guide.
     @Sendable
     @inlinable
-    public func createService(_ input: CreateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceResponse {
+    public func createService(_ input: CreateServiceRequest, logger: Logger = .current) async throws -> CreateServiceResponse {
         try await self.client.execute(
             operation: "CreateService", 
             path: "/", 
@@ -337,7 +337,7 @@ public struct ServiceDiscovery: AWSService {
         namespaceId: String? = nil,
         tags: [Tag]? = nil,
         type: ServiceTypeOption? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceResponse {
         let input = CreateServiceRequest(
             creatorRequestId: creatorRequestId, 
@@ -356,7 +356,7 @@ public struct ServiceDiscovery: AWSService {
     /// Deletes a namespace from the current account. If the namespace still contains one or more services, the request fails.
     @Sendable
     @inlinable
-    public func deleteNamespace(_ input: DeleteNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNamespaceResponse {
+    public func deleteNamespace(_ input: DeleteNamespaceRequest, logger: Logger = .current) async throws -> DeleteNamespaceResponse {
         try await self.client.execute(
             operation: "DeleteNamespace", 
             path: "/", 
@@ -374,7 +374,7 @@ public struct ServiceDiscovery: AWSService {
     @inlinable
     public func deleteNamespace(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNamespaceResponse {
         let input = DeleteNamespaceRequest(
             id: id
@@ -385,7 +385,7 @@ public struct ServiceDiscovery: AWSService {
     /// Deletes a specified service and all associated service attributes. If the service still contains one or more registered instances, the request fails.
     @Sendable
     @inlinable
-    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceResponse {
+    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = .current) async throws -> DeleteServiceResponse {
         try await self.client.execute(
             operation: "DeleteService", 
             path: "/", 
@@ -403,7 +403,7 @@ public struct ServiceDiscovery: AWSService {
     @inlinable
     public func deleteService(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceResponse {
         let input = DeleteServiceRequest(
             id: id
@@ -414,7 +414,7 @@ public struct ServiceDiscovery: AWSService {
     /// Deletes specific attributes associated with a service.
     @Sendable
     @inlinable
-    public func deleteServiceAttributes(_ input: DeleteServiceAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceAttributesResponse {
+    public func deleteServiceAttributes(_ input: DeleteServiceAttributesRequest, logger: Logger = .current) async throws -> DeleteServiceAttributesResponse {
         try await self.client.execute(
             operation: "DeleteServiceAttributes", 
             path: "/", 
@@ -434,7 +434,7 @@ public struct ServiceDiscovery: AWSService {
     public func deleteServiceAttributes(
         attributes: [String],
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceAttributesResponse {
         let input = DeleteServiceAttributesRequest(
             attributes: attributes, 
@@ -446,7 +446,7 @@ public struct ServiceDiscovery: AWSService {
     /// Deletes the Amazon Route 53 DNS records and health check, if any, that Cloud Map created for the specified instance.
     @Sendable
     @inlinable
-    public func deregisterInstance(_ input: DeregisterInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterInstanceResponse {
+    public func deregisterInstance(_ input: DeregisterInstanceRequest, logger: Logger = .current) async throws -> DeregisterInstanceResponse {
         try await self.client.execute(
             operation: "DeregisterInstance", 
             path: "/", 
@@ -466,7 +466,7 @@ public struct ServiceDiscovery: AWSService {
     public func deregisterInstance(
         instanceId: String,
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterInstanceResponse {
         let input = DeregisterInstanceRequest(
             instanceId: instanceId, 
@@ -478,7 +478,7 @@ public struct ServiceDiscovery: AWSService {
     /// Discovers registered instances for a specified namespace and service. You can use DiscoverInstances to discover instances for any type of namespace. DiscoverInstances returns a randomized list of instances allowing customers to distribute traffic evenly across instances. For public and private DNS namespaces, you can also use DNS queries to discover instances.
     @Sendable
     @inlinable
-    public func discoverInstances(_ input: DiscoverInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DiscoverInstancesResponse {
+    public func discoverInstances(_ input: DiscoverInstancesRequest, logger: Logger = .current) async throws -> DiscoverInstancesResponse {
         try await self.client.execute(
             operation: "DiscoverInstances", 
             path: "/", 
@@ -509,7 +509,7 @@ public struct ServiceDiscovery: AWSService {
         ownerAccount: String? = nil,
         queryParameters: [String: String]? = nil,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DiscoverInstancesResponse {
         let input = DiscoverInstancesRequest(
             healthStatus: healthStatus, 
@@ -526,7 +526,7 @@ public struct ServiceDiscovery: AWSService {
     /// Discovers the increasing revision associated with an instance.
     @Sendable
     @inlinable
-    public func discoverInstancesRevision(_ input: DiscoverInstancesRevisionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DiscoverInstancesRevisionResponse {
+    public func discoverInstancesRevision(_ input: DiscoverInstancesRevisionRequest, logger: Logger = .current) async throws -> DiscoverInstancesRevisionResponse {
         try await self.client.execute(
             operation: "DiscoverInstancesRevision", 
             path: "/", 
@@ -549,7 +549,7 @@ public struct ServiceDiscovery: AWSService {
         namespaceName: String,
         ownerAccount: String? = nil,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DiscoverInstancesRevisionResponse {
         let input = DiscoverInstancesRevisionRequest(
             namespaceName: namespaceName, 
@@ -562,7 +562,7 @@ public struct ServiceDiscovery: AWSService {
     /// Gets information about a specified instance.
     @Sendable
     @inlinable
-    public func getInstance(_ input: GetInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceResponse {
+    public func getInstance(_ input: GetInstanceRequest, logger: Logger = .current) async throws -> GetInstanceResponse {
         try await self.client.execute(
             operation: "GetInstance", 
             path: "/", 
@@ -582,7 +582,7 @@ public struct ServiceDiscovery: AWSService {
     public func getInstance(
         instanceId: String,
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceResponse {
         let input = GetInstanceRequest(
             instanceId: instanceId, 
@@ -594,7 +594,7 @@ public struct ServiceDiscovery: AWSService {
     /// Gets the current health status (Healthy, Unhealthy, or Unknown) of one or more instances that are associated with a specified service.  There's a brief delay between when you register an instance and when the health status for the instance is available.
     @Sendable
     @inlinable
-    public func getInstancesHealthStatus(_ input: GetInstancesHealthStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstancesHealthStatusResponse {
+    public func getInstancesHealthStatus(_ input: GetInstancesHealthStatusRequest, logger: Logger = .current) async throws -> GetInstancesHealthStatusResponse {
         try await self.client.execute(
             operation: "GetInstancesHealthStatus", 
             path: "/", 
@@ -618,7 +618,7 @@ public struct ServiceDiscovery: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstancesHealthStatusResponse {
         let input = GetInstancesHealthStatusRequest(
             instances: instances, 
@@ -632,7 +632,7 @@ public struct ServiceDiscovery: AWSService {
     /// Gets information about a namespace.
     @Sendable
     @inlinable
-    public func getNamespace(_ input: GetNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNamespaceResponse {
+    public func getNamespace(_ input: GetNamespaceRequest, logger: Logger = .current) async throws -> GetNamespaceResponse {
         try await self.client.execute(
             operation: "GetNamespace", 
             path: "/", 
@@ -650,7 +650,7 @@ public struct ServiceDiscovery: AWSService {
     @inlinable
     public func getNamespace(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNamespaceResponse {
         let input = GetNamespaceRequest(
             id: id
@@ -661,7 +661,7 @@ public struct ServiceDiscovery: AWSService {
     /// Gets information about any operation that returns an operation ID in the response, such as a CreateHttpNamespace request.  To get a list of operations that match specified criteria, see ListOperations.
     @Sendable
     @inlinable
-    public func getOperation(_ input: GetOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOperationResponse {
+    public func getOperation(_ input: GetOperationRequest, logger: Logger = .current) async throws -> GetOperationResponse {
         try await self.client.execute(
             operation: "GetOperation", 
             path: "/", 
@@ -681,7 +681,7 @@ public struct ServiceDiscovery: AWSService {
     public func getOperation(
         operationId: String,
         ownerAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOperationResponse {
         let input = GetOperationRequest(
             operationId: operationId, 
@@ -693,7 +693,7 @@ public struct ServiceDiscovery: AWSService {
     /// Gets the settings for a specified service.
     @Sendable
     @inlinable
-    public func getService(_ input: GetServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceResponse {
+    public func getService(_ input: GetServiceRequest, logger: Logger = .current) async throws -> GetServiceResponse {
         try await self.client.execute(
             operation: "GetService", 
             path: "/", 
@@ -711,7 +711,7 @@ public struct ServiceDiscovery: AWSService {
     @inlinable
     public func getService(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceResponse {
         let input = GetServiceRequest(
             id: id
@@ -722,7 +722,7 @@ public struct ServiceDiscovery: AWSService {
     /// Returns the attributes associated with a specified service.
     @Sendable
     @inlinable
-    public func getServiceAttributes(_ input: GetServiceAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceAttributesResponse {
+    public func getServiceAttributes(_ input: GetServiceAttributesRequest, logger: Logger = .current) async throws -> GetServiceAttributesResponse {
         try await self.client.execute(
             operation: "GetServiceAttributes", 
             path: "/", 
@@ -740,7 +740,7 @@ public struct ServiceDiscovery: AWSService {
     @inlinable
     public func getServiceAttributes(
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceAttributesResponse {
         let input = GetServiceAttributesRequest(
             serviceId: serviceId
@@ -751,7 +751,7 @@ public struct ServiceDiscovery: AWSService {
     /// Lists summary information about the instances that you registered by using a specified service.
     @Sendable
     @inlinable
-    public func listInstances(_ input: ListInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstancesResponse {
+    public func listInstances(_ input: ListInstancesRequest, logger: Logger = .current) async throws -> ListInstancesResponse {
         try await self.client.execute(
             operation: "ListInstances", 
             path: "/", 
@@ -773,7 +773,7 @@ public struct ServiceDiscovery: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstancesResponse {
         let input = ListInstancesRequest(
             maxResults: maxResults, 
@@ -786,7 +786,7 @@ public struct ServiceDiscovery: AWSService {
     /// Lists summary information about the namespaces that were created by the current Amazon Web Services account and shared with the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listNamespaces(_ input: ListNamespacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNamespacesResponse {
+    public func listNamespaces(_ input: ListNamespacesRequest, logger: Logger = .current) async throws -> ListNamespacesResponse {
         try await self.client.execute(
             operation: "ListNamespaces", 
             path: "/", 
@@ -808,7 +808,7 @@ public struct ServiceDiscovery: AWSService {
         filters: [NamespaceFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNamespacesResponse {
         let input = ListNamespacesRequest(
             filters: filters, 
@@ -821,7 +821,7 @@ public struct ServiceDiscovery: AWSService {
     /// Lists operations that match the criteria that you specify.
     @Sendable
     @inlinable
-    public func listOperations(_ input: ListOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOperationsResponse {
+    public func listOperations(_ input: ListOperationsRequest, logger: Logger = .current) async throws -> ListOperationsResponse {
         try await self.client.execute(
             operation: "ListOperations", 
             path: "/", 
@@ -843,7 +843,7 @@ public struct ServiceDiscovery: AWSService {
         filters: [OperationFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOperationsResponse {
         let input = ListOperationsRequest(
             filters: filters, 
@@ -856,7 +856,7 @@ public struct ServiceDiscovery: AWSService {
     /// Lists summary information for all the services that are associated with one or more namespaces.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesResponse {
+    public func listServices(_ input: ListServicesRequest, logger: Logger = .current) async throws -> ListServicesResponse {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/", 
@@ -878,7 +878,7 @@ public struct ServiceDiscovery: AWSService {
         filters: [ServiceFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesResponse {
         let input = ListServicesRequest(
             filters: filters, 
@@ -891,7 +891,7 @@ public struct ServiceDiscovery: AWSService {
     /// Lists tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -909,7 +909,7 @@ public struct ServiceDiscovery: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -920,7 +920,7 @@ public struct ServiceDiscovery: AWSService {
     /// Creates or updates one or more records and, optionally, creates a health check based on the settings in a specified service. When you submit a RegisterInstance request, the following occurs:   For each DNS record that you define in the service that's specified by ServiceId, a record is created or updated in the hosted zone that's associated with the corresponding namespace.   If the service includes HealthCheckConfig, a health check is created based on the settings in the health check configuration.   The health check, if any, is associated with each of the new or updated records.    One RegisterInstance request must complete before you can submit another request and specify the same service ID and instance ID.  For more information, see CreateService. When Cloud Map receives a DNS query for the specified DNS name, it returns the applicable value:    If the health check is healthy: returns all the records    If the health check is unhealthy: returns the applicable value for the last healthy instance    If you didn't specify a health check configuration: returns all the records   For the current quota on the number of instances that you can register using the same namespace and using the same service, see Cloud Map quotas in the Cloud Map Developer Guide.
     @Sendable
     @inlinable
-    public func registerInstance(_ input: RegisterInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterInstanceResponse {
+    public func registerInstance(_ input: RegisterInstanceRequest, logger: Logger = .current) async throws -> RegisterInstanceResponse {
         try await self.client.execute(
             operation: "RegisterInstance", 
             path: "/", 
@@ -944,7 +944,7 @@ public struct ServiceDiscovery: AWSService {
         creatorRequestId: String? = RegisterInstanceRequest.idempotencyToken(),
         instanceId: String,
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterInstanceResponse {
         let input = RegisterInstanceRequest(
             attributes: attributes, 
@@ -958,7 +958,7 @@ public struct ServiceDiscovery: AWSService {
     /// Adds one or more tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -978,7 +978,7 @@ public struct ServiceDiscovery: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -990,7 +990,7 @@ public struct ServiceDiscovery: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1010,7 +1010,7 @@ public struct ServiceDiscovery: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1022,7 +1022,7 @@ public struct ServiceDiscovery: AWSService {
     /// Updates an HTTP namespace.
     @Sendable
     @inlinable
-    public func updateHttpNamespace(_ input: UpdateHttpNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHttpNamespaceResponse {
+    public func updateHttpNamespace(_ input: UpdateHttpNamespaceRequest, logger: Logger = .current) async throws -> UpdateHttpNamespaceResponse {
         try await self.client.execute(
             operation: "UpdateHttpNamespace", 
             path: "/", 
@@ -1044,7 +1044,7 @@ public struct ServiceDiscovery: AWSService {
         id: String,
         namespace: HttpNamespaceChange,
         updaterRequestId: String? = UpdateHttpNamespaceRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHttpNamespaceResponse {
         let input = UpdateHttpNamespaceRequest(
             id: id, 
@@ -1057,7 +1057,7 @@ public struct ServiceDiscovery: AWSService {
     /// Submits a request to change the health status of a custom health check to healthy or unhealthy. You can use UpdateInstanceCustomHealthStatus to change the status only for custom health checks, which you define using HealthCheckCustomConfig when you create a service. You can't use it to change the status for Route 53 health checks, which you define using HealthCheckConfig. For more information, see HealthCheckCustomConfig.
     @Sendable
     @inlinable
-    public func updateInstanceCustomHealthStatus(_ input: UpdateInstanceCustomHealthStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateInstanceCustomHealthStatus(_ input: UpdateInstanceCustomHealthStatusRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateInstanceCustomHealthStatus", 
             path: "/", 
@@ -1079,7 +1079,7 @@ public struct ServiceDiscovery: AWSService {
         instanceId: String,
         serviceId: String,
         status: CustomHealthStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateInstanceCustomHealthStatusRequest(
             instanceId: instanceId, 
@@ -1092,7 +1092,7 @@ public struct ServiceDiscovery: AWSService {
     /// Updates a private DNS namespace.
     @Sendable
     @inlinable
-    public func updatePrivateDnsNamespace(_ input: UpdatePrivateDnsNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePrivateDnsNamespaceResponse {
+    public func updatePrivateDnsNamespace(_ input: UpdatePrivateDnsNamespaceRequest, logger: Logger = .current) async throws -> UpdatePrivateDnsNamespaceResponse {
         try await self.client.execute(
             operation: "UpdatePrivateDnsNamespace", 
             path: "/", 
@@ -1114,7 +1114,7 @@ public struct ServiceDiscovery: AWSService {
         id: String,
         namespace: PrivateDnsNamespaceChange,
         updaterRequestId: String? = UpdatePrivateDnsNamespaceRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePrivateDnsNamespaceResponse {
         let input = UpdatePrivateDnsNamespaceRequest(
             id: id, 
@@ -1127,7 +1127,7 @@ public struct ServiceDiscovery: AWSService {
     /// Updates a public DNS namespace.
     @Sendable
     @inlinable
-    public func updatePublicDnsNamespace(_ input: UpdatePublicDnsNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePublicDnsNamespaceResponse {
+    public func updatePublicDnsNamespace(_ input: UpdatePublicDnsNamespaceRequest, logger: Logger = .current) async throws -> UpdatePublicDnsNamespaceResponse {
         try await self.client.execute(
             operation: "UpdatePublicDnsNamespace", 
             path: "/", 
@@ -1149,7 +1149,7 @@ public struct ServiceDiscovery: AWSService {
         id: String,
         namespace: PublicDnsNamespaceChange,
         updaterRequestId: String? = UpdatePublicDnsNamespaceRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePublicDnsNamespaceResponse {
         let input = UpdatePublicDnsNamespaceRequest(
             id: id, 
@@ -1162,7 +1162,7 @@ public struct ServiceDiscovery: AWSService {
     /// Submits a request to perform the following operations:   Update the TTL setting for existing DnsRecords configurations   Add, update, or delete HealthCheckConfig for a specified service  You can't add, update, or delete a HealthCheckCustomConfig configuration.    For public and private DNS namespaces, note the following:   If you omit any existing DnsRecords or HealthCheckConfig configurations from an UpdateService request, the configurations are deleted from the service.   If you omit an existing HealthCheckCustomConfig configuration from an UpdateService request, the configuration isn't deleted from the service.    You can't call UpdateService and update settings in the following scenarios:   When the service is associated with an HTTP namespace   When the service is associated with a shared namespace and contains instances that were registered by Amazon Web Services accounts other than the account making the UpdateService call    When you update settings for a service, Cloud Map also updates the corresponding settings in all the records and health checks that were created by using the specified service.
     @Sendable
     @inlinable
-    public func updateService(_ input: UpdateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceResponse {
+    public func updateService(_ input: UpdateServiceRequest, logger: Logger = .current) async throws -> UpdateServiceResponse {
         try await self.client.execute(
             operation: "UpdateService", 
             path: "/", 
@@ -1182,7 +1182,7 @@ public struct ServiceDiscovery: AWSService {
     public func updateService(
         id: String,
         service: ServiceChange,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceResponse {
         let input = UpdateServiceRequest(
             id: id, 
@@ -1194,7 +1194,7 @@ public struct ServiceDiscovery: AWSService {
     /// Submits a request to update a specified service to add service-level attributes.
     @Sendable
     @inlinable
-    public func updateServiceAttributes(_ input: UpdateServiceAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceAttributesResponse {
+    public func updateServiceAttributes(_ input: UpdateServiceAttributesRequest, logger: Logger = .current) async throws -> UpdateServiceAttributesResponse {
         try await self.client.execute(
             operation: "UpdateServiceAttributes", 
             path: "/", 
@@ -1214,7 +1214,7 @@ public struct ServiceDiscovery: AWSService {
     public func updateServiceAttributes(
         attributes: [String: String],
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceAttributesResponse {
         let input = UpdateServiceAttributesRequest(
             attributes: attributes, 
@@ -1245,7 +1245,7 @@ extension ServiceDiscovery {
     @inlinable
     public func getInstancesHealthStatusPaginator(
         _ input: GetInstancesHealthStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetInstancesHealthStatusRequest, GetInstancesHealthStatusResponse> {
         return .init(
             input: input,
@@ -1267,7 +1267,7 @@ extension ServiceDiscovery {
         instances: [String]? = nil,
         maxResults: Int? = nil,
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetInstancesHealthStatusRequest, GetInstancesHealthStatusResponse> {
         let input = GetInstancesHealthStatusRequest(
             instances: instances, 
@@ -1285,7 +1285,7 @@ extension ServiceDiscovery {
     @inlinable
     public func listInstancesPaginator(
         _ input: ListInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         return .init(
             input: input,
@@ -1305,7 +1305,7 @@ extension ServiceDiscovery {
     public func listInstancesPaginator(
         maxResults: Int? = nil,
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         let input = ListInstancesRequest(
             maxResults: maxResults, 
@@ -1322,7 +1322,7 @@ extension ServiceDiscovery {
     @inlinable
     public func listNamespacesPaginator(
         _ input: ListNamespacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNamespacesRequest, ListNamespacesResponse> {
         return .init(
             input: input,
@@ -1342,7 +1342,7 @@ extension ServiceDiscovery {
     public func listNamespacesPaginator(
         filters: [NamespaceFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNamespacesRequest, ListNamespacesResponse> {
         let input = ListNamespacesRequest(
             filters: filters, 
@@ -1359,7 +1359,7 @@ extension ServiceDiscovery {
     @inlinable
     public func listOperationsPaginator(
         _ input: ListOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOperationsRequest, ListOperationsResponse> {
         return .init(
             input: input,
@@ -1379,7 +1379,7 @@ extension ServiceDiscovery {
     public func listOperationsPaginator(
         filters: [OperationFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOperationsRequest, ListOperationsResponse> {
         let input = ListOperationsRequest(
             filters: filters, 
@@ -1396,7 +1396,7 @@ extension ServiceDiscovery {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         return .init(
             input: input,
@@ -1416,7 +1416,7 @@ extension ServiceDiscovery {
     public func listServicesPaginator(
         filters: [ServiceFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         let input = ListServicesRequest(
             filters: filters, 

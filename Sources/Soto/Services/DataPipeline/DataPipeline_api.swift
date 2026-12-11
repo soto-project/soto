@@ -136,7 +136,7 @@ public struct DataPipeline: AWSService {
     /// {}
     @Sendable
     @inlinable
-    public func activatePipeline(_ input: ActivatePipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivatePipelineOutput {
+    public func activatePipeline(_ input: ActivatePipelineInput, logger: Logger = .current) async throws -> ActivatePipelineOutput {
         try await self.client.execute(
             operation: "ActivatePipeline", 
             path: "/", 
@@ -173,7 +173,7 @@ public struct DataPipeline: AWSService {
         parameterValues: [ParameterValue]? = nil,
         pipelineId: String,
         startTimestamp: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivatePipelineOutput {
         let input = ActivatePipelineInput(
             parameterValues: parameterValues, 
@@ -186,7 +186,7 @@ public struct DataPipeline: AWSService {
     /// Adds or modifies tags for the specified pipeline.
     @Sendable
     @inlinable
-    public func addTags(_ input: AddTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsOutput {
+    public func addTags(_ input: AddTagsInput, logger: Logger = .current) async throws -> AddTagsOutput {
         try await self.client.execute(
             operation: "AddTags", 
             path: "/", 
@@ -206,7 +206,7 @@ public struct DataPipeline: AWSService {
     public func addTags(
         pipelineId: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsOutput {
         let input = AddTagsInput(
             pipelineId: pipelineId, 
@@ -232,7 +232,7 @@ public struct DataPipeline: AWSService {
     /// {"pipelineId": "df-06372391ZG65EXAMPLE"}
     @Sendable
     @inlinable
-    public func createPipeline(_ input: CreatePipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePipelineOutput {
+    public func createPipeline(_ input: CreatePipelineInput, logger: Logger = .current) async throws -> CreatePipelineOutput {
         try await self.client.execute(
             operation: "CreatePipeline", 
             path: "/", 
@@ -270,7 +270,7 @@ public struct DataPipeline: AWSService {
         name: String,
         tags: [Tag]? = nil,
         uniqueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePipelineOutput {
         let input = CreatePipelineInput(
             description: description, 
@@ -284,7 +284,7 @@ public struct DataPipeline: AWSService {
     /// Deactivates the specified running pipeline. The pipeline is set to the DEACTIVATING state until the deactivation process completes. To resume a deactivated pipeline, use ActivatePipeline. By default, the pipeline resumes from the last completed execution. Optionally, you can specify the date and time to resume the pipeline.
     @Sendable
     @inlinable
-    public func deactivatePipeline(_ input: DeactivatePipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeactivatePipelineOutput {
+    public func deactivatePipeline(_ input: DeactivatePipelineInput, logger: Logger = .current) async throws -> DeactivatePipelineOutput {
         try await self.client.execute(
             operation: "DeactivatePipeline", 
             path: "/", 
@@ -304,7 +304,7 @@ public struct DataPipeline: AWSService {
     public func deactivatePipeline(
         cancelActive: Bool? = nil,
         pipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeactivatePipelineOutput {
         let input = DeactivatePipelineInput(
             cancelActive: cancelActive, 
@@ -331,7 +331,7 @@ public struct DataPipeline: AWSService {
     /// Unexpected response: 200, OK, undefined
     @Sendable
     @inlinable
-    public func deletePipeline(_ input: DeletePipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePipeline(_ input: DeletePipelineInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePipeline", 
             path: "/", 
@@ -364,7 +364,7 @@ public struct DataPipeline: AWSService {
     @inlinable
     public func deletePipeline(
         pipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePipelineInput(
             pipelineId: pipelineId
@@ -390,7 +390,7 @@ public struct DataPipeline: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func describeObjects(_ input: DescribeObjectsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeObjectsOutput {
+    public func describeObjects(_ input: DescribeObjectsInput, logger: Logger = .current) async throws -> DescribeObjectsOutput {
         try await self.client.execute(
             operation: "DescribeObjects", 
             path: "/", 
@@ -429,7 +429,7 @@ public struct DataPipeline: AWSService {
         marker: String? = nil,
         objectIds: [String],
         pipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeObjectsOutput {
         let input = DescribeObjectsInput(
             evaluateExpressions: evaluateExpressions, 
@@ -462,7 +462,7 @@ public struct DataPipeline: AWSService {
     ///
     @Sendable
     @inlinable
-    public func describePipelines(_ input: DescribePipelinesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePipelinesOutput {
+    public func describePipelines(_ input: DescribePipelinesInput, logger: Logger = .current) async throws -> DescribePipelinesOutput {
         try await self.client.execute(
             operation: "DescribePipelines", 
             path: "/", 
@@ -499,7 +499,7 @@ public struct DataPipeline: AWSService {
     @inlinable
     public func describePipelines(
         pipelineIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePipelinesOutput {
         let input = DescribePipelinesInput(
             pipelineIds: pipelineIds
@@ -525,7 +525,7 @@ public struct DataPipeline: AWSService {
     ///
     @Sendable
     @inlinable
-    public func evaluateExpression(_ input: EvaluateExpressionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EvaluateExpressionOutput {
+    public func evaluateExpression(_ input: EvaluateExpressionInput, logger: Logger = .current) async throws -> EvaluateExpressionOutput {
         try await self.client.execute(
             operation: "EvaluateExpression", 
             path: "/", 
@@ -562,7 +562,7 @@ public struct DataPipeline: AWSService {
         expression: String,
         objectId: String,
         pipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EvaluateExpressionOutput {
         let input = EvaluateExpressionInput(
             expression: expression, 
@@ -592,7 +592,7 @@ public struct DataPipeline: AWSService {
     ///
     @Sendable
     @inlinable
-    public func getPipelineDefinition(_ input: GetPipelineDefinitionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPipelineDefinitionOutput {
+    public func getPipelineDefinition(_ input: GetPipelineDefinitionInput, logger: Logger = .current) async throws -> GetPipelineDefinitionOutput {
         try await self.client.execute(
             operation: "GetPipelineDefinition", 
             path: "/", 
@@ -629,7 +629,7 @@ public struct DataPipeline: AWSService {
     public func getPipelineDefinition(
         pipelineId: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPipelineDefinitionOutput {
         let input = GetPipelineDefinitionInput(
             pipelineId: pipelineId, 
@@ -656,7 +656,7 @@ public struct DataPipeline: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func listPipelines(_ input: ListPipelinesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelinesOutput {
+    public func listPipelines(_ input: ListPipelinesInput, logger: Logger = .current) async throws -> ListPipelinesOutput {
         try await self.client.execute(
             operation: "ListPipelines", 
             path: "/", 
@@ -689,7 +689,7 @@ public struct DataPipeline: AWSService {
     @inlinable
     public func listPipelines(
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelinesOutput {
         let input = ListPipelinesInput(
             marker: marker
@@ -716,7 +716,7 @@ public struct DataPipeline: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func pollForTask(_ input: PollForTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PollForTaskOutput {
+    public func pollForTask(_ input: PollForTaskInput, logger: Logger = .current) async throws -> PollForTaskOutput {
         try await self.client.execute(
             operation: "PollForTask", 
             path: "/", 
@@ -754,7 +754,7 @@ public struct DataPipeline: AWSService {
         hostname: String? = nil,
         instanceIdentity: InstanceIdentity? = nil,
         workerGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PollForTaskOutput {
         let input = PollForTaskInput(
             hostname: hostname, 
@@ -799,7 +799,7 @@ public struct DataPipeline: AWSService {
     ///
     @Sendable
     @inlinable
-    public func putPipelineDefinition(_ input: PutPipelineDefinitionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPipelineDefinitionOutput {
+    public func putPipelineDefinition(_ input: PutPipelineDefinitionInput, logger: Logger = .current) async throws -> PutPipelineDefinitionOutput {
         try await self.client.execute(
             operation: "PutPipelineDefinition", 
             path: "/", 
@@ -855,7 +855,7 @@ public struct DataPipeline: AWSService {
         parameterValues: [ParameterValue]? = nil,
         pipelineId: String,
         pipelineObjects: [PipelineObject],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPipelineDefinitionOutput {
         let input = PutPipelineDefinitionInput(
             parameterObjects: parameterObjects, 
@@ -884,7 +884,7 @@ public struct DataPipeline: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func queryObjects(_ input: QueryObjectsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryObjectsOutput {
+    public func queryObjects(_ input: QueryObjectsInput, logger: Logger = .current) async throws -> QueryObjectsOutput {
         try await self.client.execute(
             operation: "QueryObjects", 
             path: "/", 
@@ -925,7 +925,7 @@ public struct DataPipeline: AWSService {
         pipelineId: String,
         query: Query? = nil,
         sphere: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QueryObjectsOutput {
         let input = QueryObjectsInput(
             limit: limit, 
@@ -940,7 +940,7 @@ public struct DataPipeline: AWSService {
     /// Removes existing tags from the specified pipeline.
     @Sendable
     @inlinable
-    public func removeTags(_ input: RemoveTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsOutput {
+    public func removeTags(_ input: RemoveTagsInput, logger: Logger = .current) async throws -> RemoveTagsOutput {
         try await self.client.execute(
             operation: "RemoveTags", 
             path: "/", 
@@ -960,7 +960,7 @@ public struct DataPipeline: AWSService {
     public func removeTags(
         pipelineId: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsOutput {
         let input = RemoveTagsInput(
             pipelineId: pipelineId, 
@@ -988,7 +988,7 @@ public struct DataPipeline: AWSService {
     ///
     @Sendable
     @inlinable
-    public func reportTaskProgress(_ input: ReportTaskProgressInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ReportTaskProgressOutput {
+    public func reportTaskProgress(_ input: ReportTaskProgressInput, logger: Logger = .current) async throws -> ReportTaskProgressOutput {
         try await self.client.execute(
             operation: "ReportTaskProgress", 
             path: "/", 
@@ -1024,7 +1024,7 @@ public struct DataPipeline: AWSService {
     public func reportTaskProgress(
         fields: [Field]? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReportTaskProgressOutput {
         let input = ReportTaskProgressInput(
             fields: fields, 
@@ -1051,7 +1051,7 @@ public struct DataPipeline: AWSService {
     /// {"terminate": false}
     @Sendable
     @inlinable
-    public func reportTaskRunnerHeartbeat(_ input: ReportTaskRunnerHeartbeatInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ReportTaskRunnerHeartbeatOutput {
+    public func reportTaskRunnerHeartbeat(_ input: ReportTaskRunnerHeartbeatInput, logger: Logger = .current) async throws -> ReportTaskRunnerHeartbeatOutput {
         try await self.client.execute(
             operation: "ReportTaskRunnerHeartbeat", 
             path: "/", 
@@ -1088,7 +1088,7 @@ public struct DataPipeline: AWSService {
         hostname: String? = nil,
         taskrunnerId: String,
         workerGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReportTaskRunnerHeartbeatOutput {
         let input = ReportTaskRunnerHeartbeatInput(
             hostname: hostname, 
@@ -1115,7 +1115,7 @@ public struct DataPipeline: AWSService {
     /// Unexpected response: 200, OK, undefined
     @Sendable
     @inlinable
-    public func setStatus(_ input: SetStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setStatus(_ input: SetStatusInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetStatus", 
             path: "/", 
@@ -1151,7 +1151,7 @@ public struct DataPipeline: AWSService {
         objectIds: [String],
         pipelineId: String,
         status: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetStatusInput(
             objectIds: objectIds, 
@@ -1177,7 +1177,7 @@ public struct DataPipeline: AWSService {
     /// {}
     @Sendable
     @inlinable
-    public func setTaskStatus(_ input: SetTaskStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetTaskStatusOutput {
+    public func setTaskStatus(_ input: SetTaskStatusInput, logger: Logger = .current) async throws -> SetTaskStatusOutput {
         try await self.client.execute(
             operation: "SetTaskStatus", 
             path: "/", 
@@ -1216,7 +1216,7 @@ public struct DataPipeline: AWSService {
         errorStackTrace: String? = nil,
         taskId: String,
         taskStatus: TaskStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetTaskStatusOutput {
         let input = SetTaskStatusInput(
             errorId: errorId, 
@@ -1261,7 +1261,7 @@ public struct DataPipeline: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func validatePipelineDefinition(_ input: ValidatePipelineDefinitionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidatePipelineDefinitionOutput {
+    public func validatePipelineDefinition(_ input: ValidatePipelineDefinitionInput, logger: Logger = .current) async throws -> ValidatePipelineDefinitionOutput {
         try await self.client.execute(
             operation: "ValidatePipelineDefinition", 
             path: "/", 
@@ -1315,7 +1315,7 @@ public struct DataPipeline: AWSService {
         parameterValues: [ParameterValue]? = nil,
         pipelineId: String,
         pipelineObjects: [PipelineObject],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidatePipelineDefinitionOutput {
         let input = ValidatePipelineDefinitionInput(
             parameterObjects: parameterObjects, 
@@ -1348,7 +1348,7 @@ extension DataPipeline {
     @inlinable
     public func describeObjectsPaginator(
         _ input: DescribeObjectsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeObjectsInput, DescribeObjectsOutput> {
         return .init(
             input: input,
@@ -1370,7 +1370,7 @@ extension DataPipeline {
         evaluateExpressions: Bool? = nil,
         objectIds: [String],
         pipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeObjectsInput, DescribeObjectsOutput> {
         let input = DescribeObjectsInput(
             evaluateExpressions: evaluateExpressions, 
@@ -1388,7 +1388,7 @@ extension DataPipeline {
     @inlinable
     public func listPipelinesPaginator(
         _ input: ListPipelinesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelinesInput, ListPipelinesOutput> {
         return .init(
             input: input,
@@ -1404,7 +1404,7 @@ extension DataPipeline {
     ///   - logger: Logger used for logging
     @inlinable
     public func listPipelinesPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelinesInput, ListPipelinesOutput> {
         let input = ListPipelinesInput(
         )
@@ -1419,7 +1419,7 @@ extension DataPipeline {
     @inlinable
     public func queryObjectsPaginator(
         _ input: QueryObjectsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<QueryObjectsInput, QueryObjectsOutput> {
         return .init(
             input: input,
@@ -1443,7 +1443,7 @@ extension DataPipeline {
         pipelineId: String,
         query: Query? = nil,
         sphere: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<QueryObjectsInput, QueryObjectsOutput> {
         let input = QueryObjectsInput(
             limit: limit, 

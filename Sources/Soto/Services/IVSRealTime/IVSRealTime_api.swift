@@ -119,7 +119,7 @@ public struct IVSRealTime: AWSService {
     /// Creates an EncoderConfiguration object.
     @Sendable
     @inlinable
-    public func createEncoderConfiguration(_ input: CreateEncoderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEncoderConfigurationResponse {
+    public func createEncoderConfiguration(_ input: CreateEncoderConfigurationRequest, logger: Logger = .current) async throws -> CreateEncoderConfigurationResponse {
         try await self.client.execute(
             operation: "CreateEncoderConfiguration", 
             path: "/CreateEncoderConfiguration", 
@@ -141,7 +141,7 @@ public struct IVSRealTime: AWSService {
         name: String? = nil,
         tags: [String: String]? = nil,
         video: Video? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEncoderConfigurationResponse {
         let input = CreateEncoderConfigurationRequest(
             name: name, 
@@ -154,7 +154,7 @@ public struct IVSRealTime: AWSService {
     /// Creates a new IngestConfiguration resource, used to specify the ingest protocol for a stage.
     @Sendable
     @inlinable
-    public func createIngestConfiguration(_ input: CreateIngestConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIngestConfigurationResponse {
+    public func createIngestConfiguration(_ input: CreateIngestConfigurationRequest, logger: Logger = .current) async throws -> CreateIngestConfigurationResponse {
         try await self.client.execute(
             operation: "CreateIngestConfiguration", 
             path: "/CreateIngestConfiguration", 
@@ -186,7 +186,7 @@ public struct IVSRealTime: AWSService {
         stageArn: String? = nil,
         tags: [String: String]? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIngestConfigurationResponse {
         let input = CreateIngestConfigurationRequest(
             attributes: attributes, 
@@ -204,7 +204,7 @@ public struct IVSRealTime: AWSService {
     /// Creates an additional token for a specified stage. This can be done after stage creation or when tokens expire. Tokens always are scoped to the stage for which they are created. Encryption keys are owned by Amazon IVS and never used directly by your application.
     @Sendable
     @inlinable
-    public func createParticipantToken(_ input: CreateParticipantTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateParticipantTokenResponse {
+    public func createParticipantToken(_ input: CreateParticipantTokenRequest, logger: Logger = .current) async throws -> CreateParticipantTokenResponse {
         try await self.client.execute(
             operation: "CreateParticipantToken", 
             path: "/CreateParticipantToken", 
@@ -230,7 +230,7 @@ public struct IVSRealTime: AWSService {
         duration: Int? = nil,
         stageArn: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateParticipantTokenResponse {
         let input = CreateParticipantTokenRequest(
             attributes: attributes, 
@@ -245,7 +245,7 @@ public struct IVSRealTime: AWSService {
     /// Creates a new stage (and optionally participant tokens).
     @Sendable
     @inlinable
-    public func createStage(_ input: CreateStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStageResponse {
+    public func createStage(_ input: CreateStageRequest, logger: Logger = .current) async throws -> CreateStageResponse {
         try await self.client.execute(
             operation: "CreateStage", 
             path: "/CreateStage", 
@@ -269,7 +269,7 @@ public struct IVSRealTime: AWSService {
         name: String? = nil,
         participantTokenConfigurations: [ParticipantTokenConfiguration]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStageResponse {
         let input = CreateStageRequest(
             autoParticipantRecordingConfiguration: autoParticipantRecordingConfiguration, 
@@ -283,7 +283,7 @@ public struct IVSRealTime: AWSService {
     /// Creates a new storage configuration, used to enable recording to Amazon S3. When a StorageConfiguration is created, IVS will modify the S3 bucketPolicy of the provided bucket. This will ensure that IVS has sufficient permissions to write content to the provided bucket.
     @Sendable
     @inlinable
-    public func createStorageConfiguration(_ input: CreateStorageConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStorageConfigurationResponse {
+    public func createStorageConfiguration(_ input: CreateStorageConfigurationRequest, logger: Logger = .current) async throws -> CreateStorageConfigurationResponse {
         try await self.client.execute(
             operation: "CreateStorageConfiguration", 
             path: "/CreateStorageConfiguration", 
@@ -305,7 +305,7 @@ public struct IVSRealTime: AWSService {
         name: String? = nil,
         s3: S3StorageConfiguration,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStorageConfigurationResponse {
         let input = CreateStorageConfigurationRequest(
             name: name, 
@@ -318,7 +318,7 @@ public struct IVSRealTime: AWSService {
     /// Deletes an EncoderConfiguration resource. Ensures that no Compositions are using this template; otherwise, returns an error.
     @Sendable
     @inlinable
-    public func deleteEncoderConfiguration(_ input: DeleteEncoderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEncoderConfigurationResponse {
+    public func deleteEncoderConfiguration(_ input: DeleteEncoderConfigurationRequest, logger: Logger = .current) async throws -> DeleteEncoderConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteEncoderConfiguration", 
             path: "/DeleteEncoderConfiguration", 
@@ -336,7 +336,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func deleteEncoderConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEncoderConfigurationResponse {
         let input = DeleteEncoderConfigurationRequest(
             arn: arn
@@ -347,7 +347,7 @@ public struct IVSRealTime: AWSService {
     /// Deletes a specified IngestConfiguration, so it can no longer be used to broadcast. An IngestConfiguration cannot be deleted if the publisher is actively streaming to a stage, unless force is set to true.
     @Sendable
     @inlinable
-    public func deleteIngestConfiguration(_ input: DeleteIngestConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIngestConfigurationResponse {
+    public func deleteIngestConfiguration(_ input: DeleteIngestConfigurationRequest, logger: Logger = .current) async throws -> DeleteIngestConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteIngestConfiguration", 
             path: "/DeleteIngestConfiguration", 
@@ -367,7 +367,7 @@ public struct IVSRealTime: AWSService {
     public func deleteIngestConfiguration(
         arn: String,
         force: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIngestConfigurationResponse {
         let input = DeleteIngestConfigurationRequest(
             arn: arn, 
@@ -379,7 +379,7 @@ public struct IVSRealTime: AWSService {
     /// Deletes the specified public key used to sign stage participant tokens. This invalidates future participant tokens generated using the key pair’s private key.
     @Sendable
     @inlinable
-    public func deletePublicKey(_ input: DeletePublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePublicKeyResponse {
+    public func deletePublicKey(_ input: DeletePublicKeyRequest, logger: Logger = .current) async throws -> DeletePublicKeyResponse {
         try await self.client.execute(
             operation: "DeletePublicKey", 
             path: "/DeletePublicKey", 
@@ -397,7 +397,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func deletePublicKey(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePublicKeyResponse {
         let input = DeletePublicKeyRequest(
             arn: arn
@@ -408,7 +408,7 @@ public struct IVSRealTime: AWSService {
     /// Shuts down and deletes the specified stage (disconnecting all participants). This operation also removes the stageArn from the associated IngestConfiguration, if there are participants using the IngestConfiguration to publish to the stage.
     @Sendable
     @inlinable
-    public func deleteStage(_ input: DeleteStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStageResponse {
+    public func deleteStage(_ input: DeleteStageRequest, logger: Logger = .current) async throws -> DeleteStageResponse {
         try await self.client.execute(
             operation: "DeleteStage", 
             path: "/DeleteStage", 
@@ -426,7 +426,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func deleteStage(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStageResponse {
         let input = DeleteStageRequest(
             arn: arn
@@ -437,7 +437,7 @@ public struct IVSRealTime: AWSService {
     /// Deletes the storage configuration for the specified ARN. If you try to delete a storage configuration that is used by a Composition, you will get an error (409 ConflictException). To avoid this, for all Compositions that reference the storage configuration, first use StopComposition and wait for it to complete, then use DeleteStorageConfiguration.
     @Sendable
     @inlinable
-    public func deleteStorageConfiguration(_ input: DeleteStorageConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStorageConfigurationResponse {
+    public func deleteStorageConfiguration(_ input: DeleteStorageConfigurationRequest, logger: Logger = .current) async throws -> DeleteStorageConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteStorageConfiguration", 
             path: "/DeleteStorageConfiguration", 
@@ -455,7 +455,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func deleteStorageConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStorageConfigurationResponse {
         let input = DeleteStorageConfigurationRequest(
             arn: arn
@@ -466,7 +466,7 @@ public struct IVSRealTime: AWSService {
     /// Disconnects a specified participant from a specified stage. If the participant is publishing using an IngestConfiguration, DisconnectParticipant also updates the stageArn in the IngestConfiguration to be an empty string.
     @Sendable
     @inlinable
-    public func disconnectParticipant(_ input: DisconnectParticipantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisconnectParticipantResponse {
+    public func disconnectParticipant(_ input: DisconnectParticipantRequest, logger: Logger = .current) async throws -> DisconnectParticipantResponse {
         try await self.client.execute(
             operation: "DisconnectParticipant", 
             path: "/DisconnectParticipant", 
@@ -488,7 +488,7 @@ public struct IVSRealTime: AWSService {
         participantId: String,
         reason: String? = nil,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisconnectParticipantResponse {
         let input = DisconnectParticipantRequest(
             participantId: participantId, 
@@ -501,7 +501,7 @@ public struct IVSRealTime: AWSService {
     /// Get information about the specified Composition resource.
     @Sendable
     @inlinable
-    public func getComposition(_ input: GetCompositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCompositionResponse {
+    public func getComposition(_ input: GetCompositionRequest, logger: Logger = .current) async throws -> GetCompositionResponse {
         try await self.client.execute(
             operation: "GetComposition", 
             path: "/GetComposition", 
@@ -519,7 +519,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func getComposition(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCompositionResponse {
         let input = GetCompositionRequest(
             arn: arn
@@ -530,7 +530,7 @@ public struct IVSRealTime: AWSService {
     /// Gets information about the specified EncoderConfiguration resource.
     @Sendable
     @inlinable
-    public func getEncoderConfiguration(_ input: GetEncoderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEncoderConfigurationResponse {
+    public func getEncoderConfiguration(_ input: GetEncoderConfigurationRequest, logger: Logger = .current) async throws -> GetEncoderConfigurationResponse {
         try await self.client.execute(
             operation: "GetEncoderConfiguration", 
             path: "/GetEncoderConfiguration", 
@@ -548,7 +548,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func getEncoderConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEncoderConfigurationResponse {
         let input = GetEncoderConfigurationRequest(
             arn: arn
@@ -559,7 +559,7 @@ public struct IVSRealTime: AWSService {
     /// Gets information about the specified IngestConfiguration.
     @Sendable
     @inlinable
-    public func getIngestConfiguration(_ input: GetIngestConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIngestConfigurationResponse {
+    public func getIngestConfiguration(_ input: GetIngestConfigurationRequest, logger: Logger = .current) async throws -> GetIngestConfigurationResponse {
         try await self.client.execute(
             operation: "GetIngestConfiguration", 
             path: "/GetIngestConfiguration", 
@@ -577,7 +577,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func getIngestConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIngestConfigurationResponse {
         let input = GetIngestConfigurationRequest(
             arn: arn
@@ -588,7 +588,7 @@ public struct IVSRealTime: AWSService {
     /// Gets information about the specified participant token.
     @Sendable
     @inlinable
-    public func getParticipant(_ input: GetParticipantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetParticipantResponse {
+    public func getParticipant(_ input: GetParticipantRequest, logger: Logger = .current) async throws -> GetParticipantResponse {
         try await self.client.execute(
             operation: "GetParticipant", 
             path: "/GetParticipant", 
@@ -610,7 +610,7 @@ public struct IVSRealTime: AWSService {
         participantId: String,
         sessionId: String,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetParticipantResponse {
         let input = GetParticipantRequest(
             participantId: participantId, 
@@ -623,7 +623,7 @@ public struct IVSRealTime: AWSService {
     /// Gets information for the specified public key.
     @Sendable
     @inlinable
-    public func getPublicKey(_ input: GetPublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPublicKeyResponse {
+    public func getPublicKey(_ input: GetPublicKeyRequest, logger: Logger = .current) async throws -> GetPublicKeyResponse {
         try await self.client.execute(
             operation: "GetPublicKey", 
             path: "/GetPublicKey", 
@@ -641,7 +641,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func getPublicKey(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPublicKeyResponse {
         let input = GetPublicKeyRequest(
             arn: arn
@@ -652,7 +652,7 @@ public struct IVSRealTime: AWSService {
     /// Gets information for the specified stage.
     @Sendable
     @inlinable
-    public func getStage(_ input: GetStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStageResponse {
+    public func getStage(_ input: GetStageRequest, logger: Logger = .current) async throws -> GetStageResponse {
         try await self.client.execute(
             operation: "GetStage", 
             path: "/GetStage", 
@@ -670,7 +670,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func getStage(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStageResponse {
         let input = GetStageRequest(
             arn: arn
@@ -681,7 +681,7 @@ public struct IVSRealTime: AWSService {
     /// Gets information for the specified stage session.
     @Sendable
     @inlinable
-    public func getStageSession(_ input: GetStageSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStageSessionResponse {
+    public func getStageSession(_ input: GetStageSessionRequest, logger: Logger = .current) async throws -> GetStageSessionResponse {
         try await self.client.execute(
             operation: "GetStageSession", 
             path: "/GetStageSession", 
@@ -701,7 +701,7 @@ public struct IVSRealTime: AWSService {
     public func getStageSession(
         sessionId: String,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStageSessionResponse {
         let input = GetStageSessionRequest(
             sessionId: sessionId, 
@@ -713,7 +713,7 @@ public struct IVSRealTime: AWSService {
     /// Gets the storage configuration for the specified ARN.
     @Sendable
     @inlinable
-    public func getStorageConfiguration(_ input: GetStorageConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStorageConfigurationResponse {
+    public func getStorageConfiguration(_ input: GetStorageConfigurationRequest, logger: Logger = .current) async throws -> GetStorageConfigurationResponse {
         try await self.client.execute(
             operation: "GetStorageConfiguration", 
             path: "/GetStorageConfiguration", 
@@ -731,7 +731,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func getStorageConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStorageConfigurationResponse {
         let input = GetStorageConfigurationRequest(
             arn: arn
@@ -742,7 +742,7 @@ public struct IVSRealTime: AWSService {
     /// Import a public key to be used for signing stage participant tokens.
     @Sendable
     @inlinable
-    public func importPublicKey(_ input: ImportPublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportPublicKeyResponse {
+    public func importPublicKey(_ input: ImportPublicKeyRequest, logger: Logger = .current) async throws -> ImportPublicKeyResponse {
         try await self.client.execute(
             operation: "ImportPublicKey", 
             path: "/ImportPublicKey", 
@@ -764,7 +764,7 @@ public struct IVSRealTime: AWSService {
         name: String? = nil,
         publicKeyMaterial: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportPublicKeyResponse {
         let input = ImportPublicKeyRequest(
             name: name, 
@@ -777,7 +777,7 @@ public struct IVSRealTime: AWSService {
     /// Gets summary information about all Compositions in your account, in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listCompositions(_ input: ListCompositionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCompositionsResponse {
+    public func listCompositions(_ input: ListCompositionsRequest, logger: Logger = .current) async throws -> ListCompositionsResponse {
         try await self.client.execute(
             operation: "ListCompositions", 
             path: "/ListCompositions", 
@@ -801,7 +801,7 @@ public struct IVSRealTime: AWSService {
         filterByStageArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCompositionsResponse {
         let input = ListCompositionsRequest(
             filterByEncoderConfigurationArn: filterByEncoderConfigurationArn, 
@@ -815,7 +815,7 @@ public struct IVSRealTime: AWSService {
     /// Gets summary information about all EncoderConfigurations in your account, in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listEncoderConfigurations(_ input: ListEncoderConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEncoderConfigurationsResponse {
+    public func listEncoderConfigurations(_ input: ListEncoderConfigurationsRequest, logger: Logger = .current) async throws -> ListEncoderConfigurationsResponse {
         try await self.client.execute(
             operation: "ListEncoderConfigurations", 
             path: "/ListEncoderConfigurations", 
@@ -835,7 +835,7 @@ public struct IVSRealTime: AWSService {
     public func listEncoderConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEncoderConfigurationsResponse {
         let input = ListEncoderConfigurationsRequest(
             maxResults: maxResults, 
@@ -847,7 +847,7 @@ public struct IVSRealTime: AWSService {
     /// Lists all IngestConfigurations in your account, in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listIngestConfigurations(_ input: ListIngestConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIngestConfigurationsResponse {
+    public func listIngestConfigurations(_ input: ListIngestConfigurationsRequest, logger: Logger = .current) async throws -> ListIngestConfigurationsResponse {
         try await self.client.execute(
             operation: "ListIngestConfigurations", 
             path: "/ListIngestConfigurations", 
@@ -871,7 +871,7 @@ public struct IVSRealTime: AWSService {
         filterByState: IngestConfigurationState? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIngestConfigurationsResponse {
         let input = ListIngestConfigurationsRequest(
             filterByStageArn: filterByStageArn, 
@@ -885,7 +885,7 @@ public struct IVSRealTime: AWSService {
     /// Lists events for a specified participant that occurred during a specified stage session.
     @Sendable
     @inlinable
-    public func listParticipantEvents(_ input: ListParticipantEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListParticipantEventsResponse {
+    public func listParticipantEvents(_ input: ListParticipantEventsRequest, logger: Logger = .current) async throws -> ListParticipantEventsResponse {
         try await self.client.execute(
             operation: "ListParticipantEvents", 
             path: "/ListParticipantEvents", 
@@ -911,7 +911,7 @@ public struct IVSRealTime: AWSService {
         participantId: String,
         sessionId: String,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListParticipantEventsResponse {
         let input = ListParticipantEventsRequest(
             maxResults: maxResults, 
@@ -926,7 +926,7 @@ public struct IVSRealTime: AWSService {
     /// Lists all the replicas for a participant from a source stage.
     @Sendable
     @inlinable
-    public func listParticipantReplicas(_ input: ListParticipantReplicasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListParticipantReplicasResponse {
+    public func listParticipantReplicas(_ input: ListParticipantReplicasRequest, logger: Logger = .current) async throws -> ListParticipantReplicasResponse {
         try await self.client.execute(
             operation: "ListParticipantReplicas", 
             path: "/ListParticipantReplicas", 
@@ -950,7 +950,7 @@ public struct IVSRealTime: AWSService {
         nextToken: String? = nil,
         participantId: String,
         sourceStageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListParticipantReplicasResponse {
         let input = ListParticipantReplicasRequest(
             maxResults: maxResults, 
@@ -964,7 +964,7 @@ public struct IVSRealTime: AWSService {
     /// Lists all participants in a specified stage session.
     @Sendable
     @inlinable
-    public func listParticipants(_ input: ListParticipantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListParticipantsResponse {
+    public func listParticipants(_ input: ListParticipantsRequest, logger: Logger = .current) async throws -> ListParticipantsResponse {
         try await self.client.execute(
             operation: "ListParticipants", 
             path: "/ListParticipants", 
@@ -996,7 +996,7 @@ public struct IVSRealTime: AWSService {
         nextToken: String? = nil,
         sessionId: String,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListParticipantsResponse {
         let input = ListParticipantsRequest(
             filterByPublished: filterByPublished, 
@@ -1014,7 +1014,7 @@ public struct IVSRealTime: AWSService {
     /// Gets summary information about all public keys in your account, in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listPublicKeys(_ input: ListPublicKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPublicKeysResponse {
+    public func listPublicKeys(_ input: ListPublicKeysRequest, logger: Logger = .current) async throws -> ListPublicKeysResponse {
         try await self.client.execute(
             operation: "ListPublicKeys", 
             path: "/ListPublicKeys", 
@@ -1034,7 +1034,7 @@ public struct IVSRealTime: AWSService {
     public func listPublicKeys(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPublicKeysResponse {
         let input = ListPublicKeysRequest(
             maxResults: maxResults, 
@@ -1046,7 +1046,7 @@ public struct IVSRealTime: AWSService {
     /// Gets all sessions for a specified stage.
     @Sendable
     @inlinable
-    public func listStageSessions(_ input: ListStageSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStageSessionsResponse {
+    public func listStageSessions(_ input: ListStageSessionsRequest, logger: Logger = .current) async throws -> ListStageSessionsResponse {
         try await self.client.execute(
             operation: "ListStageSessions", 
             path: "/ListStageSessions", 
@@ -1068,7 +1068,7 @@ public struct IVSRealTime: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStageSessionsResponse {
         let input = ListStageSessionsRequest(
             maxResults: maxResults, 
@@ -1081,7 +1081,7 @@ public struct IVSRealTime: AWSService {
     /// Gets summary information about all stages in your account, in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listStages(_ input: ListStagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStagesResponse {
+    public func listStages(_ input: ListStagesRequest, logger: Logger = .current) async throws -> ListStagesResponse {
         try await self.client.execute(
             operation: "ListStages", 
             path: "/ListStages", 
@@ -1101,7 +1101,7 @@ public struct IVSRealTime: AWSService {
     public func listStages(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStagesResponse {
         let input = ListStagesRequest(
             maxResults: maxResults, 
@@ -1113,7 +1113,7 @@ public struct IVSRealTime: AWSService {
     /// Gets summary information about all storage configurations in your account, in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listStorageConfigurations(_ input: ListStorageConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStorageConfigurationsResponse {
+    public func listStorageConfigurations(_ input: ListStorageConfigurationsRequest, logger: Logger = .current) async throws -> ListStorageConfigurationsResponse {
         try await self.client.execute(
             operation: "ListStorageConfigurations", 
             path: "/ListStorageConfigurations", 
@@ -1133,7 +1133,7 @@ public struct IVSRealTime: AWSService {
     public func listStorageConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStorageConfigurationsResponse {
         let input = ListStorageConfigurationsRequest(
             maxResults: maxResults, 
@@ -1145,7 +1145,7 @@ public struct IVSRealTime: AWSService {
     /// Gets information about AWS tags for the specified ARN.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1163,7 +1163,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1174,7 +1174,7 @@ public struct IVSRealTime: AWSService {
     /// Starts a Composition from a stage based on the configuration provided in the request. A Composition is an ephemeral resource that exists after this operation returns successfully. Composition stops and the resource is deleted:   When StopComposition is called.   After a 1-minute timeout, when all participants are disconnected from the stage.   After a 1-minute timeout, if there are no participants in the stage when StartComposition is called.   When broadcasting to the IVS channel fails and all retries are exhausted.   When broadcasting is disconnected and all attempts to reconnect are exhausted.
     @Sendable
     @inlinable
-    public func startComposition(_ input: StartCompositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCompositionResponse {
+    public func startComposition(_ input: StartCompositionRequest, logger: Logger = .current) async throws -> StartCompositionResponse {
         try await self.client.execute(
             operation: "StartComposition", 
             path: "/StartComposition", 
@@ -1200,7 +1200,7 @@ public struct IVSRealTime: AWSService {
         layout: LayoutConfiguration? = nil,
         stageArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCompositionResponse {
         let input = StartCompositionRequest(
             destinations: destinations, 
@@ -1215,7 +1215,7 @@ public struct IVSRealTime: AWSService {
     /// Starts replicating a publishing participant from a source stage to a destination stage.
     @Sendable
     @inlinable
-    public func startParticipantReplication(_ input: StartParticipantReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartParticipantReplicationResponse {
+    public func startParticipantReplication(_ input: StartParticipantReplicationRequest, logger: Logger = .current) async throws -> StartParticipantReplicationResponse {
         try await self.client.execute(
             operation: "StartParticipantReplication", 
             path: "/StartParticipantReplication", 
@@ -1241,7 +1241,7 @@ public struct IVSRealTime: AWSService {
         participantId: String,
         reconnectWindowSeconds: Int? = nil,
         sourceStageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartParticipantReplicationResponse {
         let input = StartParticipantReplicationRequest(
             attributes: attributes, 
@@ -1256,7 +1256,7 @@ public struct IVSRealTime: AWSService {
     /// Stops and deletes a Composition resource. Any broadcast from the Composition resource is stopped.
     @Sendable
     @inlinable
-    public func stopComposition(_ input: StopCompositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopCompositionResponse {
+    public func stopComposition(_ input: StopCompositionRequest, logger: Logger = .current) async throws -> StopCompositionResponse {
         try await self.client.execute(
             operation: "StopComposition", 
             path: "/StopComposition", 
@@ -1274,7 +1274,7 @@ public struct IVSRealTime: AWSService {
     @inlinable
     public func stopComposition(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopCompositionResponse {
         let input = StopCompositionRequest(
             arn: arn
@@ -1285,7 +1285,7 @@ public struct IVSRealTime: AWSService {
     /// Stops a replicated participant session.
     @Sendable
     @inlinable
-    public func stopParticipantReplication(_ input: StopParticipantReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopParticipantReplicationResponse {
+    public func stopParticipantReplication(_ input: StopParticipantReplicationRequest, logger: Logger = .current) async throws -> StopParticipantReplicationResponse {
         try await self.client.execute(
             operation: "StopParticipantReplication", 
             path: "/StopParticipantReplication", 
@@ -1307,7 +1307,7 @@ public struct IVSRealTime: AWSService {
         destinationStageArn: String,
         participantId: String,
         sourceStageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopParticipantReplicationResponse {
         let input = StopParticipantReplicationRequest(
             destinationStageArn: destinationStageArn, 
@@ -1320,7 +1320,7 @@ public struct IVSRealTime: AWSService {
     /// Adds or updates tags for the AWS resource with the specified ARN.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1340,7 +1340,7 @@ public struct IVSRealTime: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1352,7 +1352,7 @@ public struct IVSRealTime: AWSService {
     /// Removes tags from the resource with the specified ARN.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1372,7 +1372,7 @@ public struct IVSRealTime: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1384,7 +1384,7 @@ public struct IVSRealTime: AWSService {
     /// Updates a specified IngestConfiguration. Only the stage ARN attached to the IngestConfiguration can be updated. An IngestConfiguration that is active cannot be updated.
     @Sendable
     @inlinable
-    public func updateIngestConfiguration(_ input: UpdateIngestConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIngestConfigurationResponse {
+    public func updateIngestConfiguration(_ input: UpdateIngestConfigurationRequest, logger: Logger = .current) async throws -> UpdateIngestConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateIngestConfiguration", 
             path: "/UpdateIngestConfiguration", 
@@ -1406,7 +1406,7 @@ public struct IVSRealTime: AWSService {
         arn: String,
         redundantIngest: Bool? = nil,
         stageArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIngestConfigurationResponse {
         let input = UpdateIngestConfigurationRequest(
             arn: arn, 
@@ -1419,7 +1419,7 @@ public struct IVSRealTime: AWSService {
     /// Updates a stage’s configuration.
     @Sendable
     @inlinable
-    public func updateStage(_ input: UpdateStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStageResponse {
+    public func updateStage(_ input: UpdateStageRequest, logger: Logger = .current) async throws -> UpdateStageResponse {
         try await self.client.execute(
             operation: "UpdateStage", 
             path: "/UpdateStage", 
@@ -1441,7 +1441,7 @@ public struct IVSRealTime: AWSService {
         arn: String,
         autoParticipantRecordingConfiguration: AutoParticipantRecordingConfiguration? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStageResponse {
         let input = UpdateStageRequest(
             arn: arn, 
@@ -1473,7 +1473,7 @@ extension IVSRealTime {
     @inlinable
     public func listCompositionsPaginator(
         _ input: ListCompositionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCompositionsRequest, ListCompositionsResponse> {
         return .init(
             input: input,
@@ -1495,7 +1495,7 @@ extension IVSRealTime {
         filterByEncoderConfigurationArn: String? = nil,
         filterByStageArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCompositionsRequest, ListCompositionsResponse> {
         let input = ListCompositionsRequest(
             filterByEncoderConfigurationArn: filterByEncoderConfigurationArn, 
@@ -1513,7 +1513,7 @@ extension IVSRealTime {
     @inlinable
     public func listEncoderConfigurationsPaginator(
         _ input: ListEncoderConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEncoderConfigurationsRequest, ListEncoderConfigurationsResponse> {
         return .init(
             input: input,
@@ -1531,7 +1531,7 @@ extension IVSRealTime {
     @inlinable
     public func listEncoderConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEncoderConfigurationsRequest, ListEncoderConfigurationsResponse> {
         let input = ListEncoderConfigurationsRequest(
             maxResults: maxResults
@@ -1547,7 +1547,7 @@ extension IVSRealTime {
     @inlinable
     public func listIngestConfigurationsPaginator(
         _ input: ListIngestConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIngestConfigurationsRequest, ListIngestConfigurationsResponse> {
         return .init(
             input: input,
@@ -1569,7 +1569,7 @@ extension IVSRealTime {
         filterByStageArn: String? = nil,
         filterByState: IngestConfigurationState? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIngestConfigurationsRequest, ListIngestConfigurationsResponse> {
         let input = ListIngestConfigurationsRequest(
             filterByStageArn: filterByStageArn, 
@@ -1587,7 +1587,7 @@ extension IVSRealTime {
     @inlinable
     public func listParticipantEventsPaginator(
         _ input: ListParticipantEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListParticipantEventsRequest, ListParticipantEventsResponse> {
         return .init(
             input: input,
@@ -1611,7 +1611,7 @@ extension IVSRealTime {
         participantId: String,
         sessionId: String,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListParticipantEventsRequest, ListParticipantEventsResponse> {
         let input = ListParticipantEventsRequest(
             maxResults: maxResults, 
@@ -1630,7 +1630,7 @@ extension IVSRealTime {
     @inlinable
     public func listParticipantReplicasPaginator(
         _ input: ListParticipantReplicasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListParticipantReplicasRequest, ListParticipantReplicasResponse> {
         return .init(
             input: input,
@@ -1652,7 +1652,7 @@ extension IVSRealTime {
         maxResults: Int? = nil,
         participantId: String,
         sourceStageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListParticipantReplicasRequest, ListParticipantReplicasResponse> {
         let input = ListParticipantReplicasRequest(
             maxResults: maxResults, 
@@ -1670,7 +1670,7 @@ extension IVSRealTime {
     @inlinable
     public func listParticipantsPaginator(
         _ input: ListParticipantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListParticipantsRequest, ListParticipantsResponse> {
         return .init(
             input: input,
@@ -1700,7 +1700,7 @@ extension IVSRealTime {
         maxResults: Int? = nil,
         sessionId: String,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListParticipantsRequest, ListParticipantsResponse> {
         let input = ListParticipantsRequest(
             filterByPublished: filterByPublished, 
@@ -1722,7 +1722,7 @@ extension IVSRealTime {
     @inlinable
     public func listPublicKeysPaginator(
         _ input: ListPublicKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPublicKeysRequest, ListPublicKeysResponse> {
         return .init(
             input: input,
@@ -1740,7 +1740,7 @@ extension IVSRealTime {
     @inlinable
     public func listPublicKeysPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPublicKeysRequest, ListPublicKeysResponse> {
         let input = ListPublicKeysRequest(
             maxResults: maxResults
@@ -1756,7 +1756,7 @@ extension IVSRealTime {
     @inlinable
     public func listStageSessionsPaginator(
         _ input: ListStageSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStageSessionsRequest, ListStageSessionsResponse> {
         return .init(
             input: input,
@@ -1776,7 +1776,7 @@ extension IVSRealTime {
     public func listStageSessionsPaginator(
         maxResults: Int? = nil,
         stageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStageSessionsRequest, ListStageSessionsResponse> {
         let input = ListStageSessionsRequest(
             maxResults: maxResults, 
@@ -1793,7 +1793,7 @@ extension IVSRealTime {
     @inlinable
     public func listStagesPaginator(
         _ input: ListStagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStagesRequest, ListStagesResponse> {
         return .init(
             input: input,
@@ -1811,7 +1811,7 @@ extension IVSRealTime {
     @inlinable
     public func listStagesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStagesRequest, ListStagesResponse> {
         let input = ListStagesRequest(
             maxResults: maxResults
@@ -1827,7 +1827,7 @@ extension IVSRealTime {
     @inlinable
     public func listStorageConfigurationsPaginator(
         _ input: ListStorageConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStorageConfigurationsRequest, ListStorageConfigurationsResponse> {
         return .init(
             input: input,
@@ -1845,7 +1845,7 @@ extension IVSRealTime {
     @inlinable
     public func listStorageConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStorageConfigurationsRequest, ListStorageConfigurationsResponse> {
         let input = ListStorageConfigurationsRequest(
             maxResults: maxResults

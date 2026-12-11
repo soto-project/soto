@@ -157,7 +157,7 @@ public struct Macie2: AWSService {
     /// Accepts an Amazon Macie membership invitation that was received from a specific account.
     @Sendable
     @inlinable
-    public func acceptInvitation(_ input: AcceptInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptInvitationResponse {
+    public func acceptInvitation(_ input: AcceptInvitationRequest, logger: Logger = .current) async throws -> AcceptInvitationResponse {
         try await self.client.execute(
             operation: "AcceptInvitation", 
             path: "/invitations/accept", 
@@ -179,7 +179,7 @@ public struct Macie2: AWSService {
         administratorAccountId: String? = nil,
         invitationId: String? = nil,
         masterAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptInvitationResponse {
         let input = AcceptInvitationRequest(
             administratorAccountId: administratorAccountId, 
@@ -192,7 +192,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about one or more custom data identifiers.
     @Sendable
     @inlinable
-    public func batchGetCustomDataIdentifiers(_ input: BatchGetCustomDataIdentifiersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCustomDataIdentifiersResponse {
+    public func batchGetCustomDataIdentifiers(_ input: BatchGetCustomDataIdentifiersRequest, logger: Logger = .current) async throws -> BatchGetCustomDataIdentifiersResponse {
         try await self.client.execute(
             operation: "BatchGetCustomDataIdentifiers", 
             path: "/custom-data-identifiers/get", 
@@ -210,7 +210,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func batchGetCustomDataIdentifiers(
         ids: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCustomDataIdentifiersResponse {
         let input = BatchGetCustomDataIdentifiersRequest(
             ids: ids
@@ -221,7 +221,7 @@ public struct Macie2: AWSService {
     /// Changes the status of automated sensitive data discovery for one or more accounts.
     @Sendable
     @inlinable
-    public func batchUpdateAutomatedDiscoveryAccounts(_ input: BatchUpdateAutomatedDiscoveryAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateAutomatedDiscoveryAccountsResponse {
+    public func batchUpdateAutomatedDiscoveryAccounts(_ input: BatchUpdateAutomatedDiscoveryAccountsRequest, logger: Logger = .current) async throws -> BatchUpdateAutomatedDiscoveryAccountsResponse {
         try await self.client.execute(
             operation: "BatchUpdateAutomatedDiscoveryAccounts", 
             path: "/automated-discovery/accounts", 
@@ -239,7 +239,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func batchUpdateAutomatedDiscoveryAccounts(
         accounts: [AutomatedDiscoveryAccountUpdate]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateAutomatedDiscoveryAccountsResponse {
         let input = BatchUpdateAutomatedDiscoveryAccountsRequest(
             accounts: accounts
@@ -250,7 +250,7 @@ public struct Macie2: AWSService {
     /// Creates and defines the settings for an allow list.
     @Sendable
     @inlinable
-    public func createAllowList(_ input: CreateAllowListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAllowListResponse {
+    public func createAllowList(_ input: CreateAllowListRequest, logger: Logger = .current) async throws -> CreateAllowListResponse {
         try await self.client.execute(
             operation: "CreateAllowList", 
             path: "/allow-lists", 
@@ -276,7 +276,7 @@ public struct Macie2: AWSService {
         description: String? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAllowListResponse {
         let input = CreateAllowListRequest(
             clientToken: clientToken, 
@@ -291,7 +291,7 @@ public struct Macie2: AWSService {
     /// Creates and defines the settings for a classification job.
     @Sendable
     @inlinable
-    public func createClassificationJob(_ input: CreateClassificationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClassificationJobResponse {
+    public func createClassificationJob(_ input: CreateClassificationJobRequest, logger: Logger = .current) async throws -> CreateClassificationJobResponse {
         try await self.client.execute(
             operation: "CreateClassificationJob", 
             path: "/jobs", 
@@ -333,7 +333,7 @@ public struct Macie2: AWSService {
         samplingPercentage: Int? = nil,
         scheduleFrequency: JobScheduleFrequency? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClassificationJobResponse {
         let input = CreateClassificationJobRequest(
             allowListIds: allowListIds, 
@@ -356,7 +356,7 @@ public struct Macie2: AWSService {
     /// Creates and defines the criteria and other settings for a custom data identifier.
     @Sendable
     @inlinable
-    public func createCustomDataIdentifier(_ input: CreateCustomDataIdentifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomDataIdentifierResponse {
+    public func createCustomDataIdentifier(_ input: CreateCustomDataIdentifierRequest, logger: Logger = .current) async throws -> CreateCustomDataIdentifierResponse {
         try await self.client.execute(
             operation: "CreateCustomDataIdentifier", 
             path: "/custom-data-identifiers", 
@@ -390,7 +390,7 @@ public struct Macie2: AWSService {
         regex: String? = nil,
         severityLevels: [SeverityLevel]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomDataIdentifierResponse {
         let input = CreateCustomDataIdentifierRequest(
             clientToken: clientToken, 
@@ -409,7 +409,7 @@ public struct Macie2: AWSService {
     /// Creates and defines the criteria and other settings for a findings filter.
     @Sendable
     @inlinable
-    public func createFindingsFilter(_ input: CreateFindingsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFindingsFilterResponse {
+    public func createFindingsFilter(_ input: CreateFindingsFilterRequest, logger: Logger = .current) async throws -> CreateFindingsFilterResponse {
         try await self.client.execute(
             operation: "CreateFindingsFilter", 
             path: "/findingsfilters", 
@@ -439,7 +439,7 @@ public struct Macie2: AWSService {
         name: String? = nil,
         position: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFindingsFilterResponse {
         let input = CreateFindingsFilterRequest(
             action: action, 
@@ -456,7 +456,7 @@ public struct Macie2: AWSService {
     /// Sends an Amazon Macie membership invitation to one or more accounts.
     @Sendable
     @inlinable
-    public func createInvitations(_ input: CreateInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInvitationsResponse {
+    public func createInvitations(_ input: CreateInvitationsRequest, logger: Logger = .current) async throws -> CreateInvitationsResponse {
         try await self.client.execute(
             operation: "CreateInvitations", 
             path: "/invitations", 
@@ -478,7 +478,7 @@ public struct Macie2: AWSService {
         accountIds: [String]? = nil,
         disableEmailNotification: Bool? = nil,
         message: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInvitationsResponse {
         let input = CreateInvitationsRequest(
             accountIds: accountIds, 
@@ -491,7 +491,7 @@ public struct Macie2: AWSService {
     /// Associates an account with an Amazon Macie administrator account.
     @Sendable
     @inlinable
-    public func createMember(_ input: CreateMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMemberResponse {
+    public func createMember(_ input: CreateMemberRequest, logger: Logger = .current) async throws -> CreateMemberResponse {
         try await self.client.execute(
             operation: "CreateMember", 
             path: "/members", 
@@ -511,7 +511,7 @@ public struct Macie2: AWSService {
     public func createMember(
         account: AccountDetail? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMemberResponse {
         let input = CreateMemberRequest(
             account: account, 
@@ -523,7 +523,7 @@ public struct Macie2: AWSService {
     /// Creates sample findings.
     @Sendable
     @inlinable
-    public func createSampleFindings(_ input: CreateSampleFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSampleFindingsResponse {
+    public func createSampleFindings(_ input: CreateSampleFindingsRequest, logger: Logger = .current) async throws -> CreateSampleFindingsResponse {
         try await self.client.execute(
             operation: "CreateSampleFindings", 
             path: "/findings/sample", 
@@ -541,7 +541,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func createSampleFindings(
         findingTypes: [FindingType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSampleFindingsResponse {
         let input = CreateSampleFindingsRequest(
             findingTypes: findingTypes
@@ -552,7 +552,7 @@ public struct Macie2: AWSService {
     /// Declines Amazon Macie membership invitations that were received from specific accounts.
     @Sendable
     @inlinable
-    public func declineInvitations(_ input: DeclineInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeclineInvitationsResponse {
+    public func declineInvitations(_ input: DeclineInvitationsRequest, logger: Logger = .current) async throws -> DeclineInvitationsResponse {
         try await self.client.execute(
             operation: "DeclineInvitations", 
             path: "/invitations/decline", 
@@ -570,7 +570,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func declineInvitations(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeclineInvitationsResponse {
         let input = DeclineInvitationsRequest(
             accountIds: accountIds
@@ -581,7 +581,7 @@ public struct Macie2: AWSService {
     /// Deletes an allow list.
     @Sendable
     @inlinable
-    public func deleteAllowList(_ input: DeleteAllowListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAllowListResponse {
+    public func deleteAllowList(_ input: DeleteAllowListRequest, logger: Logger = .current) async throws -> DeleteAllowListResponse {
         try await self.client.execute(
             operation: "DeleteAllowList", 
             path: "/allow-lists/{id}", 
@@ -601,7 +601,7 @@ public struct Macie2: AWSService {
     public func deleteAllowList(
         id: String,
         ignoreJobChecks: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAllowListResponse {
         let input = DeleteAllowListRequest(
             id: id, 
@@ -613,7 +613,7 @@ public struct Macie2: AWSService {
     /// Soft deletes a custom data identifier.
     @Sendable
     @inlinable
-    public func deleteCustomDataIdentifier(_ input: DeleteCustomDataIdentifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomDataIdentifierResponse {
+    public func deleteCustomDataIdentifier(_ input: DeleteCustomDataIdentifierRequest, logger: Logger = .current) async throws -> DeleteCustomDataIdentifierResponse {
         try await self.client.execute(
             operation: "DeleteCustomDataIdentifier", 
             path: "/custom-data-identifiers/{id}", 
@@ -631,7 +631,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func deleteCustomDataIdentifier(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomDataIdentifierResponse {
         let input = DeleteCustomDataIdentifierRequest(
             id: id
@@ -642,7 +642,7 @@ public struct Macie2: AWSService {
     /// Deletes a findings filter.
     @Sendable
     @inlinable
-    public func deleteFindingsFilter(_ input: DeleteFindingsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFindingsFilterResponse {
+    public func deleteFindingsFilter(_ input: DeleteFindingsFilterRequest, logger: Logger = .current) async throws -> DeleteFindingsFilterResponse {
         try await self.client.execute(
             operation: "DeleteFindingsFilter", 
             path: "/findingsfilters/{id}", 
@@ -660,7 +660,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func deleteFindingsFilter(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFindingsFilterResponse {
         let input = DeleteFindingsFilterRequest(
             id: id
@@ -671,7 +671,7 @@ public struct Macie2: AWSService {
     /// Deletes Amazon Macie membership invitations that were received from specific accounts.
     @Sendable
     @inlinable
-    public func deleteInvitations(_ input: DeleteInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInvitationsResponse {
+    public func deleteInvitations(_ input: DeleteInvitationsRequest, logger: Logger = .current) async throws -> DeleteInvitationsResponse {
         try await self.client.execute(
             operation: "DeleteInvitations", 
             path: "/invitations/delete", 
@@ -689,7 +689,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func deleteInvitations(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInvitationsResponse {
         let input = DeleteInvitationsRequest(
             accountIds: accountIds
@@ -700,7 +700,7 @@ public struct Macie2: AWSService {
     /// Deletes the association between an Amazon Macie administrator account and an account.
     @Sendable
     @inlinable
-    public func deleteMember(_ input: DeleteMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMemberResponse {
+    public func deleteMember(_ input: DeleteMemberRequest, logger: Logger = .current) async throws -> DeleteMemberResponse {
         try await self.client.execute(
             operation: "DeleteMember", 
             path: "/members/{id}", 
@@ -718,7 +718,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func deleteMember(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMemberResponse {
         let input = DeleteMemberRequest(
             id: id
@@ -729,7 +729,7 @@ public struct Macie2: AWSService {
     /// Retrieves (queries) statistical data and other information about one or more S3 buckets that Amazon Macie monitors and analyzes for an account.
     @Sendable
     @inlinable
-    public func describeBuckets(_ input: DescribeBucketsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBucketsResponse {
+    public func describeBuckets(_ input: DescribeBucketsRequest, logger: Logger = .current) async throws -> DescribeBucketsResponse {
         try await self.client.execute(
             operation: "DescribeBuckets", 
             path: "/datasources/s3", 
@@ -753,7 +753,7 @@ public struct Macie2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: BucketSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBucketsResponse {
         let input = DescribeBucketsRequest(
             criteria: criteria, 
@@ -767,7 +767,7 @@ public struct Macie2: AWSService {
     /// Retrieves the status and settings for a classification job.
     @Sendable
     @inlinable
-    public func describeClassificationJob(_ input: DescribeClassificationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClassificationJobResponse {
+    public func describeClassificationJob(_ input: DescribeClassificationJobRequest, logger: Logger = .current) async throws -> DescribeClassificationJobResponse {
         try await self.client.execute(
             operation: "DescribeClassificationJob", 
             path: "/jobs/{jobId}", 
@@ -785,7 +785,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func describeClassificationJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClassificationJobResponse {
         let input = DescribeClassificationJobRequest(
             jobId: jobId
@@ -796,7 +796,7 @@ public struct Macie2: AWSService {
     /// Retrieves the Amazon Macie configuration settings for an organization in Organizations.
     @Sendable
     @inlinable
-    public func describeOrganizationConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConfigurationResponse {
+    public func describeOrganizationConfiguration(logger: Logger = .current) async throws -> DescribeOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConfiguration", 
             path: "/admin/configuration", 
@@ -809,7 +809,7 @@ public struct Macie2: AWSService {
     /// Disables Amazon Macie and deletes all settings and resources for a Macie account.
     @Sendable
     @inlinable
-    public func disableMacie(logger: Logger = AWSClient.loggingDisabled) async throws -> DisableMacieResponse {
+    public func disableMacie(logger: Logger = .current) async throws -> DisableMacieResponse {
         try await self.client.execute(
             operation: "DisableMacie", 
             path: "/macie", 
@@ -822,7 +822,7 @@ public struct Macie2: AWSService {
     /// Disables an account as the delegated Amazon Macie administrator account for an organization in Organizations.
     @Sendable
     @inlinable
-    public func disableOrganizationAdminAccount(_ input: DisableOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableOrganizationAdminAccountResponse {
+    public func disableOrganizationAdminAccount(_ input: DisableOrganizationAdminAccountRequest, logger: Logger = .current) async throws -> DisableOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "DisableOrganizationAdminAccount", 
             path: "/admin", 
@@ -840,7 +840,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func disableOrganizationAdminAccount(
         adminAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableOrganizationAdminAccountResponse {
         let input = DisableOrganizationAdminAccountRequest(
             adminAccountId: adminAccountId
@@ -851,7 +851,7 @@ public struct Macie2: AWSService {
     /// Disassociates a member account from its Amazon Macie administrator account.
     @Sendable
     @inlinable
-    public func disassociateFromAdministratorAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFromAdministratorAccountResponse {
+    public func disassociateFromAdministratorAccount(logger: Logger = .current) async throws -> DisassociateFromAdministratorAccountResponse {
         try await self.client.execute(
             operation: "DisassociateFromAdministratorAccount", 
             path: "/administrator/disassociate", 
@@ -864,7 +864,7 @@ public struct Macie2: AWSService {
     /// (Deprecated) Disassociates a member account from its Amazon Macie administrator account. This operation has been replaced by the DisassociateFromAdministratorAccount operation.
     @Sendable
     @inlinable
-    public func disassociateFromMasterAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFromMasterAccountResponse {
+    public func disassociateFromMasterAccount(logger: Logger = .current) async throws -> DisassociateFromMasterAccountResponse {
         try await self.client.execute(
             operation: "DisassociateFromMasterAccount", 
             path: "/master/disassociate", 
@@ -877,7 +877,7 @@ public struct Macie2: AWSService {
     /// Disassociates an Amazon Macie administrator account from a member account.
     @Sendable
     @inlinable
-    public func disassociateMember(_ input: DisassociateMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMemberResponse {
+    public func disassociateMember(_ input: DisassociateMemberRequest, logger: Logger = .current) async throws -> DisassociateMemberResponse {
         try await self.client.execute(
             operation: "DisassociateMember", 
             path: "/members/disassociate/{id}", 
@@ -895,7 +895,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func disassociateMember(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMemberResponse {
         let input = DisassociateMemberRequest(
             id: id
@@ -906,7 +906,7 @@ public struct Macie2: AWSService {
     /// Enables Amazon Macie and specifies the configuration settings for a Macie account.
     @Sendable
     @inlinable
-    public func enableMacie(_ input: EnableMacieRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableMacieResponse {
+    public func enableMacie(_ input: EnableMacieRequest, logger: Logger = .current) async throws -> EnableMacieResponse {
         try await self.client.execute(
             operation: "EnableMacie", 
             path: "/macie", 
@@ -928,7 +928,7 @@ public struct Macie2: AWSService {
         clientToken: String? = EnableMacieRequest.idempotencyToken(),
         findingPublishingFrequency: FindingPublishingFrequency? = nil,
         status: MacieStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableMacieResponse {
         let input = EnableMacieRequest(
             clientToken: clientToken, 
@@ -941,7 +941,7 @@ public struct Macie2: AWSService {
     /// Designates an account as the delegated Amazon Macie administrator account for an organization in Organizations.
     @Sendable
     @inlinable
-    public func enableOrganizationAdminAccount(_ input: EnableOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableOrganizationAdminAccountResponse {
+    public func enableOrganizationAdminAccount(_ input: EnableOrganizationAdminAccountRequest, logger: Logger = .current) async throws -> EnableOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "EnableOrganizationAdminAccount", 
             path: "/admin", 
@@ -961,7 +961,7 @@ public struct Macie2: AWSService {
     public func enableOrganizationAdminAccount(
         adminAccountId: String? = nil,
         clientToken: String? = EnableOrganizationAdminAccountRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableOrganizationAdminAccountResponse {
         let input = EnableOrganizationAdminAccountRequest(
             adminAccountId: adminAccountId, 
@@ -973,7 +973,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about the Amazon Macie administrator account for an account.
     @Sendable
     @inlinable
-    public func getAdministratorAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdministratorAccountResponse {
+    public func getAdministratorAccount(logger: Logger = .current) async throws -> GetAdministratorAccountResponse {
         try await self.client.execute(
             operation: "GetAdministratorAccount", 
             path: "/administrator", 
@@ -986,7 +986,7 @@ public struct Macie2: AWSService {
     /// Retrieves the settings and status of an allow list.
     @Sendable
     @inlinable
-    public func getAllowList(_ input: GetAllowListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAllowListResponse {
+    public func getAllowList(_ input: GetAllowListRequest, logger: Logger = .current) async throws -> GetAllowListResponse {
         try await self.client.execute(
             operation: "GetAllowList", 
             path: "/allow-lists/{id}", 
@@ -1004,7 +1004,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getAllowList(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAllowListResponse {
         let input = GetAllowListRequest(
             id: id
@@ -1015,7 +1015,7 @@ public struct Macie2: AWSService {
     /// Retrieves the configuration settings and status of automated sensitive data discovery for an organization or standalone account.
     @Sendable
     @inlinable
-    public func getAutomatedDiscoveryConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomatedDiscoveryConfigurationResponse {
+    public func getAutomatedDiscoveryConfiguration(logger: Logger = .current) async throws -> GetAutomatedDiscoveryConfigurationResponse {
         try await self.client.execute(
             operation: "GetAutomatedDiscoveryConfiguration", 
             path: "/automated-discovery/configuration", 
@@ -1028,7 +1028,7 @@ public struct Macie2: AWSService {
     /// Retrieves (queries) aggregated statistical data about all the S3 buckets that Amazon Macie monitors and analyzes for an account.
     @Sendable
     @inlinable
-    public func getBucketStatistics(_ input: GetBucketStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketStatisticsResponse {
+    public func getBucketStatistics(_ input: GetBucketStatisticsRequest, logger: Logger = .current) async throws -> GetBucketStatisticsResponse {
         try await self.client.execute(
             operation: "GetBucketStatistics", 
             path: "/datasources/s3/statistics", 
@@ -1046,7 +1046,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getBucketStatistics(
         accountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketStatisticsResponse {
         let input = GetBucketStatisticsRequest(
             accountId: accountId
@@ -1057,7 +1057,7 @@ public struct Macie2: AWSService {
     /// Retrieves the configuration settings for storing data classification results.
     @Sendable
     @inlinable
-    public func getClassificationExportConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetClassificationExportConfigurationResponse {
+    public func getClassificationExportConfiguration(logger: Logger = .current) async throws -> GetClassificationExportConfigurationResponse {
         try await self.client.execute(
             operation: "GetClassificationExportConfiguration", 
             path: "/classification-export-configuration", 
@@ -1070,7 +1070,7 @@ public struct Macie2: AWSService {
     /// Retrieves the classification scope settings for an account.
     @Sendable
     @inlinable
-    public func getClassificationScope(_ input: GetClassificationScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClassificationScopeResponse {
+    public func getClassificationScope(_ input: GetClassificationScopeRequest, logger: Logger = .current) async throws -> GetClassificationScopeResponse {
         try await self.client.execute(
             operation: "GetClassificationScope", 
             path: "/classification-scopes/{id}", 
@@ -1088,7 +1088,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getClassificationScope(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClassificationScopeResponse {
         let input = GetClassificationScopeRequest(
             id: id
@@ -1099,7 +1099,7 @@ public struct Macie2: AWSService {
     /// Retrieves the criteria and other settings for a custom data identifier.
     @Sendable
     @inlinable
-    public func getCustomDataIdentifier(_ input: GetCustomDataIdentifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomDataIdentifierResponse {
+    public func getCustomDataIdentifier(_ input: GetCustomDataIdentifierRequest, logger: Logger = .current) async throws -> GetCustomDataIdentifierResponse {
         try await self.client.execute(
             operation: "GetCustomDataIdentifier", 
             path: "/custom-data-identifiers/{id}", 
@@ -1117,7 +1117,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getCustomDataIdentifier(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomDataIdentifierResponse {
         let input = GetCustomDataIdentifierRequest(
             id: id
@@ -1128,7 +1128,7 @@ public struct Macie2: AWSService {
     /// Retrieves (queries) aggregated statistical data about findings.
     @Sendable
     @inlinable
-    public func getFindingStatistics(_ input: GetFindingStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingStatisticsResponse {
+    public func getFindingStatistics(_ input: GetFindingStatisticsRequest, logger: Logger = .current) async throws -> GetFindingStatisticsResponse {
         try await self.client.execute(
             operation: "GetFindingStatistics", 
             path: "/findings/statistics", 
@@ -1152,7 +1152,7 @@ public struct Macie2: AWSService {
         groupBy: GroupBy? = nil,
         size: Int? = nil,
         sortCriteria: FindingStatisticsSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingStatisticsResponse {
         let input = GetFindingStatisticsRequest(
             findingCriteria: findingCriteria, 
@@ -1166,7 +1166,7 @@ public struct Macie2: AWSService {
     /// Retrieves the details of one or more findings.
     @Sendable
     @inlinable
-    public func getFindings(_ input: GetFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsResponse {
+    public func getFindings(_ input: GetFindingsRequest, logger: Logger = .current) async throws -> GetFindingsResponse {
         try await self.client.execute(
             operation: "GetFindings", 
             path: "/findings/describe", 
@@ -1186,7 +1186,7 @@ public struct Macie2: AWSService {
     public func getFindings(
         findingIds: [String]? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsResponse {
         let input = GetFindingsRequest(
             findingIds: findingIds, 
@@ -1198,7 +1198,7 @@ public struct Macie2: AWSService {
     /// Retrieves the criteria and other settings for a findings filter.
     @Sendable
     @inlinable
-    public func getFindingsFilter(_ input: GetFindingsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsFilterResponse {
+    public func getFindingsFilter(_ input: GetFindingsFilterRequest, logger: Logger = .current) async throws -> GetFindingsFilterResponse {
         try await self.client.execute(
             operation: "GetFindingsFilter", 
             path: "/findingsfilters/{id}", 
@@ -1216,7 +1216,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getFindingsFilter(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsFilterResponse {
         let input = GetFindingsFilterRequest(
             id: id
@@ -1227,7 +1227,7 @@ public struct Macie2: AWSService {
     /// Retrieves the configuration settings for publishing findings to Security Hub.
     @Sendable
     @inlinable
-    public func getFindingsPublicationConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsPublicationConfigurationResponse {
+    public func getFindingsPublicationConfiguration(logger: Logger = .current) async throws -> GetFindingsPublicationConfigurationResponse {
         try await self.client.execute(
             operation: "GetFindingsPublicationConfiguration", 
             path: "/findings-publication-configuration", 
@@ -1240,7 +1240,7 @@ public struct Macie2: AWSService {
     /// Retrieves the count of Amazon Macie membership invitations that were received by an account.
     @Sendable
     @inlinable
-    public func getInvitationsCount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvitationsCountResponse {
+    public func getInvitationsCount(logger: Logger = .current) async throws -> GetInvitationsCountResponse {
         try await self.client.execute(
             operation: "GetInvitationsCount", 
             path: "/invitations/count", 
@@ -1253,7 +1253,7 @@ public struct Macie2: AWSService {
     /// Retrieves the status and configuration settings for an Amazon Macie account.
     @Sendable
     @inlinable
-    public func getMacieSession(logger: Logger = AWSClient.loggingDisabled) async throws -> GetMacieSessionResponse {
+    public func getMacieSession(logger: Logger = .current) async throws -> GetMacieSessionResponse {
         try await self.client.execute(
             operation: "GetMacieSession", 
             path: "/macie", 
@@ -1266,7 +1266,7 @@ public struct Macie2: AWSService {
     /// (Deprecated) Retrieves information about the Amazon Macie administrator account for an account. This operation has been replaced by the GetAdministratorAccount operation.
     @Sendable
     @inlinable
-    public func getMasterAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetMasterAccountResponse {
+    public func getMasterAccount(logger: Logger = .current) async throws -> GetMasterAccountResponse {
         try await self.client.execute(
             operation: "GetMasterAccount", 
             path: "/master", 
@@ -1279,7 +1279,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about an account that's associated with an Amazon Macie administrator account.
     @Sendable
     @inlinable
-    public func getMember(_ input: GetMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMemberResponse {
+    public func getMember(_ input: GetMemberRequest, logger: Logger = .current) async throws -> GetMemberResponse {
         try await self.client.execute(
             operation: "GetMember", 
             path: "/members/{id}", 
@@ -1297,7 +1297,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getMember(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMemberResponse {
         let input = GetMemberRequest(
             id: id
@@ -1308,7 +1308,7 @@ public struct Macie2: AWSService {
     /// Retrieves (queries) sensitive data discovery statistics and the sensitivity score for an S3 bucket.
     @Sendable
     @inlinable
-    public func getResourceProfile(_ input: GetResourceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceProfileResponse {
+    public func getResourceProfile(_ input: GetResourceProfileRequest, logger: Logger = .current) async throws -> GetResourceProfileResponse {
         try await self.client.execute(
             operation: "GetResourceProfile", 
             path: "/resource-profiles", 
@@ -1326,7 +1326,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getResourceProfile(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceProfileResponse {
         let input = GetResourceProfileRequest(
             resourceArn: resourceArn
@@ -1337,7 +1337,7 @@ public struct Macie2: AWSService {
     /// Retrieves the status and configuration settings for retrieving occurrences of sensitive data reported by findings.
     @Sendable
     @inlinable
-    public func getRevealConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevealConfigurationResponse {
+    public func getRevealConfiguration(logger: Logger = .current) async throws -> GetRevealConfigurationResponse {
         try await self.client.execute(
             operation: "GetRevealConfiguration", 
             path: "/reveal-configuration", 
@@ -1350,7 +1350,7 @@ public struct Macie2: AWSService {
     /// Retrieves occurrences of sensitive data reported by a finding.
     @Sendable
     @inlinable
-    public func getSensitiveDataOccurrences(_ input: GetSensitiveDataOccurrencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSensitiveDataOccurrencesResponse {
+    public func getSensitiveDataOccurrences(_ input: GetSensitiveDataOccurrencesRequest, logger: Logger = .current) async throws -> GetSensitiveDataOccurrencesResponse {
         try await self.client.execute(
             operation: "GetSensitiveDataOccurrences", 
             path: "/findings/{findingId}/reveal", 
@@ -1368,7 +1368,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getSensitiveDataOccurrences(
         findingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSensitiveDataOccurrencesResponse {
         let input = GetSensitiveDataOccurrencesRequest(
             findingId: findingId
@@ -1379,7 +1379,7 @@ public struct Macie2: AWSService {
     /// Checks whether occurrences of sensitive data can be retrieved for a finding.
     @Sendable
     @inlinable
-    public func getSensitiveDataOccurrencesAvailability(_ input: GetSensitiveDataOccurrencesAvailabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSensitiveDataOccurrencesAvailabilityResponse {
+    public func getSensitiveDataOccurrencesAvailability(_ input: GetSensitiveDataOccurrencesAvailabilityRequest, logger: Logger = .current) async throws -> GetSensitiveDataOccurrencesAvailabilityResponse {
         try await self.client.execute(
             operation: "GetSensitiveDataOccurrencesAvailability", 
             path: "/findings/{findingId}/reveal/availability", 
@@ -1397,7 +1397,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getSensitiveDataOccurrencesAvailability(
         findingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSensitiveDataOccurrencesAvailabilityResponse {
         let input = GetSensitiveDataOccurrencesAvailabilityRequest(
             findingId: findingId
@@ -1408,7 +1408,7 @@ public struct Macie2: AWSService {
     /// Retrieves the settings for the sensitivity inspection template for an account.
     @Sendable
     @inlinable
-    public func getSensitivityInspectionTemplate(_ input: GetSensitivityInspectionTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSensitivityInspectionTemplateResponse {
+    public func getSensitivityInspectionTemplate(_ input: GetSensitivityInspectionTemplateRequest, logger: Logger = .current) async throws -> GetSensitivityInspectionTemplateResponse {
         try await self.client.execute(
             operation: "GetSensitivityInspectionTemplate", 
             path: "/templates/sensitivity-inspections/{id}", 
@@ -1426,7 +1426,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getSensitivityInspectionTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSensitivityInspectionTemplateResponse {
         let input = GetSensitivityInspectionTemplateRequest(
             id: id
@@ -1437,7 +1437,7 @@ public struct Macie2: AWSService {
     /// Retrieves (queries) quotas and aggregated usage data for one or more accounts.
     @Sendable
     @inlinable
-    public func getUsageStatistics(_ input: GetUsageStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUsageStatisticsResponse {
+    public func getUsageStatistics(_ input: GetUsageStatisticsRequest, logger: Logger = .current) async throws -> GetUsageStatisticsResponse {
         try await self.client.execute(
             operation: "GetUsageStatistics", 
             path: "/usage/statistics", 
@@ -1463,7 +1463,7 @@ public struct Macie2: AWSService {
         nextToken: String? = nil,
         sortBy: UsageStatisticsSortBy? = nil,
         timeRange: TimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUsageStatisticsResponse {
         let input = GetUsageStatisticsRequest(
             filterBy: filterBy, 
@@ -1478,7 +1478,7 @@ public struct Macie2: AWSService {
     /// Retrieves (queries) aggregated usage data for an account.
     @Sendable
     @inlinable
-    public func getUsageTotals(_ input: GetUsageTotalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUsageTotalsResponse {
+    public func getUsageTotals(_ input: GetUsageTotalsRequest, logger: Logger = .current) async throws -> GetUsageTotalsResponse {
         try await self.client.execute(
             operation: "GetUsageTotals", 
             path: "/usage", 
@@ -1496,7 +1496,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func getUsageTotals(
         timeRange: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUsageTotalsResponse {
         let input = GetUsageTotalsRequest(
             timeRange: timeRange
@@ -1507,7 +1507,7 @@ public struct Macie2: AWSService {
     /// Retrieves a subset of information about all the allow lists for an account.
     @Sendable
     @inlinable
-    public func listAllowLists(_ input: ListAllowListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAllowListsResponse {
+    public func listAllowLists(_ input: ListAllowListsRequest, logger: Logger = .current) async throws -> ListAllowListsResponse {
         try await self.client.execute(
             operation: "ListAllowLists", 
             path: "/allow-lists", 
@@ -1527,7 +1527,7 @@ public struct Macie2: AWSService {
     public func listAllowLists(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAllowListsResponse {
         let input = ListAllowListsRequest(
             maxResults: maxResults, 
@@ -1539,7 +1539,7 @@ public struct Macie2: AWSService {
     /// Retrieves the status of automated sensitive data discovery for one or more accounts.
     @Sendable
     @inlinable
-    public func listAutomatedDiscoveryAccounts(_ input: ListAutomatedDiscoveryAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomatedDiscoveryAccountsResponse {
+    public func listAutomatedDiscoveryAccounts(_ input: ListAutomatedDiscoveryAccountsRequest, logger: Logger = .current) async throws -> ListAutomatedDiscoveryAccountsResponse {
         try await self.client.execute(
             operation: "ListAutomatedDiscoveryAccounts", 
             path: "/automated-discovery/accounts", 
@@ -1561,7 +1561,7 @@ public struct Macie2: AWSService {
         accountIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomatedDiscoveryAccountsResponse {
         let input = ListAutomatedDiscoveryAccountsRequest(
             accountIds: accountIds, 
@@ -1574,7 +1574,7 @@ public struct Macie2: AWSService {
     /// Retrieves a subset of information about one or more classification jobs.
     @Sendable
     @inlinable
-    public func listClassificationJobs(_ input: ListClassificationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClassificationJobsResponse {
+    public func listClassificationJobs(_ input: ListClassificationJobsRequest, logger: Logger = .current) async throws -> ListClassificationJobsResponse {
         try await self.client.execute(
             operation: "ListClassificationJobs", 
             path: "/jobs/list", 
@@ -1598,7 +1598,7 @@ public struct Macie2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: ListJobsSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClassificationJobsResponse {
         let input = ListClassificationJobsRequest(
             filterCriteria: filterCriteria, 
@@ -1612,7 +1612,7 @@ public struct Macie2: AWSService {
     /// Retrieves a subset of information about the classification scope for an account.
     @Sendable
     @inlinable
-    public func listClassificationScopes(_ input: ListClassificationScopesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClassificationScopesResponse {
+    public func listClassificationScopes(_ input: ListClassificationScopesRequest, logger: Logger = .current) async throws -> ListClassificationScopesResponse {
         try await self.client.execute(
             operation: "ListClassificationScopes", 
             path: "/classification-scopes", 
@@ -1632,7 +1632,7 @@ public struct Macie2: AWSService {
     public func listClassificationScopes(
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClassificationScopesResponse {
         let input = ListClassificationScopesRequest(
             name: name, 
@@ -1644,7 +1644,7 @@ public struct Macie2: AWSService {
     /// Retrieves a subset of information about the custom data identifiers for an account.
     @Sendable
     @inlinable
-    public func listCustomDataIdentifiers(_ input: ListCustomDataIdentifiersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomDataIdentifiersResponse {
+    public func listCustomDataIdentifiers(_ input: ListCustomDataIdentifiersRequest, logger: Logger = .current) async throws -> ListCustomDataIdentifiersResponse {
         try await self.client.execute(
             operation: "ListCustomDataIdentifiers", 
             path: "/custom-data-identifiers/list", 
@@ -1664,7 +1664,7 @@ public struct Macie2: AWSService {
     public func listCustomDataIdentifiers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomDataIdentifiersResponse {
         let input = ListCustomDataIdentifiersRequest(
             maxResults: maxResults, 
@@ -1676,7 +1676,7 @@ public struct Macie2: AWSService {
     /// Retrieves a subset of information about one or more findings.
     @Sendable
     @inlinable
-    public func listFindings(_ input: ListFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingsResponse {
+    public func listFindings(_ input: ListFindingsRequest, logger: Logger = .current) async throws -> ListFindingsResponse {
         try await self.client.execute(
             operation: "ListFindings", 
             path: "/findings", 
@@ -1700,7 +1700,7 @@ public struct Macie2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingsResponse {
         let input = ListFindingsRequest(
             findingCriteria: findingCriteria, 
@@ -1714,7 +1714,7 @@ public struct Macie2: AWSService {
     /// Retrieves a subset of information about all the findings filters for an account.
     @Sendable
     @inlinable
-    public func listFindingsFilters(_ input: ListFindingsFiltersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingsFiltersResponse {
+    public func listFindingsFilters(_ input: ListFindingsFiltersRequest, logger: Logger = .current) async throws -> ListFindingsFiltersResponse {
         try await self.client.execute(
             operation: "ListFindingsFilters", 
             path: "/findingsfilters", 
@@ -1734,7 +1734,7 @@ public struct Macie2: AWSService {
     public func listFindingsFilters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingsFiltersResponse {
         let input = ListFindingsFiltersRequest(
             maxResults: maxResults, 
@@ -1746,7 +1746,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about Amazon Macie membership invitations that were received by an account.
     @Sendable
     @inlinable
-    public func listInvitations(_ input: ListInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvitationsResponse {
+    public func listInvitations(_ input: ListInvitationsRequest, logger: Logger = .current) async throws -> ListInvitationsResponse {
         try await self.client.execute(
             operation: "ListInvitations", 
             path: "/invitations", 
@@ -1766,7 +1766,7 @@ public struct Macie2: AWSService {
     public func listInvitations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvitationsResponse {
         let input = ListInvitationsRequest(
             maxResults: maxResults, 
@@ -1778,7 +1778,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about all the managed data identifiers that Amazon Macie currently provides.
     @Sendable
     @inlinable
-    public func listManagedDataIdentifiers(_ input: ListManagedDataIdentifiersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedDataIdentifiersResponse {
+    public func listManagedDataIdentifiers(_ input: ListManagedDataIdentifiersRequest, logger: Logger = .current) async throws -> ListManagedDataIdentifiersResponse {
         try await self.client.execute(
             operation: "ListManagedDataIdentifiers", 
             path: "/managed-data-identifiers/list", 
@@ -1796,7 +1796,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func listManagedDataIdentifiers(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedDataIdentifiersResponse {
         let input = ListManagedDataIdentifiersRequest(
             nextToken: nextToken
@@ -1807,7 +1807,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about the accounts that are associated with an Amazon Macie administrator account.
     @Sendable
     @inlinable
-    public func listMembers(_ input: ListMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembersResponse {
+    public func listMembers(_ input: ListMembersRequest, logger: Logger = .current) async throws -> ListMembersResponse {
         try await self.client.execute(
             operation: "ListMembers", 
             path: "/members", 
@@ -1829,7 +1829,7 @@ public struct Macie2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         onlyAssociated: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembersResponse {
         let input = ListMembersRequest(
             maxResults: maxResults, 
@@ -1842,7 +1842,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about the delegated Amazon Macie administrator account for an organization in Organizations.
     @Sendable
     @inlinable
-    public func listOrganizationAdminAccounts(_ input: ListOrganizationAdminAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationAdminAccountsResponse {
+    public func listOrganizationAdminAccounts(_ input: ListOrganizationAdminAccountsRequest, logger: Logger = .current) async throws -> ListOrganizationAdminAccountsResponse {
         try await self.client.execute(
             operation: "ListOrganizationAdminAccounts", 
             path: "/admin", 
@@ -1862,7 +1862,7 @@ public struct Macie2: AWSService {
     public func listOrganizationAdminAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationAdminAccountsResponse {
         let input = ListOrganizationAdminAccountsRequest(
             maxResults: maxResults, 
@@ -1874,7 +1874,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about objects that Amazon Macie selected from an S3 bucket for automated sensitive data discovery.
     @Sendable
     @inlinable
-    public func listResourceProfileArtifacts(_ input: ListResourceProfileArtifactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceProfileArtifactsResponse {
+    public func listResourceProfileArtifacts(_ input: ListResourceProfileArtifactsRequest, logger: Logger = .current) async throws -> ListResourceProfileArtifactsResponse {
         try await self.client.execute(
             operation: "ListResourceProfileArtifacts", 
             path: "/resource-profiles/artifacts", 
@@ -1894,7 +1894,7 @@ public struct Macie2: AWSService {
     public func listResourceProfileArtifacts(
         nextToken: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceProfileArtifactsResponse {
         let input = ListResourceProfileArtifactsRequest(
             nextToken: nextToken, 
@@ -1906,7 +1906,7 @@ public struct Macie2: AWSService {
     /// Retrieves information about the types and amount of sensitive data that Amazon Macie found in an S3 bucket.
     @Sendable
     @inlinable
-    public func listResourceProfileDetections(_ input: ListResourceProfileDetectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceProfileDetectionsResponse {
+    public func listResourceProfileDetections(_ input: ListResourceProfileDetectionsRequest, logger: Logger = .current) async throws -> ListResourceProfileDetectionsResponse {
         try await self.client.execute(
             operation: "ListResourceProfileDetections", 
             path: "/resource-profiles/detections", 
@@ -1928,7 +1928,7 @@ public struct Macie2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceProfileDetectionsResponse {
         let input = ListResourceProfileDetectionsRequest(
             maxResults: maxResults, 
@@ -1941,7 +1941,7 @@ public struct Macie2: AWSService {
     /// Retrieves a subset of information about the sensitivity inspection template for an account.
     @Sendable
     @inlinable
-    public func listSensitivityInspectionTemplates(_ input: ListSensitivityInspectionTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSensitivityInspectionTemplatesResponse {
+    public func listSensitivityInspectionTemplates(_ input: ListSensitivityInspectionTemplatesRequest, logger: Logger = .current) async throws -> ListSensitivityInspectionTemplatesResponse {
         try await self.client.execute(
             operation: "ListSensitivityInspectionTemplates", 
             path: "/templates/sensitivity-inspections", 
@@ -1961,7 +1961,7 @@ public struct Macie2: AWSService {
     public func listSensitivityInspectionTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSensitivityInspectionTemplatesResponse {
         let input = ListSensitivityInspectionTemplatesRequest(
             maxResults: maxResults, 
@@ -1973,7 +1973,7 @@ public struct Macie2: AWSService {
     /// Retrieves the tags (keys and values) that are associated with an Amazon Macie resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1991,7 +1991,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2002,7 +2002,7 @@ public struct Macie2: AWSService {
     /// Adds or updates the configuration settings for storing data classification results.
     @Sendable
     @inlinable
-    public func putClassificationExportConfiguration(_ input: PutClassificationExportConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutClassificationExportConfigurationResponse {
+    public func putClassificationExportConfiguration(_ input: PutClassificationExportConfigurationRequest, logger: Logger = .current) async throws -> PutClassificationExportConfigurationResponse {
         try await self.client.execute(
             operation: "PutClassificationExportConfiguration", 
             path: "/classification-export-configuration", 
@@ -2020,7 +2020,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func putClassificationExportConfiguration(
         configuration: ClassificationExportConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutClassificationExportConfigurationResponse {
         let input = PutClassificationExportConfigurationRequest(
             configuration: configuration
@@ -2031,7 +2031,7 @@ public struct Macie2: AWSService {
     /// Updates the configuration settings for publishing findings to Security Hub.
     @Sendable
     @inlinable
-    public func putFindingsPublicationConfiguration(_ input: PutFindingsPublicationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFindingsPublicationConfigurationResponse {
+    public func putFindingsPublicationConfiguration(_ input: PutFindingsPublicationConfigurationRequest, logger: Logger = .current) async throws -> PutFindingsPublicationConfigurationResponse {
         try await self.client.execute(
             operation: "PutFindingsPublicationConfiguration", 
             path: "/findings-publication-configuration", 
@@ -2051,7 +2051,7 @@ public struct Macie2: AWSService {
     public func putFindingsPublicationConfiguration(
         clientToken: String? = PutFindingsPublicationConfigurationRequest.idempotencyToken(),
         securityHubConfiguration: SecurityHubConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFindingsPublicationConfigurationResponse {
         let input = PutFindingsPublicationConfigurationRequest(
             clientToken: clientToken, 
@@ -2063,7 +2063,7 @@ public struct Macie2: AWSService {
     /// Retrieves (queries) statistical data and other information about Amazon Web Services resources that Amazon Macie monitors and analyzes for an account.
     @Sendable
     @inlinable
-    public func searchResources(_ input: SearchResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchResourcesResponse {
+    public func searchResources(_ input: SearchResourcesRequest, logger: Logger = .current) async throws -> SearchResourcesResponse {
         try await self.client.execute(
             operation: "SearchResources", 
             path: "/datasources/search-resources", 
@@ -2087,7 +2087,7 @@ public struct Macie2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: SearchResourcesSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchResourcesResponse {
         let input = SearchResourcesRequest(
             bucketCriteria: bucketCriteria, 
@@ -2101,7 +2101,7 @@ public struct Macie2: AWSService {
     /// Adds or updates one or more tags (keys and values) that are associated with an Amazon Macie resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2121,7 +2121,7 @@ public struct Macie2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2133,7 +2133,7 @@ public struct Macie2: AWSService {
     /// Tests criteria for a custom data identifier.
     @Sendable
     @inlinable
-    public func testCustomDataIdentifier(_ input: TestCustomDataIdentifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestCustomDataIdentifierResponse {
+    public func testCustomDataIdentifier(_ input: TestCustomDataIdentifierRequest, logger: Logger = .current) async throws -> TestCustomDataIdentifierResponse {
         try await self.client.execute(
             operation: "TestCustomDataIdentifier", 
             path: "/custom-data-identifiers/test", 
@@ -2159,7 +2159,7 @@ public struct Macie2: AWSService {
         maximumMatchDistance: Int? = nil,
         regex: String? = nil,
         sampleText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestCustomDataIdentifierResponse {
         let input = TestCustomDataIdentifierRequest(
             ignoreWords: ignoreWords, 
@@ -2174,7 +2174,7 @@ public struct Macie2: AWSService {
     /// Removes one or more tags (keys and values) from an Amazon Macie resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -2194,7 +2194,7 @@ public struct Macie2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2206,7 +2206,7 @@ public struct Macie2: AWSService {
     /// Updates the settings for an allow list.
     @Sendable
     @inlinable
-    public func updateAllowList(_ input: UpdateAllowListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAllowListResponse {
+    public func updateAllowList(_ input: UpdateAllowListRequest, logger: Logger = .current) async throws -> UpdateAllowListResponse {
         try await self.client.execute(
             operation: "UpdateAllowList", 
             path: "/allow-lists/{id}", 
@@ -2230,7 +2230,7 @@ public struct Macie2: AWSService {
         description: String? = nil,
         id: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAllowListResponse {
         let input = UpdateAllowListRequest(
             criteria: criteria, 
@@ -2244,7 +2244,7 @@ public struct Macie2: AWSService {
     /// Changes the configuration settings and status of automated sensitive data discovery for an organization or standalone account.
     @Sendable
     @inlinable
-    public func updateAutomatedDiscoveryConfiguration(_ input: UpdateAutomatedDiscoveryConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutomatedDiscoveryConfigurationResponse {
+    public func updateAutomatedDiscoveryConfiguration(_ input: UpdateAutomatedDiscoveryConfigurationRequest, logger: Logger = .current) async throws -> UpdateAutomatedDiscoveryConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateAutomatedDiscoveryConfiguration", 
             path: "/automated-discovery/configuration", 
@@ -2264,7 +2264,7 @@ public struct Macie2: AWSService {
     public func updateAutomatedDiscoveryConfiguration(
         autoEnableOrganizationMembers: AutoEnableMode? = nil,
         status: AutomatedDiscoveryStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutomatedDiscoveryConfigurationResponse {
         let input = UpdateAutomatedDiscoveryConfigurationRequest(
             autoEnableOrganizationMembers: autoEnableOrganizationMembers, 
@@ -2276,7 +2276,7 @@ public struct Macie2: AWSService {
     /// Changes the status of a classification job.
     @Sendable
     @inlinable
-    public func updateClassificationJob(_ input: UpdateClassificationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClassificationJobResponse {
+    public func updateClassificationJob(_ input: UpdateClassificationJobRequest, logger: Logger = .current) async throws -> UpdateClassificationJobResponse {
         try await self.client.execute(
             operation: "UpdateClassificationJob", 
             path: "/jobs/{jobId}", 
@@ -2296,7 +2296,7 @@ public struct Macie2: AWSService {
     public func updateClassificationJob(
         jobId: String,
         jobStatus: JobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClassificationJobResponse {
         let input = UpdateClassificationJobRequest(
             jobId: jobId, 
@@ -2308,7 +2308,7 @@ public struct Macie2: AWSService {
     /// Updates the classification scope settings for an account.
     @Sendable
     @inlinable
-    public func updateClassificationScope(_ input: UpdateClassificationScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClassificationScopeResponse {
+    public func updateClassificationScope(_ input: UpdateClassificationScopeRequest, logger: Logger = .current) async throws -> UpdateClassificationScopeResponse {
         try await self.client.execute(
             operation: "UpdateClassificationScope", 
             path: "/classification-scopes/{id}", 
@@ -2328,7 +2328,7 @@ public struct Macie2: AWSService {
     public func updateClassificationScope(
         id: String,
         s3: S3ClassificationScopeUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClassificationScopeResponse {
         let input = UpdateClassificationScopeRequest(
             id: id, 
@@ -2340,7 +2340,7 @@ public struct Macie2: AWSService {
     /// Updates the criteria and other settings for a findings filter.
     @Sendable
     @inlinable
-    public func updateFindingsFilter(_ input: UpdateFindingsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFindingsFilterResponse {
+    public func updateFindingsFilter(_ input: UpdateFindingsFilterRequest, logger: Logger = .current) async throws -> UpdateFindingsFilterResponse {
         try await self.client.execute(
             operation: "UpdateFindingsFilter", 
             path: "/findingsfilters/{id}", 
@@ -2370,7 +2370,7 @@ public struct Macie2: AWSService {
         id: String,
         name: String? = nil,
         position: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFindingsFilterResponse {
         let input = UpdateFindingsFilterRequest(
             action: action, 
@@ -2387,7 +2387,7 @@ public struct Macie2: AWSService {
     /// Suspends or re-enables Amazon Macie, or updates the configuration settings for a Macie account.
     @Sendable
     @inlinable
-    public func updateMacieSession(_ input: UpdateMacieSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMacieSessionResponse {
+    public func updateMacieSession(_ input: UpdateMacieSessionRequest, logger: Logger = .current) async throws -> UpdateMacieSessionResponse {
         try await self.client.execute(
             operation: "UpdateMacieSession", 
             path: "/macie", 
@@ -2407,7 +2407,7 @@ public struct Macie2: AWSService {
     public func updateMacieSession(
         findingPublishingFrequency: FindingPublishingFrequency? = nil,
         status: MacieStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMacieSessionResponse {
         let input = UpdateMacieSessionRequest(
             findingPublishingFrequency: findingPublishingFrequency, 
@@ -2419,7 +2419,7 @@ public struct Macie2: AWSService {
     /// Enables an Amazon Macie administrator to suspend or re-enable Macie for a member account.
     @Sendable
     @inlinable
-    public func updateMemberSession(_ input: UpdateMemberSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMemberSessionResponse {
+    public func updateMemberSession(_ input: UpdateMemberSessionRequest, logger: Logger = .current) async throws -> UpdateMemberSessionResponse {
         try await self.client.execute(
             operation: "UpdateMemberSession", 
             path: "/macie/members/{id}", 
@@ -2439,7 +2439,7 @@ public struct Macie2: AWSService {
     public func updateMemberSession(
         id: String,
         status: MacieStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMemberSessionResponse {
         let input = UpdateMemberSessionRequest(
             id: id, 
@@ -2451,7 +2451,7 @@ public struct Macie2: AWSService {
     /// Updates the Amazon Macie configuration settings for an organization in Organizations.
     @Sendable
     @inlinable
-    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOrganizationConfigurationResponse {
+    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = .current) async throws -> UpdateOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateOrganizationConfiguration", 
             path: "/admin/configuration", 
@@ -2469,7 +2469,7 @@ public struct Macie2: AWSService {
     @inlinable
     public func updateOrganizationConfiguration(
         autoEnable: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOrganizationConfigurationResponse {
         let input = UpdateOrganizationConfigurationRequest(
             autoEnable: autoEnable
@@ -2480,7 +2480,7 @@ public struct Macie2: AWSService {
     /// Updates the sensitivity score for an S3 bucket.
     @Sendable
     @inlinable
-    public func updateResourceProfile(_ input: UpdateResourceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceProfileResponse {
+    public func updateResourceProfile(_ input: UpdateResourceProfileRequest, logger: Logger = .current) async throws -> UpdateResourceProfileResponse {
         try await self.client.execute(
             operation: "UpdateResourceProfile", 
             path: "/resource-profiles", 
@@ -2500,7 +2500,7 @@ public struct Macie2: AWSService {
     public func updateResourceProfile(
         resourceArn: String? = nil,
         sensitivityScoreOverride: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceProfileResponse {
         let input = UpdateResourceProfileRequest(
             resourceArn: resourceArn, 
@@ -2512,7 +2512,7 @@ public struct Macie2: AWSService {
     /// Updates the sensitivity scoring settings for an S3 bucket.
     @Sendable
     @inlinable
-    public func updateResourceProfileDetections(_ input: UpdateResourceProfileDetectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceProfileDetectionsResponse {
+    public func updateResourceProfileDetections(_ input: UpdateResourceProfileDetectionsRequest, logger: Logger = .current) async throws -> UpdateResourceProfileDetectionsResponse {
         try await self.client.execute(
             operation: "UpdateResourceProfileDetections", 
             path: "/resource-profiles/detections", 
@@ -2532,7 +2532,7 @@ public struct Macie2: AWSService {
     public func updateResourceProfileDetections(
         resourceArn: String? = nil,
         suppressDataIdentifiers: [SuppressDataIdentifier]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceProfileDetectionsResponse {
         let input = UpdateResourceProfileDetectionsRequest(
             resourceArn: resourceArn, 
@@ -2544,7 +2544,7 @@ public struct Macie2: AWSService {
     /// Updates the status and configuration settings for retrieving occurrences of sensitive data reported by findings.
     @Sendable
     @inlinable
-    public func updateRevealConfiguration(_ input: UpdateRevealConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRevealConfigurationResponse {
+    public func updateRevealConfiguration(_ input: UpdateRevealConfigurationRequest, logger: Logger = .current) async throws -> UpdateRevealConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateRevealConfiguration", 
             path: "/reveal-configuration", 
@@ -2564,7 +2564,7 @@ public struct Macie2: AWSService {
     public func updateRevealConfiguration(
         configuration: RevealConfiguration? = nil,
         retrievalConfiguration: UpdateRetrievalConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRevealConfigurationResponse {
         let input = UpdateRevealConfigurationRequest(
             configuration: configuration, 
@@ -2576,7 +2576,7 @@ public struct Macie2: AWSService {
     /// Updates the settings for the sensitivity inspection template for an account.
     @Sendable
     @inlinable
-    public func updateSensitivityInspectionTemplate(_ input: UpdateSensitivityInspectionTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSensitivityInspectionTemplateResponse {
+    public func updateSensitivityInspectionTemplate(_ input: UpdateSensitivityInspectionTemplateRequest, logger: Logger = .current) async throws -> UpdateSensitivityInspectionTemplateResponse {
         try await self.client.execute(
             operation: "UpdateSensitivityInspectionTemplate", 
             path: "/templates/sensitivity-inspections/{id}", 
@@ -2600,7 +2600,7 @@ public struct Macie2: AWSService {
         excludes: SensitivityInspectionTemplateExcludes? = nil,
         id: String,
         includes: SensitivityInspectionTemplateIncludes? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSensitivityInspectionTemplateResponse {
         let input = UpdateSensitivityInspectionTemplateRequest(
             description: description, 
@@ -2633,7 +2633,7 @@ extension Macie2 {
     @inlinable
     public func describeBucketsPaginator(
         _ input: DescribeBucketsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBucketsRequest, DescribeBucketsResponse> {
         return .init(
             input: input,
@@ -2655,7 +2655,7 @@ extension Macie2 {
         criteria: [String: BucketCriteriaAdditionalProperties]? = nil,
         maxResults: Int? = nil,
         sortCriteria: BucketSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBucketsRequest, DescribeBucketsResponse> {
         let input = DescribeBucketsRequest(
             criteria: criteria, 
@@ -2673,7 +2673,7 @@ extension Macie2 {
     @inlinable
     public func getUsageStatisticsPaginator(
         _ input: GetUsageStatisticsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUsageStatisticsRequest, GetUsageStatisticsResponse> {
         return .init(
             input: input,
@@ -2697,7 +2697,7 @@ extension Macie2 {
         maxResults: Int? = nil,
         sortBy: UsageStatisticsSortBy? = nil,
         timeRange: TimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUsageStatisticsRequest, GetUsageStatisticsResponse> {
         let input = GetUsageStatisticsRequest(
             filterBy: filterBy, 
@@ -2716,7 +2716,7 @@ extension Macie2 {
     @inlinable
     public func listAllowListsPaginator(
         _ input: ListAllowListsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAllowListsRequest, ListAllowListsResponse> {
         return .init(
             input: input,
@@ -2734,7 +2734,7 @@ extension Macie2 {
     @inlinable
     public func listAllowListsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAllowListsRequest, ListAllowListsResponse> {
         let input = ListAllowListsRequest(
             maxResults: maxResults
@@ -2750,7 +2750,7 @@ extension Macie2 {
     @inlinable
     public func listAutomatedDiscoveryAccountsPaginator(
         _ input: ListAutomatedDiscoveryAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomatedDiscoveryAccountsRequest, ListAutomatedDiscoveryAccountsResponse> {
         return .init(
             input: input,
@@ -2770,7 +2770,7 @@ extension Macie2 {
     public func listAutomatedDiscoveryAccountsPaginator(
         accountIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomatedDiscoveryAccountsRequest, ListAutomatedDiscoveryAccountsResponse> {
         let input = ListAutomatedDiscoveryAccountsRequest(
             accountIds: accountIds, 
@@ -2787,7 +2787,7 @@ extension Macie2 {
     @inlinable
     public func listClassificationJobsPaginator(
         _ input: ListClassificationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClassificationJobsRequest, ListClassificationJobsResponse> {
         return .init(
             input: input,
@@ -2809,7 +2809,7 @@ extension Macie2 {
         filterCriteria: ListJobsFilterCriteria? = nil,
         maxResults: Int? = nil,
         sortCriteria: ListJobsSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClassificationJobsRequest, ListClassificationJobsResponse> {
         let input = ListClassificationJobsRequest(
             filterCriteria: filterCriteria, 
@@ -2827,7 +2827,7 @@ extension Macie2 {
     @inlinable
     public func listClassificationScopesPaginator(
         _ input: ListClassificationScopesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClassificationScopesRequest, ListClassificationScopesResponse> {
         return .init(
             input: input,
@@ -2845,7 +2845,7 @@ extension Macie2 {
     @inlinable
     public func listClassificationScopesPaginator(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClassificationScopesRequest, ListClassificationScopesResponse> {
         let input = ListClassificationScopesRequest(
             name: name
@@ -2861,7 +2861,7 @@ extension Macie2 {
     @inlinable
     public func listCustomDataIdentifiersPaginator(
         _ input: ListCustomDataIdentifiersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomDataIdentifiersRequest, ListCustomDataIdentifiersResponse> {
         return .init(
             input: input,
@@ -2879,7 +2879,7 @@ extension Macie2 {
     @inlinable
     public func listCustomDataIdentifiersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomDataIdentifiersRequest, ListCustomDataIdentifiersResponse> {
         let input = ListCustomDataIdentifiersRequest(
             maxResults: maxResults
@@ -2895,7 +2895,7 @@ extension Macie2 {
     @inlinable
     public func listFindingsPaginator(
         _ input: ListFindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFindingsRequest, ListFindingsResponse> {
         return .init(
             input: input,
@@ -2917,7 +2917,7 @@ extension Macie2 {
         findingCriteria: FindingCriteria? = nil,
         maxResults: Int? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFindingsRequest, ListFindingsResponse> {
         let input = ListFindingsRequest(
             findingCriteria: findingCriteria, 
@@ -2935,7 +2935,7 @@ extension Macie2 {
     @inlinable
     public func listFindingsFiltersPaginator(
         _ input: ListFindingsFiltersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFindingsFiltersRequest, ListFindingsFiltersResponse> {
         return .init(
             input: input,
@@ -2953,7 +2953,7 @@ extension Macie2 {
     @inlinable
     public func listFindingsFiltersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFindingsFiltersRequest, ListFindingsFiltersResponse> {
         let input = ListFindingsFiltersRequest(
             maxResults: maxResults
@@ -2969,7 +2969,7 @@ extension Macie2 {
     @inlinable
     public func listInvitationsPaginator(
         _ input: ListInvitationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvitationsRequest, ListInvitationsResponse> {
         return .init(
             input: input,
@@ -2987,7 +2987,7 @@ extension Macie2 {
     @inlinable
     public func listInvitationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvitationsRequest, ListInvitationsResponse> {
         let input = ListInvitationsRequest(
             maxResults: maxResults
@@ -3003,7 +3003,7 @@ extension Macie2 {
     @inlinable
     public func listManagedDataIdentifiersPaginator(
         _ input: ListManagedDataIdentifiersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedDataIdentifiersRequest, ListManagedDataIdentifiersResponse> {
         return .init(
             input: input,
@@ -3019,7 +3019,7 @@ extension Macie2 {
     ///   - logger: Logger used for logging
     @inlinable
     public func listManagedDataIdentifiersPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedDataIdentifiersRequest, ListManagedDataIdentifiersResponse> {
         let input = ListManagedDataIdentifiersRequest(
         )
@@ -3034,7 +3034,7 @@ extension Macie2 {
     @inlinable
     public func listMembersPaginator(
         _ input: ListMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         return .init(
             input: input,
@@ -3054,7 +3054,7 @@ extension Macie2 {
     public func listMembersPaginator(
         maxResults: Int? = nil,
         onlyAssociated: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         let input = ListMembersRequest(
             maxResults: maxResults, 
@@ -3071,7 +3071,7 @@ extension Macie2 {
     @inlinable
     public func listOrganizationAdminAccountsPaginator(
         _ input: ListOrganizationAdminAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationAdminAccountsRequest, ListOrganizationAdminAccountsResponse> {
         return .init(
             input: input,
@@ -3089,7 +3089,7 @@ extension Macie2 {
     @inlinable
     public func listOrganizationAdminAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationAdminAccountsRequest, ListOrganizationAdminAccountsResponse> {
         let input = ListOrganizationAdminAccountsRequest(
             maxResults: maxResults
@@ -3105,7 +3105,7 @@ extension Macie2 {
     @inlinable
     public func listResourceProfileArtifactsPaginator(
         _ input: ListResourceProfileArtifactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceProfileArtifactsRequest, ListResourceProfileArtifactsResponse> {
         return .init(
             input: input,
@@ -3123,7 +3123,7 @@ extension Macie2 {
     @inlinable
     public func listResourceProfileArtifactsPaginator(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceProfileArtifactsRequest, ListResourceProfileArtifactsResponse> {
         let input = ListResourceProfileArtifactsRequest(
             resourceArn: resourceArn
@@ -3139,7 +3139,7 @@ extension Macie2 {
     @inlinable
     public func listResourceProfileDetectionsPaginator(
         _ input: ListResourceProfileDetectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceProfileDetectionsRequest, ListResourceProfileDetectionsResponse> {
         return .init(
             input: input,
@@ -3159,7 +3159,7 @@ extension Macie2 {
     public func listResourceProfileDetectionsPaginator(
         maxResults: Int? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceProfileDetectionsRequest, ListResourceProfileDetectionsResponse> {
         let input = ListResourceProfileDetectionsRequest(
             maxResults: maxResults, 
@@ -3176,7 +3176,7 @@ extension Macie2 {
     @inlinable
     public func listSensitivityInspectionTemplatesPaginator(
         _ input: ListSensitivityInspectionTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSensitivityInspectionTemplatesRequest, ListSensitivityInspectionTemplatesResponse> {
         return .init(
             input: input,
@@ -3194,7 +3194,7 @@ extension Macie2 {
     @inlinable
     public func listSensitivityInspectionTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSensitivityInspectionTemplatesRequest, ListSensitivityInspectionTemplatesResponse> {
         let input = ListSensitivityInspectionTemplatesRequest(
             maxResults: maxResults
@@ -3210,7 +3210,7 @@ extension Macie2 {
     @inlinable
     public func searchResourcesPaginator(
         _ input: SearchResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchResourcesRequest, SearchResourcesResponse> {
         return .init(
             input: input,
@@ -3232,7 +3232,7 @@ extension Macie2 {
         bucketCriteria: SearchResourcesBucketCriteria? = nil,
         maxResults: Int? = nil,
         sortCriteria: SearchResourcesSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchResourcesRequest, SearchResourcesResponse> {
         let input = SearchResourcesRequest(
             bucketCriteria: bucketCriteria, 
@@ -3439,7 +3439,7 @@ extension Macie2 {
     public func waitUntilFindingRevealed(
         _ input: GetSensitiveDataOccurrencesRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetSensitiveDataOccurrencesRequest, _>(
             acceptors: [
@@ -3458,7 +3458,7 @@ extension Macie2 {
     @inlinable
     public func waitUntilFindingRevealed(
         findingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetSensitiveDataOccurrencesRequest(
             findingId: findingId

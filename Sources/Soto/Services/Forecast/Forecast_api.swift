@@ -127,7 +127,7 @@ public struct Forecast: AWSService {
     /// Creates an Amazon Forecast predictor. Amazon Forecast creates predictors with AutoPredictor, which involves applying the optimal combination of algorithms to each time series in your datasets. You can use CreateAutoPredictor to create new predictors or upgrade/retrain existing predictors.  Creating new predictors  The following parameters are required when creating a new predictor:    PredictorName - A unique name for the predictor.    DatasetGroupArn - The ARN of the dataset group used to train the predictor.    ForecastFrequency - The granularity of your forecasts (hourly, daily, weekly, etc).    ForecastHorizon - The number of time-steps that the model predicts. The forecast horizon is also called the prediction length.   When creating a new predictor, do not specify a value for ReferencePredictorArn.  Upgrading and retraining predictors  The following parameters are required when retraining or upgrading a predictor:    PredictorName - A unique name for the predictor.    ReferencePredictorArn - The ARN of the predictor to retrain or upgrade.   When upgrading or retraining a predictor, only specify values for the ReferencePredictorArn and PredictorName.
     @Sendable
     @inlinable
-    public func createAutoPredictor(_ input: CreateAutoPredictorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutoPredictorResponse {
+    public func createAutoPredictor(_ input: CreateAutoPredictorRequest, logger: Logger = .current) async throws -> CreateAutoPredictorResponse {
         try await self.client.execute(
             operation: "CreateAutoPredictor", 
             path: "/", 
@@ -169,7 +169,7 @@ public struct Forecast: AWSService {
         referencePredictorArn: String? = nil,
         tags: [Tag]? = nil,
         timeAlignmentBoundary: TimeAlignmentBoundary? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutoPredictorResponse {
         let input = CreateAutoPredictorRequest(
             dataConfig: dataConfig, 
@@ -192,7 +192,7 @@ public struct Forecast: AWSService {
     /// Creates an Amazon Forecast dataset. The information about the dataset that you provide helps Forecast understand how to consume the data for model training. This includes the following:     DataFrequency - How frequently your historical time-series data is collected.     Domain and  DatasetType - Each dataset has an associated dataset domain and a type within the domain. Amazon Forecast provides a list of predefined domains and types within each domain. For each unique dataset domain and type within the domain, Amazon Forecast requires your data to include a minimum set of predefined fields.     Schema - A schema specifies the fields in the dataset, including the field name and data type.   After creating a dataset, you import your training data into it and add the dataset to a dataset group. You use the dataset group to create a predictor. For more information, see Importing datasets. To get a list of all your datasets, use the ListDatasets operation. For example Forecast datasets, see the Amazon Forecast Sample GitHub repository.  The Status of a dataset must be ACTIVE before you can import training data. Use the DescribeDataset operation to get the status.
     @Sendable
     @inlinable
-    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetResponse {
+    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = .current) async throws -> CreateDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataset", 
             path: "/", 
@@ -222,7 +222,7 @@ public struct Forecast: AWSService {
         encryptionConfig: EncryptionConfig? = nil,
         schema: Schema,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetResponse {
         let input = CreateDatasetRequest(
             dataFrequency: dataFrequency, 
@@ -239,7 +239,7 @@ public struct Forecast: AWSService {
     /// Creates a dataset group, which holds a collection of related datasets. You can add datasets to the dataset group when you create the dataset group, or later by using the UpdateDatasetGroup operation. After creating a dataset group and adding datasets, you use the dataset group when you create a predictor. For more information, see Dataset groups. To get a list of all your datasets groups, use the ListDatasetGroups operation.  The Status of a dataset group must be ACTIVE before you can use the dataset group to create a predictor. To get the status, use the DescribeDatasetGroup operation.
     @Sendable
     @inlinable
-    public func createDatasetGroup(_ input: CreateDatasetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetGroupResponse {
+    public func createDatasetGroup(_ input: CreateDatasetGroupRequest, logger: Logger = .current) async throws -> CreateDatasetGroupResponse {
         try await self.client.execute(
             operation: "CreateDatasetGroup", 
             path: "/", 
@@ -263,7 +263,7 @@ public struct Forecast: AWSService {
         datasetGroupName: String,
         domain: Domain,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetGroupResponse {
         let input = CreateDatasetGroupRequest(
             datasetArns: datasetArns, 
@@ -277,7 +277,7 @@ public struct Forecast: AWSService {
     /// Imports your training data to an Amazon Forecast dataset. You provide the location of your training data in an Amazon Simple Storage Service (Amazon S3) bucket and the Amazon Resource Name (ARN) of the dataset that you want to import the data to. You must specify a DataSource object that includes an Identity and Access Management (IAM) role that Amazon Forecast can assume to access the data, as Amazon Forecast makes a copy of your data and processes it in an internal Amazon Web Services system. For more information, see Set up permissions. The training data must be in CSV or Parquet format. The delimiter must be a comma (,). You can specify the path to a specific file, the S3 bucket, or to a folder in the S3 bucket. For the latter two cases, Amazon Forecast imports all files up to the limit of 10,000 files. Because dataset imports are not aggregated, your most recent dataset import is the one that is used when training a predictor or generating a forecast. Make sure that your most recent dataset import contains all of the data you want to model off of, and not just the new data collected since the previous import. To get a list of all your dataset import jobs, filtered by specified criteria, use the ListDatasetImportJobs operation.
     @Sendable
     @inlinable
-    public func createDatasetImportJob(_ input: CreateDatasetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetImportJobResponse {
+    public func createDatasetImportJob(_ input: CreateDatasetImportJobRequest, logger: Logger = .current) async throws -> CreateDatasetImportJobResponse {
         try await self.client.execute(
             operation: "CreateDatasetImportJob", 
             path: "/", 
@@ -313,7 +313,7 @@ public struct Forecast: AWSService {
         timestampFormat: String? = nil,
         timeZone: String? = nil,
         useGeolocationForTimeZone: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetImportJobResponse {
         let input = CreateDatasetImportJobRequest(
             datasetArn: datasetArn, 
@@ -333,7 +333,7 @@ public struct Forecast: AWSService {
     ///  Explainability is only available for Forecasts and Predictors generated from an AutoPredictor (CreateAutoPredictor)  Creates an Amazon Forecast Explainability. Explainability helps you better understand how the attributes in your datasets impact forecast. Amazon Forecast uses a metric called Impact scores to quantify the relative impact of each attribute and determine whether they increase or decrease forecast values. To enable Forecast Explainability, your predictor must include at least one of the following: related time series, item metadata, or additional datasets like Holidays and the Weather Index. CreateExplainability accepts either a Predictor ARN or Forecast ARN. To receive aggregated Impact scores for all time series and time points in your datasets, provide a Predictor ARN. To receive Impact scores for specific time series and time points, provide a Forecast ARN.  CreateExplainability with a Predictor ARN   You can only have one Explainability resource per predictor. If you already enabled ExplainPredictor in CreateAutoPredictor, that predictor already has an Explainability resource.  The following parameters are required when providing a Predictor ARN:    ExplainabilityName - A unique name for the Explainability.    ResourceArn - The Arn of the predictor.    TimePointGranularity - Must be set to “ALL”.    TimeSeriesGranularity - Must be set to “ALL”.   Do not specify a value for the following parameters:    DataSource - Only valid when TimeSeriesGranularity is “SPECIFIC”.    Schema - Only valid when TimeSeriesGranularity is “SPECIFIC”.    StartDateTime - Only valid when TimePointGranularity is “SPECIFIC”.    EndDateTime - Only valid when TimePointGranularity is “SPECIFIC”.    CreateExplainability with a Forecast ARN   You can specify a maximum of 50 time series and 500 time points.  The following parameters are required when providing a Predictor ARN:    ExplainabilityName - A unique name for the Explainability.    ResourceArn - The Arn of the forecast.    TimePointGranularity - Either “ALL” or “SPECIFIC”.    TimeSeriesGranularity - Either “ALL” or “SPECIFIC”.   If you set TimeSeriesGranularity to “SPECIFIC”, you must also provide the following:    DataSource - The S3 location of the CSV file specifying your time series.    Schema - The Schema defines the attributes and attribute types listed in the Data Source.   If you set TimePointGranularity to “SPECIFIC”, you must also provide the following:    StartDateTime - The first timestamp in the range of time points.    EndDateTime - The last timestamp in the range of time points.
     @Sendable
     @inlinable
-    public func createExplainability(_ input: CreateExplainabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExplainabilityResponse {
+    public func createExplainability(_ input: CreateExplainabilityRequest, logger: Logger = .current) async throws -> CreateExplainabilityResponse {
         try await self.client.execute(
             operation: "CreateExplainability", 
             path: "/", 
@@ -367,7 +367,7 @@ public struct Forecast: AWSService {
         schema: Schema? = nil,
         startDateTime: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExplainabilityResponse {
         let input = CreateExplainabilityRequest(
             dataSource: dataSource, 
@@ -386,7 +386,7 @@ public struct Forecast: AWSService {
     /// Exports an Explainability resource created by the CreateExplainability operation. Exported files are exported to an Amazon Simple Storage Service (Amazon S3) bucket. You must specify a DataDestination object that includes an Amazon S3 bucket and an Identity and Access Management (IAM) role that Amazon Forecast can assume to access the Amazon S3 bucket. For more information, see aws-forecast-iam-roles.  The Status of the export job must be ACTIVE before you can access the export in your Amazon S3 bucket. To get the status, use the DescribeExplainabilityExport operation.
     @Sendable
     @inlinable
-    public func createExplainabilityExport(_ input: CreateExplainabilityExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExplainabilityExportResponse {
+    public func createExplainabilityExport(_ input: CreateExplainabilityExportRequest, logger: Logger = .current) async throws -> CreateExplainabilityExportResponse {
         try await self.client.execute(
             operation: "CreateExplainabilityExport", 
             path: "/", 
@@ -412,7 +412,7 @@ public struct Forecast: AWSService {
         explainabilityExportName: String,
         format: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExplainabilityExportResponse {
         let input = CreateExplainabilityExportRequest(
             destination: destination, 
@@ -427,7 +427,7 @@ public struct Forecast: AWSService {
     /// Creates a forecast for each item in the TARGET_TIME_SERIES dataset that was used to train the predictor. This is known as inference. To retrieve the forecast for a single item at low latency, use the  operation. To export the complete forecast into your Amazon Simple Storage Service (Amazon S3) bucket, use the CreateForecastExportJob operation. The range of the forecast is determined by the ForecastHorizon value, which you specify in the CreatePredictor request. When you query a forecast, you can request a specific date range within the forecast. To get a list of all your forecasts, use the ListForecasts operation.  The forecasts generated by Amazon Forecast are in the same time zone as the dataset that was used to create the predictor.  For more information, see howitworks-forecast.  The Status of the forecast must be ACTIVE before you can query or export the forecast. Use the DescribeForecast operation to get the status.  By default, a forecast includes predictions for every item (item_id) in the dataset group that was used to train the predictor. However, you can use the TimeSeriesSelector object to generate a forecast on a subset of time series. Forecast creation is skipped for any time series that you specify that are not in the input dataset. The forecast export file will not contain these time series or their forecasted values.
     @Sendable
     @inlinable
-    public func createForecast(_ input: CreateForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateForecastResponse {
+    public func createForecast(_ input: CreateForecastRequest, logger: Logger = .current) async throws -> CreateForecastResponse {
         try await self.client.execute(
             operation: "CreateForecast", 
             path: "/", 
@@ -453,7 +453,7 @@ public struct Forecast: AWSService {
         predictorArn: String,
         tags: [Tag]? = nil,
         timeSeriesSelector: TimeSeriesSelector? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateForecastResponse {
         let input = CreateForecastRequest(
             forecastName: forecastName, 
@@ -468,7 +468,7 @@ public struct Forecast: AWSService {
     /// Exports a forecast created by the CreateForecast operation to your Amazon Simple Storage Service (Amazon S3) bucket. The forecast file name will match the following conventions: __ where the  component is in Java SimpleDateFormat (yyyy-MM-ddTHH-mm-ssZ). You must specify a DataDestination object that includes an Identity and Access Management (IAM) role that Amazon Forecast can assume to access the Amazon S3 bucket. For more information, see aws-forecast-iam-roles. For more information, see howitworks-forecast. To get a list of all your forecast export jobs, use the ListForecastExportJobs operation.  The Status of the forecast export job must be ACTIVE before you can access the forecast in your Amazon S3 bucket. To get the status, use the DescribeForecastExportJob operation.
     @Sendable
     @inlinable
-    public func createForecastExportJob(_ input: CreateForecastExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateForecastExportJobResponse {
+    public func createForecastExportJob(_ input: CreateForecastExportJobRequest, logger: Logger = .current) async throws -> CreateForecastExportJobResponse {
         try await self.client.execute(
             operation: "CreateForecastExportJob", 
             path: "/", 
@@ -494,7 +494,7 @@ public struct Forecast: AWSService {
         forecastExportJobName: String,
         format: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateForecastExportJobResponse {
         let input = CreateForecastExportJobRequest(
             destination: destination, 
@@ -509,7 +509,7 @@ public struct Forecast: AWSService {
     /// Creates a predictor monitor resource for an existing auto predictor. Predictor monitoring allows you to see how your predictor's performance changes over time. For more information, see Predictor Monitoring.
     @Sendable
     @inlinable
-    public func createMonitor(_ input: CreateMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMonitorResponse {
+    public func createMonitor(_ input: CreateMonitorRequest, logger: Logger = .current) async throws -> CreateMonitorResponse {
         try await self.client.execute(
             operation: "CreateMonitor", 
             path: "/", 
@@ -531,7 +531,7 @@ public struct Forecast: AWSService {
         monitorName: String,
         resourceArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMonitorResponse {
         let input = CreateMonitorRequest(
             monitorName: monitorName, 
@@ -544,7 +544,7 @@ public struct Forecast: AWSService {
     ///  This operation creates a legacy predictor that does not include all the predictor functionalities provided by Amazon Forecast. To create a predictor that is compatible with all aspects of Forecast, use CreateAutoPredictor.  Creates an Amazon Forecast predictor. In the request, provide a dataset group and either specify an algorithm or let Amazon Forecast choose an algorithm for you using AutoML. If you specify an algorithm, you also can override algorithm-specific hyperparameters. Amazon Forecast uses the algorithm to train a predictor using the latest version of the datasets in the specified dataset group. You can then generate a forecast using the CreateForecast operation. To see the evaluation metrics, use the GetAccuracyMetrics operation.  You can specify a featurization configuration to fill and aggregate the data fields in the TARGET_TIME_SERIES dataset to improve model training. For more information, see FeaturizationConfig. For RELATED_TIME_SERIES datasets, CreatePredictor verifies that the DataFrequency specified when the dataset was created matches the ForecastFrequency. TARGET_TIME_SERIES datasets don't have this restriction. Amazon Forecast also verifies the delimiter and timestamp format. For more information, see howitworks-datasets-groups. By default, predictors are trained and evaluated at the 0.1 (P10), 0.5 (P50), and 0.9 (P90) quantiles. You can choose custom forecast types to train and evaluate your predictor by setting the ForecastTypes.   AutoML  If you want Amazon Forecast to evaluate each algorithm and choose the one that minimizes the objective function, set PerformAutoML to true. The objective function is defined as the mean of the weighted losses over the forecast types. By default, these are the p10, p50, and p90 quantile losses. For more information, see EvaluationResult. When AutoML is enabled, the following properties are disallowed:    AlgorithmArn     HPOConfig     PerformHPO     TrainingParameters    To get a list of all of your predictors, use the ListPredictors operation.  Before you can use the predictor to create a forecast, the Status of the predictor must be ACTIVE, signifying that training has completed. To get the status, use the DescribePredictor operation.
     @Sendable
     @inlinable
-    public func createPredictor(_ input: CreatePredictorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePredictorResponse {
+    public func createPredictor(_ input: CreatePredictorRequest, logger: Logger = .current) async throws -> CreatePredictorResponse {
         try await self.client.execute(
             operation: "CreatePredictor", 
             path: "/", 
@@ -590,7 +590,7 @@ public struct Forecast: AWSService {
         predictorName: String,
         tags: [Tag]? = nil,
         trainingParameters: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePredictorResponse {
         let input = CreatePredictorRequest(
             algorithmArn: algorithmArn, 
@@ -615,7 +615,7 @@ public struct Forecast: AWSService {
     /// Exports backtest forecasts and accuracy metrics generated by the CreateAutoPredictor or CreatePredictor operations. Two folders containing CSV or Parquet files are exported to your specified S3 bucket. The export file names will match the following conventions:  __.csv  The  component is in Java SimpleDate format (yyyy-MM-ddTHH-mm-ssZ). You must specify a DataDestination object that includes an Amazon S3 bucket and an Identity and Access Management (IAM) role that Amazon Forecast can assume to access the Amazon S3 bucket. For more information, see aws-forecast-iam-roles.  The Status of the export job must be ACTIVE before you can access the export in your Amazon S3 bucket. To get the status, use the DescribePredictorBacktestExportJob operation.
     @Sendable
     @inlinable
-    public func createPredictorBacktestExportJob(_ input: CreatePredictorBacktestExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePredictorBacktestExportJobResponse {
+    public func createPredictorBacktestExportJob(_ input: CreatePredictorBacktestExportJobRequest, logger: Logger = .current) async throws -> CreatePredictorBacktestExportJobResponse {
         try await self.client.execute(
             operation: "CreatePredictorBacktestExportJob", 
             path: "/", 
@@ -641,7 +641,7 @@ public struct Forecast: AWSService {
         predictorArn: String,
         predictorBacktestExportJobName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePredictorBacktestExportJobResponse {
         let input = CreatePredictorBacktestExportJobRequest(
             destination: destination, 
@@ -656,7 +656,7 @@ public struct Forecast: AWSService {
     /// What-if analysis is a scenario modeling technique where you make a hypothetical change to a time series and compare the forecasts generated by these changes against the baseline, unchanged time series. It is important to remember that the purpose of a what-if analysis is to understand how a forecast can change given different modifications to the baseline time series. For example, imagine you are a clothing retailer who is considering an end of season sale to clear space for new styles. After creating a baseline forecast, you can use a what-if analysis to investigate how different sales tactics might affect your goals. You could create a scenario where everything is given a 25% markdown, and another where everything is given a fixed dollar markdown. You could create a scenario where the sale lasts for one week and another where the sale lasts for one month. With a what-if analysis, you can compare many different scenarios against each other. Note that a what-if analysis is meant to display what the forecasting model has learned and how it will behave in the scenarios that you are evaluating. Do not blindly use the results of the what-if analysis to make business decisions. For instance, forecasts might not be accurate for novel scenarios where there is no reference available to determine whether a forecast is good. The TimeSeriesSelector object defines the items that you want in the what-if analysis.
     @Sendable
     @inlinable
-    public func createWhatIfAnalysis(_ input: CreateWhatIfAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWhatIfAnalysisResponse {
+    public func createWhatIfAnalysis(_ input: CreateWhatIfAnalysisRequest, logger: Logger = .current) async throws -> CreateWhatIfAnalysisResponse {
         try await self.client.execute(
             operation: "CreateWhatIfAnalysis", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct Forecast: AWSService {
         tags: [Tag]? = nil,
         timeSeriesSelector: TimeSeriesSelector? = nil,
         whatIfAnalysisName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWhatIfAnalysisResponse {
         let input = CreateWhatIfAnalysisRequest(
             forecastArn: forecastArn, 
@@ -694,7 +694,7 @@ public struct Forecast: AWSService {
     /// A what-if forecast is a forecast that is created from a modified version of the baseline forecast. Each what-if forecast incorporates either a replacement dataset or a set of transformations to the original dataset.
     @Sendable
     @inlinable
-    public func createWhatIfForecast(_ input: CreateWhatIfForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWhatIfForecastResponse {
+    public func createWhatIfForecast(_ input: CreateWhatIfForecastRequest, logger: Logger = .current) async throws -> CreateWhatIfForecastResponse {
         try await self.client.execute(
             operation: "CreateWhatIfForecast", 
             path: "/", 
@@ -720,7 +720,7 @@ public struct Forecast: AWSService {
         timeSeriesTransformations: [TimeSeriesTransformation]? = nil,
         whatIfAnalysisArn: String,
         whatIfForecastName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWhatIfForecastResponse {
         let input = CreateWhatIfForecastRequest(
             tags: tags, 
@@ -735,7 +735,7 @@ public struct Forecast: AWSService {
     /// Exports a forecast created by the CreateWhatIfForecast operation to your Amazon Simple Storage Service (Amazon S3) bucket. The forecast file name will match the following conventions:  ≈__  The  component is in Java SimpleDateFormat (yyyy-MM-ddTHH-mm-ssZ). You must specify a DataDestination object that includes an Identity and Access Management (IAM) role that Amazon Forecast can assume to access the Amazon S3 bucket. For more information, see aws-forecast-iam-roles. For more information, see howitworks-forecast. To get a list of all your what-if forecast export jobs, use the ListWhatIfForecastExports operation.  The Status of the forecast export job must be ACTIVE before you can access the forecast in your Amazon S3 bucket. To get the status, use the DescribeWhatIfForecastExport operation.
     @Sendable
     @inlinable
-    public func createWhatIfForecastExport(_ input: CreateWhatIfForecastExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWhatIfForecastExportResponse {
+    public func createWhatIfForecastExport(_ input: CreateWhatIfForecastExportRequest, logger: Logger = .current) async throws -> CreateWhatIfForecastExportResponse {
         try await self.client.execute(
             operation: "CreateWhatIfForecastExport", 
             path: "/", 
@@ -761,7 +761,7 @@ public struct Forecast: AWSService {
         tags: [Tag]? = nil,
         whatIfForecastArns: [String],
         whatIfForecastExportName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWhatIfForecastExportResponse {
         let input = CreateWhatIfForecastExportRequest(
             destination: destination, 
@@ -776,7 +776,7 @@ public struct Forecast: AWSService {
     /// Deletes an Amazon Forecast dataset that was created using the CreateDataset operation. You can only delete datasets that have a status of ACTIVE or CREATE_FAILED. To get the status use the DescribeDataset operation.  Forecast does not automatically update any dataset groups that contain the deleted dataset. In order to update the dataset group, use the UpdateDatasetGroup operation, omitting the deleted dataset's ARN.
     @Sendable
     @inlinable
-    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDataset", 
             path: "/", 
@@ -794,7 +794,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteDataset(
         datasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDatasetRequest(
             datasetArn: datasetArn
@@ -805,7 +805,7 @@ public struct Forecast: AWSService {
     /// Deletes a dataset group created using the CreateDatasetGroup operation. You can only delete dataset groups that have a status of ACTIVE, CREATE_FAILED, or UPDATE_FAILED. To get the status, use the DescribeDatasetGroup operation. This operation deletes only the dataset group, not the datasets in the group.
     @Sendable
     @inlinable
-    public func deleteDatasetGroup(_ input: DeleteDatasetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDatasetGroup(_ input: DeleteDatasetGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDatasetGroup", 
             path: "/", 
@@ -823,7 +823,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteDatasetGroup(
         datasetGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDatasetGroupRequest(
             datasetGroupArn: datasetGroupArn
@@ -834,7 +834,7 @@ public struct Forecast: AWSService {
     /// Deletes a dataset import job created using the CreateDatasetImportJob operation. You can delete only dataset import jobs that have a status of ACTIVE or CREATE_FAILED. To get the status, use the DescribeDatasetImportJob operation.
     @Sendable
     @inlinable
-    public func deleteDatasetImportJob(_ input: DeleteDatasetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDatasetImportJob(_ input: DeleteDatasetImportJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDatasetImportJob", 
             path: "/", 
@@ -852,7 +852,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteDatasetImportJob(
         datasetImportJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDatasetImportJobRequest(
             datasetImportJobArn: datasetImportJobArn
@@ -863,7 +863,7 @@ public struct Forecast: AWSService {
     /// Deletes an Explainability resource. You can delete only predictor that have a status of ACTIVE or CREATE_FAILED. To get the status, use the DescribeExplainability operation.
     @Sendable
     @inlinable
-    public func deleteExplainability(_ input: DeleteExplainabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteExplainability(_ input: DeleteExplainabilityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteExplainability", 
             path: "/", 
@@ -881,7 +881,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteExplainability(
         explainabilityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteExplainabilityRequest(
             explainabilityArn: explainabilityArn
@@ -892,7 +892,7 @@ public struct Forecast: AWSService {
     /// Deletes an Explainability export.
     @Sendable
     @inlinable
-    public func deleteExplainabilityExport(_ input: DeleteExplainabilityExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteExplainabilityExport(_ input: DeleteExplainabilityExportRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteExplainabilityExport", 
             path: "/", 
@@ -910,7 +910,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteExplainabilityExport(
         explainabilityExportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteExplainabilityExportRequest(
             explainabilityExportArn: explainabilityExportArn
@@ -921,7 +921,7 @@ public struct Forecast: AWSService {
     /// Deletes a forecast created using the CreateForecast operation. You can delete only forecasts that have a status of ACTIVE or CREATE_FAILED. To get the status, use the DescribeForecast operation. You can't delete a forecast while it is being exported. After a forecast is deleted, you can no longer query the forecast.
     @Sendable
     @inlinable
-    public func deleteForecast(_ input: DeleteForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteForecast(_ input: DeleteForecastRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteForecast", 
             path: "/", 
@@ -939,7 +939,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteForecast(
         forecastArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteForecastRequest(
             forecastArn: forecastArn
@@ -950,7 +950,7 @@ public struct Forecast: AWSService {
     /// Deletes a forecast export job created using the CreateForecastExportJob operation. You can delete only export jobs that have a status of ACTIVE or CREATE_FAILED. To get the status, use the DescribeForecastExportJob operation.
     @Sendable
     @inlinable
-    public func deleteForecastExportJob(_ input: DeleteForecastExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteForecastExportJob(_ input: DeleteForecastExportJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteForecastExportJob", 
             path: "/", 
@@ -968,7 +968,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteForecastExportJob(
         forecastExportJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteForecastExportJobRequest(
             forecastExportJobArn: forecastExportJobArn
@@ -979,7 +979,7 @@ public struct Forecast: AWSService {
     /// Deletes a monitor resource. You can only delete a monitor resource with a status of ACTIVE, ACTIVE_STOPPED, CREATE_FAILED, or CREATE_STOPPED.
     @Sendable
     @inlinable
-    public func deleteMonitor(_ input: DeleteMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMonitor(_ input: DeleteMonitorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMonitor", 
             path: "/", 
@@ -997,7 +997,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteMonitor(
         monitorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMonitorRequest(
             monitorArn: monitorArn
@@ -1008,7 +1008,7 @@ public struct Forecast: AWSService {
     /// Deletes a predictor created using the DescribePredictor or CreatePredictor operations. You can delete only predictor that have a status of ACTIVE or CREATE_FAILED. To get the status, use the DescribePredictor operation.
     @Sendable
     @inlinable
-    public func deletePredictor(_ input: DeletePredictorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePredictor(_ input: DeletePredictorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePredictor", 
             path: "/", 
@@ -1026,7 +1026,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deletePredictor(
         predictorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePredictorRequest(
             predictorArn: predictorArn
@@ -1037,7 +1037,7 @@ public struct Forecast: AWSService {
     /// Deletes a predictor backtest export job.
     @Sendable
     @inlinable
-    public func deletePredictorBacktestExportJob(_ input: DeletePredictorBacktestExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePredictorBacktestExportJob(_ input: DeletePredictorBacktestExportJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePredictorBacktestExportJob", 
             path: "/", 
@@ -1055,7 +1055,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deletePredictorBacktestExportJob(
         predictorBacktestExportJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePredictorBacktestExportJobRequest(
             predictorBacktestExportJobArn: predictorBacktestExportJobArn
@@ -1066,7 +1066,7 @@ public struct Forecast: AWSService {
     /// Deletes an entire resource tree. This operation will delete the parent resource and its child resources. Child resources are resources that were created from another resource. For example, when a forecast is generated from a predictor, the forecast is the child resource and the predictor is the parent resource. Amazon Forecast resources possess the following parent-child resource hierarchies:    Dataset: dataset import jobs    Dataset Group: predictors, predictor backtest export jobs, forecasts, forecast export jobs    Predictor: predictor backtest export jobs, forecasts, forecast export jobs    Forecast: forecast export jobs     DeleteResourceTree will only delete Amazon Forecast resources, and will not delete datasets or exported files stored in Amazon S3.
     @Sendable
     @inlinable
-    public func deleteResourceTree(_ input: DeleteResourceTreeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourceTree(_ input: DeleteResourceTreeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourceTree", 
             path: "/", 
@@ -1084,7 +1084,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteResourceTree(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourceTreeRequest(
             resourceArn: resourceArn
@@ -1095,7 +1095,7 @@ public struct Forecast: AWSService {
     /// Deletes a what-if analysis created using the CreateWhatIfAnalysis operation. You can delete only what-if analyses that have a status of ACTIVE or CREATE_FAILED. To get the status, use the DescribeWhatIfAnalysis operation.  You can't delete a what-if analysis while any of its forecasts are being exported.
     @Sendable
     @inlinable
-    public func deleteWhatIfAnalysis(_ input: DeleteWhatIfAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWhatIfAnalysis(_ input: DeleteWhatIfAnalysisRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWhatIfAnalysis", 
             path: "/", 
@@ -1113,7 +1113,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteWhatIfAnalysis(
         whatIfAnalysisArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWhatIfAnalysisRequest(
             whatIfAnalysisArn: whatIfAnalysisArn
@@ -1124,7 +1124,7 @@ public struct Forecast: AWSService {
     /// Deletes a what-if forecast created using the CreateWhatIfForecast operation. You can delete only what-if forecasts that have a status of ACTIVE or CREATE_FAILED. To get the status, use the DescribeWhatIfForecast operation.  You can't delete a what-if forecast while it is being exported. After a what-if forecast is deleted, you can no longer query the what-if analysis.
     @Sendable
     @inlinable
-    public func deleteWhatIfForecast(_ input: DeleteWhatIfForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWhatIfForecast(_ input: DeleteWhatIfForecastRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWhatIfForecast", 
             path: "/", 
@@ -1142,7 +1142,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteWhatIfForecast(
         whatIfForecastArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWhatIfForecastRequest(
             whatIfForecastArn: whatIfForecastArn
@@ -1153,7 +1153,7 @@ public struct Forecast: AWSService {
     /// Deletes a what-if forecast export created using the CreateWhatIfForecastExport operation. You can delete only what-if forecast exports that have a status of ACTIVE or CREATE_FAILED. To get the status, use the DescribeWhatIfForecastExport operation.
     @Sendable
     @inlinable
-    public func deleteWhatIfForecastExport(_ input: DeleteWhatIfForecastExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWhatIfForecastExport(_ input: DeleteWhatIfForecastExportRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWhatIfForecastExport", 
             path: "/", 
@@ -1171,7 +1171,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func deleteWhatIfForecastExport(
         whatIfForecastExportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWhatIfForecastExportRequest(
             whatIfForecastExportArn: whatIfForecastExportArn
@@ -1182,7 +1182,7 @@ public struct Forecast: AWSService {
     /// Describes a predictor created using the CreateAutoPredictor operation.
     @Sendable
     @inlinable
-    public func describeAutoPredictor(_ input: DescribeAutoPredictorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAutoPredictorResponse {
+    public func describeAutoPredictor(_ input: DescribeAutoPredictorRequest, logger: Logger = .current) async throws -> DescribeAutoPredictorResponse {
         try await self.client.execute(
             operation: "DescribeAutoPredictor", 
             path: "/", 
@@ -1200,7 +1200,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeAutoPredictor(
         predictorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAutoPredictorResponse {
         let input = DescribeAutoPredictorRequest(
             predictorArn: predictorArn
@@ -1211,7 +1211,7 @@ public struct Forecast: AWSService {
     /// Describes an Amazon Forecast dataset created using the CreateDataset operation. In addition to listing the parameters specified in the CreateDataset request, this operation includes the following dataset properties:    CreationTime     LastModificationTime     Status
     @Sendable
     @inlinable
-    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetResponse {
+    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = .current) async throws -> DescribeDatasetResponse {
         try await self.client.execute(
             operation: "DescribeDataset", 
             path: "/", 
@@ -1229,7 +1229,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeDataset(
         datasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetResponse {
         let input = DescribeDatasetRequest(
             datasetArn: datasetArn
@@ -1240,7 +1240,7 @@ public struct Forecast: AWSService {
     /// Describes a dataset group created using the CreateDatasetGroup operation. In addition to listing the parameters provided in the CreateDatasetGroup request, this operation includes the following properties:    DatasetArns - The datasets belonging to the group.    CreationTime     LastModificationTime     Status
     @Sendable
     @inlinable
-    public func describeDatasetGroup(_ input: DescribeDatasetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetGroupResponse {
+    public func describeDatasetGroup(_ input: DescribeDatasetGroupRequest, logger: Logger = .current) async throws -> DescribeDatasetGroupResponse {
         try await self.client.execute(
             operation: "DescribeDatasetGroup", 
             path: "/", 
@@ -1258,7 +1258,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeDatasetGroup(
         datasetGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetGroupResponse {
         let input = DescribeDatasetGroupRequest(
             datasetGroupArn: datasetGroupArn
@@ -1269,7 +1269,7 @@ public struct Forecast: AWSService {
     /// Describes a dataset import job created using the CreateDatasetImportJob operation. In addition to listing the parameters provided in the CreateDatasetImportJob request, this operation includes the following properties:    CreationTime     LastModificationTime     DataSize     FieldStatistics     Status     Message - If an error occurred, information about the error.
     @Sendable
     @inlinable
-    public func describeDatasetImportJob(_ input: DescribeDatasetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetImportJobResponse {
+    public func describeDatasetImportJob(_ input: DescribeDatasetImportJobRequest, logger: Logger = .current) async throws -> DescribeDatasetImportJobResponse {
         try await self.client.execute(
             operation: "DescribeDatasetImportJob", 
             path: "/", 
@@ -1287,7 +1287,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeDatasetImportJob(
         datasetImportJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetImportJobResponse {
         let input = DescribeDatasetImportJobRequest(
             datasetImportJobArn: datasetImportJobArn
@@ -1298,7 +1298,7 @@ public struct Forecast: AWSService {
     /// Describes an Explainability resource created using the CreateExplainability operation.
     @Sendable
     @inlinable
-    public func describeExplainability(_ input: DescribeExplainabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExplainabilityResponse {
+    public func describeExplainability(_ input: DescribeExplainabilityRequest, logger: Logger = .current) async throws -> DescribeExplainabilityResponse {
         try await self.client.execute(
             operation: "DescribeExplainability", 
             path: "/", 
@@ -1316,7 +1316,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeExplainability(
         explainabilityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExplainabilityResponse {
         let input = DescribeExplainabilityRequest(
             explainabilityArn: explainabilityArn
@@ -1327,7 +1327,7 @@ public struct Forecast: AWSService {
     /// Describes an Explainability export created using the CreateExplainabilityExport operation.
     @Sendable
     @inlinable
-    public func describeExplainabilityExport(_ input: DescribeExplainabilityExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExplainabilityExportResponse {
+    public func describeExplainabilityExport(_ input: DescribeExplainabilityExportRequest, logger: Logger = .current) async throws -> DescribeExplainabilityExportResponse {
         try await self.client.execute(
             operation: "DescribeExplainabilityExport", 
             path: "/", 
@@ -1345,7 +1345,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeExplainabilityExport(
         explainabilityExportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExplainabilityExportResponse {
         let input = DescribeExplainabilityExportRequest(
             explainabilityExportArn: explainabilityExportArn
@@ -1356,7 +1356,7 @@ public struct Forecast: AWSService {
     /// Describes a forecast created using the CreateForecast operation. In addition to listing the properties provided in the CreateForecast request, this operation lists the following properties:    DatasetGroupArn - The dataset group that provided the training data.    CreationTime     LastModificationTime     Status     Message - If an error occurred, information about the error.
     @Sendable
     @inlinable
-    public func describeForecast(_ input: DescribeForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeForecastResponse {
+    public func describeForecast(_ input: DescribeForecastRequest, logger: Logger = .current) async throws -> DescribeForecastResponse {
         try await self.client.execute(
             operation: "DescribeForecast", 
             path: "/", 
@@ -1374,7 +1374,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeForecast(
         forecastArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeForecastResponse {
         let input = DescribeForecastRequest(
             forecastArn: forecastArn
@@ -1385,7 +1385,7 @@ public struct Forecast: AWSService {
     /// Describes a forecast export job created using the CreateForecastExportJob operation. In addition to listing the properties provided by the user in the CreateForecastExportJob request, this operation lists the following properties:    CreationTime     LastModificationTime     Status     Message - If an error occurred, information about the error.
     @Sendable
     @inlinable
-    public func describeForecastExportJob(_ input: DescribeForecastExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeForecastExportJobResponse {
+    public func describeForecastExportJob(_ input: DescribeForecastExportJobRequest, logger: Logger = .current) async throws -> DescribeForecastExportJobResponse {
         try await self.client.execute(
             operation: "DescribeForecastExportJob", 
             path: "/", 
@@ -1403,7 +1403,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeForecastExportJob(
         forecastExportJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeForecastExportJobResponse {
         let input = DescribeForecastExportJobRequest(
             forecastExportJobArn: forecastExportJobArn
@@ -1414,7 +1414,7 @@ public struct Forecast: AWSService {
     /// Describes a monitor resource. In addition to listing the properties provided in the CreateMonitor request, this operation lists the following properties:    Baseline     CreationTime     LastEvaluationTime     LastEvaluationState     LastModificationTime     Message     Status
     @Sendable
     @inlinable
-    public func describeMonitor(_ input: DescribeMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMonitorResponse {
+    public func describeMonitor(_ input: DescribeMonitorRequest, logger: Logger = .current) async throws -> DescribeMonitorResponse {
         try await self.client.execute(
             operation: "DescribeMonitor", 
             path: "/", 
@@ -1432,7 +1432,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeMonitor(
         monitorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMonitorResponse {
         let input = DescribeMonitorRequest(
             monitorArn: monitorArn
@@ -1443,7 +1443,7 @@ public struct Forecast: AWSService {
     ///  This operation is only valid for legacy predictors created with CreatePredictor. If you are not using a legacy predictor, use DescribeAutoPredictor.  Describes a predictor created using the CreatePredictor operation. In addition to listing the properties provided in the CreatePredictor request, this operation lists the following properties:    DatasetImportJobArns - The dataset import jobs used to import training data.    AutoMLAlgorithmArns - If AutoML is performed, the algorithms that were evaluated.    CreationTime     LastModificationTime     Status     Message - If an error occurred, information about the error.
     @Sendable
     @inlinable
-    public func describePredictor(_ input: DescribePredictorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePredictorResponse {
+    public func describePredictor(_ input: DescribePredictorRequest, logger: Logger = .current) async throws -> DescribePredictorResponse {
         try await self.client.execute(
             operation: "DescribePredictor", 
             path: "/", 
@@ -1461,7 +1461,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describePredictor(
         predictorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePredictorResponse {
         let input = DescribePredictorRequest(
             predictorArn: predictorArn
@@ -1472,7 +1472,7 @@ public struct Forecast: AWSService {
     /// Describes a predictor backtest export job created using the CreatePredictorBacktestExportJob operation. In addition to listing the properties provided by the user in the CreatePredictorBacktestExportJob request, this operation lists the following properties:    CreationTime     LastModificationTime     Status     Message (if an error occurred)
     @Sendable
     @inlinable
-    public func describePredictorBacktestExportJob(_ input: DescribePredictorBacktestExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePredictorBacktestExportJobResponse {
+    public func describePredictorBacktestExportJob(_ input: DescribePredictorBacktestExportJobRequest, logger: Logger = .current) async throws -> DescribePredictorBacktestExportJobResponse {
         try await self.client.execute(
             operation: "DescribePredictorBacktestExportJob", 
             path: "/", 
@@ -1490,7 +1490,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describePredictorBacktestExportJob(
         predictorBacktestExportJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePredictorBacktestExportJobResponse {
         let input = DescribePredictorBacktestExportJobRequest(
             predictorBacktestExportJobArn: predictorBacktestExportJobArn
@@ -1501,7 +1501,7 @@ public struct Forecast: AWSService {
     /// Describes the what-if analysis created using the CreateWhatIfAnalysis operation. In addition to listing the properties provided in the CreateWhatIfAnalysis request, this operation lists the following properties:    CreationTime     LastModificationTime     Message - If an error occurred, information about the error.    Status
     @Sendable
     @inlinable
-    public func describeWhatIfAnalysis(_ input: DescribeWhatIfAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWhatIfAnalysisResponse {
+    public func describeWhatIfAnalysis(_ input: DescribeWhatIfAnalysisRequest, logger: Logger = .current) async throws -> DescribeWhatIfAnalysisResponse {
         try await self.client.execute(
             operation: "DescribeWhatIfAnalysis", 
             path: "/", 
@@ -1519,7 +1519,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeWhatIfAnalysis(
         whatIfAnalysisArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWhatIfAnalysisResponse {
         let input = DescribeWhatIfAnalysisRequest(
             whatIfAnalysisArn: whatIfAnalysisArn
@@ -1530,7 +1530,7 @@ public struct Forecast: AWSService {
     /// Describes the what-if forecast created using the CreateWhatIfForecast operation. In addition to listing the properties provided in the CreateWhatIfForecast request, this operation lists the following properties:    CreationTime     LastModificationTime     Message - If an error occurred, information about the error.    Status
     @Sendable
     @inlinable
-    public func describeWhatIfForecast(_ input: DescribeWhatIfForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWhatIfForecastResponse {
+    public func describeWhatIfForecast(_ input: DescribeWhatIfForecastRequest, logger: Logger = .current) async throws -> DescribeWhatIfForecastResponse {
         try await self.client.execute(
             operation: "DescribeWhatIfForecast", 
             path: "/", 
@@ -1548,7 +1548,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeWhatIfForecast(
         whatIfForecastArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWhatIfForecastResponse {
         let input = DescribeWhatIfForecastRequest(
             whatIfForecastArn: whatIfForecastArn
@@ -1559,7 +1559,7 @@ public struct Forecast: AWSService {
     /// Describes the what-if forecast export created using the CreateWhatIfForecastExport operation. In addition to listing the properties provided in the CreateWhatIfForecastExport request, this operation lists the following properties:    CreationTime     LastModificationTime     Message - If an error occurred, information about the error.    Status
     @Sendable
     @inlinable
-    public func describeWhatIfForecastExport(_ input: DescribeWhatIfForecastExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWhatIfForecastExportResponse {
+    public func describeWhatIfForecastExport(_ input: DescribeWhatIfForecastExportRequest, logger: Logger = .current) async throws -> DescribeWhatIfForecastExportResponse {
         try await self.client.execute(
             operation: "DescribeWhatIfForecastExport", 
             path: "/", 
@@ -1577,7 +1577,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func describeWhatIfForecastExport(
         whatIfForecastExportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWhatIfForecastExportResponse {
         let input = DescribeWhatIfForecastExportRequest(
             whatIfForecastExportArn: whatIfForecastExportArn
@@ -1588,7 +1588,7 @@ public struct Forecast: AWSService {
     /// Provides metrics on the accuracy of the models that were trained by the CreatePredictor operation. Use metrics to see how well the model performed and to decide whether to use the predictor to generate a forecast. For more information, see Predictor Metrics. This operation generates metrics for each backtest window that was evaluated. The number of backtest windows (NumberOfBacktestWindows) is specified using the EvaluationParameters object, which is optionally included in the CreatePredictor request. If NumberOfBacktestWindows isn't specified, the number defaults to one. The parameters of the filling method determine which items contribute to the metrics. If you want all items to contribute, specify zero. If you want only those items that have complete data in the range being evaluated to contribute, specify nan. For more information, see FeaturizationMethod.  Before you can get accuracy metrics, the Status of the predictor must be ACTIVE, signifying that training has completed. To get the status, use the DescribePredictor operation.
     @Sendable
     @inlinable
-    public func getAccuracyMetrics(_ input: GetAccuracyMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccuracyMetricsResponse {
+    public func getAccuracyMetrics(_ input: GetAccuracyMetricsRequest, logger: Logger = .current) async throws -> GetAccuracyMetricsResponse {
         try await self.client.execute(
             operation: "GetAccuracyMetrics", 
             path: "/", 
@@ -1606,7 +1606,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func getAccuracyMetrics(
         predictorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccuracyMetricsResponse {
         let input = GetAccuracyMetricsRequest(
             predictorArn: predictorArn
@@ -1617,7 +1617,7 @@ public struct Forecast: AWSService {
     /// Returns a list of dataset groups created using the CreateDatasetGroup operation. For each dataset group, this operation returns a summary of its properties, including its Amazon Resource Name (ARN). You can retrieve the complete set of properties by using the dataset group ARN with the DescribeDatasetGroup operation.
     @Sendable
     @inlinable
-    public func listDatasetGroups(_ input: ListDatasetGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetGroupsResponse {
+    public func listDatasetGroups(_ input: ListDatasetGroupsRequest, logger: Logger = .current) async throws -> ListDatasetGroupsResponse {
         try await self.client.execute(
             operation: "ListDatasetGroups", 
             path: "/", 
@@ -1637,7 +1637,7 @@ public struct Forecast: AWSService {
     public func listDatasetGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetGroupsResponse {
         let input = ListDatasetGroupsRequest(
             maxResults: maxResults, 
@@ -1649,7 +1649,7 @@ public struct Forecast: AWSService {
     /// Returns a list of dataset import jobs created using the CreateDatasetImportJob operation. For each import job, this operation returns a summary of its properties, including its Amazon Resource Name (ARN). You can retrieve the complete set of properties by using the ARN with the DescribeDatasetImportJob operation. You can filter the list by providing an array of Filter objects.
     @Sendable
     @inlinable
-    public func listDatasetImportJobs(_ input: ListDatasetImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetImportJobsResponse {
+    public func listDatasetImportJobs(_ input: ListDatasetImportJobsRequest, logger: Logger = .current) async throws -> ListDatasetImportJobsResponse {
         try await self.client.execute(
             operation: "ListDatasetImportJobs", 
             path: "/", 
@@ -1671,7 +1671,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetImportJobsResponse {
         let input = ListDatasetImportJobsRequest(
             filters: filters, 
@@ -1684,7 +1684,7 @@ public struct Forecast: AWSService {
     /// Returns a list of datasets created using the CreateDataset operation. For each dataset, a summary of its properties, including its Amazon Resource Name (ARN), is returned. To retrieve the complete set of properties, use the ARN with the DescribeDataset operation.
     @Sendable
     @inlinable
-    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsResponse {
+    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = .current) async throws -> ListDatasetsResponse {
         try await self.client.execute(
             operation: "ListDatasets", 
             path: "/", 
@@ -1704,7 +1704,7 @@ public struct Forecast: AWSService {
     public func listDatasets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetsResponse {
         let input = ListDatasetsRequest(
             maxResults: maxResults, 
@@ -1716,7 +1716,7 @@ public struct Forecast: AWSService {
     /// Returns a list of Explainability resources created using the CreateExplainability operation. This operation returns a summary for each Explainability. You can filter the list using an array of Filter objects. To retrieve the complete set of properties for a particular Explainability resource, use the ARN with the DescribeExplainability operation.
     @Sendable
     @inlinable
-    public func listExplainabilities(_ input: ListExplainabilitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExplainabilitiesResponse {
+    public func listExplainabilities(_ input: ListExplainabilitiesRequest, logger: Logger = .current) async throws -> ListExplainabilitiesResponse {
         try await self.client.execute(
             operation: "ListExplainabilities", 
             path: "/", 
@@ -1738,7 +1738,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExplainabilitiesResponse {
         let input = ListExplainabilitiesRequest(
             filters: filters, 
@@ -1751,7 +1751,7 @@ public struct Forecast: AWSService {
     /// Returns a list of Explainability exports created using the CreateExplainabilityExport operation. This operation returns a summary for each Explainability export. You can filter the list using an array of Filter objects. To retrieve the complete set of properties for a particular Explainability export, use the ARN with the DescribeExplainability operation.
     @Sendable
     @inlinable
-    public func listExplainabilityExports(_ input: ListExplainabilityExportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExplainabilityExportsResponse {
+    public func listExplainabilityExports(_ input: ListExplainabilityExportsRequest, logger: Logger = .current) async throws -> ListExplainabilityExportsResponse {
         try await self.client.execute(
             operation: "ListExplainabilityExports", 
             path: "/", 
@@ -1773,7 +1773,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExplainabilityExportsResponse {
         let input = ListExplainabilityExportsRequest(
             filters: filters, 
@@ -1786,7 +1786,7 @@ public struct Forecast: AWSService {
     /// Returns a list of forecast export jobs created using the CreateForecastExportJob operation. For each forecast export job, this operation returns a summary of its properties, including its Amazon Resource Name (ARN). To retrieve the complete set of properties, use the ARN with the DescribeForecastExportJob operation. You can filter the list using an array of Filter objects.
     @Sendable
     @inlinable
-    public func listForecastExportJobs(_ input: ListForecastExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListForecastExportJobsResponse {
+    public func listForecastExportJobs(_ input: ListForecastExportJobsRequest, logger: Logger = .current) async throws -> ListForecastExportJobsResponse {
         try await self.client.execute(
             operation: "ListForecastExportJobs", 
             path: "/", 
@@ -1808,7 +1808,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListForecastExportJobsResponse {
         let input = ListForecastExportJobsRequest(
             filters: filters, 
@@ -1821,7 +1821,7 @@ public struct Forecast: AWSService {
     /// Returns a list of forecasts created using the CreateForecast operation. For each forecast, this operation returns a summary of its properties, including its Amazon Resource Name (ARN). To retrieve the complete set of properties, specify the ARN with the DescribeForecast operation. You can filter the list using an array of Filter objects.
     @Sendable
     @inlinable
-    public func listForecasts(_ input: ListForecastsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListForecastsResponse {
+    public func listForecasts(_ input: ListForecastsRequest, logger: Logger = .current) async throws -> ListForecastsResponse {
         try await self.client.execute(
             operation: "ListForecasts", 
             path: "/", 
@@ -1843,7 +1843,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListForecastsResponse {
         let input = ListForecastsRequest(
             filters: filters, 
@@ -1856,7 +1856,7 @@ public struct Forecast: AWSService {
     /// Returns a list of the monitoring evaluation results and predictor events collected by the monitor resource during different windows of time. For information about monitoring see predictor-monitoring. For more information about retrieving monitoring results see Viewing Monitoring Results.
     @Sendable
     @inlinable
-    public func listMonitorEvaluations(_ input: ListMonitorEvaluationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitorEvaluationsResponse {
+    public func listMonitorEvaluations(_ input: ListMonitorEvaluationsRequest, logger: Logger = .current) async throws -> ListMonitorEvaluationsResponse {
         try await self.client.execute(
             operation: "ListMonitorEvaluations", 
             path: "/", 
@@ -1880,7 +1880,7 @@ public struct Forecast: AWSService {
         maxResults: Int? = nil,
         monitorArn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitorEvaluationsResponse {
         let input = ListMonitorEvaluationsRequest(
             filters: filters, 
@@ -1894,7 +1894,7 @@ public struct Forecast: AWSService {
     /// Returns a list of monitors created with the CreateMonitor operation and CreateAutoPredictor operation. For each monitor resource, this operation returns of a summary of its properties, including its Amazon Resource Name (ARN). You can retrieve a complete set of properties of a monitor resource by specify the monitor's ARN in the DescribeMonitor operation.
     @Sendable
     @inlinable
-    public func listMonitors(_ input: ListMonitorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitorsResponse {
+    public func listMonitors(_ input: ListMonitorsRequest, logger: Logger = .current) async throws -> ListMonitorsResponse {
         try await self.client.execute(
             operation: "ListMonitors", 
             path: "/", 
@@ -1916,7 +1916,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitorsResponse {
         let input = ListMonitorsRequest(
             filters: filters, 
@@ -1929,7 +1929,7 @@ public struct Forecast: AWSService {
     /// Returns a list of predictor backtest export jobs created using the CreatePredictorBacktestExportJob operation. This operation returns a summary for each backtest export job. You can filter the list using an array of Filter objects. To retrieve the complete set of properties for a particular backtest export job, use the ARN with the DescribePredictorBacktestExportJob operation.
     @Sendable
     @inlinable
-    public func listPredictorBacktestExportJobs(_ input: ListPredictorBacktestExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPredictorBacktestExportJobsResponse {
+    public func listPredictorBacktestExportJobs(_ input: ListPredictorBacktestExportJobsRequest, logger: Logger = .current) async throws -> ListPredictorBacktestExportJobsResponse {
         try await self.client.execute(
             operation: "ListPredictorBacktestExportJobs", 
             path: "/", 
@@ -1951,7 +1951,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPredictorBacktestExportJobsResponse {
         let input = ListPredictorBacktestExportJobsRequest(
             filters: filters, 
@@ -1964,7 +1964,7 @@ public struct Forecast: AWSService {
     /// Returns a list of predictors created using the CreateAutoPredictor or CreatePredictor operations. For each predictor, this operation returns a summary of its properties, including its Amazon Resource Name (ARN).  You can retrieve the complete set of properties by using the ARN with the DescribeAutoPredictor and DescribePredictor operations. You can filter the list using an array of Filter objects.
     @Sendable
     @inlinable
-    public func listPredictors(_ input: ListPredictorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPredictorsResponse {
+    public func listPredictors(_ input: ListPredictorsRequest, logger: Logger = .current) async throws -> ListPredictorsResponse {
         try await self.client.execute(
             operation: "ListPredictors", 
             path: "/", 
@@ -1986,7 +1986,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPredictorsResponse {
         let input = ListPredictorsRequest(
             filters: filters, 
@@ -1999,7 +1999,7 @@ public struct Forecast: AWSService {
     /// Lists the tags for an Amazon Forecast resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2017,7 +2017,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2028,7 +2028,7 @@ public struct Forecast: AWSService {
     /// Returns a list of what-if analyses created using the CreateWhatIfAnalysis operation. For each what-if analysis, this operation returns a summary of its properties, including its Amazon Resource Name (ARN). You can retrieve the complete set of properties by using the what-if analysis ARN with the DescribeWhatIfAnalysis operation.
     @Sendable
     @inlinable
-    public func listWhatIfAnalyses(_ input: ListWhatIfAnalysesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWhatIfAnalysesResponse {
+    public func listWhatIfAnalyses(_ input: ListWhatIfAnalysesRequest, logger: Logger = .current) async throws -> ListWhatIfAnalysesResponse {
         try await self.client.execute(
             operation: "ListWhatIfAnalyses", 
             path: "/", 
@@ -2050,7 +2050,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWhatIfAnalysesResponse {
         let input = ListWhatIfAnalysesRequest(
             filters: filters, 
@@ -2063,7 +2063,7 @@ public struct Forecast: AWSService {
     /// Returns a list of what-if forecast exports created using the CreateWhatIfForecastExport operation. For each what-if forecast export, this operation returns a summary of its properties, including its Amazon Resource Name (ARN). You can retrieve the complete set of properties by using the what-if forecast export ARN with the DescribeWhatIfForecastExport operation.
     @Sendable
     @inlinable
-    public func listWhatIfForecastExports(_ input: ListWhatIfForecastExportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWhatIfForecastExportsResponse {
+    public func listWhatIfForecastExports(_ input: ListWhatIfForecastExportsRequest, logger: Logger = .current) async throws -> ListWhatIfForecastExportsResponse {
         try await self.client.execute(
             operation: "ListWhatIfForecastExports", 
             path: "/", 
@@ -2085,7 +2085,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWhatIfForecastExportsResponse {
         let input = ListWhatIfForecastExportsRequest(
             filters: filters, 
@@ -2098,7 +2098,7 @@ public struct Forecast: AWSService {
     /// Returns a list of what-if forecasts created using the CreateWhatIfForecast operation. For each what-if forecast, this operation returns a summary of its properties, including its Amazon Resource Name (ARN). You can retrieve the complete set of properties by using the what-if forecast ARN with the DescribeWhatIfForecast operation.
     @Sendable
     @inlinable
-    public func listWhatIfForecasts(_ input: ListWhatIfForecastsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWhatIfForecastsResponse {
+    public func listWhatIfForecasts(_ input: ListWhatIfForecastsRequest, logger: Logger = .current) async throws -> ListWhatIfForecastsResponse {
         try await self.client.execute(
             operation: "ListWhatIfForecasts", 
             path: "/", 
@@ -2120,7 +2120,7 @@ public struct Forecast: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWhatIfForecastsResponse {
         let input = ListWhatIfForecastsRequest(
             filters: filters, 
@@ -2133,7 +2133,7 @@ public struct Forecast: AWSService {
     /// Resumes a stopped monitor resource.
     @Sendable
     @inlinable
-    public func resumeResource(_ input: ResumeResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func resumeResource(_ input: ResumeResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ResumeResource", 
             path: "/", 
@@ -2151,7 +2151,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func resumeResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ResumeResourceRequest(
             resourceArn: resourceArn
@@ -2162,7 +2162,7 @@ public struct Forecast: AWSService {
     /// Stops a resource. The resource undergoes the following states: CREATE_STOPPING and CREATE_STOPPED. You cannot resume a resource once it has been stopped. This operation can be applied to the following resources (and their corresponding child resources):   Dataset Import Job   Predictor Job   Forecast Job   Forecast Export Job   Predictor Backtest Export Job   Explainability Job   Explainability Export Job
     @Sendable
     @inlinable
-    public func stopResource(_ input: StopResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopResource(_ input: StopResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopResource", 
             path: "/", 
@@ -2180,7 +2180,7 @@ public struct Forecast: AWSService {
     @inlinable
     public func stopResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopResourceRequest(
             resourceArn: resourceArn
@@ -2191,7 +2191,7 @@ public struct Forecast: AWSService {
     /// Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2211,7 +2211,7 @@ public struct Forecast: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2223,7 +2223,7 @@ public struct Forecast: AWSService {
     /// Deletes the specified tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2243,7 +2243,7 @@ public struct Forecast: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2255,7 +2255,7 @@ public struct Forecast: AWSService {
     /// Replaces the datasets in a dataset group with the specified datasets.  The Status of the dataset group must be ACTIVE before you can use the dataset group to create a predictor. Use the DescribeDatasetGroup operation to get the status.
     @Sendable
     @inlinable
-    public func updateDatasetGroup(_ input: UpdateDatasetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatasetGroupResponse {
+    public func updateDatasetGroup(_ input: UpdateDatasetGroupRequest, logger: Logger = .current) async throws -> UpdateDatasetGroupResponse {
         try await self.client.execute(
             operation: "UpdateDatasetGroup", 
             path: "/", 
@@ -2275,7 +2275,7 @@ public struct Forecast: AWSService {
     public func updateDatasetGroup(
         datasetArns: [String],
         datasetGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatasetGroupResponse {
         let input = UpdateDatasetGroupRequest(
             datasetArns: datasetArns, 
@@ -2306,7 +2306,7 @@ extension Forecast {
     @inlinable
     public func listDatasetGroupsPaginator(
         _ input: ListDatasetGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetGroupsRequest, ListDatasetGroupsResponse> {
         return .init(
             input: input,
@@ -2324,7 +2324,7 @@ extension Forecast {
     @inlinable
     public func listDatasetGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetGroupsRequest, ListDatasetGroupsResponse> {
         let input = ListDatasetGroupsRequest(
             maxResults: maxResults
@@ -2340,7 +2340,7 @@ extension Forecast {
     @inlinable
     public func listDatasetImportJobsPaginator(
         _ input: ListDatasetImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetImportJobsRequest, ListDatasetImportJobsResponse> {
         return .init(
             input: input,
@@ -2360,7 +2360,7 @@ extension Forecast {
     public func listDatasetImportJobsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetImportJobsRequest, ListDatasetImportJobsResponse> {
         let input = ListDatasetImportJobsRequest(
             filters: filters, 
@@ -2377,7 +2377,7 @@ extension Forecast {
     @inlinable
     public func listDatasetsPaginator(
         _ input: ListDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         return .init(
             input: input,
@@ -2395,7 +2395,7 @@ extension Forecast {
     @inlinable
     public func listDatasetsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         let input = ListDatasetsRequest(
             maxResults: maxResults
@@ -2411,7 +2411,7 @@ extension Forecast {
     @inlinable
     public func listExplainabilitiesPaginator(
         _ input: ListExplainabilitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExplainabilitiesRequest, ListExplainabilitiesResponse> {
         return .init(
             input: input,
@@ -2431,7 +2431,7 @@ extension Forecast {
     public func listExplainabilitiesPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExplainabilitiesRequest, ListExplainabilitiesResponse> {
         let input = ListExplainabilitiesRequest(
             filters: filters, 
@@ -2448,7 +2448,7 @@ extension Forecast {
     @inlinable
     public func listExplainabilityExportsPaginator(
         _ input: ListExplainabilityExportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExplainabilityExportsRequest, ListExplainabilityExportsResponse> {
         return .init(
             input: input,
@@ -2468,7 +2468,7 @@ extension Forecast {
     public func listExplainabilityExportsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExplainabilityExportsRequest, ListExplainabilityExportsResponse> {
         let input = ListExplainabilityExportsRequest(
             filters: filters, 
@@ -2485,7 +2485,7 @@ extension Forecast {
     @inlinable
     public func listForecastExportJobsPaginator(
         _ input: ListForecastExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListForecastExportJobsRequest, ListForecastExportJobsResponse> {
         return .init(
             input: input,
@@ -2505,7 +2505,7 @@ extension Forecast {
     public func listForecastExportJobsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListForecastExportJobsRequest, ListForecastExportJobsResponse> {
         let input = ListForecastExportJobsRequest(
             filters: filters, 
@@ -2522,7 +2522,7 @@ extension Forecast {
     @inlinable
     public func listForecastsPaginator(
         _ input: ListForecastsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListForecastsRequest, ListForecastsResponse> {
         return .init(
             input: input,
@@ -2542,7 +2542,7 @@ extension Forecast {
     public func listForecastsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListForecastsRequest, ListForecastsResponse> {
         let input = ListForecastsRequest(
             filters: filters, 
@@ -2559,7 +2559,7 @@ extension Forecast {
     @inlinable
     public func listMonitorEvaluationsPaginator(
         _ input: ListMonitorEvaluationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitorEvaluationsRequest, ListMonitorEvaluationsResponse> {
         return .init(
             input: input,
@@ -2581,7 +2581,7 @@ extension Forecast {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         monitorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitorEvaluationsRequest, ListMonitorEvaluationsResponse> {
         let input = ListMonitorEvaluationsRequest(
             filters: filters, 
@@ -2599,7 +2599,7 @@ extension Forecast {
     @inlinable
     public func listMonitorsPaginator(
         _ input: ListMonitorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitorsRequest, ListMonitorsResponse> {
         return .init(
             input: input,
@@ -2619,7 +2619,7 @@ extension Forecast {
     public func listMonitorsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitorsRequest, ListMonitorsResponse> {
         let input = ListMonitorsRequest(
             filters: filters, 
@@ -2636,7 +2636,7 @@ extension Forecast {
     @inlinable
     public func listPredictorBacktestExportJobsPaginator(
         _ input: ListPredictorBacktestExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPredictorBacktestExportJobsRequest, ListPredictorBacktestExportJobsResponse> {
         return .init(
             input: input,
@@ -2656,7 +2656,7 @@ extension Forecast {
     public func listPredictorBacktestExportJobsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPredictorBacktestExportJobsRequest, ListPredictorBacktestExportJobsResponse> {
         let input = ListPredictorBacktestExportJobsRequest(
             filters: filters, 
@@ -2673,7 +2673,7 @@ extension Forecast {
     @inlinable
     public func listPredictorsPaginator(
         _ input: ListPredictorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPredictorsRequest, ListPredictorsResponse> {
         return .init(
             input: input,
@@ -2693,7 +2693,7 @@ extension Forecast {
     public func listPredictorsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPredictorsRequest, ListPredictorsResponse> {
         let input = ListPredictorsRequest(
             filters: filters, 
@@ -2710,7 +2710,7 @@ extension Forecast {
     @inlinable
     public func listWhatIfAnalysesPaginator(
         _ input: ListWhatIfAnalysesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWhatIfAnalysesRequest, ListWhatIfAnalysesResponse> {
         return .init(
             input: input,
@@ -2730,7 +2730,7 @@ extension Forecast {
     public func listWhatIfAnalysesPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWhatIfAnalysesRequest, ListWhatIfAnalysesResponse> {
         let input = ListWhatIfAnalysesRequest(
             filters: filters, 
@@ -2747,7 +2747,7 @@ extension Forecast {
     @inlinable
     public func listWhatIfForecastExportsPaginator(
         _ input: ListWhatIfForecastExportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWhatIfForecastExportsRequest, ListWhatIfForecastExportsResponse> {
         return .init(
             input: input,
@@ -2767,7 +2767,7 @@ extension Forecast {
     public func listWhatIfForecastExportsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWhatIfForecastExportsRequest, ListWhatIfForecastExportsResponse> {
         let input = ListWhatIfForecastExportsRequest(
             filters: filters, 
@@ -2784,7 +2784,7 @@ extension Forecast {
     @inlinable
     public func listWhatIfForecastsPaginator(
         _ input: ListWhatIfForecastsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWhatIfForecastsRequest, ListWhatIfForecastsResponse> {
         return .init(
             input: input,
@@ -2804,7 +2804,7 @@ extension Forecast {
     public func listWhatIfForecastsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWhatIfForecastsRequest, ListWhatIfForecastsResponse> {
         let input = ListWhatIfForecastsRequest(
             filters: filters, 

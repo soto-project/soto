@@ -118,7 +118,7 @@ public struct SSMGuiConnect: AWSService {
     /// Deletes the preferences for recording RDP connections.
     @Sendable
     @inlinable
-    public func deleteConnectionRecordingPreferences(_ input: DeleteConnectionRecordingPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionRecordingPreferencesResponse {
+    public func deleteConnectionRecordingPreferences(_ input: DeleteConnectionRecordingPreferencesRequest, logger: Logger = .current) async throws -> DeleteConnectionRecordingPreferencesResponse {
         try await self.client.execute(
             operation: "DeleteConnectionRecordingPreferences", 
             path: "/DeleteConnectionRecordingPreferences", 
@@ -136,7 +136,7 @@ public struct SSMGuiConnect: AWSService {
     @inlinable
     public func deleteConnectionRecordingPreferences(
         clientToken: String? = DeleteConnectionRecordingPreferencesRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionRecordingPreferencesResponse {
         let input = DeleteConnectionRecordingPreferencesRequest(
             clientToken: clientToken
@@ -147,7 +147,7 @@ public struct SSMGuiConnect: AWSService {
     /// Returns the preferences specified for recording RDP connections in the requesting Amazon Web Services account and Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func getConnectionRecordingPreferences(logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionRecordingPreferencesResponse {
+    public func getConnectionRecordingPreferences(logger: Logger = .current) async throws -> GetConnectionRecordingPreferencesResponse {
         try await self.client.execute(
             operation: "GetConnectionRecordingPreferences", 
             path: "/GetConnectionRecordingPreferences", 
@@ -160,7 +160,7 @@ public struct SSMGuiConnect: AWSService {
     /// Updates the preferences for recording RDP connections.
     @Sendable
     @inlinable
-    public func updateConnectionRecordingPreferences(_ input: UpdateConnectionRecordingPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionRecordingPreferencesResponse {
+    public func updateConnectionRecordingPreferences(_ input: UpdateConnectionRecordingPreferencesRequest, logger: Logger = .current) async throws -> UpdateConnectionRecordingPreferencesResponse {
         try await self.client.execute(
             operation: "UpdateConnectionRecordingPreferences", 
             path: "/UpdateConnectionRecordingPreferences", 
@@ -180,7 +180,7 @@ public struct SSMGuiConnect: AWSService {
     public func updateConnectionRecordingPreferences(
         clientToken: String? = UpdateConnectionRecordingPreferencesRequest.idempotencyToken(),
         connectionRecordingPreferences: ConnectionRecordingPreferences,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionRecordingPreferencesResponse {
         let input = UpdateConnectionRecordingPreferencesRequest(
             clientToken: clientToken, 

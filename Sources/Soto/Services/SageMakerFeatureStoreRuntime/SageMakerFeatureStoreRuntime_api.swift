@@ -119,7 +119,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     /// Retrieves a batch of Records from a FeatureGroup.
     @Sendable
     @inlinable
-    public func batchGetRecord(_ input: BatchGetRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetRecordResponse {
+    public func batchGetRecord(_ input: BatchGetRecordRequest, logger: Logger = .current) async throws -> BatchGetRecordResponse {
         try await self.client.execute(
             operation: "BatchGetRecord", 
             path: "/BatchGetRecord", 
@@ -139,7 +139,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     public func batchGetRecord(
         expirationTimeResponse: ExpirationTimeResponse? = nil,
         identifiers: [BatchGetRecordIdentifier]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetRecordResponse {
         let input = BatchGetRecordRequest(
             expirationTimeResponse: expirationTimeResponse, 
@@ -151,7 +151,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     /// Writes a batch of Records to one or more FeatureGroups. Use this API for bulk ingestion of records into the OnlineStore and OfflineStore. You can set the ingested records to expire at a given time to live (TTL) duration after the record's event time by specifying the TtlDuration parameter. A request level TtlDuration applies to all entries that do not specify their own TtlDuration.
     @Sendable
     @inlinable
-    public func batchWriteRecord(_ input: BatchWriteRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchWriteRecordResponse {
+    public func batchWriteRecord(_ input: BatchWriteRecordRequest, logger: Logger = .current) async throws -> BatchWriteRecordResponse {
         try await self.client.execute(
             operation: "BatchWriteRecord", 
             path: "/BatchWriteRecord", 
@@ -171,7 +171,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     public func batchWriteRecord(
         entries: [BatchWriteRecordEntry]? = nil,
         ttlDuration: TtlDuration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchWriteRecordResponse {
         let input = BatchWriteRecordRequest(
             entries: entries, 
@@ -183,7 +183,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     /// Deletes a Record from a FeatureGroup in the OnlineStore. Feature Store supports both SoftDelete and HardDelete. For SoftDelete (default), feature columns are set to null and the record is no longer retrievable by GetRecord or BatchGetRecord. For HardDelete, the complete Record is removed from the OnlineStore. In both cases, Feature Store appends the deleted record marker to the OfflineStore. The deleted record marker is a record with the same RecordIdentifer as the original, but with is_deleted value set to True, EventTime set to the delete input EventTime, and other feature values set to null. Note that the EventTime specified in DeleteRecord should be set later than the EventTime of the existing record in the OnlineStore for that RecordIdentifer. If it is not, the deletion does not occur:   For SoftDelete, the existing (not deleted) record remains in the OnlineStore, though the delete record marker is still written to the OfflineStore.    HardDelete returns EventTime: 400 ValidationException to indicate that the delete operation failed. No delete record marker is written to the OfflineStore.   When a record is deleted from the OnlineStore, the deleted record marker is appended to the OfflineStore. If you have the Iceberg table format enabled for your OfflineStore, you can remove all history of a record from the OfflineStore using Amazon Athena or Apache Spark. For information on how to hard delete a record from the OfflineStore with the Iceberg table format enabled, see Delete records from the offline store.
     @Sendable
     @inlinable
-    public func deleteRecord(_ input: DeleteRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRecord(_ input: DeleteRecordRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRecord", 
             path: "/FeatureGroup/{FeatureGroupName}", 
@@ -209,7 +209,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
         featureGroupName: String,
         recordIdentifierValueAsString: String? = nil,
         targetStores: [TargetStore]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRecordRequest(
             deletionMode: deletionMode, 
@@ -224,7 +224,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     /// Use for OnlineStore serving from a FeatureStore. Only the latest records stored in the OnlineStore can be retrieved. If no Record with RecordIdentifierValue is found, then an empty result is returned.
     @Sendable
     @inlinable
-    public func getRecord(_ input: GetRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecordResponse {
+    public func getRecord(_ input: GetRecordRequest, logger: Logger = .current) async throws -> GetRecordResponse {
         try await self.client.execute(
             operation: "GetRecord", 
             path: "/FeatureGroup/{FeatureGroupName}", 
@@ -248,7 +248,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
         featureGroupName: String,
         featureNames: [String]? = nil,
         recordIdentifierValueAsString: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecordResponse {
         let input = GetRecordRequest(
             expirationTimeResponse: expirationTimeResponse, 
@@ -262,7 +262,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     /// Lists the RecordIdentifier values of all records stored in a FeatureGroup's OnlineStore. This enables you to discover which records exist without retrieving the full record data.
     @Sendable
     @inlinable
-    public func listRecords(_ input: ListRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecordsResponse {
+    public func listRecords(_ input: ListRecordsRequest, logger: Logger = .current) async throws -> ListRecordsResponse {
         try await self.client.execute(
             operation: "ListRecords", 
             path: "/FeatureGroup/{FeatureGroupName}/ListRecords", 
@@ -286,7 +286,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
         includeSoftDeletedRecords: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecordsResponse {
         let input = ListRecordsRequest(
             featureGroupName: featureGroupName, 
@@ -300,7 +300,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     /// The PutRecord API is used to ingest a list of Records into your feature group.  If a new record’s EventTime is greater, the new record is written to both the OnlineStore and OfflineStore. Otherwise, the record is a historic record and it is written only to the OfflineStore.  You can specify the ingestion to be applied to the OnlineStore, OfflineStore, or both by using the TargetStores request parameter.  You can set the ingested record to expire at a given time to live (TTL) duration after the record’s event time, ExpiresAt = EventTime + TtlDuration, by specifying the TtlDuration parameter. A record level TtlDuration is set when specifying the TtlDuration parameter using the PutRecord API call. If the input TtlDuration is null or unspecified, TtlDuration is set to the default feature group level TtlDuration. A record level TtlDuration supersedes the group level TtlDuration.
     @Sendable
     @inlinable
-    public func putRecord(_ input: PutRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putRecord(_ input: PutRecordRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutRecord", 
             path: "/FeatureGroup/{FeatureGroupName}", 
@@ -324,7 +324,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
         record: [FeatureValue]? = nil,
         targetStores: [TargetStore]? = nil,
         ttlDuration: TtlDuration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutRecordRequest(
             featureGroupName: featureGroupName, 
@@ -338,7 +338,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     /// Updates one or more feature values for an existing record in the specified feature group. Features that you do not include in the request remain unchanged. You can update up to 100 features per call.  This operation is available only for feature groups that use the Standard_V2 or InMemory online store type.  The record must already exist. If the record does not exist or has been soft-deleted, the operation returns a ResourceNotFound error. To create a record, use PutRecord. If you provide an EventTime that is older than the record's current EventTime, the service rejects the update with a ConflictException. If the EventTime is equal to or newer than the current value, the service applies the update. If you omit EventTime, the service keeps the record's existing EventTime and applies the update. If you specify a TtlDuration, you must also provide an EventTime in the request. Otherwise, the operation returns a ValidationError.
     @Sendable
     @inlinable
-    public func updateRecord(_ input: UpdateRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRecord(_ input: UpdateRecordRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRecord", 
             path: "/FeatureGroup/{FeatureGroupName}/Record", 
@@ -364,7 +364,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
         recordIdentifierValueAsString: String? = nil,
         targetStores: [TargetStore]? = nil,
         ttlDuration: TtlDuration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRecordRequest(
             featureGroupName: featureGroupName, 
@@ -398,7 +398,7 @@ extension SageMakerFeatureStoreRuntime {
     @inlinable
     public func listRecordsPaginator(
         _ input: ListRecordsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecordsRequest, ListRecordsResponse> {
         return .init(
             input: input,
@@ -420,7 +420,7 @@ extension SageMakerFeatureStoreRuntime {
         featureGroupName: String,
         includeSoftDeletedRecords: Bool? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecordsRequest, ListRecordsResponse> {
         let input = ListRecordsRequest(
             featureGroupName: featureGroupName, 

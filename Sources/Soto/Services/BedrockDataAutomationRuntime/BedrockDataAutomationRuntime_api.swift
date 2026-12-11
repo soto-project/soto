@@ -120,7 +120,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     /// API used to get data automation status.
     @Sendable
     @inlinable
-    public func getDataAutomationStatus(_ input: GetDataAutomationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataAutomationStatusResponse {
+    public func getDataAutomationStatus(_ input: GetDataAutomationStatusRequest, logger: Logger = .current) async throws -> GetDataAutomationStatusResponse {
         try await self.client.execute(
             operation: "GetDataAutomationStatus", 
             path: "/", 
@@ -138,7 +138,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     @inlinable
     public func getDataAutomationStatus(
         invocationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataAutomationStatusResponse {
         let input = GetDataAutomationStatusRequest(
             invocationArn: invocationArn
@@ -149,7 +149,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     /// Sync API: Invoke data automation.
     @Sendable
     @inlinable
-    public func invokeDataAutomation(_ input: InvokeDataAutomationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeDataAutomationResponse {
+    public func invokeDataAutomation(_ input: InvokeDataAutomationRequest, logger: Logger = .current) async throws -> InvokeDataAutomationResponse {
         try await self.client.execute(
             operation: "InvokeDataAutomation", 
             path: "/", 
@@ -177,7 +177,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
         encryptionConfiguration: EncryptionConfiguration? = nil,
         inputConfiguration: SyncInputConfiguration,
         outputConfiguration: OutputConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeDataAutomationResponse {
         let input = InvokeDataAutomationRequest(
             blueprints: blueprints, 
@@ -193,7 +193,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     /// Async API: Invoke data automation.
     @Sendable
     @inlinable
-    public func invokeDataAutomationAsync(_ input: InvokeDataAutomationAsyncRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeDataAutomationAsyncResponse {
+    public func invokeDataAutomationAsync(_ input: InvokeDataAutomationAsyncRequest, logger: Logger = .current) async throws -> InvokeDataAutomationAsyncResponse {
         try await self.client.execute(
             operation: "InvokeDataAutomationAsync", 
             path: "/", 
@@ -227,7 +227,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
         notificationConfiguration: NotificationConfiguration? = nil,
         outputConfiguration: OutputConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeDataAutomationAsyncResponse {
         let input = InvokeDataAutomationAsyncRequest(
             blueprints: blueprints, 
@@ -246,7 +246,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     /// List tags for an Amazon Bedrock Data Automation resource
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -264,7 +264,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -275,7 +275,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     /// Tag an Amazon Bedrock Data Automation resource
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -295,7 +295,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -307,7 +307,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     /// Untag an Amazon Bedrock Data Automation resource
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -327,7 +327,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 

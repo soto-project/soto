@@ -118,7 +118,7 @@ public struct Ivschat: AWSService {
     /// Creates an encrypted token that is used by a chat participant to establish an individual WebSocket chat connection to a room. When the token is used to connect to chat, the connection is valid for the session duration specified in the request. The token becomes invalid at the token-expiration timestamp included in the response. Use the capabilities field to permit an end user to send messages or moderate a room. The attributes field securely attaches structured data to the chat session; the data is included within each message sent by the end user and received by other participants in the room. Common use cases for attributes include passing end-user profile data like an icon, display name, colors, badges, and other display features. Encryption keys are owned by Amazon IVS Chat and never used directly by your application.
     @Sendable
     @inlinable
-    public func createChatToken(_ input: CreateChatTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChatTokenResponse {
+    public func createChatToken(_ input: CreateChatTokenRequest, logger: Logger = .current) async throws -> CreateChatTokenResponse {
         try await self.client.execute(
             operation: "CreateChatToken", 
             path: "/CreateChatToken", 
@@ -144,7 +144,7 @@ public struct Ivschat: AWSService {
         roomIdentifier: String,
         sessionDurationInMinutes: Int? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChatTokenResponse {
         let input = CreateChatTokenRequest(
             attributes: attributes, 
@@ -159,7 +159,7 @@ public struct Ivschat: AWSService {
     /// Creates a logging configuration that allows clients to store and record sent messages.
     @Sendable
     @inlinable
-    public func createLoggingConfiguration(_ input: CreateLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLoggingConfigurationResponse {
+    public func createLoggingConfiguration(_ input: CreateLoggingConfigurationRequest, logger: Logger = .current) async throws -> CreateLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "CreateLoggingConfiguration", 
             path: "/CreateLoggingConfiguration", 
@@ -181,7 +181,7 @@ public struct Ivschat: AWSService {
         destinationConfiguration: DestinationConfiguration,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLoggingConfigurationResponse {
         let input = CreateLoggingConfigurationRequest(
             destinationConfiguration: destinationConfiguration, 
@@ -194,7 +194,7 @@ public struct Ivschat: AWSService {
     /// Creates a room that allows clients to connect and pass messages.
     @Sendable
     @inlinable
-    public func createRoom(_ input: CreateRoomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRoomResponse {
+    public func createRoom(_ input: CreateRoomRequest, logger: Logger = .current) async throws -> CreateRoomResponse {
         try await self.client.execute(
             operation: "CreateRoom", 
             path: "/CreateRoom", 
@@ -222,7 +222,7 @@ public struct Ivschat: AWSService {
         messageReviewHandler: MessageReviewHandler? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRoomResponse {
         let input = CreateRoomRequest(
             loggingConfigurationIdentifiers: loggingConfigurationIdentifiers, 
@@ -238,7 +238,7 @@ public struct Ivschat: AWSService {
     /// Deletes the specified logging configuration.
     @Sendable
     @inlinable
-    public func deleteLoggingConfiguration(_ input: DeleteLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLoggingConfiguration(_ input: DeleteLoggingConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLoggingConfiguration", 
             path: "/DeleteLoggingConfiguration", 
@@ -256,7 +256,7 @@ public struct Ivschat: AWSService {
     @inlinable
     public func deleteLoggingConfiguration(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLoggingConfigurationRequest(
             identifier: identifier
@@ -267,7 +267,7 @@ public struct Ivschat: AWSService {
     /// Sends an event to a specific room which directs clients to delete a specific message; that is, unrender it from view and delete it from the client’s chat history. This event’s EventName is aws:DELETE_MESSAGE. This replicates the  DeleteMessage WebSocket operation in the Amazon IVS Chat Messaging API.
     @Sendable
     @inlinable
-    public func deleteMessage(_ input: DeleteMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMessageResponse {
+    public func deleteMessage(_ input: DeleteMessageRequest, logger: Logger = .current) async throws -> DeleteMessageResponse {
         try await self.client.execute(
             operation: "DeleteMessage", 
             path: "/DeleteMessage", 
@@ -289,7 +289,7 @@ public struct Ivschat: AWSService {
         id: String,
         reason: String? = nil,
         roomIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMessageResponse {
         let input = DeleteMessageRequest(
             id: id, 
@@ -302,7 +302,7 @@ public struct Ivschat: AWSService {
     /// Deletes the specified room.
     @Sendable
     @inlinable
-    public func deleteRoom(_ input: DeleteRoomRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRoom(_ input: DeleteRoomRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRoom", 
             path: "/DeleteRoom", 
@@ -320,7 +320,7 @@ public struct Ivschat: AWSService {
     @inlinable
     public func deleteRoom(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRoomRequest(
             identifier: identifier
@@ -331,7 +331,7 @@ public struct Ivschat: AWSService {
     /// Disconnects all connections using a specified user ID from a room. This replicates the  DisconnectUser WebSocket operation in the Amazon IVS Chat Messaging API.
     @Sendable
     @inlinable
-    public func disconnectUser(_ input: DisconnectUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisconnectUserResponse {
+    public func disconnectUser(_ input: DisconnectUserRequest, logger: Logger = .current) async throws -> DisconnectUserResponse {
         try await self.client.execute(
             operation: "DisconnectUser", 
             path: "/DisconnectUser", 
@@ -353,7 +353,7 @@ public struct Ivschat: AWSService {
         reason: String? = nil,
         roomIdentifier: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisconnectUserResponse {
         let input = DisconnectUserRequest(
             reason: reason, 
@@ -366,7 +366,7 @@ public struct Ivschat: AWSService {
     /// Gets the specified logging configuration.
     @Sendable
     @inlinable
-    public func getLoggingConfiguration(_ input: GetLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoggingConfigurationResponse {
+    public func getLoggingConfiguration(_ input: GetLoggingConfigurationRequest, logger: Logger = .current) async throws -> GetLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "GetLoggingConfiguration", 
             path: "/GetLoggingConfiguration", 
@@ -384,7 +384,7 @@ public struct Ivschat: AWSService {
     @inlinable
     public func getLoggingConfiguration(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoggingConfigurationResponse {
         let input = GetLoggingConfigurationRequest(
             identifier: identifier
@@ -395,7 +395,7 @@ public struct Ivschat: AWSService {
     /// Gets the specified room.
     @Sendable
     @inlinable
-    public func getRoom(_ input: GetRoomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRoomResponse {
+    public func getRoom(_ input: GetRoomRequest, logger: Logger = .current) async throws -> GetRoomResponse {
         try await self.client.execute(
             operation: "GetRoom", 
             path: "/GetRoom", 
@@ -413,7 +413,7 @@ public struct Ivschat: AWSService {
     @inlinable
     public func getRoom(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRoomResponse {
         let input = GetRoomRequest(
             identifier: identifier
@@ -424,7 +424,7 @@ public struct Ivschat: AWSService {
     /// Gets summary information about all your logging configurations in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listLoggingConfigurations(_ input: ListLoggingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLoggingConfigurationsResponse {
+    public func listLoggingConfigurations(_ input: ListLoggingConfigurationsRequest, logger: Logger = .current) async throws -> ListLoggingConfigurationsResponse {
         try await self.client.execute(
             operation: "ListLoggingConfigurations", 
             path: "/ListLoggingConfigurations", 
@@ -444,7 +444,7 @@ public struct Ivschat: AWSService {
     public func listLoggingConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLoggingConfigurationsResponse {
         let input = ListLoggingConfigurationsRequest(
             maxResults: maxResults, 
@@ -456,7 +456,7 @@ public struct Ivschat: AWSService {
     /// Gets summary information about all your rooms in the AWS region where the API request is processed. Results are sorted in descending order of updateTime.
     @Sendable
     @inlinable
-    public func listRooms(_ input: ListRoomsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoomsResponse {
+    public func listRooms(_ input: ListRoomsRequest, logger: Logger = .current) async throws -> ListRoomsResponse {
         try await self.client.execute(
             operation: "ListRooms", 
             path: "/ListRooms", 
@@ -482,7 +482,7 @@ public struct Ivschat: AWSService {
         messageReviewHandlerUri: String? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoomsResponse {
         let input = ListRoomsRequest(
             loggingConfigurationIdentifier: loggingConfigurationIdentifier, 
@@ -497,7 +497,7 @@ public struct Ivschat: AWSService {
     /// Gets information about AWS tags for the specified ARN.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -515,7 +515,7 @@ public struct Ivschat: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -526,7 +526,7 @@ public struct Ivschat: AWSService {
     /// Sends an event to a room. Use this within your application’s business logic to send events to clients of a room; e.g., to notify clients to change the way the chat UI is rendered.
     @Sendable
     @inlinable
-    public func sendEvent(_ input: SendEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendEventResponse {
+    public func sendEvent(_ input: SendEventRequest, logger: Logger = .current) async throws -> SendEventResponse {
         try await self.client.execute(
             operation: "SendEvent", 
             path: "/SendEvent", 
@@ -548,7 +548,7 @@ public struct Ivschat: AWSService {
         attributes: [String: String]? = nil,
         eventName: String,
         roomIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendEventResponse {
         let input = SendEventRequest(
             attributes: attributes, 
@@ -561,7 +561,7 @@ public struct Ivschat: AWSService {
     /// Adds or updates tags for the AWS resource with the specified ARN.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -581,7 +581,7 @@ public struct Ivschat: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -593,7 +593,7 @@ public struct Ivschat: AWSService {
     /// Removes tags from the resource with the specified ARN.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -613,7 +613,7 @@ public struct Ivschat: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -625,7 +625,7 @@ public struct Ivschat: AWSService {
     /// Updates a specified logging configuration.
     @Sendable
     @inlinable
-    public func updateLoggingConfiguration(_ input: UpdateLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLoggingConfigurationResponse {
+    public func updateLoggingConfiguration(_ input: UpdateLoggingConfigurationRequest, logger: Logger = .current) async throws -> UpdateLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateLoggingConfiguration", 
             path: "/UpdateLoggingConfiguration", 
@@ -647,7 +647,7 @@ public struct Ivschat: AWSService {
         destinationConfiguration: DestinationConfiguration? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLoggingConfigurationResponse {
         let input = UpdateLoggingConfigurationRequest(
             destinationConfiguration: destinationConfiguration, 
@@ -660,7 +660,7 @@ public struct Ivschat: AWSService {
     /// Updates a room’s configuration.
     @Sendable
     @inlinable
-    public func updateRoom(_ input: UpdateRoomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRoomResponse {
+    public func updateRoom(_ input: UpdateRoomRequest, logger: Logger = .current) async throws -> UpdateRoomResponse {
         try await self.client.execute(
             operation: "UpdateRoom", 
             path: "/UpdateRoom", 
@@ -688,7 +688,7 @@ public struct Ivschat: AWSService {
         maximumMessageRatePerSecond: Int? = nil,
         messageReviewHandler: MessageReviewHandler? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRoomResponse {
         let input = UpdateRoomRequest(
             identifier: identifier, 
@@ -723,7 +723,7 @@ extension Ivschat {
     @inlinable
     public func listLoggingConfigurationsPaginator(
         _ input: ListLoggingConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLoggingConfigurationsRequest, ListLoggingConfigurationsResponse> {
         return .init(
             input: input,
@@ -741,7 +741,7 @@ extension Ivschat {
     @inlinable
     public func listLoggingConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLoggingConfigurationsRequest, ListLoggingConfigurationsResponse> {
         let input = ListLoggingConfigurationsRequest(
             maxResults: maxResults
@@ -757,7 +757,7 @@ extension Ivschat {
     @inlinable
     public func listRoomsPaginator(
         _ input: ListRoomsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoomsRequest, ListRoomsResponse> {
         return .init(
             input: input,
@@ -781,7 +781,7 @@ extension Ivschat {
         maxResults: Int? = nil,
         messageReviewHandlerUri: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoomsRequest, ListRoomsResponse> {
         let input = ListRoomsRequest(
             loggingConfigurationIdentifier: loggingConfigurationIdentifier, 

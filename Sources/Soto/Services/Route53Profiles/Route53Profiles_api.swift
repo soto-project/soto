@@ -164,7 +164,7 @@ public struct Route53Profiles: AWSService {
     ///  Associates a Route 53 Profiles profile with a VPC. A VPC can have only one Profile associated with it, but a Profile can be associated with 1000 of VPCs (and you can request a higher quota).  For more information, see https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities.
     @Sendable
     @inlinable
-    public func associateProfile(_ input: AssociateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateProfileResponse {
+    public func associateProfile(_ input: AssociateProfileRequest, logger: Logger = .current) async throws -> AssociateProfileResponse {
         try await self.client.execute(
             operation: "AssociateProfile", 
             path: "/profileassociation", 
@@ -188,7 +188,7 @@ public struct Route53Profiles: AWSService {
         profileId: String,
         resourceId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateProfileResponse {
         let input = AssociateProfileRequest(
             name: name, 
@@ -202,7 +202,7 @@ public struct Route53Profiles: AWSService {
     ///  Associates a DNS reource configuration to a Route 53 Profile.
     @Sendable
     @inlinable
-    public func associateResourceToProfile(_ input: AssociateResourceToProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateResourceToProfileResponse {
+    public func associateResourceToProfile(_ input: AssociateResourceToProfileRequest, logger: Logger = .current) async throws -> AssociateResourceToProfileResponse {
         try await self.client.execute(
             operation: "AssociateResourceToProfile", 
             path: "/profileresourceassociation", 
@@ -226,7 +226,7 @@ public struct Route53Profiles: AWSService {
         profileId: String,
         resourceArn: String,
         resourceProperties: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateResourceToProfileResponse {
         let input = AssociateResourceToProfileRequest(
             name: name, 
@@ -240,7 +240,7 @@ public struct Route53Profiles: AWSService {
     ///  Creates an empty Route 53 Profile.
     @Sendable
     @inlinable
-    public func createProfile(_ input: CreateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProfileResponse {
+    public func createProfile(_ input: CreateProfileRequest, logger: Logger = .current) async throws -> CreateProfileResponse {
         try await self.client.execute(
             operation: "CreateProfile", 
             path: "/profile", 
@@ -262,7 +262,7 @@ public struct Route53Profiles: AWSService {
         clientToken: String = CreateProfileRequest.idempotencyToken(),
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProfileResponse {
         let input = CreateProfileRequest(
             clientToken: clientToken, 
@@ -275,7 +275,7 @@ public struct Route53Profiles: AWSService {
     ///  Deletes the specified Route 53 Profile. Before you can delete a profile, you must first disassociate it from all VPCs.
     @Sendable
     @inlinable
-    public func deleteProfile(_ input: DeleteProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProfileResponse {
+    public func deleteProfile(_ input: DeleteProfileRequest, logger: Logger = .current) async throws -> DeleteProfileResponse {
         try await self.client.execute(
             operation: "DeleteProfile", 
             path: "/profile/{ProfileId}", 
@@ -293,7 +293,7 @@ public struct Route53Profiles: AWSService {
     @inlinable
     public func deleteProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProfileResponse {
         let input = DeleteProfileRequest(
             profileId: profileId
@@ -304,7 +304,7 @@ public struct Route53Profiles: AWSService {
     ///  Dissociates a specified Route 53 Profile from the specified VPC.
     @Sendable
     @inlinable
-    public func disassociateProfile(_ input: DisassociateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateProfileResponse {
+    public func disassociateProfile(_ input: DisassociateProfileRequest, logger: Logger = .current) async throws -> DisassociateProfileResponse {
         try await self.client.execute(
             operation: "DisassociateProfile", 
             path: "/profileassociation/Profileid/{ProfileId}/resourceid/{ResourceId}", 
@@ -324,7 +324,7 @@ public struct Route53Profiles: AWSService {
     public func disassociateProfile(
         profileId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateProfileResponse {
         let input = DisassociateProfileRequest(
             profileId: profileId, 
@@ -336,7 +336,7 @@ public struct Route53Profiles: AWSService {
     ///  Dissoaciated a specified resource, from the Route 53 Profile.
     @Sendable
     @inlinable
-    public func disassociateResourceFromProfile(_ input: DisassociateResourceFromProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateResourceFromProfileResponse {
+    public func disassociateResourceFromProfile(_ input: DisassociateResourceFromProfileRequest, logger: Logger = .current) async throws -> DisassociateResourceFromProfileResponse {
         try await self.client.execute(
             operation: "DisassociateResourceFromProfile", 
             path: "/profileresourceassociation/profileid/{ProfileId}/resourcearn/{ResourceArn}", 
@@ -356,7 +356,7 @@ public struct Route53Profiles: AWSService {
     public func disassociateResourceFromProfile(
         profileId: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateResourceFromProfileResponse {
         let input = DisassociateResourceFromProfileRequest(
             profileId: profileId, 
@@ -368,7 +368,7 @@ public struct Route53Profiles: AWSService {
     ///  Returns information about a specified Route 53 Profile, such as whether whether the Profile is shared, and the current status of the Profile.
     @Sendable
     @inlinable
-    public func getProfile(_ input: GetProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileResponse {
+    public func getProfile(_ input: GetProfileRequest, logger: Logger = .current) async throws -> GetProfileResponse {
         try await self.client.execute(
             operation: "GetProfile", 
             path: "/profile/{ProfileId}", 
@@ -386,7 +386,7 @@ public struct Route53Profiles: AWSService {
     @inlinable
     public func getProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileResponse {
         let input = GetProfileRequest(
             profileId: profileId
@@ -397,7 +397,7 @@ public struct Route53Profiles: AWSService {
     ///  Retrieves a Route 53 Profile association for a VPC. A VPC can have only one Profile association, but a Profile can be associated with up to 5000 VPCs.
     @Sendable
     @inlinable
-    public func getProfileAssociation(_ input: GetProfileAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileAssociationResponse {
+    public func getProfileAssociation(_ input: GetProfileAssociationRequest, logger: Logger = .current) async throws -> GetProfileAssociationResponse {
         try await self.client.execute(
             operation: "GetProfileAssociation", 
             path: "/profileassociation/{ProfileAssociationId}", 
@@ -415,7 +415,7 @@ public struct Route53Profiles: AWSService {
     @inlinable
     public func getProfileAssociation(
         profileAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileAssociationResponse {
         let input = GetProfileAssociationRequest(
             profileAssociationId: profileAssociationId
@@ -426,7 +426,7 @@ public struct Route53Profiles: AWSService {
     ///  Returns information about a specified Route 53 Profile resource association.
     @Sendable
     @inlinable
-    public func getProfileResourceAssociation(_ input: GetProfileResourceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileResourceAssociationResponse {
+    public func getProfileResourceAssociation(_ input: GetProfileResourceAssociationRequest, logger: Logger = .current) async throws -> GetProfileResourceAssociationResponse {
         try await self.client.execute(
             operation: "GetProfileResourceAssociation", 
             path: "/profileresourceassociation/{ProfileResourceAssociationId}", 
@@ -444,7 +444,7 @@ public struct Route53Profiles: AWSService {
     @inlinable
     public func getProfileResourceAssociation(
         profileResourceAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileResourceAssociationResponse {
         let input = GetProfileResourceAssociationRequest(
             profileResourceAssociationId: profileResourceAssociationId
@@ -455,7 +455,7 @@ public struct Route53Profiles: AWSService {
     ///  Lists all the VPCs that the specified Route 53 Profile is associated with.
     @Sendable
     @inlinable
-    public func listProfileAssociations(_ input: ListProfileAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfileAssociationsResponse {
+    public func listProfileAssociations(_ input: ListProfileAssociationsRequest, logger: Logger = .current) async throws -> ListProfileAssociationsResponse {
         try await self.client.execute(
             operation: "ListProfileAssociations", 
             path: "/profileassociations", 
@@ -479,7 +479,7 @@ public struct Route53Profiles: AWSService {
         nextToken: String? = nil,
         profileId: String? = nil,
         resourceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfileAssociationsResponse {
         let input = ListProfileAssociationsRequest(
             maxResults: maxResults, 
@@ -493,7 +493,7 @@ public struct Route53Profiles: AWSService {
     ///  Lists all the resource associations for the specified Route 53 Profile.
     @Sendable
     @inlinable
-    public func listProfileResourceAssociations(_ input: ListProfileResourceAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfileResourceAssociationsResponse {
+    public func listProfileResourceAssociations(_ input: ListProfileResourceAssociationsRequest, logger: Logger = .current) async throws -> ListProfileResourceAssociationsResponse {
         try await self.client.execute(
             operation: "ListProfileResourceAssociations", 
             path: "/profileresourceassociations/profileid/{ProfileId}", 
@@ -517,7 +517,7 @@ public struct Route53Profiles: AWSService {
         nextToken: String? = nil,
         profileId: String,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfileResourceAssociationsResponse {
         let input = ListProfileResourceAssociationsRequest(
             maxResults: maxResults, 
@@ -531,7 +531,7 @@ public struct Route53Profiles: AWSService {
     ///  Lists all the Route 53 Profiles associated with your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listProfiles(_ input: ListProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfilesResponse {
+    public func listProfiles(_ input: ListProfilesRequest, logger: Logger = .current) async throws -> ListProfilesResponse {
         try await self.client.execute(
             operation: "ListProfiles", 
             path: "/profiles", 
@@ -551,7 +551,7 @@ public struct Route53Profiles: AWSService {
     public func listProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfilesResponse {
         let input = ListProfilesRequest(
             maxResults: maxResults, 
@@ -563,7 +563,7 @@ public struct Route53Profiles: AWSService {
     ///  Lists the tags that you associated with the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -581,7 +581,7 @@ public struct Route53Profiles: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -592,7 +592,7 @@ public struct Route53Profiles: AWSService {
     ///  Adds one or more tags to a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -612,7 +612,7 @@ public struct Route53Profiles: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -624,7 +624,7 @@ public struct Route53Profiles: AWSService {
     ///  Removes one or more tags from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -644,7 +644,7 @@ public struct Route53Profiles: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -656,7 +656,7 @@ public struct Route53Profiles: AWSService {
     /// Updates the specified Route 53 Profile resourse association.
     @Sendable
     @inlinable
-    public func updateProfileResourceAssociation(_ input: UpdateProfileResourceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProfileResourceAssociationResponse {
+    public func updateProfileResourceAssociation(_ input: UpdateProfileResourceAssociationRequest, logger: Logger = .current) async throws -> UpdateProfileResourceAssociationResponse {
         try await self.client.execute(
             operation: "UpdateProfileResourceAssociation", 
             path: "/profileresourceassociation/{ProfileResourceAssociationId}", 
@@ -678,7 +678,7 @@ public struct Route53Profiles: AWSService {
         name: String? = nil,
         profileResourceAssociationId: String,
         resourceProperties: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProfileResourceAssociationResponse {
         let input = UpdateProfileResourceAssociationRequest(
             name: name, 
@@ -710,7 +710,7 @@ extension Route53Profiles {
     @inlinable
     public func listProfileAssociationsPaginator(
         _ input: ListProfileAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProfileAssociationsRequest, ListProfileAssociationsResponse> {
         return .init(
             input: input,
@@ -732,7 +732,7 @@ extension Route53Profiles {
         maxResults: Int? = nil,
         profileId: String? = nil,
         resourceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProfileAssociationsRequest, ListProfileAssociationsResponse> {
         let input = ListProfileAssociationsRequest(
             maxResults: maxResults, 
@@ -750,7 +750,7 @@ extension Route53Profiles {
     @inlinable
     public func listProfileResourceAssociationsPaginator(
         _ input: ListProfileResourceAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProfileResourceAssociationsRequest, ListProfileResourceAssociationsResponse> {
         return .init(
             input: input,
@@ -772,7 +772,7 @@ extension Route53Profiles {
         maxResults: Int? = nil,
         profileId: String,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProfileResourceAssociationsRequest, ListProfileResourceAssociationsResponse> {
         let input = ListProfileResourceAssociationsRequest(
             maxResults: maxResults, 
@@ -790,7 +790,7 @@ extension Route53Profiles {
     @inlinable
     public func listProfilesPaginator(
         _ input: ListProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProfilesRequest, ListProfilesResponse> {
         return .init(
             input: input,
@@ -808,7 +808,7 @@ extension Route53Profiles {
     @inlinable
     public func listProfilesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProfilesRequest, ListProfilesResponse> {
         let input = ListProfilesRequest(
             maxResults: maxResults

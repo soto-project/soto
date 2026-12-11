@@ -118,7 +118,7 @@ public struct SupplyChain: AWSService {
     /// CreateBillOfMaterialsImportJob creates an import job for the Product Bill Of Materials (BOM) entity. For information on the product_bom entity, see the AWS Supply Chain User Guide. The CSV file must be located in an Amazon S3 location accessible to AWS Supply Chain. It is recommended to use the same Amazon S3 bucket created during your AWS Supply Chain instance creation.
     @Sendable
     @inlinable
-    public func createBillOfMaterialsImportJob(_ input: CreateBillOfMaterialsImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBillOfMaterialsImportJobResponse {
+    public func createBillOfMaterialsImportJob(_ input: CreateBillOfMaterialsImportJobRequest, logger: Logger = .current) async throws -> CreateBillOfMaterialsImportJobResponse {
         try await self.client.execute(
             operation: "CreateBillOfMaterialsImportJob", 
             path: "/api/configuration/instances/{instanceId}/bill-of-materials-import-jobs", 
@@ -140,7 +140,7 @@ public struct SupplyChain: AWSService {
         clientToken: String? = CreateBillOfMaterialsImportJobRequest.idempotencyToken(),
         instanceId: String,
         s3uri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBillOfMaterialsImportJobResponse {
         let input = CreateBillOfMaterialsImportJobRequest(
             clientToken: clientToken, 
@@ -153,7 +153,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically create a data pipeline to ingest data from source systems such as Amazon S3 buckets, to a predefined Amazon Web Services Supply Chain dataset (product, inbound_order) or a temporary dataset along with the data transformation query provided with the API.
     @Sendable
     @inlinable
-    public func createDataIntegrationFlow(_ input: CreateDataIntegrationFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataIntegrationFlowResponse {
+    public func createDataIntegrationFlow(_ input: CreateDataIntegrationFlowRequest, logger: Logger = .current) async throws -> CreateDataIntegrationFlowResponse {
         try await self.client.execute(
             operation: "CreateDataIntegrationFlow", 
             path: "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}", 
@@ -181,7 +181,7 @@ public struct SupplyChain: AWSService {
         tags: [String: String]? = nil,
         target: DataIntegrationFlowTarget,
         transformation: DataIntegrationFlowTransformation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataIntegrationFlowResponse {
         let input = CreateDataIntegrationFlowRequest(
             instanceId: instanceId, 
@@ -197,7 +197,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically create an Amazon Web Services Supply Chain data lake dataset. Developers can create the datasets using their pre-defined or custom schema for a given instance ID, namespace, and dataset name.
     @Sendable
     @inlinable
-    public func createDataLakeDataset(_ input: CreateDataLakeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataLakeDatasetResponse {
+    public func createDataLakeDataset(_ input: CreateDataLakeDatasetRequest, logger: Logger = .current) async throws -> CreateDataLakeDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataLakeDataset", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}", 
@@ -227,7 +227,7 @@ public struct SupplyChain: AWSService {
         partitionSpec: DataLakeDatasetPartitionSpec? = nil,
         schema: DataLakeDatasetSchema? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataLakeDatasetResponse {
         let input = CreateDataLakeDatasetRequest(
             description: description, 
@@ -244,7 +244,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically create an Amazon Web Services Supply Chain data lake namespace. Developers can create the namespaces for a given instance ID.
     @Sendable
     @inlinable
-    public func createDataLakeNamespace(_ input: CreateDataLakeNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataLakeNamespaceResponse {
+    public func createDataLakeNamespace(_ input: CreateDataLakeNamespaceRequest, logger: Logger = .current) async throws -> CreateDataLakeNamespaceResponse {
         try await self.client.execute(
             operation: "CreateDataLakeNamespace", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{name}", 
@@ -268,7 +268,7 @@ public struct SupplyChain: AWSService {
         instanceId: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataLakeNamespaceResponse {
         let input = CreateDataLakeNamespaceRequest(
             description: description, 
@@ -282,7 +282,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically create an Amazon Web Services Supply Chain instance by applying KMS keys and relevant information associated with the API without using the Amazon Web Services console. This is an asynchronous operation. Upon receiving a CreateInstance request, Amazon Web Services Supply Chain immediately returns the instance resource, instance ID, and the initializing state while simultaneously creating all required Amazon Web Services resources for an instance creation. You can use GetInstance to check the status of the instance. If the instance results in an unhealthy state, you need to check the error message, delete the current instance, and recreate a new one based on the mitigation from the error message.
     @Sendable
     @inlinable
-    public func createInstance(_ input: CreateInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstanceResponse {
+    public func createInstance(_ input: CreateInstanceRequest, logger: Logger = .current) async throws -> CreateInstanceResponse {
         try await self.client.execute(
             operation: "CreateInstance", 
             path: "/api/instance", 
@@ -310,7 +310,7 @@ public struct SupplyChain: AWSService {
         kmsKeyArn: String? = nil,
         tags: [String: String]? = nil,
         webAppDnsDomain: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstanceResponse {
         let input = CreateInstanceRequest(
             clientToken: clientToken, 
@@ -326,7 +326,7 @@ public struct SupplyChain: AWSService {
     /// Enable you to programmatically delete an existing data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.
     @Sendable
     @inlinable
-    public func deleteDataIntegrationFlow(_ input: DeleteDataIntegrationFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataIntegrationFlowResponse {
+    public func deleteDataIntegrationFlow(_ input: DeleteDataIntegrationFlowRequest, logger: Logger = .current) async throws -> DeleteDataIntegrationFlowResponse {
         try await self.client.execute(
             operation: "DeleteDataIntegrationFlow", 
             path: "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}", 
@@ -346,7 +346,7 @@ public struct SupplyChain: AWSService {
     public func deleteDataIntegrationFlow(
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataIntegrationFlowResponse {
         let input = DeleteDataIntegrationFlowRequest(
             instanceId: instanceId, 
@@ -358,7 +358,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically delete an Amazon Web Services Supply Chain data lake dataset. Developers can delete the existing datasets for a given instance ID, namespace, and instance name.
     @Sendable
     @inlinable
-    public func deleteDataLakeDataset(_ input: DeleteDataLakeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataLakeDatasetResponse {
+    public func deleteDataLakeDataset(_ input: DeleteDataLakeDatasetRequest, logger: Logger = .current) async throws -> DeleteDataLakeDatasetResponse {
         try await self.client.execute(
             operation: "DeleteDataLakeDataset", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}", 
@@ -380,7 +380,7 @@ public struct SupplyChain: AWSService {
         instanceId: String,
         name: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataLakeDatasetResponse {
         let input = DeleteDataLakeDatasetRequest(
             instanceId: instanceId, 
@@ -393,7 +393,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically delete an Amazon Web Services Supply Chain data lake namespace and its underling datasets. Developers can delete the existing namespaces for a given instance ID and namespace name.
     @Sendable
     @inlinable
-    public func deleteDataLakeNamespace(_ input: DeleteDataLakeNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataLakeNamespaceResponse {
+    public func deleteDataLakeNamespace(_ input: DeleteDataLakeNamespaceRequest, logger: Logger = .current) async throws -> DeleteDataLakeNamespaceResponse {
         try await self.client.execute(
             operation: "DeleteDataLakeNamespace", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{name}", 
@@ -413,7 +413,7 @@ public struct SupplyChain: AWSService {
     public func deleteDataLakeNamespace(
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataLakeNamespaceResponse {
         let input = DeleteDataLakeNamespaceRequest(
             instanceId: instanceId, 
@@ -425,7 +425,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically delete an Amazon Web Services Supply Chain instance by deleting the KMS keys and relevant information associated with the API without using the Amazon Web Services console. This is an asynchronous operation. Upon receiving a DeleteInstance request, Amazon Web Services Supply Chain immediately returns a response with the instance resource, delete state while cleaning up all Amazon Web Services resources created during the instance creation process. You can use the GetInstance action to check the instance status.
     @Sendable
     @inlinable
-    public func deleteInstance(_ input: DeleteInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInstanceResponse {
+    public func deleteInstance(_ input: DeleteInstanceRequest, logger: Logger = .current) async throws -> DeleteInstanceResponse {
         try await self.client.execute(
             operation: "DeleteInstance", 
             path: "/api/instance/{instanceId}", 
@@ -443,7 +443,7 @@ public struct SupplyChain: AWSService {
     @inlinable
     public func deleteInstance(
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInstanceResponse {
         let input = DeleteInstanceRequest(
             instanceId: instanceId
@@ -454,7 +454,7 @@ public struct SupplyChain: AWSService {
     /// Get status and details of a BillOfMaterialsImportJob.
     @Sendable
     @inlinable
-    public func getBillOfMaterialsImportJob(_ input: GetBillOfMaterialsImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillOfMaterialsImportJobResponse {
+    public func getBillOfMaterialsImportJob(_ input: GetBillOfMaterialsImportJobRequest, logger: Logger = .current) async throws -> GetBillOfMaterialsImportJobResponse {
         try await self.client.execute(
             operation: "GetBillOfMaterialsImportJob", 
             path: "/api/configuration/instances/{instanceId}/bill-of-materials-import-jobs/{jobId}", 
@@ -474,7 +474,7 @@ public struct SupplyChain: AWSService {
     public func getBillOfMaterialsImportJob(
         instanceId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBillOfMaterialsImportJobResponse {
         let input = GetBillOfMaterialsImportJobRequest(
             instanceId: instanceId, 
@@ -486,7 +486,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically view an Amazon Web Services Supply Chain Data Integration Event. Developers can view the eventType, eventGroupId, eventTimestamp, datasetTarget, datasetLoadExecution.
     @Sendable
     @inlinable
-    public func getDataIntegrationEvent(_ input: GetDataIntegrationEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataIntegrationEventResponse {
+    public func getDataIntegrationEvent(_ input: GetDataIntegrationEventRequest, logger: Logger = .current) async throws -> GetDataIntegrationEventResponse {
         try await self.client.execute(
             operation: "GetDataIntegrationEvent", 
             path: "/api-data/data-integration/instance/{instanceId}/data-integration-events/{eventId}", 
@@ -506,7 +506,7 @@ public struct SupplyChain: AWSService {
     public func getDataIntegrationEvent(
         eventId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataIntegrationEventResponse {
         let input = GetDataIntegrationEventRequest(
             eventId: eventId, 
@@ -518,7 +518,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically view a specific data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.
     @Sendable
     @inlinable
-    public func getDataIntegrationFlow(_ input: GetDataIntegrationFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataIntegrationFlowResponse {
+    public func getDataIntegrationFlow(_ input: GetDataIntegrationFlowRequest, logger: Logger = .current) async throws -> GetDataIntegrationFlowResponse {
         try await self.client.execute(
             operation: "GetDataIntegrationFlow", 
             path: "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}", 
@@ -538,7 +538,7 @@ public struct SupplyChain: AWSService {
     public func getDataIntegrationFlow(
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataIntegrationFlowResponse {
         let input = GetDataIntegrationFlowRequest(
             instanceId: instanceId, 
@@ -550,7 +550,7 @@ public struct SupplyChain: AWSService {
     /// Get the flow execution.
     @Sendable
     @inlinable
-    public func getDataIntegrationFlowExecution(_ input: GetDataIntegrationFlowExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataIntegrationFlowExecutionResponse {
+    public func getDataIntegrationFlowExecution(_ input: GetDataIntegrationFlowExecutionRequest, logger: Logger = .current) async throws -> GetDataIntegrationFlowExecutionResponse {
         try await self.client.execute(
             operation: "GetDataIntegrationFlowExecution", 
             path: "/api-data/data-integration/instance/{instanceId}/data-integration-flows/{flowName}/executions/{executionId}", 
@@ -572,7 +572,7 @@ public struct SupplyChain: AWSService {
         executionId: String,
         flowName: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataIntegrationFlowExecutionResponse {
         let input = GetDataIntegrationFlowExecutionRequest(
             executionId: executionId, 
@@ -585,7 +585,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically view an Amazon Web Services Supply Chain data lake dataset. Developers can view the data lake dataset information such as namespace, schema, and so on for a given instance ID, namespace, and dataset name.
     @Sendable
     @inlinable
-    public func getDataLakeDataset(_ input: GetDataLakeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataLakeDatasetResponse {
+    public func getDataLakeDataset(_ input: GetDataLakeDatasetRequest, logger: Logger = .current) async throws -> GetDataLakeDatasetResponse {
         try await self.client.execute(
             operation: "GetDataLakeDataset", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}", 
@@ -607,7 +607,7 @@ public struct SupplyChain: AWSService {
         instanceId: String,
         name: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataLakeDatasetResponse {
         let input = GetDataLakeDatasetRequest(
             instanceId: instanceId, 
@@ -620,7 +620,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically view an Amazon Web Services Supply Chain data lake namespace. Developers can view the data lake namespace information such as description for a given instance ID and namespace name.
     @Sendable
     @inlinable
-    public func getDataLakeNamespace(_ input: GetDataLakeNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataLakeNamespaceResponse {
+    public func getDataLakeNamespace(_ input: GetDataLakeNamespaceRequest, logger: Logger = .current) async throws -> GetDataLakeNamespaceResponse {
         try await self.client.execute(
             operation: "GetDataLakeNamespace", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{name}", 
@@ -640,7 +640,7 @@ public struct SupplyChain: AWSService {
     public func getDataLakeNamespace(
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataLakeNamespaceResponse {
         let input = GetDataLakeNamespaceRequest(
             instanceId: instanceId, 
@@ -652,7 +652,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically retrieve the information related to an Amazon Web Services Supply Chain instance ID.
     @Sendable
     @inlinable
-    public func getInstance(_ input: GetInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceResponse {
+    public func getInstance(_ input: GetInstanceRequest, logger: Logger = .current) async throws -> GetInstanceResponse {
         try await self.client.execute(
             operation: "GetInstance", 
             path: "/api/instance/{instanceId}", 
@@ -670,7 +670,7 @@ public struct SupplyChain: AWSService {
     @inlinable
     public func getInstance(
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceResponse {
         let input = GetInstanceRequest(
             instanceId: instanceId
@@ -681,7 +681,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically list all data integration events for the provided Amazon Web Services Supply Chain instance.
     @Sendable
     @inlinable
-    public func listDataIntegrationEvents(_ input: ListDataIntegrationEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataIntegrationEventsResponse {
+    public func listDataIntegrationEvents(_ input: ListDataIntegrationEventsRequest, logger: Logger = .current) async throws -> ListDataIntegrationEventsResponse {
         try await self.client.execute(
             operation: "ListDataIntegrationEvents", 
             path: "/api-data/data-integration/instance/{instanceId}/data-integration-events", 
@@ -705,7 +705,7 @@ public struct SupplyChain: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataIntegrationEventsResponse {
         let input = ListDataIntegrationEventsRequest(
             eventType: eventType, 
@@ -719,7 +719,7 @@ public struct SupplyChain: AWSService {
     /// List flow executions.
     @Sendable
     @inlinable
-    public func listDataIntegrationFlowExecutions(_ input: ListDataIntegrationFlowExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataIntegrationFlowExecutionsResponse {
+    public func listDataIntegrationFlowExecutions(_ input: ListDataIntegrationFlowExecutionsRequest, logger: Logger = .current) async throws -> ListDataIntegrationFlowExecutionsResponse {
         try await self.client.execute(
             operation: "ListDataIntegrationFlowExecutions", 
             path: "/api-data/data-integration/instance/{instanceId}/data-integration-flows/{flowName}/executions", 
@@ -743,7 +743,7 @@ public struct SupplyChain: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataIntegrationFlowExecutionsResponse {
         let input = ListDataIntegrationFlowExecutionsRequest(
             flowName: flowName, 
@@ -757,7 +757,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically list all data pipelines for the provided Amazon Web Services Supply Chain instance.
     @Sendable
     @inlinable
-    public func listDataIntegrationFlows(_ input: ListDataIntegrationFlowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataIntegrationFlowsResponse {
+    public func listDataIntegrationFlows(_ input: ListDataIntegrationFlowsRequest, logger: Logger = .current) async throws -> ListDataIntegrationFlowsResponse {
         try await self.client.execute(
             operation: "ListDataIntegrationFlows", 
             path: "/api/data-integration/instance/{instanceId}/data-integration-flows", 
@@ -779,7 +779,7 @@ public struct SupplyChain: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataIntegrationFlowsResponse {
         let input = ListDataIntegrationFlowsRequest(
             instanceId: instanceId, 
@@ -792,7 +792,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically view the list of Amazon Web Services Supply Chain data lake datasets. Developers can view the datasets and the corresponding information such as namespace, schema, and so on for a given instance ID and namespace.
     @Sendable
     @inlinable
-    public func listDataLakeDatasets(_ input: ListDataLakeDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataLakeDatasetsResponse {
+    public func listDataLakeDatasets(_ input: ListDataLakeDatasetsRequest, logger: Logger = .current) async throws -> ListDataLakeDatasetsResponse {
         try await self.client.execute(
             operation: "ListDataLakeDatasets", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets", 
@@ -816,7 +816,7 @@ public struct SupplyChain: AWSService {
         maxResults: Int? = nil,
         namespace: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataLakeDatasetsResponse {
         let input = ListDataLakeDatasetsRequest(
             instanceId: instanceId, 
@@ -830,7 +830,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically view the list of Amazon Web Services Supply Chain data lake namespaces. Developers can view the namespaces and the corresponding information such as description for a given instance ID. Note that this API only return custom namespaces, instance pre-defined namespaces are not included.
     @Sendable
     @inlinable
-    public func listDataLakeNamespaces(_ input: ListDataLakeNamespacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataLakeNamespacesResponse {
+    public func listDataLakeNamespaces(_ input: ListDataLakeNamespacesRequest, logger: Logger = .current) async throws -> ListDataLakeNamespacesResponse {
         try await self.client.execute(
             operation: "ListDataLakeNamespaces", 
             path: "/api/datalake/instance/{instanceId}/namespaces", 
@@ -852,7 +852,7 @@ public struct SupplyChain: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataLakeNamespacesResponse {
         let input = ListDataLakeNamespacesRequest(
             instanceId: instanceId, 
@@ -865,7 +865,7 @@ public struct SupplyChain: AWSService {
     /// List all Amazon Web Services Supply Chain instances for a specific account. Enables you to programmatically list all Amazon Web Services Supply Chain instances based on their account ID, instance name, and state of the instance (active or delete).
     @Sendable
     @inlinable
-    public func listInstances(_ input: ListInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstancesResponse {
+    public func listInstances(_ input: ListInstancesRequest, logger: Logger = .current) async throws -> ListInstancesResponse {
         try await self.client.execute(
             operation: "ListInstances", 
             path: "/api/instance", 
@@ -889,7 +889,7 @@ public struct SupplyChain: AWSService {
         instanceStateFilter: [InstanceState]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstancesResponse {
         let input = ListInstancesRequest(
             instanceNameFilter: instanceNameFilter, 
@@ -903,7 +903,7 @@ public struct SupplyChain: AWSService {
     /// List all the tags for an Amazon Web ServicesSupply Chain resource. You can list all the tags added to a resource. By listing the tags, developers can view the tag level information on a resource and perform actions such as, deleting a resource associated with a particular tag.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/api/tags/{resourceArn}", 
@@ -921,7 +921,7 @@ public struct SupplyChain: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -932,7 +932,7 @@ public struct SupplyChain: AWSService {
     /// Send the data payload for the event with real-time data for analysis or monitoring. The real-time data events are stored in an Amazon Web Services service before being processed and stored in data lake.
     @Sendable
     @inlinable
-    public func sendDataIntegrationEvent(_ input: SendDataIntegrationEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDataIntegrationEventResponse {
+    public func sendDataIntegrationEvent(_ input: SendDataIntegrationEventRequest, logger: Logger = .current) async throws -> SendDataIntegrationEventResponse {
         try await self.client.execute(
             operation: "SendDataIntegrationEvent", 
             path: "/api-data/data-integration/instance/{instanceId}/data-integration-events", 
@@ -962,7 +962,7 @@ public struct SupplyChain: AWSService {
         eventTimestamp: Date? = nil,
         eventType: DataIntegrationEventType,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDataIntegrationEventResponse {
         let input = SendDataIntegrationEventRequest(
             clientToken: clientToken, 
@@ -979,7 +979,7 @@ public struct SupplyChain: AWSService {
     /// You can create tags during or after creating a resource such as instance, data flow, or dataset in AWS Supply chain. During the data ingestion process, you can add tags such as dev, test, or prod to data flows created during the data ingestion process in the AWS Supply Chain datasets.  You can use these tags to identify a group of resources or a single resource used by the developer.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/api/tags/{resourceArn}", 
@@ -999,7 +999,7 @@ public struct SupplyChain: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1011,7 +1011,7 @@ public struct SupplyChain: AWSService {
     /// You can delete tags for an Amazon Web Services Supply chain resource such as instance, data flow, or dataset in AWS Supply Chain. During the data ingestion process, you can delete tags such as dev, test, or prod to data flows created during the data ingestion process in the AWS Supply Chain datasets.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/api/tags/{resourceArn}", 
@@ -1031,7 +1031,7 @@ public struct SupplyChain: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1043,7 +1043,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically update an existing data pipeline to ingest data from the source systems such as, Amazon S3 buckets, to a predefined Amazon Web Services Supply Chain dataset (product, inbound_order) or a temporary dataset along with the data transformation query provided with the API.
     @Sendable
     @inlinable
-    public func updateDataIntegrationFlow(_ input: UpdateDataIntegrationFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataIntegrationFlowResponse {
+    public func updateDataIntegrationFlow(_ input: UpdateDataIntegrationFlowRequest, logger: Logger = .current) async throws -> UpdateDataIntegrationFlowResponse {
         try await self.client.execute(
             operation: "UpdateDataIntegrationFlow", 
             path: "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}", 
@@ -1069,7 +1069,7 @@ public struct SupplyChain: AWSService {
         sources: [DataIntegrationFlowSource]? = nil,
         target: DataIntegrationFlowTarget? = nil,
         transformation: DataIntegrationFlowTransformation? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataIntegrationFlowResponse {
         let input = UpdateDataIntegrationFlowRequest(
             instanceId: instanceId, 
@@ -1084,7 +1084,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically update an Amazon Web Services Supply Chain data lake dataset. Developers can update the description of a data lake dataset for a given instance ID, namespace, and dataset name.
     @Sendable
     @inlinable
-    public func updateDataLakeDataset(_ input: UpdateDataLakeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataLakeDatasetResponse {
+    public func updateDataLakeDataset(_ input: UpdateDataLakeDatasetRequest, logger: Logger = .current) async throws -> UpdateDataLakeDatasetResponse {
         try await self.client.execute(
             operation: "UpdateDataLakeDataset", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}", 
@@ -1108,7 +1108,7 @@ public struct SupplyChain: AWSService {
         instanceId: String,
         name: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataLakeDatasetResponse {
         let input = UpdateDataLakeDatasetRequest(
             description: description, 
@@ -1122,7 +1122,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically update an Amazon Web Services Supply Chain data lake namespace. Developers can update the description of a data lake namespace for a given instance ID and namespace name.
     @Sendable
     @inlinable
-    public func updateDataLakeNamespace(_ input: UpdateDataLakeNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataLakeNamespaceResponse {
+    public func updateDataLakeNamespace(_ input: UpdateDataLakeNamespaceRequest, logger: Logger = .current) async throws -> UpdateDataLakeNamespaceResponse {
         try await self.client.execute(
             operation: "UpdateDataLakeNamespace", 
             path: "/api/datalake/instance/{instanceId}/namespaces/{name}", 
@@ -1144,7 +1144,7 @@ public struct SupplyChain: AWSService {
         description: String? = nil,
         instanceId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataLakeNamespaceResponse {
         let input = UpdateDataLakeNamespaceRequest(
             description: description, 
@@ -1157,7 +1157,7 @@ public struct SupplyChain: AWSService {
     /// Enables you to programmatically update an Amazon Web Services Supply Chain instance description by providing all the relevant information such as account ID, instance ID and so on without using the AWS console.
     @Sendable
     @inlinable
-    public func updateInstance(_ input: UpdateInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInstanceResponse {
+    public func updateInstance(_ input: UpdateInstanceRequest, logger: Logger = .current) async throws -> UpdateInstanceResponse {
         try await self.client.execute(
             operation: "UpdateInstance", 
             path: "/api/instance/{instanceId}", 
@@ -1179,7 +1179,7 @@ public struct SupplyChain: AWSService {
         instanceDescription: String? = nil,
         instanceId: String,
         instanceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInstanceResponse {
         let input = UpdateInstanceRequest(
             instanceDescription: instanceDescription, 
@@ -1211,7 +1211,7 @@ extension SupplyChain {
     @inlinable
     public func listDataIntegrationEventsPaginator(
         _ input: ListDataIntegrationEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationEventsRequest, ListDataIntegrationEventsResponse> {
         return .init(
             input: input,
@@ -1233,7 +1233,7 @@ extension SupplyChain {
         eventType: DataIntegrationEventType? = nil,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationEventsRequest, ListDataIntegrationEventsResponse> {
         let input = ListDataIntegrationEventsRequest(
             eventType: eventType, 
@@ -1251,7 +1251,7 @@ extension SupplyChain {
     @inlinable
     public func listDataIntegrationFlowExecutionsPaginator(
         _ input: ListDataIntegrationFlowExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationFlowExecutionsRequest, ListDataIntegrationFlowExecutionsResponse> {
         return .init(
             input: input,
@@ -1273,7 +1273,7 @@ extension SupplyChain {
         flowName: String,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationFlowExecutionsRequest, ListDataIntegrationFlowExecutionsResponse> {
         let input = ListDataIntegrationFlowExecutionsRequest(
             flowName: flowName, 
@@ -1291,7 +1291,7 @@ extension SupplyChain {
     @inlinable
     public func listDataIntegrationFlowsPaginator(
         _ input: ListDataIntegrationFlowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationFlowsRequest, ListDataIntegrationFlowsResponse> {
         return .init(
             input: input,
@@ -1311,7 +1311,7 @@ extension SupplyChain {
     public func listDataIntegrationFlowsPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationFlowsRequest, ListDataIntegrationFlowsResponse> {
         let input = ListDataIntegrationFlowsRequest(
             instanceId: instanceId, 
@@ -1328,7 +1328,7 @@ extension SupplyChain {
     @inlinable
     public func listDataLakeDatasetsPaginator(
         _ input: ListDataLakeDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataLakeDatasetsRequest, ListDataLakeDatasetsResponse> {
         return .init(
             input: input,
@@ -1350,7 +1350,7 @@ extension SupplyChain {
         instanceId: String,
         maxResults: Int? = nil,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataLakeDatasetsRequest, ListDataLakeDatasetsResponse> {
         let input = ListDataLakeDatasetsRequest(
             instanceId: instanceId, 
@@ -1368,7 +1368,7 @@ extension SupplyChain {
     @inlinable
     public func listDataLakeNamespacesPaginator(
         _ input: ListDataLakeNamespacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataLakeNamespacesRequest, ListDataLakeNamespacesResponse> {
         return .init(
             input: input,
@@ -1388,7 +1388,7 @@ extension SupplyChain {
     public func listDataLakeNamespacesPaginator(
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataLakeNamespacesRequest, ListDataLakeNamespacesResponse> {
         let input = ListDataLakeNamespacesRequest(
             instanceId: instanceId, 
@@ -1405,7 +1405,7 @@ extension SupplyChain {
     @inlinable
     public func listInstancesPaginator(
         _ input: ListInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         return .init(
             input: input,
@@ -1427,7 +1427,7 @@ extension SupplyChain {
         instanceNameFilter: [String]? = nil,
         instanceStateFilter: [InstanceState]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         let input = ListInstancesRequest(
             instanceNameFilter: instanceNameFilter, 

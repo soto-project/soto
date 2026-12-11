@@ -126,7 +126,7 @@ public struct Wisdom: AWSService {
     /// Creates an Amazon Connect Wisdom assistant.
     @Sendable
     @inlinable
-    public func createAssistant(_ input: CreateAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssistantResponse {
+    public func createAssistant(_ input: CreateAssistantRequest, logger: Logger = .current) async throws -> CreateAssistantResponse {
         try await self.client.execute(
             operation: "CreateAssistant", 
             path: "/assistants", 
@@ -154,7 +154,7 @@ public struct Wisdom: AWSService {
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration? = nil,
         tags: [String: String]? = nil,
         type: AssistantType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssistantResponse {
         let input = CreateAssistantRequest(
             clientToken: clientToken, 
@@ -170,7 +170,7 @@ public struct Wisdom: AWSService {
     /// Creates an association between an Amazon Connect Wisdom assistant and another resource. Currently, the only supported association is with a knowledge base. An assistant can have only a single association.
     @Sendable
     @inlinable
-    public func createAssistantAssociation(_ input: CreateAssistantAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssistantAssociationResponse {
+    public func createAssistantAssociation(_ input: CreateAssistantAssociationRequest, logger: Logger = .current) async throws -> CreateAssistantAssociationResponse {
         try await self.client.execute(
             operation: "CreateAssistantAssociation", 
             path: "/assistants/{assistantId}/associations", 
@@ -196,7 +196,7 @@ public struct Wisdom: AWSService {
         associationType: AssociationType,
         clientToken: String? = CreateAssistantAssociationRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssistantAssociationResponse {
         let input = CreateAssistantAssociationRequest(
             assistantId: assistantId, 
@@ -211,7 +211,7 @@ public struct Wisdom: AWSService {
     /// Creates Wisdom content. Before to calling this API, use StartContentUpload to upload an asset.
     @Sendable
     @inlinable
-    public func createContent(_ input: CreateContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContentResponse {
+    public func createContent(_ input: CreateContentRequest, logger: Logger = .current) async throws -> CreateContentResponse {
         try await self.client.execute(
             operation: "CreateContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents", 
@@ -243,7 +243,7 @@ public struct Wisdom: AWSService {
         tags: [String: String]? = nil,
         title: String? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContentResponse {
         let input = CreateContentRequest(
             clientToken: clientToken, 
@@ -261,7 +261,7 @@ public struct Wisdom: AWSService {
     /// Creates a knowledge base.  When using this API, you cannot reuse Amazon AppIntegrations DataIntegrations with external knowledge bases such as Salesforce and ServiceNow. If you do, you'll get an InvalidRequestException error.  For example, you're programmatically managing your external knowledge base, and you want to add or remove one of the fields that is being ingested from Salesforce. Do the following:   Call DeleteKnowledgeBase.   Call DeleteDataIntegration.   Call CreateDataIntegration to recreate the DataIntegration or a create different one.   Call CreateKnowledgeBase.
     @Sendable
     @inlinable
-    public func createKnowledgeBase(_ input: CreateKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKnowledgeBaseResponse {
+    public func createKnowledgeBase(_ input: CreateKnowledgeBaseRequest, logger: Logger = .current) async throws -> CreateKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "CreateKnowledgeBase", 
             path: "/knowledgeBases", 
@@ -293,7 +293,7 @@ public struct Wisdom: AWSService {
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration? = nil,
         sourceConfiguration: SourceConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKnowledgeBaseResponse {
         let input = CreateKnowledgeBaseRequest(
             clientToken: clientToken, 
@@ -311,7 +311,7 @@ public struct Wisdom: AWSService {
     /// Creates a Wisdom quick response.
     @Sendable
     @inlinable
-    public func createQuickResponse(_ input: CreateQuickResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuickResponseResponse {
+    public func createQuickResponse(_ input: CreateQuickResponseRequest, logger: Logger = .current) async throws -> CreateQuickResponseResponse {
         try await self.client.execute(
             operation: "CreateQuickResponse", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses", 
@@ -351,7 +351,7 @@ public struct Wisdom: AWSService {
         name: String,
         shortcutKey: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQuickResponseResponse {
         let input = CreateQuickResponseRequest(
             channels: channels, 
@@ -373,7 +373,7 @@ public struct Wisdom: AWSService {
     /// Creates a session. A session is a contextual container used for generating recommendations. Amazon Connect creates a new Wisdom session for each contact on which Wisdom is enabled.
     @Sendable
     @inlinable
-    public func createSession(_ input: CreateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSessionResponse {
+    public func createSession(_ input: CreateSessionRequest, logger: Logger = .current) async throws -> CreateSessionResponse {
         try await self.client.execute(
             operation: "CreateSession", 
             path: "/assistants/{assistantId}/sessions", 
@@ -399,7 +399,7 @@ public struct Wisdom: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSessionResponse {
         let input = CreateSessionRequest(
             assistantId: assistantId, 
@@ -414,7 +414,7 @@ public struct Wisdom: AWSService {
     /// Deletes an assistant.
     @Sendable
     @inlinable
-    public func deleteAssistant(_ input: DeleteAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssistantResponse {
+    public func deleteAssistant(_ input: DeleteAssistantRequest, logger: Logger = .current) async throws -> DeleteAssistantResponse {
         try await self.client.execute(
             operation: "DeleteAssistant", 
             path: "/assistants/{assistantId}", 
@@ -432,7 +432,7 @@ public struct Wisdom: AWSService {
     @inlinable
     public func deleteAssistant(
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssistantResponse {
         let input = DeleteAssistantRequest(
             assistantId: assistantId
@@ -443,7 +443,7 @@ public struct Wisdom: AWSService {
     /// Deletes an assistant association.
     @Sendable
     @inlinable
-    public func deleteAssistantAssociation(_ input: DeleteAssistantAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssistantAssociationResponse {
+    public func deleteAssistantAssociation(_ input: DeleteAssistantAssociationRequest, logger: Logger = .current) async throws -> DeleteAssistantAssociationResponse {
         try await self.client.execute(
             operation: "DeleteAssistantAssociation", 
             path: "/assistants/{assistantId}/associations/{assistantAssociationId}", 
@@ -463,7 +463,7 @@ public struct Wisdom: AWSService {
     public func deleteAssistantAssociation(
         assistantAssociationId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssistantAssociationResponse {
         let input = DeleteAssistantAssociationRequest(
             assistantAssociationId: assistantAssociationId, 
@@ -475,7 +475,7 @@ public struct Wisdom: AWSService {
     /// Deletes the content.
     @Sendable
     @inlinable
-    public func deleteContent(_ input: DeleteContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContentResponse {
+    public func deleteContent(_ input: DeleteContentRequest, logger: Logger = .current) async throws -> DeleteContentResponse {
         try await self.client.execute(
             operation: "DeleteContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}", 
@@ -495,7 +495,7 @@ public struct Wisdom: AWSService {
     public func deleteContent(
         contentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContentResponse {
         let input = DeleteContentRequest(
             contentId: contentId, 
@@ -507,7 +507,7 @@ public struct Wisdom: AWSService {
     /// Deletes the quick response import job.
     @Sendable
     @inlinable
-    public func deleteImportJob(_ input: DeleteImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImportJobResponse {
+    public func deleteImportJob(_ input: DeleteImportJobRequest, logger: Logger = .current) async throws -> DeleteImportJobResponse {
         try await self.client.execute(
             operation: "DeleteImportJob", 
             path: "/knowledgeBases/{knowledgeBaseId}/importJobs/{importJobId}", 
@@ -527,7 +527,7 @@ public struct Wisdom: AWSService {
     public func deleteImportJob(
         importJobId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImportJobResponse {
         let input = DeleteImportJobRequest(
             importJobId: importJobId, 
@@ -539,7 +539,7 @@ public struct Wisdom: AWSService {
     /// Deletes the knowledge base.  When you use this API to delete an external knowledge base such as Salesforce or ServiceNow, you must also delete the Amazon AppIntegrations DataIntegration. This is because you can't reuse the DataIntegration after it's been associated with an external knowledge base. However, you can delete and recreate it. See DeleteDataIntegration and CreateDataIntegration in the Amazon AppIntegrations API Reference.
     @Sendable
     @inlinable
-    public func deleteKnowledgeBase(_ input: DeleteKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKnowledgeBaseResponse {
+    public func deleteKnowledgeBase(_ input: DeleteKnowledgeBaseRequest, logger: Logger = .current) async throws -> DeleteKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "DeleteKnowledgeBase", 
             path: "/knowledgeBases/{knowledgeBaseId}", 
@@ -557,7 +557,7 @@ public struct Wisdom: AWSService {
     @inlinable
     public func deleteKnowledgeBase(
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKnowledgeBaseResponse {
         let input = DeleteKnowledgeBaseRequest(
             knowledgeBaseId: knowledgeBaseId
@@ -568,7 +568,7 @@ public struct Wisdom: AWSService {
     /// Deletes a quick response.
     @Sendable
     @inlinable
-    public func deleteQuickResponse(_ input: DeleteQuickResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQuickResponseResponse {
+    public func deleteQuickResponse(_ input: DeleteQuickResponseRequest, logger: Logger = .current) async throws -> DeleteQuickResponseResponse {
         try await self.client.execute(
             operation: "DeleteQuickResponse", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}", 
@@ -588,7 +588,7 @@ public struct Wisdom: AWSService {
     public func deleteQuickResponse(
         knowledgeBaseId: String,
         quickResponseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQuickResponseResponse {
         let input = DeleteQuickResponseRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -600,7 +600,7 @@ public struct Wisdom: AWSService {
     /// Retrieves information about an assistant.
     @Sendable
     @inlinable
-    public func getAssistant(_ input: GetAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssistantResponse {
+    public func getAssistant(_ input: GetAssistantRequest, logger: Logger = .current) async throws -> GetAssistantResponse {
         try await self.client.execute(
             operation: "GetAssistant", 
             path: "/assistants/{assistantId}", 
@@ -618,7 +618,7 @@ public struct Wisdom: AWSService {
     @inlinable
     public func getAssistant(
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssistantResponse {
         let input = GetAssistantRequest(
             assistantId: assistantId
@@ -629,7 +629,7 @@ public struct Wisdom: AWSService {
     /// Retrieves information about an assistant association.
     @Sendable
     @inlinable
-    public func getAssistantAssociation(_ input: GetAssistantAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssistantAssociationResponse {
+    public func getAssistantAssociation(_ input: GetAssistantAssociationRequest, logger: Logger = .current) async throws -> GetAssistantAssociationResponse {
         try await self.client.execute(
             operation: "GetAssistantAssociation", 
             path: "/assistants/{assistantId}/associations/{assistantAssociationId}", 
@@ -649,7 +649,7 @@ public struct Wisdom: AWSService {
     public func getAssistantAssociation(
         assistantAssociationId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssistantAssociationResponse {
         let input = GetAssistantAssociationRequest(
             assistantAssociationId: assistantAssociationId, 
@@ -661,7 +661,7 @@ public struct Wisdom: AWSService {
     /// Retrieves content, including a pre-signed URL to download the content.
     @Sendable
     @inlinable
-    public func getContent(_ input: GetContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContentResponse {
+    public func getContent(_ input: GetContentRequest, logger: Logger = .current) async throws -> GetContentResponse {
         try await self.client.execute(
             operation: "GetContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}", 
@@ -681,7 +681,7 @@ public struct Wisdom: AWSService {
     public func getContent(
         contentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContentResponse {
         let input = GetContentRequest(
             contentId: contentId, 
@@ -693,7 +693,7 @@ public struct Wisdom: AWSService {
     /// Retrieves summary information about the content.
     @Sendable
     @inlinable
-    public func getContentSummary(_ input: GetContentSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContentSummaryResponse {
+    public func getContentSummary(_ input: GetContentSummaryRequest, logger: Logger = .current) async throws -> GetContentSummaryResponse {
         try await self.client.execute(
             operation: "GetContentSummary", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/summary", 
@@ -713,7 +713,7 @@ public struct Wisdom: AWSService {
     public func getContentSummary(
         contentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContentSummaryResponse {
         let input = GetContentSummaryRequest(
             contentId: contentId, 
@@ -725,7 +725,7 @@ public struct Wisdom: AWSService {
     /// Retrieves the started import job.
     @Sendable
     @inlinable
-    public func getImportJob(_ input: GetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportJobResponse {
+    public func getImportJob(_ input: GetImportJobRequest, logger: Logger = .current) async throws -> GetImportJobResponse {
         try await self.client.execute(
             operation: "GetImportJob", 
             path: "/knowledgeBases/{knowledgeBaseId}/importJobs/{importJobId}", 
@@ -745,7 +745,7 @@ public struct Wisdom: AWSService {
     public func getImportJob(
         importJobId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportJobResponse {
         let input = GetImportJobRequest(
             importJobId: importJobId, 
@@ -757,7 +757,7 @@ public struct Wisdom: AWSService {
     /// Retrieves information about the knowledge base.
     @Sendable
     @inlinable
-    public func getKnowledgeBase(_ input: GetKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKnowledgeBaseResponse {
+    public func getKnowledgeBase(_ input: GetKnowledgeBaseRequest, logger: Logger = .current) async throws -> GetKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "GetKnowledgeBase", 
             path: "/knowledgeBases/{knowledgeBaseId}", 
@@ -775,7 +775,7 @@ public struct Wisdom: AWSService {
     @inlinable
     public func getKnowledgeBase(
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKnowledgeBaseResponse {
         let input = GetKnowledgeBaseRequest(
             knowledgeBaseId: knowledgeBaseId
@@ -786,7 +786,7 @@ public struct Wisdom: AWSService {
     /// Retrieves the quick response.
     @Sendable
     @inlinable
-    public func getQuickResponse(_ input: GetQuickResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQuickResponseResponse {
+    public func getQuickResponse(_ input: GetQuickResponseRequest, logger: Logger = .current) async throws -> GetQuickResponseResponse {
         try await self.client.execute(
             operation: "GetQuickResponse", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}", 
@@ -806,7 +806,7 @@ public struct Wisdom: AWSService {
     public func getQuickResponse(
         knowledgeBaseId: String,
         quickResponseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQuickResponseResponse {
         let input = GetQuickResponseRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -819,7 +819,7 @@ public struct Wisdom: AWSService {
     @available(*, deprecated, message: "GetRecommendations API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024 you will need to create a new Assistant in the Connect console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.")
     @Sendable
     @inlinable
-    public func getRecommendations(_ input: GetRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationsResponse {
+    public func getRecommendations(_ input: GetRecommendationsRequest, logger: Logger = .current) async throws -> GetRecommendationsResponse {
         try await self.client.execute(
             operation: "GetRecommendations", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/recommendations", 
@@ -844,7 +844,7 @@ public struct Wisdom: AWSService {
         maxResults: Int? = nil,
         sessionId: String,
         waitTimeSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationsResponse {
         let input = GetRecommendationsRequest(
             assistantId: assistantId, 
@@ -858,7 +858,7 @@ public struct Wisdom: AWSService {
     /// Retrieves information for a specified session.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/assistants/{assistantId}/sessions/{sessionId}", 
@@ -878,7 +878,7 @@ public struct Wisdom: AWSService {
     public func getSession(
         assistantId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             assistantId: assistantId, 
@@ -890,7 +890,7 @@ public struct Wisdom: AWSService {
     /// Lists information about assistant associations.
     @Sendable
     @inlinable
-    public func listAssistantAssociations(_ input: ListAssistantAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssistantAssociationsResponse {
+    public func listAssistantAssociations(_ input: ListAssistantAssociationsRequest, logger: Logger = .current) async throws -> ListAssistantAssociationsResponse {
         try await self.client.execute(
             operation: "ListAssistantAssociations", 
             path: "/assistants/{assistantId}/associations", 
@@ -912,7 +912,7 @@ public struct Wisdom: AWSService {
         assistantId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssistantAssociationsResponse {
         let input = ListAssistantAssociationsRequest(
             assistantId: assistantId, 
@@ -925,7 +925,7 @@ public struct Wisdom: AWSService {
     /// Lists information about assistants.
     @Sendable
     @inlinable
-    public func listAssistants(_ input: ListAssistantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssistantsResponse {
+    public func listAssistants(_ input: ListAssistantsRequest, logger: Logger = .current) async throws -> ListAssistantsResponse {
         try await self.client.execute(
             operation: "ListAssistants", 
             path: "/assistants", 
@@ -945,7 +945,7 @@ public struct Wisdom: AWSService {
     public func listAssistants(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssistantsResponse {
         let input = ListAssistantsRequest(
             maxResults: maxResults, 
@@ -957,7 +957,7 @@ public struct Wisdom: AWSService {
     /// Lists the content.
     @Sendable
     @inlinable
-    public func listContents(_ input: ListContentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContentsResponse {
+    public func listContents(_ input: ListContentsRequest, logger: Logger = .current) async throws -> ListContentsResponse {
         try await self.client.execute(
             operation: "ListContents", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents", 
@@ -979,7 +979,7 @@ public struct Wisdom: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContentsResponse {
         let input = ListContentsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -992,7 +992,7 @@ public struct Wisdom: AWSService {
     /// Lists information about import jobs.
     @Sendable
     @inlinable
-    public func listImportJobs(_ input: ListImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportJobsResponse {
+    public func listImportJobs(_ input: ListImportJobsRequest, logger: Logger = .current) async throws -> ListImportJobsResponse {
         try await self.client.execute(
             operation: "ListImportJobs", 
             path: "/knowledgeBases/{knowledgeBaseId}/importJobs", 
@@ -1014,7 +1014,7 @@ public struct Wisdom: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportJobsResponse {
         let input = ListImportJobsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1027,7 +1027,7 @@ public struct Wisdom: AWSService {
     /// Lists the knowledge bases.
     @Sendable
     @inlinable
-    public func listKnowledgeBases(_ input: ListKnowledgeBasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKnowledgeBasesResponse {
+    public func listKnowledgeBases(_ input: ListKnowledgeBasesRequest, logger: Logger = .current) async throws -> ListKnowledgeBasesResponse {
         try await self.client.execute(
             operation: "ListKnowledgeBases", 
             path: "/knowledgeBases", 
@@ -1047,7 +1047,7 @@ public struct Wisdom: AWSService {
     public func listKnowledgeBases(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKnowledgeBasesResponse {
         let input = ListKnowledgeBasesRequest(
             maxResults: maxResults, 
@@ -1059,7 +1059,7 @@ public struct Wisdom: AWSService {
     /// Lists information about quick response.
     @Sendable
     @inlinable
-    public func listQuickResponses(_ input: ListQuickResponsesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuickResponsesResponse {
+    public func listQuickResponses(_ input: ListQuickResponsesRequest, logger: Logger = .current) async throws -> ListQuickResponsesResponse {
         try await self.client.execute(
             operation: "ListQuickResponses", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses", 
@@ -1081,7 +1081,7 @@ public struct Wisdom: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQuickResponsesResponse {
         let input = ListQuickResponsesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1094,7 +1094,7 @@ public struct Wisdom: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1112,7 +1112,7 @@ public struct Wisdom: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1123,7 +1123,7 @@ public struct Wisdom: AWSService {
     /// Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with GetRecommendations and a waitTimeSeconds input for long-polling behavior and avoiding duplicate recommendations.
     @Sendable
     @inlinable
-    public func notifyRecommendationsReceived(_ input: NotifyRecommendationsReceivedRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyRecommendationsReceivedResponse {
+    public func notifyRecommendationsReceived(_ input: NotifyRecommendationsReceivedRequest, logger: Logger = .current) async throws -> NotifyRecommendationsReceivedResponse {
         try await self.client.execute(
             operation: "NotifyRecommendationsReceived", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/recommendations/notify", 
@@ -1145,7 +1145,7 @@ public struct Wisdom: AWSService {
         assistantId: String,
         recommendationIds: [String],
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyRecommendationsReceivedResponse {
         let input = NotifyRecommendationsReceivedRequest(
             assistantId: assistantId, 
@@ -1159,7 +1159,7 @@ public struct Wisdom: AWSService {
     @available(*, deprecated, message: "QueryAssistant API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024 you will need to create a new Assistant in the Connect console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.")
     @Sendable
     @inlinable
-    public func queryAssistant(_ input: QueryAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryAssistantResponse {
+    public func queryAssistant(_ input: QueryAssistantRequest, logger: Logger = .current) async throws -> QueryAssistantResponse {
         try await self.client.execute(
             operation: "QueryAssistant", 
             path: "/assistants/{assistantId}/query", 
@@ -1184,7 +1184,7 @@ public struct Wisdom: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queryText: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QueryAssistantResponse {
         let input = QueryAssistantRequest(
             assistantId: assistantId, 
@@ -1198,7 +1198,7 @@ public struct Wisdom: AWSService {
     /// Removes a URI template from a knowledge base.
     @Sendable
     @inlinable
-    public func removeKnowledgeBaseTemplateUri(_ input: RemoveKnowledgeBaseTemplateUriRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveKnowledgeBaseTemplateUriResponse {
+    public func removeKnowledgeBaseTemplateUri(_ input: RemoveKnowledgeBaseTemplateUriRequest, logger: Logger = .current) async throws -> RemoveKnowledgeBaseTemplateUriResponse {
         try await self.client.execute(
             operation: "RemoveKnowledgeBaseTemplateUri", 
             path: "/knowledgeBases/{knowledgeBaseId}/templateUri", 
@@ -1216,7 +1216,7 @@ public struct Wisdom: AWSService {
     @inlinable
     public func removeKnowledgeBaseTemplateUri(
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveKnowledgeBaseTemplateUriResponse {
         let input = RemoveKnowledgeBaseTemplateUriRequest(
             knowledgeBaseId: knowledgeBaseId
@@ -1227,7 +1227,7 @@ public struct Wisdom: AWSService {
     /// Searches for content in a specified knowledge base. Can be used to get a specific content resource by its name.
     @Sendable
     @inlinable
-    public func searchContent(_ input: SearchContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchContentResponse {
+    public func searchContent(_ input: SearchContentRequest, logger: Logger = .current) async throws -> SearchContentResponse {
         try await self.client.execute(
             operation: "SearchContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/search", 
@@ -1251,7 +1251,7 @@ public struct Wisdom: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchExpression: SearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchContentResponse {
         let input = SearchContentRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1265,7 +1265,7 @@ public struct Wisdom: AWSService {
     /// Searches existing Wisdom quick responses in a Wisdom knowledge base.
     @Sendable
     @inlinable
-    public func searchQuickResponses(_ input: SearchQuickResponsesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchQuickResponsesResponse {
+    public func searchQuickResponses(_ input: SearchQuickResponsesRequest, logger: Logger = .current) async throws -> SearchQuickResponsesResponse {
         try await self.client.execute(
             operation: "SearchQuickResponses", 
             path: "/knowledgeBases/{knowledgeBaseId}/search/quickResponses", 
@@ -1291,7 +1291,7 @@ public struct Wisdom: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchExpression: QuickResponseSearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchQuickResponsesResponse {
         let input = SearchQuickResponsesRequest(
             attributes: attributes, 
@@ -1306,7 +1306,7 @@ public struct Wisdom: AWSService {
     /// Searches for sessions.
     @Sendable
     @inlinable
-    public func searchSessions(_ input: SearchSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSessionsResponse {
+    public func searchSessions(_ input: SearchSessionsRequest, logger: Logger = .current) async throws -> SearchSessionsResponse {
         try await self.client.execute(
             operation: "SearchSessions", 
             path: "/assistants/{assistantId}/searchSessions", 
@@ -1330,7 +1330,7 @@ public struct Wisdom: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchExpression: SearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSessionsResponse {
         let input = SearchSessionsRequest(
             assistantId: assistantId, 
@@ -1344,7 +1344,7 @@ public struct Wisdom: AWSService {
     /// Get a URL to upload content to a knowledge base. To upload content, first make a PUT request to the returned URL with your file, making sure to include the required headers. Then use CreateContent to finalize the content creation process or UpdateContent to modify an existing resource. You can only upload content to a knowledge base of type CUSTOM.
     @Sendable
     @inlinable
-    public func startContentUpload(_ input: StartContentUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartContentUploadResponse {
+    public func startContentUpload(_ input: StartContentUploadRequest, logger: Logger = .current) async throws -> StartContentUploadResponse {
         try await self.client.execute(
             operation: "StartContentUpload", 
             path: "/knowledgeBases/{knowledgeBaseId}/upload", 
@@ -1366,7 +1366,7 @@ public struct Wisdom: AWSService {
         contentType: String,
         knowledgeBaseId: String,
         presignedUrlTimeToLive: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartContentUploadResponse {
         let input = StartContentUploadRequest(
             contentType: contentType, 
@@ -1379,7 +1379,7 @@ public struct Wisdom: AWSService {
     /// Start an asynchronous job to import Wisdom resources from an uploaded source file. Before calling this API, use StartContentUpload to upload an asset that contains the resource data.   For importing Wisdom quick responses, you need to upload a csv file including the quick responses. For information about how to format the csv file for importing quick responses, see Import quick responses.
     @Sendable
     @inlinable
-    public func startImportJob(_ input: StartImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportJobResponse {
+    public func startImportJob(_ input: StartImportJobRequest, logger: Logger = .current) async throws -> StartImportJobResponse {
         try await self.client.execute(
             operation: "StartImportJob", 
             path: "/knowledgeBases/{knowledgeBaseId}/importJobs", 
@@ -1407,7 +1407,7 @@ public struct Wisdom: AWSService {
         knowledgeBaseId: String,
         metadata: [String: String]? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportJobResponse {
         let input = StartImportJobRequest(
             clientToken: clientToken, 
@@ -1423,7 +1423,7 @@ public struct Wisdom: AWSService {
     /// Adds the specified tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1443,7 +1443,7 @@ public struct Wisdom: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1455,7 +1455,7 @@ public struct Wisdom: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1475,7 +1475,7 @@ public struct Wisdom: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1487,7 +1487,7 @@ public struct Wisdom: AWSService {
     /// Updates information about the content.
     @Sendable
     @inlinable
-    public func updateContent(_ input: UpdateContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContentResponse {
+    public func updateContent(_ input: UpdateContentRequest, logger: Logger = .current) async throws -> UpdateContentResponse {
         try await self.client.execute(
             operation: "UpdateContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}", 
@@ -1519,7 +1519,7 @@ public struct Wisdom: AWSService {
         revisionId: String? = nil,
         title: String? = nil,
         uploadId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContentResponse {
         let input = UpdateContentRequest(
             contentId: contentId, 
@@ -1537,7 +1537,7 @@ public struct Wisdom: AWSService {
     /// Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in ${variable} format; this interpolated by Wisdom using ingested content. For example, if you ingest a Salesforce article, it has an Id value, and you can set the template URI to https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view.
     @Sendable
     @inlinable
-    public func updateKnowledgeBaseTemplateUri(_ input: UpdateKnowledgeBaseTemplateUriRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKnowledgeBaseTemplateUriResponse {
+    public func updateKnowledgeBaseTemplateUri(_ input: UpdateKnowledgeBaseTemplateUriRequest, logger: Logger = .current) async throws -> UpdateKnowledgeBaseTemplateUriResponse {
         try await self.client.execute(
             operation: "UpdateKnowledgeBaseTemplateUri", 
             path: "/knowledgeBases/{knowledgeBaseId}/templateUri", 
@@ -1557,7 +1557,7 @@ public struct Wisdom: AWSService {
     public func updateKnowledgeBaseTemplateUri(
         knowledgeBaseId: String,
         templateUri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKnowledgeBaseTemplateUriResponse {
         let input = UpdateKnowledgeBaseTemplateUriRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1569,7 +1569,7 @@ public struct Wisdom: AWSService {
     /// Updates an existing Wisdom quick response.
     @Sendable
     @inlinable
-    public func updateQuickResponse(_ input: UpdateQuickResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQuickResponseResponse {
+    public func updateQuickResponse(_ input: UpdateQuickResponseRequest, logger: Logger = .current) async throws -> UpdateQuickResponseResponse {
         try await self.client.execute(
             operation: "UpdateQuickResponse", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}", 
@@ -1613,7 +1613,7 @@ public struct Wisdom: AWSService {
         removeGroupingConfiguration: Bool? = nil,
         removeShortcutKey: Bool? = nil,
         shortcutKey: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQuickResponseResponse {
         let input = UpdateQuickResponseRequest(
             channels: channels, 
@@ -1656,7 +1656,7 @@ extension Wisdom {
     @inlinable
     public func listAssistantAssociationsPaginator(
         _ input: ListAssistantAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssistantAssociationsRequest, ListAssistantAssociationsResponse> {
         return .init(
             input: input,
@@ -1676,7 +1676,7 @@ extension Wisdom {
     public func listAssistantAssociationsPaginator(
         assistantId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssistantAssociationsRequest, ListAssistantAssociationsResponse> {
         let input = ListAssistantAssociationsRequest(
             assistantId: assistantId, 
@@ -1693,7 +1693,7 @@ extension Wisdom {
     @inlinable
     public func listAssistantsPaginator(
         _ input: ListAssistantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssistantsRequest, ListAssistantsResponse> {
         return .init(
             input: input,
@@ -1711,7 +1711,7 @@ extension Wisdom {
     @inlinable
     public func listAssistantsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssistantsRequest, ListAssistantsResponse> {
         let input = ListAssistantsRequest(
             maxResults: maxResults
@@ -1727,7 +1727,7 @@ extension Wisdom {
     @inlinable
     public func listContentsPaginator(
         _ input: ListContentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContentsRequest, ListContentsResponse> {
         return .init(
             input: input,
@@ -1747,7 +1747,7 @@ extension Wisdom {
     public func listContentsPaginator(
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContentsRequest, ListContentsResponse> {
         let input = ListContentsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1764,7 +1764,7 @@ extension Wisdom {
     @inlinable
     public func listImportJobsPaginator(
         _ input: ListImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportJobsRequest, ListImportJobsResponse> {
         return .init(
             input: input,
@@ -1784,7 +1784,7 @@ extension Wisdom {
     public func listImportJobsPaginator(
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportJobsRequest, ListImportJobsResponse> {
         let input = ListImportJobsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1801,7 +1801,7 @@ extension Wisdom {
     @inlinable
     public func listKnowledgeBasesPaginator(
         _ input: ListKnowledgeBasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBasesRequest, ListKnowledgeBasesResponse> {
         return .init(
             input: input,
@@ -1819,7 +1819,7 @@ extension Wisdom {
     @inlinable
     public func listKnowledgeBasesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBasesRequest, ListKnowledgeBasesResponse> {
         let input = ListKnowledgeBasesRequest(
             maxResults: maxResults
@@ -1835,7 +1835,7 @@ extension Wisdom {
     @inlinable
     public func listQuickResponsesPaginator(
         _ input: ListQuickResponsesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQuickResponsesRequest, ListQuickResponsesResponse> {
         return .init(
             input: input,
@@ -1855,7 +1855,7 @@ extension Wisdom {
     public func listQuickResponsesPaginator(
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQuickResponsesRequest, ListQuickResponsesResponse> {
         let input = ListQuickResponsesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1873,7 +1873,7 @@ extension Wisdom {
     @inlinable
     public func queryAssistantPaginator(
         _ input: QueryAssistantRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<QueryAssistantRequest, QueryAssistantResponse> {
         return .init(
             input: input,
@@ -1896,7 +1896,7 @@ extension Wisdom {
         assistantId: String,
         maxResults: Int? = nil,
         queryText: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<QueryAssistantRequest, QueryAssistantResponse> {
         let input = QueryAssistantRequest(
             assistantId: assistantId, 
@@ -1914,7 +1914,7 @@ extension Wisdom {
     @inlinable
     public func searchContentPaginator(
         _ input: SearchContentRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchContentRequest, SearchContentResponse> {
         return .init(
             input: input,
@@ -1936,7 +1936,7 @@ extension Wisdom {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         searchExpression: SearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchContentRequest, SearchContentResponse> {
         let input = SearchContentRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1954,7 +1954,7 @@ extension Wisdom {
     @inlinable
     public func searchQuickResponsesPaginator(
         _ input: SearchQuickResponsesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchQuickResponsesRequest, SearchQuickResponsesResponse> {
         return .init(
             input: input,
@@ -1978,7 +1978,7 @@ extension Wisdom {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         searchExpression: QuickResponseSearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchQuickResponsesRequest, SearchQuickResponsesResponse> {
         let input = SearchQuickResponsesRequest(
             attributes: attributes, 
@@ -1997,7 +1997,7 @@ extension Wisdom {
     @inlinable
     public func searchSessionsPaginator(
         _ input: SearchSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchSessionsRequest, SearchSessionsResponse> {
         return .init(
             input: input,
@@ -2019,7 +2019,7 @@ extension Wisdom {
         assistantId: String,
         maxResults: Int? = nil,
         searchExpression: SearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchSessionsRequest, SearchSessionsResponse> {
         let input = SearchSessionsRequest(
             assistantId: assistantId, 

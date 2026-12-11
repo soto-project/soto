@@ -168,7 +168,7 @@ public struct SecurityHub: AWSService {
     ///  We recommend using Organizations instead of Security Hub CSPM invitations to manage your member accounts. For information, see Managing Security Hub CSPM administrator and member accounts with Organizations in the Security Hub CSPM User Guide.  Accepts the invitation to be a member account and be monitored by the Security Hub CSPM administrator account that the invitation was sent from. This operation is only used by member accounts that are not added through Organizations. When the member account accepts the invitation, permission is granted to the administrator account to view findings generated in the member account.
     @Sendable
     @inlinable
-    public func acceptAdministratorInvitation(_ input: AcceptAdministratorInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptAdministratorInvitationResponse {
+    public func acceptAdministratorInvitation(_ input: AcceptAdministratorInvitationRequest, logger: Logger = .current) async throws -> AcceptAdministratorInvitationResponse {
         try await self.client.execute(
             operation: "AcceptAdministratorInvitation", 
             path: "/administrator", 
@@ -188,7 +188,7 @@ public struct SecurityHub: AWSService {
     public func acceptAdministratorInvitation(
         administratorId: String? = nil,
         invitationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptAdministratorInvitationResponse {
         let input = AcceptAdministratorInvitationRequest(
             administratorId: administratorId, 
@@ -201,7 +201,7 @@ public struct SecurityHub: AWSService {
     @available(*, deprecated, message: "This API has been deprecated, use AcceptAdministratorInvitation API instead.")
     @Sendable
     @inlinable
-    public func acceptInvitation(_ input: AcceptInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptInvitationResponse {
+    public func acceptInvitation(_ input: AcceptInvitationRequest, logger: Logger = .current) async throws -> AcceptInvitationResponse {
         try await self.client.execute(
             operation: "AcceptInvitation", 
             path: "/master", 
@@ -222,7 +222,7 @@ public struct SecurityHub: AWSService {
     public func acceptInvitation(
         invitationId: String? = nil,
         masterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptInvitationResponse {
         let input = AcceptInvitationRequest(
             invitationId: invitationId, 
@@ -234,7 +234,7 @@ public struct SecurityHub: AWSService {
     ///  Deletes one or more automation rules.
     @Sendable
     @inlinable
-    public func batchDeleteAutomationRules(_ input: BatchDeleteAutomationRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteAutomationRulesResponse {
+    public func batchDeleteAutomationRules(_ input: BatchDeleteAutomationRulesRequest, logger: Logger = .current) async throws -> BatchDeleteAutomationRulesResponse {
         try await self.client.execute(
             operation: "BatchDeleteAutomationRules", 
             path: "/automationrules/delete", 
@@ -252,7 +252,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchDeleteAutomationRules(
         automationRulesArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteAutomationRulesResponse {
         let input = BatchDeleteAutomationRulesRequest(
             automationRulesArns: automationRulesArns
@@ -263,7 +263,7 @@ public struct SecurityHub: AWSService {
     /// Disables the standards specified by the provided StandardsSubscriptionArns. For more information, see Security Standards section of the Security Hub CSPM User Guide.
     @Sendable
     @inlinable
-    public func batchDisableStandards(_ input: BatchDisableStandardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisableStandardsResponse {
+    public func batchDisableStandards(_ input: BatchDisableStandardsRequest, logger: Logger = .current) async throws -> BatchDisableStandardsResponse {
         try await self.client.execute(
             operation: "BatchDisableStandards", 
             path: "/standards/deregister", 
@@ -281,7 +281,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchDisableStandards(
         standardsSubscriptionArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisableStandardsResponse {
         let input = BatchDisableStandardsRequest(
             standardsSubscriptionArns: standardsSubscriptionArns
@@ -292,7 +292,7 @@ public struct SecurityHub: AWSService {
     /// Enables the standards specified by the provided StandardsArn. To obtain the ARN for a standard, use the DescribeStandards operation. For more information, see the Security Standards section of the Security Hub CSPM User Guide.
     @Sendable
     @inlinable
-    public func batchEnableStandards(_ input: BatchEnableStandardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchEnableStandardsResponse {
+    public func batchEnableStandards(_ input: BatchEnableStandardsRequest, logger: Logger = .current) async throws -> BatchEnableStandardsResponse {
         try await self.client.execute(
             operation: "BatchEnableStandards", 
             path: "/standards/register", 
@@ -310,7 +310,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchEnableStandards(
         standardsSubscriptionRequests: [StandardsSubscriptionRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchEnableStandardsResponse {
         let input = BatchEnableStandardsRequest(
             standardsSubscriptionRequests: standardsSubscriptionRequests
@@ -321,7 +321,7 @@ public struct SecurityHub: AWSService {
     ///  Retrieves a list of details for automation rules based on rule Amazon Resource Names (ARNs).
     @Sendable
     @inlinable
-    public func batchGetAutomationRules(_ input: BatchGetAutomationRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAutomationRulesResponse {
+    public func batchGetAutomationRules(_ input: BatchGetAutomationRulesRequest, logger: Logger = .current) async throws -> BatchGetAutomationRulesResponse {
         try await self.client.execute(
             operation: "BatchGetAutomationRules", 
             path: "/automationrules/get", 
@@ -339,7 +339,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchGetAutomationRules(
         automationRulesArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAutomationRulesResponse {
         let input = BatchGetAutomationRulesRequest(
             automationRulesArns: automationRulesArns
@@ -350,7 +350,7 @@ public struct SecurityHub: AWSService {
     ///  Returns associations between an Security Hub CSPM configuration and a batch of target accounts, organizational units, or the root. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region. A configuration can refer to a configuration policy or to a self-managed configuration.
     @Sendable
     @inlinable
-    public func batchGetConfigurationPolicyAssociations(_ input: BatchGetConfigurationPolicyAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetConfigurationPolicyAssociationsResponse {
+    public func batchGetConfigurationPolicyAssociations(_ input: BatchGetConfigurationPolicyAssociationsRequest, logger: Logger = .current) async throws -> BatchGetConfigurationPolicyAssociationsResponse {
         try await self.client.execute(
             operation: "BatchGetConfigurationPolicyAssociations", 
             path: "/configurationPolicyAssociation/batchget", 
@@ -368,7 +368,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchGetConfigurationPolicyAssociations(
         configurationPolicyAssociationIdentifiers: [ConfigurationPolicyAssociation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetConfigurationPolicyAssociationsResponse {
         let input = BatchGetConfigurationPolicyAssociationsRequest(
             configurationPolicyAssociationIdentifiers: configurationPolicyAssociationIdentifiers
@@ -379,7 +379,7 @@ public struct SecurityHub: AWSService {
     ///  Provides details about a batch of security controls for the current Amazon Web Services account and Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func batchGetSecurityControls(_ input: BatchGetSecurityControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetSecurityControlsResponse {
+    public func batchGetSecurityControls(_ input: BatchGetSecurityControlsRequest, logger: Logger = .current) async throws -> BatchGetSecurityControlsResponse {
         try await self.client.execute(
             operation: "BatchGetSecurityControls", 
             path: "/securityControls/batchGet", 
@@ -397,7 +397,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchGetSecurityControls(
         securityControlIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetSecurityControlsResponse {
         let input = BatchGetSecurityControlsRequest(
             securityControlIds: securityControlIds
@@ -408,7 +408,7 @@ public struct SecurityHub: AWSService {
     ///  For a batch of security controls and standards, identifies whether each control is currently enabled or disabled in a standard.   Calls to this operation return a RESOURCE_NOT_FOUND_EXCEPTION error when the standard subscription for the association has a NOT_READY_FOR_UPDATES value for StandardsControlsUpdatable.
     @Sendable
     @inlinable
-    public func batchGetStandardsControlAssociations(_ input: BatchGetStandardsControlAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetStandardsControlAssociationsResponse {
+    public func batchGetStandardsControlAssociations(_ input: BatchGetStandardsControlAssociationsRequest, logger: Logger = .current) async throws -> BatchGetStandardsControlAssociationsResponse {
         try await self.client.execute(
             operation: "BatchGetStandardsControlAssociations", 
             path: "/associations/batchGet", 
@@ -426,7 +426,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchGetStandardsControlAssociations(
         standardsControlAssociationIds: [StandardsControlAssociationId]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetStandardsControlAssociationsResponse {
         let input = BatchGetStandardsControlAssociationsRequest(
             standardsControlAssociationIds: standardsControlAssociationIds
@@ -437,7 +437,7 @@ public struct SecurityHub: AWSService {
     /// Imports security findings generated by a finding provider into Security Hub CSPM. This action is requested by the finding provider to import its findings into Security Hub CSPM.  BatchImportFindings must be called by one of the following:   The Amazon Web Services account that is associated with a finding if you are using the default product ARN or are a partner sending findings from within a customer's Amazon Web Services account. In these cases, the identifier of the account that you are calling BatchImportFindings from needs to be the same as the AwsAccountId attribute for the finding.   An Amazon Web Services account that Security Hub CSPM has allow-listed for an official partner integration. In this case, you can call BatchImportFindings from the allow-listed account and send findings from different customer accounts in the same batch.   The maximum allowed size for a finding is 240 Kb. An error is returned for any finding larger than 240 Kb. After a finding is created, BatchImportFindings cannot be used to update the following finding fields and objects, which Security Hub CSPM customers use to manage their investigation workflow.    Note     UserDefinedFields     VerificationState     Workflow    Finding providers also should not use BatchImportFindings to update the following attributes.    Confidence     Criticality     RelatedFindings     Severity     Types    Instead, finding providers use FindingProviderFields to provide values for these attributes.
     @Sendable
     @inlinable
-    public func batchImportFindings(_ input: BatchImportFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchImportFindingsResponse {
+    public func batchImportFindings(_ input: BatchImportFindingsRequest, logger: Logger = .current) async throws -> BatchImportFindingsResponse {
         try await self.client.execute(
             operation: "BatchImportFindings", 
             path: "/findings/import", 
@@ -455,7 +455,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchImportFindings(
         findings: [AwsSecurityFinding]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchImportFindingsResponse {
         let input = BatchImportFindingsRequest(
             findings: findings
@@ -466,7 +466,7 @@ public struct SecurityHub: AWSService {
     ///  Updates one or more automation rules based on rule Amazon Resource Names (ARNs) and input parameters.
     @Sendable
     @inlinable
-    public func batchUpdateAutomationRules(_ input: BatchUpdateAutomationRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateAutomationRulesResponse {
+    public func batchUpdateAutomationRules(_ input: BatchUpdateAutomationRulesRequest, logger: Logger = .current) async throws -> BatchUpdateAutomationRulesResponse {
         try await self.client.execute(
             operation: "BatchUpdateAutomationRules", 
             path: "/automationrules/update", 
@@ -484,7 +484,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchUpdateAutomationRules(
         updateAutomationRulesRequestItems: [UpdateAutomationRulesRequestItem]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateAutomationRulesResponse {
         let input = BatchUpdateAutomationRulesRequest(
             updateAutomationRulesRequestItems: updateAutomationRulesRequestItems
@@ -495,7 +495,7 @@ public struct SecurityHub: AWSService {
     ///  Used by Security Hub CSPM customers to update information about their investigation into one or more findings. Requested by administrator accounts or member accounts. Administrator accounts can update findings for their account and their member accounts. A member account can update findings only for their own account. Administrator and member accounts can use this operation to update the following fields and objects for one or more findings:     Confidence     Criticality     Note     RelatedFindings     Severity     Types     UserDefinedFields     VerificationState     Workflow     If you use this operation to update a finding, your updates don’t affect the value for the UpdatedAt field of the finding. Also note that it can take several minutes for Security Hub CSPM to process your request and update each finding specified in the request.   You can configure IAM policies to restrict access to fields and field values. For example, you might not want member accounts to be able to suppress findings or change the finding severity. For more information see Configuring access to BatchUpdateFindings in the Security Hub CSPM User Guide.
     @Sendable
     @inlinable
-    public func batchUpdateFindings(_ input: BatchUpdateFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateFindingsResponse {
+    public func batchUpdateFindings(_ input: BatchUpdateFindingsRequest, logger: Logger = .current) async throws -> BatchUpdateFindingsResponse {
         try await self.client.execute(
             operation: "BatchUpdateFindings", 
             path: "/findings/batchupdate", 
@@ -531,7 +531,7 @@ public struct SecurityHub: AWSService {
         userDefinedFields: [String: String]? = nil,
         verificationState: VerificationState? = nil,
         workflow: WorkflowUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateFindingsResponse {
         let input = BatchUpdateFindingsRequest(
             confidence: confidence, 
@@ -551,7 +551,7 @@ public struct SecurityHub: AWSService {
     /// Updates information about a customer's investigation into a finding. Delegated administrator accounts can update findings for their account and their member accounts. Member accounts can update findings for their own account.  BatchUpdateFindings and BatchUpdateFindingsV2 both use securityhub:BatchUpdateFindings in the Action element of an IAM policy statement. You must have permission to perform the securityhub:BatchUpdateFindings action. You can configure IAM policies to restrict access to specific finding fields or field values by using the securityhub:OCSFSyntaxPath/ condition key, where  is one of the following supported fields: SeverityId, StatusId, or Comment. To prevent a user from updating a specific field, use a Null condition with securityhub:OCSFSyntaxPath/ set to "false". To prevent a user from setting a field to a specific value, use a StringEquals condition with securityhub:OCSFSyntaxPath/ set to the disallowed value or list of values. Updates from BatchUpdateFindingsV2 don't affect the value of finding_info.modified_time, finding_info.modified_time_dt, time, or time_dt for a finding.
     @Sendable
     @inlinable
-    public func batchUpdateFindingsV2(_ input: BatchUpdateFindingsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateFindingsV2Response {
+    public func batchUpdateFindingsV2(_ input: BatchUpdateFindingsV2Request, logger: Logger = .current) async throws -> BatchUpdateFindingsV2Response {
         try await self.client.execute(
             operation: "BatchUpdateFindingsV2", 
             path: "/findingsv2/batchupdatev2", 
@@ -577,7 +577,7 @@ public struct SecurityHub: AWSService {
         metadataUids: [String]? = nil,
         severityId: Int? = nil,
         statusId: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateFindingsV2Response {
         let input = BatchUpdateFindingsV2Request(
             comment: comment, 
@@ -592,7 +592,7 @@ public struct SecurityHub: AWSService {
     ///  For a batch of security controls and standards, this operation updates the enablement status of a control in a standard.
     @Sendable
     @inlinable
-    public func batchUpdateStandardsControlAssociations(_ input: BatchUpdateStandardsControlAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateStandardsControlAssociationsResponse {
+    public func batchUpdateStandardsControlAssociations(_ input: BatchUpdateStandardsControlAssociationsRequest, logger: Logger = .current) async throws -> BatchUpdateStandardsControlAssociationsResponse {
         try await self.client.execute(
             operation: "BatchUpdateStandardsControlAssociations", 
             path: "/associations", 
@@ -610,7 +610,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func batchUpdateStandardsControlAssociations(
         standardsControlAssociationUpdates: [StandardsControlAssociationUpdate]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateStandardsControlAssociationsResponse {
         let input = BatchUpdateStandardsControlAssociationsRequest(
             standardsControlAssociationUpdates: standardsControlAssociationUpdates
@@ -621,7 +621,7 @@ public struct SecurityHub: AWSService {
     /// Creates a custom action target in Security Hub CSPM. You can use custom actions on findings and insights in Security Hub CSPM to trigger target actions in Amazon CloudWatch Events.
     @Sendable
     @inlinable
-    public func createActionTarget(_ input: CreateActionTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateActionTargetResponse {
+    public func createActionTarget(_ input: CreateActionTargetRequest, logger: Logger = .current) async throws -> CreateActionTargetResponse {
         try await self.client.execute(
             operation: "CreateActionTarget", 
             path: "/actionTargets", 
@@ -643,7 +643,7 @@ public struct SecurityHub: AWSService {
         description: String? = nil,
         id: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateActionTargetResponse {
         let input = CreateActionTargetRequest(
             description: description, 
@@ -656,7 +656,7 @@ public struct SecurityHub: AWSService {
     /// Enables aggregation across Amazon Web Services Regions.
     @Sendable
     @inlinable
-    public func createAggregatorV2(_ input: CreateAggregatorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAggregatorV2Response {
+    public func createAggregatorV2(_ input: CreateAggregatorV2Request, logger: Logger = .current) async throws -> CreateAggregatorV2Response {
         try await self.client.execute(
             operation: "CreateAggregatorV2", 
             path: "/aggregatorv2/create", 
@@ -680,7 +680,7 @@ public struct SecurityHub: AWSService {
         linkedRegions: [String]? = nil,
         regionLinkingMode: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAggregatorV2Response {
         let input = CreateAggregatorV2Request(
             clientToken: clientToken, 
@@ -694,7 +694,7 @@ public struct SecurityHub: AWSService {
     ///  Creates an automation rule based on input parameters.
     @Sendable
     @inlinable
-    public func createAutomationRule(_ input: CreateAutomationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutomationRuleResponse {
+    public func createAutomationRule(_ input: CreateAutomationRuleRequest, logger: Logger = .current) async throws -> CreateAutomationRuleResponse {
         try await self.client.execute(
             operation: "CreateAutomationRule", 
             path: "/automationrules/create", 
@@ -726,7 +726,7 @@ public struct SecurityHub: AWSService {
         ruleOrder: Int? = nil,
         ruleStatus: RuleStatus? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutomationRuleResponse {
         let input = CreateAutomationRuleRequest(
             actions: actions, 
@@ -744,7 +744,7 @@ public struct SecurityHub: AWSService {
     /// Creates a V2 automation rule.
     @Sendable
     @inlinable
-    public func createAutomationRuleV2(_ input: CreateAutomationRuleV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutomationRuleV2Response {
+    public func createAutomationRuleV2(_ input: CreateAutomationRuleV2Request, logger: Logger = .current) async throws -> CreateAutomationRuleV2Response {
         try await self.client.execute(
             operation: "CreateAutomationRuleV2", 
             path: "/automationrulesv2/create", 
@@ -776,7 +776,7 @@ public struct SecurityHub: AWSService {
         ruleOrder: Float? = nil,
         ruleStatus: RuleStatusV2? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutomationRuleV2Response {
         let input = CreateAutomationRuleV2Request(
             actions: actions, 
@@ -794,7 +794,7 @@ public struct SecurityHub: AWSService {
     ///  Creates a configuration policy with the defined configuration. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region.
     @Sendable
     @inlinable
-    public func createConfigurationPolicy(_ input: CreateConfigurationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationPolicyResponse {
+    public func createConfigurationPolicy(_ input: CreateConfigurationPolicyRequest, logger: Logger = .current) async throws -> CreateConfigurationPolicyResponse {
         try await self.client.execute(
             operation: "CreateConfigurationPolicy", 
             path: "/configurationPolicy/create", 
@@ -818,7 +818,7 @@ public struct SecurityHub: AWSService {
         description: String? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationPolicyResponse {
         let input = CreateConfigurationPolicyRequest(
             configurationPolicy: configurationPolicy, 
@@ -832,7 +832,7 @@ public struct SecurityHub: AWSService {
     /// Creates a connector to a third-party cloud provider in Security Hub CSPM. A connector establishes a connection between Security Hub CSPM and a third-party cloud provider, enabling Security Hub CSPM to ingest security findings and resource data from the connected environment.
     @Sendable
     @inlinable
-    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorResponse {
+    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = .current) async throws -> CreateConnectorResponse {
         try await self.client.execute(
             operation: "CreateConnector", 
             path: "/connectors", 
@@ -858,7 +858,7 @@ public struct SecurityHub: AWSService {
         name: String? = nil,
         provider: CspmProviderConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorResponse {
         let input = CreateConnectorRequest(
             clientToken: clientToken, 
@@ -873,7 +873,7 @@ public struct SecurityHub: AWSService {
     /// Grants permission to create a connectorV2 based on input parameters.
     @Sendable
     @inlinable
-    public func createConnectorV2(_ input: CreateConnectorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorV2Response {
+    public func createConnectorV2(_ input: CreateConnectorV2Request, logger: Logger = .current) async throws -> CreateConnectorV2Response {
         try await self.client.execute(
             operation: "CreateConnectorV2", 
             path: "/connectorsv2", 
@@ -901,7 +901,7 @@ public struct SecurityHub: AWSService {
         name: String? = nil,
         provider: ProviderConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorV2Response {
         let input = CreateConnectorV2Request(
             clientToken: clientToken, 
@@ -917,7 +917,7 @@ public struct SecurityHub: AWSService {
     ///  The aggregation Region is now called the home Region.  Used to enable cross-Region aggregation. This operation can be invoked from the home Region only. For information about how cross-Region aggregation works, see Understanding cross-Region aggregation in Security Hub CSPM in the Security Hub CSPM User Guide.
     @Sendable
     @inlinable
-    public func createFindingAggregator(_ input: CreateFindingAggregatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFindingAggregatorResponse {
+    public func createFindingAggregator(_ input: CreateFindingAggregatorRequest, logger: Logger = .current) async throws -> CreateFindingAggregatorResponse {
         try await self.client.execute(
             operation: "CreateFindingAggregator", 
             path: "/findingAggregator/create", 
@@ -937,7 +937,7 @@ public struct SecurityHub: AWSService {
     public func createFindingAggregator(
         regionLinkingMode: String? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFindingAggregatorResponse {
         let input = CreateFindingAggregatorRequest(
             regionLinkingMode: regionLinkingMode, 
@@ -949,7 +949,7 @@ public struct SecurityHub: AWSService {
     /// Creates a custom insight in Security Hub CSPM. An insight is a consolidation of findings that relate to a security issue that requires attention or remediation. To group the related findings in the insight, use the GroupByAttribute.
     @Sendable
     @inlinable
-    public func createInsight(_ input: CreateInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInsightResponse {
+    public func createInsight(_ input: CreateInsightRequest, logger: Logger = .current) async throws -> CreateInsightResponse {
         try await self.client.execute(
             operation: "CreateInsight", 
             path: "/insights", 
@@ -971,7 +971,7 @@ public struct SecurityHub: AWSService {
         filters: AwsSecurityFindingFilters? = nil,
         groupByAttribute: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInsightResponse {
         let input = CreateInsightRequest(
             filters: filters, 
@@ -984,7 +984,7 @@ public struct SecurityHub: AWSService {
     /// Creates a member association in Security Hub CSPM between the specified accounts and the account used to make the request, which is the administrator account. If you are integrated with Organizations, then the administrator account is designated by the organization management account.  CreateMembers is always used to add accounts that are not organization members. For accounts that are managed using Organizations, CreateMembers is only used in the following cases:   Security Hub CSPM is not configured to automatically add new organization accounts.   The account was disassociated or deleted in Security Hub CSPM.   This action can only be used by an account that has Security Hub CSPM enabled. To enable Security Hub CSPM, you can use the EnableSecurityHub operation. For accounts that are not organization members, you create the account association and then send an invitation to the member account. To send the invitation, you use the InviteMembers operation. If the account owner accepts the invitation, the account becomes a member account in Security Hub CSPM. Accounts that are managed using Organizations don't receive an invitation. They automatically become a member account in Security Hub CSPM.   If the organization account does not have Security Hub CSPM enabled, then Security Hub CSPM and the default standards are automatically enabled. Note that Security Hub CSPM cannot be enabled automatically for the organization management account. The organization management account must enable Security Hub CSPM before the administrator account enables it as a member account.   For organization accounts that already have Security Hub CSPM enabled, Security Hub CSPM does not make any other changes to those accounts. It does not change their enabled standards or controls.   A permissions policy is added that permits the administrator account to view the findings generated in the member account. To remove the association between the administrator and member accounts, use the DisassociateFromMasterAccount or DisassociateMembers operation.
     @Sendable
     @inlinable
-    public func createMembers(_ input: CreateMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMembersResponse {
+    public func createMembers(_ input: CreateMembersRequest, logger: Logger = .current) async throws -> CreateMembersResponse {
         try await self.client.execute(
             operation: "CreateMembers", 
             path: "/members", 
@@ -1002,7 +1002,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func createMembers(
         accountDetails: [AccountDetails]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMembersResponse {
         let input = CreateMembersRequest(
             accountDetails: accountDetails
@@ -1013,7 +1013,7 @@ public struct SecurityHub: AWSService {
     /// Grants permission to create a ticket in the chosen ITSM based on finding information for the provided finding metadata UID.
     @Sendable
     @inlinable
-    public func createTicketV2(_ input: CreateTicketV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTicketV2Response {
+    public func createTicketV2(_ input: CreateTicketV2Request, logger: Logger = .current) async throws -> CreateTicketV2Response {
         try await self.client.execute(
             operation: "CreateTicketV2", 
             path: "/ticketsv2", 
@@ -1037,7 +1037,7 @@ public struct SecurityHub: AWSService {
         connectorId: String? = nil,
         findingMetadataUid: String? = nil,
         mode: TicketCreationMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTicketV2Response {
         let input = CreateTicketV2Request(
             clientToken: clientToken, 
@@ -1051,7 +1051,7 @@ public struct SecurityHub: AWSService {
     ///  We recommend using Organizations instead of Security Hub CSPM invitations to manage your member accounts. For information, see Managing Security Hub CSPM administrator and member accounts with Organizations in the Security Hub CSPM User Guide.  Declines invitations to become a Security Hub CSPM member account. A prospective member account uses this operation to decline an invitation to become a member. Only member accounts that aren't part of an Amazon Web Services organization should use this operation. Organization accounts don't receive invitations.
     @Sendable
     @inlinable
-    public func declineInvitations(_ input: DeclineInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeclineInvitationsResponse {
+    public func declineInvitations(_ input: DeclineInvitationsRequest, logger: Logger = .current) async throws -> DeclineInvitationsResponse {
         try await self.client.execute(
             operation: "DeclineInvitations", 
             path: "/invitations/decline", 
@@ -1069,7 +1069,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func declineInvitations(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeclineInvitationsResponse {
         let input = DeclineInvitationsRequest(
             accountIds: accountIds
@@ -1080,7 +1080,7 @@ public struct SecurityHub: AWSService {
     /// Deletes a custom action target from Security Hub CSPM. Deleting a custom action target does not affect any findings or insights that were already sent to Amazon CloudWatch Events using the custom action.
     @Sendable
     @inlinable
-    public func deleteActionTarget(_ input: DeleteActionTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteActionTargetResponse {
+    public func deleteActionTarget(_ input: DeleteActionTargetRequest, logger: Logger = .current) async throws -> DeleteActionTargetResponse {
         try await self.client.execute(
             operation: "DeleteActionTarget", 
             path: "/actionTargets/{ActionTargetArn+}", 
@@ -1098,7 +1098,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteActionTarget(
         actionTargetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteActionTargetResponse {
         let input = DeleteActionTargetRequest(
             actionTargetArn: actionTargetArn
@@ -1109,7 +1109,7 @@ public struct SecurityHub: AWSService {
     /// Deletes the Aggregator V2.
     @Sendable
     @inlinable
-    public func deleteAggregatorV2(_ input: DeleteAggregatorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAggregatorV2Response {
+    public func deleteAggregatorV2(_ input: DeleteAggregatorV2Request, logger: Logger = .current) async throws -> DeleteAggregatorV2Response {
         try await self.client.execute(
             operation: "DeleteAggregatorV2", 
             path: "/aggregatorv2/delete/{AggregatorV2Arn+}", 
@@ -1127,7 +1127,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteAggregatorV2(
         aggregatorV2Arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAggregatorV2Response {
         let input = DeleteAggregatorV2Request(
             aggregatorV2Arn: aggregatorV2Arn
@@ -1138,7 +1138,7 @@ public struct SecurityHub: AWSService {
     /// Deletes a V2 automation rule.
     @Sendable
     @inlinable
-    public func deleteAutomationRuleV2(_ input: DeleteAutomationRuleV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutomationRuleV2Response {
+    public func deleteAutomationRuleV2(_ input: DeleteAutomationRuleV2Request, logger: Logger = .current) async throws -> DeleteAutomationRuleV2Response {
         try await self.client.execute(
             operation: "DeleteAutomationRuleV2", 
             path: "/automationrulesv2/{Identifier}", 
@@ -1156,7 +1156,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteAutomationRuleV2(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutomationRuleV2Response {
         let input = DeleteAutomationRuleV2Request(
             identifier: identifier
@@ -1167,7 +1167,7 @@ public struct SecurityHub: AWSService {
     ///  Deletes a configuration policy. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region. For the deletion to succeed, you must first disassociate a configuration policy from target accounts, organizational units, or the root by invoking the StartConfigurationPolicyDisassociation operation.
     @Sendable
     @inlinable
-    public func deleteConfigurationPolicy(_ input: DeleteConfigurationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationPolicyResponse {
+    public func deleteConfigurationPolicy(_ input: DeleteConfigurationPolicyRequest, logger: Logger = .current) async throws -> DeleteConfigurationPolicyResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationPolicy", 
             path: "/configurationPolicy/{Identifier}", 
@@ -1185,7 +1185,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteConfigurationPolicy(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationPolicyResponse {
         let input = DeleteConfigurationPolicyRequest(
             identifier: identifier
@@ -1196,7 +1196,7 @@ public struct SecurityHub: AWSService {
     /// Deletes a CSPM connector. When you delete a connector, Security Hub CSPM stops ingesting findings and resource data from the connected cloud provider environment.
     @Sendable
     @inlinable
-    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectorResponse {
+    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = .current) async throws -> DeleteConnectorResponse {
         try await self.client.execute(
             operation: "DeleteConnector", 
             path: "/connectors/{ConnectorId+}", 
@@ -1214,7 +1214,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteConnector(
         connectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectorResponse {
         let input = DeleteConnectorRequest(
             connectorId: connectorId
@@ -1225,7 +1225,7 @@ public struct SecurityHub: AWSService {
     /// Grants permission to delete a connectorV2.
     @Sendable
     @inlinable
-    public func deleteConnectorV2(_ input: DeleteConnectorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectorV2Response {
+    public func deleteConnectorV2(_ input: DeleteConnectorV2Request, logger: Logger = .current) async throws -> DeleteConnectorV2Response {
         try await self.client.execute(
             operation: "DeleteConnectorV2", 
             path: "/connectorsv2/{ConnectorId+}", 
@@ -1243,7 +1243,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteConnectorV2(
         connectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectorV2Response {
         let input = DeleteConnectorV2Request(
             connectorId: connectorId
@@ -1255,7 +1255,7 @@ public struct SecurityHub: AWSService {
     /// occurring from the linked Regions to the home Region. When you stop cross-Region aggregation, findings that were already replicated and sent to the home Region are still visible from the home Region. However, new findings and finding updates are no longer replicated and sent to the home Region.
     @Sendable
     @inlinable
-    public func deleteFindingAggregator(_ input: DeleteFindingAggregatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFindingAggregatorResponse {
+    public func deleteFindingAggregator(_ input: DeleteFindingAggregatorRequest, logger: Logger = .current) async throws -> DeleteFindingAggregatorResponse {
         try await self.client.execute(
             operation: "DeleteFindingAggregator", 
             path: "/findingAggregator/delete/{FindingAggregatorArn+}", 
@@ -1274,7 +1274,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteFindingAggregator(
         findingAggregatorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFindingAggregatorResponse {
         let input = DeleteFindingAggregatorRequest(
             findingAggregatorArn: findingAggregatorArn
@@ -1285,7 +1285,7 @@ public struct SecurityHub: AWSService {
     /// Deletes the insight specified by the InsightArn.
     @Sendable
     @inlinable
-    public func deleteInsight(_ input: DeleteInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInsightResponse {
+    public func deleteInsight(_ input: DeleteInsightRequest, logger: Logger = .current) async throws -> DeleteInsightResponse {
         try await self.client.execute(
             operation: "DeleteInsight", 
             path: "/insights/{InsightArn+}", 
@@ -1303,7 +1303,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteInsight(
         insightArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInsightResponse {
         let input = DeleteInsightRequest(
             insightArn: insightArn
@@ -1314,7 +1314,7 @@ public struct SecurityHub: AWSService {
     ///  We recommend using Organizations instead of Security Hub CSPM invitations to manage your member accounts. For information, see Managing Security Hub CSPM administrator and member accounts with Organizations in the Security Hub CSPM User Guide.  Deletes invitations to become a Security Hub CSPM member account. A Security Hub CSPM administrator account can use this operation to delete invitations sent to one or more prospective member accounts. This operation is only used to delete invitations that are sent to prospective member accounts that aren't part of an Amazon Web Services organization. Organization accounts don't receive invitations.
     @Sendable
     @inlinable
-    public func deleteInvitations(_ input: DeleteInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInvitationsResponse {
+    public func deleteInvitations(_ input: DeleteInvitationsRequest, logger: Logger = .current) async throws -> DeleteInvitationsResponse {
         try await self.client.execute(
             operation: "DeleteInvitations", 
             path: "/invitations/delete", 
@@ -1332,7 +1332,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteInvitations(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInvitationsResponse {
         let input = DeleteInvitationsRequest(
             accountIds: accountIds
@@ -1343,7 +1343,7 @@ public struct SecurityHub: AWSService {
     /// Deletes the specified member accounts from Security Hub CSPM. You can invoke this API only to delete accounts that became members through invitation. You can't invoke this API to delete accounts that belong to an Organizations organization.
     @Sendable
     @inlinable
-    public func deleteMembers(_ input: DeleteMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMembersResponse {
+    public func deleteMembers(_ input: DeleteMembersRequest, logger: Logger = .current) async throws -> DeleteMembersResponse {
         try await self.client.execute(
             operation: "DeleteMembers", 
             path: "/members/delete", 
@@ -1361,7 +1361,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func deleteMembers(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMembersResponse {
         let input = DeleteMembersRequest(
             accountIds: accountIds
@@ -1372,7 +1372,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of the custom action targets in Security Hub CSPM in your account.
     @Sendable
     @inlinable
-    public func describeActionTargets(_ input: DescribeActionTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeActionTargetsResponse {
+    public func describeActionTargets(_ input: DescribeActionTargetsRequest, logger: Logger = .current) async throws -> DescribeActionTargetsResponse {
         try await self.client.execute(
             operation: "DescribeActionTargets", 
             path: "/actionTargets/get", 
@@ -1394,7 +1394,7 @@ public struct SecurityHub: AWSService {
         actionTargetArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeActionTargetsResponse {
         let input = DescribeActionTargetsRequest(
             actionTargetArns: actionTargetArns, 
@@ -1407,7 +1407,7 @@ public struct SecurityHub: AWSService {
     /// Returns details about the Hub resource in your account, including the HubArn and the time when you enabled Security Hub CSPM.
     @Sendable
     @inlinable
-    public func describeHub(_ input: DescribeHubRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHubResponse {
+    public func describeHub(_ input: DescribeHubRequest, logger: Logger = .current) async throws -> DescribeHubResponse {
         try await self.client.execute(
             operation: "DescribeHub", 
             path: "/accounts", 
@@ -1425,7 +1425,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func describeHub(
         hubArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHubResponse {
         let input = DescribeHubRequest(
             hubArn: hubArn
@@ -1436,7 +1436,7 @@ public struct SecurityHub: AWSService {
     /// Returns information about the way your organization is configured in Security Hub CSPM. Only the Security Hub CSPM administrator account can invoke this operation.
     @Sendable
     @inlinable
-    public func describeOrganizationConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConfigurationResponse {
+    public func describeOrganizationConfiguration(logger: Logger = .current) async throws -> DescribeOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConfiguration", 
             path: "/organization/configuration", 
@@ -1449,7 +1449,7 @@ public struct SecurityHub: AWSService {
     /// Returns information about product integrations in Security Hub CSPM. You can optionally provide an integration ARN. If you provide an integration ARN, then the results only include that integration. If you don't provide an integration ARN, then the results include all of the available product integrations.
     @Sendable
     @inlinable
-    public func describeProducts(_ input: DescribeProductsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProductsResponse {
+    public func describeProducts(_ input: DescribeProductsRequest, logger: Logger = .current) async throws -> DescribeProductsResponse {
         try await self.client.execute(
             operation: "DescribeProducts", 
             path: "/products", 
@@ -1471,7 +1471,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         productArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProductsResponse {
         let input = DescribeProductsRequest(
             maxResults: maxResults, 
@@ -1484,7 +1484,7 @@ public struct SecurityHub: AWSService {
     /// Gets information about the product integration.
     @Sendable
     @inlinable
-    public func describeProductsV2(_ input: DescribeProductsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProductsV2Response {
+    public func describeProductsV2(_ input: DescribeProductsV2Request, logger: Logger = .current) async throws -> DescribeProductsV2Response {
         try await self.client.execute(
             operation: "DescribeProductsV2", 
             path: "/productsV2", 
@@ -1504,7 +1504,7 @@ public struct SecurityHub: AWSService {
     public func describeProductsV2(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProductsV2Response {
         let input = DescribeProductsV2Request(
             maxResults: maxResults, 
@@ -1516,7 +1516,7 @@ public struct SecurityHub: AWSService {
     /// Returns details about the service resource in your account.
     @Sendable
     @inlinable
-    public func describeSecurityHubV2(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecurityHubV2Response {
+    public func describeSecurityHubV2(logger: Logger = .current) async throws -> DescribeSecurityHubV2Response {
         try await self.client.execute(
             operation: "DescribeSecurityHubV2", 
             path: "/hubv2", 
@@ -1529,7 +1529,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of the available standards in Security Hub CSPM. For each standard, the results include the standard ARN, the name, and a description.
     @Sendable
     @inlinable
-    public func describeStandards(_ input: DescribeStandardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStandardsResponse {
+    public func describeStandards(_ input: DescribeStandardsRequest, logger: Logger = .current) async throws -> DescribeStandardsResponse {
         try await self.client.execute(
             operation: "DescribeStandards", 
             path: "/standards", 
@@ -1551,7 +1551,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         providers: [StandardsProvider]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStandardsResponse {
         let input = DescribeStandardsRequest(
             maxResults: maxResults, 
@@ -1564,7 +1564,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of security standards controls. For each control, the results include information about whether it is currently enabled, the severity, and a link to remediation information. This operation returns an empty list for standard subscriptions where StandardsControlsUpdatable has value NOT_READY_FOR_UPDATES.
     @Sendable
     @inlinable
-    public func describeStandardsControls(_ input: DescribeStandardsControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStandardsControlsResponse {
+    public func describeStandardsControls(_ input: DescribeStandardsControlsRequest, logger: Logger = .current) async throws -> DescribeStandardsControlsResponse {
         try await self.client.execute(
             operation: "DescribeStandardsControls", 
             path: "/standards/controls/{StandardsSubscriptionArn+}", 
@@ -1586,7 +1586,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         standardsSubscriptionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStandardsControlsResponse {
         let input = DescribeStandardsControlsRequest(
             maxResults: maxResults, 
@@ -1599,7 +1599,7 @@ public struct SecurityHub: AWSService {
     /// Disables the integration of the specified product with Security Hub CSPM. After the integration is disabled, findings from that product are no longer sent to Security Hub CSPM.
     @Sendable
     @inlinable
-    public func disableImportFindingsForProduct(_ input: DisableImportFindingsForProductRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableImportFindingsForProductResponse {
+    public func disableImportFindingsForProduct(_ input: DisableImportFindingsForProductRequest, logger: Logger = .current) async throws -> DisableImportFindingsForProductResponse {
         try await self.client.execute(
             operation: "DisableImportFindingsForProduct", 
             path: "/productSubscriptions/{ProductSubscriptionArn+}", 
@@ -1617,7 +1617,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func disableImportFindingsForProduct(
         productSubscriptionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableImportFindingsForProductResponse {
         let input = DisableImportFindingsForProductRequest(
             productSubscriptionArn: productSubscriptionArn
@@ -1628,7 +1628,7 @@ public struct SecurityHub: AWSService {
     /// Disables a Security Hub CSPM administrator account. Can only be called by the organization management account.
     @Sendable
     @inlinable
-    public func disableOrganizationAdminAccount(_ input: DisableOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableOrganizationAdminAccountResponse {
+    public func disableOrganizationAdminAccount(_ input: DisableOrganizationAdminAccountRequest, logger: Logger = .current) async throws -> DisableOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "DisableOrganizationAdminAccount", 
             path: "/organization/admin/disable", 
@@ -1648,7 +1648,7 @@ public struct SecurityHub: AWSService {
     public func disableOrganizationAdminAccount(
         adminAccountId: String? = nil,
         feature: SecurityHubFeature? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableOrganizationAdminAccountResponse {
         let input = DisableOrganizationAdminAccountRequest(
             adminAccountId: adminAccountId, 
@@ -1660,7 +1660,7 @@ public struct SecurityHub: AWSService {
     /// Disables Security Hub CSPM in your account only in the current Amazon Web Services Region. To disable Security Hub CSPM in all Regions, you must submit one request per Region where you have enabled Security Hub CSPM. You can't disable Security Hub CSPM in an account that is currently the Security Hub CSPM administrator. When you disable Security Hub CSPM, your existing findings and insights and any Security Hub CSPM configuration settings are deleted after 90 days and cannot be recovered. Any standards that were enabled are disabled, and your administrator and member account associations are removed. If you want to save your existing findings, you must export them before you disable Security Hub CSPM.
     @Sendable
     @inlinable
-    public func disableSecurityHub(logger: Logger = AWSClient.loggingDisabled) async throws -> DisableSecurityHubResponse {
+    public func disableSecurityHub(logger: Logger = .current) async throws -> DisableSecurityHubResponse {
         try await self.client.execute(
             operation: "DisableSecurityHub", 
             path: "/accounts", 
@@ -1673,7 +1673,7 @@ public struct SecurityHub: AWSService {
     /// Disables an opt-in feature for the calling account in the current Amazon Web Services Region. The operation is idempotent. If the feature is already disabled, no changes are made. You cannot disable a feature that is managed by an organization policy.
     @Sendable
     @inlinable
-    public func disableSecurityHubFeatureV2(_ input: DisableSecurityHubFeatureV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableSecurityHubFeatureV2Response {
+    public func disableSecurityHubFeatureV2(_ input: DisableSecurityHubFeatureV2Request, logger: Logger = .current) async throws -> DisableSecurityHubFeatureV2Response {
         try await self.client.execute(
             operation: "DisableSecurityHubFeatureV2", 
             path: "/hubv2/feature/{FeatureName}", 
@@ -1691,7 +1691,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func disableSecurityHubFeatureV2(
         featureName: FeatureName,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableSecurityHubFeatureV2Response {
         let input = DisableSecurityHubFeatureV2Request(
             featureName: featureName
@@ -1702,7 +1702,7 @@ public struct SecurityHub: AWSService {
     /// Disable the service for the current Amazon Web Services Region or specified Amazon Web Services Region. Disabling the service also disables all opt-in features that are currently enabled in that Region.
     @Sendable
     @inlinable
-    public func disableSecurityHubV2(logger: Logger = AWSClient.loggingDisabled) async throws -> DisableSecurityHubV2Response {
+    public func disableSecurityHubV2(logger: Logger = .current) async throws -> DisableSecurityHubV2Response {
         try await self.client.execute(
             operation: "DisableSecurityHubV2", 
             path: "/hubv2", 
@@ -1715,7 +1715,7 @@ public struct SecurityHub: AWSService {
     /// Disassociates the current Security Hub CSPM member account from the associated administrator account. This operation is only used by accounts that are not part of an organization. For organization accounts, only the administrator account can disassociate a member account.
     @Sendable
     @inlinable
-    public func disassociateFromAdministratorAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFromAdministratorAccountResponse {
+    public func disassociateFromAdministratorAccount(logger: Logger = .current) async throws -> DisassociateFromAdministratorAccountResponse {
         try await self.client.execute(
             operation: "DisassociateFromAdministratorAccount", 
             path: "/administrator/disassociate", 
@@ -1729,7 +1729,7 @@ public struct SecurityHub: AWSService {
     @available(*, deprecated, message: "This API has been deprecated, use DisassociateFromAdministratorAccount API instead.")
     @Sendable
     @inlinable
-    public func disassociateFromMasterAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFromMasterAccountResponse {
+    public func disassociateFromMasterAccount(logger: Logger = .current) async throws -> DisassociateFromMasterAccountResponse {
         try await self.client.execute(
             operation: "DisassociateFromMasterAccount", 
             path: "/master/disassociate", 
@@ -1742,7 +1742,7 @@ public struct SecurityHub: AWSService {
     /// Disassociates the specified member accounts from the associated administrator account. Can be used to disassociate both accounts that are managed using Organizations and accounts that were invited manually.
     @Sendable
     @inlinable
-    public func disassociateMembers(_ input: DisassociateMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMembersResponse {
+    public func disassociateMembers(_ input: DisassociateMembersRequest, logger: Logger = .current) async throws -> DisassociateMembersResponse {
         try await self.client.execute(
             operation: "DisassociateMembers", 
             path: "/members/disassociate", 
@@ -1760,7 +1760,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func disassociateMembers(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMembersResponse {
         let input = DisassociateMembersRequest(
             accountIds: accountIds
@@ -1771,7 +1771,7 @@ public struct SecurityHub: AWSService {
     /// Enables the integration of a partner product with Security Hub CSPM. Integrated products send findings to Security Hub CSPM. When you enable a product integration, a permissions policy that grants permission for the product to send findings to Security Hub CSPM is applied.
     @Sendable
     @inlinable
-    public func enableImportFindingsForProduct(_ input: EnableImportFindingsForProductRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableImportFindingsForProductResponse {
+    public func enableImportFindingsForProduct(_ input: EnableImportFindingsForProductRequest, logger: Logger = .current) async throws -> EnableImportFindingsForProductResponse {
         try await self.client.execute(
             operation: "EnableImportFindingsForProduct", 
             path: "/productSubscriptions", 
@@ -1789,7 +1789,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func enableImportFindingsForProduct(
         productArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableImportFindingsForProductResponse {
         let input = EnableImportFindingsForProductRequest(
             productArn: productArn
@@ -1800,7 +1800,7 @@ public struct SecurityHub: AWSService {
     /// Designates the Security Hub CSPM administrator account for an organization. Can only be called by the organization management account.
     @Sendable
     @inlinable
-    public func enableOrganizationAdminAccount(_ input: EnableOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableOrganizationAdminAccountResponse {
+    public func enableOrganizationAdminAccount(_ input: EnableOrganizationAdminAccountRequest, logger: Logger = .current) async throws -> EnableOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "EnableOrganizationAdminAccount", 
             path: "/organization/admin/enable", 
@@ -1820,7 +1820,7 @@ public struct SecurityHub: AWSService {
     public func enableOrganizationAdminAccount(
         adminAccountId: String? = nil,
         feature: SecurityHubFeature? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableOrganizationAdminAccountResponse {
         let input = EnableOrganizationAdminAccountRequest(
             adminAccountId: adminAccountId, 
@@ -1832,7 +1832,7 @@ public struct SecurityHub: AWSService {
     /// Enables Security Hub CSPM for your account in the current Region or the Region you specify in the request. When you enable Security Hub CSPM, you grant to Security Hub CSPM the permissions necessary to gather findings from other services that are integrated with Security Hub CSPM. When you use the EnableSecurityHub operation to enable Security Hub CSPM, you also automatically enable the following standards:   Center for Internet Security (CIS) Amazon Web Services Foundations Benchmark v1.2.0   Amazon Web Services Foundational Security Best Practices   Other standards are not automatically enabled.  To opt out of automatically enabled standards, set EnableDefaultStandards to false. After you enable Security Hub CSPM, to enable a standard, use the BatchEnableStandards operation. To disable a standard, use the BatchDisableStandards operation. To learn more, see the setup information in the Security Hub CSPM User Guide.
     @Sendable
     @inlinable
-    public func enableSecurityHub(_ input: EnableSecurityHubRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableSecurityHubResponse {
+    public func enableSecurityHub(_ input: EnableSecurityHubRequest, logger: Logger = .current) async throws -> EnableSecurityHubResponse {
         try await self.client.execute(
             operation: "EnableSecurityHub", 
             path: "/accounts", 
@@ -1854,7 +1854,7 @@ public struct SecurityHub: AWSService {
         controlFindingGenerator: ControlFindingGenerator? = nil,
         enableDefaultStandards: Bool? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableSecurityHubResponse {
         let input = EnableSecurityHubRequest(
             controlFindingGenerator: controlFindingGenerator, 
@@ -1867,7 +1867,7 @@ public struct SecurityHub: AWSService {
     /// Enables an opt-in feature for the calling account in the current Amazon Web Services Region. The service must be enabled before you can enable a feature. The operation is idempotent. If the feature is already enabled, no changes are made. You cannot enable a feature that is managed by an organization policy.
     @Sendable
     @inlinable
-    public func enableSecurityHubFeatureV2(_ input: EnableSecurityHubFeatureV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableSecurityHubFeatureV2Response {
+    public func enableSecurityHubFeatureV2(_ input: EnableSecurityHubFeatureV2Request, logger: Logger = .current) async throws -> EnableSecurityHubFeatureV2Response {
         try await self.client.execute(
             operation: "EnableSecurityHubFeatureV2", 
             path: "/hubv2/feature/{FeatureName}", 
@@ -1885,7 +1885,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func enableSecurityHubFeatureV2(
         featureName: FeatureName,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableSecurityHubFeatureV2Response {
         let input = EnableSecurityHubFeatureV2Request(
             featureName: featureName
@@ -1896,7 +1896,7 @@ public struct SecurityHub: AWSService {
     /// Enables the service in account for the current Amazon Web Services Region or specified Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func enableSecurityHubV2(_ input: EnableSecurityHubV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableSecurityHubV2Response {
+    public func enableSecurityHubV2(_ input: EnableSecurityHubV2Request, logger: Logger = .current) async throws -> EnableSecurityHubV2Response {
         try await self.client.execute(
             operation: "EnableSecurityHubV2", 
             path: "/hubv2", 
@@ -1914,7 +1914,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func enableSecurityHubV2(
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableSecurityHubV2Response {
         let input = EnableSecurityHubV2Request(
             tags: tags
@@ -1925,7 +1925,7 @@ public struct SecurityHub: AWSService {
     /// Begins the recommended policy generation to remediate a Security Hub finding. GenerateRecommendedPolicyV2 only supports findings for unused permissions.
     @Sendable
     @inlinable
-    public func generateRecommendedPolicyV2(_ input: GenerateRecommendedPolicyV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateRecommendedPolicyV2Response {
+    public func generateRecommendedPolicyV2(_ input: GenerateRecommendedPolicyV2Request, logger: Logger = .current) async throws -> GenerateRecommendedPolicyV2Response {
         try await self.client.execute(
             operation: "GenerateRecommendedPolicyV2", 
             path: "/recommendedPolicyV2/{MetadataUid}", 
@@ -1943,7 +1943,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func generateRecommendedPolicyV2(
         metadataUid: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateRecommendedPolicyV2Response {
         let input = GenerateRecommendedPolicyV2Request(
             metadataUid: metadataUid
@@ -1954,7 +1954,7 @@ public struct SecurityHub: AWSService {
     /// Provides the details for the Security Hub CSPM administrator account for the current member account. Can be used by both member accounts that are managed using Organizations and accounts that were invited manually.
     @Sendable
     @inlinable
-    public func getAdministratorAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdministratorAccountResponse {
+    public func getAdministratorAccount(logger: Logger = .current) async throws -> GetAdministratorAccountResponse {
         try await self.client.execute(
             operation: "GetAdministratorAccount", 
             path: "/administrator", 
@@ -1967,7 +1967,7 @@ public struct SecurityHub: AWSService {
     /// Returns the configuration of the specified Aggregator V2.
     @Sendable
     @inlinable
-    public func getAggregatorV2(_ input: GetAggregatorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAggregatorV2Response {
+    public func getAggregatorV2(_ input: GetAggregatorV2Request, logger: Logger = .current) async throws -> GetAggregatorV2Response {
         try await self.client.execute(
             operation: "GetAggregatorV2", 
             path: "/aggregatorv2/get/{AggregatorV2Arn+}", 
@@ -1985,7 +1985,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getAggregatorV2(
         aggregatorV2Arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAggregatorV2Response {
         let input = GetAggregatorV2Request(
             aggregatorV2Arn: aggregatorV2Arn
@@ -1996,7 +1996,7 @@ public struct SecurityHub: AWSService {
     /// Returns an automation rule for the V2 service.
     @Sendable
     @inlinable
-    public func getAutomationRuleV2(_ input: GetAutomationRuleV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomationRuleV2Response {
+    public func getAutomationRuleV2(_ input: GetAutomationRuleV2Request, logger: Logger = .current) async throws -> GetAutomationRuleV2Response {
         try await self.client.execute(
             operation: "GetAutomationRuleV2", 
             path: "/automationrulesv2/{Identifier}", 
@@ -2014,7 +2014,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getAutomationRuleV2(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomationRuleV2Response {
         let input = GetAutomationRuleV2Request(
             identifier: identifier
@@ -2025,7 +2025,7 @@ public struct SecurityHub: AWSService {
     ///  Provides information about a configuration policy. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region.
     @Sendable
     @inlinable
-    public func getConfigurationPolicy(_ input: GetConfigurationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationPolicyResponse {
+    public func getConfigurationPolicy(_ input: GetConfigurationPolicyRequest, logger: Logger = .current) async throws -> GetConfigurationPolicyResponse {
         try await self.client.execute(
             operation: "GetConfigurationPolicy", 
             path: "/configurationPolicy/get/{Identifier}", 
@@ -2043,7 +2043,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getConfigurationPolicy(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationPolicyResponse {
         let input = GetConfigurationPolicyRequest(
             identifier: identifier
@@ -2054,7 +2054,7 @@ public struct SecurityHub: AWSService {
     ///  Returns the association between a configuration and a target account, organizational unit, or the root. The configuration can be a configuration policy or self-managed behavior. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region.
     @Sendable
     @inlinable
-    public func getConfigurationPolicyAssociation(_ input: GetConfigurationPolicyAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationPolicyAssociationResponse {
+    public func getConfigurationPolicyAssociation(_ input: GetConfigurationPolicyAssociationRequest, logger: Logger = .current) async throws -> GetConfigurationPolicyAssociationResponse {
         try await self.client.execute(
             operation: "GetConfigurationPolicyAssociation", 
             path: "/configurationPolicyAssociation/get", 
@@ -2072,7 +2072,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getConfigurationPolicyAssociation(
         target: Target? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationPolicyAssociationResponse {
         let input = GetConfigurationPolicyAssociationRequest(
             target: target
@@ -2083,7 +2083,7 @@ public struct SecurityHub: AWSService {
     /// Retrieves details for a CSPM connector based on the connector ID.
     @Sendable
     @inlinable
-    public func getConnector(_ input: GetConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorResponse {
+    public func getConnector(_ input: GetConnectorRequest, logger: Logger = .current) async throws -> GetConnectorResponse {
         try await self.client.execute(
             operation: "GetConnector", 
             path: "/connectors/{ConnectorId+}", 
@@ -2101,7 +2101,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getConnector(
         connectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectorResponse {
         let input = GetConnectorRequest(
             connectorId: connectorId
@@ -2112,7 +2112,7 @@ public struct SecurityHub: AWSService {
     /// Grants permission to retrieve details for a connectorV2 based on connector id.
     @Sendable
     @inlinable
-    public func getConnectorV2(_ input: GetConnectorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorV2Response {
+    public func getConnectorV2(_ input: GetConnectorV2Request, logger: Logger = .current) async throws -> GetConnectorV2Response {
         try await self.client.execute(
             operation: "GetConnectorV2", 
             path: "/connectorsv2/{ConnectorId+}", 
@@ -2130,7 +2130,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getConnectorV2(
         connectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectorV2Response {
         let input = GetConnectorV2Request(
             connectorId: connectorId
@@ -2141,7 +2141,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of the standards that are currently enabled.
     @Sendable
     @inlinable
-    public func getEnabledStandards(_ input: GetEnabledStandardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnabledStandardsResponse {
+    public func getEnabledStandards(_ input: GetEnabledStandardsRequest, logger: Logger = .current) async throws -> GetEnabledStandardsResponse {
         try await self.client.execute(
             operation: "GetEnabledStandards", 
             path: "/standards/get", 
@@ -2165,7 +2165,7 @@ public struct SecurityHub: AWSService {
         nextToken: String? = nil,
         providers: [StandardsProvider]? = nil,
         standardsSubscriptionArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnabledStandardsResponse {
         let input = GetEnabledStandardsRequest(
             maxResults: maxResults, 
@@ -2180,7 +2180,7 @@ public struct SecurityHub: AWSService {
     /// the home Region and any linked Regions.
     @Sendable
     @inlinable
-    public func getFindingAggregator(_ input: GetFindingAggregatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingAggregatorResponse {
+    public func getFindingAggregator(_ input: GetFindingAggregatorRequest, logger: Logger = .current) async throws -> GetFindingAggregatorResponse {
         try await self.client.execute(
             operation: "GetFindingAggregator", 
             path: "/findingAggregator/get/{FindingAggregatorArn+}", 
@@ -2199,7 +2199,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getFindingAggregator(
         findingAggregatorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingAggregatorResponse {
         let input = GetFindingAggregatorRequest(
             findingAggregatorArn: findingAggregatorArn
@@ -2210,7 +2210,7 @@ public struct SecurityHub: AWSService {
     ///  Returns the history of a Security Hub CSPM finding. The history includes changes made to any fields in the Amazon Web Services Security Finding Format (ASFF) except top-level timestamp fields, such as the CreatedAt and UpdatedAt fields.  This operation might return fewer results than the maximum number of results (MaxResults) specified in a request, even when more results are available. If this occurs, the response includes a NextToken value, which you should use to retrieve the next set of results in the response. The presence of a NextToken value in a response doesn't necessarily indicate that the results are incomplete. However, you should continue to specify a NextToken value until you receive a response that doesn't include this value.
     @Sendable
     @inlinable
-    public func getFindingHistory(_ input: GetFindingHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingHistoryResponse {
+    public func getFindingHistory(_ input: GetFindingHistoryRequest, logger: Logger = .current) async throws -> GetFindingHistoryResponse {
         try await self.client.execute(
             operation: "GetFindingHistory", 
             path: "/findingHistory/get", 
@@ -2236,7 +2236,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingHistoryResponse {
         let input = GetFindingHistoryRequest(
             endTime: endTime, 
@@ -2251,7 +2251,7 @@ public struct SecurityHub: AWSService {
     /// Returns aggregated statistical data about findings. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you aggregate findings from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes.  GetFindingStatisticsV2 uses securityhub:GetAdhocInsightResults in the Action element of an IAM policy statement. You must have permission to perform the securityhub:GetAdhocInsightResults action.
     @Sendable
     @inlinable
-    public func getFindingStatisticsV2(_ input: GetFindingStatisticsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingStatisticsV2Response {
+    public func getFindingStatisticsV2(_ input: GetFindingStatisticsV2Request, logger: Logger = .current) async throws -> GetFindingStatisticsV2Response {
         try await self.client.execute(
             operation: "GetFindingStatisticsV2", 
             path: "/findingsv2/statistics", 
@@ -2275,7 +2275,7 @@ public struct SecurityHub: AWSService {
         maxStatisticResults: Int? = nil,
         scopes: FindingScopes? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingStatisticsV2Response {
         let input = GetFindingStatisticsV2Request(
             groupByRules: groupByRules, 
@@ -2289,7 +2289,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of findings that match the specified criteria. If cross-Region aggregation is enabled, then when you call GetFindings from the home Region, the results include all of the matching findings from both the home Region and linked Regions.
     @Sendable
     @inlinable
-    public func getFindings(_ input: GetFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsResponse {
+    public func getFindings(_ input: GetFindingsRequest, logger: Logger = .current) async throws -> GetFindingsResponse {
         try await self.client.execute(
             operation: "GetFindings", 
             path: "/findings", 
@@ -2313,7 +2313,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: [SortCriterion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsResponse {
         let input = GetFindingsRequest(
             filters: filters, 
@@ -2327,7 +2327,7 @@ public struct SecurityHub: AWSService {
     /// Returns findings trend data based on the specified criteria. This operation helps you analyze patterns and changes in findings over time.
     @Sendable
     @inlinable
-    public func getFindingsTrendsV2(_ input: GetFindingsTrendsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsTrendsV2Response {
+    public func getFindingsTrendsV2(_ input: GetFindingsTrendsV2Request, logger: Logger = .current) async throws -> GetFindingsTrendsV2Response {
         try await self.client.execute(
             operation: "GetFindingsTrendsV2", 
             path: "/findingsTrendsv2", 
@@ -2353,7 +2353,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsTrendsV2Response {
         let input = GetFindingsTrendsV2Request(
             endTime: endTime, 
@@ -2368,7 +2368,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of findings that match the specified criteria. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you retrieve findings from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to refine results based on finding attributes. You can use Scopes and Filters independently or together. When both are provided, Scopes narrows the data set first, and then Filters refines results within that scoped data set.  GetFindings and GetFindingsV2 both use securityhub:GetFindings in the Action element of an IAM policy statement. You must have permission to perform the securityhub:GetFindings action.
     @Sendable
     @inlinable
-    public func getFindingsV2(_ input: GetFindingsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsV2Response {
+    public func getFindingsV2(_ input: GetFindingsV2Request, logger: Logger = .current) async throws -> GetFindingsV2Response {
         try await self.client.execute(
             operation: "GetFindingsV2", 
             path: "/findingsv2", 
@@ -2394,7 +2394,7 @@ public struct SecurityHub: AWSService {
         nextToken: String? = nil,
         scopes: FindingScopes? = nil,
         sortCriteria: [SortCriterion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsV2Response {
         let input = GetFindingsV2Request(
             filters: filters, 
@@ -2409,7 +2409,7 @@ public struct SecurityHub: AWSService {
     /// Lists the results of the Security Hub CSPM insight specified by the insight ARN.
     @Sendable
     @inlinable
-    public func getInsightResults(_ input: GetInsightResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightResultsResponse {
+    public func getInsightResults(_ input: GetInsightResultsRequest, logger: Logger = .current) async throws -> GetInsightResultsResponse {
         try await self.client.execute(
             operation: "GetInsightResults", 
             path: "/insights/results/{InsightArn+}", 
@@ -2427,7 +2427,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getInsightResults(
         insightArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightResultsResponse {
         let input = GetInsightResultsRequest(
             insightArn: insightArn
@@ -2438,7 +2438,7 @@ public struct SecurityHub: AWSService {
     /// Lists and describes insights for the specified insight ARNs.
     @Sendable
     @inlinable
-    public func getInsights(_ input: GetInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightsResponse {
+    public func getInsights(_ input: GetInsightsRequest, logger: Logger = .current) async throws -> GetInsightsResponse {
         try await self.client.execute(
             operation: "GetInsights", 
             path: "/insights/get", 
@@ -2460,7 +2460,7 @@ public struct SecurityHub: AWSService {
         insightArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightsResponse {
         let input = GetInsightsRequest(
             insightArns: insightArns, 
@@ -2473,7 +2473,7 @@ public struct SecurityHub: AWSService {
     ///  We recommend using Organizations instead of Security Hub CSPM invitations to manage your member accounts. For information, see Managing Security Hub CSPM administrator and member accounts with Organizations in the Security Hub CSPM User Guide.  Returns the count of all Security Hub CSPM membership invitations that were sent to the calling member account, not including the currently accepted invitation.
     @Sendable
     @inlinable
-    public func getInvitationsCount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvitationsCountResponse {
+    public func getInvitationsCount(logger: Logger = .current) async throws -> GetInvitationsCountResponse {
         try await self.client.execute(
             operation: "GetInvitationsCount", 
             path: "/invitations/count", 
@@ -2487,7 +2487,7 @@ public struct SecurityHub: AWSService {
     @available(*, deprecated, message: "This API has been deprecated, use GetAdministratorAccount API instead.")
     @Sendable
     @inlinable
-    public func getMasterAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetMasterAccountResponse {
+    public func getMasterAccount(logger: Logger = .current) async throws -> GetMasterAccountResponse {
         try await self.client.execute(
             operation: "GetMasterAccount", 
             path: "/master", 
@@ -2500,7 +2500,7 @@ public struct SecurityHub: AWSService {
     /// Returns the details for the Security Hub CSPM member accounts for the specified account IDs. An administrator account can be either the delegated Security Hub CSPM administrator account for an organization or an administrator account that enabled Security Hub CSPM manually. The results include both member accounts that are managed using Organizations and accounts that were invited manually.
     @Sendable
     @inlinable
-    public func getMembers(_ input: GetMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMembersResponse {
+    public func getMembers(_ input: GetMembersRequest, logger: Logger = .current) async throws -> GetMembersResponse {
         try await self.client.execute(
             operation: "GetMembers", 
             path: "/members/get", 
@@ -2518,7 +2518,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getMembers(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMembersResponse {
         let input = GetMembersRequest(
             accountIds: accountIds
@@ -2529,7 +2529,7 @@ public struct SecurityHub: AWSService {
     /// Retrieves the recommended policy to remediate a Security Hub finding. GetRecommendedPolicyV2 only supports findings for unused permissions.
     @Sendable
     @inlinable
-    public func getRecommendedPolicyV2(_ input: GetRecommendedPolicyV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendedPolicyV2Response {
+    public func getRecommendedPolicyV2(_ input: GetRecommendedPolicyV2Request, logger: Logger = .current) async throws -> GetRecommendedPolicyV2Response {
         try await self.client.execute(
             operation: "GetRecommendedPolicyV2", 
             path: "/recommendedPolicyV2/{MetadataUid}", 
@@ -2551,7 +2551,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         metadataUid: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendedPolicyV2Response {
         let input = GetRecommendedPolicyV2Request(
             maxResults: maxResults, 
@@ -2564,7 +2564,7 @@ public struct SecurityHub: AWSService {
     /// Retrieves statistical information about Amazon Web Services resources and their associated security findings. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. If you set GroupByField to ResourceSubCategory, ResourceInfo.AIDetails.HostResourceType, or ResourceInfo.AIDetails.CanonicalId, you must include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the corresponding ResourceGroupByRule.
     @Sendable
     @inlinable
-    public func getResourcesStatisticsV2(_ input: GetResourcesStatisticsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesStatisticsV2Response {
+    public func getResourcesStatisticsV2(_ input: GetResourcesStatisticsV2Request, logger: Logger = .current) async throws -> GetResourcesStatisticsV2Response {
         try await self.client.execute(
             operation: "GetResourcesStatisticsV2", 
             path: "/resourcesv2/statistics", 
@@ -2588,7 +2588,7 @@ public struct SecurityHub: AWSService {
         maxStatisticResults: Int? = nil,
         scopes: ResourceScopes? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcesStatisticsV2Response {
         let input = GetResourcesStatisticsV2Request(
             groupByRules: groupByRules, 
@@ -2602,7 +2602,7 @@ public struct SecurityHub: AWSService {
     /// Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.
     @Sendable
     @inlinable
-    public func getResourcesTrendsV2(_ input: GetResourcesTrendsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesTrendsV2Response {
+    public func getResourcesTrendsV2(_ input: GetResourcesTrendsV2Request, logger: Logger = .current) async throws -> GetResourcesTrendsV2Response {
         try await self.client.execute(
             operation: "GetResourcesTrendsV2", 
             path: "/resourcesTrendsv2", 
@@ -2628,7 +2628,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcesTrendsV2Response {
         let input = GetResourcesTrendsV2Request(
             endTime: endTime, 
@@ -2643,7 +2643,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of resources. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to refine results based on resource attributes. You can use Scopes and Filters independently or together. When both are provided, Scopes narrows the data set first, and then Filters refines results within that scoped data set. For AI/ML resources, the response includes the ResourceSubCategory field. For self-hosted AI resources and their host resources, the response also includes ResourceInfo with AI-specific details. Self-hosted AI resources use a ResourceType with the SelfHosted::AI:: prefix, such as SelfHosted::AI::Model, SelfHosted::AI::Agent, SelfHosted::AI::InferenceEndpoint, and SelfHosted::AI::ExternalEndpoint. If you filter by ResourceSubCategory, you must also include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the same request.
     @Sendable
     @inlinable
-    public func getResourcesV2(_ input: GetResourcesV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesV2Response {
+    public func getResourcesV2(_ input: GetResourcesV2Request, logger: Logger = .current) async throws -> GetResourcesV2Response {
         try await self.client.execute(
             operation: "GetResourcesV2", 
             path: "/resourcesv2", 
@@ -2669,7 +2669,7 @@ public struct SecurityHub: AWSService {
         nextToken: String? = nil,
         scopes: ResourceScopes? = nil,
         sortCriteria: [SortCriterion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcesV2Response {
         let input = GetResourcesV2Request(
             filters: filters, 
@@ -2684,7 +2684,7 @@ public struct SecurityHub: AWSService {
     ///  Retrieves the definition of a security control. The definition includes the control title, description, Region availability, parameter definitions, and other details.
     @Sendable
     @inlinable
-    public func getSecurityControlDefinition(_ input: GetSecurityControlDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSecurityControlDefinitionResponse {
+    public func getSecurityControlDefinition(_ input: GetSecurityControlDefinitionRequest, logger: Logger = .current) async throws -> GetSecurityControlDefinitionResponse {
         try await self.client.execute(
             operation: "GetSecurityControlDefinition", 
             path: "/securityControl/definition", 
@@ -2702,7 +2702,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func getSecurityControlDefinition(
         securityControlId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSecurityControlDefinitionResponse {
         let input = GetSecurityControlDefinitionRequest(
             securityControlId: securityControlId
@@ -2713,7 +2713,7 @@ public struct SecurityHub: AWSService {
     ///  We recommend using Organizations instead of Security Hub CSPM invitations to manage your member accounts. For information, see Managing Security Hub CSPM administrator and member accounts with Organizations in the Security Hub CSPM User Guide.  Invites other Amazon Web Services accounts to become member accounts for the Security Hub CSPM administrator account that the invitation is sent from. This operation is only used to invite accounts that don't belong to an Amazon Web Services organization. Organization accounts don't receive invitations. Before you can use this action to invite a member, you must first use the CreateMembers action to create the member account in Security Hub CSPM. When the account owner enables Security Hub CSPM and accepts the invitation to become a member account, the administrator account can view the findings generated in the member account.
     @Sendable
     @inlinable
-    public func inviteMembers(_ input: InviteMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InviteMembersResponse {
+    public func inviteMembers(_ input: InviteMembersRequest, logger: Logger = .current) async throws -> InviteMembersResponse {
         try await self.client.execute(
             operation: "InviteMembers", 
             path: "/members/invite", 
@@ -2731,7 +2731,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func inviteMembers(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InviteMembersResponse {
         let input = InviteMembersRequest(
             accountIds: accountIds
@@ -2742,7 +2742,7 @@ public struct SecurityHub: AWSService {
     /// Retrieves a list of V2 aggregators.
     @Sendable
     @inlinable
-    public func listAggregatorsV2(_ input: ListAggregatorsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAggregatorsV2Response {
+    public func listAggregatorsV2(_ input: ListAggregatorsV2Request, logger: Logger = .current) async throws -> ListAggregatorsV2Response {
         try await self.client.execute(
             operation: "ListAggregatorsV2", 
             path: "/aggregatorv2/list", 
@@ -2762,7 +2762,7 @@ public struct SecurityHub: AWSService {
     public func listAggregatorsV2(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAggregatorsV2Response {
         let input = ListAggregatorsV2Request(
             maxResults: maxResults, 
@@ -2774,7 +2774,7 @@ public struct SecurityHub: AWSService {
     ///  A list of automation rules and their metadata for the calling account.
     @Sendable
     @inlinable
-    public func listAutomationRules(_ input: ListAutomationRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomationRulesResponse {
+    public func listAutomationRules(_ input: ListAutomationRulesRequest, logger: Logger = .current) async throws -> ListAutomationRulesResponse {
         try await self.client.execute(
             operation: "ListAutomationRules", 
             path: "/automationrules/list", 
@@ -2794,7 +2794,7 @@ public struct SecurityHub: AWSService {
     public func listAutomationRules(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomationRulesResponse {
         let input = ListAutomationRulesRequest(
             maxResults: maxResults, 
@@ -2806,7 +2806,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of automation rules and metadata for the calling account.
     @Sendable
     @inlinable
-    public func listAutomationRulesV2(_ input: ListAutomationRulesV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomationRulesV2Response {
+    public func listAutomationRulesV2(_ input: ListAutomationRulesV2Request, logger: Logger = .current) async throws -> ListAutomationRulesV2Response {
         try await self.client.execute(
             operation: "ListAutomationRulesV2", 
             path: "/automationrulesv2/list", 
@@ -2826,7 +2826,7 @@ public struct SecurityHub: AWSService {
     public func listAutomationRulesV2(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomationRulesV2Response {
         let input = ListAutomationRulesV2Request(
             maxResults: maxResults, 
@@ -2838,7 +2838,7 @@ public struct SecurityHub: AWSService {
     ///  Lists the configuration policies that the Security Hub CSPM delegated administrator has created for your organization. Only the delegated administrator can invoke this operation from the home Region.
     @Sendable
     @inlinable
-    public func listConfigurationPolicies(_ input: ListConfigurationPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationPoliciesResponse {
+    public func listConfigurationPolicies(_ input: ListConfigurationPoliciesRequest, logger: Logger = .current) async throws -> ListConfigurationPoliciesResponse {
         try await self.client.execute(
             operation: "ListConfigurationPolicies", 
             path: "/configurationPolicy/list", 
@@ -2858,7 +2858,7 @@ public struct SecurityHub: AWSService {
     public func listConfigurationPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationPoliciesResponse {
         let input = ListConfigurationPoliciesRequest(
             maxResults: maxResults, 
@@ -2870,7 +2870,7 @@ public struct SecurityHub: AWSService {
     ///  Provides information about the associations for your configuration policies and self-managed behavior. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region.
     @Sendable
     @inlinable
-    public func listConfigurationPolicyAssociations(_ input: ListConfigurationPolicyAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationPolicyAssociationsResponse {
+    public func listConfigurationPolicyAssociations(_ input: ListConfigurationPolicyAssociationsRequest, logger: Logger = .current) async throws -> ListConfigurationPolicyAssociationsResponse {
         try await self.client.execute(
             operation: "ListConfigurationPolicyAssociations", 
             path: "/configurationPolicyAssociation/list", 
@@ -2892,7 +2892,7 @@ public struct SecurityHub: AWSService {
         filters: AssociationFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationPolicyAssociationsResponse {
         let input = ListConfigurationPolicyAssociationsRequest(
             filters: filters, 
@@ -2905,7 +2905,7 @@ public struct SecurityHub: AWSService {
     /// Lists the CSPM connectors and their metadata for the calling account.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/connectors", 
@@ -2931,7 +2931,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         providerName: CspmConnectorProviderName? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             connectorStatus: connectorStatus, 
@@ -2946,7 +2946,7 @@ public struct SecurityHub: AWSService {
     /// Grants permission to retrieve a list of connectorsV2 and their metadata for the calling account.
     @Sendable
     @inlinable
-    public func listConnectorsV2(_ input: ListConnectorsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsV2Response {
+    public func listConnectorsV2(_ input: ListConnectorsV2Request, logger: Logger = .current) async throws -> ListConnectorsV2Response {
         try await self.client.execute(
             operation: "ListConnectorsV2", 
             path: "/connectorsv2", 
@@ -2972,7 +2972,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         providerName: ConnectorProviderName? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsV2Response {
         let input = ListConnectorsV2Request(
             connectorStatus: connectorStatus, 
@@ -2987,7 +2987,7 @@ public struct SecurityHub: AWSService {
     /// Lists all findings-generating solutions (products) that you are subscribed to receive findings from in Security Hub CSPM.
     @Sendable
     @inlinable
-    public func listEnabledProductsForImport(_ input: ListEnabledProductsForImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnabledProductsForImportResponse {
+    public func listEnabledProductsForImport(_ input: ListEnabledProductsForImportRequest, logger: Logger = .current) async throws -> ListEnabledProductsForImportResponse {
         try await self.client.execute(
             operation: "ListEnabledProductsForImport", 
             path: "/productSubscriptions", 
@@ -3007,7 +3007,7 @@ public struct SecurityHub: AWSService {
     public func listEnabledProductsForImport(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnabledProductsForImportResponse {
         let input = ListEnabledProductsForImportRequest(
             maxResults: maxResults, 
@@ -3020,7 +3020,7 @@ public struct SecurityHub: AWSService {
     /// of the finding aggregator. You can run this operation from any Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listFindingAggregators(_ input: ListFindingAggregatorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingAggregatorsResponse {
+    public func listFindingAggregators(_ input: ListFindingAggregatorsRequest, logger: Logger = .current) async throws -> ListFindingAggregatorsResponse {
         try await self.client.execute(
             operation: "ListFindingAggregators", 
             path: "/findingAggregator/list", 
@@ -3041,7 +3041,7 @@ public struct SecurityHub: AWSService {
     public func listFindingAggregators(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingAggregatorsResponse {
         let input = ListFindingAggregatorsRequest(
             maxResults: maxResults, 
@@ -3053,7 +3053,7 @@ public struct SecurityHub: AWSService {
     /// Lists the free trial status of Security Hub features. A delegated Security Hub administrator can list the status for accounts in its organization. Any other account can list the status only for itself. Free trial status remains available after a feature is disabled.
     @Sendable
     @inlinable
-    public func listFreeTrialStatusesV2(_ input: ListFreeTrialStatusesV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFreeTrialStatusesV2Response {
+    public func listFreeTrialStatusesV2(_ input: ListFreeTrialStatusesV2Request, logger: Logger = .current) async throws -> ListFreeTrialStatusesV2Response {
         try await self.client.execute(
             operation: "ListFreeTrialStatusesV2", 
             path: "/freetrial/statusv2/list", 
@@ -3077,7 +3077,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         statuses: [FreeTrialStatusValue]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFreeTrialStatusesV2Response {
         let input = ListFreeTrialStatusesV2Request(
             accountIds: accountIds, 
@@ -3091,7 +3091,7 @@ public struct SecurityHub: AWSService {
     ///  We recommend using Organizations instead of Security Hub CSPM invitations to manage your member accounts. For information, see Managing Security Hub CSPM administrator and member accounts with Organizations in the Security Hub CSPM User Guide.  Lists all Security Hub CSPM membership invitations that were sent to the calling account. Only accounts that are managed by invitation can use this operation. Accounts that are managed using the integration with Organizations don't receive invitations.
     @Sendable
     @inlinable
-    public func listInvitations(_ input: ListInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvitationsResponse {
+    public func listInvitations(_ input: ListInvitationsRequest, logger: Logger = .current) async throws -> ListInvitationsResponse {
         try await self.client.execute(
             operation: "ListInvitations", 
             path: "/invitations", 
@@ -3111,7 +3111,7 @@ public struct SecurityHub: AWSService {
     public func listInvitations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvitationsResponse {
         let input = ListInvitationsRequest(
             maxResults: maxResults, 
@@ -3123,7 +3123,7 @@ public struct SecurityHub: AWSService {
     /// Lists details about all member accounts for the current Security Hub CSPM administrator account. The results include both member accounts that belong to an organization and member accounts that were invited manually.
     @Sendable
     @inlinable
-    public func listMembers(_ input: ListMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembersResponse {
+    public func listMembers(_ input: ListMembersRequest, logger: Logger = .current) async throws -> ListMembersResponse {
         try await self.client.execute(
             operation: "ListMembers", 
             path: "/members", 
@@ -3145,7 +3145,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         onlyAssociated: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembersResponse {
         let input = ListMembersRequest(
             maxResults: maxResults, 
@@ -3158,7 +3158,7 @@ public struct SecurityHub: AWSService {
     /// Lists the Security Hub CSPM administrator accounts. Can only be called by the organization management account.
     @Sendable
     @inlinable
-    public func listOrganizationAdminAccounts(_ input: ListOrganizationAdminAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationAdminAccountsResponse {
+    public func listOrganizationAdminAccounts(_ input: ListOrganizationAdminAccountsRequest, logger: Logger = .current) async throws -> ListOrganizationAdminAccountsResponse {
         try await self.client.execute(
             operation: "ListOrganizationAdminAccounts", 
             path: "/organization/admin", 
@@ -3180,7 +3180,7 @@ public struct SecurityHub: AWSService {
         feature: SecurityHubFeature? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationAdminAccountsResponse {
         let input = ListOrganizationAdminAccountsRequest(
             feature: feature, 
@@ -3193,7 +3193,7 @@ public struct SecurityHub: AWSService {
     ///  Lists all of the security controls that apply to a specified standard.
     @Sendable
     @inlinable
-    public func listSecurityControlDefinitions(_ input: ListSecurityControlDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityControlDefinitionsResponse {
+    public func listSecurityControlDefinitions(_ input: ListSecurityControlDefinitionsRequest, logger: Logger = .current) async throws -> ListSecurityControlDefinitionsResponse {
         try await self.client.execute(
             operation: "ListSecurityControlDefinitions", 
             path: "/securityControls/definitions", 
@@ -3217,7 +3217,7 @@ public struct SecurityHub: AWSService {
         nextToken: String? = nil,
         providers: [SecurityControlsProvider]? = nil,
         standardsArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityControlDefinitionsResponse {
         let input = ListSecurityControlDefinitionsRequest(
             maxResults: maxResults, 
@@ -3231,7 +3231,7 @@ public struct SecurityHub: AWSService {
     ///  Specifies whether a control is currently enabled or disabled in each enabled standard in the calling account.  This operation omits standards control associations for standard subscriptions where StandardsControlsUpdatable has value NOT_READY_FOR_UPDATES.
     @Sendable
     @inlinable
-    public func listStandardsControlAssociations(_ input: ListStandardsControlAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStandardsControlAssociationsResponse {
+    public func listStandardsControlAssociations(_ input: ListStandardsControlAssociationsRequest, logger: Logger = .current) async throws -> ListStandardsControlAssociationsResponse {
         try await self.client.execute(
             operation: "ListStandardsControlAssociations", 
             path: "/associations", 
@@ -3253,7 +3253,7 @@ public struct SecurityHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         securityControlId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStandardsControlAssociationsResponse {
         let input = ListStandardsControlAssociationsRequest(
             maxResults: maxResults, 
@@ -3266,7 +3266,7 @@ public struct SecurityHub: AWSService {
     /// Returns a list of tags associated with a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -3284,7 +3284,7 @@ public struct SecurityHub: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -3295,7 +3295,7 @@ public struct SecurityHub: AWSService {
     /// Grants permission to complete the authorization based on input parameters.
     @Sendable
     @inlinable
-    public func registerConnectorV2(_ input: RegisterConnectorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterConnectorV2Response {
+    public func registerConnectorV2(_ input: RegisterConnectorV2Request, logger: Logger = .current) async throws -> RegisterConnectorV2Response {
         try await self.client.execute(
             operation: "RegisterConnectorV2", 
             path: "/connectorsv2/register", 
@@ -3315,7 +3315,7 @@ public struct SecurityHub: AWSService {
     public func registerConnectorV2(
         authCode: String? = nil,
         authState: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterConnectorV2Response {
         let input = RegisterConnectorV2Request(
             authCode: authCode, 
@@ -3327,7 +3327,7 @@ public struct SecurityHub: AWSService {
     ///  Associates a target account, organizational unit, or the root with a specified configuration. The target can be associated with a configuration policy or self-managed behavior. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region.
     @Sendable
     @inlinable
-    public func startConfigurationPolicyAssociation(_ input: StartConfigurationPolicyAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartConfigurationPolicyAssociationResponse {
+    public func startConfigurationPolicyAssociation(_ input: StartConfigurationPolicyAssociationRequest, logger: Logger = .current) async throws -> StartConfigurationPolicyAssociationResponse {
         try await self.client.execute(
             operation: "StartConfigurationPolicyAssociation", 
             path: "/configurationPolicyAssociation/associate", 
@@ -3347,7 +3347,7 @@ public struct SecurityHub: AWSService {
     public func startConfigurationPolicyAssociation(
         configurationPolicyIdentifier: String? = nil,
         target: Target? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartConfigurationPolicyAssociationResponse {
         let input = StartConfigurationPolicyAssociationRequest(
             configurationPolicyIdentifier: configurationPolicyIdentifier, 
@@ -3359,7 +3359,7 @@ public struct SecurityHub: AWSService {
     ///  Disassociates a target account, organizational unit, or the root from a specified configuration. When you disassociate a configuration from its target, the target inherits the configuration of the closest parent. If there’s no configuration to inherit, the target retains its settings but becomes a self-managed account. A target can be disassociated from a configuration policy or self-managed behavior. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region.
     @Sendable
     @inlinable
-    public func startConfigurationPolicyDisassociation(_ input: StartConfigurationPolicyDisassociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartConfigurationPolicyDisassociationResponse {
+    public func startConfigurationPolicyDisassociation(_ input: StartConfigurationPolicyDisassociationRequest, logger: Logger = .current) async throws -> StartConfigurationPolicyDisassociationResponse {
         try await self.client.execute(
             operation: "StartConfigurationPolicyDisassociation", 
             path: "/configurationPolicyAssociation/disassociate", 
@@ -3379,7 +3379,7 @@ public struct SecurityHub: AWSService {
     public func startConfigurationPolicyDisassociation(
         configurationPolicyIdentifier: String? = nil,
         target: Target? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartConfigurationPolicyDisassociationResponse {
         let input = StartConfigurationPolicyDisassociationRequest(
             configurationPolicyIdentifier: configurationPolicyIdentifier, 
@@ -3391,7 +3391,7 @@ public struct SecurityHub: AWSService {
     /// Adds one or more tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -3411,7 +3411,7 @@ public struct SecurityHub: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3423,7 +3423,7 @@ public struct SecurityHub: AWSService {
     /// Removes one or more tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -3443,7 +3443,7 @@ public struct SecurityHub: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3455,7 +3455,7 @@ public struct SecurityHub: AWSService {
     /// Updates the name and description of a custom action target in Security Hub CSPM.
     @Sendable
     @inlinable
-    public func updateActionTarget(_ input: UpdateActionTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActionTargetResponse {
+    public func updateActionTarget(_ input: UpdateActionTargetRequest, logger: Logger = .current) async throws -> UpdateActionTargetResponse {
         try await self.client.execute(
             operation: "UpdateActionTarget", 
             path: "/actionTargets/{ActionTargetArn+}", 
@@ -3477,7 +3477,7 @@ public struct SecurityHub: AWSService {
         actionTargetArn: String,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActionTargetResponse {
         let input = UpdateActionTargetRequest(
             actionTargetArn: actionTargetArn, 
@@ -3490,7 +3490,7 @@ public struct SecurityHub: AWSService {
     /// Udpates the configuration for the Aggregator V2.
     @Sendable
     @inlinable
-    public func updateAggregatorV2(_ input: UpdateAggregatorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAggregatorV2Response {
+    public func updateAggregatorV2(_ input: UpdateAggregatorV2Request, logger: Logger = .current) async throws -> UpdateAggregatorV2Response {
         try await self.client.execute(
             operation: "UpdateAggregatorV2", 
             path: "/aggregatorv2/update/{AggregatorV2Arn+}", 
@@ -3512,7 +3512,7 @@ public struct SecurityHub: AWSService {
         aggregatorV2Arn: String,
         linkedRegions: [String]? = nil,
         regionLinkingMode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAggregatorV2Response {
         let input = UpdateAggregatorV2Request(
             aggregatorV2Arn: aggregatorV2Arn, 
@@ -3525,7 +3525,7 @@ public struct SecurityHub: AWSService {
     /// Updates a V2 automation rule.
     @Sendable
     @inlinable
-    public func updateAutomationRuleV2(_ input: UpdateAutomationRuleV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutomationRuleV2Response {
+    public func updateAutomationRuleV2(_ input: UpdateAutomationRuleV2Request, logger: Logger = .current) async throws -> UpdateAutomationRuleV2Response {
         try await self.client.execute(
             operation: "UpdateAutomationRuleV2", 
             path: "/automationrulesv2/{Identifier}", 
@@ -3555,7 +3555,7 @@ public struct SecurityHub: AWSService {
         ruleName: String? = nil,
         ruleOrder: Float? = nil,
         ruleStatus: RuleStatusV2? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutomationRuleV2Response {
         let input = UpdateAutomationRuleV2Request(
             actions: actions, 
@@ -3572,7 +3572,7 @@ public struct SecurityHub: AWSService {
     ///  Updates a configuration policy. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region.
     @Sendable
     @inlinable
-    public func updateConfigurationPolicy(_ input: UpdateConfigurationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationPolicyResponse {
+    public func updateConfigurationPolicy(_ input: UpdateConfigurationPolicyRequest, logger: Logger = .current) async throws -> UpdateConfigurationPolicyResponse {
         try await self.client.execute(
             operation: "UpdateConfigurationPolicy", 
             path: "/configurationPolicy/{Identifier}", 
@@ -3598,7 +3598,7 @@ public struct SecurityHub: AWSService {
         identifier: String,
         name: String? = nil,
         updatedReason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationPolicyResponse {
         let input = UpdateConfigurationPolicyRequest(
             configurationPolicy: configurationPolicy, 
@@ -3613,7 +3613,7 @@ public struct SecurityHub: AWSService {
     /// Updates a CSPM connector's configuration, such as the scope or regions for the connected cloud provider.
     @Sendable
     @inlinable
-    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorResponse {
+    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = .current) async throws -> UpdateConnectorResponse {
         try await self.client.execute(
             operation: "UpdateConnector", 
             path: "/connectors/{ConnectorId+}", 
@@ -3635,7 +3635,7 @@ public struct SecurityHub: AWSService {
         connectorId: String,
         description: String? = nil,
         provider: CspmProviderUpdateConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectorResponse {
         let input = UpdateConnectorRequest(
             connectorId: connectorId, 
@@ -3648,7 +3648,7 @@ public struct SecurityHub: AWSService {
     /// Grants permission to update a connectorV2 based on its id and input parameters.
     @Sendable
     @inlinable
-    public func updateConnectorV2(_ input: UpdateConnectorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorV2Response {
+    public func updateConnectorV2(_ input: UpdateConnectorV2Request, logger: Logger = .current) async throws -> UpdateConnectorV2Response {
         try await self.client.execute(
             operation: "UpdateConnectorV2", 
             path: "/connectorsv2/{ConnectorId+}", 
@@ -3670,7 +3670,7 @@ public struct SecurityHub: AWSService {
         connectorId: String,
         description: String? = nil,
         provider: ProviderUpdateConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectorV2Response {
         let input = UpdateConnectorV2Request(
             connectorId: connectorId, 
@@ -3683,7 +3683,7 @@ public struct SecurityHub: AWSService {
     ///  The aggregation Region is now called the home Region.  Updates cross-Region aggregation settings. You can use this operation to update the Region linking mode and the list of included or excluded Amazon Web Services Regions. However, you can't use this operation to change the home Region. You can invoke this operation from the current home Region only.
     @Sendable
     @inlinable
-    public func updateFindingAggregator(_ input: UpdateFindingAggregatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFindingAggregatorResponse {
+    public func updateFindingAggregator(_ input: UpdateFindingAggregatorRequest, logger: Logger = .current) async throws -> UpdateFindingAggregatorResponse {
         try await self.client.execute(
             operation: "UpdateFindingAggregator", 
             path: "/findingAggregator/update", 
@@ -3705,7 +3705,7 @@ public struct SecurityHub: AWSService {
         findingAggregatorArn: String? = nil,
         regionLinkingMode: String? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFindingAggregatorResponse {
         let input = UpdateFindingAggregatorRequest(
             findingAggregatorArn: findingAggregatorArn, 
@@ -3718,7 +3718,7 @@ public struct SecurityHub: AWSService {
     ///  UpdateFindings is a deprecated operation. Instead of UpdateFindings, use the BatchUpdateFindings operation. The UpdateFindings operation updates the Note and RecordState of the Security Hub CSPM aggregated findings that the filter attributes specify. Any member account that can view the finding can also see the update to the finding. Finding updates made with UpdateFindings aren't persisted if the same finding is later updated by the finding provider through the BatchImportFindings operation. In addition, Security Hub CSPM doesn't record updates made with UpdateFindings in the finding history.
     @Sendable
     @inlinable
-    public func updateFindings(_ input: UpdateFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFindingsResponse {
+    public func updateFindings(_ input: UpdateFindingsRequest, logger: Logger = .current) async throws -> UpdateFindingsResponse {
         try await self.client.execute(
             operation: "UpdateFindings", 
             path: "/findings", 
@@ -3740,7 +3740,7 @@ public struct SecurityHub: AWSService {
         filters: AwsSecurityFindingFilters? = nil,
         note: NoteUpdate? = nil,
         recordState: RecordState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFindingsResponse {
         let input = UpdateFindingsRequest(
             filters: filters, 
@@ -3753,7 +3753,7 @@ public struct SecurityHub: AWSService {
     /// Updates the Security Hub CSPM insight identified by the specified insight ARN.
     @Sendable
     @inlinable
-    public func updateInsight(_ input: UpdateInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInsightResponse {
+    public func updateInsight(_ input: UpdateInsightRequest, logger: Logger = .current) async throws -> UpdateInsightResponse {
         try await self.client.execute(
             operation: "UpdateInsight", 
             path: "/insights/{InsightArn+}", 
@@ -3777,7 +3777,7 @@ public struct SecurityHub: AWSService {
         groupByAttribute: String? = nil,
         insightArn: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInsightResponse {
         let input = UpdateInsightRequest(
             filters: filters, 
@@ -3791,7 +3791,7 @@ public struct SecurityHub: AWSService {
     /// Updates the configuration of your organization in Security Hub CSPM. Only the Security Hub CSPM administrator account can invoke this operation.
     @Sendable
     @inlinable
-    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOrganizationConfigurationResponse {
+    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = .current) async throws -> UpdateOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateOrganizationConfiguration", 
             path: "/organization/configuration", 
@@ -3813,7 +3813,7 @@ public struct SecurityHub: AWSService {
         autoEnable: Bool? = nil,
         autoEnableStandards: AutoEnableStandards? = nil,
         organizationConfiguration: OrganizationConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOrganizationConfigurationResponse {
         let input = UpdateOrganizationConfigurationRequest(
             autoEnable: autoEnable, 
@@ -3826,7 +3826,7 @@ public struct SecurityHub: AWSService {
     ///  Updates the properties of a security control.
     @Sendable
     @inlinable
-    public func updateSecurityControl(_ input: UpdateSecurityControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityControlResponse {
+    public func updateSecurityControl(_ input: UpdateSecurityControlRequest, logger: Logger = .current) async throws -> UpdateSecurityControlResponse {
         try await self.client.execute(
             operation: "UpdateSecurityControl", 
             path: "/securityControl/update", 
@@ -3848,7 +3848,7 @@ public struct SecurityHub: AWSService {
         lastUpdateReason: String? = nil,
         parameters: [String: ParameterConfiguration]? = nil,
         securityControlId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSecurityControlResponse {
         let input = UpdateSecurityControlRequest(
             lastUpdateReason: lastUpdateReason, 
@@ -3861,7 +3861,7 @@ public struct SecurityHub: AWSService {
     /// Updates configuration options for Security Hub CSPM.
     @Sendable
     @inlinable
-    public func updateSecurityHubConfiguration(_ input: UpdateSecurityHubConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityHubConfigurationResponse {
+    public func updateSecurityHubConfiguration(_ input: UpdateSecurityHubConfigurationRequest, logger: Logger = .current) async throws -> UpdateSecurityHubConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateSecurityHubConfiguration", 
             path: "/accounts", 
@@ -3881,7 +3881,7 @@ public struct SecurityHub: AWSService {
     public func updateSecurityHubConfiguration(
         autoEnableControls: Bool? = nil,
         controlFindingGenerator: ControlFindingGenerator? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSecurityHubConfigurationResponse {
         let input = UpdateSecurityHubConfigurationRequest(
             autoEnableControls: autoEnableControls, 
@@ -3893,7 +3893,7 @@ public struct SecurityHub: AWSService {
     /// Used to control whether an individual security standard control is enabled or disabled. Calls to this operation return a RESOURCE_NOT_FOUND_EXCEPTION error when the standard subscription for the control has StandardsControlsUpdatable value NOT_READY_FOR_UPDATES.
     @Sendable
     @inlinable
-    public func updateStandardsControl(_ input: UpdateStandardsControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStandardsControlResponse {
+    public func updateStandardsControl(_ input: UpdateStandardsControlRequest, logger: Logger = .current) async throws -> UpdateStandardsControlResponse {
         try await self.client.execute(
             operation: "UpdateStandardsControl", 
             path: "/standards/control/{StandardsControlArn+}", 
@@ -3915,7 +3915,7 @@ public struct SecurityHub: AWSService {
         controlStatus: ControlStatus? = nil,
         disabledReason: String? = nil,
         standardsControlArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStandardsControlResponse {
         let input = UpdateStandardsControlRequest(
             controlStatus: controlStatus, 
@@ -3947,7 +3947,7 @@ extension SecurityHub {
     @inlinable
     public func describeActionTargetsPaginator(
         _ input: DescribeActionTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeActionTargetsRequest, DescribeActionTargetsResponse> {
         return .init(
             input: input,
@@ -3967,7 +3967,7 @@ extension SecurityHub {
     public func describeActionTargetsPaginator(
         actionTargetArns: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeActionTargetsRequest, DescribeActionTargetsResponse> {
         let input = DescribeActionTargetsRequest(
             actionTargetArns: actionTargetArns, 
@@ -3984,7 +3984,7 @@ extension SecurityHub {
     @inlinable
     public func describeProductsPaginator(
         _ input: DescribeProductsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeProductsRequest, DescribeProductsResponse> {
         return .init(
             input: input,
@@ -4004,7 +4004,7 @@ extension SecurityHub {
     public func describeProductsPaginator(
         maxResults: Int? = nil,
         productArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeProductsRequest, DescribeProductsResponse> {
         let input = DescribeProductsRequest(
             maxResults: maxResults, 
@@ -4021,7 +4021,7 @@ extension SecurityHub {
     @inlinable
     public func describeProductsV2Paginator(
         _ input: DescribeProductsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeProductsV2Request, DescribeProductsV2Response> {
         return .init(
             input: input,
@@ -4039,7 +4039,7 @@ extension SecurityHub {
     @inlinable
     public func describeProductsV2Paginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeProductsV2Request, DescribeProductsV2Response> {
         let input = DescribeProductsV2Request(
             maxResults: maxResults
@@ -4055,7 +4055,7 @@ extension SecurityHub {
     @inlinable
     public func describeStandardsPaginator(
         _ input: DescribeStandardsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeStandardsRequest, DescribeStandardsResponse> {
         return .init(
             input: input,
@@ -4075,7 +4075,7 @@ extension SecurityHub {
     public func describeStandardsPaginator(
         maxResults: Int? = nil,
         providers: [StandardsProvider]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeStandardsRequest, DescribeStandardsResponse> {
         let input = DescribeStandardsRequest(
             maxResults: maxResults, 
@@ -4092,7 +4092,7 @@ extension SecurityHub {
     @inlinable
     public func describeStandardsControlsPaginator(
         _ input: DescribeStandardsControlsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeStandardsControlsRequest, DescribeStandardsControlsResponse> {
         return .init(
             input: input,
@@ -4112,7 +4112,7 @@ extension SecurityHub {
     public func describeStandardsControlsPaginator(
         maxResults: Int? = nil,
         standardsSubscriptionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeStandardsControlsRequest, DescribeStandardsControlsResponse> {
         let input = DescribeStandardsControlsRequest(
             maxResults: maxResults, 
@@ -4129,7 +4129,7 @@ extension SecurityHub {
     @inlinable
     public func getEnabledStandardsPaginator(
         _ input: GetEnabledStandardsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEnabledStandardsRequest, GetEnabledStandardsResponse> {
         return .init(
             input: input,
@@ -4151,7 +4151,7 @@ extension SecurityHub {
         maxResults: Int? = nil,
         providers: [StandardsProvider]? = nil,
         standardsSubscriptionArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEnabledStandardsRequest, GetEnabledStandardsResponse> {
         let input = GetEnabledStandardsRequest(
             maxResults: maxResults, 
@@ -4169,7 +4169,7 @@ extension SecurityHub {
     @inlinable
     public func getFindingHistoryPaginator(
         _ input: GetFindingHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFindingHistoryRequest, GetFindingHistoryResponse> {
         return .init(
             input: input,
@@ -4193,7 +4193,7 @@ extension SecurityHub {
         findingIdentifier: AwsSecurityFindingIdentifier? = nil,
         maxResults: Int? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFindingHistoryRequest, GetFindingHistoryResponse> {
         let input = GetFindingHistoryRequest(
             endTime: endTime, 
@@ -4212,7 +4212,7 @@ extension SecurityHub {
     @inlinable
     public func getFindingsPaginator(
         _ input: GetFindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFindingsRequest, GetFindingsResponse> {
         return .init(
             input: input,
@@ -4234,7 +4234,7 @@ extension SecurityHub {
         filters: AwsSecurityFindingFilters? = nil,
         maxResults: Int? = nil,
         sortCriteria: [SortCriterion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFindingsRequest, GetFindingsResponse> {
         let input = GetFindingsRequest(
             filters: filters, 
@@ -4252,7 +4252,7 @@ extension SecurityHub {
     @inlinable
     public func getFindingsTrendsV2Paginator(
         _ input: GetFindingsTrendsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFindingsTrendsV2Request, GetFindingsTrendsV2Response> {
         return .init(
             input: input,
@@ -4276,7 +4276,7 @@ extension SecurityHub {
         filters: FindingsTrendsFilters? = nil,
         maxResults: Int? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFindingsTrendsV2Request, GetFindingsTrendsV2Response> {
         let input = GetFindingsTrendsV2Request(
             endTime: endTime, 
@@ -4295,7 +4295,7 @@ extension SecurityHub {
     @inlinable
     public func getFindingsV2Paginator(
         _ input: GetFindingsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFindingsV2Request, GetFindingsV2Response> {
         return .init(
             input: input,
@@ -4319,7 +4319,7 @@ extension SecurityHub {
         maxResults: Int? = nil,
         scopes: FindingScopes? = nil,
         sortCriteria: [SortCriterion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFindingsV2Request, GetFindingsV2Response> {
         let input = GetFindingsV2Request(
             filters: filters, 
@@ -4338,7 +4338,7 @@ extension SecurityHub {
     @inlinable
     public func getInsightsPaginator(
         _ input: GetInsightsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetInsightsRequest, GetInsightsResponse> {
         return .init(
             input: input,
@@ -4358,7 +4358,7 @@ extension SecurityHub {
     public func getInsightsPaginator(
         insightArns: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetInsightsRequest, GetInsightsResponse> {
         let input = GetInsightsRequest(
             insightArns: insightArns, 
@@ -4375,7 +4375,7 @@ extension SecurityHub {
     @inlinable
     public func getRecommendedPolicyV2Paginator(
         _ input: GetRecommendedPolicyV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetRecommendedPolicyV2Request, GetRecommendedPolicyV2Response> {
         return .init(
             input: input,
@@ -4395,7 +4395,7 @@ extension SecurityHub {
     public func getRecommendedPolicyV2Paginator(
         maxResults: Int? = nil,
         metadataUid: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetRecommendedPolicyV2Request, GetRecommendedPolicyV2Response> {
         let input = GetRecommendedPolicyV2Request(
             maxResults: maxResults, 
@@ -4412,7 +4412,7 @@ extension SecurityHub {
     @inlinable
     public func getResourcesTrendsV2Paginator(
         _ input: GetResourcesTrendsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourcesTrendsV2Request, GetResourcesTrendsV2Response> {
         return .init(
             input: input,
@@ -4436,7 +4436,7 @@ extension SecurityHub {
         filters: ResourcesTrendsFilters? = nil,
         maxResults: Int? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourcesTrendsV2Request, GetResourcesTrendsV2Response> {
         let input = GetResourcesTrendsV2Request(
             endTime: endTime, 
@@ -4455,7 +4455,7 @@ extension SecurityHub {
     @inlinable
     public func getResourcesV2Paginator(
         _ input: GetResourcesV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourcesV2Request, GetResourcesV2Response> {
         return .init(
             input: input,
@@ -4479,7 +4479,7 @@ extension SecurityHub {
         maxResults: Int? = nil,
         scopes: ResourceScopes? = nil,
         sortCriteria: [SortCriterion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourcesV2Request, GetResourcesV2Response> {
         let input = GetResourcesV2Request(
             filters: filters, 
@@ -4498,7 +4498,7 @@ extension SecurityHub {
     @inlinable
     public func listAggregatorsV2Paginator(
         _ input: ListAggregatorsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAggregatorsV2Request, ListAggregatorsV2Response> {
         return .init(
             input: input,
@@ -4516,7 +4516,7 @@ extension SecurityHub {
     @inlinable
     public func listAggregatorsV2Paginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAggregatorsV2Request, ListAggregatorsV2Response> {
         let input = ListAggregatorsV2Request(
             maxResults: maxResults
@@ -4532,7 +4532,7 @@ extension SecurityHub {
     @inlinable
     public func listConfigurationPoliciesPaginator(
         _ input: ListConfigurationPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationPoliciesRequest, ListConfigurationPoliciesResponse> {
         return .init(
             input: input,
@@ -4550,7 +4550,7 @@ extension SecurityHub {
     @inlinable
     public func listConfigurationPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationPoliciesRequest, ListConfigurationPoliciesResponse> {
         let input = ListConfigurationPoliciesRequest(
             maxResults: maxResults
@@ -4566,7 +4566,7 @@ extension SecurityHub {
     @inlinable
     public func listConfigurationPolicyAssociationsPaginator(
         _ input: ListConfigurationPolicyAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationPolicyAssociationsRequest, ListConfigurationPolicyAssociationsResponse> {
         return .init(
             input: input,
@@ -4586,7 +4586,7 @@ extension SecurityHub {
     public func listConfigurationPolicyAssociationsPaginator(
         filters: AssociationFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationPolicyAssociationsRequest, ListConfigurationPolicyAssociationsResponse> {
         let input = ListConfigurationPolicyAssociationsRequest(
             filters: filters, 
@@ -4603,7 +4603,7 @@ extension SecurityHub {
     @inlinable
     public func listEnabledProductsForImportPaginator(
         _ input: ListEnabledProductsForImportRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnabledProductsForImportRequest, ListEnabledProductsForImportResponse> {
         return .init(
             input: input,
@@ -4621,7 +4621,7 @@ extension SecurityHub {
     @inlinable
     public func listEnabledProductsForImportPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnabledProductsForImportRequest, ListEnabledProductsForImportResponse> {
         let input = ListEnabledProductsForImportRequest(
             maxResults: maxResults
@@ -4637,7 +4637,7 @@ extension SecurityHub {
     @inlinable
     public func listFindingAggregatorsPaginator(
         _ input: ListFindingAggregatorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFindingAggregatorsRequest, ListFindingAggregatorsResponse> {
         return .init(
             input: input,
@@ -4655,7 +4655,7 @@ extension SecurityHub {
     @inlinable
     public func listFindingAggregatorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFindingAggregatorsRequest, ListFindingAggregatorsResponse> {
         let input = ListFindingAggregatorsRequest(
             maxResults: maxResults
@@ -4671,7 +4671,7 @@ extension SecurityHub {
     @inlinable
     public func listFreeTrialStatusesV2Paginator(
         _ input: ListFreeTrialStatusesV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFreeTrialStatusesV2Request, ListFreeTrialStatusesV2Response> {
         return .init(
             input: input,
@@ -4693,7 +4693,7 @@ extension SecurityHub {
         accountIds: [String]? = nil,
         maxResults: Int? = nil,
         statuses: [FreeTrialStatusValue]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFreeTrialStatusesV2Request, ListFreeTrialStatusesV2Response> {
         let input = ListFreeTrialStatusesV2Request(
             accountIds: accountIds, 
@@ -4711,7 +4711,7 @@ extension SecurityHub {
     @inlinable
     public func listInvitationsPaginator(
         _ input: ListInvitationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvitationsRequest, ListInvitationsResponse> {
         return .init(
             input: input,
@@ -4729,7 +4729,7 @@ extension SecurityHub {
     @inlinable
     public func listInvitationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvitationsRequest, ListInvitationsResponse> {
         let input = ListInvitationsRequest(
             maxResults: maxResults
@@ -4745,7 +4745,7 @@ extension SecurityHub {
     @inlinable
     public func listMembersPaginator(
         _ input: ListMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         return .init(
             input: input,
@@ -4765,7 +4765,7 @@ extension SecurityHub {
     public func listMembersPaginator(
         maxResults: Int? = nil,
         onlyAssociated: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         let input = ListMembersRequest(
             maxResults: maxResults, 
@@ -4782,7 +4782,7 @@ extension SecurityHub {
     @inlinable
     public func listOrganizationAdminAccountsPaginator(
         _ input: ListOrganizationAdminAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationAdminAccountsRequest, ListOrganizationAdminAccountsResponse> {
         return .init(
             input: input,
@@ -4802,7 +4802,7 @@ extension SecurityHub {
     public func listOrganizationAdminAccountsPaginator(
         feature: SecurityHubFeature? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationAdminAccountsRequest, ListOrganizationAdminAccountsResponse> {
         let input = ListOrganizationAdminAccountsRequest(
             feature: feature, 
@@ -4819,7 +4819,7 @@ extension SecurityHub {
     @inlinable
     public func listSecurityControlDefinitionsPaginator(
         _ input: ListSecurityControlDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityControlDefinitionsRequest, ListSecurityControlDefinitionsResponse> {
         return .init(
             input: input,
@@ -4841,7 +4841,7 @@ extension SecurityHub {
         maxResults: Int? = nil,
         providers: [SecurityControlsProvider]? = nil,
         standardsArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityControlDefinitionsRequest, ListSecurityControlDefinitionsResponse> {
         let input = ListSecurityControlDefinitionsRequest(
             maxResults: maxResults, 
@@ -4859,7 +4859,7 @@ extension SecurityHub {
     @inlinable
     public func listStandardsControlAssociationsPaginator(
         _ input: ListStandardsControlAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStandardsControlAssociationsRequest, ListStandardsControlAssociationsResponse> {
         return .init(
             input: input,
@@ -4879,7 +4879,7 @@ extension SecurityHub {
     public func listStandardsControlAssociationsPaginator(
         maxResults: Int? = nil,
         securityControlId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStandardsControlAssociationsRequest, ListStandardsControlAssociationsResponse> {
         let input = ListStandardsControlAssociationsRequest(
             maxResults: maxResults, 

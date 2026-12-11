@@ -134,7 +134,7 @@ public struct CloudFormation: AWSService {
     /// Activate trusted access with Organizations. With trusted access between StackSets and Organizations activated, the management account has permissions to create and manage StackSets for your organization.
     @Sendable
     @inlinable
-    public func activateOrganizationsAccess(logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateOrganizationsAccessOutput {
+    public func activateOrganizationsAccess(logger: Logger = .current) async throws -> ActivateOrganizationsAccessOutput {
         try await self.client.execute(
             operation: "ActivateOrganizationsAccess", 
             path: "/", 
@@ -147,7 +147,7 @@ public struct CloudFormation: AWSService {
     /// Activates a public third-party extension, such as a resource or module, to make it available for use in stack templates in your current account and Region. It can also create CloudFormation Hooks, which allow you to evaluate resource configurations before CloudFormation provisions them. Hooks integrate with both CloudFormation and Cloud Control API operations. After you activate an extension, you can use SetTypeConfiguration to set specific properties for the extension. To see which extensions have been activated, use ListTypes. To see configuration details for an extension, use DescribeType. For more information, see Activate a third-party public extension in your account in the CloudFormation User Guide. For information about creating Hooks, see the CloudFormation Hooks User Guide.
     @Sendable
     @inlinable
-    public func activateType(_ input: ActivateTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateTypeOutput {
+    public func activateType(_ input: ActivateTypeInput, logger: Logger = .current) async throws -> ActivateTypeOutput {
         try await self.client.execute(
             operation: "ActivateType", 
             path: "/", 
@@ -183,7 +183,7 @@ public struct CloudFormation: AWSService {
         typeName: String? = nil,
         typeNameAlias: String? = nil,
         versionBump: VersionBump? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateTypeOutput {
         let input = ActivateTypeInput(
             autoUpdate: autoUpdate, 
@@ -203,7 +203,7 @@ public struct CloudFormation: AWSService {
     /// Returns configuration data for the specified CloudFormation extensions, from the CloudFormation registry in your current account and Region. For more information, see Edit configuration data for extensions in your account in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func batchDescribeTypeConfigurations(_ input: BatchDescribeTypeConfigurationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDescribeTypeConfigurationsOutput {
+    public func batchDescribeTypeConfigurations(_ input: BatchDescribeTypeConfigurationsInput, logger: Logger = .current) async throws -> BatchDescribeTypeConfigurationsOutput {
         try await self.client.execute(
             operation: "BatchDescribeTypeConfigurations", 
             path: "/", 
@@ -221,7 +221,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func batchDescribeTypeConfigurations(
         typeConfigurationIdentifiers: [TypeConfigurationIdentifier]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDescribeTypeConfigurationsOutput {
         let input = BatchDescribeTypeConfigurationsInput(
             typeConfigurationIdentifiers: typeConfigurationIdentifiers
@@ -232,7 +232,7 @@ public struct CloudFormation: AWSService {
     /// Cancels an update on the specified stack. If the call completes successfully, the stack rolls back the update and reverts to the previous stack configuration.  You can cancel only stacks that are in the UPDATE_IN_PROGRESS state.
     @Sendable
     @inlinable
-    public func cancelUpdateStack(_ input: CancelUpdateStackInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelUpdateStack(_ input: CancelUpdateStackInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelUpdateStack", 
             path: "/", 
@@ -252,7 +252,7 @@ public struct CloudFormation: AWSService {
     public func cancelUpdateStack(
         clientRequestToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelUpdateStackInput(
             clientRequestToken: clientRequestToken, 
@@ -264,7 +264,7 @@ public struct CloudFormation: AWSService {
     /// Continues rolling back a stack from UPDATE_ROLLBACK_FAILED to UPDATE_ROLLBACK_COMPLETE state. Depending on the cause of the failure, you can manually fix the error and continue the rollback. By continuing the rollback, you can return your stack to a working state (the UPDATE_ROLLBACK_COMPLETE state) and then try to update the stack again. A stack enters the UPDATE_ROLLBACK_FAILED state when CloudFormation can't roll back all changes after a failed stack update. For example, this might occur when a stack attempts to roll back to an old database that was deleted outside of CloudFormation. Because CloudFormation doesn't know the instance was deleted, it assumes the instance still exists and attempts to roll back to it, causing the update rollback to fail. For more information, see Continue rolling back an update in the CloudFormation User Guide. For information for troubleshooting a failed update rollback, see Update rollback failed.
     @Sendable
     @inlinable
-    public func continueUpdateRollback(_ input: ContinueUpdateRollbackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ContinueUpdateRollbackOutput {
+    public func continueUpdateRollback(_ input: ContinueUpdateRollbackInput, logger: Logger = .current) async throws -> ContinueUpdateRollbackOutput {
         try await self.client.execute(
             operation: "ContinueUpdateRollback", 
             path: "/", 
@@ -288,7 +288,7 @@ public struct CloudFormation: AWSService {
         resourcesToSkip: [String]? = nil,
         roleARN: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ContinueUpdateRollbackOutput {
         let input = ContinueUpdateRollbackInput(
             clientRequestToken: clientRequestToken, 
@@ -302,7 +302,7 @@ public struct CloudFormation: AWSService {
     /// Creates a list of changes that will be applied to a stack so that you can review the changes before executing them. You can create a change set for a stack that doesn't exist or an existing stack. If you create a change set for a stack that doesn't exist, the change set shows all of the resources that CloudFormation will create. If you create a change set for an existing stack, CloudFormation compares the stack's information with the information that you submit in the change set and lists the differences. Use change sets to understand which resources CloudFormation will create or change, and how it will change resources in an existing stack, before you create or update a stack. To create a change set for a stack that doesn't exist, for the ChangeSetType parameter, specify CREATE. To create a change set for an existing stack, specify UPDATE for the ChangeSetType parameter. To create a change set for an import operation, specify IMPORT for the ChangeSetType parameter. After the CreateChangeSet call successfully completes, CloudFormation starts creating the change set. To check the status of the change set or to review it, use the DescribeChangeSet action. When you are satisfied with the changes the change set will make, execute the change set by using the ExecuteChangeSet action. CloudFormation doesn't make changes until you execute the change set. To create a change set for the entire stack hierarchy, set IncludeNestedStacks to True.
     @Sendable
     @inlinable
-    public func createChangeSet(_ input: CreateChangeSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChangeSetOutput {
+    public func createChangeSet(_ input: CreateChangeSetInput, logger: Logger = .current) async throws -> CreateChangeSetOutput {
         try await self.client.execute(
             operation: "CreateChangeSet", 
             path: "/", 
@@ -362,7 +362,7 @@ public struct CloudFormation: AWSService {
         templateBody: String? = nil,
         templateURL: String? = nil,
         usePreviousTemplate: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChangeSetOutput {
         let input = CreateChangeSetInput(
             capabilities: capabilities, 
@@ -394,7 +394,7 @@ public struct CloudFormation: AWSService {
     /// Creates a template from existing resources that are not already managed with CloudFormation. You can check the status of the template generation using the DescribeGeneratedTemplate API action.
     @Sendable
     @inlinable
-    public func createGeneratedTemplate(_ input: CreateGeneratedTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGeneratedTemplateOutput {
+    public func createGeneratedTemplate(_ input: CreateGeneratedTemplateInput, logger: Logger = .current) async throws -> CreateGeneratedTemplateOutput {
         try await self.client.execute(
             operation: "CreateGeneratedTemplate", 
             path: "/", 
@@ -418,7 +418,7 @@ public struct CloudFormation: AWSService {
         resources: [ResourceDefinition]? = nil,
         stackName: String? = nil,
         templateConfiguration: TemplateConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGeneratedTemplateOutput {
         let input = CreateGeneratedTemplateInput(
             generatedTemplateName: generatedTemplateName, 
@@ -432,7 +432,7 @@ public struct CloudFormation: AWSService {
     /// Creates a stack as specified in the template. After the call completes successfully, the stack creation starts. You can check the status of the stack through the DescribeStacks operation. For more information about creating a stack and monitoring stack progress, see Managing Amazon Web Services resources as a single unit with CloudFormation stacks in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func createStack(_ input: CreateStackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStackOutput {
+    public func createStack(_ input: CreateStackInput, logger: Logger = .current) async throws -> CreateStackOutput {
         try await self.client.execute(
             operation: "CreateStack", 
             path: "/", 
@@ -488,7 +488,7 @@ public struct CloudFormation: AWSService {
         templateBody: String? = nil,
         templateURL: String? = nil,
         timeoutInMinutes: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStackOutput {
         let input = CreateStackInput(
             capabilities: capabilities, 
@@ -518,7 +518,7 @@ public struct CloudFormation: AWSService {
     /// Creates stack instances for the specified accounts, within the specified Amazon Web Services Regions. A stack instance refers to a stack in a specific account and Region. You must specify at least one value for either Accounts or DeploymentTargets, and you must specify at least one value for Regions.  The maximum number of organizational unit (OUs) supported by a CreateStackInstances operation is 50. If you need more than 50, consider the following options:    Batch processing: If you don't want to expose your OU hierarchy, split up the operations into multiple calls with less than 50 OUs each.    Parent OU strategy: If you don't mind exposing the OU hierarchy, target a parent OU that contains all desired child OUs.
     @Sendable
     @inlinable
-    public func createStackInstances(_ input: CreateStackInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStackInstancesOutput {
+    public func createStackInstances(_ input: CreateStackInstancesInput, logger: Logger = .current) async throws -> CreateStackInstancesOutput {
         try await self.client.execute(
             operation: "CreateStackInstances", 
             path: "/", 
@@ -550,7 +550,7 @@ public struct CloudFormation: AWSService {
         parameterOverrides: [Parameter]? = nil,
         regions: [String]? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStackInstancesOutput {
         let input = CreateStackInstancesInput(
             accounts: accounts, 
@@ -568,7 +568,7 @@ public struct CloudFormation: AWSService {
     /// Creates a refactor across multiple stacks, with the list of stacks and resources that are affected.
     @Sendable
     @inlinable
-    public func createStackRefactor(_ input: CreateStackRefactorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStackRefactorOutput {
+    public func createStackRefactor(_ input: CreateStackRefactorInput, logger: Logger = .current) async throws -> CreateStackRefactorOutput {
         try await self.client.execute(
             operation: "CreateStackRefactor", 
             path: "/", 
@@ -592,7 +592,7 @@ public struct CloudFormation: AWSService {
         enableStackCreation: Bool? = nil,
         resourceMappings: [ResourceMapping]? = nil,
         stackDefinitions: [StackDefinition]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStackRefactorOutput {
         let input = CreateStackRefactorInput(
             description: description, 
@@ -606,7 +606,7 @@ public struct CloudFormation: AWSService {
     /// Creates a StackSet.
     @Sendable
     @inlinable
-    public func createStackSet(_ input: CreateStackSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStackSetOutput {
+    public func createStackSet(_ input: CreateStackSetInput, logger: Logger = .current) async throws -> CreateStackSetOutput {
         try await self.client.execute(
             operation: "CreateStackSet", 
             path: "/", 
@@ -652,7 +652,7 @@ public struct CloudFormation: AWSService {
         tags: [Tag]? = nil,
         templateBody: String? = nil,
         templateURL: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStackSetOutput {
         let input = CreateStackSetInput(
             administrationRoleARN: administrationRoleARN, 
@@ -677,7 +677,7 @@ public struct CloudFormation: AWSService {
     /// Deactivates trusted access with Organizations. If trusted access is deactivated, the management account does not have permissions to create and manage service-managed StackSets for your organization.
     @Sendable
     @inlinable
-    public func deactivateOrganizationsAccess(logger: Logger = AWSClient.loggingDisabled) async throws -> DeactivateOrganizationsAccessOutput {
+    public func deactivateOrganizationsAccess(logger: Logger = .current) async throws -> DeactivateOrganizationsAccessOutput {
         try await self.client.execute(
             operation: "DeactivateOrganizationsAccess", 
             path: "/", 
@@ -690,7 +690,7 @@ public struct CloudFormation: AWSService {
     /// Deactivates a public third-party extension, such as a resource or module, or a CloudFormation Hook when you no longer use it. Deactivating an extension deletes the configuration details that are associated with it. To temporarily disable a CloudFormation Hook instead, you can use SetTypeConfiguration. Once deactivated, an extension can't be used in any CloudFormation operation. This includes stack update operations where the stack template includes the extension, even if no updates are being made to the extension. In addition, deactivated extensions aren't automatically updated if a new version of the extension is released. To see which extensions are currently activated, use ListTypes.
     @Sendable
     @inlinable
-    public func deactivateType(_ input: DeactivateTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeactivateTypeOutput {
+    public func deactivateType(_ input: DeactivateTypeInput, logger: Logger = .current) async throws -> DeactivateTypeOutput {
         try await self.client.execute(
             operation: "DeactivateType", 
             path: "/", 
@@ -712,7 +712,7 @@ public struct CloudFormation: AWSService {
         arn: String? = nil,
         type: ThirdPartyType? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeactivateTypeOutput {
         let input = DeactivateTypeInput(
             arn: arn, 
@@ -725,7 +725,7 @@ public struct CloudFormation: AWSService {
     /// Deletes the specified change set. Deleting change sets ensures that no one executes the wrong change set. If the call successfully completes, CloudFormation successfully deleted the change set. If IncludeNestedStacks specifies True during the creation of the nested change set, then DeleteChangeSet will delete all change sets that belong to the stacks hierarchy and will also delete all change sets for nested stacks with the status of REVIEW_IN_PROGRESS.
     @Sendable
     @inlinable
-    public func deleteChangeSet(_ input: DeleteChangeSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChangeSetOutput {
+    public func deleteChangeSet(_ input: DeleteChangeSetInput, logger: Logger = .current) async throws -> DeleteChangeSetOutput {
         try await self.client.execute(
             operation: "DeleteChangeSet", 
             path: "/", 
@@ -745,7 +745,7 @@ public struct CloudFormation: AWSService {
     public func deleteChangeSet(
         changeSetName: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChangeSetOutput {
         let input = DeleteChangeSetInput(
             changeSetName: changeSetName, 
@@ -757,7 +757,7 @@ public struct CloudFormation: AWSService {
     /// Deleted a generated template.
     @Sendable
     @inlinable
-    public func deleteGeneratedTemplate(_ input: DeleteGeneratedTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteGeneratedTemplate(_ input: DeleteGeneratedTemplateInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteGeneratedTemplate", 
             path: "/", 
@@ -775,7 +775,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func deleteGeneratedTemplate(
         generatedTemplateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteGeneratedTemplateInput(
             generatedTemplateName: generatedTemplateName
@@ -786,7 +786,7 @@ public struct CloudFormation: AWSService {
     /// Deletes a specified stack. Once the call completes successfully, stack deletion starts. Deleted stacks don't show up in the DescribeStacks operation if the deletion has been completed successfully. For more information about deleting a stack, see Delete a stack from the CloudFormation console in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func deleteStack(_ input: DeleteStackInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteStack(_ input: DeleteStackInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteStack", 
             path: "/", 
@@ -814,7 +814,7 @@ public struct CloudFormation: AWSService {
         retainResources: [String]? = nil,
         roleARN: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteStackInput(
             clientRequestToken: clientRequestToken, 
@@ -830,7 +830,7 @@ public struct CloudFormation: AWSService {
     /// Deletes stack instances for the specified accounts, in the specified Amazon Web Services Regions.  The maximum number of organizational unit (OUs) supported by a DeleteStackInstances operation is 50. If you need more than 50, consider the following options:    Batch processing: If you don't want to expose your OU hierarchy, split up the operations into multiple calls with less than 50 OUs each.    Parent OU strategy: If you don't mind exposing the OU hierarchy, target a parent OU that contains all desired child OUs.
     @Sendable
     @inlinable
-    public func deleteStackInstances(_ input: DeleteStackInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStackInstancesOutput {
+    public func deleteStackInstances(_ input: DeleteStackInstancesInput, logger: Logger = .current) async throws -> DeleteStackInstancesOutput {
         try await self.client.execute(
             operation: "DeleteStackInstances", 
             path: "/", 
@@ -862,7 +862,7 @@ public struct CloudFormation: AWSService {
         regions: [String]? = nil,
         retainStacks: Bool? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStackInstancesOutput {
         let input = DeleteStackInstancesInput(
             accounts: accounts, 
@@ -880,7 +880,7 @@ public struct CloudFormation: AWSService {
     /// Deletes a StackSet. Before you can delete a StackSet, all its member stack instances must be deleted. For more information about how to complete this, see DeleteStackInstances.
     @Sendable
     @inlinable
-    public func deleteStackSet(_ input: DeleteStackSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStackSetOutput {
+    public func deleteStackSet(_ input: DeleteStackSetInput, logger: Logger = .current) async throws -> DeleteStackSetOutput {
         try await self.client.execute(
             operation: "DeleteStackSet", 
             path: "/", 
@@ -900,7 +900,7 @@ public struct CloudFormation: AWSService {
     public func deleteStackSet(
         callAs: CallAs? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStackSetOutput {
         let input = DeleteStackSetInput(
             callAs: callAs, 
@@ -912,7 +912,7 @@ public struct CloudFormation: AWSService {
     /// Marks an extension or extension version as DEPRECATED in the CloudFormation registry, removing it from active use. Deprecated extensions or extension versions cannot be used in CloudFormation operations. To deregister an entire extension, you must individually deregister all active versions of that extension. If an extension has only a single active version, deregistering that version results in the extension itself being deregistered and marked as deprecated in the registry. You can't deregister the default version of an extension if there are other active version of that extension. If you do deregister the default version of an extension, the extension type itself is deregistered as well and marked as deprecated. To view the deprecation status of an extension or extension version, use DescribeType. For more information, see Remove third-party private extensions from your account in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func deregisterType(_ input: DeregisterTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterTypeOutput {
+    public func deregisterType(_ input: DeregisterTypeInput, logger: Logger = .current) async throws -> DeregisterTypeOutput {
         try await self.client.execute(
             operation: "DeregisterType", 
             path: "/", 
@@ -936,7 +936,7 @@ public struct CloudFormation: AWSService {
         type: RegistryType? = nil,
         typeName: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterTypeOutput {
         let input = DeregisterTypeInput(
             arn: arn, 
@@ -950,7 +950,7 @@ public struct CloudFormation: AWSService {
     /// Retrieves your account's CloudFormation limits, such as the maximum number of stacks that you can create in your account. For more information about account limits, see Understand CloudFormation quotas in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func describeAccountLimits(_ input: DescribeAccountLimitsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountLimitsOutput {
+    public func describeAccountLimits(_ input: DescribeAccountLimitsInput, logger: Logger = .current) async throws -> DescribeAccountLimitsOutput {
         try await self.client.execute(
             operation: "DescribeAccountLimits", 
             path: "/", 
@@ -968,7 +968,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func describeAccountLimits(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountLimitsOutput {
         let input = DescribeAccountLimitsInput(
             nextToken: nextToken
@@ -979,7 +979,7 @@ public struct CloudFormation: AWSService {
     /// Returns the inputs for the change set and a list of changes that CloudFormation will make if you execute the change set. For more information, see Update CloudFormation stacks using change sets in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func describeChangeSet(_ input: DescribeChangeSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChangeSetOutput {
+    public func describeChangeSet(_ input: DescribeChangeSetInput, logger: Logger = .current) async throws -> DescribeChangeSetOutput {
         try await self.client.execute(
             operation: "DescribeChangeSet", 
             path: "/", 
@@ -1003,7 +1003,7 @@ public struct CloudFormation: AWSService {
         includePropertyValues: Bool? = nil,
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChangeSetOutput {
         let input = DescribeChangeSetInput(
             changeSetName: changeSetName, 
@@ -1017,7 +1017,7 @@ public struct CloudFormation: AWSService {
     /// Returns Hook-related information for the change set and a list of changes that CloudFormation makes when you run the change set.
     @Sendable
     @inlinable
-    public func describeChangeSetHooks(_ input: DescribeChangeSetHooksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChangeSetHooksOutput {
+    public func describeChangeSetHooks(_ input: DescribeChangeSetHooksInput, logger: Logger = .current) async throws -> DescribeChangeSetHooksOutput {
         try await self.client.execute(
             operation: "DescribeChangeSetHooks", 
             path: "/", 
@@ -1041,7 +1041,7 @@ public struct CloudFormation: AWSService {
         logicalResourceId: String? = nil,
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChangeSetHooksOutput {
         let input = DescribeChangeSetHooksInput(
             changeSetName: changeSetName, 
@@ -1055,7 +1055,7 @@ public struct CloudFormation: AWSService {
     /// Returns CloudFormation events based on flexible query criteria. Groups events by operation ID, enabling you to focus on individual stack operations during deployment. An operation is any action performed on a stack, including stack lifecycle actions (Create, Update, Delete, Rollback), change set creation, nested stack creation, and automatic rollbacks triggered by failures. Each operation has a unique identifier (Operation ID) and represents a discrete change attempt on the stack. Returns different types of events including:    Progress events - Status updates during stack operation execution.    Validation errors - Failures from CloudFormation Early Validations.    Provisioning errors - Resource creation and update failures.    Hook invocation errors - Failures from CloudFormation Hook during stack operations.    One of ChangeSetName, OperationId or StackName must be specified as input.
     @Sendable
     @inlinable
-    public func describeEvents(_ input: DescribeEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventsOutput {
+    public func describeEvents(_ input: DescribeEventsInput, logger: Logger = .current) async throws -> DescribeEventsOutput {
         try await self.client.execute(
             operation: "DescribeEvents", 
             path: "/", 
@@ -1081,7 +1081,7 @@ public struct CloudFormation: AWSService {
         nextToken: String? = nil,
         operationId: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventsOutput {
         let input = DescribeEventsInput(
             changeSetName: changeSetName, 
@@ -1096,7 +1096,7 @@ public struct CloudFormation: AWSService {
     /// Describes a generated template. The output includes details about the progress of the creation of a generated template started by a CreateGeneratedTemplate API action or the update of a generated template started with an UpdateGeneratedTemplate API action.
     @Sendable
     @inlinable
-    public func describeGeneratedTemplate(_ input: DescribeGeneratedTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGeneratedTemplateOutput {
+    public func describeGeneratedTemplate(_ input: DescribeGeneratedTemplateInput, logger: Logger = .current) async throws -> DescribeGeneratedTemplateOutput {
         try await self.client.execute(
             operation: "DescribeGeneratedTemplate", 
             path: "/", 
@@ -1114,7 +1114,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func describeGeneratedTemplate(
         generatedTemplateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGeneratedTemplateOutput {
         let input = DescribeGeneratedTemplateInput(
             generatedTemplateName: generatedTemplateName
@@ -1125,7 +1125,7 @@ public struct CloudFormation: AWSService {
     /// Retrieves information about the account's OrganizationAccess status. This API can be called either by the management account or the delegated administrator by using the CallAs parameter. This API can also be called without the CallAs parameter by the management account.
     @Sendable
     @inlinable
-    public func describeOrganizationsAccess(_ input: DescribeOrganizationsAccessInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationsAccessOutput {
+    public func describeOrganizationsAccess(_ input: DescribeOrganizationsAccessInput, logger: Logger = .current) async throws -> DescribeOrganizationsAccessOutput {
         try await self.client.execute(
             operation: "DescribeOrganizationsAccess", 
             path: "/", 
@@ -1143,7 +1143,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func describeOrganizationsAccess(
         callAs: CallAs? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationsAccessOutput {
         let input = DescribeOrganizationsAccessInput(
             callAs: callAs
@@ -1154,7 +1154,7 @@ public struct CloudFormation: AWSService {
     /// Returns information about a CloudFormation extension publisher. If you don't supply a PublisherId, and you have registered as an extension publisher, DescribePublisher returns information about your own publisher account. For more information about registering as a publisher, see:    RegisterPublisher     Publishing extensions to make them available for public use in the CloudFormation Command Line Interface (CLI) User Guide
     @Sendable
     @inlinable
-    public func describePublisher(_ input: DescribePublisherInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePublisherOutput {
+    public func describePublisher(_ input: DescribePublisherInput, logger: Logger = .current) async throws -> DescribePublisherOutput {
         try await self.client.execute(
             operation: "DescribePublisher", 
             path: "/", 
@@ -1172,7 +1172,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func describePublisher(
         publisherId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePublisherOutput {
         let input = DescribePublisherInput(
             publisherId: publisherId
@@ -1183,7 +1183,7 @@ public struct CloudFormation: AWSService {
     /// Describes details of a resource scan.
     @Sendable
     @inlinable
-    public func describeResourceScan(_ input: DescribeResourceScanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourceScanOutput {
+    public func describeResourceScan(_ input: DescribeResourceScanInput, logger: Logger = .current) async throws -> DescribeResourceScanOutput {
         try await self.client.execute(
             operation: "DescribeResourceScan", 
             path: "/", 
@@ -1201,7 +1201,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func describeResourceScan(
         resourceScanId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourceScanOutput {
         let input = DescribeResourceScanInput(
             resourceScanId: resourceScanId
@@ -1212,7 +1212,7 @@ public struct CloudFormation: AWSService {
     /// Returns information about a stack drift detection operation. A stack drift detection operation detects whether a stack's actual configuration differs, or has drifted, from its expected configuration, as defined in the stack template and any values specified as template parameters. A stack is considered to have drifted if one or more of its resources have drifted. For more information about stack and resource drift, see Detect unmanaged configuration changes to stacks and resources with drift detection. Use DetectStackDrift to initiate a stack drift detection operation. DetectStackDrift returns a StackDriftDetectionId you can use to monitor the progress of the operation using DescribeStackDriftDetectionStatus. Once the drift detection operation has completed, use DescribeStackResourceDrifts to return drift information about the stack and its resources.
     @Sendable
     @inlinable
-    public func describeStackDriftDetectionStatus(_ input: DescribeStackDriftDetectionStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackDriftDetectionStatusOutput {
+    public func describeStackDriftDetectionStatus(_ input: DescribeStackDriftDetectionStatusInput, logger: Logger = .current) async throws -> DescribeStackDriftDetectionStatusOutput {
         try await self.client.execute(
             operation: "DescribeStackDriftDetectionStatus", 
             path: "/", 
@@ -1230,7 +1230,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func describeStackDriftDetectionStatus(
         stackDriftDetectionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackDriftDetectionStatusOutput {
         let input = DescribeStackDriftDetectionStatusInput(
             stackDriftDetectionId: stackDriftDetectionId
@@ -1241,7 +1241,7 @@ public struct CloudFormation: AWSService {
     /// Returns all stack related events for a specified stack in reverse chronological order. For more information about a stack's event history, see Understand CloudFormation stack creation events in the CloudFormation User Guide.  You can list events for stacks that have failed to create or have been deleted by specifying the unique stack identifier (stack ID).
     @Sendable
     @inlinable
-    public func describeStackEvents(_ input: DescribeStackEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackEventsOutput {
+    public func describeStackEvents(_ input: DescribeStackEventsInput, logger: Logger = .current) async throws -> DescribeStackEventsOutput {
         try await self.client.execute(
             operation: "DescribeStackEvents", 
             path: "/", 
@@ -1261,7 +1261,7 @@ public struct CloudFormation: AWSService {
     public func describeStackEvents(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackEventsOutput {
         let input = DescribeStackEventsInput(
             nextToken: nextToken, 
@@ -1273,7 +1273,7 @@ public struct CloudFormation: AWSService {
     /// Returns the stack instance that's associated with the specified StackSet, Amazon Web Services account, and Amazon Web Services Region. For a list of stack instances that are associated with a specific StackSet, use ListStackInstances.
     @Sendable
     @inlinable
-    public func describeStackInstance(_ input: DescribeStackInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackInstanceOutput {
+    public func describeStackInstance(_ input: DescribeStackInstanceInput, logger: Logger = .current) async throws -> DescribeStackInstanceOutput {
         try await self.client.execute(
             operation: "DescribeStackInstance", 
             path: "/", 
@@ -1297,7 +1297,7 @@ public struct CloudFormation: AWSService {
         stackInstanceAccount: String? = nil,
         stackInstanceRegion: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackInstanceOutput {
         let input = DescribeStackInstanceInput(
             callAs: callAs, 
@@ -1311,7 +1311,7 @@ public struct CloudFormation: AWSService {
     /// Describes the stack refactor status.
     @Sendable
     @inlinable
-    public func describeStackRefactor(_ input: DescribeStackRefactorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackRefactorOutput {
+    public func describeStackRefactor(_ input: DescribeStackRefactorInput, logger: Logger = .current) async throws -> DescribeStackRefactorOutput {
         try await self.client.execute(
             operation: "DescribeStackRefactor", 
             path: "/", 
@@ -1329,7 +1329,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func describeStackRefactor(
         stackRefactorId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackRefactorOutput {
         let input = DescribeStackRefactorInput(
             stackRefactorId: stackRefactorId
@@ -1340,7 +1340,7 @@ public struct CloudFormation: AWSService {
     /// Returns a description of the specified resource in the specified stack. For deleted stacks, DescribeStackResource returns resource information for up to 90 days after the stack has been deleted.
     @Sendable
     @inlinable
-    public func describeStackResource(_ input: DescribeStackResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackResourceOutput {
+    public func describeStackResource(_ input: DescribeStackResourceInput, logger: Logger = .current) async throws -> DescribeStackResourceOutput {
         try await self.client.execute(
             operation: "DescribeStackResource", 
             path: "/", 
@@ -1360,7 +1360,7 @@ public struct CloudFormation: AWSService {
     public func describeStackResource(
         logicalResourceId: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackResourceOutput {
         let input = DescribeStackResourceInput(
             logicalResourceId: logicalResourceId, 
@@ -1372,7 +1372,7 @@ public struct CloudFormation: AWSService {
     /// Returns drift information for the resources that have been checked for drift in the specified stack. This includes actual and expected configuration values for resources where CloudFormation detects configuration drift. For a given stack, there will be one StackResourceDrift for each stack resource that has been checked for drift. Resources that haven't yet been checked for drift aren't included. Resources that don't currently support drift detection aren't checked, and so not included. For a list of resources that support drift detection, see Resource type support for imports and drift detection. Use DetectStackResourceDrift to detect drift on individual resources, or DetectStackDrift to detect drift on all supported resources for a given stack.
     @Sendable
     @inlinable
-    public func describeStackResourceDrifts(_ input: DescribeStackResourceDriftsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackResourceDriftsOutput {
+    public func describeStackResourceDrifts(_ input: DescribeStackResourceDriftsInput, logger: Logger = .current) async throws -> DescribeStackResourceDriftsOutput {
         try await self.client.execute(
             operation: "DescribeStackResourceDrifts", 
             path: "/", 
@@ -1396,7 +1396,7 @@ public struct CloudFormation: AWSService {
         nextToken: String? = nil,
         stackName: String? = nil,
         stackResourceDriftStatusFilters: [StackResourceDriftStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackResourceDriftsOutput {
         let input = DescribeStackResourceDriftsInput(
             maxResults: maxResults, 
@@ -1410,7 +1410,7 @@ public struct CloudFormation: AWSService {
     /// Returns Amazon Web Services resource descriptions for running and deleted stacks. If StackName is specified, all the associated resources that are part of the stack are returned. If PhysicalResourceId is specified, the associated resources of the stack that the resource belongs to are returned.  Only the first 100 resources will be returned. If your stack has more resources than this, you should use ListStackResources instead.  For deleted stacks, DescribeStackResources returns resource information for up to 90 days after the stack has been deleted. You must specify either StackName or PhysicalResourceId, but not both. In addition, you can specify LogicalResourceId to filter the returned result. For more information about resources, the LogicalResourceId and PhysicalResourceId, see the CloudFormation User Guide.  A ValidationError is returned if you specify both StackName and PhysicalResourceId in the same request.
     @Sendable
     @inlinable
-    public func describeStackResources(_ input: DescribeStackResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackResourcesOutput {
+    public func describeStackResources(_ input: DescribeStackResourcesInput, logger: Logger = .current) async throws -> DescribeStackResourcesOutput {
         try await self.client.execute(
             operation: "DescribeStackResources", 
             path: "/", 
@@ -1432,7 +1432,7 @@ public struct CloudFormation: AWSService {
         logicalResourceId: String? = nil,
         physicalResourceId: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackResourcesOutput {
         let input = DescribeStackResourcesInput(
             logicalResourceId: logicalResourceId, 
@@ -1445,7 +1445,7 @@ public struct CloudFormation: AWSService {
     /// Returns the description of the specified StackSet.  This API provides strongly consistent reads meaning it will always return the most up-to-date data.
     @Sendable
     @inlinable
-    public func describeStackSet(_ input: DescribeStackSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackSetOutput {
+    public func describeStackSet(_ input: DescribeStackSetInput, logger: Logger = .current) async throws -> DescribeStackSetOutput {
         try await self.client.execute(
             operation: "DescribeStackSet", 
             path: "/", 
@@ -1465,7 +1465,7 @@ public struct CloudFormation: AWSService {
     public func describeStackSet(
         callAs: CallAs? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackSetOutput {
         let input = DescribeStackSetInput(
             callAs: callAs, 
@@ -1477,7 +1477,7 @@ public struct CloudFormation: AWSService {
     /// Returns the description of the specified StackSet operation.  This API provides strongly consistent reads meaning it will always return the most up-to-date data.
     @Sendable
     @inlinable
-    public func describeStackSetOperation(_ input: DescribeStackSetOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackSetOperationOutput {
+    public func describeStackSetOperation(_ input: DescribeStackSetOperationInput, logger: Logger = .current) async throws -> DescribeStackSetOperationOutput {
         try await self.client.execute(
             operation: "DescribeStackSetOperation", 
             path: "/", 
@@ -1499,7 +1499,7 @@ public struct CloudFormation: AWSService {
         callAs: CallAs? = nil,
         operationId: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStackSetOperationOutput {
         let input = DescribeStackSetOperationInput(
             callAs: callAs, 
@@ -1512,7 +1512,7 @@ public struct CloudFormation: AWSService {
     /// Returns the description for the specified stack; if no stack name was specified, then it returns the description for all the stacks created. For more information about a stack's event history, see Understand CloudFormation stack creation events in the CloudFormation User Guide.  If the stack doesn't exist, a ValidationError is returned.
     @Sendable
     @inlinable
-    public func describeStacks(_ input: DescribeStacksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStacksOutput {
+    public func describeStacks(_ input: DescribeStacksInput, logger: Logger = .current) async throws -> DescribeStacksOutput {
         try await self.client.execute(
             operation: "DescribeStacks", 
             path: "/", 
@@ -1532,7 +1532,7 @@ public struct CloudFormation: AWSService {
     public func describeStacks(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStacksOutput {
         let input = DescribeStacksInput(
             nextToken: nextToken, 
@@ -1544,7 +1544,7 @@ public struct CloudFormation: AWSService {
     /// Returns detailed information about an extension from the CloudFormation registry in your current account and Region. If you specify a VersionId, DescribeType returns information about that specific extension version. Otherwise, it returns information about the default extension version. For more information, see Edit configuration data for extensions in your account in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func describeType(_ input: DescribeTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTypeOutput {
+    public func describeType(_ input: DescribeTypeInput, logger: Logger = .current) async throws -> DescribeTypeOutput {
         try await self.client.execute(
             operation: "DescribeType", 
             path: "/", 
@@ -1572,7 +1572,7 @@ public struct CloudFormation: AWSService {
         type: RegistryType? = nil,
         typeName: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTypeOutput {
         let input = DescribeTypeInput(
             arn: arn, 
@@ -1588,7 +1588,7 @@ public struct CloudFormation: AWSService {
     /// Returns information about an extension's registration, including its current status and type and version identifiers. When you initiate a registration request using RegisterType, you can then use DescribeTypeRegistration to monitor the progress of that registration request. Once the registration request has completed, use DescribeType to return detailed information about an extension.
     @Sendable
     @inlinable
-    public func describeTypeRegistration(_ input: DescribeTypeRegistrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTypeRegistrationOutput {
+    public func describeTypeRegistration(_ input: DescribeTypeRegistrationInput, logger: Logger = .current) async throws -> DescribeTypeRegistrationOutput {
         try await self.client.execute(
             operation: "DescribeTypeRegistration", 
             path: "/", 
@@ -1606,7 +1606,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func describeTypeRegistration(
         registrationToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTypeRegistrationOutput {
         let input = DescribeTypeRegistrationInput(
             registrationToken: registrationToken
@@ -1617,7 +1617,7 @@ public struct CloudFormation: AWSService {
     /// Detects whether a stack's actual configuration differs, or has drifted, from its expected configuration, as defined in the stack template and any values specified as template parameters. For each resource in the stack that supports drift detection, CloudFormation compares the actual configuration of the resource with its expected template configuration. Only resource properties explicitly defined in the stack template are checked for drift. A stack is considered to have drifted if one or more of its resources differ from their expected template configurations. For more information, see Detect unmanaged configuration changes to stacks and resources with drift detection. Use DetectStackDrift to detect drift on all supported resources for a given stack, or DetectStackResourceDrift to detect drift on individual resources. For a list of stack resources that currently support drift detection, see Resource type support for imports and drift detection.  DetectStackDrift can take up to several minutes, depending on the number of resources contained within the stack. Use DescribeStackDriftDetectionStatus to monitor the progress of a detect stack drift operation. Once the drift detection operation has completed, use DescribeStackResourceDrifts to return drift information about the stack and its resources. When detecting drift on a stack, CloudFormation doesn't detect drift on any nested stacks belonging to that stack. Perform DetectStackDrift directly on the nested stack itself.
     @Sendable
     @inlinable
-    public func detectStackDrift(_ input: DetectStackDriftInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectStackDriftOutput {
+    public func detectStackDrift(_ input: DetectStackDriftInput, logger: Logger = .current) async throws -> DetectStackDriftOutput {
         try await self.client.execute(
             operation: "DetectStackDrift", 
             path: "/", 
@@ -1637,7 +1637,7 @@ public struct CloudFormation: AWSService {
     public func detectStackDrift(
         logicalResourceIds: [String]? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectStackDriftOutput {
         let input = DetectStackDriftInput(
             logicalResourceIds: logicalResourceIds, 
@@ -1649,7 +1649,7 @@ public struct CloudFormation: AWSService {
     /// Returns information about whether a resource's actual configuration differs, or has drifted, from its expected configuration, as defined in the stack template and any values specified as template parameters. This information includes actual and expected property values for resources in which CloudFormation detects drift. Only resource properties explicitly defined in the stack template are checked for drift. For more information about stack and resource drift, see Detect unmanaged configuration changes to stacks and resources with drift detection. Use DetectStackResourceDrift to detect drift on individual resources, or DetectStackDrift to detect drift on all resources in a given stack that support drift detection. Resources that don't currently support drift detection can't be checked. For a list of resources that support drift detection, see Resource type support for imports and drift detection.
     @Sendable
     @inlinable
-    public func detectStackResourceDrift(_ input: DetectStackResourceDriftInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectStackResourceDriftOutput {
+    public func detectStackResourceDrift(_ input: DetectStackResourceDriftInput, logger: Logger = .current) async throws -> DetectStackResourceDriftOutput {
         try await self.client.execute(
             operation: "DetectStackResourceDrift", 
             path: "/", 
@@ -1669,7 +1669,7 @@ public struct CloudFormation: AWSService {
     public func detectStackResourceDrift(
         logicalResourceId: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectStackResourceDriftOutput {
         let input = DetectStackResourceDriftInput(
             logicalResourceId: logicalResourceId, 
@@ -1681,7 +1681,7 @@ public struct CloudFormation: AWSService {
     /// Detect drift on a StackSet. When CloudFormation performs drift detection on a StackSet, it performs drift detection on the stack associated with each stack instance in the StackSet. For more information, see Performing drift detection on CloudFormation StackSets.  DetectStackSetDrift returns the OperationId of the StackSet drift detection operation. Use this operation id with DescribeStackSetOperation to monitor the progress of the drift detection operation. The drift detection operation may take some time, depending on the number of stack instances included in the StackSet, in addition to the number of resources included in each stack. Once the operation has completed, use the following actions to return drift information:   Use DescribeStackSet to return detailed information about the stack set, including detailed information about the last completed drift operation performed on the StackSet. (Information about drift operations that are in progress isn't included.)   Use ListStackInstances to return a list of stack instances belonging to the StackSet, including the drift status and last drift time checked of each instance.   Use DescribeStackInstance to return detailed information about a specific stack instance, including its drift status and last drift time checked.   You can only run a single drift detection operation on a given StackSet at one time. To stop a drift detection StackSet operation, use StopStackSetOperation.
     @Sendable
     @inlinable
-    public func detectStackSetDrift(_ input: DetectStackSetDriftInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectStackSetDriftOutput {
+    public func detectStackSetDrift(_ input: DetectStackSetDriftInput, logger: Logger = .current) async throws -> DetectStackSetDriftOutput {
         try await self.client.execute(
             operation: "DetectStackSetDrift", 
             path: "/", 
@@ -1705,7 +1705,7 @@ public struct CloudFormation: AWSService {
         operationId: String? = DetectStackSetDriftInput.idempotencyToken(),
         operationPreferences: StackSetOperationPreferences? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectStackSetDriftOutput {
         let input = DetectStackSetDriftInput(
             callAs: callAs, 
@@ -1719,7 +1719,7 @@ public struct CloudFormation: AWSService {
     /// Returns the estimated monthly cost of a template. The return value is an Amazon Web Services Simple Monthly Calculator URL with a query string that describes the resources required to run the template.
     @Sendable
     @inlinable
-    public func estimateTemplateCost(_ input: EstimateTemplateCostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EstimateTemplateCostOutput {
+    public func estimateTemplateCost(_ input: EstimateTemplateCostInput, logger: Logger = .current) async throws -> EstimateTemplateCostOutput {
         try await self.client.execute(
             operation: "EstimateTemplateCost", 
             path: "/", 
@@ -1741,7 +1741,7 @@ public struct CloudFormation: AWSService {
         parameters: [Parameter]? = nil,
         templateBody: String? = nil,
         templateURL: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EstimateTemplateCostOutput {
         let input = EstimateTemplateCostInput(
             parameters: parameters, 
@@ -1754,7 +1754,7 @@ public struct CloudFormation: AWSService {
     /// Updates a stack using the input information that was provided when the specified change set was created. After the call successfully completes, CloudFormation starts updating the stack. Use the DescribeStacks action to view the status of the update. When you execute a change set, CloudFormation deletes all other change sets associated with the stack because they aren't valid for the updated stack. If a stack policy is associated with the stack, CloudFormation enforces the policy during the update. You can't specify a temporary stack policy that overrides the current policy. To create a change set for the entire stack hierarchy, IncludeNestedStacks must have been set to True.
     @Sendable
     @inlinable
-    public func executeChangeSet(_ input: ExecuteChangeSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteChangeSetOutput {
+    public func executeChangeSet(_ input: ExecuteChangeSetInput, logger: Logger = .current) async throws -> ExecuteChangeSetOutput {
         try await self.client.execute(
             operation: "ExecuteChangeSet", 
             path: "/", 
@@ -1780,7 +1780,7 @@ public struct CloudFormation: AWSService {
         disableRollback: Bool? = nil,
         retainExceptOnCreate: Bool? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteChangeSetOutput {
         let input = ExecuteChangeSetInput(
             changeSetName: changeSetName, 
@@ -1795,7 +1795,7 @@ public struct CloudFormation: AWSService {
     /// Executes the stack refactor operation.
     @Sendable
     @inlinable
-    public func executeStackRefactor(_ input: ExecuteStackRefactorInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func executeStackRefactor(_ input: ExecuteStackRefactorInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ExecuteStackRefactor", 
             path: "/", 
@@ -1813,7 +1813,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func executeStackRefactor(
         stackRefactorId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ExecuteStackRefactorInput(
             stackRefactorId: stackRefactorId
@@ -1824,7 +1824,7 @@ public struct CloudFormation: AWSService {
     /// Retrieves a generated template. If the template is in an InProgress or Pending status then the template returned will be the template when the template was last in a Complete status. If the template has not yet been in a Complete status then an empty template will be returned.
     @Sendable
     @inlinable
-    public func getGeneratedTemplate(_ input: GetGeneratedTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGeneratedTemplateOutput {
+    public func getGeneratedTemplate(_ input: GetGeneratedTemplateInput, logger: Logger = .current) async throws -> GetGeneratedTemplateOutput {
         try await self.client.execute(
             operation: "GetGeneratedTemplate", 
             path: "/", 
@@ -1844,7 +1844,7 @@ public struct CloudFormation: AWSService {
     public func getGeneratedTemplate(
         format: TemplateFormat? = nil,
         generatedTemplateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGeneratedTemplateOutput {
         let input = GetGeneratedTemplateInput(
             format: format, 
@@ -1856,7 +1856,7 @@ public struct CloudFormation: AWSService {
     /// Retrieves detailed information and remediation guidance for a Hook invocation result. If the Hook uses a KMS key to encrypt annotations, callers of the GetHookResult operation must have kms:Decrypt permissions. For more information, see KMS key policy and permissions for encrypting CloudFormation Hooks results at rest in the CloudFormation Hooks User Guide.
     @Sendable
     @inlinable
-    public func getHookResult(_ input: GetHookResultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHookResultOutput {
+    public func getHookResult(_ input: GetHookResultInput, logger: Logger = .current) async throws -> GetHookResultOutput {
         try await self.client.execute(
             operation: "GetHookResult", 
             path: "/", 
@@ -1874,7 +1874,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func getHookResult(
         hookResultId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHookResultOutput {
         let input = GetHookResultInput(
             hookResultId: hookResultId
@@ -1885,7 +1885,7 @@ public struct CloudFormation: AWSService {
     /// Returns the stack policy for a specified stack. If a stack doesn't have a policy, a null value is returned.
     @Sendable
     @inlinable
-    public func getStackPolicy(_ input: GetStackPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStackPolicyOutput {
+    public func getStackPolicy(_ input: GetStackPolicyInput, logger: Logger = .current) async throws -> GetStackPolicyOutput {
         try await self.client.execute(
             operation: "GetStackPolicy", 
             path: "/", 
@@ -1903,7 +1903,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func getStackPolicy(
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStackPolicyOutput {
         let input = GetStackPolicyInput(
             stackName: stackName
@@ -1914,7 +1914,7 @@ public struct CloudFormation: AWSService {
     /// Returns the template body for a specified stack. You can get the template for running or deleted stacks. For deleted stacks, GetTemplate returns the template for up to 90 days after the stack has been deleted.  If the template doesn't exist, a ValidationError is returned.
     @Sendable
     @inlinable
-    public func getTemplate(_ input: GetTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateOutput {
+    public func getTemplate(_ input: GetTemplateInput, logger: Logger = .current) async throws -> GetTemplateOutput {
         try await self.client.execute(
             operation: "GetTemplate", 
             path: "/", 
@@ -1936,7 +1936,7 @@ public struct CloudFormation: AWSService {
         changeSetName: String? = nil,
         stackName: String? = nil,
         templateStage: TemplateStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateOutput {
         let input = GetTemplateInput(
             changeSetName: changeSetName, 
@@ -1949,7 +1949,7 @@ public struct CloudFormation: AWSService {
     /// Returns information about a new or existing template. The GetTemplateSummary action is useful for viewing parameter information, such as default parameter values and parameter types, before you create or update a stack or StackSet. You can use the GetTemplateSummary action when you submit a template, or you can get template information for a StackSet, or a running or deleted stack. For deleted stacks, GetTemplateSummary returns the template information for up to 90 days after the stack has been deleted. If the template doesn't exist, a ValidationError is returned.
     @Sendable
     @inlinable
-    public func getTemplateSummary(_ input: GetTemplateSummaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateSummaryOutput {
+    public func getTemplateSummary(_ input: GetTemplateSummaryInput, logger: Logger = .current) async throws -> GetTemplateSummaryOutput {
         try await self.client.execute(
             operation: "GetTemplateSummary", 
             path: "/", 
@@ -1977,7 +1977,7 @@ public struct CloudFormation: AWSService {
         templateBody: String? = nil,
         templateSummaryConfig: TemplateSummaryConfig? = nil,
         templateURL: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateSummaryOutput {
         let input = GetTemplateSummaryInput(
             callAs: callAs, 
@@ -1993,7 +1993,7 @@ public struct CloudFormation: AWSService {
     /// Import existing stacks into a new StackSets. Use the stack import operation to import up to 10 stacks into a new StackSet in the same account as the source stack or in a different administrator account and Region, by specifying the stack ID of the stack you intend to import.
     @Sendable
     @inlinable
-    public func importStacksToStackSet(_ input: ImportStacksToStackSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportStacksToStackSetOutput {
+    public func importStacksToStackSet(_ input: ImportStacksToStackSetInput, logger: Logger = .current) async throws -> ImportStacksToStackSetOutput {
         try await self.client.execute(
             operation: "ImportStacksToStackSet", 
             path: "/", 
@@ -2023,7 +2023,7 @@ public struct CloudFormation: AWSService {
         stackIds: [String]? = nil,
         stackIdsUrl: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportStacksToStackSetOutput {
         let input = ImportStacksToStackSetInput(
             callAs: callAs, 
@@ -2040,7 +2040,7 @@ public struct CloudFormation: AWSService {
     /// Returns the ID and status of each active change set for a stack. For example, CloudFormation lists change sets that are in the CREATE_IN_PROGRESS or CREATE_PENDING state.
     @Sendable
     @inlinable
-    public func listChangeSets(_ input: ListChangeSetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChangeSetsOutput {
+    public func listChangeSets(_ input: ListChangeSetsInput, logger: Logger = .current) async throws -> ListChangeSetsOutput {
         try await self.client.execute(
             operation: "ListChangeSets", 
             path: "/", 
@@ -2060,7 +2060,7 @@ public struct CloudFormation: AWSService {
     public func listChangeSets(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChangeSetsOutput {
         let input = ListChangeSetsInput(
             nextToken: nextToken, 
@@ -2072,7 +2072,7 @@ public struct CloudFormation: AWSService {
     /// Lists all exported output values in the account and Region in which you call this action. Use this action to see the exported output values that you can import into other stacks. To import values, use the  Fn::ImportValue function. For more information, see Get exported outputs from a deployed CloudFormation stack.
     @Sendable
     @inlinable
-    public func listExports(_ input: ListExportsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportsOutput {
+    public func listExports(_ input: ListExportsInput, logger: Logger = .current) async throws -> ListExportsOutput {
         try await self.client.execute(
             operation: "ListExports", 
             path: "/", 
@@ -2090,7 +2090,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func listExports(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportsOutput {
         let input = ListExportsInput(
             nextToken: nextToken
@@ -2101,7 +2101,7 @@ public struct CloudFormation: AWSService {
     /// Lists your generated templates in this Region.
     @Sendable
     @inlinable
-    public func listGeneratedTemplates(_ input: ListGeneratedTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGeneratedTemplatesOutput {
+    public func listGeneratedTemplates(_ input: ListGeneratedTemplatesInput, logger: Logger = .current) async throws -> ListGeneratedTemplatesOutput {
         try await self.client.execute(
             operation: "ListGeneratedTemplates", 
             path: "/", 
@@ -2121,7 +2121,7 @@ public struct CloudFormation: AWSService {
     public func listGeneratedTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGeneratedTemplatesOutput {
         let input = ListGeneratedTemplatesInput(
             maxResults: maxResults, 
@@ -2133,7 +2133,7 @@ public struct CloudFormation: AWSService {
     /// Returns summaries of invoked Hooks. For more information, see View invocation summaries for CloudFormation Hooks in the CloudFormation Hooks User Guide. This operation supports the following parameter combinations:   No parameters: Returns all Hook invocation summaries.    TypeArn only: Returns summaries for a specific Hook.    TypeArn and Status: Returns summaries for a specific Hook filtered by status.    TargetId and TargetType: Returns summaries for a specific Hook invocation target.
     @Sendable
     @inlinable
-    public func listHookResults(_ input: ListHookResultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHookResultsOutput {
+    public func listHookResults(_ input: ListHookResultsInput, logger: Logger = .current) async throws -> ListHookResultsOutput {
         try await self.client.execute(
             operation: "ListHookResults", 
             path: "/", 
@@ -2159,7 +2159,7 @@ public struct CloudFormation: AWSService {
         targetId: String? = nil,
         targetType: ListHookResultsTargetType? = nil,
         typeArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHookResultsOutput {
         let input = ListHookResultsInput(
             nextToken: nextToken, 
@@ -2174,7 +2174,7 @@ public struct CloudFormation: AWSService {
     /// Lists all stacks that are importing an exported output value. To modify or remove an exported output value, first use this action to see which stacks are using it. To see the exported output values in your account, see ListExports. For more information about importing an exported output value, see the Fn::ImportValue function.
     @Sendable
     @inlinable
-    public func listImports(_ input: ListImportsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportsOutput {
+    public func listImports(_ input: ListImportsInput, logger: Logger = .current) async throws -> ListImportsOutput {
         try await self.client.execute(
             operation: "ListImports", 
             path: "/", 
@@ -2194,7 +2194,7 @@ public struct CloudFormation: AWSService {
     public func listImports(
         exportName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportsOutput {
         let input = ListImportsInput(
             exportName: exportName, 
@@ -2206,7 +2206,7 @@ public struct CloudFormation: AWSService {
     /// Lists the related resources for a list of resources from a resource scan. The response indicates whether each returned resource is already managed by CloudFormation.
     @Sendable
     @inlinable
-    public func listResourceScanRelatedResources(_ input: ListResourceScanRelatedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceScanRelatedResourcesOutput {
+    public func listResourceScanRelatedResources(_ input: ListResourceScanRelatedResourcesInput, logger: Logger = .current) async throws -> ListResourceScanRelatedResourcesOutput {
         try await self.client.execute(
             operation: "ListResourceScanRelatedResources", 
             path: "/", 
@@ -2230,7 +2230,7 @@ public struct CloudFormation: AWSService {
         nextToken: String? = nil,
         resources: [ScannedResourceIdentifier]? = nil,
         resourceScanId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceScanRelatedResourcesOutput {
         let input = ListResourceScanRelatedResourcesInput(
             maxResults: maxResults, 
@@ -2244,7 +2244,7 @@ public struct CloudFormation: AWSService {
     /// Lists the resources from a resource scan. The results can be filtered by resource identifier, resource type prefix, tag key, and tag value. Only resources that match all specified filters are returned. The response indicates whether each returned resource is already managed by CloudFormation.
     @Sendable
     @inlinable
-    public func listResourceScanResources(_ input: ListResourceScanResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceScanResourcesOutput {
+    public func listResourceScanResources(_ input: ListResourceScanResourcesInput, logger: Logger = .current) async throws -> ListResourceScanResourcesOutput {
         try await self.client.execute(
             operation: "ListResourceScanResources", 
             path: "/", 
@@ -2274,7 +2274,7 @@ public struct CloudFormation: AWSService {
         resourceTypePrefix: String? = nil,
         tagKey: String? = nil,
         tagValue: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceScanResourcesOutput {
         let input = ListResourceScanResourcesInput(
             maxResults: maxResults, 
@@ -2291,7 +2291,7 @@ public struct CloudFormation: AWSService {
     /// List the resource scans from newest to oldest. By default it will return up to 10 resource scans.
     @Sendable
     @inlinable
-    public func listResourceScans(_ input: ListResourceScansInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceScansOutput {
+    public func listResourceScans(_ input: ListResourceScansInput, logger: Logger = .current) async throws -> ListResourceScansOutput {
         try await self.client.execute(
             operation: "ListResourceScans", 
             path: "/", 
@@ -2313,7 +2313,7 @@ public struct CloudFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         scanTypeFilter: ScanType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceScansOutput {
         let input = ListResourceScansInput(
             maxResults: maxResults, 
@@ -2326,7 +2326,7 @@ public struct CloudFormation: AWSService {
     /// Returns drift information for resources in a stack instance.   ListStackInstanceResourceDrifts returns drift information for the most recent drift detection operation. If an operation is in progress, it may only return partial results.
     @Sendable
     @inlinable
-    public func listStackInstanceResourceDrifts(_ input: ListStackInstanceResourceDriftsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackInstanceResourceDriftsOutput {
+    public func listStackInstanceResourceDrifts(_ input: ListStackInstanceResourceDriftsInput, logger: Logger = .current) async throws -> ListStackInstanceResourceDriftsOutput {
         try await self.client.execute(
             operation: "ListStackInstanceResourceDrifts", 
             path: "/", 
@@ -2358,7 +2358,7 @@ public struct CloudFormation: AWSService {
         stackInstanceRegion: String? = nil,
         stackInstanceResourceDriftStatuses: [StackResourceDriftStatus]? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackInstanceResourceDriftsOutput {
         let input = ListStackInstanceResourceDriftsInput(
             callAs: callAs, 
@@ -2376,7 +2376,7 @@ public struct CloudFormation: AWSService {
     /// Returns summary information about stack instances that are associated with the specified StackSet. You can filter for stack instances that are associated with a specific Amazon Web Services account name or Region, or that have a specific status.
     @Sendable
     @inlinable
-    public func listStackInstances(_ input: ListStackInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackInstancesOutput {
+    public func listStackInstances(_ input: ListStackInstancesInput, logger: Logger = .current) async throws -> ListStackInstancesOutput {
         try await self.client.execute(
             operation: "ListStackInstances", 
             path: "/", 
@@ -2406,7 +2406,7 @@ public struct CloudFormation: AWSService {
         stackInstanceAccount: String? = nil,
         stackInstanceRegion: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackInstancesOutput {
         let input = ListStackInstancesInput(
             callAs: callAs, 
@@ -2423,7 +2423,7 @@ public struct CloudFormation: AWSService {
     /// Lists the stack refactor actions that will be taken after calling the ExecuteStackRefactor action.
     @Sendable
     @inlinable
-    public func listStackRefactorActions(_ input: ListStackRefactorActionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackRefactorActionsOutput {
+    public func listStackRefactorActions(_ input: ListStackRefactorActionsInput, logger: Logger = .current) async throws -> ListStackRefactorActionsOutput {
         try await self.client.execute(
             operation: "ListStackRefactorActions", 
             path: "/", 
@@ -2445,7 +2445,7 @@ public struct CloudFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stackRefactorId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackRefactorActionsOutput {
         let input = ListStackRefactorActionsInput(
             maxResults: maxResults, 
@@ -2458,7 +2458,7 @@ public struct CloudFormation: AWSService {
     /// Lists all account stack refactor operations and their statuses.
     @Sendable
     @inlinable
-    public func listStackRefactors(_ input: ListStackRefactorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackRefactorsOutput {
+    public func listStackRefactors(_ input: ListStackRefactorsInput, logger: Logger = .current) async throws -> ListStackRefactorsOutput {
         try await self.client.execute(
             operation: "ListStackRefactors", 
             path: "/", 
@@ -2480,7 +2480,7 @@ public struct CloudFormation: AWSService {
         executionStatusFilter: [StackRefactorExecutionStatus]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackRefactorsOutput {
         let input = ListStackRefactorsInput(
             executionStatusFilter: executionStatusFilter, 
@@ -2493,7 +2493,7 @@ public struct CloudFormation: AWSService {
     /// Returns descriptions of all resources of the specified stack. For deleted stacks, ListStackResources returns resource information for up to 90 days after the stack has been deleted.
     @Sendable
     @inlinable
-    public func listStackResources(_ input: ListStackResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackResourcesOutput {
+    public func listStackResources(_ input: ListStackResourcesInput, logger: Logger = .current) async throws -> ListStackResourcesOutput {
         try await self.client.execute(
             operation: "ListStackResources", 
             path: "/", 
@@ -2513,7 +2513,7 @@ public struct CloudFormation: AWSService {
     public func listStackResources(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackResourcesOutput {
         let input = ListStackResourcesInput(
             nextToken: nextToken, 
@@ -2525,7 +2525,7 @@ public struct CloudFormation: AWSService {
     /// Returns summary information about deployment targets for a StackSet.
     @Sendable
     @inlinable
-    public func listStackSetAutoDeploymentTargets(_ input: ListStackSetAutoDeploymentTargetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackSetAutoDeploymentTargetsOutput {
+    public func listStackSetAutoDeploymentTargets(_ input: ListStackSetAutoDeploymentTargetsInput, logger: Logger = .current) async throws -> ListStackSetAutoDeploymentTargetsOutput {
         try await self.client.execute(
             operation: "ListStackSetAutoDeploymentTargets", 
             path: "/", 
@@ -2549,7 +2549,7 @@ public struct CloudFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackSetAutoDeploymentTargetsOutput {
         let input = ListStackSetAutoDeploymentTargetsInput(
             callAs: callAs, 
@@ -2563,7 +2563,7 @@ public struct CloudFormation: AWSService {
     /// Returns summary information about the results of a StackSet operation.  This API provides eventually consistent reads meaning it may take some time but will eventually return the most up-to-date data.
     @Sendable
     @inlinable
-    public func listStackSetOperationResults(_ input: ListStackSetOperationResultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackSetOperationResultsOutput {
+    public func listStackSetOperationResults(_ input: ListStackSetOperationResultsInput, logger: Logger = .current) async throws -> ListStackSetOperationResultsOutput {
         try await self.client.execute(
             operation: "ListStackSetOperationResults", 
             path: "/", 
@@ -2591,7 +2591,7 @@ public struct CloudFormation: AWSService {
         nextToken: String? = nil,
         operationId: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackSetOperationResultsOutput {
         let input = ListStackSetOperationResultsInput(
             callAs: callAs, 
@@ -2607,7 +2607,7 @@ public struct CloudFormation: AWSService {
     /// Returns summary information about operations performed on a StackSet.  This API provides eventually consistent reads meaning it may take some time but will eventually return the most up-to-date data.
     @Sendable
     @inlinable
-    public func listStackSetOperations(_ input: ListStackSetOperationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackSetOperationsOutput {
+    public func listStackSetOperations(_ input: ListStackSetOperationsInput, logger: Logger = .current) async throws -> ListStackSetOperationsOutput {
         try await self.client.execute(
             operation: "ListStackSetOperations", 
             path: "/", 
@@ -2631,7 +2631,7 @@ public struct CloudFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackSetOperationsOutput {
         let input = ListStackSetOperationsInput(
             callAs: callAs, 
@@ -2645,7 +2645,7 @@ public struct CloudFormation: AWSService {
     /// Returns summary information about StackSets that are associated with the user.  This API provides strongly consistent reads meaning it will always return the most up-to-date data.    [Self-managed permissions] If you set the CallAs parameter to SELF while signed in to your Amazon Web Services account, ListStackSets returns all self-managed StackSets in your Amazon Web Services account.   [Service-managed permissions] If you set the CallAs parameter to SELF while signed in to the organization's management account, ListStackSets returns all StackSets in the management account.   [Service-managed permissions] If you set the CallAs parameter to DELEGATED_ADMIN while signed in to your member account, ListStackSets returns all StackSets with service-managed permissions in the management account.
     @Sendable
     @inlinable
-    public func listStackSets(_ input: ListStackSetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackSetsOutput {
+    public func listStackSets(_ input: ListStackSetsInput, logger: Logger = .current) async throws -> ListStackSetsOutput {
         try await self.client.execute(
             operation: "ListStackSets", 
             path: "/", 
@@ -2669,7 +2669,7 @@ public struct CloudFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: StackSetStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackSetsOutput {
         let input = ListStackSetsInput(
             callAs: callAs, 
@@ -2683,7 +2683,7 @@ public struct CloudFormation: AWSService {
     /// Returns the summary information for stacks whose status matches the specified StackStatusFilter. Summary information for stacks that have been deleted is kept for 90 days after the stack is deleted. If no StackStatusFilter is specified, summary information for all stacks is returned (including existing stacks and stacks that have been deleted).
     @Sendable
     @inlinable
-    public func listStacks(_ input: ListStacksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStacksOutput {
+    public func listStacks(_ input: ListStacksInput, logger: Logger = .current) async throws -> ListStacksOutput {
         try await self.client.execute(
             operation: "ListStacks", 
             path: "/", 
@@ -2703,7 +2703,7 @@ public struct CloudFormation: AWSService {
     public func listStacks(
         nextToken: String? = nil,
         stackStatusFilter: [StackStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStacksOutput {
         let input = ListStacksInput(
             nextToken: nextToken, 
@@ -2715,7 +2715,7 @@ public struct CloudFormation: AWSService {
     /// Returns a list of registration tokens for the specified extension(s).
     @Sendable
     @inlinable
-    public func listTypeRegistrations(_ input: ListTypeRegistrationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTypeRegistrationsOutput {
+    public func listTypeRegistrations(_ input: ListTypeRegistrationsInput, logger: Logger = .current) async throws -> ListTypeRegistrationsOutput {
         try await self.client.execute(
             operation: "ListTypeRegistrations", 
             path: "/", 
@@ -2743,7 +2743,7 @@ public struct CloudFormation: AWSService {
         type: RegistryType? = nil,
         typeArn: String? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTypeRegistrationsOutput {
         let input = ListTypeRegistrationsInput(
             maxResults: maxResults, 
@@ -2759,7 +2759,7 @@ public struct CloudFormation: AWSService {
     /// Returns summary information about the versions of an extension.
     @Sendable
     @inlinable
-    public func listTypeVersions(_ input: ListTypeVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTypeVersionsOutput {
+    public func listTypeVersions(_ input: ListTypeVersionsInput, logger: Logger = .current) async throws -> ListTypeVersionsOutput {
         try await self.client.execute(
             operation: "ListTypeVersions", 
             path: "/", 
@@ -2789,7 +2789,7 @@ public struct CloudFormation: AWSService {
         publisherId: String? = nil,
         type: RegistryType? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTypeVersionsOutput {
         let input = ListTypeVersionsInput(
             arn: arn, 
@@ -2806,7 +2806,7 @@ public struct CloudFormation: AWSService {
     /// Returns summary information about all extensions, including your private resource types, modules, and Hooks as well as all public extensions from Amazon Web Services and third-party publishers.
     @Sendable
     @inlinable
-    public func listTypes(_ input: ListTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTypesOutput {
+    public func listTypes(_ input: ListTypesInput, logger: Logger = .current) async throws -> ListTypesOutput {
         try await self.client.execute(
             operation: "ListTypes", 
             path: "/", 
@@ -2836,7 +2836,7 @@ public struct CloudFormation: AWSService {
         provisioningType: ProvisioningType? = nil,
         type: RegistryType? = nil,
         visibility: Visibility? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTypesOutput {
         let input = ListTypesInput(
             deprecatedStatus: deprecatedStatus, 
@@ -2853,7 +2853,7 @@ public struct CloudFormation: AWSService {
     /// Publishes the specified extension to the CloudFormation registry as a public extension in this Region. Public extensions are available for use by all CloudFormation users. For more information about publishing extensions, see Publishing extensions to make them available for public use in the CloudFormation Command Line Interface (CLI) User Guide. To publish an extension, you must be registered as a publisher with CloudFormation. For more information, see RegisterPublisher.
     @Sendable
     @inlinable
-    public func publishType(_ input: PublishTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishTypeOutput {
+    public func publishType(_ input: PublishTypeInput, logger: Logger = .current) async throws -> PublishTypeOutput {
         try await self.client.execute(
             operation: "PublishType", 
             path: "/", 
@@ -2877,7 +2877,7 @@ public struct CloudFormation: AWSService {
         publicVersionNumber: String? = nil,
         type: ThirdPartyType? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishTypeOutput {
         let input = PublishTypeInput(
             arn: arn, 
@@ -2891,7 +2891,7 @@ public struct CloudFormation: AWSService {
     /// Reports progress of a resource handler to CloudFormation. Reserved for use by the CloudFormation CLI. Don't use this API in your code.
     @Sendable
     @inlinable
-    public func recordHandlerProgress(_ input: RecordHandlerProgressInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RecordHandlerProgressOutput {
+    public func recordHandlerProgress(_ input: RecordHandlerProgressInput, logger: Logger = .current) async throws -> RecordHandlerProgressOutput {
         try await self.client.execute(
             operation: "RecordHandlerProgress", 
             path: "/", 
@@ -2921,7 +2921,7 @@ public struct CloudFormation: AWSService {
         operationStatus: OperationStatus? = nil,
         resourceModel: String? = nil,
         statusMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RecordHandlerProgressOutput {
         let input = RecordHandlerProgressInput(
             bearerToken: bearerToken, 
@@ -2938,7 +2938,7 @@ public struct CloudFormation: AWSService {
     /// Registers your account as a publisher of public extensions in the CloudFormation registry. Public extensions are available for use by all CloudFormation users. This publisher ID applies to your account in all Amazon Web Services Regions. For information about requirements for registering as a public extension publisher, see Prerequisite: Registering your account to publish CloudFormation extensions in the CloudFormation Command Line Interface (CLI) User Guide.
     @Sendable
     @inlinable
-    public func registerPublisher(_ input: RegisterPublisherInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterPublisherOutput {
+    public func registerPublisher(_ input: RegisterPublisherInput, logger: Logger = .current) async throws -> RegisterPublisherOutput {
         try await self.client.execute(
             operation: "RegisterPublisher", 
             path: "/", 
@@ -2958,7 +2958,7 @@ public struct CloudFormation: AWSService {
     public func registerPublisher(
         acceptTermsAndConditions: Bool? = nil,
         connectionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterPublisherOutput {
         let input = RegisterPublisherInput(
             acceptTermsAndConditions: acceptTermsAndConditions, 
@@ -2970,7 +2970,7 @@ public struct CloudFormation: AWSService {
     /// Registers an extension with the CloudFormation service. Registering an extension makes it available for use in CloudFormation templates in your Amazon Web Services account, and includes:   Validating the extension schema.   Determining which handlers, if any, have been specified for the extension.   Making the extension available for use in your account.   For more information about how to develop extensions and ready them for registration, see Creating resource types using the CloudFormation CLI in the CloudFormation Command Line Interface (CLI) User Guide. You can have a maximum of 50 resource extension versions registered at a time. This maximum is per account and per Region. Use DeregisterType to deregister specific extension versions if necessary. Once you have initiated a registration request using RegisterType, you can use DescribeTypeRegistration to monitor the progress of the registration request. Once you have registered a private extension in your account and Region, use SetTypeConfiguration to specify configuration properties for the extension. For more information, see Edit configuration data for extensions in your account in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func registerType(_ input: RegisterTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterTypeOutput {
+    public func registerType(_ input: RegisterTypeInput, logger: Logger = .current) async throws -> RegisterTypeOutput {
         try await self.client.execute(
             operation: "RegisterType", 
             path: "/", 
@@ -2998,7 +2998,7 @@ public struct CloudFormation: AWSService {
         schemaHandlerPackage: String? = nil,
         type: RegistryType? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterTypeOutput {
         let input = RegisterTypeInput(
             clientRequestToken: clientRequestToken, 
@@ -3014,7 +3014,7 @@ public struct CloudFormation: AWSService {
     /// When specifying RollbackStack, you preserve the state of previously provisioned resources when an operation fails. You can check the status of the stack through the DescribeStacks operation. Rolls back the specified stack to the last known stable state from CREATE_FAILED or UPDATE_FAILED stack statuses. This operation will delete a stack if it doesn't contain a last known stable state. A last known stable state includes any status in a *_COMPLETE. This includes the following stack statuses.    CREATE_COMPLETE     UPDATE_COMPLETE     UPDATE_ROLLBACK_COMPLETE     IMPORT_COMPLETE     IMPORT_ROLLBACK_COMPLETE
     @Sendable
     @inlinable
-    public func rollbackStack(_ input: RollbackStackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RollbackStackOutput {
+    public func rollbackStack(_ input: RollbackStackInput, logger: Logger = .current) async throws -> RollbackStackOutput {
         try await self.client.execute(
             operation: "RollbackStack", 
             path: "/", 
@@ -3040,7 +3040,7 @@ public struct CloudFormation: AWSService {
         retainExceptOnCreate: Bool? = nil,
         roleARN: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RollbackStackOutput {
         let input = RollbackStackInput(
             clientRequestToken: clientRequestToken, 
@@ -3055,7 +3055,7 @@ public struct CloudFormation: AWSService {
     /// Sets a stack policy for a specified stack.
     @Sendable
     @inlinable
-    public func setStackPolicy(_ input: SetStackPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setStackPolicy(_ input: SetStackPolicyInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetStackPolicy", 
             path: "/", 
@@ -3077,7 +3077,7 @@ public struct CloudFormation: AWSService {
         stackName: String? = nil,
         stackPolicyBody: String? = nil,
         stackPolicyURL: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetStackPolicyInput(
             stackName: stackName, 
@@ -3090,7 +3090,7 @@ public struct CloudFormation: AWSService {
     /// Specifies the configuration data for a CloudFormation extension, such as a resource or Hook, in the given account and Region. For more information, see Edit configuration data for extensions in your account in the CloudFormation User Guide. To view the current configuration data for an extension, refer to the ConfigurationSchema element of DescribeType.  It's strongly recommended that you use dynamic references to restrict sensitive configuration definitions, such as third-party credentials. For more information, see Specify values stored in other services using dynamic references in the CloudFormation User Guide.  For more information about setting the configuration data for resource types, see Defining the account-level configuration of an extension in the CloudFormation Command Line Interface (CLI) User Guide. For more information about setting the configuration data for Hooks, see the CloudFormation Hooks User Guide.
     @Sendable
     @inlinable
-    public func setTypeConfiguration(_ input: SetTypeConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetTypeConfigurationOutput {
+    public func setTypeConfiguration(_ input: SetTypeConfigurationInput, logger: Logger = .current) async throws -> SetTypeConfigurationOutput {
         try await self.client.execute(
             operation: "SetTypeConfiguration", 
             path: "/", 
@@ -3116,7 +3116,7 @@ public struct CloudFormation: AWSService {
         type: ThirdPartyType? = nil,
         typeArn: String? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetTypeConfigurationOutput {
         let input = SetTypeConfigurationInput(
             configuration: configuration, 
@@ -3131,7 +3131,7 @@ public struct CloudFormation: AWSService {
     /// Specify the default version of an extension. The default version of an extension will be used in CloudFormation operations.
     @Sendable
     @inlinable
-    public func setTypeDefaultVersion(_ input: SetTypeDefaultVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetTypeDefaultVersionOutput {
+    public func setTypeDefaultVersion(_ input: SetTypeDefaultVersionInput, logger: Logger = .current) async throws -> SetTypeDefaultVersionOutput {
         try await self.client.execute(
             operation: "SetTypeDefaultVersion", 
             path: "/", 
@@ -3155,7 +3155,7 @@ public struct CloudFormation: AWSService {
         type: RegistryType? = nil,
         typeName: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetTypeDefaultVersionOutput {
         let input = SetTypeDefaultVersionInput(
             arn: arn, 
@@ -3169,7 +3169,7 @@ public struct CloudFormation: AWSService {
     /// Sends a signal to the specified resource with a success or failure status. You can use the SignalResource operation in conjunction with a creation policy or update policy. CloudFormation doesn't proceed with a stack creation or update until resources receive the required number of signals or the timeout period is exceeded. The SignalResource operation is useful in cases where you want to send signals from anywhere other than an Amazon EC2 instance.
     @Sendable
     @inlinable
-    public func signalResource(_ input: SignalResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func signalResource(_ input: SignalResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SignalResource", 
             path: "/", 
@@ -3193,7 +3193,7 @@ public struct CloudFormation: AWSService {
         stackName: String? = nil,
         status: ResourceSignalStatus? = nil,
         uniqueId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SignalResourceInput(
             logicalResourceId: logicalResourceId, 
@@ -3207,7 +3207,7 @@ public struct CloudFormation: AWSService {
     /// Starts a scan of the resources in this account in this Region. You can the status of a scan using the ListResourceScans API action.
     @Sendable
     @inlinable
-    public func startResourceScan(_ input: StartResourceScanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartResourceScanOutput {
+    public func startResourceScan(_ input: StartResourceScanInput, logger: Logger = .current) async throws -> StartResourceScanOutput {
         try await self.client.execute(
             operation: "StartResourceScan", 
             path: "/", 
@@ -3227,7 +3227,7 @@ public struct CloudFormation: AWSService {
     public func startResourceScan(
         clientRequestToken: String? = nil,
         scanFilters: [ScanFilter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartResourceScanOutput {
         let input = StartResourceScanInput(
             clientRequestToken: clientRequestToken, 
@@ -3239,7 +3239,7 @@ public struct CloudFormation: AWSService {
     /// Stops an in-progress operation on a StackSet and its associated stack instances. StackSets will cancel all the unstarted stack instance deployments and wait for those are in-progress to complete.
     @Sendable
     @inlinable
-    public func stopStackSetOperation(_ input: StopStackSetOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopStackSetOperationOutput {
+    public func stopStackSetOperation(_ input: StopStackSetOperationInput, logger: Logger = .current) async throws -> StopStackSetOperationOutput {
         try await self.client.execute(
             operation: "StopStackSetOperation", 
             path: "/", 
@@ -3261,7 +3261,7 @@ public struct CloudFormation: AWSService {
         callAs: CallAs? = nil,
         operationId: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopStackSetOperationOutput {
         let input = StopStackSetOperationInput(
             callAs: callAs, 
@@ -3274,7 +3274,7 @@ public struct CloudFormation: AWSService {
     /// Tests a registered extension to make sure it meets all necessary requirements for being published in the CloudFormation registry.   For resource types, this includes passing all contracts tests defined for the type.   For modules, this includes determining if the module's model meets all necessary requirements.   For more information, see Testing your public extension before publishing in the CloudFormation Command Line Interface (CLI) User Guide. If you don't specify a version, CloudFormation uses the default version of the extension in your account and Region for testing. To perform testing, CloudFormation assumes the execution role specified when the type was registered. For more information, see RegisterType. Once you've initiated testing on an extension using TestType, you can pass the returned TypeVersionArn into DescribeType to monitor the current test status and test status description for the extension. An extension must have a test status of PASSED before it can be published. For more information, see Publishing extensions to make them available for public use in the CloudFormation Command Line Interface (CLI) User Guide.
     @Sendable
     @inlinable
-    public func testType(_ input: TestTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TestTypeOutput {
+    public func testType(_ input: TestTypeInput, logger: Logger = .current) async throws -> TestTypeOutput {
         try await self.client.execute(
             operation: "TestType", 
             path: "/", 
@@ -3300,7 +3300,7 @@ public struct CloudFormation: AWSService {
         type: ThirdPartyType? = nil,
         typeName: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestTypeOutput {
         let input = TestTypeInput(
             arn: arn, 
@@ -3315,7 +3315,7 @@ public struct CloudFormation: AWSService {
     /// Updates a generated template. This can be used to change the name, add and remove resources, refresh resources, and change the DeletionPolicy and UpdateReplacePolicy settings. You can check the status of the update to the generated template using the DescribeGeneratedTemplate API action.
     @Sendable
     @inlinable
-    public func updateGeneratedTemplate(_ input: UpdateGeneratedTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGeneratedTemplateOutput {
+    public func updateGeneratedTemplate(_ input: UpdateGeneratedTemplateInput, logger: Logger = .current) async throws -> UpdateGeneratedTemplateOutput {
         try await self.client.execute(
             operation: "UpdateGeneratedTemplate", 
             path: "/", 
@@ -3343,7 +3343,7 @@ public struct CloudFormation: AWSService {
         refreshAllResources: Bool? = nil,
         removeResources: [String]? = nil,
         templateConfiguration: TemplateConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGeneratedTemplateOutput {
         let input = UpdateGeneratedTemplateInput(
             addResources: addResources, 
@@ -3359,7 +3359,7 @@ public struct CloudFormation: AWSService {
     /// Updates a stack as specified in the template. After the call completes successfully, the stack update starts. You can check the status of the stack through the DescribeStacks action. To get a copy of the template for an existing stack, you can use the GetTemplate action. For more information about updating a stack and monitoring the progress of the update, see Managing Amazon Web Services resources as a single unit with CloudFormation stacks in the CloudFormation User Guide.
     @Sendable
     @inlinable
-    public func updateStack(_ input: UpdateStackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStackOutput {
+    public func updateStack(_ input: UpdateStackInput, logger: Logger = .current) async throws -> UpdateStackOutput {
         try await self.client.execute(
             operation: "UpdateStack", 
             path: "/", 
@@ -3415,7 +3415,7 @@ public struct CloudFormation: AWSService {
         templateBody: String? = nil,
         templateURL: String? = nil,
         usePreviousTemplate: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStackOutput {
         let input = UpdateStackInput(
             capabilities: capabilities, 
@@ -3445,7 +3445,7 @@ public struct CloudFormation: AWSService {
     /// Updates the parameter values for stack instances for the specified accounts, within the specified Amazon Web Services Regions. A stack instance refers to a stack in a specific account and Region. You can only update stack instances in Amazon Web Services Regions and accounts where they already exist; to create additional stack instances, use CreateStackInstances. During StackSet updates, any parameters overridden for a stack instance aren't updated, but retain their overridden value. You can only update the parameter values that are specified in the StackSet. To add or delete a parameter itself, use UpdateStackSet to update the StackSet template. If you add a parameter to a template, before you can override the parameter value specified in the StackSet you must first use UpdateStackSet to update all stack instances with the updated template and parameter value specified in the StackSet. Once a stack instance has been updated with the new parameter, you can then override the parameter value using UpdateStackInstances.  The maximum number of organizational unit (OUs) supported by a UpdateStackInstances operation is 50. If you need more than 50, consider the following options:    Batch processing: If you don't want to expose your OU hierarchy, split up the operations into multiple calls with less than 50 OUs each.    Parent OU strategy: If you don't mind exposing the OU hierarchy, target a parent OU that contains all desired child OUs.
     @Sendable
     @inlinable
-    public func updateStackInstances(_ input: UpdateStackInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStackInstancesOutput {
+    public func updateStackInstances(_ input: UpdateStackInstancesInput, logger: Logger = .current) async throws -> UpdateStackInstancesOutput {
         try await self.client.execute(
             operation: "UpdateStackInstances", 
             path: "/", 
@@ -3477,7 +3477,7 @@ public struct CloudFormation: AWSService {
         parameterOverrides: [Parameter]? = nil,
         regions: [String]? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStackInstancesOutput {
         let input = UpdateStackInstancesInput(
             accounts: accounts, 
@@ -3495,7 +3495,7 @@ public struct CloudFormation: AWSService {
     /// Updates the StackSet and associated stack instances in the specified accounts and Amazon Web Services Regions. Even if the StackSet operation created by updating the StackSet fails (completely or partially, below or above a specified failure tolerance), the StackSet is updated with your changes. Subsequent CreateStackInstances calls on the specified StackSet use the updated StackSet.  The maximum number of organizational unit (OUs) supported by a UpdateStackSet operation is 50. If you need more than 50, consider the following options:    Batch processing: If you don't want to expose your OU hierarchy, split up the operations into multiple calls with less than 50 OUs each.    Parent OU strategy: If you don't mind exposing the OU hierarchy, target a parent OU that contains all desired child OUs.
     @Sendable
     @inlinable
-    public func updateStackSet(_ input: UpdateStackSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStackSetOutput {
+    public func updateStackSet(_ input: UpdateStackSetInput, logger: Logger = .current) async throws -> UpdateStackSetOutput {
         try await self.client.execute(
             operation: "UpdateStackSet", 
             path: "/", 
@@ -3549,7 +3549,7 @@ public struct CloudFormation: AWSService {
         templateBody: String? = nil,
         templateURL: String? = nil,
         usePreviousTemplate: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStackSetOutput {
         let input = UpdateStackSetInput(
             accounts: accounts, 
@@ -3578,7 +3578,7 @@ public struct CloudFormation: AWSService {
     /// Updates termination protection for the specified stack. If a user attempts to delete a stack with termination protection enabled, the operation fails and the stack remains unchanged. For more information, see Protect a CloudFormation stack from being deleted in the CloudFormation User Guide. For nested stacks, termination protection is set on the root stack and can't be changed directly on the nested stack.
     @Sendable
     @inlinable
-    public func updateTerminationProtection(_ input: UpdateTerminationProtectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTerminationProtectionOutput {
+    public func updateTerminationProtection(_ input: UpdateTerminationProtectionInput, logger: Logger = .current) async throws -> UpdateTerminationProtectionOutput {
         try await self.client.execute(
             operation: "UpdateTerminationProtection", 
             path: "/", 
@@ -3598,7 +3598,7 @@ public struct CloudFormation: AWSService {
     public func updateTerminationProtection(
         enableTerminationProtection: Bool? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTerminationProtectionOutput {
         let input = UpdateTerminationProtectionInput(
             enableTerminationProtection: enableTerminationProtection, 
@@ -3610,7 +3610,7 @@ public struct CloudFormation: AWSService {
     /// Validates a specified template. CloudFormation first checks if the template is valid JSON. If it isn't, CloudFormation checks if the template is valid YAML. If both these checks fail, CloudFormation returns a template validation error.
     @Sendable
     @inlinable
-    public func validateTemplate(_ input: ValidateTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateTemplateOutput {
+    public func validateTemplate(_ input: ValidateTemplateInput, logger: Logger = .current) async throws -> ValidateTemplateOutput {
         try await self.client.execute(
             operation: "ValidateTemplate", 
             path: "/", 
@@ -3630,7 +3630,7 @@ public struct CloudFormation: AWSService {
     public func validateTemplate(
         templateBody: String? = nil,
         templateURL: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateTemplateOutput {
         let input = ValidateTemplateInput(
             templateBody: templateBody, 
@@ -3661,7 +3661,7 @@ extension CloudFormation {
     @inlinable
     public func describeAccountLimitsPaginator(
         _ input: DescribeAccountLimitsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAccountLimitsInput, DescribeAccountLimitsOutput> {
         return .init(
             input: input,
@@ -3677,7 +3677,7 @@ extension CloudFormation {
     ///   - logger: Logger used for logging
     @inlinable
     public func describeAccountLimitsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAccountLimitsInput, DescribeAccountLimitsOutput> {
         let input = DescribeAccountLimitsInput(
         )
@@ -3692,7 +3692,7 @@ extension CloudFormation {
     @inlinable
     public func describeChangeSetPaginator(
         _ input: DescribeChangeSetInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeChangeSetInput, DescribeChangeSetOutput> {
         return .init(
             input: input,
@@ -3714,7 +3714,7 @@ extension CloudFormation {
         changeSetName: String? = nil,
         includePropertyValues: Bool? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeChangeSetInput, DescribeChangeSetOutput> {
         let input = DescribeChangeSetInput(
             changeSetName: changeSetName, 
@@ -3732,7 +3732,7 @@ extension CloudFormation {
     @inlinable
     public func describeEventsPaginator(
         _ input: DescribeEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventsInput, DescribeEventsOutput> {
         return .init(
             input: input,
@@ -3756,7 +3756,7 @@ extension CloudFormation {
         filters: EventFilter? = nil,
         operationId: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventsInput, DescribeEventsOutput> {
         let input = DescribeEventsInput(
             changeSetName: changeSetName, 
@@ -3775,7 +3775,7 @@ extension CloudFormation {
     @inlinable
     public func describeStackEventsPaginator(
         _ input: DescribeStackEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeStackEventsInput, DescribeStackEventsOutput> {
         return .init(
             input: input,
@@ -3793,7 +3793,7 @@ extension CloudFormation {
     @inlinable
     public func describeStackEventsPaginator(
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeStackEventsInput, DescribeStackEventsOutput> {
         let input = DescribeStackEventsInput(
             stackName: stackName
@@ -3809,7 +3809,7 @@ extension CloudFormation {
     @inlinable
     public func describeStackResourceDriftsPaginator(
         _ input: DescribeStackResourceDriftsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeStackResourceDriftsInput, DescribeStackResourceDriftsOutput> {
         return .init(
             input: input,
@@ -3831,7 +3831,7 @@ extension CloudFormation {
         maxResults: Int? = nil,
         stackName: String? = nil,
         stackResourceDriftStatusFilters: [StackResourceDriftStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeStackResourceDriftsInput, DescribeStackResourceDriftsOutput> {
         let input = DescribeStackResourceDriftsInput(
             maxResults: maxResults, 
@@ -3849,7 +3849,7 @@ extension CloudFormation {
     @inlinable
     public func describeStacksPaginator(
         _ input: DescribeStacksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeStacksInput, DescribeStacksOutput> {
         return .init(
             input: input,
@@ -3867,7 +3867,7 @@ extension CloudFormation {
     @inlinable
     public func describeStacksPaginator(
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeStacksInput, DescribeStacksOutput> {
         let input = DescribeStacksInput(
             stackName: stackName
@@ -3883,7 +3883,7 @@ extension CloudFormation {
     @inlinable
     public func listChangeSetsPaginator(
         _ input: ListChangeSetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChangeSetsInput, ListChangeSetsOutput> {
         return .init(
             input: input,
@@ -3901,7 +3901,7 @@ extension CloudFormation {
     @inlinable
     public func listChangeSetsPaginator(
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChangeSetsInput, ListChangeSetsOutput> {
         let input = ListChangeSetsInput(
             stackName: stackName
@@ -3917,7 +3917,7 @@ extension CloudFormation {
     @inlinable
     public func listExportsPaginator(
         _ input: ListExportsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExportsInput, ListExportsOutput> {
         return .init(
             input: input,
@@ -3933,7 +3933,7 @@ extension CloudFormation {
     ///   - logger: Logger used for logging
     @inlinable
     public func listExportsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExportsInput, ListExportsOutput> {
         let input = ListExportsInput(
         )
@@ -3948,7 +3948,7 @@ extension CloudFormation {
     @inlinable
     public func listGeneratedTemplatesPaginator(
         _ input: ListGeneratedTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGeneratedTemplatesInput, ListGeneratedTemplatesOutput> {
         return .init(
             input: input,
@@ -3966,7 +3966,7 @@ extension CloudFormation {
     @inlinable
     public func listGeneratedTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGeneratedTemplatesInput, ListGeneratedTemplatesOutput> {
         let input = ListGeneratedTemplatesInput(
             maxResults: maxResults
@@ -3982,7 +3982,7 @@ extension CloudFormation {
     @inlinable
     public func listImportsPaginator(
         _ input: ListImportsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportsInput, ListImportsOutput> {
         return .init(
             input: input,
@@ -4000,7 +4000,7 @@ extension CloudFormation {
     @inlinable
     public func listImportsPaginator(
         exportName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportsInput, ListImportsOutput> {
         let input = ListImportsInput(
             exportName: exportName
@@ -4016,7 +4016,7 @@ extension CloudFormation {
     @inlinable
     public func listResourceScanRelatedResourcesPaginator(
         _ input: ListResourceScanRelatedResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceScanRelatedResourcesInput, ListResourceScanRelatedResourcesOutput> {
         return .init(
             input: input,
@@ -4038,7 +4038,7 @@ extension CloudFormation {
         maxResults: Int? = nil,
         resources: [ScannedResourceIdentifier]? = nil,
         resourceScanId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceScanRelatedResourcesInput, ListResourceScanRelatedResourcesOutput> {
         let input = ListResourceScanRelatedResourcesInput(
             maxResults: maxResults, 
@@ -4056,7 +4056,7 @@ extension CloudFormation {
     @inlinable
     public func listResourceScanResourcesPaginator(
         _ input: ListResourceScanResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceScanResourcesInput, ListResourceScanResourcesOutput> {
         return .init(
             input: input,
@@ -4084,7 +4084,7 @@ extension CloudFormation {
         resourceTypePrefix: String? = nil,
         tagKey: String? = nil,
         tagValue: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceScanResourcesInput, ListResourceScanResourcesOutput> {
         let input = ListResourceScanResourcesInput(
             maxResults: maxResults, 
@@ -4105,7 +4105,7 @@ extension CloudFormation {
     @inlinable
     public func listResourceScansPaginator(
         _ input: ListResourceScansInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceScansInput, ListResourceScansOutput> {
         return .init(
             input: input,
@@ -4125,7 +4125,7 @@ extension CloudFormation {
     public func listResourceScansPaginator(
         maxResults: Int? = nil,
         scanTypeFilter: ScanType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceScansInput, ListResourceScansOutput> {
         let input = ListResourceScansInput(
             maxResults: maxResults, 
@@ -4142,7 +4142,7 @@ extension CloudFormation {
     @inlinable
     public func listStackInstancesPaginator(
         _ input: ListStackInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStackInstancesInput, ListStackInstancesOutput> {
         return .init(
             input: input,
@@ -4170,7 +4170,7 @@ extension CloudFormation {
         stackInstanceAccount: String? = nil,
         stackInstanceRegion: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStackInstancesInput, ListStackInstancesOutput> {
         let input = ListStackInstancesInput(
             callAs: callAs, 
@@ -4191,7 +4191,7 @@ extension CloudFormation {
     @inlinable
     public func listStackRefactorActionsPaginator(
         _ input: ListStackRefactorActionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStackRefactorActionsInput, ListStackRefactorActionsOutput> {
         return .init(
             input: input,
@@ -4211,7 +4211,7 @@ extension CloudFormation {
     public func listStackRefactorActionsPaginator(
         maxResults: Int? = nil,
         stackRefactorId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStackRefactorActionsInput, ListStackRefactorActionsOutput> {
         let input = ListStackRefactorActionsInput(
             maxResults: maxResults, 
@@ -4228,7 +4228,7 @@ extension CloudFormation {
     @inlinable
     public func listStackRefactorsPaginator(
         _ input: ListStackRefactorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStackRefactorsInput, ListStackRefactorsOutput> {
         return .init(
             input: input,
@@ -4248,7 +4248,7 @@ extension CloudFormation {
     public func listStackRefactorsPaginator(
         executionStatusFilter: [StackRefactorExecutionStatus]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStackRefactorsInput, ListStackRefactorsOutput> {
         let input = ListStackRefactorsInput(
             executionStatusFilter: executionStatusFilter, 
@@ -4265,7 +4265,7 @@ extension CloudFormation {
     @inlinable
     public func listStackResourcesPaginator(
         _ input: ListStackResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStackResourcesInput, ListStackResourcesOutput> {
         return .init(
             input: input,
@@ -4283,7 +4283,7 @@ extension CloudFormation {
     @inlinable
     public func listStackResourcesPaginator(
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStackResourcesInput, ListStackResourcesOutput> {
         let input = ListStackResourcesInput(
             stackName: stackName
@@ -4299,7 +4299,7 @@ extension CloudFormation {
     @inlinable
     public func listStackSetOperationResultsPaginator(
         _ input: ListStackSetOperationResultsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStackSetOperationResultsInput, ListStackSetOperationResultsOutput> {
         return .init(
             input: input,
@@ -4325,7 +4325,7 @@ extension CloudFormation {
         maxResults: Int? = nil,
         operationId: String? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStackSetOperationResultsInput, ListStackSetOperationResultsOutput> {
         let input = ListStackSetOperationResultsInput(
             callAs: callAs, 
@@ -4345,7 +4345,7 @@ extension CloudFormation {
     @inlinable
     public func listStackSetOperationsPaginator(
         _ input: ListStackSetOperationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStackSetOperationsInput, ListStackSetOperationsOutput> {
         return .init(
             input: input,
@@ -4367,7 +4367,7 @@ extension CloudFormation {
         callAs: CallAs? = nil,
         maxResults: Int? = nil,
         stackSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStackSetOperationsInput, ListStackSetOperationsOutput> {
         let input = ListStackSetOperationsInput(
             callAs: callAs, 
@@ -4385,7 +4385,7 @@ extension CloudFormation {
     @inlinable
     public func listStackSetsPaginator(
         _ input: ListStackSetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStackSetsInput, ListStackSetsOutput> {
         return .init(
             input: input,
@@ -4407,7 +4407,7 @@ extension CloudFormation {
         callAs: CallAs? = nil,
         maxResults: Int? = nil,
         status: StackSetStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStackSetsInput, ListStackSetsOutput> {
         let input = ListStackSetsInput(
             callAs: callAs, 
@@ -4425,7 +4425,7 @@ extension CloudFormation {
     @inlinable
     public func listStacksPaginator(
         _ input: ListStacksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStacksInput, ListStacksOutput> {
         return .init(
             input: input,
@@ -4443,7 +4443,7 @@ extension CloudFormation {
     @inlinable
     public func listStacksPaginator(
         stackStatusFilter: [StackStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStacksInput, ListStacksOutput> {
         let input = ListStacksInput(
             stackStatusFilter: stackStatusFilter
@@ -4459,7 +4459,7 @@ extension CloudFormation {
     @inlinable
     public func listTypeRegistrationsPaginator(
         _ input: ListTypeRegistrationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTypeRegistrationsInput, ListTypeRegistrationsOutput> {
         return .init(
             input: input,
@@ -4485,7 +4485,7 @@ extension CloudFormation {
         type: RegistryType? = nil,
         typeArn: String? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTypeRegistrationsInput, ListTypeRegistrationsOutput> {
         let input = ListTypeRegistrationsInput(
             maxResults: maxResults, 
@@ -4505,7 +4505,7 @@ extension CloudFormation {
     @inlinable
     public func listTypeVersionsPaginator(
         _ input: ListTypeVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTypeVersionsInput, ListTypeVersionsOutput> {
         return .init(
             input: input,
@@ -4533,7 +4533,7 @@ extension CloudFormation {
         publisherId: String? = nil,
         type: RegistryType? = nil,
         typeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTypeVersionsInput, ListTypeVersionsOutput> {
         let input = ListTypeVersionsInput(
             arn: arn, 
@@ -4554,7 +4554,7 @@ extension CloudFormation {
     @inlinable
     public func listTypesPaginator(
         _ input: ListTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTypesInput, ListTypesOutput> {
         return .init(
             input: input,
@@ -4582,7 +4582,7 @@ extension CloudFormation {
         provisioningType: ProvisioningType? = nil,
         type: RegistryType? = nil,
         visibility: Visibility? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTypesInput, ListTypesOutput> {
         let input = ListTypesInput(
             deprecatedStatus: deprecatedStatus, 
@@ -4891,7 +4891,7 @@ extension CloudFormation {
     public func waitUntilChangeSetCreateComplete(
         _ input: DescribeChangeSetInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeChangeSetInput, _>(
             acceptors: [
@@ -4918,7 +4918,7 @@ extension CloudFormation {
         includePropertyValues: Bool? = nil,
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeChangeSetInput(
             changeSetName: changeSetName, 
@@ -4938,7 +4938,7 @@ extension CloudFormation {
     public func waitUntilStackCreateComplete(
         _ input: DescribeStacksInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStacksInput, _>(
             acceptors: [
@@ -4973,7 +4973,7 @@ extension CloudFormation {
     public func waitUntilStackCreateComplete(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStacksInput(
             nextToken: nextToken, 
@@ -4991,7 +4991,7 @@ extension CloudFormation {
     public func waitUntilStackDeleteComplete(
         _ input: DescribeStacksInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStacksInput, _>(
             acceptors: [
@@ -5020,7 +5020,7 @@ extension CloudFormation {
     public func waitUntilStackDeleteComplete(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStacksInput(
             nextToken: nextToken, 
@@ -5038,7 +5038,7 @@ extension CloudFormation {
     public func waitUntilStackExists(
         _ input: DescribeStacksInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStacksInput, _>(
             acceptors: [
@@ -5060,7 +5060,7 @@ extension CloudFormation {
     public func waitUntilStackExists(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStacksInput(
             nextToken: nextToken, 
@@ -5078,7 +5078,7 @@ extension CloudFormation {
     public func waitUntilStackImportComplete(
         _ input: DescribeStacksInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStacksInput, _>(
             acceptors: [
@@ -5105,7 +5105,7 @@ extension CloudFormation {
     public func waitUntilStackImportComplete(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStacksInput(
             nextToken: nextToken, 
@@ -5123,7 +5123,7 @@ extension CloudFormation {
     public func waitUntilStackRefactorCreateComplete(
         _ input: DescribeStackRefactorInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStackRefactorInput, _>(
             acceptors: [
@@ -5144,7 +5144,7 @@ extension CloudFormation {
     @inlinable
     public func waitUntilStackRefactorCreateComplete(
         stackRefactorId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStackRefactorInput(
             stackRefactorId: stackRefactorId
@@ -5161,7 +5161,7 @@ extension CloudFormation {
     public func waitUntilStackRefactorExecuteComplete(
         _ input: DescribeStackRefactorInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStackRefactorInput, _>(
             acceptors: [
@@ -5183,7 +5183,7 @@ extension CloudFormation {
     @inlinable
     public func waitUntilStackRefactorExecuteComplete(
         stackRefactorId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStackRefactorInput(
             stackRefactorId: stackRefactorId
@@ -5200,7 +5200,7 @@ extension CloudFormation {
     public func waitUntilStackRollbackComplete(
         _ input: DescribeStacksInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStacksInput, _>(
             acceptors: [
@@ -5225,7 +5225,7 @@ extension CloudFormation {
     public func waitUntilStackRollbackComplete(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStacksInput(
             nextToken: nextToken, 
@@ -5243,7 +5243,7 @@ extension CloudFormation {
     public func waitUntilStackUpdateComplete(
         _ input: DescribeStacksInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStacksInput, _>(
             acceptors: [
@@ -5268,7 +5268,7 @@ extension CloudFormation {
     public func waitUntilStackUpdateComplete(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStacksInput(
             nextToken: nextToken, 
@@ -5286,7 +5286,7 @@ extension CloudFormation {
     public func waitUntilTypeRegistrationComplete(
         _ input: DescribeTypeRegistrationInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeTypeRegistrationInput, _>(
             acceptors: [
@@ -5306,7 +5306,7 @@ extension CloudFormation {
     @inlinable
     public func waitUntilTypeRegistrationComplete(
         registrationToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeTypeRegistrationInput(
             registrationToken: registrationToken

@@ -131,7 +131,7 @@ public struct LicenseManager: AWSService {
     /// Accepts the specified grant.
     @Sendable
     @inlinable
-    public func acceptGrant(_ input: AcceptGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptGrantResponse {
+    public func acceptGrant(_ input: AcceptGrantRequest, logger: Logger = .current) async throws -> AcceptGrantResponse {
         try await self.client.execute(
             operation: "AcceptGrant", 
             path: "/", 
@@ -149,7 +149,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func acceptGrant(
         grantArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptGrantResponse {
         let input = AcceptGrantRequest(
             grantArn: grantArn
@@ -160,7 +160,7 @@ public struct LicenseManager: AWSService {
     /// Checks in the specified license. Check in a license when it is no longer in use.
     @Sendable
     @inlinable
-    public func checkInLicense(_ input: CheckInLicenseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckInLicenseResponse {
+    public func checkInLicense(_ input: CheckInLicenseRequest, logger: Logger = .current) async throws -> CheckInLicenseResponse {
         try await self.client.execute(
             operation: "CheckInLicense", 
             path: "/", 
@@ -180,7 +180,7 @@ public struct LicenseManager: AWSService {
     public func checkInLicense(
         beneficiary: String? = nil,
         licenseConsumptionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckInLicenseResponse {
         let input = CheckInLicenseRequest(
             beneficiary: beneficiary, 
@@ -192,7 +192,7 @@ public struct LicenseManager: AWSService {
     /// Checks out the specified license for offline use.
     @Sendable
     @inlinable
-    public func checkoutBorrowLicense(_ input: CheckoutBorrowLicenseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckoutBorrowLicenseResponse {
+    public func checkoutBorrowLicense(_ input: CheckoutBorrowLicenseRequest, logger: Logger = .current) async throws -> CheckoutBorrowLicenseResponse {
         try await self.client.execute(
             operation: "CheckoutBorrowLicense", 
             path: "/", 
@@ -220,7 +220,7 @@ public struct LicenseManager: AWSService {
         entitlements: [EntitlementData],
         licenseArn: String,
         nodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckoutBorrowLicenseResponse {
         let input = CheckoutBorrowLicenseRequest(
             checkoutMetadata: checkoutMetadata, 
@@ -236,7 +236,7 @@ public struct LicenseManager: AWSService {
     /// Checks out the specified license.  If the account that created the license is the same that is performing the check out, you must specify the account as the beneficiary.
     @Sendable
     @inlinable
-    public func checkoutLicense(_ input: CheckoutLicenseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckoutLicenseResponse {
+    public func checkoutLicense(_ input: CheckoutLicenseRequest, logger: Logger = .current) async throws -> CheckoutLicenseResponse {
         try await self.client.execute(
             operation: "CheckoutLicense", 
             path: "/", 
@@ -266,7 +266,7 @@ public struct LicenseManager: AWSService {
         keyFingerprint: String,
         nodeId: String? = nil,
         productSKU: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckoutLicenseResponse {
         let input = CheckoutLicenseRequest(
             beneficiary: beneficiary, 
@@ -283,7 +283,7 @@ public struct LicenseManager: AWSService {
     /// Creates a grant for the specified license. A grant shares the use of license entitlements with a specific Amazon Web Services account, an organization, or an organizational unit (OU). For more information, see Granted licenses in License Manager in the License Manager User Guide.
     @Sendable
     @inlinable
-    public func createGrant(_ input: CreateGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGrantResponse {
+    public func createGrant(_ input: CreateGrantRequest, logger: Logger = .current) async throws -> CreateGrantResponse {
         try await self.client.execute(
             operation: "CreateGrant", 
             path: "/", 
@@ -313,7 +313,7 @@ public struct LicenseManager: AWSService {
         licenseArn: String,
         principals: [String],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGrantResponse {
         let input = CreateGrantRequest(
             allowedOperations: allowedOperations, 
@@ -330,7 +330,7 @@ public struct LicenseManager: AWSService {
     /// Creates a new version of the specified grant. For more information, see Granted licenses in License Manager in the License Manager User Guide.
     @Sendable
     @inlinable
-    public func createGrantVersion(_ input: CreateGrantVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGrantVersionResponse {
+    public func createGrantVersion(_ input: CreateGrantVersionRequest, logger: Logger = .current) async throws -> CreateGrantVersionResponse {
         try await self.client.execute(
             operation: "CreateGrantVersion", 
             path: "/", 
@@ -362,7 +362,7 @@ public struct LicenseManager: AWSService {
         sourceVersion: String? = nil,
         status: GrantStatus? = nil,
         statusReason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGrantVersionResponse {
         let input = CreateGrantVersionRequest(
             allowedOperations: allowedOperations, 
@@ -380,7 +380,7 @@ public struct LicenseManager: AWSService {
     /// Creates a license.
     @Sendable
     @inlinable
-    public func createLicense(_ input: CreateLicenseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseResponse {
+    public func createLicense(_ input: CreateLicenseRequest, logger: Logger = .current) async throws -> CreateLicenseResponse {
         try await self.client.execute(
             operation: "CreateLicense", 
             path: "/", 
@@ -420,7 +420,7 @@ public struct LicenseManager: AWSService {
         productSKU: String,
         tags: [Tag]? = nil,
         validity: DatetimeRange,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseResponse {
         let input = CreateLicenseRequest(
             beneficiary: beneficiary, 
@@ -442,7 +442,7 @@ public struct LicenseManager: AWSService {
     /// Creates a license asset group.
     @Sendable
     @inlinable
-    public func createLicenseAssetGroup(_ input: CreateLicenseAssetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseAssetGroupResponse {
+    public func createLicenseAssetGroup(_ input: CreateLicenseAssetGroupRequest, logger: Logger = .current) async throws -> CreateLicenseAssetGroupResponse {
         try await self.client.execute(
             operation: "CreateLicenseAssetGroup", 
             path: "/", 
@@ -472,7 +472,7 @@ public struct LicenseManager: AWSService {
         name: String,
         properties: [LicenseAssetGroupProperty]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseAssetGroupResponse {
         let input = CreateLicenseAssetGroupRequest(
             associatedLicenseAssetRulesetARNs: associatedLicenseAssetRulesetARNs, 
@@ -489,7 +489,7 @@ public struct LicenseManager: AWSService {
     /// Creates a license asset ruleset.
     @Sendable
     @inlinable
-    public func createLicenseAssetRuleset(_ input: CreateLicenseAssetRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseAssetRulesetResponse {
+    public func createLicenseAssetRuleset(_ input: CreateLicenseAssetRulesetRequest, logger: Logger = .current) async throws -> CreateLicenseAssetRulesetResponse {
         try await self.client.execute(
             operation: "CreateLicenseAssetRuleset", 
             path: "/", 
@@ -515,7 +515,7 @@ public struct LicenseManager: AWSService {
         name: String,
         rules: [LicenseAssetRule],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseAssetRulesetResponse {
         let input = CreateLicenseAssetRulesetRequest(
             clientToken: clientToken, 
@@ -530,7 +530,7 @@ public struct LicenseManager: AWSService {
     /// Creates a license configuration. A license configuration is an abstraction of a customer license agreement that can be consumed and enforced by License Manager. Components include specifications for the license type (licensing by instance, socket, CPU, or vCPU), allowed tenancy (shared tenancy,  Dedicated Instance, Dedicated Host, or all of these), license affinity  to host (how long a  license must be associated with a host), and the number of licenses purchased and used.
     @Sendable
     @inlinable
-    public func createLicenseConfiguration(_ input: CreateLicenseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseConfigurationResponse {
+    public func createLicenseConfiguration(_ input: CreateLicenseConfigurationRequest, logger: Logger = .current) async throws -> CreateLicenseConfigurationResponse {
         try await self.client.execute(
             operation: "CreateLicenseConfiguration", 
             path: "/", 
@@ -566,7 +566,7 @@ public struct LicenseManager: AWSService {
         name: String,
         productInformationList: [ProductInformation]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseConfigurationResponse {
         let input = CreateLicenseConfigurationRequest(
             description: description, 
@@ -586,7 +586,7 @@ public struct LicenseManager: AWSService {
     /// Creates a new license conversion task.
     @Sendable
     @inlinable
-    public func createLicenseConversionTaskForResource(_ input: CreateLicenseConversionTaskForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseConversionTaskForResourceResponse {
+    public func createLicenseConversionTaskForResource(_ input: CreateLicenseConversionTaskForResourceRequest, logger: Logger = .current) async throws -> CreateLicenseConversionTaskForResourceResponse {
         try await self.client.execute(
             operation: "CreateLicenseConversionTaskForResource", 
             path: "/", 
@@ -608,7 +608,7 @@ public struct LicenseManager: AWSService {
         destinationLicenseContext: LicenseConversionContext,
         resourceArn: String,
         sourceLicenseContext: LicenseConversionContext,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseConversionTaskForResourceResponse {
         let input = CreateLicenseConversionTaskForResourceRequest(
             destinationLicenseContext: destinationLicenseContext, 
@@ -621,7 +621,7 @@ public struct LicenseManager: AWSService {
     /// Creates a report generator.
     @Sendable
     @inlinable
-    public func createLicenseManagerReportGenerator(_ input: CreateLicenseManagerReportGeneratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseManagerReportGeneratorResponse {
+    public func createLicenseManagerReportGenerator(_ input: CreateLicenseManagerReportGeneratorRequest, logger: Logger = .current) async throws -> CreateLicenseManagerReportGeneratorResponse {
         try await self.client.execute(
             operation: "CreateLicenseManagerReportGenerator", 
             path: "/", 
@@ -651,7 +651,7 @@ public struct LicenseManager: AWSService {
         reportGeneratorName: String,
         tags: [Tag]? = nil,
         type: [ReportType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseManagerReportGeneratorResponse {
         let input = CreateLicenseManagerReportGeneratorRequest(
             clientToken: clientToken, 
@@ -668,7 +668,7 @@ public struct LicenseManager: AWSService {
     /// Creates a new version of the specified license.
     @Sendable
     @inlinable
-    public func createLicenseVersion(_ input: CreateLicenseVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseVersionResponse {
+    public func createLicenseVersion(_ input: CreateLicenseVersionRequest, logger: Logger = .current) async throws -> CreateLicenseVersionResponse {
         try await self.client.execute(
             operation: "CreateLicenseVersion", 
             path: "/", 
@@ -710,7 +710,7 @@ public struct LicenseManager: AWSService {
         sourceVersion: String? = nil,
         status: LicenseStatus,
         validity: DatetimeRange,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseVersionResponse {
         let input = CreateLicenseVersionRequest(
             clientToken: clientToken, 
@@ -733,7 +733,7 @@ public struct LicenseManager: AWSService {
     /// Creates a long-lived token. A refresh token is a JWT token used to get an access token. With an access token, you can call AssumeRoleWithWebIdentity to get role credentials that you can use to  call License Manager to manage the specified license.
     @Sendable
     @inlinable
-    public func createToken(_ input: CreateTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTokenResponse {
+    public func createToken(_ input: CreateTokenRequest, logger: Logger = .current) async throws -> CreateTokenResponse {
         try await self.client.execute(
             operation: "CreateToken", 
             path: "/", 
@@ -759,7 +759,7 @@ public struct LicenseManager: AWSService {
         licenseArn: String,
         roleArns: [String]? = nil,
         tokenProperties: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTokenResponse {
         let input = CreateTokenRequest(
             clientToken: clientToken, 
@@ -774,7 +774,7 @@ public struct LicenseManager: AWSService {
     /// Deletes the specified grant.
     @Sendable
     @inlinable
-    public func deleteGrant(_ input: DeleteGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGrantResponse {
+    public func deleteGrant(_ input: DeleteGrantRequest, logger: Logger = .current) async throws -> DeleteGrantResponse {
         try await self.client.execute(
             operation: "DeleteGrant", 
             path: "/", 
@@ -796,7 +796,7 @@ public struct LicenseManager: AWSService {
         grantArn: String,
         statusReason: String? = nil,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGrantResponse {
         let input = DeleteGrantRequest(
             grantArn: grantArn, 
@@ -809,7 +809,7 @@ public struct LicenseManager: AWSService {
     /// Deletes the specified license.
     @Sendable
     @inlinable
-    public func deleteLicense(_ input: DeleteLicenseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLicenseResponse {
+    public func deleteLicense(_ input: DeleteLicenseRequest, logger: Logger = .current) async throws -> DeleteLicenseResponse {
         try await self.client.execute(
             operation: "DeleteLicense", 
             path: "/", 
@@ -829,7 +829,7 @@ public struct LicenseManager: AWSService {
     public func deleteLicense(
         licenseArn: String,
         sourceVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLicenseResponse {
         let input = DeleteLicenseRequest(
             licenseArn: licenseArn, 
@@ -841,7 +841,7 @@ public struct LicenseManager: AWSService {
     /// Deletes a license asset group.
     @Sendable
     @inlinable
-    public func deleteLicenseAssetGroup(_ input: DeleteLicenseAssetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLicenseAssetGroupResponse {
+    public func deleteLicenseAssetGroup(_ input: DeleteLicenseAssetGroupRequest, logger: Logger = .current) async throws -> DeleteLicenseAssetGroupResponse {
         try await self.client.execute(
             operation: "DeleteLicenseAssetGroup", 
             path: "/", 
@@ -859,7 +859,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func deleteLicenseAssetGroup(
         licenseAssetGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLicenseAssetGroupResponse {
         let input = DeleteLicenseAssetGroupRequest(
             licenseAssetGroupArn: licenseAssetGroupArn
@@ -870,7 +870,7 @@ public struct LicenseManager: AWSService {
     /// Deletes a license asset ruleset.
     @Sendable
     @inlinable
-    public func deleteLicenseAssetRuleset(_ input: DeleteLicenseAssetRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLicenseAssetRulesetResponse {
+    public func deleteLicenseAssetRuleset(_ input: DeleteLicenseAssetRulesetRequest, logger: Logger = .current) async throws -> DeleteLicenseAssetRulesetResponse {
         try await self.client.execute(
             operation: "DeleteLicenseAssetRuleset", 
             path: "/", 
@@ -888,7 +888,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func deleteLicenseAssetRuleset(
         licenseAssetRulesetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLicenseAssetRulesetResponse {
         let input = DeleteLicenseAssetRulesetRequest(
             licenseAssetRulesetArn: licenseAssetRulesetArn
@@ -899,7 +899,7 @@ public struct LicenseManager: AWSService {
     /// Deletes the specified license configuration. You cannot delete a license configuration that is in use.
     @Sendable
     @inlinable
-    public func deleteLicenseConfiguration(_ input: DeleteLicenseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLicenseConfigurationResponse {
+    public func deleteLicenseConfiguration(_ input: DeleteLicenseConfigurationRequest, logger: Logger = .current) async throws -> DeleteLicenseConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteLicenseConfiguration", 
             path: "/", 
@@ -917,7 +917,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func deleteLicenseConfiguration(
         licenseConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLicenseConfigurationResponse {
         let input = DeleteLicenseConfigurationRequest(
             licenseConfigurationArn: licenseConfigurationArn
@@ -928,7 +928,7 @@ public struct LicenseManager: AWSService {
     /// Deletes the specified report generator. This action deletes the report generator, which stops it from generating future reports. The action cannot be reversed. It has no effect on the previous reports from this generator.
     @Sendable
     @inlinable
-    public func deleteLicenseManagerReportGenerator(_ input: DeleteLicenseManagerReportGeneratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLicenseManagerReportGeneratorResponse {
+    public func deleteLicenseManagerReportGenerator(_ input: DeleteLicenseManagerReportGeneratorRequest, logger: Logger = .current) async throws -> DeleteLicenseManagerReportGeneratorResponse {
         try await self.client.execute(
             operation: "DeleteLicenseManagerReportGenerator", 
             path: "/", 
@@ -946,7 +946,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func deleteLicenseManagerReportGenerator(
         licenseManagerReportGeneratorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLicenseManagerReportGeneratorResponse {
         let input = DeleteLicenseManagerReportGeneratorRequest(
             licenseManagerReportGeneratorArn: licenseManagerReportGeneratorArn
@@ -957,7 +957,7 @@ public struct LicenseManager: AWSService {
     /// Deletes the specified token. Must be called in the license home Region.
     @Sendable
     @inlinable
-    public func deleteToken(_ input: DeleteTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTokenResponse {
+    public func deleteToken(_ input: DeleteTokenRequest, logger: Logger = .current) async throws -> DeleteTokenResponse {
         try await self.client.execute(
             operation: "DeleteToken", 
             path: "/", 
@@ -975,7 +975,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func deleteToken(
         tokenId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTokenResponse {
         let input = DeleteTokenRequest(
             tokenId: tokenId
@@ -986,7 +986,7 @@ public struct LicenseManager: AWSService {
     /// Extends the expiration date for license consumption.
     @Sendable
     @inlinable
-    public func extendLicenseConsumption(_ input: ExtendLicenseConsumptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExtendLicenseConsumptionResponse {
+    public func extendLicenseConsumption(_ input: ExtendLicenseConsumptionRequest, logger: Logger = .current) async throws -> ExtendLicenseConsumptionResponse {
         try await self.client.execute(
             operation: "ExtendLicenseConsumption", 
             path: "/", 
@@ -1006,7 +1006,7 @@ public struct LicenseManager: AWSService {
     public func extendLicenseConsumption(
         dryRun: Bool? = nil,
         licenseConsumptionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExtendLicenseConsumptionResponse {
         let input = ExtendLicenseConsumptionRequest(
             dryRun: dryRun, 
@@ -1018,7 +1018,7 @@ public struct LicenseManager: AWSService {
     /// Gets a temporary access token to use with AssumeRoleWithWebIdentity. Access tokens are valid for one hour.
     @Sendable
     @inlinable
-    public func getAccessToken(_ input: GetAccessTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessTokenResponse {
+    public func getAccessToken(_ input: GetAccessTokenRequest, logger: Logger = .current) async throws -> GetAccessTokenResponse {
         try await self.client.execute(
             operation: "GetAccessToken", 
             path: "/", 
@@ -1038,7 +1038,7 @@ public struct LicenseManager: AWSService {
     public func getAccessToken(
         token: String,
         tokenProperties: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessTokenResponse {
         let input = GetAccessTokenRequest(
             token: token, 
@@ -1050,7 +1050,7 @@ public struct LicenseManager: AWSService {
     /// Gets detailed information about the specified grant.
     @Sendable
     @inlinable
-    public func getGrant(_ input: GetGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGrantResponse {
+    public func getGrant(_ input: GetGrantRequest, logger: Logger = .current) async throws -> GetGrantResponse {
         try await self.client.execute(
             operation: "GetGrant", 
             path: "/", 
@@ -1070,7 +1070,7 @@ public struct LicenseManager: AWSService {
     public func getGrant(
         grantArn: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGrantResponse {
         let input = GetGrantRequest(
             grantArn: grantArn, 
@@ -1082,7 +1082,7 @@ public struct LicenseManager: AWSService {
     /// Gets detailed information about the specified license.
     @Sendable
     @inlinable
-    public func getLicense(_ input: GetLicenseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseResponse {
+    public func getLicense(_ input: GetLicenseRequest, logger: Logger = .current) async throws -> GetLicenseResponse {
         try await self.client.execute(
             operation: "GetLicense", 
             path: "/", 
@@ -1102,7 +1102,7 @@ public struct LicenseManager: AWSService {
     public func getLicense(
         licenseArn: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseResponse {
         let input = GetLicenseRequest(
             licenseArn: licenseArn, 
@@ -1114,7 +1114,7 @@ public struct LicenseManager: AWSService {
     /// Gets a license asset group.
     @Sendable
     @inlinable
-    public func getLicenseAssetGroup(_ input: GetLicenseAssetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseAssetGroupResponse {
+    public func getLicenseAssetGroup(_ input: GetLicenseAssetGroupRequest, logger: Logger = .current) async throws -> GetLicenseAssetGroupResponse {
         try await self.client.execute(
             operation: "GetLicenseAssetGroup", 
             path: "/", 
@@ -1132,7 +1132,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func getLicenseAssetGroup(
         licenseAssetGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseAssetGroupResponse {
         let input = GetLicenseAssetGroupRequest(
             licenseAssetGroupArn: licenseAssetGroupArn
@@ -1143,7 +1143,7 @@ public struct LicenseManager: AWSService {
     /// Gets a license asset ruleset.
     @Sendable
     @inlinable
-    public func getLicenseAssetRuleset(_ input: GetLicenseAssetRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseAssetRulesetResponse {
+    public func getLicenseAssetRuleset(_ input: GetLicenseAssetRulesetRequest, logger: Logger = .current) async throws -> GetLicenseAssetRulesetResponse {
         try await self.client.execute(
             operation: "GetLicenseAssetRuleset", 
             path: "/", 
@@ -1161,7 +1161,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func getLicenseAssetRuleset(
         licenseAssetRulesetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseAssetRulesetResponse {
         let input = GetLicenseAssetRulesetRequest(
             licenseAssetRulesetArn: licenseAssetRulesetArn
@@ -1172,7 +1172,7 @@ public struct LicenseManager: AWSService {
     /// Gets detailed information about the specified license configuration.
     @Sendable
     @inlinable
-    public func getLicenseConfiguration(_ input: GetLicenseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseConfigurationResponse {
+    public func getLicenseConfiguration(_ input: GetLicenseConfigurationRequest, logger: Logger = .current) async throws -> GetLicenseConfigurationResponse {
         try await self.client.execute(
             operation: "GetLicenseConfiguration", 
             path: "/", 
@@ -1190,7 +1190,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func getLicenseConfiguration(
         licenseConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseConfigurationResponse {
         let input = GetLicenseConfigurationRequest(
             licenseConfigurationArn: licenseConfigurationArn
@@ -1201,7 +1201,7 @@ public struct LicenseManager: AWSService {
     /// Gets information about the specified license type conversion task.
     @Sendable
     @inlinable
-    public func getLicenseConversionTask(_ input: GetLicenseConversionTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseConversionTaskResponse {
+    public func getLicenseConversionTask(_ input: GetLicenseConversionTaskRequest, logger: Logger = .current) async throws -> GetLicenseConversionTaskResponse {
         try await self.client.execute(
             operation: "GetLicenseConversionTask", 
             path: "/", 
@@ -1219,7 +1219,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func getLicenseConversionTask(
         licenseConversionTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseConversionTaskResponse {
         let input = GetLicenseConversionTaskRequest(
             licenseConversionTaskId: licenseConversionTaskId
@@ -1230,7 +1230,7 @@ public struct LicenseManager: AWSService {
     /// Gets information about the specified report generator.
     @Sendable
     @inlinable
-    public func getLicenseManagerReportGenerator(_ input: GetLicenseManagerReportGeneratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseManagerReportGeneratorResponse {
+    public func getLicenseManagerReportGenerator(_ input: GetLicenseManagerReportGeneratorRequest, logger: Logger = .current) async throws -> GetLicenseManagerReportGeneratorResponse {
         try await self.client.execute(
             operation: "GetLicenseManagerReportGenerator", 
             path: "/", 
@@ -1248,7 +1248,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func getLicenseManagerReportGenerator(
         licenseManagerReportGeneratorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseManagerReportGeneratorResponse {
         let input = GetLicenseManagerReportGeneratorRequest(
             licenseManagerReportGeneratorArn: licenseManagerReportGeneratorArn
@@ -1259,7 +1259,7 @@ public struct LicenseManager: AWSService {
     /// Gets detailed information about the usage of the specified license.
     @Sendable
     @inlinable
-    public func getLicenseUsage(_ input: GetLicenseUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseUsageResponse {
+    public func getLicenseUsage(_ input: GetLicenseUsageRequest, logger: Logger = .current) async throws -> GetLicenseUsageResponse {
         try await self.client.execute(
             operation: "GetLicenseUsage", 
             path: "/", 
@@ -1277,7 +1277,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func getLicenseUsage(
         licenseArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseUsageResponse {
         let input = GetLicenseUsageRequest(
             licenseArn: licenseArn
@@ -1288,7 +1288,7 @@ public struct LicenseManager: AWSService {
     /// Gets the License Manager settings for the current Region.
     @Sendable
     @inlinable
-    public func getServiceSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceSettingsResponse {
+    public func getServiceSettings(logger: Logger = .current) async throws -> GetServiceSettingsResponse {
         try await self.client.execute(
             operation: "GetServiceSettings", 
             path: "/", 
@@ -1301,7 +1301,7 @@ public struct LicenseManager: AWSService {
     /// Lists assets for a license asset group.
     @Sendable
     @inlinable
-    public func listAssetsForLicenseAssetGroup(_ input: ListAssetsForLicenseAssetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetsForLicenseAssetGroupResponse {
+    public func listAssetsForLicenseAssetGroup(_ input: ListAssetsForLicenseAssetGroupRequest, logger: Logger = .current) async throws -> ListAssetsForLicenseAssetGroupResponse {
         try await self.client.execute(
             operation: "ListAssetsForLicenseAssetGroup", 
             path: "/", 
@@ -1325,7 +1325,7 @@ public struct LicenseManager: AWSService {
         licenseAssetGroupArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetsForLicenseAssetGroupResponse {
         let input = ListAssetsForLicenseAssetGroupRequest(
             assetType: assetType, 
@@ -1339,7 +1339,7 @@ public struct LicenseManager: AWSService {
     /// Lists the resource associations for the specified license configuration. Resource associations need not consume licenses from a license configuration.  For example, an AMI or a stopped instance might not consume a license (depending on  the license rules).
     @Sendable
     @inlinable
-    public func listAssociationsForLicenseConfiguration(_ input: ListAssociationsForLicenseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociationsForLicenseConfigurationResponse {
+    public func listAssociationsForLicenseConfiguration(_ input: ListAssociationsForLicenseConfigurationRequest, logger: Logger = .current) async throws -> ListAssociationsForLicenseConfigurationResponse {
         try await self.client.execute(
             operation: "ListAssociationsForLicenseConfiguration", 
             path: "/", 
@@ -1361,7 +1361,7 @@ public struct LicenseManager: AWSService {
         licenseConfigurationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociationsForLicenseConfigurationResponse {
         let input = ListAssociationsForLicenseConfigurationRequest(
             licenseConfigurationArn: licenseConfigurationArn, 
@@ -1374,7 +1374,7 @@ public struct LicenseManager: AWSService {
     /// Lists the grants distributed for the specified license.
     @Sendable
     @inlinable
-    public func listDistributedGrants(_ input: ListDistributedGrantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributedGrantsResponse {
+    public func listDistributedGrants(_ input: ListDistributedGrantsRequest, logger: Logger = .current) async throws -> ListDistributedGrantsResponse {
         try await self.client.execute(
             operation: "ListDistributedGrants", 
             path: "/", 
@@ -1398,7 +1398,7 @@ public struct LicenseManager: AWSService {
         grantArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributedGrantsResponse {
         let input = ListDistributedGrantsRequest(
             filters: filters, 
@@ -1412,7 +1412,7 @@ public struct LicenseManager: AWSService {
     /// Lists the license configuration operations that failed.
     @Sendable
     @inlinable
-    public func listFailuresForLicenseConfigurationOperations(_ input: ListFailuresForLicenseConfigurationOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFailuresForLicenseConfigurationOperationsResponse {
+    public func listFailuresForLicenseConfigurationOperations(_ input: ListFailuresForLicenseConfigurationOperationsRequest, logger: Logger = .current) async throws -> ListFailuresForLicenseConfigurationOperationsResponse {
         try await self.client.execute(
             operation: "ListFailuresForLicenseConfigurationOperations", 
             path: "/", 
@@ -1434,7 +1434,7 @@ public struct LicenseManager: AWSService {
         licenseConfigurationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFailuresForLicenseConfigurationOperationsResponse {
         let input = ListFailuresForLicenseConfigurationOperationsRequest(
             licenseConfigurationArn: licenseConfigurationArn, 
@@ -1447,7 +1447,7 @@ public struct LicenseManager: AWSService {
     /// Lists license asset groups.
     @Sendable
     @inlinable
-    public func listLicenseAssetGroups(_ input: ListLicenseAssetGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseAssetGroupsResponse {
+    public func listLicenseAssetGroups(_ input: ListLicenseAssetGroupsRequest, logger: Logger = .current) async throws -> ListLicenseAssetGroupsResponse {
         try await self.client.execute(
             operation: "ListLicenseAssetGroups", 
             path: "/", 
@@ -1469,7 +1469,7 @@ public struct LicenseManager: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseAssetGroupsResponse {
         let input = ListLicenseAssetGroupsRequest(
             filters: filters, 
@@ -1482,7 +1482,7 @@ public struct LicenseManager: AWSService {
     /// Lists license asset rulesets.
     @Sendable
     @inlinable
-    public func listLicenseAssetRulesets(_ input: ListLicenseAssetRulesetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseAssetRulesetsResponse {
+    public func listLicenseAssetRulesets(_ input: ListLicenseAssetRulesetsRequest, logger: Logger = .current) async throws -> ListLicenseAssetRulesetsResponse {
         try await self.client.execute(
             operation: "ListLicenseAssetRulesets", 
             path: "/", 
@@ -1506,7 +1506,7 @@ public struct LicenseManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         showAWSManagedLicenseAssetRulesets: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseAssetRulesetsResponse {
         let input = ListLicenseAssetRulesetsRequest(
             filters: filters, 
@@ -1520,7 +1520,7 @@ public struct LicenseManager: AWSService {
     /// Lists the license configurations for your account.
     @Sendable
     @inlinable
-    public func listLicenseConfigurations(_ input: ListLicenseConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseConfigurationsResponse {
+    public func listLicenseConfigurations(_ input: ListLicenseConfigurationsRequest, logger: Logger = .current) async throws -> ListLicenseConfigurationsResponse {
         try await self.client.execute(
             operation: "ListLicenseConfigurations", 
             path: "/", 
@@ -1544,7 +1544,7 @@ public struct LicenseManager: AWSService {
         licenseConfigurationArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseConfigurationsResponse {
         let input = ListLicenseConfigurationsRequest(
             filters: filters, 
@@ -1558,7 +1558,7 @@ public struct LicenseManager: AWSService {
     /// Lists license configurations for an organization.
     @Sendable
     @inlinable
-    public func listLicenseConfigurationsForOrganization(_ input: ListLicenseConfigurationsForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseConfigurationsForOrganizationResponse {
+    public func listLicenseConfigurationsForOrganization(_ input: ListLicenseConfigurationsForOrganizationRequest, logger: Logger = .current) async throws -> ListLicenseConfigurationsForOrganizationResponse {
         try await self.client.execute(
             operation: "ListLicenseConfigurationsForOrganization", 
             path: "/", 
@@ -1582,7 +1582,7 @@ public struct LicenseManager: AWSService {
         licenseConfigurationArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseConfigurationsForOrganizationResponse {
         let input = ListLicenseConfigurationsForOrganizationRequest(
             filters: filters, 
@@ -1596,7 +1596,7 @@ public struct LicenseManager: AWSService {
     /// Lists the license type conversion tasks for your account.
     @Sendable
     @inlinable
-    public func listLicenseConversionTasks(_ input: ListLicenseConversionTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseConversionTasksResponse {
+    public func listLicenseConversionTasks(_ input: ListLicenseConversionTasksRequest, logger: Logger = .current) async throws -> ListLicenseConversionTasksResponse {
         try await self.client.execute(
             operation: "ListLicenseConversionTasks", 
             path: "/", 
@@ -1618,7 +1618,7 @@ public struct LicenseManager: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseConversionTasksResponse {
         let input = ListLicenseConversionTasksRequest(
             filters: filters, 
@@ -1631,7 +1631,7 @@ public struct LicenseManager: AWSService {
     /// Lists the report generators for your account.
     @Sendable
     @inlinable
-    public func listLicenseManagerReportGenerators(_ input: ListLicenseManagerReportGeneratorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseManagerReportGeneratorsResponse {
+    public func listLicenseManagerReportGenerators(_ input: ListLicenseManagerReportGeneratorsRequest, logger: Logger = .current) async throws -> ListLicenseManagerReportGeneratorsResponse {
         try await self.client.execute(
             operation: "ListLicenseManagerReportGenerators", 
             path: "/", 
@@ -1653,7 +1653,7 @@ public struct LicenseManager: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseManagerReportGeneratorsResponse {
         let input = ListLicenseManagerReportGeneratorsRequest(
             filters: filters, 
@@ -1666,7 +1666,7 @@ public struct LicenseManager: AWSService {
     /// Describes the license configurations for the specified resource.
     @Sendable
     @inlinable
-    public func listLicenseSpecificationsForResource(_ input: ListLicenseSpecificationsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseSpecificationsForResourceResponse {
+    public func listLicenseSpecificationsForResource(_ input: ListLicenseSpecificationsForResourceRequest, logger: Logger = .current) async throws -> ListLicenseSpecificationsForResourceResponse {
         try await self.client.execute(
             operation: "ListLicenseSpecificationsForResource", 
             path: "/", 
@@ -1688,7 +1688,7 @@ public struct LicenseManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseSpecificationsForResourceResponse {
         let input = ListLicenseSpecificationsForResourceRequest(
             maxResults: maxResults, 
@@ -1701,7 +1701,7 @@ public struct LicenseManager: AWSService {
     /// Lists all versions of the specified license.
     @Sendable
     @inlinable
-    public func listLicenseVersions(_ input: ListLicenseVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseVersionsResponse {
+    public func listLicenseVersions(_ input: ListLicenseVersionsRequest, logger: Logger = .current) async throws -> ListLicenseVersionsResponse {
         try await self.client.execute(
             operation: "ListLicenseVersions", 
             path: "/", 
@@ -1723,7 +1723,7 @@ public struct LicenseManager: AWSService {
         licenseArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseVersionsResponse {
         let input = ListLicenseVersionsRequest(
             licenseArn: licenseArn, 
@@ -1736,7 +1736,7 @@ public struct LicenseManager: AWSService {
     /// Lists the licenses for your account.
     @Sendable
     @inlinable
-    public func listLicenses(_ input: ListLicensesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicensesResponse {
+    public func listLicenses(_ input: ListLicensesRequest, logger: Logger = .current) async throws -> ListLicensesResponse {
         try await self.client.execute(
             operation: "ListLicenses", 
             path: "/", 
@@ -1760,7 +1760,7 @@ public struct LicenseManager: AWSService {
         licenseArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicensesResponse {
         let input = ListLicensesRequest(
             filters: filters, 
@@ -1774,7 +1774,7 @@ public struct LicenseManager: AWSService {
     /// Lists grants that are received. Received grants are grants created while specifying the recipient as this Amazon Web Services account, your organization, or an organizational unit (OU) to which this member account belongs.
     @Sendable
     @inlinable
-    public func listReceivedGrants(_ input: ListReceivedGrantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReceivedGrantsResponse {
+    public func listReceivedGrants(_ input: ListReceivedGrantsRequest, logger: Logger = .current) async throws -> ListReceivedGrantsResponse {
         try await self.client.execute(
             operation: "ListReceivedGrants", 
             path: "/", 
@@ -1798,7 +1798,7 @@ public struct LicenseManager: AWSService {
         grantArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReceivedGrantsResponse {
         let input = ListReceivedGrantsRequest(
             filters: filters, 
@@ -1812,7 +1812,7 @@ public struct LicenseManager: AWSService {
     /// Lists the grants received for all accounts in the organization.
     @Sendable
     @inlinable
-    public func listReceivedGrantsForOrganization(_ input: ListReceivedGrantsForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReceivedGrantsForOrganizationResponse {
+    public func listReceivedGrantsForOrganization(_ input: ListReceivedGrantsForOrganizationRequest, logger: Logger = .current) async throws -> ListReceivedGrantsForOrganizationResponse {
         try await self.client.execute(
             operation: "ListReceivedGrantsForOrganization", 
             path: "/", 
@@ -1836,7 +1836,7 @@ public struct LicenseManager: AWSService {
         licenseArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReceivedGrantsForOrganizationResponse {
         let input = ListReceivedGrantsForOrganizationRequest(
             filters: filters, 
@@ -1850,7 +1850,7 @@ public struct LicenseManager: AWSService {
     /// Lists received licenses.
     @Sendable
     @inlinable
-    public func listReceivedLicenses(_ input: ListReceivedLicensesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReceivedLicensesResponse {
+    public func listReceivedLicenses(_ input: ListReceivedLicensesRequest, logger: Logger = .current) async throws -> ListReceivedLicensesResponse {
         try await self.client.execute(
             operation: "ListReceivedLicenses", 
             path: "/", 
@@ -1874,7 +1874,7 @@ public struct LicenseManager: AWSService {
         licenseArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReceivedLicensesResponse {
         let input = ListReceivedLicensesRequest(
             filters: filters, 
@@ -1888,7 +1888,7 @@ public struct LicenseManager: AWSService {
     /// Lists the licenses received for all accounts in the organization.
     @Sendable
     @inlinable
-    public func listReceivedLicensesForOrganization(_ input: ListReceivedLicensesForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReceivedLicensesForOrganizationResponse {
+    public func listReceivedLicensesForOrganization(_ input: ListReceivedLicensesForOrganizationRequest, logger: Logger = .current) async throws -> ListReceivedLicensesForOrganizationResponse {
         try await self.client.execute(
             operation: "ListReceivedLicensesForOrganization", 
             path: "/", 
@@ -1910,7 +1910,7 @@ public struct LicenseManager: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReceivedLicensesForOrganizationResponse {
         let input = ListReceivedLicensesForOrganizationRequest(
             filters: filters, 
@@ -1923,7 +1923,7 @@ public struct LicenseManager: AWSService {
     /// Lists resources managed using Systems Manager inventory.
     @Sendable
     @inlinable
-    public func listResourceInventory(_ input: ListResourceInventoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceInventoryResponse {
+    public func listResourceInventory(_ input: ListResourceInventoryRequest, logger: Logger = .current) async throws -> ListResourceInventoryResponse {
         try await self.client.execute(
             operation: "ListResourceInventory", 
             path: "/", 
@@ -1945,7 +1945,7 @@ public struct LicenseManager: AWSService {
         filters: [InventoryFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceInventoryResponse {
         let input = ListResourceInventoryRequest(
             filters: filters, 
@@ -1958,7 +1958,7 @@ public struct LicenseManager: AWSService {
     /// Lists the tags for the specified resource. For more information about tagging support in License Manager, see the TagResource operation.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1976,7 +1976,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1987,7 +1987,7 @@ public struct LicenseManager: AWSService {
     /// Lists your tokens.
     @Sendable
     @inlinable
-    public func listTokens(_ input: ListTokensRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTokensResponse {
+    public func listTokens(_ input: ListTokensRequest, logger: Logger = .current) async throws -> ListTokensResponse {
         try await self.client.execute(
             operation: "ListTokens", 
             path: "/", 
@@ -2011,7 +2011,7 @@ public struct LicenseManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tokenIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTokensResponse {
         let input = ListTokensRequest(
             filters: filters, 
@@ -2025,7 +2025,7 @@ public struct LicenseManager: AWSService {
     /// Lists all license usage records for a license configuration, displaying license consumption details by resource at a selected point in time. Use this action to audit the current license consumption for any license inventory and configuration.
     @Sendable
     @inlinable
-    public func listUsageForLicenseConfiguration(_ input: ListUsageForLicenseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsageForLicenseConfigurationResponse {
+    public func listUsageForLicenseConfiguration(_ input: ListUsageForLicenseConfigurationRequest, logger: Logger = .current) async throws -> ListUsageForLicenseConfigurationResponse {
         try await self.client.execute(
             operation: "ListUsageForLicenseConfiguration", 
             path: "/", 
@@ -2049,7 +2049,7 @@ public struct LicenseManager: AWSService {
         licenseConfigurationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsageForLicenseConfigurationResponse {
         let input = ListUsageForLicenseConfigurationRequest(
             filters: filters, 
@@ -2063,7 +2063,7 @@ public struct LicenseManager: AWSService {
     /// Rejects the specified grant.
     @Sendable
     @inlinable
-    public func rejectGrant(_ input: RejectGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectGrantResponse {
+    public func rejectGrant(_ input: RejectGrantRequest, logger: Logger = .current) async throws -> RejectGrantResponse {
         try await self.client.execute(
             operation: "RejectGrant", 
             path: "/", 
@@ -2081,7 +2081,7 @@ public struct LicenseManager: AWSService {
     @inlinable
     public func rejectGrant(
         grantArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectGrantResponse {
         let input = RejectGrantRequest(
             grantArn: grantArn
@@ -2092,7 +2092,7 @@ public struct LicenseManager: AWSService {
     /// Adds the specified tags to the specified resource. The following resources support tagging in License Manager:   Licenses   Grants   License configurations   Report generators
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2112,7 +2112,7 @@ public struct LicenseManager: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2124,7 +2124,7 @@ public struct LicenseManager: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2144,7 +2144,7 @@ public struct LicenseManager: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2156,7 +2156,7 @@ public struct LicenseManager: AWSService {
     /// Updates a license asset group.
     @Sendable
     @inlinable
-    public func updateLicenseAssetGroup(_ input: UpdateLicenseAssetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLicenseAssetGroupResponse {
+    public func updateLicenseAssetGroup(_ input: UpdateLicenseAssetGroupRequest, logger: Logger = .current) async throws -> UpdateLicenseAssetGroupResponse {
         try await self.client.execute(
             operation: "UpdateLicenseAssetGroup", 
             path: "/", 
@@ -2188,7 +2188,7 @@ public struct LicenseManager: AWSService {
         name: String? = nil,
         properties: [LicenseAssetGroupProperty]? = nil,
         status: LicenseAssetGroupStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLicenseAssetGroupResponse {
         let input = UpdateLicenseAssetGroupRequest(
             associatedLicenseAssetRulesetARNs: associatedLicenseAssetRulesetARNs, 
@@ -2206,7 +2206,7 @@ public struct LicenseManager: AWSService {
     /// Updates a license asset ruleset.
     @Sendable
     @inlinable
-    public func updateLicenseAssetRuleset(_ input: UpdateLicenseAssetRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLicenseAssetRulesetResponse {
+    public func updateLicenseAssetRuleset(_ input: UpdateLicenseAssetRulesetRequest, logger: Logger = .current) async throws -> UpdateLicenseAssetRulesetResponse {
         try await self.client.execute(
             operation: "UpdateLicenseAssetRuleset", 
             path: "/", 
@@ -2232,7 +2232,7 @@ public struct LicenseManager: AWSService {
         licenseAssetRulesetArn: String,
         name: String? = nil,
         rules: [LicenseAssetRule],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLicenseAssetRulesetResponse {
         let input = UpdateLicenseAssetRulesetRequest(
             clientToken: clientToken, 
@@ -2247,7 +2247,7 @@ public struct LicenseManager: AWSService {
     /// Modifies the attributes of an existing license configuration.
     @Sendable
     @inlinable
-    public func updateLicenseConfiguration(_ input: UpdateLicenseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLicenseConfigurationResponse {
+    public func updateLicenseConfiguration(_ input: UpdateLicenseConfigurationRequest, logger: Logger = .current) async throws -> UpdateLicenseConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateLicenseConfiguration", 
             path: "/", 
@@ -2283,7 +2283,7 @@ public struct LicenseManager: AWSService {
         licenseRules: [String]? = nil,
         name: String? = nil,
         productInformationList: [ProductInformation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLicenseConfigurationResponse {
         let input = UpdateLicenseConfigurationRequest(
             description: description, 
@@ -2303,7 +2303,7 @@ public struct LicenseManager: AWSService {
     /// Updates a report generator. After you make changes to a report generator, it starts generating new reports within 60 minutes of being updated.
     @Sendable
     @inlinable
-    public func updateLicenseManagerReportGenerator(_ input: UpdateLicenseManagerReportGeneratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLicenseManagerReportGeneratorResponse {
+    public func updateLicenseManagerReportGenerator(_ input: UpdateLicenseManagerReportGeneratorRequest, logger: Logger = .current) async throws -> UpdateLicenseManagerReportGeneratorResponse {
         try await self.client.execute(
             operation: "UpdateLicenseManagerReportGenerator", 
             path: "/", 
@@ -2333,7 +2333,7 @@ public struct LicenseManager: AWSService {
         reportFrequency: ReportFrequency,
         reportGeneratorName: String,
         type: [ReportType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLicenseManagerReportGeneratorResponse {
         let input = UpdateLicenseManagerReportGeneratorRequest(
             clientToken: clientToken, 
@@ -2350,7 +2350,7 @@ public struct LicenseManager: AWSService {
     /// Adds or removes the specified license configurations for the specified Amazon Web Services resource. You can update the license specifications of AMIs, instances, and hosts. You cannot update the license specifications for launch templates and CloudFormation templates,  as they send license configurations to the operation that creates the resource.
     @Sendable
     @inlinable
-    public func updateLicenseSpecificationsForResource(_ input: UpdateLicenseSpecificationsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLicenseSpecificationsForResourceResponse {
+    public func updateLicenseSpecificationsForResource(_ input: UpdateLicenseSpecificationsForResourceRequest, logger: Logger = .current) async throws -> UpdateLicenseSpecificationsForResourceResponse {
         try await self.client.execute(
             operation: "UpdateLicenseSpecificationsForResource", 
             path: "/", 
@@ -2372,7 +2372,7 @@ public struct LicenseManager: AWSService {
         addLicenseSpecifications: [LicenseSpecification]? = nil,
         removeLicenseSpecifications: [LicenseSpecification]? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLicenseSpecificationsForResourceResponse {
         let input = UpdateLicenseSpecificationsForResourceRequest(
             addLicenseSpecifications: addLicenseSpecifications, 
@@ -2385,7 +2385,7 @@ public struct LicenseManager: AWSService {
     /// Updates License Manager settings for the current Region.
     @Sendable
     @inlinable
-    public func updateServiceSettings(_ input: UpdateServiceSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceSettingsResponse {
+    public func updateServiceSettings(_ input: UpdateServiceSettingsRequest, logger: Logger = .current) async throws -> UpdateServiceSettingsResponse {
         try await self.client.execute(
             operation: "UpdateServiceSettings", 
             path: "/", 
@@ -2411,7 +2411,7 @@ public struct LicenseManager: AWSService {
         organizationConfiguration: OrganizationConfiguration? = nil,
         s3BucketArn: String? = nil,
         snsTopicArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceSettingsResponse {
         let input = UpdateServiceSettingsRequest(
             enableCrossAccountsDiscovery: enableCrossAccountsDiscovery, 

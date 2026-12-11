@@ -137,7 +137,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Adds metadata tags to an DMS resource, including replication instance, endpoint, subnet group, and migration task. These tags can also be used with cost allocation reporting to track cost associated with DMS resources, or used in a Condition statement in an IAM policy for DMS. For more information, see  Tag data type description.
     @Sendable
     @inlinable
-    public func addTagsToResource(_ input: AddTagsToResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsToResourceResponse {
+    public func addTagsToResource(_ input: AddTagsToResourceMessage, logger: Logger = .current) async throws -> AddTagsToResourceResponse {
         try await self.client.execute(
             operation: "AddTagsToResource", 
             path: "/", 
@@ -157,7 +157,7 @@ public struct DatabaseMigrationService: AWSService {
     public func addTagsToResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsToResourceResponse {
         let input = AddTagsToResourceMessage(
             resourceArn: resourceArn, 
@@ -169,7 +169,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Applies a pending maintenance action to a resource (for example, to a replication instance).
     @Sendable
     @inlinable
-    public func applyPendingMaintenanceAction(_ input: ApplyPendingMaintenanceActionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplyPendingMaintenanceActionResponse {
+    public func applyPendingMaintenanceAction(_ input: ApplyPendingMaintenanceActionMessage, logger: Logger = .current) async throws -> ApplyPendingMaintenanceActionResponse {
         try await self.client.execute(
             operation: "ApplyPendingMaintenanceAction", 
             path: "/", 
@@ -191,7 +191,7 @@ public struct DatabaseMigrationService: AWSService {
         applyAction: String,
         optInType: String,
         replicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplyPendingMaintenanceActionResponse {
         let input = ApplyPendingMaintenanceActionMessage(
             applyAction: applyAction, 
@@ -206,7 +206,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Starts the analysis of up to 20 source databases to recommend target engines for each source database. This is a batch version of StartRecommendations. The result of analysis of each source database is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func batchStartRecommendations(_ input: BatchStartRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchStartRecommendationsResponse {
+    public func batchStartRecommendations(_ input: BatchStartRecommendationsRequest, logger: Logger = .current) async throws -> BatchStartRecommendationsResponse {
         try await self.client.execute(
             operation: "BatchStartRecommendations", 
             path: "/", 
@@ -226,7 +226,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func batchStartRecommendations(
         data: [StartRecommendationsRequestEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchStartRecommendationsResponse {
         let input = BatchStartRecommendationsRequest(
             data: data
@@ -237,7 +237,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Cancels a single metadata model conversion operation that was started with StartMetadataModelConversion.  Required permissions: dms:CancelMetadataModelConversion. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func cancelMetadataModelConversion(_ input: CancelMetadataModelConversionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMetadataModelConversionResponse {
+    public func cancelMetadataModelConversion(_ input: CancelMetadataModelConversionMessage, logger: Logger = .current) async throws -> CancelMetadataModelConversionResponse {
         try await self.client.execute(
             operation: "CancelMetadataModelConversion", 
             path: "/", 
@@ -257,7 +257,7 @@ public struct DatabaseMigrationService: AWSService {
     public func cancelMetadataModelConversion(
         migrationProjectIdentifier: String,
         requestIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMetadataModelConversionResponse {
         let input = CancelMetadataModelConversionMessage(
             migrationProjectIdentifier: migrationProjectIdentifier, 
@@ -269,7 +269,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Cancels a single metadata model creation operation that was started with StartMetadataModelCreation.  Required permissions: dms:CancelMetadataModelCreation. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func cancelMetadataModelCreation(_ input: CancelMetadataModelCreationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMetadataModelCreationResponse {
+    public func cancelMetadataModelCreation(_ input: CancelMetadataModelCreationMessage, logger: Logger = .current) async throws -> CancelMetadataModelCreationResponse {
         try await self.client.execute(
             operation: "CancelMetadataModelCreation", 
             path: "/", 
@@ -289,7 +289,7 @@ public struct DatabaseMigrationService: AWSService {
     public func cancelMetadataModelCreation(
         migrationProjectIdentifier: String,
         requestIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMetadataModelCreationResponse {
         let input = CancelMetadataModelCreationMessage(
             migrationProjectIdentifier: migrationProjectIdentifier, 
@@ -301,7 +301,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Cancels a single premigration assessment run. This operation prevents any individual assessments from running if they haven't started running. It also attempts to cancel any individual assessments that are currently running.
     @Sendable
     @inlinable
-    public func cancelReplicationTaskAssessmentRun(_ input: CancelReplicationTaskAssessmentRunMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelReplicationTaskAssessmentRunResponse {
+    public func cancelReplicationTaskAssessmentRun(_ input: CancelReplicationTaskAssessmentRunMessage, logger: Logger = .current) async throws -> CancelReplicationTaskAssessmentRunResponse {
         try await self.client.execute(
             operation: "CancelReplicationTaskAssessmentRun", 
             path: "/", 
@@ -319,7 +319,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func cancelReplicationTaskAssessmentRun(
         replicationTaskAssessmentRunArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelReplicationTaskAssessmentRunResponse {
         let input = CancelReplicationTaskAssessmentRunMessage(
             replicationTaskAssessmentRunArn: replicationTaskAssessmentRunArn
@@ -330,7 +330,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates a data migration using the provided settings.
     @Sendable
     @inlinable
-    public func createDataMigration(_ input: CreateDataMigrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataMigrationResponse {
+    public func createDataMigration(_ input: CreateDataMigrationMessage, logger: Logger = .current) async throws -> CreateDataMigrationResponse {
         try await self.client.execute(
             operation: "CreateDataMigration", 
             path: "/", 
@@ -366,7 +366,7 @@ public struct DatabaseMigrationService: AWSService {
         sourceDataSettings: [SourceDataSetting]? = nil,
         tags: [Tag]? = nil,
         targetDataSettings: [TargetDataSetting]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataMigrationResponse {
         let input = CreateDataMigrationMessage(
             dataMigrationName: dataMigrationName, 
@@ -386,7 +386,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates a data provider using the provided settings. A data provider stores a data store type and location information about your database.   Required permissions: dms:CreateDataProvider. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func createDataProvider(_ input: CreateDataProviderMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataProviderResponse {
+    public func createDataProvider(_ input: CreateDataProviderMessage, logger: Logger = .current) async throws -> CreateDataProviderResponse {
         try await self.client.execute(
             operation: "CreateDataProvider", 
             path: "/", 
@@ -414,7 +414,7 @@ public struct DatabaseMigrationService: AWSService {
         settings: DataProviderSettings,
         tags: [Tag]? = nil,
         virtual: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataProviderResponse {
         let input = CreateDataProviderMessage(
             dataProviderName: dataProviderName, 
@@ -430,7 +430,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates an endpoint using the provided settings.  For a MySQL source or target endpoint, don't explicitly specify the database using the DatabaseName request parameter on the CreateEndpoint API call. Specifying DatabaseName when you create a MySQL endpoint replicates all the task tables to this single database. For MySQL endpoints, you specify the database only when you specify the schema in the table-mapping rules of the DMS task.
     @Sendable
     @inlinable
-    public func createEndpoint(_ input: CreateEndpointMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEndpointResponse {
+    public func createEndpoint(_ input: CreateEndpointMessage, logger: Logger = .current) async throws -> CreateEndpointResponse {
         try await self.client.execute(
             operation: "CreateEndpoint", 
             path: "/", 
@@ -516,7 +516,7 @@ public struct DatabaseMigrationService: AWSService {
         tags: [Tag]? = nil,
         timestreamSettings: TimestreamSettings? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEndpointResponse {
         let input = CreateEndpointMessage(
             certificateArn: certificateArn, 
@@ -561,7 +561,7 @@ public struct DatabaseMigrationService: AWSService {
     ///  Creates an DMS event notification subscription.  You can specify the type of source (SourceType) you want to be notified of, provide a list of DMS source IDs (SourceIds) that triggers the events, and provide a list of event categories (EventCategories) for events you want to be notified of. If you specify both the SourceType and SourceIds, such as SourceType = replication-instance and SourceIdentifier = my-replinstance, you will be notified of all the replication instance events for the specified source. If you specify a SourceType but don't specify a SourceIdentifier, you receive notice of the events for that source type for all your DMS sources. If you don't specify either SourceType nor SourceIdentifier, you will be notified of events generated from all DMS sources belonging to your customer account. For more information about DMS events, see Working with Events and Notifications in the Database Migration Service User Guide.
     @Sendable
     @inlinable
-    public func createEventSubscription(_ input: CreateEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventSubscriptionResponse {
+    public func createEventSubscription(_ input: CreateEventSubscriptionMessage, logger: Logger = .current) async throws -> CreateEventSubscriptionResponse {
         try await self.client.execute(
             operation: "CreateEventSubscription", 
             path: "/", 
@@ -591,7 +591,7 @@ public struct DatabaseMigrationService: AWSService {
         sourceType: String? = nil,
         subscriptionName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventSubscriptionResponse {
         let input = CreateEventSubscriptionMessage(
             enabled: enabled, 
@@ -610,7 +610,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Creates a Fleet Advisor collector using the specified parameters.
     @Sendable
     @inlinable
-    public func createFleetAdvisorCollector(_ input: CreateFleetAdvisorCollectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFleetAdvisorCollectorResponse {
+    public func createFleetAdvisorCollector(_ input: CreateFleetAdvisorCollectorRequest, logger: Logger = .current) async throws -> CreateFleetAdvisorCollectorResponse {
         try await self.client.execute(
             operation: "CreateFleetAdvisorCollector", 
             path: "/", 
@@ -636,7 +636,7 @@ public struct DatabaseMigrationService: AWSService {
         description: String? = nil,
         s3BucketName: String,
         serviceAccessRoleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFleetAdvisorCollectorResponse {
         let input = CreateFleetAdvisorCollectorRequest(
             collectorName: collectorName, 
@@ -650,7 +650,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates the instance profile using the specified parameters.  Required permissions: dms:CreateInstanceProfile. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func createInstanceProfile(_ input: CreateInstanceProfileMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstanceProfileResponse {
+    public func createInstanceProfile(_ input: CreateInstanceProfileMessage, logger: Logger = .current) async throws -> CreateInstanceProfileResponse {
         try await self.client.execute(
             operation: "CreateInstanceProfile", 
             path: "/", 
@@ -684,7 +684,7 @@ public struct DatabaseMigrationService: AWSService {
         subnetGroupIdentifier: String? = nil,
         tags: [Tag]? = nil,
         vpcSecurityGroups: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstanceProfileResponse {
         let input = CreateInstanceProfileMessage(
             availabilityZone: availabilityZone, 
@@ -703,7 +703,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates the migration project using the specified parameters. You can run this action only after you create an instance profile and data providers using CreateInstanceProfile and CreateDataProvider.  Required permissions: dms:CreateMigrationProject. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func createMigrationProject(_ input: CreateMigrationProjectMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMigrationProjectResponse {
+    public func createMigrationProject(_ input: CreateMigrationProjectMessage, logger: Logger = .current) async throws -> CreateMigrationProjectResponse {
         try await self.client.execute(
             operation: "CreateMigrationProject", 
             path: "/", 
@@ -735,7 +735,7 @@ public struct DatabaseMigrationService: AWSService {
         tags: [Tag]? = nil,
         targetDataProviderDescriptors: [DataProviderDescriptorDefinition],
         transformationRules: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMigrationProjectResponse {
         let input = CreateMigrationProjectMessage(
             description: description, 
@@ -753,7 +753,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates a configuration that you can later provide to configure and start an DMS Serverless replication. You can also provide options to validate the configuration inputs before you start the replication.
     @Sendable
     @inlinable
-    public func createReplicationConfig(_ input: CreateReplicationConfigMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReplicationConfigResponse {
+    public func createReplicationConfig(_ input: CreateReplicationConfigMessage, logger: Logger = .current) async throws -> CreateReplicationConfigResponse {
         try await self.client.execute(
             operation: "CreateReplicationConfig", 
             path: "/", 
@@ -789,7 +789,7 @@ public struct DatabaseMigrationService: AWSService {
         tableMappings: String,
         tags: [Tag]? = nil,
         targetEndpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReplicationConfigResponse {
         let input = CreateReplicationConfigMessage(
             computeConfig: computeConfig, 
@@ -809,7 +809,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates the replication instance using the specified parameters. DMS requires that your account have certain roles with appropriate permissions before you can create a replication instance. For information on the required roles, see Creating the IAM Roles to Use With the CLI and DMS API. For information on the required permissions, see IAM Permissions Needed to Use DMS.  If you don't specify a version when creating a replication instance, DMS will create the instance using the default engine version. For information about the default engine version, see Release Notes.
     @Sendable
     @inlinable
-    public func createReplicationInstance(_ input: CreateReplicationInstanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReplicationInstanceResponse {
+    public func createReplicationInstance(_ input: CreateReplicationInstanceMessage, logger: Logger = .current) async throws -> CreateReplicationInstanceResponse {
         try await self.client.execute(
             operation: "CreateReplicationInstance", 
             path: "/", 
@@ -859,7 +859,7 @@ public struct DatabaseMigrationService: AWSService {
         resourceIdentifier: String? = nil,
         tags: [Tag]? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReplicationInstanceResponse {
         let input = CreateReplicationInstanceMessage(
             allocatedStorage: allocatedStorage, 
@@ -886,7 +886,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates a replication subnet group given a list of the subnet IDs in a VPC. The VPC needs to have at least one subnet in at least two availability zones in the Amazon Web Services Region, otherwise the service will throw a ReplicationSubnetGroupDoesNotCoverEnoughAZs exception. If a replication subnet group exists in your Amazon Web Services account, the CreateReplicationSubnetGroup action returns the following error message: The Replication Subnet Group already exists. In this case, delete the existing replication subnet group. To do so, use the DeleteReplicationSubnetGroup action. Optionally, choose Subnet groups in the DMS console, then choose your subnet group. Next, choose Delete from Actions.
     @Sendable
     @inlinable
-    public func createReplicationSubnetGroup(_ input: CreateReplicationSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReplicationSubnetGroupResponse {
+    public func createReplicationSubnetGroup(_ input: CreateReplicationSubnetGroupMessage, logger: Logger = .current) async throws -> CreateReplicationSubnetGroupResponse {
         try await self.client.execute(
             operation: "CreateReplicationSubnetGroup", 
             path: "/", 
@@ -910,7 +910,7 @@ public struct DatabaseMigrationService: AWSService {
         replicationSubnetGroupIdentifier: String,
         subnetIds: [String],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReplicationSubnetGroupResponse {
         let input = CreateReplicationSubnetGroupMessage(
             replicationSubnetGroupDescription: replicationSubnetGroupDescription, 
@@ -924,7 +924,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Creates a replication task using the specified parameters.
     @Sendable
     @inlinable
-    public func createReplicationTask(_ input: CreateReplicationTaskMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReplicationTaskResponse {
+    public func createReplicationTask(_ input: CreateReplicationTaskMessage, logger: Logger = .current) async throws -> CreateReplicationTaskResponse {
         try await self.client.execute(
             operation: "CreateReplicationTask", 
             path: "/", 
@@ -966,7 +966,7 @@ public struct DatabaseMigrationService: AWSService {
         tags: [Tag]? = nil,
         targetEndpointArn: String,
         taskData: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReplicationTaskResponse {
         let input = CreateReplicationTaskMessage(
             cdcStartPosition: cdcStartPosition, 
@@ -989,7 +989,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the specified certificate.
     @Sendable
     @inlinable
-    public func deleteCertificate(_ input: DeleteCertificateMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCertificateResponse {
+    public func deleteCertificate(_ input: DeleteCertificateMessage, logger: Logger = .current) async throws -> DeleteCertificateResponse {
         try await self.client.execute(
             operation: "DeleteCertificate", 
             path: "/", 
@@ -1007,7 +1007,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteCertificate(
         certificateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCertificateResponse {
         let input = DeleteCertificateMessage(
             certificateArn: certificateArn
@@ -1018,7 +1018,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the connection between a replication instance and an endpoint.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionResponse {
+    public func deleteConnection(_ input: DeleteConnectionMessage, logger: Logger = .current) async throws -> DeleteConnectionResponse {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/", 
@@ -1038,7 +1038,7 @@ public struct DatabaseMigrationService: AWSService {
     public func deleteConnection(
         endpointArn: String,
         replicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionResponse {
         let input = DeleteConnectionMessage(
             endpointArn: endpointArn, 
@@ -1050,7 +1050,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the specified data migration.
     @Sendable
     @inlinable
-    public func deleteDataMigration(_ input: DeleteDataMigrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataMigrationResponse {
+    public func deleteDataMigration(_ input: DeleteDataMigrationMessage, logger: Logger = .current) async throws -> DeleteDataMigrationResponse {
         try await self.client.execute(
             operation: "DeleteDataMigration", 
             path: "/", 
@@ -1068,7 +1068,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteDataMigration(
         dataMigrationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataMigrationResponse {
         let input = DeleteDataMigrationMessage(
             dataMigrationIdentifier: dataMigrationIdentifier
@@ -1079,7 +1079,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the specified data provider.  Required permissions: dms:DeleteDataProvider. For more information, see Actions, resources, and condition keys for Database Migration Service.  All migration projects associated with the data provider must be deleted or modified before you can delete the data provider.
     @Sendable
     @inlinable
-    public func deleteDataProvider(_ input: DeleteDataProviderMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataProviderResponse {
+    public func deleteDataProvider(_ input: DeleteDataProviderMessage, logger: Logger = .current) async throws -> DeleteDataProviderResponse {
         try await self.client.execute(
             operation: "DeleteDataProvider", 
             path: "/", 
@@ -1097,7 +1097,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteDataProvider(
         dataProviderIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataProviderResponse {
         let input = DeleteDataProviderMessage(
             dataProviderIdentifier: dataProviderIdentifier
@@ -1108,7 +1108,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the specified endpoint.  All tasks associated with the endpoint must be deleted before you can delete the endpoint.
     @Sendable
     @inlinable
-    public func deleteEndpoint(_ input: DeleteEndpointMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEndpointResponse {
+    public func deleteEndpoint(_ input: DeleteEndpointMessage, logger: Logger = .current) async throws -> DeleteEndpointResponse {
         try await self.client.execute(
             operation: "DeleteEndpoint", 
             path: "/", 
@@ -1126,7 +1126,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteEndpoint(
         endpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEndpointResponse {
         let input = DeleteEndpointMessage(
             endpointArn: endpointArn
@@ -1137,7 +1137,7 @@ public struct DatabaseMigrationService: AWSService {
     ///  Deletes an DMS event subscription.
     @Sendable
     @inlinable
-    public func deleteEventSubscription(_ input: DeleteEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventSubscriptionResponse {
+    public func deleteEventSubscription(_ input: DeleteEventSubscriptionMessage, logger: Logger = .current) async throws -> DeleteEventSubscriptionResponse {
         try await self.client.execute(
             operation: "DeleteEventSubscription", 
             path: "/", 
@@ -1155,7 +1155,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteEventSubscription(
         subscriptionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventSubscriptionResponse {
         let input = DeleteEventSubscriptionMessage(
             subscriptionName: subscriptionName
@@ -1168,7 +1168,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Deletes the specified Fleet Advisor collector.
     @Sendable
     @inlinable
-    public func deleteFleetAdvisorCollector(_ input: DeleteCollectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFleetAdvisorCollector(_ input: DeleteCollectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFleetAdvisorCollector", 
             path: "/", 
@@ -1188,7 +1188,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteFleetAdvisorCollector(
         collectorReferencedId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCollectorRequest(
             collectorReferencedId: collectorReferencedId
@@ -1201,7 +1201,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Deletes the specified Fleet Advisor collector databases.
     @Sendable
     @inlinable
-    public func deleteFleetAdvisorDatabases(_ input: DeleteFleetAdvisorDatabasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFleetAdvisorDatabasesResponse {
+    public func deleteFleetAdvisorDatabases(_ input: DeleteFleetAdvisorDatabasesRequest, logger: Logger = .current) async throws -> DeleteFleetAdvisorDatabasesResponse {
         try await self.client.execute(
             operation: "DeleteFleetAdvisorDatabases", 
             path: "/", 
@@ -1221,7 +1221,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteFleetAdvisorDatabases(
         databaseIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFleetAdvisorDatabasesResponse {
         let input = DeleteFleetAdvisorDatabasesRequest(
             databaseIds: databaseIds
@@ -1232,7 +1232,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the specified instance profile.  Required permissions: dms:DeleteInstanceProfile. For more information, see Actions, resources, and condition keys for Database Migration Service.  All migration projects associated with the instance profile must be deleted or modified before you can delete the instance profile.
     @Sendable
     @inlinable
-    public func deleteInstanceProfile(_ input: DeleteInstanceProfileMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInstanceProfileResponse {
+    public func deleteInstanceProfile(_ input: DeleteInstanceProfileMessage, logger: Logger = .current) async throws -> DeleteInstanceProfileResponse {
         try await self.client.execute(
             operation: "DeleteInstanceProfile", 
             path: "/", 
@@ -1250,7 +1250,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteInstanceProfile(
         instanceProfileIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInstanceProfileResponse {
         let input = DeleteInstanceProfileMessage(
             instanceProfileIdentifier: instanceProfileIdentifier
@@ -1261,7 +1261,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the specified migration project.  Required permissions: dms:DeleteMigrationProject. For more information, see Actions, resources, and condition keys for Database Migration Service.  The migration project must be closed before you can delete it.
     @Sendable
     @inlinable
-    public func deleteMigrationProject(_ input: DeleteMigrationProjectMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMigrationProjectResponse {
+    public func deleteMigrationProject(_ input: DeleteMigrationProjectMessage, logger: Logger = .current) async throws -> DeleteMigrationProjectResponse {
         try await self.client.execute(
             operation: "DeleteMigrationProject", 
             path: "/", 
@@ -1279,7 +1279,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteMigrationProject(
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMigrationProjectResponse {
         let input = DeleteMigrationProjectMessage(
             migrationProjectIdentifier: migrationProjectIdentifier
@@ -1290,7 +1290,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes an DMS Serverless replication configuration. This effectively deprovisions any and all replications that use this configuration. You can't delete the configuration for an DMS Serverless replication that is ongoing. You can delete the configuration when the replication is in a non-RUNNING and non-STARTING state.
     @Sendable
     @inlinable
-    public func deleteReplicationConfig(_ input: DeleteReplicationConfigMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationConfigResponse {
+    public func deleteReplicationConfig(_ input: DeleteReplicationConfigMessage, logger: Logger = .current) async throws -> DeleteReplicationConfigResponse {
         try await self.client.execute(
             operation: "DeleteReplicationConfig", 
             path: "/", 
@@ -1308,7 +1308,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteReplicationConfig(
         replicationConfigArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationConfigResponse {
         let input = DeleteReplicationConfigMessage(
             replicationConfigArn: replicationConfigArn
@@ -1319,7 +1319,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the specified replication instance.  You must delete any migration tasks that are associated with the replication instance before you can delete it.
     @Sendable
     @inlinable
-    public func deleteReplicationInstance(_ input: DeleteReplicationInstanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationInstanceResponse {
+    public func deleteReplicationInstance(_ input: DeleteReplicationInstanceMessage, logger: Logger = .current) async throws -> DeleteReplicationInstanceResponse {
         try await self.client.execute(
             operation: "DeleteReplicationInstance", 
             path: "/", 
@@ -1337,7 +1337,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteReplicationInstance(
         replicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationInstanceResponse {
         let input = DeleteReplicationInstanceMessage(
             replicationInstanceArn: replicationInstanceArn
@@ -1348,7 +1348,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes a subnet group.
     @Sendable
     @inlinable
-    public func deleteReplicationSubnetGroup(_ input: DeleteReplicationSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationSubnetGroupResponse {
+    public func deleteReplicationSubnetGroup(_ input: DeleteReplicationSubnetGroupMessage, logger: Logger = .current) async throws -> DeleteReplicationSubnetGroupResponse {
         try await self.client.execute(
             operation: "DeleteReplicationSubnetGroup", 
             path: "/", 
@@ -1366,7 +1366,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteReplicationSubnetGroup(
         replicationSubnetGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationSubnetGroupResponse {
         let input = DeleteReplicationSubnetGroupMessage(
             replicationSubnetGroupIdentifier: replicationSubnetGroupIdentifier
@@ -1377,7 +1377,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the specified replication task.
     @Sendable
     @inlinable
-    public func deleteReplicationTask(_ input: DeleteReplicationTaskMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationTaskResponse {
+    public func deleteReplicationTask(_ input: DeleteReplicationTaskMessage, logger: Logger = .current) async throws -> DeleteReplicationTaskResponse {
         try await self.client.execute(
             operation: "DeleteReplicationTask", 
             path: "/", 
@@ -1395,7 +1395,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteReplicationTask(
         replicationTaskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationTaskResponse {
         let input = DeleteReplicationTaskMessage(
             replicationTaskArn: replicationTaskArn
@@ -1406,7 +1406,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Deletes the record of a single premigration assessment run. This operation removes all metadata that DMS maintains about this assessment run. However, the operation leaves untouched all information about this assessment run that is stored in your Amazon S3 bucket.
     @Sendable
     @inlinable
-    public func deleteReplicationTaskAssessmentRun(_ input: DeleteReplicationTaskAssessmentRunMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationTaskAssessmentRunResponse {
+    public func deleteReplicationTaskAssessmentRun(_ input: DeleteReplicationTaskAssessmentRunMessage, logger: Logger = .current) async throws -> DeleteReplicationTaskAssessmentRunResponse {
         try await self.client.execute(
             operation: "DeleteReplicationTaskAssessmentRun", 
             path: "/", 
@@ -1424,7 +1424,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func deleteReplicationTaskAssessmentRun(
         replicationTaskAssessmentRunArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationTaskAssessmentRunResponse {
         let input = DeleteReplicationTaskAssessmentRunMessage(
             replicationTaskAssessmentRunArn: replicationTaskAssessmentRunArn
@@ -1435,7 +1435,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Lists all of the DMS attributes for a customer account. These attributes include DMS quotas for the account and a unique account identifier in a particular DMS region. DMS quotas include a list of resource quotas supported by the account, such as the number of replication instances allowed. The description for each resource quota, includes the quota name, current usage toward that quota, and the quota's maximum value. DMS uses the unique account identifier to name each artifact used by DMS in the given region. This command does not take any parameters.
     @Sendable
     @inlinable
-    public func describeAccountAttributes(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountAttributesResponse {
+    public func describeAccountAttributes(logger: Logger = .current) async throws -> DescribeAccountAttributesResponse {
         try await self.client.execute(
             operation: "DescribeAccountAttributes", 
             path: "/", 
@@ -1448,7 +1448,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Provides a list of individual assessments that you can specify for a new premigration assessment run, given one or more parameters. If you specify an existing migration task, this operation provides the default individual assessments you can specify for that task. Otherwise, the specified parameters model elements of a possible migration task on which to base a premigration assessment run. To use these migration task modeling parameters, you must specify an existing replication instance, a source database engine, a target database engine, and a migration type. This combination of parameters potentially limits the default individual assessments available for an assessment run created for a corresponding migration task. If you specify no parameters, this operation provides a list of all possible individual assessments that you can specify for an assessment run. If you specify any one of the task modeling parameters, you must specify all of them or the operation cannot provide a list of individual assessments. The only parameter that you can specify alone is for an existing migration task. The specified task definition then determines the default list of individual assessments that you can specify in an assessment run for the task.
     @Sendable
     @inlinable
-    public func describeApplicableIndividualAssessments(_ input: DescribeApplicableIndividualAssessmentsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicableIndividualAssessmentsResponse {
+    public func describeApplicableIndividualAssessments(_ input: DescribeApplicableIndividualAssessmentsMessage, logger: Logger = .current) async throws -> DescribeApplicableIndividualAssessmentsResponse {
         try await self.client.execute(
             operation: "DescribeApplicableIndividualAssessments", 
             path: "/", 
@@ -1480,7 +1480,7 @@ public struct DatabaseMigrationService: AWSService {
         replicationTaskArn: String? = nil,
         sourceEngineName: String? = nil,
         targetEngineName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicableIndividualAssessmentsResponse {
         let input = DescribeApplicableIndividualAssessmentsMessage(
             marker: marker, 
@@ -1498,7 +1498,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Provides a description of the certificate.
     @Sendable
     @inlinable
-    public func describeCertificates(_ input: DescribeCertificatesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificatesResponse {
+    public func describeCertificates(_ input: DescribeCertificatesMessage, logger: Logger = .current) async throws -> DescribeCertificatesResponse {
         try await self.client.execute(
             operation: "DescribeCertificates", 
             path: "/", 
@@ -1520,7 +1520,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificatesResponse {
         let input = DescribeCertificatesMessage(
             filters: filters, 
@@ -1533,7 +1533,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Describes the status of the connections that have been made between the replication instance and an endpoint. Connections are created when you test an endpoint.
     @Sendable
     @inlinable
-    public func describeConnections(_ input: DescribeConnectionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectionsResponse {
+    public func describeConnections(_ input: DescribeConnectionsMessage, logger: Logger = .current) async throws -> DescribeConnectionsResponse {
         try await self.client.execute(
             operation: "DescribeConnections", 
             path: "/", 
@@ -1555,7 +1555,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectionsResponse {
         let input = DescribeConnectionsMessage(
             filters: filters, 
@@ -1568,7 +1568,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns configuration parameters for a schema conversion project.  Required permissions: dms:DescribeConversionConfiguration. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeConversionConfiguration(_ input: DescribeConversionConfigurationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConversionConfigurationResponse {
+    public func describeConversionConfiguration(_ input: DescribeConversionConfigurationMessage, logger: Logger = .current) async throws -> DescribeConversionConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeConversionConfiguration", 
             path: "/", 
@@ -1586,7 +1586,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func describeConversionConfiguration(
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConversionConfigurationResponse {
         let input = DescribeConversionConfigurationMessage(
             migrationProjectIdentifier: migrationProjectIdentifier
@@ -1597,7 +1597,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about data migrations.
     @Sendable
     @inlinable
-    public func describeDataMigrations(_ input: DescribeDataMigrationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataMigrationsResponse {
+    public func describeDataMigrations(_ input: DescribeDataMigrationsMessage, logger: Logger = .current) async throws -> DescribeDataMigrationsResponse {
         try await self.client.execute(
             operation: "DescribeDataMigrations", 
             path: "/", 
@@ -1623,7 +1623,7 @@ public struct DatabaseMigrationService: AWSService {
         maxRecords: Int? = nil,
         withoutSettings: Bool? = nil,
         withoutStatistics: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataMigrationsResponse {
         let input = DescribeDataMigrationsMessage(
             filters: filters, 
@@ -1638,7 +1638,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of data providers for your account in the current region.  Required permissions: dms:ListDataProviders. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeDataProviders(_ input: DescribeDataProvidersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataProvidersResponse {
+    public func describeDataProviders(_ input: DescribeDataProvidersMessage, logger: Logger = .current) async throws -> DescribeDataProvidersResponse {
         try await self.client.execute(
             operation: "DescribeDataProviders", 
             path: "/", 
@@ -1660,7 +1660,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataProvidersResponse {
         let input = DescribeDataProvidersMessage(
             filters: filters, 
@@ -1673,7 +1673,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about the possible endpoint settings available when you create an endpoint for a specific database engine.
     @Sendable
     @inlinable
-    public func describeEndpointSettings(_ input: DescribeEndpointSettingsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointSettingsResponse {
+    public func describeEndpointSettings(_ input: DescribeEndpointSettingsMessage, logger: Logger = .current) async throws -> DescribeEndpointSettingsResponse {
         try await self.client.execute(
             operation: "DescribeEndpointSettings", 
             path: "/", 
@@ -1695,7 +1695,7 @@ public struct DatabaseMigrationService: AWSService {
         engineName: String,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointSettingsResponse {
         let input = DescribeEndpointSettingsMessage(
             engineName: engineName, 
@@ -1708,7 +1708,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about the type of endpoints available.
     @Sendable
     @inlinable
-    public func describeEndpointTypes(_ input: DescribeEndpointTypesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointTypesResponse {
+    public func describeEndpointTypes(_ input: DescribeEndpointTypesMessage, logger: Logger = .current) async throws -> DescribeEndpointTypesResponse {
         try await self.client.execute(
             operation: "DescribeEndpointTypes", 
             path: "/", 
@@ -1730,7 +1730,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointTypesResponse {
         let input = DescribeEndpointTypesMessage(
             filters: filters, 
@@ -1743,7 +1743,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about the endpoints for your account in the current region.
     @Sendable
     @inlinable
-    public func describeEndpoints(_ input: DescribeEndpointsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointsResponse {
+    public func describeEndpoints(_ input: DescribeEndpointsMessage, logger: Logger = .current) async throws -> DescribeEndpointsResponse {
         try await self.client.execute(
             operation: "DescribeEndpoints", 
             path: "/", 
@@ -1765,7 +1765,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointsResponse {
         let input = DescribeEndpointsMessage(
             filters: filters, 
@@ -1778,7 +1778,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about the replication instance versions used in the project.
     @Sendable
     @inlinable
-    public func describeEngineVersions(_ input: DescribeEngineVersionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEngineVersionsResponse {
+    public func describeEngineVersions(_ input: DescribeEngineVersionsMessage, logger: Logger = .current) async throws -> DescribeEngineVersionsResponse {
         try await self.client.execute(
             operation: "DescribeEngineVersions", 
             path: "/", 
@@ -1798,7 +1798,7 @@ public struct DatabaseMigrationService: AWSService {
     public func describeEngineVersions(
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEngineVersionsResponse {
         let input = DescribeEngineVersionsMessage(
             marker: marker, 
@@ -1810,7 +1810,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Lists categories for all event source types, or, if specified, for a specified source type. You can see a list of the event categories and source types in Working with Events and Notifications in the Database Migration Service User Guide.
     @Sendable
     @inlinable
-    public func describeEventCategories(_ input: DescribeEventCategoriesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventCategoriesResponse {
+    public func describeEventCategories(_ input: DescribeEventCategoriesMessage, logger: Logger = .current) async throws -> DescribeEventCategoriesResponse {
         try await self.client.execute(
             operation: "DescribeEventCategories", 
             path: "/", 
@@ -1830,7 +1830,7 @@ public struct DatabaseMigrationService: AWSService {
     public func describeEventCategories(
         filters: [Filter]? = nil,
         sourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventCategoriesResponse {
         let input = DescribeEventCategoriesMessage(
             filters: filters, 
@@ -1842,7 +1842,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Lists all the event subscriptions for a customer account. The description of a subscription includes SubscriptionName, SNSTopicARN, CustomerID, SourceType, SourceID, CreationTime, and Status.  If you specify SubscriptionName, this action lists the description for that subscription.
     @Sendable
     @inlinable
-    public func describeEventSubscriptions(_ input: DescribeEventSubscriptionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventSubscriptionsResponse {
+    public func describeEventSubscriptions(_ input: DescribeEventSubscriptionsMessage, logger: Logger = .current) async throws -> DescribeEventSubscriptionsResponse {
         try await self.client.execute(
             operation: "DescribeEventSubscriptions", 
             path: "/", 
@@ -1866,7 +1866,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventSubscriptionsResponse {
         let input = DescribeEventSubscriptionsMessage(
             filters: filters, 
@@ -1880,7 +1880,7 @@ public struct DatabaseMigrationService: AWSService {
     ///  Lists events for a given source identifier and source type. You can also specify a start and end time. For more information on DMS events, see Working with Events and Notifications in the Database Migration Service User Guide.
     @Sendable
     @inlinable
-    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventsResponse {
+    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = .current) async throws -> DescribeEventsResponse {
         try await self.client.execute(
             operation: "DescribeEvents", 
             path: "/", 
@@ -1914,7 +1914,7 @@ public struct DatabaseMigrationService: AWSService {
         sourceIdentifier: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventsResponse {
         let input = DescribeEventsMessage(
             duration: duration, 
@@ -1933,7 +1933,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of extension pack installation requests for a migration project, initiated by StartExtensionPackAssociation.  Required permissions: dms:ListExtensionPacks. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeExtensionPackAssociations(_ input: DescribeExtensionPackAssociationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExtensionPackAssociationsResponse {
+    public func describeExtensionPackAssociations(_ input: DescribeExtensionPackAssociationsMessage, logger: Logger = .current) async throws -> DescribeExtensionPackAssociationsResponse {
         try await self.client.execute(
             operation: "DescribeExtensionPackAssociations", 
             path: "/", 
@@ -1957,7 +1957,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExtensionPackAssociationsResponse {
         let input = DescribeExtensionPackAssociationsMessage(
             filters: filters, 
@@ -1973,7 +1973,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Returns a list of the Fleet Advisor collectors in your account.
     @Sendable
     @inlinable
-    public func describeFleetAdvisorCollectors(_ input: DescribeFleetAdvisorCollectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFleetAdvisorCollectorsResponse {
+    public func describeFleetAdvisorCollectors(_ input: DescribeFleetAdvisorCollectorsRequest, logger: Logger = .current) async throws -> DescribeFleetAdvisorCollectorsResponse {
         try await self.client.execute(
             operation: "DescribeFleetAdvisorCollectors", 
             path: "/", 
@@ -1997,7 +1997,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFleetAdvisorCollectorsResponse {
         let input = DescribeFleetAdvisorCollectorsRequest(
             filters: filters, 
@@ -2012,7 +2012,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Returns a list of Fleet Advisor databases in your account.
     @Sendable
     @inlinable
-    public func describeFleetAdvisorDatabases(_ input: DescribeFleetAdvisorDatabasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFleetAdvisorDatabasesResponse {
+    public func describeFleetAdvisorDatabases(_ input: DescribeFleetAdvisorDatabasesRequest, logger: Logger = .current) async throws -> DescribeFleetAdvisorDatabasesResponse {
         try await self.client.execute(
             operation: "DescribeFleetAdvisorDatabases", 
             path: "/", 
@@ -2036,7 +2036,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFleetAdvisorDatabasesResponse {
         let input = DescribeFleetAdvisorDatabasesRequest(
             filters: filters, 
@@ -2051,7 +2051,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Provides descriptions of large-scale assessment (LSA) analyses produced by your Fleet Advisor collectors.
     @Sendable
     @inlinable
-    public func describeFleetAdvisorLsaAnalysis(_ input: DescribeFleetAdvisorLsaAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFleetAdvisorLsaAnalysisResponse {
+    public func describeFleetAdvisorLsaAnalysis(_ input: DescribeFleetAdvisorLsaAnalysisRequest, logger: Logger = .current) async throws -> DescribeFleetAdvisorLsaAnalysisResponse {
         try await self.client.execute(
             operation: "DescribeFleetAdvisorLsaAnalysis", 
             path: "/", 
@@ -2073,7 +2073,7 @@ public struct DatabaseMigrationService: AWSService {
     public func describeFleetAdvisorLsaAnalysis(
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFleetAdvisorLsaAnalysisResponse {
         let input = DescribeFleetAdvisorLsaAnalysisRequest(
             maxRecords: maxRecords, 
@@ -2087,7 +2087,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Provides descriptions of the schemas discovered by your Fleet Advisor collectors.
     @Sendable
     @inlinable
-    public func describeFleetAdvisorSchemaObjectSummary(_ input: DescribeFleetAdvisorSchemaObjectSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFleetAdvisorSchemaObjectSummaryResponse {
+    public func describeFleetAdvisorSchemaObjectSummary(_ input: DescribeFleetAdvisorSchemaObjectSummaryRequest, logger: Logger = .current) async throws -> DescribeFleetAdvisorSchemaObjectSummaryResponse {
         try await self.client.execute(
             operation: "DescribeFleetAdvisorSchemaObjectSummary", 
             path: "/", 
@@ -2111,7 +2111,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFleetAdvisorSchemaObjectSummaryResponse {
         let input = DescribeFleetAdvisorSchemaObjectSummaryRequest(
             filters: filters, 
@@ -2126,7 +2126,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Returns a list of schemas detected by Fleet Advisor Collectors in your account.
     @Sendable
     @inlinable
-    public func describeFleetAdvisorSchemas(_ input: DescribeFleetAdvisorSchemasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFleetAdvisorSchemasResponse {
+    public func describeFleetAdvisorSchemas(_ input: DescribeFleetAdvisorSchemasRequest, logger: Logger = .current) async throws -> DescribeFleetAdvisorSchemasResponse {
         try await self.client.execute(
             operation: "DescribeFleetAdvisorSchemas", 
             path: "/", 
@@ -2150,7 +2150,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFleetAdvisorSchemasResponse {
         let input = DescribeFleetAdvisorSchemasRequest(
             filters: filters, 
@@ -2163,7 +2163,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of instance profiles for your account in the current region.  Required permissions: dms:ListInstanceProfiles. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeInstanceProfiles(_ input: DescribeInstanceProfilesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceProfilesResponse {
+    public func describeInstanceProfiles(_ input: DescribeInstanceProfilesMessage, logger: Logger = .current) async throws -> DescribeInstanceProfilesResponse {
         try await self.client.execute(
             operation: "DescribeInstanceProfiles", 
             path: "/", 
@@ -2185,7 +2185,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceProfilesResponse {
         let input = DescribeInstanceProfilesMessage(
             filters: filters, 
@@ -2198,7 +2198,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Gets detailed information about the specified metadata model, including its definition and corresponding converted objects in the target database if applicable.  Required permissions: dms:DescribeMetadataModel. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMetadataModel(_ input: DescribeMetadataModelMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetadataModelResponse {
+    public func describeMetadataModel(_ input: DescribeMetadataModelMessage, logger: Logger = .current) async throws -> DescribeMetadataModelResponse {
         try await self.client.execute(
             operation: "DescribeMetadataModel", 
             path: "/", 
@@ -2220,7 +2220,7 @@ public struct DatabaseMigrationService: AWSService {
         migrationProjectIdentifier: String,
         origin: OriginTypeValue,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetadataModelResponse {
         let input = DescribeMetadataModelMessage(
             migrationProjectIdentifier: migrationProjectIdentifier, 
@@ -2233,7 +2233,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of metadata model assessment requests for a migration project, initiated by StartMetadataModelAssessment.  Required permissions: dms:ListMetadataModelAssessments. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMetadataModelAssessments(_ input: DescribeMetadataModelAssessmentsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetadataModelAssessmentsResponse {
+    public func describeMetadataModelAssessments(_ input: DescribeMetadataModelAssessmentsMessage, logger: Logger = .current) async throws -> DescribeMetadataModelAssessmentsResponse {
         try await self.client.execute(
             operation: "DescribeMetadataModelAssessments", 
             path: "/", 
@@ -2257,7 +2257,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetadataModelAssessmentsResponse {
         let input = DescribeMetadataModelAssessmentsMessage(
             filters: filters, 
@@ -2271,7 +2271,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Gets a list of child metadata models for the specified metadata model in the database hierarchy.  Required permissions: dms:DescribeMetadataModelChildren. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMetadataModelChildren(_ input: DescribeMetadataModelChildrenMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetadataModelChildrenResponse {
+    public func describeMetadataModelChildren(_ input: DescribeMetadataModelChildrenMessage, logger: Logger = .current) async throws -> DescribeMetadataModelChildrenResponse {
         try await self.client.execute(
             operation: "DescribeMetadataModelChildren", 
             path: "/", 
@@ -2297,7 +2297,7 @@ public struct DatabaseMigrationService: AWSService {
         migrationProjectIdentifier: String,
         origin: OriginTypeValue,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetadataModelChildrenResponse {
         let input = DescribeMetadataModelChildrenMessage(
             marker: marker, 
@@ -2312,7 +2312,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of metadata model conversion requests for a migration project, initiated by StartMetadataModelConversion. To cancel a queued or in-progress request, call CancelMetadataModelConversion.  Required permissions: dms:ListMetadataModelConversions. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMetadataModelConversions(_ input: DescribeMetadataModelConversionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetadataModelConversionsResponse {
+    public func describeMetadataModelConversions(_ input: DescribeMetadataModelConversionsMessage, logger: Logger = .current) async throws -> DescribeMetadataModelConversionsResponse {
         try await self.client.execute(
             operation: "DescribeMetadataModelConversions", 
             path: "/", 
@@ -2336,7 +2336,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetadataModelConversionsResponse {
         let input = DescribeMetadataModelConversionsMessage(
             filters: filters, 
@@ -2350,7 +2350,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of metadata model creation requests for a migration project, initiated by StartMetadataModelCreation. To cancel a queued or in-progress request, call CancelMetadataModelCreation.  Required permissions: dms:DescribeMetadataModelCreations. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMetadataModelCreations(_ input: DescribeMetadataModelCreationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetadataModelCreationsResponse {
+    public func describeMetadataModelCreations(_ input: DescribeMetadataModelCreationsMessage, logger: Logger = .current) async throws -> DescribeMetadataModelCreationsResponse {
         try await self.client.execute(
             operation: "DescribeMetadataModelCreations", 
             path: "/", 
@@ -2374,7 +2374,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetadataModelCreationsResponse {
         let input = DescribeMetadataModelCreationsMessage(
             filters: filters, 
@@ -2388,7 +2388,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of metadata model export requests for a migration project, initiated by StartMetadataModelExportAsScript.  Required permissions: dms:ListMetadataModelExports. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMetadataModelExportsAsScript(_ input: DescribeMetadataModelExportsAsScriptMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetadataModelExportsAsScriptResponse {
+    public func describeMetadataModelExportsAsScript(_ input: DescribeMetadataModelExportsAsScriptMessage, logger: Logger = .current) async throws -> DescribeMetadataModelExportsAsScriptResponse {
         try await self.client.execute(
             operation: "DescribeMetadataModelExportsAsScript", 
             path: "/", 
@@ -2412,7 +2412,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetadataModelExportsAsScriptResponse {
         let input = DescribeMetadataModelExportsAsScriptMessage(
             filters: filters, 
@@ -2426,7 +2426,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of metadata model export requests for a migration project, initiated by StartMetadataModelExportToTarget.  Required permissions: dms:ListMetadataModelExports. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMetadataModelExportsToTarget(_ input: DescribeMetadataModelExportsToTargetMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetadataModelExportsToTargetResponse {
+    public func describeMetadataModelExportsToTarget(_ input: DescribeMetadataModelExportsToTargetMessage, logger: Logger = .current) async throws -> DescribeMetadataModelExportsToTargetResponse {
         try await self.client.execute(
             operation: "DescribeMetadataModelExportsToTarget", 
             path: "/", 
@@ -2450,7 +2450,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetadataModelExportsToTargetResponse {
         let input = DescribeMetadataModelExportsToTargetMessage(
             filters: filters, 
@@ -2464,7 +2464,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of metadata model import requests for a migration project, initiated by StartMetadataModelImport.  Required permissions: dms:DescribeMetadataModelImports. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMetadataModelImports(_ input: DescribeMetadataModelImportsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetadataModelImportsResponse {
+    public func describeMetadataModelImports(_ input: DescribeMetadataModelImportsMessage, logger: Logger = .current) async throws -> DescribeMetadataModelImportsResponse {
         try await self.client.execute(
             operation: "DescribeMetadataModelImports", 
             path: "/", 
@@ -2488,7 +2488,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetadataModelImportsResponse {
         let input = DescribeMetadataModelImportsMessage(
             filters: filters, 
@@ -2502,7 +2502,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of migration projects for your account in the current region.  Required permissions: dms:ListMigrationProjects. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func describeMigrationProjects(_ input: DescribeMigrationProjectsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMigrationProjectsResponse {
+    public func describeMigrationProjects(_ input: DescribeMigrationProjectsMessage, logger: Logger = .current) async throws -> DescribeMigrationProjectsResponse {
         try await self.client.execute(
             operation: "DescribeMigrationProjects", 
             path: "/", 
@@ -2524,7 +2524,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMigrationProjectsResponse {
         let input = DescribeMigrationProjectsMessage(
             filters: filters, 
@@ -2537,7 +2537,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about the replication instance types that can be created in the specified region.
     @Sendable
     @inlinable
-    public func describeOrderableReplicationInstances(_ input: DescribeOrderableReplicationInstancesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrderableReplicationInstancesResponse {
+    public func describeOrderableReplicationInstances(_ input: DescribeOrderableReplicationInstancesMessage, logger: Logger = .current) async throws -> DescribeOrderableReplicationInstancesResponse {
         try await self.client.execute(
             operation: "DescribeOrderableReplicationInstances", 
             path: "/", 
@@ -2557,7 +2557,7 @@ public struct DatabaseMigrationService: AWSService {
     public func describeOrderableReplicationInstances(
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrderableReplicationInstancesResponse {
         let input = DescribeOrderableReplicationInstancesMessage(
             marker: marker, 
@@ -2569,7 +2569,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a list of upcoming maintenance events for replication instances in your account in the current Region.
     @Sendable
     @inlinable
-    public func describePendingMaintenanceActions(_ input: DescribePendingMaintenanceActionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePendingMaintenanceActionsResponse {
+    public func describePendingMaintenanceActions(_ input: DescribePendingMaintenanceActionsMessage, logger: Logger = .current) async throws -> DescribePendingMaintenanceActionsResponse {
         try await self.client.execute(
             operation: "DescribePendingMaintenanceActions", 
             path: "/", 
@@ -2593,7 +2593,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         replicationInstanceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePendingMaintenanceActionsResponse {
         let input = DescribePendingMaintenanceActionsMessage(
             filters: filters, 
@@ -2609,7 +2609,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Returns a paginated list of limitations for recommendations of target Amazon Web Services engines.
     @Sendable
     @inlinable
-    public func describeRecommendationLimitations(_ input: DescribeRecommendationLimitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRecommendationLimitationsResponse {
+    public func describeRecommendationLimitations(_ input: DescribeRecommendationLimitationsRequest, logger: Logger = .current) async throws -> DescribeRecommendationLimitationsResponse {
         try await self.client.execute(
             operation: "DescribeRecommendationLimitations", 
             path: "/", 
@@ -2633,7 +2633,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRecommendationLimitationsResponse {
         let input = DescribeRecommendationLimitationsRequest(
             filters: filters, 
@@ -2648,7 +2648,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Returns a paginated list of target engine recommendations for your source databases.
     @Sendable
     @inlinable
-    public func describeRecommendations(_ input: DescribeRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRecommendationsResponse {
+    public func describeRecommendations(_ input: DescribeRecommendationsRequest, logger: Logger = .current) async throws -> DescribeRecommendationsResponse {
         try await self.client.execute(
             operation: "DescribeRecommendations", 
             path: "/", 
@@ -2672,7 +2672,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRecommendationsResponse {
         let input = DescribeRecommendationsRequest(
             filters: filters, 
@@ -2685,7 +2685,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns the status of the RefreshSchemas operation.
     @Sendable
     @inlinable
-    public func describeRefreshSchemasStatus(_ input: DescribeRefreshSchemasStatusMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRefreshSchemasStatusResponse {
+    public func describeRefreshSchemasStatus(_ input: DescribeRefreshSchemasStatusMessage, logger: Logger = .current) async throws -> DescribeRefreshSchemasStatusResponse {
         try await self.client.execute(
             operation: "DescribeRefreshSchemasStatus", 
             path: "/", 
@@ -2703,7 +2703,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func describeRefreshSchemasStatus(
         endpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRefreshSchemasStatusResponse {
         let input = DescribeRefreshSchemasStatusMessage(
             endpointArn: endpointArn
@@ -2714,7 +2714,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns one or more existing DMS Serverless replication configurations as a list of structures.
     @Sendable
     @inlinable
-    public func describeReplicationConfigs(_ input: DescribeReplicationConfigsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationConfigsResponse {
+    public func describeReplicationConfigs(_ input: DescribeReplicationConfigsMessage, logger: Logger = .current) async throws -> DescribeReplicationConfigsResponse {
         try await self.client.execute(
             operation: "DescribeReplicationConfigs", 
             path: "/", 
@@ -2736,7 +2736,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationConfigsResponse {
         let input = DescribeReplicationConfigsMessage(
             filters: filters, 
@@ -2749,7 +2749,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about the task logs for the specified task.
     @Sendable
     @inlinable
-    public func describeReplicationInstanceTaskLogs(_ input: DescribeReplicationInstanceTaskLogsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationInstanceTaskLogsResponse {
+    public func describeReplicationInstanceTaskLogs(_ input: DescribeReplicationInstanceTaskLogsMessage, logger: Logger = .current) async throws -> DescribeReplicationInstanceTaskLogsResponse {
         try await self.client.execute(
             operation: "DescribeReplicationInstanceTaskLogs", 
             path: "/", 
@@ -2771,7 +2771,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         replicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationInstanceTaskLogsResponse {
         let input = DescribeReplicationInstanceTaskLogsMessage(
             marker: marker, 
@@ -2784,7 +2784,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about replication instances for your account in the current region.
     @Sendable
     @inlinable
-    public func describeReplicationInstances(_ input: DescribeReplicationInstancesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationInstancesResponse {
+    public func describeReplicationInstances(_ input: DescribeReplicationInstancesMessage, logger: Logger = .current) async throws -> DescribeReplicationInstancesResponse {
         try await self.client.execute(
             operation: "DescribeReplicationInstances", 
             path: "/", 
@@ -2806,7 +2806,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationInstancesResponse {
         let input = DescribeReplicationInstancesMessage(
             filters: filters, 
@@ -2819,7 +2819,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about the replication subnet groups.
     @Sendable
     @inlinable
-    public func describeReplicationSubnetGroups(_ input: DescribeReplicationSubnetGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationSubnetGroupsResponse {
+    public func describeReplicationSubnetGroups(_ input: DescribeReplicationSubnetGroupsMessage, logger: Logger = .current) async throws -> DescribeReplicationSubnetGroupsResponse {
         try await self.client.execute(
             operation: "DescribeReplicationSubnetGroups", 
             path: "/", 
@@ -2841,7 +2841,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationSubnetGroupsResponse {
         let input = DescribeReplicationSubnetGroupsMessage(
             filters: filters, 
@@ -2854,7 +2854,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns table and schema statistics for one or more provisioned replications that use a given DMS Serverless replication configuration.
     @Sendable
     @inlinable
-    public func describeReplicationTableStatistics(_ input: DescribeReplicationTableStatisticsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationTableStatisticsResponse {
+    public func describeReplicationTableStatistics(_ input: DescribeReplicationTableStatisticsMessage, logger: Logger = .current) async throws -> DescribeReplicationTableStatisticsResponse {
         try await self.client.execute(
             operation: "DescribeReplicationTableStatistics", 
             path: "/", 
@@ -2878,7 +2878,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         replicationConfigArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationTableStatisticsResponse {
         let input = DescribeReplicationTableStatisticsMessage(
             filters: filters, 
@@ -2892,7 +2892,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns the task assessment results from the Amazon S3 bucket that DMS creates in your Amazon Web Services account. This action always returns the latest results. For more information about DMS task assessments, see Creating a task assessment report in the Database Migration Service User Guide.
     @Sendable
     @inlinable
-    public func describeReplicationTaskAssessmentResults(_ input: DescribeReplicationTaskAssessmentResultsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationTaskAssessmentResultsResponse {
+    public func describeReplicationTaskAssessmentResults(_ input: DescribeReplicationTaskAssessmentResultsMessage, logger: Logger = .current) async throws -> DescribeReplicationTaskAssessmentResultsResponse {
         try await self.client.execute(
             operation: "DescribeReplicationTaskAssessmentResults", 
             path: "/", 
@@ -2914,7 +2914,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         replicationTaskArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationTaskAssessmentResultsResponse {
         let input = DescribeReplicationTaskAssessmentResultsMessage(
             marker: marker, 
@@ -2927,7 +2927,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of premigration assessment runs based on filter settings. These filter settings can specify a combination of premigration assessment runs, migration tasks, replication instances, and assessment run status values.  This operation doesn't return information about individual assessments. For this information, see the DescribeReplicationTaskIndividualAssessments operation.
     @Sendable
     @inlinable
-    public func describeReplicationTaskAssessmentRuns(_ input: DescribeReplicationTaskAssessmentRunsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationTaskAssessmentRunsResponse {
+    public func describeReplicationTaskAssessmentRuns(_ input: DescribeReplicationTaskAssessmentRunsMessage, logger: Logger = .current) async throws -> DescribeReplicationTaskAssessmentRunsResponse {
         try await self.client.execute(
             operation: "DescribeReplicationTaskAssessmentRuns", 
             path: "/", 
@@ -2949,7 +2949,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationTaskAssessmentRunsResponse {
         let input = DescribeReplicationTaskAssessmentRunsMessage(
             filters: filters, 
@@ -2962,7 +2962,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns a paginated list of individual assessments based on filter settings. These filter settings can specify a combination of premigration assessment runs, migration tasks, and assessment status values.
     @Sendable
     @inlinable
-    public func describeReplicationTaskIndividualAssessments(_ input: DescribeReplicationTaskIndividualAssessmentsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationTaskIndividualAssessmentsResponse {
+    public func describeReplicationTaskIndividualAssessments(_ input: DescribeReplicationTaskIndividualAssessmentsMessage, logger: Logger = .current) async throws -> DescribeReplicationTaskIndividualAssessmentsResponse {
         try await self.client.execute(
             operation: "DescribeReplicationTaskIndividualAssessments", 
             path: "/", 
@@ -2984,7 +2984,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationTaskIndividualAssessmentsResponse {
         let input = DescribeReplicationTaskIndividualAssessmentsMessage(
             filters: filters, 
@@ -2997,7 +2997,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about replication tasks for your account in the current region.
     @Sendable
     @inlinable
-    public func describeReplicationTasks(_ input: DescribeReplicationTasksMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationTasksResponse {
+    public func describeReplicationTasks(_ input: DescribeReplicationTasksMessage, logger: Logger = .current) async throws -> DescribeReplicationTasksResponse {
         try await self.client.execute(
             operation: "DescribeReplicationTasks", 
             path: "/", 
@@ -3021,7 +3021,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         withoutSettings: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationTasksResponse {
         let input = DescribeReplicationTasksMessage(
             filters: filters, 
@@ -3035,7 +3035,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Provides details on replication progress by returning status information for one or more provisioned DMS Serverless replications.
     @Sendable
     @inlinable
-    public func describeReplications(_ input: DescribeReplicationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationsResponse {
+    public func describeReplications(_ input: DescribeReplicationsMessage, logger: Logger = .current) async throws -> DescribeReplicationsResponse {
         try await self.client.execute(
             operation: "DescribeReplications", 
             path: "/", 
@@ -3057,7 +3057,7 @@ public struct DatabaseMigrationService: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationsResponse {
         let input = DescribeReplicationsMessage(
             filters: filters, 
@@ -3070,7 +3070,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns information about the schema for the specified endpoint.
     @Sendable
     @inlinable
-    public func describeSchemas(_ input: DescribeSchemasMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSchemasResponse {
+    public func describeSchemas(_ input: DescribeSchemasMessage, logger: Logger = .current) async throws -> DescribeSchemasResponse {
         try await self.client.execute(
             operation: "DescribeSchemas", 
             path: "/", 
@@ -3092,7 +3092,7 @@ public struct DatabaseMigrationService: AWSService {
         endpointArn: String,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSchemasResponse {
         let input = DescribeSchemasMessage(
             endpointArn: endpointArn, 
@@ -3105,7 +3105,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Returns table statistics on the database migration task, including table name, rows inserted, rows updated, and rows deleted. Note that the "last updated" column the DMS console only indicates the time that DMS last updated the table statistics record for a table. It does not indicate the time of the last update to the table.
     @Sendable
     @inlinable
-    public func describeTableStatistics(_ input: DescribeTableStatisticsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTableStatisticsResponse {
+    public func describeTableStatistics(_ input: DescribeTableStatisticsMessage, logger: Logger = .current) async throws -> DescribeTableStatisticsResponse {
         try await self.client.execute(
             operation: "DescribeTableStatistics", 
             path: "/", 
@@ -3129,7 +3129,7 @@ public struct DatabaseMigrationService: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         replicationTaskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTableStatisticsResponse {
         let input = DescribeTableStatisticsMessage(
             filters: filters, 
@@ -3143,7 +3143,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Saves a copy of a database migration assessment report to your Amazon S3 bucket. DMS can save your assessment report as a comma-separated value (CSV) or a PDF file.   Required permissions: dms:ExportMetadataModelAssessment. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func exportMetadataModelAssessment(_ input: ExportMetadataModelAssessmentMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportMetadataModelAssessmentResponse {
+    public func exportMetadataModelAssessment(_ input: ExportMetadataModelAssessmentMessage, logger: Logger = .current) async throws -> ExportMetadataModelAssessmentResponse {
         try await self.client.execute(
             operation: "ExportMetadataModelAssessment", 
             path: "/", 
@@ -3167,7 +3167,7 @@ public struct DatabaseMigrationService: AWSService {
         fileName: String? = nil,
         migrationProjectIdentifier: String,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportMetadataModelAssessmentResponse {
         let input = ExportMetadataModelAssessmentMessage(
             assessmentReportTypes: assessmentReportTypes, 
@@ -3181,7 +3181,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Converts source selection rules into their target counterparts for schema conversion operations.  Required permissions: dms:GetTargetSelectionRules. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func getTargetSelectionRules(_ input: GetTargetSelectionRulesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTargetSelectionRulesResponse {
+    public func getTargetSelectionRules(_ input: GetTargetSelectionRulesMessage, logger: Logger = .current) async throws -> GetTargetSelectionRulesResponse {
         try await self.client.execute(
             operation: "GetTargetSelectionRules", 
             path: "/", 
@@ -3201,7 +3201,7 @@ public struct DatabaseMigrationService: AWSService {
     public func getTargetSelectionRules(
         migrationProjectIdentifier: String,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTargetSelectionRulesResponse {
         let input = GetTargetSelectionRulesMessage(
             migrationProjectIdentifier: migrationProjectIdentifier, 
@@ -3213,7 +3213,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Uploads the specified certificate.
     @Sendable
     @inlinable
-    public func importCertificate(_ input: ImportCertificateMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportCertificateResponse {
+    public func importCertificate(_ input: ImportCertificateMessage, logger: Logger = .current) async throws -> ImportCertificateResponse {
         try await self.client.execute(
             operation: "ImportCertificate", 
             path: "/", 
@@ -3239,7 +3239,7 @@ public struct DatabaseMigrationService: AWSService {
         certificateWallet: AWSBase64Data? = nil,
         kmsKeyId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportCertificateResponse {
         let input = ImportCertificateMessage(
             certificateIdentifier: certificateIdentifier, 
@@ -3254,7 +3254,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Lists all metadata tags attached to an DMS resource, including replication instance, endpoint, subnet group, and migration task. For more information, see  Tag  data type description.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceMessage, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -3274,7 +3274,7 @@ public struct DatabaseMigrationService: AWSService {
     public func listTagsForResource(
         resourceArn: String? = nil,
         resourceArnList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceMessage(
             resourceArn: resourceArn, 
@@ -3286,7 +3286,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies the specified schema conversion configuration using the provided parameters.   Required permissions: dms:UpdateConversionConfiguration. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func modifyConversionConfiguration(_ input: ModifyConversionConfigurationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyConversionConfigurationResponse {
+    public func modifyConversionConfiguration(_ input: ModifyConversionConfigurationMessage, logger: Logger = .current) async throws -> ModifyConversionConfigurationResponse {
         try await self.client.execute(
             operation: "ModifyConversionConfiguration", 
             path: "/", 
@@ -3306,7 +3306,7 @@ public struct DatabaseMigrationService: AWSService {
     public func modifyConversionConfiguration(
         conversionConfiguration: String,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyConversionConfigurationResponse {
         let input = ModifyConversionConfigurationMessage(
             conversionConfiguration: conversionConfiguration, 
@@ -3318,7 +3318,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies an existing DMS data migration.
     @Sendable
     @inlinable
-    public func modifyDataMigration(_ input: ModifyDataMigrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDataMigrationResponse {
+    public func modifyDataMigration(_ input: ModifyDataMigrationMessage, logger: Logger = .current) async throws -> ModifyDataMigrationResponse {
         try await self.client.execute(
             operation: "ModifyDataMigration", 
             path: "/", 
@@ -3352,7 +3352,7 @@ public struct DatabaseMigrationService: AWSService {
         serviceAccessRoleArn: String? = nil,
         sourceDataSettings: [SourceDataSetting]? = nil,
         targetDataSettings: [TargetDataSetting]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyDataMigrationResponse {
         let input = ModifyDataMigrationMessage(
             dataMigrationIdentifier: dataMigrationIdentifier, 
@@ -3371,7 +3371,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies the specified data provider using the provided settings.  Required permissions: dms:UpdateDataProvider. For more information, see Actions, resources, and condition keys for Database Migration Service.  You must remove the data provider from all migration projects before you can modify it.
     @Sendable
     @inlinable
-    public func modifyDataProvider(_ input: ModifyDataProviderMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDataProviderResponse {
+    public func modifyDataProvider(_ input: ModifyDataProviderMessage, logger: Logger = .current) async throws -> ModifyDataProviderResponse {
         try await self.client.execute(
             operation: "ModifyDataProvider", 
             path: "/", 
@@ -3401,7 +3401,7 @@ public struct DatabaseMigrationService: AWSService {
         exactSettings: Bool? = nil,
         settings: DataProviderSettings? = nil,
         virtual: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyDataProviderResponse {
         let input = ModifyDataProviderMessage(
             dataProviderIdentifier: dataProviderIdentifier, 
@@ -3418,7 +3418,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies the specified endpoint.  For a MySQL source or target endpoint, don't explicitly specify the database using the DatabaseName request parameter on the ModifyEndpoint API call. Specifying DatabaseName when you modify a MySQL endpoint replicates all the task tables to this single database. For MySQL endpoints, you specify the database only when you specify the schema in the table-mapping rules of the DMS task.
     @Sendable
     @inlinable
-    public func modifyEndpoint(_ input: ModifyEndpointMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyEndpointResponse {
+    public func modifyEndpoint(_ input: ModifyEndpointMessage, logger: Logger = .current) async throws -> ModifyEndpointResponse {
         try await self.client.execute(
             operation: "ModifyEndpoint", 
             path: "/", 
@@ -3502,7 +3502,7 @@ public struct DatabaseMigrationService: AWSService {
         sybaseSettings: SybaseSettings? = nil,
         timestreamSettings: TimestreamSettings? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyEndpointResponse {
         let input = ModifyEndpointMessage(
             certificateArn: certificateArn, 
@@ -3546,7 +3546,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies an existing DMS event notification subscription.
     @Sendable
     @inlinable
-    public func modifyEventSubscription(_ input: ModifyEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyEventSubscriptionResponse {
+    public func modifyEventSubscription(_ input: ModifyEventSubscriptionMessage, logger: Logger = .current) async throws -> ModifyEventSubscriptionResponse {
         try await self.client.execute(
             operation: "ModifyEventSubscription", 
             path: "/", 
@@ -3572,7 +3572,7 @@ public struct DatabaseMigrationService: AWSService {
         snsTopicArn: String? = nil,
         sourceType: String? = nil,
         subscriptionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyEventSubscriptionResponse {
         let input = ModifyEventSubscriptionMessage(
             enabled: enabled, 
@@ -3587,7 +3587,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies the specified instance profile using the provided parameters.  Required permissions: dms:UpdateInstanceProfile. For more information, see Actions, resources, and condition keys for Database Migration Service.  All migration projects associated with the instance profile must be deleted or modified before you can modify the instance profile.
     @Sendable
     @inlinable
-    public func modifyInstanceProfile(_ input: ModifyInstanceProfileMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyInstanceProfileResponse {
+    public func modifyInstanceProfile(_ input: ModifyInstanceProfileMessage, logger: Logger = .current) async throws -> ModifyInstanceProfileResponse {
         try await self.client.execute(
             operation: "ModifyInstanceProfile", 
             path: "/", 
@@ -3621,7 +3621,7 @@ public struct DatabaseMigrationService: AWSService {
         publiclyAccessible: Bool? = nil,
         subnetGroupIdentifier: String? = nil,
         vpcSecurityGroups: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyInstanceProfileResponse {
         let input = ModifyInstanceProfileMessage(
             availabilityZone: availabilityZone, 
@@ -3640,7 +3640,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies the specified migration project using the provided parameters.  Required permissions: dms:UpdateMigrationProject. For more information, see Actions, resources, and condition keys for Database Migration Service.  The migration project must be closed before you can modify it.
     @Sendable
     @inlinable
-    public func modifyMigrationProject(_ input: ModifyMigrationProjectMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyMigrationProjectResponse {
+    public func modifyMigrationProject(_ input: ModifyMigrationProjectMessage, logger: Logger = .current) async throws -> ModifyMigrationProjectResponse {
         try await self.client.execute(
             operation: "ModifyMigrationProject", 
             path: "/", 
@@ -3672,7 +3672,7 @@ public struct DatabaseMigrationService: AWSService {
         sourceDataProviderDescriptors: [DataProviderDescriptorDefinition]? = nil,
         targetDataProviderDescriptors: [DataProviderDescriptorDefinition]? = nil,
         transformationRules: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyMigrationProjectResponse {
         let input = ModifyMigrationProjectMessage(
             description: description, 
@@ -3690,7 +3690,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies an existing DMS Serverless replication configuration that you can use to start a replication. This command includes input validation and logic to check the state of any replication that uses this configuration. You can only modify a replication configuration before any replication that uses it has started. As soon as you have initially started a replication with a given configuiration, you can't modify that configuration, even if you stop it. Other run statuses that allow you to run this command include FAILED and CREATED. A provisioning state that allows you to run this command is FAILED_PROVISION.
     @Sendable
     @inlinable
-    public func modifyReplicationConfig(_ input: ModifyReplicationConfigMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyReplicationConfigResponse {
+    public func modifyReplicationConfig(_ input: ModifyReplicationConfigMessage, logger: Logger = .current) async throws -> ModifyReplicationConfigResponse {
         try await self.client.execute(
             operation: "ModifyReplicationConfig", 
             path: "/", 
@@ -3724,7 +3724,7 @@ public struct DatabaseMigrationService: AWSService {
         supplementalSettings: String? = nil,
         tableMappings: String? = nil,
         targetEndpointArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyReplicationConfigResponse {
         let input = ModifyReplicationConfigMessage(
             computeConfig: computeConfig, 
@@ -3743,7 +3743,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies the replication instance to apply new settings. You can change one or more parameters by specifying these parameters and the new values in the request. Some settings are applied during the maintenance window.
     @Sendable
     @inlinable
-    public func modifyReplicationInstance(_ input: ModifyReplicationInstanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyReplicationInstanceResponse {
+    public func modifyReplicationInstance(_ input: ModifyReplicationInstanceMessage, logger: Logger = .current) async throws -> ModifyReplicationInstanceResponse {
         try await self.client.execute(
             operation: "ModifyReplicationInstance", 
             path: "/", 
@@ -3785,7 +3785,7 @@ public struct DatabaseMigrationService: AWSService {
         replicationInstanceClass: String? = nil,
         replicationInstanceIdentifier: String? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyReplicationInstanceResponse {
         let input = ModifyReplicationInstanceMessage(
             allocatedStorage: allocatedStorage, 
@@ -3808,7 +3808,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies the settings for the specified replication subnet group.
     @Sendable
     @inlinable
-    public func modifyReplicationSubnetGroup(_ input: ModifyReplicationSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyReplicationSubnetGroupResponse {
+    public func modifyReplicationSubnetGroup(_ input: ModifyReplicationSubnetGroupMessage, logger: Logger = .current) async throws -> ModifyReplicationSubnetGroupResponse {
         try await self.client.execute(
             operation: "ModifyReplicationSubnetGroup", 
             path: "/", 
@@ -3830,7 +3830,7 @@ public struct DatabaseMigrationService: AWSService {
         replicationSubnetGroupDescription: String? = nil,
         replicationSubnetGroupIdentifier: String,
         subnetIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyReplicationSubnetGroupResponse {
         let input = ModifyReplicationSubnetGroupMessage(
             replicationSubnetGroupDescription: replicationSubnetGroupDescription, 
@@ -3843,7 +3843,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Modifies the specified replication task. You can't modify the task endpoints. The task must be stopped before you can modify it.  For more information about DMS tasks, see Working with Migration Tasks in the Database Migration Service User Guide.
     @Sendable
     @inlinable
-    public func modifyReplicationTask(_ input: ModifyReplicationTaskMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyReplicationTaskResponse {
+    public func modifyReplicationTask(_ input: ModifyReplicationTaskMessage, logger: Logger = .current) async throws -> ModifyReplicationTaskResponse {
         try await self.client.execute(
             operation: "ModifyReplicationTask", 
             path: "/", 
@@ -3877,7 +3877,7 @@ public struct DatabaseMigrationService: AWSService {
         replicationTaskSettings: String? = nil,
         tableMappings: String? = nil,
         taskData: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyReplicationTaskResponse {
         let input = ModifyReplicationTaskMessage(
             cdcStartPosition: cdcStartPosition, 
@@ -3896,7 +3896,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Moves a replication task from its current replication instance to a different target replication instance using the specified parameters. The target replication instance must be created with the same or later DMS version as the current replication instance.
     @Sendable
     @inlinable
-    public func moveReplicationTask(_ input: MoveReplicationTaskMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> MoveReplicationTaskResponse {
+    public func moveReplicationTask(_ input: MoveReplicationTaskMessage, logger: Logger = .current) async throws -> MoveReplicationTaskResponse {
         try await self.client.execute(
             operation: "MoveReplicationTask", 
             path: "/", 
@@ -3916,7 +3916,7 @@ public struct DatabaseMigrationService: AWSService {
     public func moveReplicationTask(
         replicationTaskArn: String,
         targetReplicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MoveReplicationTaskResponse {
         let input = MoveReplicationTaskMessage(
             replicationTaskArn: replicationTaskArn, 
@@ -3928,7 +3928,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Reboots a replication instance. Rebooting results in a momentary outage, until the replication instance becomes available again.
     @Sendable
     @inlinable
-    public func rebootReplicationInstance(_ input: RebootReplicationInstanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootReplicationInstanceResponse {
+    public func rebootReplicationInstance(_ input: RebootReplicationInstanceMessage, logger: Logger = .current) async throws -> RebootReplicationInstanceResponse {
         try await self.client.execute(
             operation: "RebootReplicationInstance", 
             path: "/", 
@@ -3950,7 +3950,7 @@ public struct DatabaseMigrationService: AWSService {
         forceFailover: Bool? = nil,
         forcePlannedFailover: Bool? = nil,
         replicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootReplicationInstanceResponse {
         let input = RebootReplicationInstanceMessage(
             forceFailover: forceFailover, 
@@ -3963,7 +3963,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Populates the schema for the specified endpoint. This is an asynchronous operation and can take several minutes. You can check the status of this operation by calling the DescribeRefreshSchemasStatus operation.
     @Sendable
     @inlinable
-    public func refreshSchemas(_ input: RefreshSchemasMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RefreshSchemasResponse {
+    public func refreshSchemas(_ input: RefreshSchemasMessage, logger: Logger = .current) async throws -> RefreshSchemasResponse {
         try await self.client.execute(
             operation: "RefreshSchemas", 
             path: "/", 
@@ -3983,7 +3983,7 @@ public struct DatabaseMigrationService: AWSService {
     public func refreshSchemas(
         endpointArn: String,
         replicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RefreshSchemasResponse {
         let input = RefreshSchemasMessage(
             endpointArn: endpointArn, 
@@ -3995,7 +3995,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Reloads the target database table with the source data for a given DMS Serverless replication configuration. You can only use this operation with a task in the RUNNING state, otherwise the service will throw an InvalidResourceStateFault exception.
     @Sendable
     @inlinable
-    public func reloadReplicationTables(_ input: ReloadReplicationTablesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ReloadReplicationTablesResponse {
+    public func reloadReplicationTables(_ input: ReloadReplicationTablesMessage, logger: Logger = .current) async throws -> ReloadReplicationTablesResponse {
         try await self.client.execute(
             operation: "ReloadReplicationTables", 
             path: "/", 
@@ -4017,7 +4017,7 @@ public struct DatabaseMigrationService: AWSService {
         reloadOption: ReloadOptionValue? = nil,
         replicationConfigArn: String,
         tablesToReload: [TableToReload],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReloadReplicationTablesResponse {
         let input = ReloadReplicationTablesMessage(
             reloadOption: reloadOption, 
@@ -4030,7 +4030,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Reloads the target database table with the source data.  You can only use this operation with a task in the RUNNING state, otherwise the service will throw an InvalidResourceStateFault exception.
     @Sendable
     @inlinable
-    public func reloadTables(_ input: ReloadTablesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ReloadTablesResponse {
+    public func reloadTables(_ input: ReloadTablesMessage, logger: Logger = .current) async throws -> ReloadTablesResponse {
         try await self.client.execute(
             operation: "ReloadTables", 
             path: "/", 
@@ -4052,7 +4052,7 @@ public struct DatabaseMigrationService: AWSService {
         reloadOption: ReloadOptionValue? = nil,
         replicationTaskArn: String,
         tablesToReload: [TableToReload],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReloadTablesResponse {
         let input = ReloadTablesMessage(
             reloadOption: reloadOption, 
@@ -4065,7 +4065,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Removes metadata tags from an DMS resource, including replication instance, endpoint, subnet group, and migration task. For more information, see  Tag data type description.
     @Sendable
     @inlinable
-    public func removeTagsFromResource(_ input: RemoveTagsFromResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsFromResourceResponse {
+    public func removeTagsFromResource(_ input: RemoveTagsFromResourceMessage, logger: Logger = .current) async throws -> RemoveTagsFromResourceResponse {
         try await self.client.execute(
             operation: "RemoveTagsFromResource", 
             path: "/", 
@@ -4085,7 +4085,7 @@ public struct DatabaseMigrationService: AWSService {
     public func removeTagsFromResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsFromResourceResponse {
         let input = RemoveTagsFromResourceMessage(
             resourceArn: resourceArn, 
@@ -4099,7 +4099,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Runs large-scale assessment (LSA) analysis on every Fleet Advisor collector in your account.
     @Sendable
     @inlinable
-    public func runFleetAdvisorLsaAnalysis(logger: Logger = AWSClient.loggingDisabled) async throws -> RunFleetAdvisorLsaAnalysisResponse {
+    public func runFleetAdvisorLsaAnalysis(logger: Logger = .current) async throws -> RunFleetAdvisorLsaAnalysisResponse {
         try await self.client.execute(
             operation: "RunFleetAdvisorLsaAnalysis", 
             path: "/", 
@@ -4112,7 +4112,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Starts the specified data migration.
     @Sendable
     @inlinable
-    public func startDataMigration(_ input: StartDataMigrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataMigrationResponse {
+    public func startDataMigration(_ input: StartDataMigrationMessage, logger: Logger = .current) async throws -> StartDataMigrationResponse {
         try await self.client.execute(
             operation: "StartDataMigration", 
             path: "/", 
@@ -4132,7 +4132,7 @@ public struct DatabaseMigrationService: AWSService {
     public func startDataMigration(
         dataMigrationIdentifier: String,
         startType: StartReplicationMigrationTypeValue,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataMigrationResponse {
         let input = StartDataMigrationMessage(
             dataMigrationIdentifier: dataMigrationIdentifier, 
@@ -4144,7 +4144,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Queues the installation of the extension pack on your target database. If other requests created by Start* operations are already in the migration project's queue, the installation begins after they complete. This operation requires a non-virtual target data provider. If the extension pack already exists, the operation reinstalls it. To ensure compatibility, reconvert your database objects if the version has changed since your last conversion. For more information, see Using extension packs in DMS Schema Conversion. To check the status of the request, call DescribeExtensionPackAssociations using the returned RequestIdentifier as a filter.  Required permissions: dms:AssociateExtensionPack. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func startExtensionPackAssociation(_ input: StartExtensionPackAssociationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartExtensionPackAssociationResponse {
+    public func startExtensionPackAssociation(_ input: StartExtensionPackAssociationMessage, logger: Logger = .current) async throws -> StartExtensionPackAssociationResponse {
         try await self.client.execute(
             operation: "StartExtensionPackAssociation", 
             path: "/", 
@@ -4162,7 +4162,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func startExtensionPackAssociation(
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartExtensionPackAssociationResponse {
         let input = StartExtensionPackAssociationMessage(
             migrationProjectIdentifier: migrationProjectIdentifier
@@ -4173,7 +4173,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Queues an assessment of the selected source metadata models (database objects such as tables, views, and procedures) to evaluate conversion complexity to the target database format. If other requests created by Start* operations are already in the migration project's queue, the assessment begins after they complete. The assessment request loads metadata models that are not yet in the metadata tree, but does not reload metadata models that are already present. If your source database has changed since the metadata was loaded, refresh the affected metadata models with StartMetadataModelImport before calling this operation. To check the status of the assessment request, call DescribeMetadataModelAssessments using the returned RequestIdentifier as a filter. To export the conversion assessment report after the request completes successfully, call ExportMetadataModelAssessment.  Required permissions: dms:StartMetadataModelAssessment. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func startMetadataModelAssessment(_ input: StartMetadataModelAssessmentMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetadataModelAssessmentResponse {
+    public func startMetadataModelAssessment(_ input: StartMetadataModelAssessmentMessage, logger: Logger = .current) async throws -> StartMetadataModelAssessmentResponse {
         try await self.client.execute(
             operation: "StartMetadataModelAssessment", 
             path: "/", 
@@ -4193,7 +4193,7 @@ public struct DatabaseMigrationService: AWSService {
     public func startMetadataModelAssessment(
         migrationProjectIdentifier: String,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetadataModelAssessmentResponse {
         let input = StartMetadataModelAssessmentMessage(
             migrationProjectIdentifier: migrationProjectIdentifier, 
@@ -4205,7 +4205,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Queues a conversion of the selected source metadata models (database objects such as tables, views, and procedures) to the target database format. If other requests created by Start* operations are already in the migration project's queue, the conversion begins after they complete. The conversion request loads metadata models that are not yet in the metadata tree, but does not reload metadata models that are already present. If your source database has changed since the metadata was loaded, refresh the affected metadata models with StartMetadataModelImport before calling this operation.  If converted objects already exist in the target metadata tree, the conversion overwrites them, including any manual edits.  To check the status of the conversion request, call DescribeMetadataModelConversions using the returned RequestIdentifier as a filter. To cancel a queued or in-progress request, call CancelMetadataModelConversion with the returned RequestIdentifier. After the conversion completes successfully:   To export a post-conversion assessment report, call ExportMetadataModelAssessment.   To retrieve converted code, use any of the following options:    DescribeMetadataModel and DescribeMetadataModelChildren – navigate the target metadata tree and retrieve converted definitions.    StartMetadataModelExportAsScript – export as data definition language (DDL) scripts to your Amazon S3 bucket.    StartMetadataModelExportToTarget – apply directly to your target database.      Required permissions: dms:StartMetadataModelConversion. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func startMetadataModelConversion(_ input: StartMetadataModelConversionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetadataModelConversionResponse {
+    public func startMetadataModelConversion(_ input: StartMetadataModelConversionMessage, logger: Logger = .current) async throws -> StartMetadataModelConversionResponse {
         try await self.client.execute(
             operation: "StartMetadataModelConversion", 
             path: "/", 
@@ -4225,7 +4225,7 @@ public struct DatabaseMigrationService: AWSService {
     public func startMetadataModelConversion(
         migrationProjectIdentifier: String,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetadataModelConversionResponse {
         let input = StartMetadataModelConversionMessage(
             migrationProjectIdentifier: migrationProjectIdentifier, 
@@ -4237,7 +4237,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Queues the creation of a metadata model in the source metadata tree. If other requests created by Start* operations are already in the migration project's queue, the creation begins after they complete.  This operation supports only Microsoft SQL Server to Aurora PostgreSQL and Microsoft SQL Server to Amazon RDS for PostgreSQL conversion paths.  To check the status of the creation request, call DescribeMetadataModelCreations using the returned RequestIdentifier as a filter. To cancel a queued or in-progress request, call CancelMetadataModelCreation with the returned RequestIdentifier.  Calling StartMetadataModelImport with Refresh deletes metadata models created by this operation.  After the creation completes successfully:   To evaluate conversion complexity, call StartMetadataModelAssessment.   To convert to the target database format, call StartMetadataModelConversion.    Required permissions: dms:StartMetadataModelCreation. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func startMetadataModelCreation(_ input: StartMetadataModelCreationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetadataModelCreationResponse {
+    public func startMetadataModelCreation(_ input: StartMetadataModelCreationMessage, logger: Logger = .current) async throws -> StartMetadataModelCreationResponse {
         try await self.client.execute(
             operation: "StartMetadataModelCreation", 
             path: "/", 
@@ -4261,7 +4261,7 @@ public struct DatabaseMigrationService: AWSService {
         migrationProjectIdentifier: String,
         properties: MetadataModelProperties,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetadataModelCreationResponse {
         let input = StartMetadataModelCreationMessage(
             metadataModelName: metadataModelName, 
@@ -4275,7 +4275,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Queues an export of metadata models (database objects such as tables, views, and procedures) as a data definition language (DDL) script. The script is stored as a ZIP archive in the Amazon S3 bucket associated with the migration project. If other requests created by Start* operations are already in the migration project's queue, the export begins after they complete. When exporting from the target metadata tree, the export applies only to metadata models created by conversion. Metadata models imported from the database are skipped. To check the status of the export request, call DescribeMetadataModelExportsAsScript using the returned RequestIdentifier as a filter.  Required permissions: dms:StartMetadataModelExportAsScripts. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func startMetadataModelExportAsScript(_ input: StartMetadataModelExportAsScriptMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetadataModelExportAsScriptResponse {
+    public func startMetadataModelExportAsScript(_ input: StartMetadataModelExportAsScriptMessage, logger: Logger = .current) async throws -> StartMetadataModelExportAsScriptResponse {
         try await self.client.execute(
             operation: "StartMetadataModelExportAsScript", 
             path: "/", 
@@ -4299,7 +4299,7 @@ public struct DatabaseMigrationService: AWSService {
         migrationProjectIdentifier: String,
         origin: OriginTypeValue,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetadataModelExportAsScriptResponse {
         let input = StartMetadataModelExportAsScriptMessage(
             fileName: fileName, 
@@ -4313,7 +4313,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Queues an export of the selected converted metadata models (database objects such as tables, views, and procedures) to your target database. If other requests created by Start* operations are already in the migration project's queue, the export begins after they complete. This operation requires a non-virtual target data provider. The export applies only metadata models created by conversion. Metadata models imported from the database are skipped.  If objects with the same name already exist on the target database, the export overwrites them.  The operation installs the extension pack on the target database. For more information, see Using extension packs in DMS Schema Conversion. To check the status of the export request, call DescribeMetadataModelExportsToTarget using the returned RequestIdentifier as a filter.  Required permissions: dms:StartMetadataModelExportToTarget. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func startMetadataModelExportToTarget(_ input: StartMetadataModelExportToTargetMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetadataModelExportToTargetResponse {
+    public func startMetadataModelExportToTarget(_ input: StartMetadataModelExportToTargetMessage, logger: Logger = .current) async throws -> StartMetadataModelExportToTargetResponse {
         try await self.client.execute(
             operation: "StartMetadataModelExportToTarget", 
             path: "/", 
@@ -4335,7 +4335,7 @@ public struct DatabaseMigrationService: AWSService {
         migrationProjectIdentifier: String,
         overwriteExtensionPack: Bool? = nil,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetadataModelExportToTargetResponse {
         let input = StartMetadataModelExportToTargetMessage(
             migrationProjectIdentifier: migrationProjectIdentifier, 
@@ -4348,7 +4348,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Queues an import of metadata models (database objects such as tables, views, and procedures) from your data provider into the metadata tree. If other requests created by Start* operations are already in the migration project's queue, the import begins after they complete. To check the status of the import request, call DescribeMetadataModelImports using the returned RequestIdentifier as a filter.  Required permissions: dms:StartMetadataModelImport. For more information, see Actions, resources, and condition keys for Database Migration Service.
     @Sendable
     @inlinable
-    public func startMetadataModelImport(_ input: StartMetadataModelImportMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetadataModelImportResponse {
+    public func startMetadataModelImport(_ input: StartMetadataModelImportMessage, logger: Logger = .current) async throws -> StartMetadataModelImportResponse {
         try await self.client.execute(
             operation: "StartMetadataModelImport", 
             path: "/", 
@@ -4372,7 +4372,7 @@ public struct DatabaseMigrationService: AWSService {
         origin: OriginTypeValue,
         refresh: Bool? = nil,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetadataModelImportResponse {
         let input = StartMetadataModelImportMessage(
             migrationProjectIdentifier: migrationProjectIdentifier, 
@@ -4388,7 +4388,7 @@ public struct DatabaseMigrationService: AWSService {
     ///   Starts the analysis of your source database to provide recommendations of target engines. You can create recommendations for multiple source databases using BatchStartRecommendations.
     @Sendable
     @inlinable
-    public func startRecommendations(_ input: StartRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startRecommendations(_ input: StartRecommendationsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartRecommendations", 
             path: "/", 
@@ -4410,7 +4410,7 @@ public struct DatabaseMigrationService: AWSService {
     public func startRecommendations(
         databaseId: String,
         settings: RecommendationSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartRecommendationsRequest(
             databaseId: databaseId, 
@@ -4422,7 +4422,7 @@ public struct DatabaseMigrationService: AWSService {
     /// For a given DMS Serverless replication configuration, DMS connects to the source endpoint and collects the metadata to analyze the replication workload. Using this metadata, DMS then computes and provisions the required capacity and starts replicating to the target endpoint using the server resources that DMS has provisioned for the DMS Serverless replication.
     @Sendable
     @inlinable
-    public func startReplication(_ input: StartReplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReplicationResponse {
+    public func startReplication(_ input: StartReplicationMessage, logger: Logger = .current) async throws -> StartReplicationResponse {
         try await self.client.execute(
             operation: "StartReplication", 
             path: "/", 
@@ -4450,7 +4450,7 @@ public struct DatabaseMigrationService: AWSService {
         premigrationAssessmentSettings: String? = nil,
         replicationConfigArn: String,
         startReplicationType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReplicationResponse {
         let input = StartReplicationMessage(
             cdcStartPosition: cdcStartPosition, 
@@ -4466,7 +4466,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Starts the replication task. For more information about DMS tasks, see Working with Migration Tasks  in the Database Migration Service User Guide.
     @Sendable
     @inlinable
-    public func startReplicationTask(_ input: StartReplicationTaskMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReplicationTaskResponse {
+    public func startReplicationTask(_ input: StartReplicationTaskMessage, logger: Logger = .current) async throws -> StartReplicationTaskResponse {
         try await self.client.execute(
             operation: "StartReplicationTask", 
             path: "/", 
@@ -4492,7 +4492,7 @@ public struct DatabaseMigrationService: AWSService {
         cdcStopPosition: String? = nil,
         replicationTaskArn: String,
         startReplicationTaskType: StartReplicationTaskTypeValue,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReplicationTaskResponse {
         let input = StartReplicationTaskMessage(
             cdcStartPosition: cdcStartPosition, 
@@ -4507,7 +4507,7 @@ public struct DatabaseMigrationService: AWSService {
     ///  Starts the replication task assessment for unsupported data types in the source database.  You can only use this operation for a task if the following conditions are true:   The task must be in the stopped state.   The task must have successful connections to the source and target.   If either of these conditions are not met, an InvalidResourceStateFault error will result.  For information about DMS task assessments, see Creating a task assessment report in the Database Migration Service User Guide.
     @Sendable
     @inlinable
-    public func startReplicationTaskAssessment(_ input: StartReplicationTaskAssessmentMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReplicationTaskAssessmentResponse {
+    public func startReplicationTaskAssessment(_ input: StartReplicationTaskAssessmentMessage, logger: Logger = .current) async throws -> StartReplicationTaskAssessmentResponse {
         try await self.client.execute(
             operation: "StartReplicationTaskAssessment", 
             path: "/", 
@@ -4525,7 +4525,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func startReplicationTaskAssessment(
         replicationTaskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReplicationTaskAssessmentResponse {
         let input = StartReplicationTaskAssessmentMessage(
             replicationTaskArn: replicationTaskArn
@@ -4536,7 +4536,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Starts a new premigration assessment run for one or more individual assessments of a migration task. The assessments that you can specify depend on the source and target database engine and the migration type defined for the given task. To run this operation, your migration task must already be created. After you run this operation, you can review the status of each individual assessment. You can also run the migration task manually after the assessment run and its individual assessments complete.
     @Sendable
     @inlinable
-    public func startReplicationTaskAssessmentRun(_ input: StartReplicationTaskAssessmentRunMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReplicationTaskAssessmentRunResponse {
+    public func startReplicationTaskAssessmentRun(_ input: StartReplicationTaskAssessmentRunMessage, logger: Logger = .current) async throws -> StartReplicationTaskAssessmentRunResponse {
         try await self.client.execute(
             operation: "StartReplicationTaskAssessmentRun", 
             path: "/", 
@@ -4572,7 +4572,7 @@ public struct DatabaseMigrationService: AWSService {
         resultLocationFolder: String? = nil,
         serviceAccessRoleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReplicationTaskAssessmentRunResponse {
         let input = StartReplicationTaskAssessmentRunMessage(
             assessmentRunName: assessmentRunName, 
@@ -4592,7 +4592,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Stops the specified data migration.
     @Sendable
     @inlinable
-    public func stopDataMigration(_ input: StopDataMigrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDataMigrationResponse {
+    public func stopDataMigration(_ input: StopDataMigrationMessage, logger: Logger = .current) async throws -> StopDataMigrationResponse {
         try await self.client.execute(
             operation: "StopDataMigration", 
             path: "/", 
@@ -4610,7 +4610,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func stopDataMigration(
         dataMigrationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDataMigrationResponse {
         let input = StopDataMigrationMessage(
             dataMigrationIdentifier: dataMigrationIdentifier
@@ -4621,7 +4621,7 @@ public struct DatabaseMigrationService: AWSService {
     /// For a given DMS Serverless replication configuration, DMS stops any and all ongoing DMS Serverless replications. This command doesn't deprovision the stopped replications.
     @Sendable
     @inlinable
-    public func stopReplication(_ input: StopReplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StopReplicationResponse {
+    public func stopReplication(_ input: StopReplicationMessage, logger: Logger = .current) async throws -> StopReplicationResponse {
         try await self.client.execute(
             operation: "StopReplication", 
             path: "/", 
@@ -4639,7 +4639,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func stopReplication(
         replicationConfigArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopReplicationResponse {
         let input = StopReplicationMessage(
             replicationConfigArn: replicationConfigArn
@@ -4650,7 +4650,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Stops the replication task.
     @Sendable
     @inlinable
-    public func stopReplicationTask(_ input: StopReplicationTaskMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StopReplicationTaskResponse {
+    public func stopReplicationTask(_ input: StopReplicationTaskMessage, logger: Logger = .current) async throws -> StopReplicationTaskResponse {
         try await self.client.execute(
             operation: "StopReplicationTask", 
             path: "/", 
@@ -4668,7 +4668,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func stopReplicationTask(
         replicationTaskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopReplicationTaskResponse {
         let input = StopReplicationTaskMessage(
             replicationTaskArn: replicationTaskArn
@@ -4679,7 +4679,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Tests the connection between the replication instance and the endpoint.
     @Sendable
     @inlinable
-    public func testConnection(_ input: TestConnectionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TestConnectionResponse {
+    public func testConnection(_ input: TestConnectionMessage, logger: Logger = .current) async throws -> TestConnectionResponse {
         try await self.client.execute(
             operation: "TestConnection", 
             path: "/", 
@@ -4699,7 +4699,7 @@ public struct DatabaseMigrationService: AWSService {
     public func testConnection(
         endpointArn: String,
         replicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestConnectionResponse {
         let input = TestConnectionMessage(
             endpointArn: endpointArn, 
@@ -4711,7 +4711,7 @@ public struct DatabaseMigrationService: AWSService {
     /// Migrates 10 active and enabled Amazon SNS subscriptions at a time and converts them to corresponding Amazon EventBridge rules. By default, this operation migrates subscriptions only when all your replication instance versions are 3.4.5 or higher. If any replication instances are from versions earlier than 3.4.5, the operation raises an error and tells you to upgrade these instances to version 3.4.5 or higher. To enable migration regardless of version, set the Force option to true. However, if you don't upgrade instances earlier than version 3.4.5, some types of events might not be available when you use Amazon EventBridge. To call this operation, make sure that you have certain permissions added to your user account. For more information, see Migrating event subscriptions to Amazon EventBridge in the Amazon Web Services Database Migration Service User Guide.
     @Sendable
     @inlinable
-    public func updateSubscriptionsToEventBridge(_ input: UpdateSubscriptionsToEventBridgeMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriptionsToEventBridgeResponse {
+    public func updateSubscriptionsToEventBridge(_ input: UpdateSubscriptionsToEventBridgeMessage, logger: Logger = .current) async throws -> UpdateSubscriptionsToEventBridgeResponse {
         try await self.client.execute(
             operation: "UpdateSubscriptionsToEventBridge", 
             path: "/", 
@@ -4729,7 +4729,7 @@ public struct DatabaseMigrationService: AWSService {
     @inlinable
     public func updateSubscriptionsToEventBridge(
         forceMove: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriptionsToEventBridgeResponse {
         let input = UpdateSubscriptionsToEventBridgeMessage(
             forceMove: forceMove
@@ -4759,7 +4759,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeApplicableIndividualAssessmentsPaginator(
         _ input: DescribeApplicableIndividualAssessmentsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeApplicableIndividualAssessmentsMessage, DescribeApplicableIndividualAssessmentsResponse> {
         return .init(
             input: input,
@@ -4789,7 +4789,7 @@ extension DatabaseMigrationService {
         replicationTaskArn: String? = nil,
         sourceEngineName: String? = nil,
         targetEngineName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeApplicableIndividualAssessmentsMessage, DescribeApplicableIndividualAssessmentsResponse> {
         let input = DescribeApplicableIndividualAssessmentsMessage(
             maxRecords: maxRecords, 
@@ -4811,7 +4811,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeCertificatesPaginator(
         _ input: DescribeCertificatesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCertificatesMessage, DescribeCertificatesResponse> {
         return .init(
             input: input,
@@ -4831,7 +4831,7 @@ extension DatabaseMigrationService {
     public func describeCertificatesPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCertificatesMessage, DescribeCertificatesResponse> {
         let input = DescribeCertificatesMessage(
             filters: filters, 
@@ -4848,7 +4848,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeConnectionsPaginator(
         _ input: DescribeConnectionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConnectionsMessage, DescribeConnectionsResponse> {
         return .init(
             input: input,
@@ -4868,7 +4868,7 @@ extension DatabaseMigrationService {
     public func describeConnectionsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConnectionsMessage, DescribeConnectionsResponse> {
         let input = DescribeConnectionsMessage(
             filters: filters, 
@@ -4885,7 +4885,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeDataMigrationsPaginator(
         _ input: DescribeDataMigrationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDataMigrationsMessage, DescribeDataMigrationsResponse> {
         return .init(
             input: input,
@@ -4909,7 +4909,7 @@ extension DatabaseMigrationService {
         maxRecords: Int? = nil,
         withoutSettings: Bool? = nil,
         withoutStatistics: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDataMigrationsMessage, DescribeDataMigrationsResponse> {
         let input = DescribeDataMigrationsMessage(
             filters: filters, 
@@ -4928,7 +4928,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeDataProvidersPaginator(
         _ input: DescribeDataProvidersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDataProvidersMessage, DescribeDataProvidersResponse> {
         return .init(
             input: input,
@@ -4948,7 +4948,7 @@ extension DatabaseMigrationService {
     public func describeDataProvidersPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDataProvidersMessage, DescribeDataProvidersResponse> {
         let input = DescribeDataProvidersMessage(
             filters: filters, 
@@ -4965,7 +4965,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeEndpointSettingsPaginator(
         _ input: DescribeEndpointSettingsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEndpointSettingsMessage, DescribeEndpointSettingsResponse> {
         return .init(
             input: input,
@@ -4985,7 +4985,7 @@ extension DatabaseMigrationService {
     public func describeEndpointSettingsPaginator(
         engineName: String,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEndpointSettingsMessage, DescribeEndpointSettingsResponse> {
         let input = DescribeEndpointSettingsMessage(
             engineName: engineName, 
@@ -5002,7 +5002,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeEndpointTypesPaginator(
         _ input: DescribeEndpointTypesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEndpointTypesMessage, DescribeEndpointTypesResponse> {
         return .init(
             input: input,
@@ -5022,7 +5022,7 @@ extension DatabaseMigrationService {
     public func describeEndpointTypesPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEndpointTypesMessage, DescribeEndpointTypesResponse> {
         let input = DescribeEndpointTypesMessage(
             filters: filters, 
@@ -5039,7 +5039,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeEndpointsPaginator(
         _ input: DescribeEndpointsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEndpointsMessage, DescribeEndpointsResponse> {
         return .init(
             input: input,
@@ -5059,7 +5059,7 @@ extension DatabaseMigrationService {
     public func describeEndpointsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEndpointsMessage, DescribeEndpointsResponse> {
         let input = DescribeEndpointsMessage(
             filters: filters, 
@@ -5076,7 +5076,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeEngineVersionsPaginator(
         _ input: DescribeEngineVersionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEngineVersionsMessage, DescribeEngineVersionsResponse> {
         return .init(
             input: input,
@@ -5094,7 +5094,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeEngineVersionsPaginator(
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEngineVersionsMessage, DescribeEngineVersionsResponse> {
         let input = DescribeEngineVersionsMessage(
             maxRecords: maxRecords
@@ -5110,7 +5110,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeEventSubscriptionsPaginator(
         _ input: DescribeEventSubscriptionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventSubscriptionsMessage, DescribeEventSubscriptionsResponse> {
         return .init(
             input: input,
@@ -5132,7 +5132,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventSubscriptionsMessage, DescribeEventSubscriptionsResponse> {
         let input = DescribeEventSubscriptionsMessage(
             filters: filters, 
@@ -5150,7 +5150,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeEventsPaginator(
         _ input: DescribeEventsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, DescribeEventsResponse> {
         return .init(
             input: input,
@@ -5182,7 +5182,7 @@ extension DatabaseMigrationService {
         sourceIdentifier: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, DescribeEventsResponse> {
         let input = DescribeEventsMessage(
             duration: duration, 
@@ -5205,7 +5205,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeExtensionPackAssociationsPaginator(
         _ input: DescribeExtensionPackAssociationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeExtensionPackAssociationsMessage, DescribeExtensionPackAssociationsResponse> {
         return .init(
             input: input,
@@ -5227,7 +5227,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeExtensionPackAssociationsMessage, DescribeExtensionPackAssociationsResponse> {
         let input = DescribeExtensionPackAssociationsMessage(
             filters: filters, 
@@ -5245,7 +5245,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeFleetAdvisorCollectorsPaginator(
         _ input: DescribeFleetAdvisorCollectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorCollectorsRequest, DescribeFleetAdvisorCollectorsResponse> {
         return .init(
             input: input,
@@ -5265,7 +5265,7 @@ extension DatabaseMigrationService {
     public func describeFleetAdvisorCollectorsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorCollectorsRequest, DescribeFleetAdvisorCollectorsResponse> {
         let input = DescribeFleetAdvisorCollectorsRequest(
             filters: filters, 
@@ -5282,7 +5282,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeFleetAdvisorDatabasesPaginator(
         _ input: DescribeFleetAdvisorDatabasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorDatabasesRequest, DescribeFleetAdvisorDatabasesResponse> {
         return .init(
             input: input,
@@ -5302,7 +5302,7 @@ extension DatabaseMigrationService {
     public func describeFleetAdvisorDatabasesPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorDatabasesRequest, DescribeFleetAdvisorDatabasesResponse> {
         let input = DescribeFleetAdvisorDatabasesRequest(
             filters: filters, 
@@ -5319,7 +5319,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeFleetAdvisorLsaAnalysisPaginator(
         _ input: DescribeFleetAdvisorLsaAnalysisRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorLsaAnalysisRequest, DescribeFleetAdvisorLsaAnalysisResponse> {
         return .init(
             input: input,
@@ -5337,7 +5337,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeFleetAdvisorLsaAnalysisPaginator(
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorLsaAnalysisRequest, DescribeFleetAdvisorLsaAnalysisResponse> {
         let input = DescribeFleetAdvisorLsaAnalysisRequest(
             maxRecords: maxRecords
@@ -5353,7 +5353,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeFleetAdvisorSchemaObjectSummaryPaginator(
         _ input: DescribeFleetAdvisorSchemaObjectSummaryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorSchemaObjectSummaryRequest, DescribeFleetAdvisorSchemaObjectSummaryResponse> {
         return .init(
             input: input,
@@ -5373,7 +5373,7 @@ extension DatabaseMigrationService {
     public func describeFleetAdvisorSchemaObjectSummaryPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorSchemaObjectSummaryRequest, DescribeFleetAdvisorSchemaObjectSummaryResponse> {
         let input = DescribeFleetAdvisorSchemaObjectSummaryRequest(
             filters: filters, 
@@ -5390,7 +5390,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeFleetAdvisorSchemasPaginator(
         _ input: DescribeFleetAdvisorSchemasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorSchemasRequest, DescribeFleetAdvisorSchemasResponse> {
         return .init(
             input: input,
@@ -5410,7 +5410,7 @@ extension DatabaseMigrationService {
     public func describeFleetAdvisorSchemasPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFleetAdvisorSchemasRequest, DescribeFleetAdvisorSchemasResponse> {
         let input = DescribeFleetAdvisorSchemasRequest(
             filters: filters, 
@@ -5427,7 +5427,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeInstanceProfilesPaginator(
         _ input: DescribeInstanceProfilesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInstanceProfilesMessage, DescribeInstanceProfilesResponse> {
         return .init(
             input: input,
@@ -5447,7 +5447,7 @@ extension DatabaseMigrationService {
     public func describeInstanceProfilesPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInstanceProfilesMessage, DescribeInstanceProfilesResponse> {
         let input = DescribeInstanceProfilesMessage(
             filters: filters, 
@@ -5464,7 +5464,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeMetadataModelAssessmentsPaginator(
         _ input: DescribeMetadataModelAssessmentsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelAssessmentsMessage, DescribeMetadataModelAssessmentsResponse> {
         return .init(
             input: input,
@@ -5486,7 +5486,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelAssessmentsMessage, DescribeMetadataModelAssessmentsResponse> {
         let input = DescribeMetadataModelAssessmentsMessage(
             filters: filters, 
@@ -5504,7 +5504,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeMetadataModelChildrenPaginator(
         _ input: DescribeMetadataModelChildrenMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelChildrenMessage, DescribeMetadataModelChildrenResponse> {
         return .init(
             input: input,
@@ -5528,7 +5528,7 @@ extension DatabaseMigrationService {
         migrationProjectIdentifier: String,
         origin: OriginTypeValue,
         selectionRules: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelChildrenMessage, DescribeMetadataModelChildrenResponse> {
         let input = DescribeMetadataModelChildrenMessage(
             maxRecords: maxRecords, 
@@ -5547,7 +5547,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeMetadataModelConversionsPaginator(
         _ input: DescribeMetadataModelConversionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelConversionsMessage, DescribeMetadataModelConversionsResponse> {
         return .init(
             input: input,
@@ -5569,7 +5569,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelConversionsMessage, DescribeMetadataModelConversionsResponse> {
         let input = DescribeMetadataModelConversionsMessage(
             filters: filters, 
@@ -5587,7 +5587,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeMetadataModelCreationsPaginator(
         _ input: DescribeMetadataModelCreationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelCreationsMessage, DescribeMetadataModelCreationsResponse> {
         return .init(
             input: input,
@@ -5609,7 +5609,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelCreationsMessage, DescribeMetadataModelCreationsResponse> {
         let input = DescribeMetadataModelCreationsMessage(
             filters: filters, 
@@ -5627,7 +5627,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeMetadataModelExportsAsScriptPaginator(
         _ input: DescribeMetadataModelExportsAsScriptMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelExportsAsScriptMessage, DescribeMetadataModelExportsAsScriptResponse> {
         return .init(
             input: input,
@@ -5649,7 +5649,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelExportsAsScriptMessage, DescribeMetadataModelExportsAsScriptResponse> {
         let input = DescribeMetadataModelExportsAsScriptMessage(
             filters: filters, 
@@ -5667,7 +5667,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeMetadataModelExportsToTargetPaginator(
         _ input: DescribeMetadataModelExportsToTargetMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelExportsToTargetMessage, DescribeMetadataModelExportsToTargetResponse> {
         return .init(
             input: input,
@@ -5689,7 +5689,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelExportsToTargetMessage, DescribeMetadataModelExportsToTargetResponse> {
         let input = DescribeMetadataModelExportsToTargetMessage(
             filters: filters, 
@@ -5707,7 +5707,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeMetadataModelImportsPaginator(
         _ input: DescribeMetadataModelImportsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelImportsMessage, DescribeMetadataModelImportsResponse> {
         return .init(
             input: input,
@@ -5729,7 +5729,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMetadataModelImportsMessage, DescribeMetadataModelImportsResponse> {
         let input = DescribeMetadataModelImportsMessage(
             filters: filters, 
@@ -5747,7 +5747,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeMigrationProjectsPaginator(
         _ input: DescribeMigrationProjectsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMigrationProjectsMessage, DescribeMigrationProjectsResponse> {
         return .init(
             input: input,
@@ -5767,7 +5767,7 @@ extension DatabaseMigrationService {
     public func describeMigrationProjectsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMigrationProjectsMessage, DescribeMigrationProjectsResponse> {
         let input = DescribeMigrationProjectsMessage(
             filters: filters, 
@@ -5784,7 +5784,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeOrderableReplicationInstancesPaginator(
         _ input: DescribeOrderableReplicationInstancesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrderableReplicationInstancesMessage, DescribeOrderableReplicationInstancesResponse> {
         return .init(
             input: input,
@@ -5802,7 +5802,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeOrderableReplicationInstancesPaginator(
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrderableReplicationInstancesMessage, DescribeOrderableReplicationInstancesResponse> {
         let input = DescribeOrderableReplicationInstancesMessage(
             maxRecords: maxRecords
@@ -5818,7 +5818,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describePendingMaintenanceActionsPaginator(
         _ input: DescribePendingMaintenanceActionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePendingMaintenanceActionsMessage, DescribePendingMaintenanceActionsResponse> {
         return .init(
             input: input,
@@ -5840,7 +5840,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         replicationInstanceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePendingMaintenanceActionsMessage, DescribePendingMaintenanceActionsResponse> {
         let input = DescribePendingMaintenanceActionsMessage(
             filters: filters, 
@@ -5858,7 +5858,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeRecommendationLimitationsPaginator(
         _ input: DescribeRecommendationLimitationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRecommendationLimitationsRequest, DescribeRecommendationLimitationsResponse> {
         return .init(
             input: input,
@@ -5878,7 +5878,7 @@ extension DatabaseMigrationService {
     public func describeRecommendationLimitationsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRecommendationLimitationsRequest, DescribeRecommendationLimitationsResponse> {
         let input = DescribeRecommendationLimitationsRequest(
             filters: filters, 
@@ -5895,7 +5895,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeRecommendationsPaginator(
         _ input: DescribeRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRecommendationsRequest, DescribeRecommendationsResponse> {
         return .init(
             input: input,
@@ -5915,7 +5915,7 @@ extension DatabaseMigrationService {
     public func describeRecommendationsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRecommendationsRequest, DescribeRecommendationsResponse> {
         let input = DescribeRecommendationsRequest(
             filters: filters, 
@@ -5932,7 +5932,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationConfigsPaginator(
         _ input: DescribeReplicationConfigsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationConfigsMessage, DescribeReplicationConfigsResponse> {
         return .init(
             input: input,
@@ -5952,7 +5952,7 @@ extension DatabaseMigrationService {
     public func describeReplicationConfigsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationConfigsMessage, DescribeReplicationConfigsResponse> {
         let input = DescribeReplicationConfigsMessage(
             filters: filters, 
@@ -5969,7 +5969,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationInstanceTaskLogsPaginator(
         _ input: DescribeReplicationInstanceTaskLogsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationInstanceTaskLogsMessage, DescribeReplicationInstanceTaskLogsResponse> {
         return .init(
             input: input,
@@ -5989,7 +5989,7 @@ extension DatabaseMigrationService {
     public func describeReplicationInstanceTaskLogsPaginator(
         maxRecords: Int? = nil,
         replicationInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationInstanceTaskLogsMessage, DescribeReplicationInstanceTaskLogsResponse> {
         let input = DescribeReplicationInstanceTaskLogsMessage(
             maxRecords: maxRecords, 
@@ -6006,7 +6006,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationInstancesPaginator(
         _ input: DescribeReplicationInstancesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationInstancesMessage, DescribeReplicationInstancesResponse> {
         return .init(
             input: input,
@@ -6026,7 +6026,7 @@ extension DatabaseMigrationService {
     public func describeReplicationInstancesPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationInstancesMessage, DescribeReplicationInstancesResponse> {
         let input = DescribeReplicationInstancesMessage(
             filters: filters, 
@@ -6043,7 +6043,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationSubnetGroupsPaginator(
         _ input: DescribeReplicationSubnetGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationSubnetGroupsMessage, DescribeReplicationSubnetGroupsResponse> {
         return .init(
             input: input,
@@ -6063,7 +6063,7 @@ extension DatabaseMigrationService {
     public func describeReplicationSubnetGroupsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationSubnetGroupsMessage, DescribeReplicationSubnetGroupsResponse> {
         let input = DescribeReplicationSubnetGroupsMessage(
             filters: filters, 
@@ -6080,7 +6080,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationTableStatisticsPaginator(
         _ input: DescribeReplicationTableStatisticsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTableStatisticsMessage, DescribeReplicationTableStatisticsResponse> {
         return .init(
             input: input,
@@ -6102,7 +6102,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         replicationConfigArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTableStatisticsMessage, DescribeReplicationTableStatisticsResponse> {
         let input = DescribeReplicationTableStatisticsMessage(
             filters: filters, 
@@ -6120,7 +6120,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationTaskAssessmentResultsPaginator(
         _ input: DescribeReplicationTaskAssessmentResultsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTaskAssessmentResultsMessage, DescribeReplicationTaskAssessmentResultsResponse> {
         return .init(
             input: input,
@@ -6140,7 +6140,7 @@ extension DatabaseMigrationService {
     public func describeReplicationTaskAssessmentResultsPaginator(
         maxRecords: Int? = nil,
         replicationTaskArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTaskAssessmentResultsMessage, DescribeReplicationTaskAssessmentResultsResponse> {
         let input = DescribeReplicationTaskAssessmentResultsMessage(
             maxRecords: maxRecords, 
@@ -6157,7 +6157,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationTaskAssessmentRunsPaginator(
         _ input: DescribeReplicationTaskAssessmentRunsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTaskAssessmentRunsMessage, DescribeReplicationTaskAssessmentRunsResponse> {
         return .init(
             input: input,
@@ -6177,7 +6177,7 @@ extension DatabaseMigrationService {
     public func describeReplicationTaskAssessmentRunsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTaskAssessmentRunsMessage, DescribeReplicationTaskAssessmentRunsResponse> {
         let input = DescribeReplicationTaskAssessmentRunsMessage(
             filters: filters, 
@@ -6194,7 +6194,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationTaskIndividualAssessmentsPaginator(
         _ input: DescribeReplicationTaskIndividualAssessmentsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTaskIndividualAssessmentsMessage, DescribeReplicationTaskIndividualAssessmentsResponse> {
         return .init(
             input: input,
@@ -6214,7 +6214,7 @@ extension DatabaseMigrationService {
     public func describeReplicationTaskIndividualAssessmentsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTaskIndividualAssessmentsMessage, DescribeReplicationTaskIndividualAssessmentsResponse> {
         let input = DescribeReplicationTaskIndividualAssessmentsMessage(
             filters: filters, 
@@ -6231,7 +6231,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationTasksPaginator(
         _ input: DescribeReplicationTasksMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTasksMessage, DescribeReplicationTasksResponse> {
         return .init(
             input: input,
@@ -6253,7 +6253,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         withoutSettings: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationTasksMessage, DescribeReplicationTasksResponse> {
         let input = DescribeReplicationTasksMessage(
             filters: filters, 
@@ -6271,7 +6271,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeReplicationsPaginator(
         _ input: DescribeReplicationsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationsMessage, DescribeReplicationsResponse> {
         return .init(
             input: input,
@@ -6291,7 +6291,7 @@ extension DatabaseMigrationService {
     public func describeReplicationsPaginator(
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationsMessage, DescribeReplicationsResponse> {
         let input = DescribeReplicationsMessage(
             filters: filters, 
@@ -6308,7 +6308,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeSchemasPaginator(
         _ input: DescribeSchemasMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSchemasMessage, DescribeSchemasResponse> {
         return .init(
             input: input,
@@ -6328,7 +6328,7 @@ extension DatabaseMigrationService {
     public func describeSchemasPaginator(
         endpointArn: String,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSchemasMessage, DescribeSchemasResponse> {
         let input = DescribeSchemasMessage(
             endpointArn: endpointArn, 
@@ -6345,7 +6345,7 @@ extension DatabaseMigrationService {
     @inlinable
     public func describeTableStatisticsPaginator(
         _ input: DescribeTableStatisticsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTableStatisticsMessage, DescribeTableStatisticsResponse> {
         return .init(
             input: input,
@@ -6367,7 +6367,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         replicationTaskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTableStatisticsMessage, DescribeTableStatisticsResponse> {
         let input = DescribeTableStatisticsMessage(
             filters: filters, 
@@ -6877,7 +6877,7 @@ extension DatabaseMigrationService {
     public func waitUntilEndpointDeleted(
         _ input: DescribeEndpointsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEndpointsMessage, _>(
             acceptors: [
@@ -6902,7 +6902,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEndpointsMessage(
             filters: filters, 
@@ -6921,7 +6921,7 @@ extension DatabaseMigrationService {
     public func waitUntilExtensionPackAssociated(
         _ input: DescribeExtensionPackAssociationsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeExtensionPackAssociationsMessage, _>(
             acceptors: [
@@ -6947,7 +6947,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeExtensionPackAssociationsMessage(
             filters: filters, 
@@ -6967,7 +6967,7 @@ extension DatabaseMigrationService {
     public func waitUntilMetadataModelAssessed(
         _ input: DescribeMetadataModelAssessmentsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMetadataModelAssessmentsMessage, _>(
             acceptors: [
@@ -6993,7 +6993,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMetadataModelAssessmentsMessage(
             filters: filters, 
@@ -7013,7 +7013,7 @@ extension DatabaseMigrationService {
     public func waitUntilMetadataModelConversionCancelled(
         _ input: DescribeMetadataModelConversionsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMetadataModelConversionsMessage, _>(
             acceptors: [
@@ -7039,7 +7039,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMetadataModelConversionsMessage(
             filters: filters, 
@@ -7059,7 +7059,7 @@ extension DatabaseMigrationService {
     public func waitUntilMetadataModelConverted(
         _ input: DescribeMetadataModelConversionsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMetadataModelConversionsMessage, _>(
             acceptors: [
@@ -7085,7 +7085,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMetadataModelConversionsMessage(
             filters: filters, 
@@ -7105,7 +7105,7 @@ extension DatabaseMigrationService {
     public func waitUntilMetadataModelCreated(
         _ input: DescribeMetadataModelCreationsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMetadataModelCreationsMessage, _>(
             acceptors: [
@@ -7131,7 +7131,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMetadataModelCreationsMessage(
             filters: filters, 
@@ -7151,7 +7151,7 @@ extension DatabaseMigrationService {
     public func waitUntilMetadataModelCreationCancelled(
         _ input: DescribeMetadataModelCreationsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMetadataModelCreationsMessage, _>(
             acceptors: [
@@ -7177,7 +7177,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMetadataModelCreationsMessage(
             filters: filters, 
@@ -7197,7 +7197,7 @@ extension DatabaseMigrationService {
     public func waitUntilMetadataModelExportedAsScript(
         _ input: DescribeMetadataModelExportsAsScriptMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMetadataModelExportsAsScriptMessage, _>(
             acceptors: [
@@ -7223,7 +7223,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMetadataModelExportsAsScriptMessage(
             filters: filters, 
@@ -7243,7 +7243,7 @@ extension DatabaseMigrationService {
     public func waitUntilMetadataModelExportedToTarget(
         _ input: DescribeMetadataModelExportsToTargetMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMetadataModelExportsToTargetMessage, _>(
             acceptors: [
@@ -7269,7 +7269,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMetadataModelExportsToTargetMessage(
             filters: filters, 
@@ -7289,7 +7289,7 @@ extension DatabaseMigrationService {
     public func waitUntilMetadataModelImported(
         _ input: DescribeMetadataModelImportsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMetadataModelImportsMessage, _>(
             acceptors: [
@@ -7315,7 +7315,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         migrationProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMetadataModelImportsMessage(
             filters: filters, 
@@ -7335,7 +7335,7 @@ extension DatabaseMigrationService {
     public func waitUntilReplicationInstanceAvailable(
         _ input: DescribeReplicationInstancesMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeReplicationInstancesMessage, _>(
             acceptors: [
@@ -7362,7 +7362,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeReplicationInstancesMessage(
             filters: filters, 
@@ -7381,7 +7381,7 @@ extension DatabaseMigrationService {
     public func waitUntilReplicationInstanceDeleted(
         _ input: DescribeReplicationInstancesMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeReplicationInstancesMessage, _>(
             acceptors: [
@@ -7405,7 +7405,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeReplicationInstancesMessage(
             filters: filters, 
@@ -7424,7 +7424,7 @@ extension DatabaseMigrationService {
     public func waitUntilReplicationTaskDeleted(
         _ input: DescribeReplicationTasksMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeReplicationTasksMessage, _>(
             acceptors: [
@@ -7454,7 +7454,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         withoutSettings: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeReplicationTasksMessage(
             filters: filters, 
@@ -7474,7 +7474,7 @@ extension DatabaseMigrationService {
     public func waitUntilReplicationTaskReady(
         _ input: DescribeReplicationTasksMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeReplicationTasksMessage, _>(
             acceptors: [
@@ -7507,7 +7507,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         withoutSettings: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeReplicationTasksMessage(
             filters: filters, 
@@ -7527,7 +7527,7 @@ extension DatabaseMigrationService {
     public func waitUntilReplicationTaskRunning(
         _ input: DescribeReplicationTasksMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeReplicationTasksMessage, _>(
             acceptors: [
@@ -7560,7 +7560,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         withoutSettings: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeReplicationTasksMessage(
             filters: filters, 
@@ -7580,7 +7580,7 @@ extension DatabaseMigrationService {
     public func waitUntilReplicationTaskStopped(
         _ input: DescribeReplicationTasksMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeReplicationTasksMessage, _>(
             acceptors: [
@@ -7612,7 +7612,7 @@ extension DatabaseMigrationService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         withoutSettings: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeReplicationTasksMessage(
             filters: filters, 
@@ -7632,7 +7632,7 @@ extension DatabaseMigrationService {
     public func waitUntilTestConnectionSucceeds(
         _ input: DescribeConnectionsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeConnectionsMessage, _>(
             acceptors: [
@@ -7656,7 +7656,7 @@ extension DatabaseMigrationService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeConnectionsMessage(
             filters: filters, 

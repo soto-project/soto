@@ -119,7 +119,7 @@ public struct LexModelsV2: AWSService {
     /// Create a batch of custom vocabulary items for a given bot locale's  custom vocabulary.
     @Sendable
     @inlinable
-    public func batchCreateCustomVocabularyItem(_ input: BatchCreateCustomVocabularyItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateCustomVocabularyItemResponse {
+    public func batchCreateCustomVocabularyItem(_ input: BatchCreateCustomVocabularyItemRequest, logger: Logger = .current) async throws -> BatchCreateCustomVocabularyItemResponse {
         try await self.client.execute(
             operation: "BatchCreateCustomVocabularyItem", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/batchcreate", 
@@ -143,7 +143,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         customVocabularyItemList: [NewCustomVocabularyItem],
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateCustomVocabularyItemResponse {
         let input = BatchCreateCustomVocabularyItemRequest(
             botId: botId, 
@@ -157,7 +157,7 @@ public struct LexModelsV2: AWSService {
     /// Delete a batch of custom vocabulary items for a given bot locale's  custom vocabulary.
     @Sendable
     @inlinable
-    public func batchDeleteCustomVocabularyItem(_ input: BatchDeleteCustomVocabularyItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteCustomVocabularyItemResponse {
+    public func batchDeleteCustomVocabularyItem(_ input: BatchDeleteCustomVocabularyItemRequest, logger: Logger = .current) async throws -> BatchDeleteCustomVocabularyItemResponse {
         try await self.client.execute(
             operation: "BatchDeleteCustomVocabularyItem", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/batchdelete", 
@@ -181,7 +181,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         customVocabularyItemList: [CustomVocabularyEntryId],
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteCustomVocabularyItemResponse {
         let input = BatchDeleteCustomVocabularyItemRequest(
             botId: botId, 
@@ -195,7 +195,7 @@ public struct LexModelsV2: AWSService {
     /// Update a batch of custom vocabulary items for a given bot locale's custom  vocabulary.
     @Sendable
     @inlinable
-    public func batchUpdateCustomVocabularyItem(_ input: BatchUpdateCustomVocabularyItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateCustomVocabularyItemResponse {
+    public func batchUpdateCustomVocabularyItem(_ input: BatchUpdateCustomVocabularyItemRequest, logger: Logger = .current) async throws -> BatchUpdateCustomVocabularyItemResponse {
         try await self.client.execute(
             operation: "BatchUpdateCustomVocabularyItem", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/batchupdate", 
@@ -219,7 +219,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         customVocabularyItemList: [CustomVocabularyItem],
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateCustomVocabularyItemResponse {
         let input = BatchUpdateCustomVocabularyItemRequest(
             botId: botId, 
@@ -233,7 +233,7 @@ public struct LexModelsV2: AWSService {
     /// Builds a bot, its intents, and its slot types into a specific  locale. A bot can be built into multiple locales. At runtime the locale is used to choose a specific build of the bot.
     @Sendable
     @inlinable
-    public func buildBotLocale(_ input: BuildBotLocaleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BuildBotLocaleResponse {
+    public func buildBotLocale(_ input: BuildBotLocaleRequest, logger: Logger = .current) async throws -> BuildBotLocaleResponse {
         try await self.client.execute(
             operation: "BuildBotLocale", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}", 
@@ -255,7 +255,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BuildBotLocaleResponse {
         let input = BuildBotLocaleRequest(
             botId: botId, 
@@ -268,7 +268,7 @@ public struct LexModelsV2: AWSService {
     /// Creates an Amazon Lex conversational bot.
     @Sendable
     @inlinable
-    public func createBot(_ input: CreateBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBotResponse {
+    public func createBot(_ input: CreateBotRequest, logger: Logger = .current) async throws -> CreateBotResponse {
         try await self.client.execute(
             operation: "CreateBot", 
             path: "/bots", 
@@ -304,7 +304,7 @@ public struct LexModelsV2: AWSService {
         idleSessionTTLInSeconds: Int,
         roleArn: String,
         testBotAliasTags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBotResponse {
         let input = CreateBotRequest(
             botMembers: botMembers, 
@@ -324,7 +324,7 @@ public struct LexModelsV2: AWSService {
     /// Creates an alias for the specified version of a bot. Use an alias to enable you to change the version of a bot without updating applications that use the bot. For example, you can create an alias called "PROD" that your applications use to call the Amazon Lex bot.
     @Sendable
     @inlinable
-    public func createBotAlias(_ input: CreateBotAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBotAliasResponse {
+    public func createBotAlias(_ input: CreateBotAliasRequest, logger: Logger = .current) async throws -> CreateBotAliasResponse {
         try await self.client.execute(
             operation: "CreateBotAlias", 
             path: "/bots/{botId}/botaliases", 
@@ -356,7 +356,7 @@ public struct LexModelsV2: AWSService {
         description: String? = nil,
         sentimentAnalysisSettings: SentimentAnalysisSettings? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBotAliasResponse {
         let input = CreateBotAliasRequest(
             botAliasLocaleSettings: botAliasLocaleSettings, 
@@ -374,7 +374,7 @@ public struct LexModelsV2: AWSService {
     /// Creates a locale in the bot. The locale contains the intents and slot types that the bot uses in conversations with users in the specified language and locale. You must add a locale to a bot before you can add intents and slot types to the bot.
     @Sendable
     @inlinable
-    public func createBotLocale(_ input: CreateBotLocaleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBotLocaleResponse {
+    public func createBotLocale(_ input: CreateBotLocaleRequest, logger: Logger = .current) async throws -> CreateBotLocaleResponse {
         try await self.client.execute(
             operation: "CreateBotLocale", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales", 
@@ -414,7 +414,7 @@ public struct LexModelsV2: AWSService {
         speechRecognitionSettings: SpeechRecognitionSettings? = nil,
         unifiedSpeechSettings: UnifiedSpeechSettings? = nil,
         voiceSettings: VoiceSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBotLocaleResponse {
         let input = CreateBotLocaleRequest(
             audioFillerSettings: audioFillerSettings, 
@@ -436,7 +436,7 @@ public struct LexModelsV2: AWSService {
     /// Action to create a replication of the source bot in the secondary region.
     @Sendable
     @inlinable
-    public func createBotReplica(_ input: CreateBotReplicaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBotReplicaResponse {
+    public func createBotReplica(_ input: CreateBotReplicaRequest, logger: Logger = .current) async throws -> CreateBotReplicaResponse {
         try await self.client.execute(
             operation: "CreateBotReplica", 
             path: "/bots/{botId}/replicas", 
@@ -456,7 +456,7 @@ public struct LexModelsV2: AWSService {
     public func createBotReplica(
         botId: String,
         replicaRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBotReplicaResponse {
         let input = CreateBotReplicaRequest(
             botId: botId, 
@@ -468,7 +468,7 @@ public struct LexModelsV2: AWSService {
     /// Creates an immutable version of the bot. When you create the first  version of a bot, Amazon Lex sets the version number to 1. Subsequent bot versions increase  in an increment of 1. The version number will always represent the total number  of versions created of the bot, not the current number of versions. If a bot version is deleted, that bot version number will not be reused.
     @Sendable
     @inlinable
-    public func createBotVersion(_ input: CreateBotVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBotVersionResponse {
+    public func createBotVersion(_ input: CreateBotVersionRequest, logger: Logger = .current) async throws -> CreateBotVersionResponse {
         try await self.client.execute(
             operation: "CreateBotVersion", 
             path: "/bots/{botId}/botversions", 
@@ -490,7 +490,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         botVersionLocaleSpecification: [String: BotVersionLocaleDetails],
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBotVersionResponse {
         let input = CreateBotVersionRequest(
             botId: botId, 
@@ -503,7 +503,7 @@ public struct LexModelsV2: AWSService {
     /// Creates a zip archive containing the contents of a bot or a bot locale. The archive contains a directory structure that contains JSON files that define the bot. You can create an archive that contains the complete definition of a bot, or you can specify that the archive contain only the definition of a single bot locale. For more information about exporting bots, and about the structure of the export archive, see  Importing and exporting bots
     @Sendable
     @inlinable
-    public func createExport(_ input: CreateExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExportResponse {
+    public func createExport(_ input: CreateExportRequest, logger: Logger = .current) async throws -> CreateExportResponse {
         try await self.client.execute(
             operation: "CreateExport", 
             path: "/exports", 
@@ -525,7 +525,7 @@ public struct LexModelsV2: AWSService {
         fileFormat: ImportExportFileFormat,
         filePassword: String? = nil,
         resourceSpecification: ExportResourceSpecification,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExportResponse {
         let input = CreateExportRequest(
             fileFormat: fileFormat, 
@@ -538,7 +538,7 @@ public struct LexModelsV2: AWSService {
     /// Creates an intent. To define the interaction between the user and your bot, you define one or more intents. For example, for a pizza ordering bot you would create an OrderPizza intent. When you create an intent, you must provide a name. You can optionally provide the following:   Sample utterances. For example, "I want to order a pizza" and "Can I order a pizza." You can't provide utterances for built-in intents.   Information to be gathered. You specify slots for the information that you bot requests from the user. You can specify standard slot types, such as date and time, or custom slot types for your application.   How the intent is fulfilled. You can provide a Lambda function or configure the intent to return the intent information to your client application. If you use a Lambda function, Amazon Lex invokes the function when all of the intent information is available.   A confirmation prompt to send to the user to confirm an intent. For example, "Shall I order your pizza?"   A conclusion statement to send to the user after the intent is fulfilled. For example, "I ordered your pizza."   A follow-up prompt that asks the user for additional activity. For example, "Do you want a drink with your pizza?"
     @Sendable
     @inlinable
-    public func createIntent(_ input: CreateIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntentResponse {
+    public func createIntent(_ input: CreateIntentRequest, logger: Logger = .current) async throws -> CreateIntentResponse {
         try await self.client.execute(
             operation: "CreateIntent", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents", 
@@ -590,7 +590,7 @@ public struct LexModelsV2: AWSService {
         qInConnectIntentConfiguration: QInConnectIntentConfiguration? = nil,
         qnAIntentConfiguration: QnAIntentConfiguration? = nil,
         sampleUtterances: [SampleUtterance]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntentResponse {
         let input = CreateIntentRequest(
             botId: botId, 
@@ -618,7 +618,7 @@ public struct LexModelsV2: AWSService {
     /// Creates a new resource policy with the specified policy statements.
     @Sendable
     @inlinable
-    public func createResourcePolicy(_ input: CreateResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourcePolicyResponse {
+    public func createResourcePolicy(_ input: CreateResourcePolicyRequest, logger: Logger = .current) async throws -> CreateResourcePolicyResponse {
         try await self.client.execute(
             operation: "CreateResourcePolicy", 
             path: "/policy/{resourceArn}", 
@@ -638,7 +638,7 @@ public struct LexModelsV2: AWSService {
     public func createResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourcePolicyResponse {
         let input = CreateResourcePolicyRequest(
             policy: policy, 
@@ -650,7 +650,7 @@ public struct LexModelsV2: AWSService {
     /// Adds a new resource policy statement to a bot or bot alias. If a resource policy exists, the statement is added to the current resource policy. If a policy doesn't exist, a new policy is created. You can't create a resource policy statement that allows cross-account access. You need to add the CreateResourcePolicy or UpdateResourcePolicy  action to the bot role in order to call the API.
     @Sendable
     @inlinable
-    public func createResourcePolicyStatement(_ input: CreateResourcePolicyStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourcePolicyStatementResponse {
+    public func createResourcePolicyStatement(_ input: CreateResourcePolicyStatementRequest, logger: Logger = .current) async throws -> CreateResourcePolicyStatementResponse {
         try await self.client.execute(
             operation: "CreateResourcePolicyStatement", 
             path: "/policy/{resourceArn}/statements", 
@@ -680,7 +680,7 @@ public struct LexModelsV2: AWSService {
         principal: [Principal],
         resourceArn: String,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourcePolicyStatementResponse {
         let input = CreateResourcePolicyStatementRequest(
             action: action, 
@@ -697,7 +697,7 @@ public struct LexModelsV2: AWSService {
     /// Creates a slot in an intent. A slot is a variable needed to fulfill an intent. For example, an OrderPizza intent might need slots for size, crust, and number of pizzas. For each slot, you define one or more utterances that Amazon Lex uses to elicit a response from the user.
     @Sendable
     @inlinable
-    public func createSlot(_ input: CreateSlotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSlotResponse {
+    public func createSlot(_ input: CreateSlotRequest, logger: Logger = .current) async throws -> CreateSlotResponse {
         try await self.client.execute(
             operation: "CreateSlot", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots", 
@@ -735,7 +735,7 @@ public struct LexModelsV2: AWSService {
         slotTypeId: String? = nil,
         subSlotSetting: SubSlotSetting? = nil,
         valueElicitationSetting: SlotValueElicitationSetting,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSlotResponse {
         let input = CreateSlotRequest(
             botId: botId, 
@@ -756,7 +756,7 @@ public struct LexModelsV2: AWSService {
     /// Creates a custom slot type To create a custom slot type, specify a name for the slot type and a set of enumeration values, the values that a slot of this type can assume.
     @Sendable
     @inlinable
-    public func createSlotType(_ input: CreateSlotTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSlotTypeResponse {
+    public func createSlotType(_ input: CreateSlotTypeRequest, logger: Logger = .current) async throws -> CreateSlotTypeResponse {
         try await self.client.execute(
             operation: "CreateSlotType", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes", 
@@ -792,7 +792,7 @@ public struct LexModelsV2: AWSService {
         slotTypeName: String,
         slotTypeValues: [SlotTypeValue]? = nil,
         valueSelectionSetting: SlotValueSelectionSetting? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSlotTypeResponse {
         let input = CreateSlotTypeRequest(
             botId: botId, 
@@ -812,7 +812,7 @@ public struct LexModelsV2: AWSService {
     /// Create a report that describes the differences between the bot and the test set.
     @Sendable
     @inlinable
-    public func createTestSetDiscrepancyReport(_ input: CreateTestSetDiscrepancyReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTestSetDiscrepancyReportResponse {
+    public func createTestSetDiscrepancyReport(_ input: CreateTestSetDiscrepancyReportRequest, logger: Logger = .current) async throws -> CreateTestSetDiscrepancyReportResponse {
         try await self.client.execute(
             operation: "CreateTestSetDiscrepancyReport", 
             path: "/testsets/{testSetId}/testsetdiscrepancy", 
@@ -832,7 +832,7 @@ public struct LexModelsV2: AWSService {
     public func createTestSetDiscrepancyReport(
         target: TestSetDiscrepancyReportResourceTarget,
         testSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTestSetDiscrepancyReportResponse {
         let input = CreateTestSetDiscrepancyReportRequest(
             target: target, 
@@ -844,7 +844,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a pre-signed S3 write URL that you use to upload the zip archive when importing a bot or a bot locale.
     @Sendable
     @inlinable
-    public func createUploadUrl(logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUploadUrlResponse {
+    public func createUploadUrl(logger: Logger = .current) async throws -> CreateUploadUrlResponse {
         try await self.client.execute(
             operation: "CreateUploadUrl", 
             path: "/createuploadurl", 
@@ -857,7 +857,7 @@ public struct LexModelsV2: AWSService {
     /// Deletes all versions of a bot, including the Draft version. To delete a specific version, use the DeleteBotVersion operation. When you delete a bot, all of the resources contained in the bot are also deleted. Deleting a bot removes all locales, intents, slot, and slot types defined for the bot. If a bot has an alias, the DeleteBot operation returns a ResourceInUseException exception. If you want to delete the bot and the alias, set the skipResourceInUseCheck parameter to true.
     @Sendable
     @inlinable
-    public func deleteBot(_ input: DeleteBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBotResponse {
+    public func deleteBot(_ input: DeleteBotRequest, logger: Logger = .current) async throws -> DeleteBotResponse {
         try await self.client.execute(
             operation: "DeleteBot", 
             path: "/bots/{botId}", 
@@ -877,7 +877,7 @@ public struct LexModelsV2: AWSService {
     public func deleteBot(
         botId: String,
         skipResourceInUseCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBotResponse {
         let input = DeleteBotRequest(
             botId: botId, 
@@ -889,7 +889,7 @@ public struct LexModelsV2: AWSService {
     /// Deletes the specified bot alias.
     @Sendable
     @inlinable
-    public func deleteBotAlias(_ input: DeleteBotAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBotAliasResponse {
+    public func deleteBotAlias(_ input: DeleteBotAliasRequest, logger: Logger = .current) async throws -> DeleteBotAliasResponse {
         try await self.client.execute(
             operation: "DeleteBotAlias", 
             path: "/bots/{botId}/botaliases/{botAliasId}", 
@@ -911,7 +911,7 @@ public struct LexModelsV2: AWSService {
         botAliasId: String,
         botId: String,
         skipResourceInUseCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBotAliasResponse {
         let input = DeleteBotAliasRequest(
             botAliasId: botAliasId, 
@@ -924,7 +924,7 @@ public struct LexModelsV2: AWSService {
     /// Permanently deletes the recommendations and analysis results for a specific bot analysis request. This operation is provided for GDPR compliance and cannot be undone. After deletion, the analysis results cannot be retrieved. The analysis request ID will still appear in the history list, but attempting to describe the recommendations will return a ResourceNotFoundException.
     @Sendable
     @inlinable
-    public func deleteBotAnalyzerRecommendation(_ input: DeleteBotAnalyzerRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBotAnalyzerRecommendationResponse {
+    public func deleteBotAnalyzerRecommendation(_ input: DeleteBotAnalyzerRecommendationRequest, logger: Logger = .current) async throws -> DeleteBotAnalyzerRecommendationResponse {
         try await self.client.execute(
             operation: "DeleteBotAnalyzerRecommendation", 
             path: "/bots/{botId}/botanalyzer/{botAnalyzerRequestId}", 
@@ -944,7 +944,7 @@ public struct LexModelsV2: AWSService {
     public func deleteBotAnalyzerRecommendation(
         botAnalyzerRequestId: String,
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBotAnalyzerRecommendationResponse {
         let input = DeleteBotAnalyzerRecommendationRequest(
             botAnalyzerRequestId: botAnalyzerRequestId, 
@@ -956,7 +956,7 @@ public struct LexModelsV2: AWSService {
     /// Removes a locale from a bot. When you delete a locale, all intents, slots, and slot types defined for the locale are also deleted.
     @Sendable
     @inlinable
-    public func deleteBotLocale(_ input: DeleteBotLocaleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBotLocaleResponse {
+    public func deleteBotLocale(_ input: DeleteBotLocaleRequest, logger: Logger = .current) async throws -> DeleteBotLocaleResponse {
         try await self.client.execute(
             operation: "DeleteBotLocale", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}", 
@@ -978,7 +978,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBotLocaleResponse {
         let input = DeleteBotLocaleRequest(
             botId: botId, 
@@ -991,7 +991,7 @@ public struct LexModelsV2: AWSService {
     /// The action to delete the replicated bot in the secondary region.
     @Sendable
     @inlinable
-    public func deleteBotReplica(_ input: DeleteBotReplicaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBotReplicaResponse {
+    public func deleteBotReplica(_ input: DeleteBotReplicaRequest, logger: Logger = .current) async throws -> DeleteBotReplicaResponse {
         try await self.client.execute(
             operation: "DeleteBotReplica", 
             path: "/bots/{botId}/replicas/{replicaRegion}", 
@@ -1011,7 +1011,7 @@ public struct LexModelsV2: AWSService {
     public func deleteBotReplica(
         botId: String,
         replicaRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBotReplicaResponse {
         let input = DeleteBotReplicaRequest(
             botId: botId, 
@@ -1023,7 +1023,7 @@ public struct LexModelsV2: AWSService {
     /// Deletes a specific version of a bot. To delete all versions of a bot, use the DeleteBot operation.
     @Sendable
     @inlinable
-    public func deleteBotVersion(_ input: DeleteBotVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBotVersionResponse {
+    public func deleteBotVersion(_ input: DeleteBotVersionRequest, logger: Logger = .current) async throws -> DeleteBotVersionResponse {
         try await self.client.execute(
             operation: "DeleteBotVersion", 
             path: "/bots/{botId}/botversions/{botVersion}", 
@@ -1045,7 +1045,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         botVersion: String,
         skipResourceInUseCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBotVersionResponse {
         let input = DeleteBotVersionRequest(
             botId: botId, 
@@ -1058,7 +1058,7 @@ public struct LexModelsV2: AWSService {
     /// Removes a custom vocabulary from the specified locale in the specified bot.
     @Sendable
     @inlinable
-    public func deleteCustomVocabulary(_ input: DeleteCustomVocabularyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomVocabularyResponse {
+    public func deleteCustomVocabulary(_ input: DeleteCustomVocabularyRequest, logger: Logger = .current) async throws -> DeleteCustomVocabularyResponse {
         try await self.client.execute(
             operation: "DeleteCustomVocabulary", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary", 
@@ -1080,7 +1080,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomVocabularyResponse {
         let input = DeleteCustomVocabularyRequest(
             botId: botId, 
@@ -1093,7 +1093,7 @@ public struct LexModelsV2: AWSService {
     /// Removes a previous export and the associated files stored in an S3 bucket.
     @Sendable
     @inlinable
-    public func deleteExport(_ input: DeleteExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExportResponse {
+    public func deleteExport(_ input: DeleteExportRequest, logger: Logger = .current) async throws -> DeleteExportResponse {
         try await self.client.execute(
             operation: "DeleteExport", 
             path: "/exports/{exportId}", 
@@ -1111,7 +1111,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func deleteExport(
         exportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExportResponse {
         let input = DeleteExportRequest(
             exportId: exportId
@@ -1122,7 +1122,7 @@ public struct LexModelsV2: AWSService {
     /// Removes a previous import and the associated file stored in an S3 bucket.
     @Sendable
     @inlinable
-    public func deleteImport(_ input: DeleteImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImportResponse {
+    public func deleteImport(_ input: DeleteImportRequest, logger: Logger = .current) async throws -> DeleteImportResponse {
         try await self.client.execute(
             operation: "DeleteImport", 
             path: "/imports/{importId}", 
@@ -1140,7 +1140,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func deleteImport(
         importId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImportResponse {
         let input = DeleteImportRequest(
             importId: importId
@@ -1151,7 +1151,7 @@ public struct LexModelsV2: AWSService {
     /// Removes the specified intent. Deleting an intent also deletes the slots associated with the intent.
     @Sendable
     @inlinable
-    public func deleteIntent(_ input: DeleteIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIntent(_ input: DeleteIntentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIntent", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}", 
@@ -1175,7 +1175,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         intentId: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIntentRequest(
             botId: botId, 
@@ -1189,7 +1189,7 @@ public struct LexModelsV2: AWSService {
     /// Removes an existing policy from a bot or bot alias. If the resource doesn't have a policy attached, Amazon Lex returns an exception.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/policy/{resourceArn}", 
@@ -1209,7 +1209,7 @@ public struct LexModelsV2: AWSService {
     public func deleteResourcePolicy(
         expectedRevisionId: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -1221,7 +1221,7 @@ public struct LexModelsV2: AWSService {
     /// Deletes a policy statement from a resource policy. If you delete the last statement from a policy, the policy is deleted. If you specify a statement ID that doesn't exist in the policy, or if the bot or bot alias doesn't have a policy attached, Amazon Lex returns an exception. You need to add the DeleteResourcePolicy or UpdateResourcePolicy  action to the bot role in order to call the API.
     @Sendable
     @inlinable
-    public func deleteResourcePolicyStatement(_ input: DeleteResourcePolicyStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyStatementResponse {
+    public func deleteResourcePolicyStatement(_ input: DeleteResourcePolicyStatementRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyStatementResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicyStatement", 
             path: "/policy/{resourceArn}/statements/{statementId}", 
@@ -1243,7 +1243,7 @@ public struct LexModelsV2: AWSService {
         expectedRevisionId: String? = nil,
         resourceArn: String,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyStatementResponse {
         let input = DeleteResourcePolicyStatementRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -1256,7 +1256,7 @@ public struct LexModelsV2: AWSService {
     /// Deletes the specified slot from an intent.
     @Sendable
     @inlinable
-    public func deleteSlot(_ input: DeleteSlotRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSlot(_ input: DeleteSlotRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSlot", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots/{slotId}", 
@@ -1282,7 +1282,7 @@ public struct LexModelsV2: AWSService {
         intentId: String,
         localeId: String,
         slotId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSlotRequest(
             botId: botId, 
@@ -1297,7 +1297,7 @@ public struct LexModelsV2: AWSService {
     /// Deletes a slot type from a bot locale. If a slot is using the slot type, Amazon Lex throws a ResourceInUseException exception. To avoid the exception, set the skipResourceInUseCheck parameter to true.
     @Sendable
     @inlinable
-    public func deleteSlotType(_ input: DeleteSlotTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSlotType(_ input: DeleteSlotTypeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSlotType", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes/{slotTypeId}", 
@@ -1323,7 +1323,7 @@ public struct LexModelsV2: AWSService {
         localeId: String,
         skipResourceInUseCheck: Bool? = nil,
         slotTypeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSlotTypeRequest(
             botId: botId, 
@@ -1338,7 +1338,7 @@ public struct LexModelsV2: AWSService {
     /// The action to delete the selected test set.
     @Sendable
     @inlinable
-    public func deleteTestSet(_ input: DeleteTestSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTestSet(_ input: DeleteTestSetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTestSet", 
             path: "/testsets/{testSetId}", 
@@ -1356,7 +1356,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func deleteTestSet(
         testSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTestSetRequest(
             testSetId: testSetId
@@ -1367,7 +1367,7 @@ public struct LexModelsV2: AWSService {
     /// Deletes stored utterances. Amazon Lex stores the utterances that users send to your bot. Utterances are stored for 15 days for use with the ListAggregatedUtterances operation, and then stored indefinitely for use in improving the ability of your bot to respond to user input.. Use the DeleteUtterances operation to manually delete utterances for a specific session. When you use the DeleteUtterances operation, utterances stored for improving your bot's ability to respond to user input are deleted immediately. Utterances stored for use with the ListAggregatedUtterances operation are deleted after 15 days.
     @Sendable
     @inlinable
-    public func deleteUtterances(_ input: DeleteUtterancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUtterancesResponse {
+    public func deleteUtterances(_ input: DeleteUtterancesRequest, logger: Logger = .current) async throws -> DeleteUtterancesResponse {
         try await self.client.execute(
             operation: "DeleteUtterances", 
             path: "/bots/{botId}/utterances", 
@@ -1389,7 +1389,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         localeId: String? = nil,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUtterancesResponse {
         let input = DeleteUtterancesRequest(
             botId: botId, 
@@ -1402,7 +1402,7 @@ public struct LexModelsV2: AWSService {
     /// Provides metadata information about a bot.
     @Sendable
     @inlinable
-    public func describeBot(_ input: DescribeBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBotResponse {
+    public func describeBot(_ input: DescribeBotRequest, logger: Logger = .current) async throws -> DescribeBotResponse {
         try await self.client.execute(
             operation: "DescribeBot", 
             path: "/bots/{botId}", 
@@ -1420,7 +1420,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func describeBot(
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBotResponse {
         let input = DescribeBotRequest(
             botId: botId
@@ -1431,7 +1431,7 @@ public struct LexModelsV2: AWSService {
     /// Get information about a specific bot alias.
     @Sendable
     @inlinable
-    public func describeBotAlias(_ input: DescribeBotAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBotAliasResponse {
+    public func describeBotAlias(_ input: DescribeBotAliasRequest, logger: Logger = .current) async throws -> DescribeBotAliasResponse {
         try await self.client.execute(
             operation: "DescribeBotAlias", 
             path: "/bots/{botId}/botaliases/{botAliasId}", 
@@ -1451,7 +1451,7 @@ public struct LexModelsV2: AWSService {
     public func describeBotAlias(
         botAliasId: String,
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBotAliasResponse {
         let input = DescribeBotAliasRequest(
             botAliasId: botAliasId, 
@@ -1463,7 +1463,7 @@ public struct LexModelsV2: AWSService {
     /// Retrieves the analysis results and recommendations for bot optimization. The analysis must be in Available status before recommendations can be retrieved. Recommendations are returned with pagination support. Each recommendation includes the issue location, priority level, detailed description, and proposed fix.
     @Sendable
     @inlinable
-    public func describeBotAnalyzerRecommendation(_ input: DescribeBotAnalyzerRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBotAnalyzerRecommendationResponse {
+    public func describeBotAnalyzerRecommendation(_ input: DescribeBotAnalyzerRecommendationRequest, logger: Logger = .current) async throws -> DescribeBotAnalyzerRecommendationResponse {
         try await self.client.execute(
             operation: "DescribeBotAnalyzerRecommendation", 
             path: "/bots/{botId}/botanalyzer/describe/{botAnalyzerRequestId}", 
@@ -1487,7 +1487,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBotAnalyzerRecommendationResponse {
         let input = DescribeBotAnalyzerRecommendationRequest(
             botAnalyzerRequestId: botAnalyzerRequestId, 
@@ -1501,7 +1501,7 @@ public struct LexModelsV2: AWSService {
     /// Describes the settings that a bot has for a specific locale.
     @Sendable
     @inlinable
-    public func describeBotLocale(_ input: DescribeBotLocaleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBotLocaleResponse {
+    public func describeBotLocale(_ input: DescribeBotLocaleRequest, logger: Logger = .current) async throws -> DescribeBotLocaleResponse {
         try await self.client.execute(
             operation: "DescribeBotLocale", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}", 
@@ -1523,7 +1523,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBotLocaleResponse {
         let input = DescribeBotLocaleRequest(
             botId: botId, 
@@ -1536,7 +1536,7 @@ public struct LexModelsV2: AWSService {
     /// Provides metadata information about a bot recommendation. This information will enable you to get a description on the request inputs, to download associated transcripts after processing is complete, and to download intents and slot-types generated by the bot recommendation.
     @Sendable
     @inlinable
-    public func describeBotRecommendation(_ input: DescribeBotRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBotRecommendationResponse {
+    public func describeBotRecommendation(_ input: DescribeBotRecommendationRequest, logger: Logger = .current) async throws -> DescribeBotRecommendationResponse {
         try await self.client.execute(
             operation: "DescribeBotRecommendation", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}", 
@@ -1560,7 +1560,7 @@ public struct LexModelsV2: AWSService {
         botRecommendationId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBotRecommendationResponse {
         let input = DescribeBotRecommendationRequest(
             botId: botId, 
@@ -1574,7 +1574,7 @@ public struct LexModelsV2: AWSService {
     /// Monitors the bot replication status through the UI console.
     @Sendable
     @inlinable
-    public func describeBotReplica(_ input: DescribeBotReplicaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBotReplicaResponse {
+    public func describeBotReplica(_ input: DescribeBotReplicaRequest, logger: Logger = .current) async throws -> DescribeBotReplicaResponse {
         try await self.client.execute(
             operation: "DescribeBotReplica", 
             path: "/bots/{botId}/replicas/{replicaRegion}", 
@@ -1594,7 +1594,7 @@ public struct LexModelsV2: AWSService {
     public func describeBotReplica(
         botId: String,
         replicaRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBotReplicaResponse {
         let input = DescribeBotReplicaRequest(
             botId: botId, 
@@ -1606,7 +1606,7 @@ public struct LexModelsV2: AWSService {
     /// Returns information about a request to generate a bot through natural language description, made through  the StartBotResource API. Use the generatedBotLocaleUrl  to retrieve the Amazon S3 object containing the bot locale configuration. You can  then modify and import this configuration.
     @Sendable
     @inlinable
-    public func describeBotResourceGeneration(_ input: DescribeBotResourceGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBotResourceGenerationResponse {
+    public func describeBotResourceGeneration(_ input: DescribeBotResourceGenerationRequest, logger: Logger = .current) async throws -> DescribeBotResourceGenerationResponse {
         try await self.client.execute(
             operation: "DescribeBotResourceGeneration", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/generations/{generationId}", 
@@ -1630,7 +1630,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         generationId: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBotResourceGenerationResponse {
         let input = DescribeBotResourceGenerationRequest(
             botId: botId, 
@@ -1644,7 +1644,7 @@ public struct LexModelsV2: AWSService {
     /// Provides metadata about a version of a bot.
     @Sendable
     @inlinable
-    public func describeBotVersion(_ input: DescribeBotVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBotVersionResponse {
+    public func describeBotVersion(_ input: DescribeBotVersionRequest, logger: Logger = .current) async throws -> DescribeBotVersionResponse {
         try await self.client.execute(
             operation: "DescribeBotVersion", 
             path: "/bots/{botId}/botversions/{botVersion}", 
@@ -1664,7 +1664,7 @@ public struct LexModelsV2: AWSService {
     public func describeBotVersion(
         botId: String,
         botVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBotVersionResponse {
         let input = DescribeBotVersionRequest(
             botId: botId, 
@@ -1676,7 +1676,7 @@ public struct LexModelsV2: AWSService {
     /// Provides metadata information about a custom vocabulary.
     @Sendable
     @inlinable
-    public func describeCustomVocabularyMetadata(_ input: DescribeCustomVocabularyMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomVocabularyMetadataResponse {
+    public func describeCustomVocabularyMetadata(_ input: DescribeCustomVocabularyMetadataRequest, logger: Logger = .current) async throws -> DescribeCustomVocabularyMetadataResponse {
         try await self.client.execute(
             operation: "DescribeCustomVocabularyMetadata", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/metadata", 
@@ -1698,7 +1698,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomVocabularyMetadataResponse {
         let input = DescribeCustomVocabularyMetadataRequest(
             botId: botId, 
@@ -1711,7 +1711,7 @@ public struct LexModelsV2: AWSService {
     /// Gets information about a specific export.
     @Sendable
     @inlinable
-    public func describeExport(_ input: DescribeExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExportResponse {
+    public func describeExport(_ input: DescribeExportRequest, logger: Logger = .current) async throws -> DescribeExportResponse {
         try await self.client.execute(
             operation: "DescribeExport", 
             path: "/exports/{exportId}", 
@@ -1729,7 +1729,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func describeExport(
         exportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExportResponse {
         let input = DescribeExportRequest(
             exportId: exportId
@@ -1740,7 +1740,7 @@ public struct LexModelsV2: AWSService {
     /// Gets information about a specific import.
     @Sendable
     @inlinable
-    public func describeImport(_ input: DescribeImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImportResponse {
+    public func describeImport(_ input: DescribeImportRequest, logger: Logger = .current) async throws -> DescribeImportResponse {
         try await self.client.execute(
             operation: "DescribeImport", 
             path: "/imports/{importId}", 
@@ -1758,7 +1758,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func describeImport(
         importId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImportResponse {
         let input = DescribeImportRequest(
             importId: importId
@@ -1769,7 +1769,7 @@ public struct LexModelsV2: AWSService {
     /// Returns metadata about an intent.
     @Sendable
     @inlinable
-    public func describeIntent(_ input: DescribeIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIntentResponse {
+    public func describeIntent(_ input: DescribeIntentRequest, logger: Logger = .current) async throws -> DescribeIntentResponse {
         try await self.client.execute(
             operation: "DescribeIntent", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}", 
@@ -1793,7 +1793,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         intentId: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIntentResponse {
         let input = DescribeIntentRequest(
             botId: botId, 
@@ -1807,7 +1807,7 @@ public struct LexModelsV2: AWSService {
     /// Gets the resource policy and policy revision for a bot or bot alias.
     @Sendable
     @inlinable
-    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePolicyResponse {
+    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = .current) async throws -> DescribeResourcePolicyResponse {
         try await self.client.execute(
             operation: "DescribeResourcePolicy", 
             path: "/policy/{resourceArn}", 
@@ -1825,7 +1825,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func describeResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourcePolicyResponse {
         let input = DescribeResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1836,7 +1836,7 @@ public struct LexModelsV2: AWSService {
     /// Gets metadata information about a slot.
     @Sendable
     @inlinable
-    public func describeSlot(_ input: DescribeSlotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSlotResponse {
+    public func describeSlot(_ input: DescribeSlotRequest, logger: Logger = .current) async throws -> DescribeSlotResponse {
         try await self.client.execute(
             operation: "DescribeSlot", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots/{slotId}", 
@@ -1862,7 +1862,7 @@ public struct LexModelsV2: AWSService {
         intentId: String,
         localeId: String,
         slotId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSlotResponse {
         let input = DescribeSlotRequest(
             botId: botId, 
@@ -1877,7 +1877,7 @@ public struct LexModelsV2: AWSService {
     /// Gets metadata information about a slot type.
     @Sendable
     @inlinable
-    public func describeSlotType(_ input: DescribeSlotTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSlotTypeResponse {
+    public func describeSlotType(_ input: DescribeSlotTypeRequest, logger: Logger = .current) async throws -> DescribeSlotTypeResponse {
         try await self.client.execute(
             operation: "DescribeSlotType", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes/{slotTypeId}", 
@@ -1901,7 +1901,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         localeId: String,
         slotTypeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSlotTypeResponse {
         let input = DescribeSlotTypeRequest(
             botId: botId, 
@@ -1915,7 +1915,7 @@ public struct LexModelsV2: AWSService {
     /// Gets metadata information about the test execution.
     @Sendable
     @inlinable
-    public func describeTestExecution(_ input: DescribeTestExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTestExecutionResponse {
+    public func describeTestExecution(_ input: DescribeTestExecutionRequest, logger: Logger = .current) async throws -> DescribeTestExecutionResponse {
         try await self.client.execute(
             operation: "DescribeTestExecution", 
             path: "/testexecutions/{testExecutionId}", 
@@ -1933,7 +1933,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func describeTestExecution(
         testExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTestExecutionResponse {
         let input = DescribeTestExecutionRequest(
             testExecutionId: testExecutionId
@@ -1944,7 +1944,7 @@ public struct LexModelsV2: AWSService {
     /// Gets metadata information about the test set.
     @Sendable
     @inlinable
-    public func describeTestSet(_ input: DescribeTestSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTestSetResponse {
+    public func describeTestSet(_ input: DescribeTestSetRequest, logger: Logger = .current) async throws -> DescribeTestSetResponse {
         try await self.client.execute(
             operation: "DescribeTestSet", 
             path: "/testsets/{testSetId}", 
@@ -1962,7 +1962,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func describeTestSet(
         testSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTestSetResponse {
         let input = DescribeTestSetRequest(
             testSetId: testSetId
@@ -1973,7 +1973,7 @@ public struct LexModelsV2: AWSService {
     /// Gets metadata information about the test set discrepancy report.
     @Sendable
     @inlinable
-    public func describeTestSetDiscrepancyReport(_ input: DescribeTestSetDiscrepancyReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTestSetDiscrepancyReportResponse {
+    public func describeTestSetDiscrepancyReport(_ input: DescribeTestSetDiscrepancyReportRequest, logger: Logger = .current) async throws -> DescribeTestSetDiscrepancyReportResponse {
         try await self.client.execute(
             operation: "DescribeTestSetDiscrepancyReport", 
             path: "/testsetdiscrepancy/{testSetDiscrepancyReportId}", 
@@ -1991,7 +1991,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func describeTestSetDiscrepancyReport(
         testSetDiscrepancyReportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTestSetDiscrepancyReportResponse {
         let input = DescribeTestSetDiscrepancyReportRequest(
             testSetDiscrepancyReportId: testSetDiscrepancyReportId
@@ -2002,7 +2002,7 @@ public struct LexModelsV2: AWSService {
     /// Gets metadata information about the test set generation.
     @Sendable
     @inlinable
-    public func describeTestSetGeneration(_ input: DescribeTestSetGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTestSetGenerationResponse {
+    public func describeTestSetGeneration(_ input: DescribeTestSetGenerationRequest, logger: Logger = .current) async throws -> DescribeTestSetGenerationResponse {
         try await self.client.execute(
             operation: "DescribeTestSetGeneration", 
             path: "/testsetgenerations/{testSetGenerationId}", 
@@ -2020,7 +2020,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func describeTestSetGeneration(
         testSetGenerationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTestSetGenerationResponse {
         let input = DescribeTestSetGenerationRequest(
             testSetGenerationId: testSetGenerationId
@@ -2031,7 +2031,7 @@ public struct LexModelsV2: AWSService {
     /// Generates sample utterances for an intent.
     @Sendable
     @inlinable
-    public func generateBotElement(_ input: GenerateBotElementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateBotElementResponse {
+    public func generateBotElement(_ input: GenerateBotElementRequest, logger: Logger = .current) async throws -> GenerateBotElementResponse {
         try await self.client.execute(
             operation: "GenerateBotElement", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/generate", 
@@ -2055,7 +2055,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         intentId: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateBotElementResponse {
         let input = GenerateBotElementRequest(
             botId: botId, 
@@ -2069,7 +2069,7 @@ public struct LexModelsV2: AWSService {
     /// The pre-signed Amazon S3 URL to download the test execution result artifacts.
     @Sendable
     @inlinable
-    public func getTestExecutionArtifactsUrl(_ input: GetTestExecutionArtifactsUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTestExecutionArtifactsUrlResponse {
+    public func getTestExecutionArtifactsUrl(_ input: GetTestExecutionArtifactsUrlRequest, logger: Logger = .current) async throws -> GetTestExecutionArtifactsUrlResponse {
         try await self.client.execute(
             operation: "GetTestExecutionArtifactsUrl", 
             path: "/testexecutions/{testExecutionId}/artifacturl", 
@@ -2087,7 +2087,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func getTestExecutionArtifactsUrl(
         testExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTestExecutionArtifactsUrlResponse {
         let input = GetTestExecutionArtifactsUrlRequest(
             testExecutionId: testExecutionId
@@ -2098,7 +2098,7 @@ public struct LexModelsV2: AWSService {
     /// Provides a list of utterances that users have sent to the bot. Utterances are aggregated by the text of the utterance. For example, all instances where customers used the phrase "I want to order pizza" are aggregated into the same line in the response. You can see both detected utterances and missed utterances. A detected utterance is where the bot properly recognized the utterance and activated the associated intent. A missed utterance was not recognized by the bot and didn't activate an intent. Utterances can be aggregated for a bot alias or for a bot version, but not both at the same time. Utterances statistics are not generated under the following conditions:   The childDirected field was set to true when the bot was created.   You are using slot obfuscation with one or more slots.   You opted out of participating in improving Amazon Lex.
     @Sendable
     @inlinable
-    public func listAggregatedUtterances(_ input: ListAggregatedUtterancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAggregatedUtterancesResponse {
+    public func listAggregatedUtterances(_ input: ListAggregatedUtterancesRequest, logger: Logger = .current) async throws -> ListAggregatedUtterancesResponse {
         try await self.client.execute(
             operation: "ListAggregatedUtterances", 
             path: "/bots/{botId}/aggregatedutterances", 
@@ -2132,7 +2132,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: AggregatedUtterancesSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAggregatedUtterancesResponse {
         let input = ListAggregatedUtterancesRequest(
             aggregationDuration: aggregationDuration, 
@@ -2151,7 +2151,7 @@ public struct LexModelsV2: AWSService {
     /// The action to list the replicated bots created from the source bot alias.
     @Sendable
     @inlinable
-    public func listBotAliasReplicas(_ input: ListBotAliasReplicasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotAliasReplicasResponse {
+    public func listBotAliasReplicas(_ input: ListBotAliasReplicasRequest, logger: Logger = .current) async throws -> ListBotAliasReplicasResponse {
         try await self.client.execute(
             operation: "ListBotAliasReplicas", 
             path: "/bots/{botId}/replicas/{replicaRegion}/botaliases", 
@@ -2175,7 +2175,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         replicaRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotAliasReplicasResponse {
         let input = ListBotAliasReplicasRequest(
             botId: botId, 
@@ -2189,7 +2189,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of aliases for the specified bot.
     @Sendable
     @inlinable
-    public func listBotAliases(_ input: ListBotAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotAliasesResponse {
+    public func listBotAliases(_ input: ListBotAliasesRequest, logger: Logger = .current) async throws -> ListBotAliasesResponse {
         try await self.client.execute(
             operation: "ListBotAliases", 
             path: "/bots/{botId}/botaliases", 
@@ -2211,7 +2211,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotAliasesResponse {
         let input = ListBotAliasesRequest(
             botId: botId, 
@@ -2224,7 +2224,7 @@ public struct LexModelsV2: AWSService {
     /// Retrieves a list of historical bot analysis executions for a specific bot. You can filter the results by locale and bot version. The history includes all analysis executions regardless of their status, allowing you to track past analyses and their outcomes.
     @Sendable
     @inlinable
-    public func listBotAnalyzerHistory(_ input: ListBotAnalyzerHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotAnalyzerHistoryResponse {
+    public func listBotAnalyzerHistory(_ input: ListBotAnalyzerHistoryRequest, logger: Logger = .current) async throws -> ListBotAnalyzerHistoryResponse {
         try await self.client.execute(
             operation: "ListBotAnalyzerHistory", 
             path: "/bots/{botId}/botanalyzer/history", 
@@ -2250,7 +2250,7 @@ public struct LexModelsV2: AWSService {
         localeId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotAnalyzerHistoryResponse {
         let input = ListBotAnalyzerHistoryRequest(
             botId: botId, 
@@ -2265,7 +2265,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of locales for the specified bot.
     @Sendable
     @inlinable
-    public func listBotLocales(_ input: ListBotLocalesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotLocalesResponse {
+    public func listBotLocales(_ input: ListBotLocalesRequest, logger: Logger = .current) async throws -> ListBotLocalesResponse {
         try await self.client.execute(
             operation: "ListBotLocales", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales", 
@@ -2293,7 +2293,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: BotLocaleSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotLocalesResponse {
         let input = ListBotLocalesRequest(
             botId: botId, 
@@ -2309,7 +2309,7 @@ public struct LexModelsV2: AWSService {
     /// Get a list of bot recommendations that meet the specified criteria.
     @Sendable
     @inlinable
-    public func listBotRecommendations(_ input: ListBotRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotRecommendationsResponse {
+    public func listBotRecommendations(_ input: ListBotRecommendationsRequest, logger: Logger = .current) async throws -> ListBotRecommendationsResponse {
         try await self.client.execute(
             operation: "ListBotRecommendations", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations", 
@@ -2335,7 +2335,7 @@ public struct LexModelsV2: AWSService {
         localeId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotRecommendationsResponse {
         let input = ListBotRecommendationsRequest(
             botId: botId, 
@@ -2350,7 +2350,7 @@ public struct LexModelsV2: AWSService {
     /// The action to list the replicated bots.
     @Sendable
     @inlinable
-    public func listBotReplicas(_ input: ListBotReplicasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotReplicasResponse {
+    public func listBotReplicas(_ input: ListBotReplicasRequest, logger: Logger = .current) async throws -> ListBotReplicasResponse {
         try await self.client.execute(
             operation: "ListBotReplicas", 
             path: "/bots/{botId}/replicas", 
@@ -2368,7 +2368,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func listBotReplicas(
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotReplicasResponse {
         let input = ListBotReplicasRequest(
             botId: botId
@@ -2379,7 +2379,7 @@ public struct LexModelsV2: AWSService {
     /// Lists the generation requests made for a bot locale.
     @Sendable
     @inlinable
-    public func listBotResourceGenerations(_ input: ListBotResourceGenerationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotResourceGenerationsResponse {
+    public func listBotResourceGenerations(_ input: ListBotResourceGenerationsRequest, logger: Logger = .current) async throws -> ListBotResourceGenerationsResponse {
         try await self.client.execute(
             operation: "ListBotResourceGenerations", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/generations", 
@@ -2407,7 +2407,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: GenerationSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotResourceGenerationsResponse {
         let input = ListBotResourceGenerationsRequest(
             botId: botId, 
@@ -2423,7 +2423,7 @@ public struct LexModelsV2: AWSService {
     /// Contains information about all the versions replication statuses applicable for Global Resiliency.
     @Sendable
     @inlinable
-    public func listBotVersionReplicas(_ input: ListBotVersionReplicasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotVersionReplicasResponse {
+    public func listBotVersionReplicas(_ input: ListBotVersionReplicasRequest, logger: Logger = .current) async throws -> ListBotVersionReplicasResponse {
         try await self.client.execute(
             operation: "ListBotVersionReplicas", 
             path: "/bots/{botId}/replicas/{replicaRegion}/botversions", 
@@ -2449,7 +2449,7 @@ public struct LexModelsV2: AWSService {
         nextToken: String? = nil,
         replicaRegion: String,
         sortBy: BotVersionReplicaSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotVersionReplicasResponse {
         let input = ListBotVersionReplicasRequest(
             botId: botId, 
@@ -2464,7 +2464,7 @@ public struct LexModelsV2: AWSService {
     /// Gets information about all of the versions of a bot. The ListBotVersions operation returns a summary of each version of a bot. For example, if a bot has three numbered versions, the ListBotVersions operation returns for summaries, one for each numbered version and one for the DRAFT version. The ListBotVersions operation always returns at least one version, the DRAFT version.
     @Sendable
     @inlinable
-    public func listBotVersions(_ input: ListBotVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotVersionsResponse {
+    public func listBotVersions(_ input: ListBotVersionsRequest, logger: Logger = .current) async throws -> ListBotVersionsResponse {
         try await self.client.execute(
             operation: "ListBotVersions", 
             path: "/bots/{botId}/botversions", 
@@ -2488,7 +2488,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: BotVersionSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotVersionsResponse {
         let input = ListBotVersionsRequest(
             botId: botId, 
@@ -2502,7 +2502,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of available bots.
     @Sendable
     @inlinable
-    public func listBots(_ input: ListBotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotsResponse {
+    public func listBots(_ input: ListBotsRequest, logger: Logger = .current) async throws -> ListBotsResponse {
         try await self.client.execute(
             operation: "ListBots", 
             path: "/bots", 
@@ -2526,7 +2526,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: BotSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotsResponse {
         let input = ListBotsRequest(
             filters: filters, 
@@ -2540,7 +2540,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of built-in intents provided by Amazon Lex that you can use in your bot.  To use a built-in intent as a the base for your own intent, include the built-in intent signature in the parentIntentSignature parameter when you call the CreateIntent operation. For more information, see CreateIntent.
     @Sendable
     @inlinable
-    public func listBuiltInIntents(_ input: ListBuiltInIntentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBuiltInIntentsResponse {
+    public func listBuiltInIntents(_ input: ListBuiltInIntentsRequest, logger: Logger = .current) async throws -> ListBuiltInIntentsResponse {
         try await self.client.execute(
             operation: "ListBuiltInIntents", 
             path: "/builtins/locales/{localeId}/intents", 
@@ -2564,7 +2564,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: BuiltInIntentSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBuiltInIntentsResponse {
         let input = ListBuiltInIntentsRequest(
             localeId: localeId, 
@@ -2578,7 +2578,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of built-in slot types that meet the specified criteria.
     @Sendable
     @inlinable
-    public func listBuiltInSlotTypes(_ input: ListBuiltInSlotTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBuiltInSlotTypesResponse {
+    public func listBuiltInSlotTypes(_ input: ListBuiltInSlotTypesRequest, logger: Logger = .current) async throws -> ListBuiltInSlotTypesResponse {
         try await self.client.execute(
             operation: "ListBuiltInSlotTypes", 
             path: "/builtins/locales/{localeId}/slottypes", 
@@ -2602,7 +2602,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: BuiltInSlotTypeSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBuiltInSlotTypesResponse {
         let input = ListBuiltInSlotTypesRequest(
             localeId: localeId, 
@@ -2616,7 +2616,7 @@ public struct LexModelsV2: AWSService {
     /// Paginated list of custom vocabulary items for a given bot locale's  custom vocabulary.
     @Sendable
     @inlinable
-    public func listCustomVocabularyItems(_ input: ListCustomVocabularyItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomVocabularyItemsResponse {
+    public func listCustomVocabularyItems(_ input: ListCustomVocabularyItemsRequest, logger: Logger = .current) async throws -> ListCustomVocabularyItemsResponse {
         try await self.client.execute(
             operation: "ListCustomVocabularyItems", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/list", 
@@ -2642,7 +2642,7 @@ public struct LexModelsV2: AWSService {
         localeId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomVocabularyItemsResponse {
         let input = ListCustomVocabularyItemsRequest(
             botId: botId, 
@@ -2657,7 +2657,7 @@ public struct LexModelsV2: AWSService {
     /// Lists the exports for a bot, bot locale, or custom vocabulary. Exports are kept in the list for 7 days.
     @Sendable
     @inlinable
-    public func listExports(_ input: ListExportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportsResponse {
+    public func listExports(_ input: ListExportsRequest, logger: Logger = .current) async throws -> ListExportsResponse {
         try await self.client.execute(
             operation: "ListExports", 
             path: "/exports", 
@@ -2687,7 +2687,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: ExportSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportsResponse {
         let input = ListExportsRequest(
             botId: botId, 
@@ -2704,7 +2704,7 @@ public struct LexModelsV2: AWSService {
     /// Lists the imports for a bot, bot locale, or custom vocabulary. Imports are kept in the list for 7 days.
     @Sendable
     @inlinable
-    public func listImports(_ input: ListImportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportsResponse {
+    public func listImports(_ input: ListImportsRequest, logger: Logger = .current) async throws -> ListImportsResponse {
         try await self.client.execute(
             operation: "ListImports", 
             path: "/imports", 
@@ -2734,7 +2734,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: ImportSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportsResponse {
         let input = ListImportsRequest(
             botId: botId, 
@@ -2751,7 +2751,7 @@ public struct LexModelsV2: AWSService {
     /// Retrieves summary metrics for the intents in your bot. The following fields are required:    metrics – A list of AnalyticsIntentMetric objects. In each object, use the name field to specify the metric to calculate, the statistic field to specify whether to calculate the Sum, Average, or Max number, and the order field to specify whether to sort the results in Ascending or Descending order.    startDateTime and endDateTime – Define a time range for which you want to retrieve results.   Of the optional fields, you can organize the results in the following ways:   Use the filters field to filter the results, the groupBy field to specify categories by which to group the results, and the binBy field to specify time intervals by which to group the results.   Use the maxResults field to limit the number of results to return in a single response and the nextToken field to return the next batch of results if the response does not return the full set of results.   Note that an order field exists in both binBy and metrics. You can specify only one order in a given request.
     @Sendable
     @inlinable
-    public func listIntentMetrics(_ input: ListIntentMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntentMetricsResponse {
+    public func listIntentMetrics(_ input: ListIntentMetricsRequest, logger: Logger = .current) async throws -> ListIntentMetricsResponse {
         try await self.client.execute(
             operation: "ListIntentMetrics", 
             path: "/bots/{botId}/analytics/intentmetrics", 
@@ -2785,7 +2785,7 @@ public struct LexModelsV2: AWSService {
         metrics: [AnalyticsIntentMetric],
         nextToken: String? = nil,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntentMetricsResponse {
         let input = ListIntentMetricsRequest(
             binBy: binBy, 
@@ -2804,7 +2804,7 @@ public struct LexModelsV2: AWSService {
     /// Retrieves summary statistics for a path of intents that users take over sessions with your bot. The following fields are required:    startDateTime and endDateTime – Define a time range for which you want to retrieve results.    intentPath – Define an order of intents for which you want to retrieve metrics. Separate intents in the path with a forward slash. For example, populate the intentPath field with /BookCar/BookHotel to see details about how many times users invoked the BookCar and BookHotel intents in that order.   Use the optional filters field to filter the results.
     @Sendable
     @inlinable
-    public func listIntentPaths(_ input: ListIntentPathsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntentPathsResponse {
+    public func listIntentPaths(_ input: ListIntentPathsRequest, logger: Logger = .current) async throws -> ListIntentPathsResponse {
         try await self.client.execute(
             operation: "ListIntentPaths", 
             path: "/bots/{botId}/analytics/intentpaths", 
@@ -2830,7 +2830,7 @@ public struct LexModelsV2: AWSService {
         filters: [AnalyticsPathFilter]? = nil,
         intentPath: String,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntentPathsResponse {
         let input = ListIntentPathsRequest(
             botId: botId, 
@@ -2845,7 +2845,7 @@ public struct LexModelsV2: AWSService {
     /// Retrieves summary metrics for the stages within intents in your bot. The following fields are required:    metrics – A list of AnalyticsIntentStageMetric objects. In each object, use the name field to specify the metric to calculate, the statistic field to specify whether to calculate the Sum, Average, or Max number, and the order field to specify whether to sort the results in Ascending or Descending order.    startDateTime and endDateTime – Define a time range for which you want to retrieve results.   Of the optional fields, you can organize the results in the following ways:   Use the filters field to filter the results, the groupBy field to specify categories by which to group the results, and the binBy field to specify time intervals by which to group the results.   Use the maxResults field to limit the number of results to return in a single response and the nextToken field to return the next batch of results if the response does not return the full set of results.   Note that an order field exists in both binBy and metrics. You can only specify one order in a given request.
     @Sendable
     @inlinable
-    public func listIntentStageMetrics(_ input: ListIntentStageMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntentStageMetricsResponse {
+    public func listIntentStageMetrics(_ input: ListIntentStageMetricsRequest, logger: Logger = .current) async throws -> ListIntentStageMetricsResponse {
         try await self.client.execute(
             operation: "ListIntentStageMetrics", 
             path: "/bots/{botId}/analytics/intentstagemetrics", 
@@ -2879,7 +2879,7 @@ public struct LexModelsV2: AWSService {
         metrics: [AnalyticsIntentStageMetric],
         nextToken: String? = nil,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntentStageMetricsResponse {
         let input = ListIntentStageMetricsRequest(
             binBy: binBy, 
@@ -2898,7 +2898,7 @@ public struct LexModelsV2: AWSService {
     /// Get a list of intents that meet the specified criteria.
     @Sendable
     @inlinable
-    public func listIntents(_ input: ListIntentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntentsResponse {
+    public func listIntents(_ input: ListIntentsRequest, logger: Logger = .current) async throws -> ListIntentsResponse {
         try await self.client.execute(
             operation: "ListIntents", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents", 
@@ -2928,7 +2928,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: IntentSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntentsResponse {
         let input = ListIntentsRequest(
             botId: botId, 
@@ -2945,7 +2945,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of recommended intents provided by the bot recommendation that you can use in your bot. Intents in the  response are ordered by relevance.
     @Sendable
     @inlinable
-    public func listRecommendedIntents(_ input: ListRecommendedIntentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendedIntentsResponse {
+    public func listRecommendedIntents(_ input: ListRecommendedIntentsRequest, logger: Logger = .current) async throws -> ListRecommendedIntentsResponse {
         try await self.client.execute(
             operation: "ListRecommendedIntents", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}/intents", 
@@ -2973,7 +2973,7 @@ public struct LexModelsV2: AWSService {
         localeId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendedIntentsResponse {
         let input = ListRecommendedIntentsRequest(
             botId: botId, 
@@ -2989,7 +2989,7 @@ public struct LexModelsV2: AWSService {
     /// Retrieves a list of metadata for individual user sessions with your bot. The startDateTime and endDateTime fields are required. These fields define a time range for which you want to retrieve results. Of the optional fields, you can organize the results in the following ways:   Use the filters field to filter the results and the sortBy field to specify the values by which to sort the results.   Use the maxResults field to limit the number of results to return in a single response and the nextToken field to return the next batch of results if the response does not return the full set of results.
     @Sendable
     @inlinable
-    public func listSessionAnalyticsData(_ input: ListSessionAnalyticsDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionAnalyticsDataResponse {
+    public func listSessionAnalyticsData(_ input: ListSessionAnalyticsDataRequest, logger: Logger = .current) async throws -> ListSessionAnalyticsDataResponse {
         try await self.client.execute(
             operation: "ListSessionAnalyticsData", 
             path: "/bots/{botId}/analytics/sessions", 
@@ -3019,7 +3019,7 @@ public struct LexModelsV2: AWSService {
         nextToken: String? = nil,
         sortBy: SessionDataSortBy? = nil,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionAnalyticsDataResponse {
         let input = ListSessionAnalyticsDataRequest(
             botId: botId, 
@@ -3036,7 +3036,7 @@ public struct LexModelsV2: AWSService {
     /// Retrieves summary metrics for the user sessions with your bot. The following fields are required:    metrics – A list of AnalyticsSessionMetric objects. In each object, use the name field to specify the metric to calculate, the statistic field to specify whether to calculate the Sum, Average, or Max number, and the order field to specify whether to sort the results in Ascending or Descending order.    startDateTime and endDateTime – Define a time range for which you want to retrieve results.   Of the optional fields, you can organize the results in the following ways:   Use the filters field to filter the results, the groupBy field to specify categories by which to group the results, and the binBy field to specify time intervals by which to group the results.   Use the maxResults field to limit the number of results to return in a single response and the nextToken field to return the next batch of results if the response does not return the full set of results.   Note that an order field exists in both binBy and metrics. Currently, you can specify it in either field, but not in both.
     @Sendable
     @inlinable
-    public func listSessionMetrics(_ input: ListSessionMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionMetricsResponse {
+    public func listSessionMetrics(_ input: ListSessionMetricsRequest, logger: Logger = .current) async throws -> ListSessionMetricsResponse {
         try await self.client.execute(
             operation: "ListSessionMetrics", 
             path: "/bots/{botId}/analytics/sessionmetrics", 
@@ -3070,7 +3070,7 @@ public struct LexModelsV2: AWSService {
         metrics: [AnalyticsSessionMetric],
         nextToken: String? = nil,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionMetricsResponse {
         let input = ListSessionMetricsRequest(
             binBy: binBy, 
@@ -3089,7 +3089,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of slot types that match the specified criteria.
     @Sendable
     @inlinable
-    public func listSlotTypes(_ input: ListSlotTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSlotTypesResponse {
+    public func listSlotTypes(_ input: ListSlotTypesRequest, logger: Logger = .current) async throws -> ListSlotTypesResponse {
         try await self.client.execute(
             operation: "ListSlotTypes", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes", 
@@ -3119,7 +3119,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: SlotTypeSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSlotTypesResponse {
         let input = ListSlotTypesRequest(
             botId: botId, 
@@ -3136,7 +3136,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of slots that match the specified criteria.
     @Sendable
     @inlinable
-    public func listSlots(_ input: ListSlotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSlotsResponse {
+    public func listSlots(_ input: ListSlotsRequest, logger: Logger = .current) async throws -> ListSlotsResponse {
         try await self.client.execute(
             operation: "ListSlots", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots", 
@@ -3168,7 +3168,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: SlotSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSlotsResponse {
         let input = ListSlotsRequest(
             botId: botId, 
@@ -3186,7 +3186,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of tags associated with a resource. Only bots, bot aliases, and bot channels can have tags associated with them.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceARN}", 
@@ -3204,7 +3204,7 @@ public struct LexModelsV2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -3215,7 +3215,7 @@ public struct LexModelsV2: AWSService {
     /// Gets a list of test execution result items.
     @Sendable
     @inlinable
-    public func listTestExecutionResultItems(_ input: ListTestExecutionResultItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestExecutionResultItemsResponse {
+    public func listTestExecutionResultItems(_ input: ListTestExecutionResultItemsRequest, logger: Logger = .current) async throws -> ListTestExecutionResultItemsResponse {
         try await self.client.execute(
             operation: "ListTestExecutionResultItems", 
             path: "/testexecutions/{testExecutionId}/results", 
@@ -3239,7 +3239,7 @@ public struct LexModelsV2: AWSService {
         nextToken: String? = nil,
         resultFilterBy: TestExecutionResultFilterBy,
         testExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestExecutionResultItemsResponse {
         let input = ListTestExecutionResultItemsRequest(
             maxResults: maxResults, 
@@ -3253,7 +3253,7 @@ public struct LexModelsV2: AWSService {
     /// The list of test set executions.
     @Sendable
     @inlinable
-    public func listTestExecutions(_ input: ListTestExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestExecutionsResponse {
+    public func listTestExecutions(_ input: ListTestExecutionsRequest, logger: Logger = .current) async throws -> ListTestExecutionsResponse {
         try await self.client.execute(
             operation: "ListTestExecutions", 
             path: "/testexecutions", 
@@ -3275,7 +3275,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: TestExecutionSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestExecutionsResponse {
         let input = ListTestExecutionsRequest(
             maxResults: maxResults, 
@@ -3288,7 +3288,7 @@ public struct LexModelsV2: AWSService {
     /// The list of test set records.
     @Sendable
     @inlinable
-    public func listTestSetRecords(_ input: ListTestSetRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestSetRecordsResponse {
+    public func listTestSetRecords(_ input: ListTestSetRecordsRequest, logger: Logger = .current) async throws -> ListTestSetRecordsResponse {
         try await self.client.execute(
             operation: "ListTestSetRecords", 
             path: "/testsets/{testSetId}/records", 
@@ -3310,7 +3310,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         testSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestSetRecordsResponse {
         let input = ListTestSetRecordsRequest(
             maxResults: maxResults, 
@@ -3323,7 +3323,7 @@ public struct LexModelsV2: AWSService {
     /// The list of the test sets
     @Sendable
     @inlinable
-    public func listTestSets(_ input: ListTestSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestSetsResponse {
+    public func listTestSets(_ input: ListTestSetsRequest, logger: Logger = .current) async throws -> ListTestSetsResponse {
         try await self.client.execute(
             operation: "ListTestSets", 
             path: "/testsets", 
@@ -3345,7 +3345,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: TestSetSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestSetsResponse {
         let input = ListTestSetsRequest(
             maxResults: maxResults, 
@@ -3358,7 +3358,7 @@ public struct LexModelsV2: AWSService {
     ///  To use this API operation, your IAM role must have permissions to perform the ListAggregatedUtterances operation, which provides access to utterance-related analytics. See Viewing utterance statistics for the IAM policy to apply to the IAM role.  Retrieves a list of metadata for individual user utterances to your bot. The following fields are required:    startDateTime and endDateTime – Define a time range for which you want to retrieve results.   Of the optional fields, you can organize the results in the following ways:   Use the filters field to filter the results and the sortBy field to specify the values by which to sort the results.   Use the maxResults field to limit the number of results to return in a single response and the nextToken field to return the next batch of results if the response does not return the full set of results.
     @Sendable
     @inlinable
-    public func listUtteranceAnalyticsData(_ input: ListUtteranceAnalyticsDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUtteranceAnalyticsDataResponse {
+    public func listUtteranceAnalyticsData(_ input: ListUtteranceAnalyticsDataRequest, logger: Logger = .current) async throws -> ListUtteranceAnalyticsDataResponse {
         try await self.client.execute(
             operation: "ListUtteranceAnalyticsData", 
             path: "/bots/{botId}/analytics/utterances", 
@@ -3388,7 +3388,7 @@ public struct LexModelsV2: AWSService {
         nextToken: String? = nil,
         sortBy: UtteranceDataSortBy? = nil,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUtteranceAnalyticsDataResponse {
         let input = ListUtteranceAnalyticsDataRequest(
             botId: botId, 
@@ -3405,7 +3405,7 @@ public struct LexModelsV2: AWSService {
     ///  To use this API operation, your IAM role must have permissions to perform the ListAggregatedUtterances operation, which provides access to utterance-related analytics. See Viewing utterance statistics for the IAM policy to apply to the IAM role.  Retrieves summary metrics for the utterances in your bot. The following fields are required:    metrics – A list of AnalyticsUtteranceMetric objects. In each object, use the name field to specify the metric to calculate, the statistic field to specify whether to calculate the Sum, Average, or Max number, and the order field to specify whether to sort the results in Ascending or Descending order.    startDateTime and endDateTime – Define a time range for which you want to retrieve results.   Of the optional fields, you can organize the results in the following ways:   Use the filters field to filter the results, the groupBy field to specify categories by which to group the results, and the binBy field to specify time intervals by which to group the results.   Use the maxResults field to limit the number of results to return in a single response and the nextToken field to return the next batch of results if the response does not return the full set of results.   Note that an order field exists in both binBy and metrics. Currently, you can specify it in either field, but not in both.
     @Sendable
     @inlinable
-    public func listUtteranceMetrics(_ input: ListUtteranceMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUtteranceMetricsResponse {
+    public func listUtteranceMetrics(_ input: ListUtteranceMetricsRequest, logger: Logger = .current) async throws -> ListUtteranceMetricsResponse {
         try await self.client.execute(
             operation: "ListUtteranceMetrics", 
             path: "/bots/{botId}/analytics/utterancemetrics", 
@@ -3441,7 +3441,7 @@ public struct LexModelsV2: AWSService {
         metrics: [AnalyticsUtteranceMetric],
         nextToken: String? = nil,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUtteranceMetricsResponse {
         let input = ListUtteranceMetricsRequest(
             attributes: attributes, 
@@ -3461,7 +3461,7 @@ public struct LexModelsV2: AWSService {
     /// Search for associated transcripts that meet the specified criteria.
     @Sendable
     @inlinable
-    public func searchAssociatedTranscripts(_ input: SearchAssociatedTranscriptsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAssociatedTranscriptsResponse {
+    public func searchAssociatedTranscripts(_ input: SearchAssociatedTranscriptsRequest, logger: Logger = .current) async throws -> SearchAssociatedTranscriptsResponse {
         try await self.client.execute(
             operation: "SearchAssociatedTranscripts", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}/associatedtranscripts", 
@@ -3493,7 +3493,7 @@ public struct LexModelsV2: AWSService {
         maxResults: Int? = nil,
         nextIndex: Int? = nil,
         searchOrder: SearchOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAssociatedTranscriptsResponse {
         let input = SearchAssociatedTranscriptsRequest(
             botId: botId, 
@@ -3511,7 +3511,7 @@ public struct LexModelsV2: AWSService {
     /// Initiates an asynchronous analysis of your bot configuration using AI-powered analysis to identify potential issues and recommend improvements based on AWS best practices. The analysis examines your bot's configuration, including intents, utterances, slots, and conversation flows, to provide actionable recommendations for optimization.
     @Sendable
     @inlinable
-    public func startBotAnalyzer(_ input: StartBotAnalyzerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBotAnalyzerResponse {
+    public func startBotAnalyzer(_ input: StartBotAnalyzerRequest, logger: Logger = .current) async throws -> StartBotAnalyzerResponse {
         try await self.client.execute(
             operation: "StartBotAnalyzer", 
             path: "/bots/{botId}/botanalyzer", 
@@ -3535,7 +3535,7 @@ public struct LexModelsV2: AWSService {
         botId: String,
         botVersion: String? = nil,
         localeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBotAnalyzerResponse {
         let input = StartBotAnalyzerRequest(
             analysisScope: analysisScope, 
@@ -3549,7 +3549,7 @@ public struct LexModelsV2: AWSService {
     /// Use this to provide your transcript data, and to start the bot recommendation process.
     @Sendable
     @inlinable
-    public func startBotRecommendation(_ input: StartBotRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBotRecommendationResponse {
+    public func startBotRecommendation(_ input: StartBotRecommendationRequest, logger: Logger = .current) async throws -> StartBotRecommendationResponse {
         try await self.client.execute(
             operation: "StartBotRecommendation", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations", 
@@ -3575,7 +3575,7 @@ public struct LexModelsV2: AWSService {
         encryptionSetting: EncryptionSetting? = nil,
         localeId: String,
         transcriptSourceSetting: TranscriptSourceSetting,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBotRecommendationResponse {
         let input = StartBotRecommendationRequest(
             botId: botId, 
@@ -3590,7 +3590,7 @@ public struct LexModelsV2: AWSService {
     /// Starts a request for the descriptive bot builder to generate a bot locale configuration  based on the prompt you provide it. After you make this call, use the DescribeBotResourceGeneration  operation to check on the status of the generation and for the generatedBotLocaleUrl when the  generation is complete. Use that value to retrieve the Amazon S3 object containing the bot locale configuration. You can  then modify and import this configuration.
     @Sendable
     @inlinable
-    public func startBotResourceGeneration(_ input: StartBotResourceGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBotResourceGenerationResponse {
+    public func startBotResourceGeneration(_ input: StartBotResourceGenerationRequest, logger: Logger = .current) async throws -> StartBotResourceGenerationResponse {
         try await self.client.execute(
             operation: "StartBotResourceGeneration", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/startgeneration", 
@@ -3614,7 +3614,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         generationInputPrompt: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBotResourceGenerationResponse {
         let input = StartBotResourceGenerationRequest(
             botId: botId, 
@@ -3628,7 +3628,7 @@ public struct LexModelsV2: AWSService {
     /// Starts importing a bot, bot locale, or custom vocabulary from a zip archive that you uploaded to an S3 bucket.
     @Sendable
     @inlinable
-    public func startImport(_ input: StartImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportResponse {
+    public func startImport(_ input: StartImportRequest, logger: Logger = .current) async throws -> StartImportResponse {
         try await self.client.execute(
             operation: "StartImport", 
             path: "/imports", 
@@ -3652,7 +3652,7 @@ public struct LexModelsV2: AWSService {
         importId: String,
         mergeStrategy: MergeStrategy,
         resourceSpecification: ImportResourceSpecification,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportResponse {
         let input = StartImportRequest(
             filePassword: filePassword, 
@@ -3666,7 +3666,7 @@ public struct LexModelsV2: AWSService {
     /// The action to start test set execution.
     @Sendable
     @inlinable
-    public func startTestExecution(_ input: StartTestExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTestExecutionResponse {
+    public func startTestExecution(_ input: StartTestExecutionRequest, logger: Logger = .current) async throws -> StartTestExecutionResponse {
         try await self.client.execute(
             operation: "StartTestExecution", 
             path: "/testsets/{testSetId}/testexecutions", 
@@ -3690,7 +3690,7 @@ public struct LexModelsV2: AWSService {
         target: TestExecutionTarget,
         testExecutionModality: TestExecutionModality? = nil,
         testSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTestExecutionResponse {
         let input = StartTestExecutionRequest(
             apiMode: apiMode, 
@@ -3704,7 +3704,7 @@ public struct LexModelsV2: AWSService {
     /// The action to start the generation of test set.
     @Sendable
     @inlinable
-    public func startTestSetGeneration(_ input: StartTestSetGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTestSetGenerationResponse {
+    public func startTestSetGeneration(_ input: StartTestSetGenerationRequest, logger: Logger = .current) async throws -> StartTestSetGenerationResponse {
         try await self.client.execute(
             operation: "StartTestSetGeneration", 
             path: "/testsetgenerations", 
@@ -3732,7 +3732,7 @@ public struct LexModelsV2: AWSService {
         storageLocation: TestSetStorageLocation,
         testSetName: String,
         testSetTags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTestSetGenerationResponse {
         let input = StartTestSetGenerationRequest(
             description: description, 
@@ -3748,7 +3748,7 @@ public struct LexModelsV2: AWSService {
     /// Cancels an ongoing bot analysis execution. Once stopped, the analysis cannot be resumed and no recommendations will be generated.
     @Sendable
     @inlinable
-    public func stopBotAnalyzer(_ input: StopBotAnalyzerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopBotAnalyzerResponse {
+    public func stopBotAnalyzer(_ input: StopBotAnalyzerRequest, logger: Logger = .current) async throws -> StopBotAnalyzerResponse {
         try await self.client.execute(
             operation: "StopBotAnalyzer", 
             path: "/bots/{botId}/botanalyzer/{botAnalyzerRequestId}/stop", 
@@ -3768,7 +3768,7 @@ public struct LexModelsV2: AWSService {
     public func stopBotAnalyzer(
         botAnalyzerRequestId: String,
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopBotAnalyzerResponse {
         let input = StopBotAnalyzerRequest(
             botAnalyzerRequestId: botAnalyzerRequestId, 
@@ -3780,7 +3780,7 @@ public struct LexModelsV2: AWSService {
     /// Stop an already running Bot Recommendation request.
     @Sendable
     @inlinable
-    public func stopBotRecommendation(_ input: StopBotRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopBotRecommendationResponse {
+    public func stopBotRecommendation(_ input: StopBotRecommendationRequest, logger: Logger = .current) async throws -> StopBotRecommendationResponse {
         try await self.client.execute(
             operation: "StopBotRecommendation", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}/stopbotrecommendation", 
@@ -3804,7 +3804,7 @@ public struct LexModelsV2: AWSService {
         botRecommendationId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopBotRecommendationResponse {
         let input = StopBotRecommendationRequest(
             botId: botId, 
@@ -3818,7 +3818,7 @@ public struct LexModelsV2: AWSService {
     /// Adds the specified tags to the specified resource. If a tag key already exists, the existing value is replaced with the new value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceARN}", 
@@ -3838,7 +3838,7 @@ public struct LexModelsV2: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -3850,7 +3850,7 @@ public struct LexModelsV2: AWSService {
     /// Removes tags from a bot, bot alias, or bot channel.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceARN}", 
@@ -3870,7 +3870,7 @@ public struct LexModelsV2: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -3882,7 +3882,7 @@ public struct LexModelsV2: AWSService {
     /// Updates the configuration of an existing bot.
     @Sendable
     @inlinable
-    public func updateBot(_ input: UpdateBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBotResponse {
+    public func updateBot(_ input: UpdateBotRequest, logger: Logger = .current) async throws -> UpdateBotResponse {
         try await self.client.execute(
             operation: "UpdateBot", 
             path: "/bots/{botId}", 
@@ -3916,7 +3916,7 @@ public struct LexModelsV2: AWSService {
         errorLogSettings: ErrorLogSettings? = nil,
         idleSessionTTLInSeconds: Int,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBotResponse {
         let input = UpdateBotRequest(
             botId: botId, 
@@ -3935,7 +3935,7 @@ public struct LexModelsV2: AWSService {
     /// Updates the configuration of an existing bot alias.
     @Sendable
     @inlinable
-    public func updateBotAlias(_ input: UpdateBotAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBotAliasResponse {
+    public func updateBotAlias(_ input: UpdateBotAliasRequest, logger: Logger = .current) async throws -> UpdateBotAliasResponse {
         try await self.client.execute(
             operation: "UpdateBotAlias", 
             path: "/bots/{botId}/botaliases/{botAliasId}", 
@@ -3967,7 +3967,7 @@ public struct LexModelsV2: AWSService {
         conversationLogSettings: ConversationLogSettings? = nil,
         description: String? = nil,
         sentimentAnalysisSettings: SentimentAnalysisSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBotAliasResponse {
         let input = UpdateBotAliasRequest(
             botAliasId: botAliasId, 
@@ -3985,7 +3985,7 @@ public struct LexModelsV2: AWSService {
     /// Updates the settings that a bot has for a specific locale.
     @Sendable
     @inlinable
-    public func updateBotLocale(_ input: UpdateBotLocaleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBotLocaleResponse {
+    public func updateBotLocale(_ input: UpdateBotLocaleRequest, logger: Logger = .current) async throws -> UpdateBotLocaleResponse {
         try await self.client.execute(
             operation: "UpdateBotLocale", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}", 
@@ -4025,7 +4025,7 @@ public struct LexModelsV2: AWSService {
         speechRecognitionSettings: SpeechRecognitionSettings? = nil,
         unifiedSpeechSettings: UnifiedSpeechSettings? = nil,
         voiceSettings: VoiceSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBotLocaleResponse {
         let input = UpdateBotLocaleRequest(
             audioFillerSettings: audioFillerSettings, 
@@ -4047,7 +4047,7 @@ public struct LexModelsV2: AWSService {
     /// Updates an existing bot recommendation request.
     @Sendable
     @inlinable
-    public func updateBotRecommendation(_ input: UpdateBotRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBotRecommendationResponse {
+    public func updateBotRecommendation(_ input: UpdateBotRecommendationRequest, logger: Logger = .current) async throws -> UpdateBotRecommendationResponse {
         try await self.client.execute(
             operation: "UpdateBotRecommendation", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}", 
@@ -4073,7 +4073,7 @@ public struct LexModelsV2: AWSService {
         botVersion: String,
         encryptionSetting: EncryptionSetting,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBotRecommendationResponse {
         let input = UpdateBotRecommendationRequest(
             botId: botId, 
@@ -4088,7 +4088,7 @@ public struct LexModelsV2: AWSService {
     /// Updates the password used to protect an export zip archive. The password is not required. If you don't supply a password, Amazon Lex generates a zip file that is not protected by a password. This is the archive that is available at the pre-signed S3 URL provided by the DescribeExport operation.
     @Sendable
     @inlinable
-    public func updateExport(_ input: UpdateExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateExportResponse {
+    public func updateExport(_ input: UpdateExportRequest, logger: Logger = .current) async throws -> UpdateExportResponse {
         try await self.client.execute(
             operation: "UpdateExport", 
             path: "/exports/{exportId}", 
@@ -4108,7 +4108,7 @@ public struct LexModelsV2: AWSService {
     public func updateExport(
         exportId: String,
         filePassword: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateExportResponse {
         let input = UpdateExportRequest(
             exportId: exportId, 
@@ -4120,7 +4120,7 @@ public struct LexModelsV2: AWSService {
     /// Updates the settings for an intent.
     @Sendable
     @inlinable
-    public func updateIntent(_ input: UpdateIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIntentResponse {
+    public func updateIntent(_ input: UpdateIntentRequest, logger: Logger = .current) async throws -> UpdateIntentResponse {
         try await self.client.execute(
             operation: "UpdateIntent", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}", 
@@ -4176,7 +4176,7 @@ public struct LexModelsV2: AWSService {
         qnAIntentConfiguration: QnAIntentConfiguration? = nil,
         sampleUtterances: [SampleUtterance]? = nil,
         slotPriorities: [SlotPriority]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIntentResponse {
         let input = UpdateIntentRequest(
             botId: botId, 
@@ -4206,7 +4206,7 @@ public struct LexModelsV2: AWSService {
     /// Replaces the existing resource policy for a bot or bot alias with a new one. If the policy doesn't exist, Amazon Lex returns an exception.
     @Sendable
     @inlinable
-    public func updateResourcePolicy(_ input: UpdateResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourcePolicyResponse {
+    public func updateResourcePolicy(_ input: UpdateResourcePolicyRequest, logger: Logger = .current) async throws -> UpdateResourcePolicyResponse {
         try await self.client.execute(
             operation: "UpdateResourcePolicy", 
             path: "/policy/{resourceArn}", 
@@ -4228,7 +4228,7 @@ public struct LexModelsV2: AWSService {
         expectedRevisionId: String? = nil,
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourcePolicyResponse {
         let input = UpdateResourcePolicyRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -4241,7 +4241,7 @@ public struct LexModelsV2: AWSService {
     /// Updates the settings for a slot.
     @Sendable
     @inlinable
-    public func updateSlot(_ input: UpdateSlotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSlotResponse {
+    public func updateSlot(_ input: UpdateSlotRequest, logger: Logger = .current) async throws -> UpdateSlotResponse {
         try await self.client.execute(
             operation: "UpdateSlot", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots/{slotId}", 
@@ -4281,7 +4281,7 @@ public struct LexModelsV2: AWSService {
         slotTypeId: String? = nil,
         subSlotSetting: SubSlotSetting? = nil,
         valueElicitationSetting: SlotValueElicitationSetting,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSlotResponse {
         let input = UpdateSlotRequest(
             botId: botId, 
@@ -4303,7 +4303,7 @@ public struct LexModelsV2: AWSService {
     /// Updates the configuration of an existing slot type.
     @Sendable
     @inlinable
-    public func updateSlotType(_ input: UpdateSlotTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSlotTypeResponse {
+    public func updateSlotType(_ input: UpdateSlotTypeRequest, logger: Logger = .current) async throws -> UpdateSlotTypeResponse {
         try await self.client.execute(
             operation: "UpdateSlotType", 
             path: "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes/{slotTypeId}", 
@@ -4341,7 +4341,7 @@ public struct LexModelsV2: AWSService {
         slotTypeName: String,
         slotTypeValues: [SlotTypeValue]? = nil,
         valueSelectionSetting: SlotValueSelectionSetting? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSlotTypeResponse {
         let input = UpdateSlotTypeRequest(
             botId: botId, 
@@ -4362,7 +4362,7 @@ public struct LexModelsV2: AWSService {
     /// The action to update the test set.
     @Sendable
     @inlinable
-    public func updateTestSet(_ input: UpdateTestSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTestSetResponse {
+    public func updateTestSet(_ input: UpdateTestSetRequest, logger: Logger = .current) async throws -> UpdateTestSetResponse {
         try await self.client.execute(
             operation: "UpdateTestSet", 
             path: "/testsets/{testSetId}", 
@@ -4384,7 +4384,7 @@ public struct LexModelsV2: AWSService {
         description: String? = nil,
         testSetId: String,
         testSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTestSetResponse {
         let input = UpdateTestSetRequest(
             description: description, 
@@ -4416,7 +4416,7 @@ extension LexModelsV2 {
     @inlinable
     public func describeBotAnalyzerRecommendationPaginator(
         _ input: DescribeBotAnalyzerRecommendationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBotAnalyzerRecommendationRequest, DescribeBotAnalyzerRecommendationResponse> {
         return .init(
             input: input,
@@ -4438,7 +4438,7 @@ extension LexModelsV2 {
         botAnalyzerRequestId: String,
         botId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBotAnalyzerRecommendationRequest, DescribeBotAnalyzerRecommendationResponse> {
         let input = DescribeBotAnalyzerRecommendationRequest(
             botAnalyzerRequestId: botAnalyzerRequestId, 
@@ -4456,7 +4456,7 @@ extension LexModelsV2 {
     @inlinable
     public func listAggregatedUtterancesPaginator(
         _ input: ListAggregatedUtterancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAggregatedUtterancesRequest, ListAggregatedUtterancesResponse> {
         return .init(
             input: input,
@@ -4488,7 +4488,7 @@ extension LexModelsV2 {
         localeId: String,
         maxResults: Int? = nil,
         sortBy: AggregatedUtterancesSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAggregatedUtterancesRequest, ListAggregatedUtterancesResponse> {
         let input = ListAggregatedUtterancesRequest(
             aggregationDuration: aggregationDuration, 
@@ -4511,7 +4511,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotAliasReplicasPaginator(
         _ input: ListBotAliasReplicasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotAliasReplicasRequest, ListBotAliasReplicasResponse> {
         return .init(
             input: input,
@@ -4533,7 +4533,7 @@ extension LexModelsV2 {
         botId: String,
         maxResults: Int? = nil,
         replicaRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotAliasReplicasRequest, ListBotAliasReplicasResponse> {
         let input = ListBotAliasReplicasRequest(
             botId: botId, 
@@ -4551,7 +4551,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotAliasesPaginator(
         _ input: ListBotAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotAliasesRequest, ListBotAliasesResponse> {
         return .init(
             input: input,
@@ -4571,7 +4571,7 @@ extension LexModelsV2 {
     public func listBotAliasesPaginator(
         botId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotAliasesRequest, ListBotAliasesResponse> {
         let input = ListBotAliasesRequest(
             botId: botId, 
@@ -4588,7 +4588,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotAnalyzerHistoryPaginator(
         _ input: ListBotAnalyzerHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotAnalyzerHistoryRequest, ListBotAnalyzerHistoryResponse> {
         return .init(
             input: input,
@@ -4612,7 +4612,7 @@ extension LexModelsV2 {
         botVersion: String? = nil,
         localeId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotAnalyzerHistoryRequest, ListBotAnalyzerHistoryResponse> {
         let input = ListBotAnalyzerHistoryRequest(
             botId: botId, 
@@ -4631,7 +4631,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotLocalesPaginator(
         _ input: ListBotLocalesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotLocalesRequest, ListBotLocalesResponse> {
         return .init(
             input: input,
@@ -4657,7 +4657,7 @@ extension LexModelsV2 {
         filters: [BotLocaleFilter]? = nil,
         maxResults: Int? = nil,
         sortBy: BotLocaleSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotLocalesRequest, ListBotLocalesResponse> {
         let input = ListBotLocalesRequest(
             botId: botId, 
@@ -4677,7 +4677,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotRecommendationsPaginator(
         _ input: ListBotRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotRecommendationsRequest, ListBotRecommendationsResponse> {
         return .init(
             input: input,
@@ -4701,7 +4701,7 @@ extension LexModelsV2 {
         botVersion: String,
         localeId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotRecommendationsRequest, ListBotRecommendationsResponse> {
         let input = ListBotRecommendationsRequest(
             botId: botId, 
@@ -4720,7 +4720,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotResourceGenerationsPaginator(
         _ input: ListBotResourceGenerationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotResourceGenerationsRequest, ListBotResourceGenerationsResponse> {
         return .init(
             input: input,
@@ -4746,7 +4746,7 @@ extension LexModelsV2 {
         localeId: String,
         maxResults: Int? = nil,
         sortBy: GenerationSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotResourceGenerationsRequest, ListBotResourceGenerationsResponse> {
         let input = ListBotResourceGenerationsRequest(
             botId: botId, 
@@ -4766,7 +4766,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotVersionReplicasPaginator(
         _ input: ListBotVersionReplicasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotVersionReplicasRequest, ListBotVersionReplicasResponse> {
         return .init(
             input: input,
@@ -4790,7 +4790,7 @@ extension LexModelsV2 {
         maxResults: Int? = nil,
         replicaRegion: String,
         sortBy: BotVersionReplicaSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotVersionReplicasRequest, ListBotVersionReplicasResponse> {
         let input = ListBotVersionReplicasRequest(
             botId: botId, 
@@ -4809,7 +4809,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotVersionsPaginator(
         _ input: ListBotVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotVersionsRequest, ListBotVersionsResponse> {
         return .init(
             input: input,
@@ -4831,7 +4831,7 @@ extension LexModelsV2 {
         botId: String,
         maxResults: Int? = nil,
         sortBy: BotVersionSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotVersionsRequest, ListBotVersionsResponse> {
         let input = ListBotVersionsRequest(
             botId: botId, 
@@ -4849,7 +4849,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBotsPaginator(
         _ input: ListBotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotsRequest, ListBotsResponse> {
         return .init(
             input: input,
@@ -4871,7 +4871,7 @@ extension LexModelsV2 {
         filters: [BotFilter]? = nil,
         maxResults: Int? = nil,
         sortBy: BotSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotsRequest, ListBotsResponse> {
         let input = ListBotsRequest(
             filters: filters, 
@@ -4889,7 +4889,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBuiltInIntentsPaginator(
         _ input: ListBuiltInIntentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBuiltInIntentsRequest, ListBuiltInIntentsResponse> {
         return .init(
             input: input,
@@ -4911,7 +4911,7 @@ extension LexModelsV2 {
         localeId: String,
         maxResults: Int? = nil,
         sortBy: BuiltInIntentSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBuiltInIntentsRequest, ListBuiltInIntentsResponse> {
         let input = ListBuiltInIntentsRequest(
             localeId: localeId, 
@@ -4929,7 +4929,7 @@ extension LexModelsV2 {
     @inlinable
     public func listBuiltInSlotTypesPaginator(
         _ input: ListBuiltInSlotTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBuiltInSlotTypesRequest, ListBuiltInSlotTypesResponse> {
         return .init(
             input: input,
@@ -4951,7 +4951,7 @@ extension LexModelsV2 {
         localeId: String,
         maxResults: Int? = nil,
         sortBy: BuiltInSlotTypeSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBuiltInSlotTypesRequest, ListBuiltInSlotTypesResponse> {
         let input = ListBuiltInSlotTypesRequest(
             localeId: localeId, 
@@ -4969,7 +4969,7 @@ extension LexModelsV2 {
     @inlinable
     public func listCustomVocabularyItemsPaginator(
         _ input: ListCustomVocabularyItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomVocabularyItemsRequest, ListCustomVocabularyItemsResponse> {
         return .init(
             input: input,
@@ -4993,7 +4993,7 @@ extension LexModelsV2 {
         botVersion: String,
         localeId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomVocabularyItemsRequest, ListCustomVocabularyItemsResponse> {
         let input = ListCustomVocabularyItemsRequest(
             botId: botId, 
@@ -5012,7 +5012,7 @@ extension LexModelsV2 {
     @inlinable
     public func listExportsPaginator(
         _ input: ListExportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExportsRequest, ListExportsResponse> {
         return .init(
             input: input,
@@ -5040,7 +5040,7 @@ extension LexModelsV2 {
         localeId: String? = nil,
         maxResults: Int? = nil,
         sortBy: ExportSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExportsRequest, ListExportsResponse> {
         let input = ListExportsRequest(
             botId: botId, 
@@ -5061,7 +5061,7 @@ extension LexModelsV2 {
     @inlinable
     public func listImportsPaginator(
         _ input: ListImportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportsRequest, ListImportsResponse> {
         return .init(
             input: input,
@@ -5089,7 +5089,7 @@ extension LexModelsV2 {
         localeId: String? = nil,
         maxResults: Int? = nil,
         sortBy: ImportSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportsRequest, ListImportsResponse> {
         let input = ListImportsRequest(
             botId: botId, 
@@ -5110,7 +5110,7 @@ extension LexModelsV2 {
     @inlinable
     public func listIntentMetricsPaginator(
         _ input: ListIntentMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntentMetricsRequest, ListIntentMetricsResponse> {
         return .init(
             input: input,
@@ -5142,7 +5142,7 @@ extension LexModelsV2 {
         maxResults: Int? = nil,
         metrics: [AnalyticsIntentMetric],
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntentMetricsRequest, ListIntentMetricsResponse> {
         let input = ListIntentMetricsRequest(
             binBy: binBy, 
@@ -5165,7 +5165,7 @@ extension LexModelsV2 {
     @inlinable
     public func listIntentStageMetricsPaginator(
         _ input: ListIntentStageMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntentStageMetricsRequest, ListIntentStageMetricsResponse> {
         return .init(
             input: input,
@@ -5197,7 +5197,7 @@ extension LexModelsV2 {
         maxResults: Int? = nil,
         metrics: [AnalyticsIntentStageMetric],
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntentStageMetricsRequest, ListIntentStageMetricsResponse> {
         let input = ListIntentStageMetricsRequest(
             binBy: binBy, 
@@ -5220,7 +5220,7 @@ extension LexModelsV2 {
     @inlinable
     public func listIntentsPaginator(
         _ input: ListIntentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntentsRequest, ListIntentsResponse> {
         return .init(
             input: input,
@@ -5248,7 +5248,7 @@ extension LexModelsV2 {
         localeId: String,
         maxResults: Int? = nil,
         sortBy: IntentSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntentsRequest, ListIntentsResponse> {
         let input = ListIntentsRequest(
             botId: botId, 
@@ -5269,7 +5269,7 @@ extension LexModelsV2 {
     @inlinable
     public func listRecommendedIntentsPaginator(
         _ input: ListRecommendedIntentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendedIntentsRequest, ListRecommendedIntentsResponse> {
         return .init(
             input: input,
@@ -5295,7 +5295,7 @@ extension LexModelsV2 {
         botVersion: String,
         localeId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendedIntentsRequest, ListRecommendedIntentsResponse> {
         let input = ListRecommendedIntentsRequest(
             botId: botId, 
@@ -5315,7 +5315,7 @@ extension LexModelsV2 {
     @inlinable
     public func listSessionAnalyticsDataPaginator(
         _ input: ListSessionAnalyticsDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionAnalyticsDataRequest, ListSessionAnalyticsDataResponse> {
         return .init(
             input: input,
@@ -5343,7 +5343,7 @@ extension LexModelsV2 {
         maxResults: Int? = nil,
         sortBy: SessionDataSortBy? = nil,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionAnalyticsDataRequest, ListSessionAnalyticsDataResponse> {
         let input = ListSessionAnalyticsDataRequest(
             botId: botId, 
@@ -5364,7 +5364,7 @@ extension LexModelsV2 {
     @inlinable
     public func listSessionMetricsPaginator(
         _ input: ListSessionMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionMetricsRequest, ListSessionMetricsResponse> {
         return .init(
             input: input,
@@ -5396,7 +5396,7 @@ extension LexModelsV2 {
         maxResults: Int? = nil,
         metrics: [AnalyticsSessionMetric],
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionMetricsRequest, ListSessionMetricsResponse> {
         let input = ListSessionMetricsRequest(
             binBy: binBy, 
@@ -5419,7 +5419,7 @@ extension LexModelsV2 {
     @inlinable
     public func listSlotTypesPaginator(
         _ input: ListSlotTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSlotTypesRequest, ListSlotTypesResponse> {
         return .init(
             input: input,
@@ -5447,7 +5447,7 @@ extension LexModelsV2 {
         localeId: String,
         maxResults: Int? = nil,
         sortBy: SlotTypeSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSlotTypesRequest, ListSlotTypesResponse> {
         let input = ListSlotTypesRequest(
             botId: botId, 
@@ -5468,7 +5468,7 @@ extension LexModelsV2 {
     @inlinable
     public func listSlotsPaginator(
         _ input: ListSlotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSlotsRequest, ListSlotsResponse> {
         return .init(
             input: input,
@@ -5498,7 +5498,7 @@ extension LexModelsV2 {
         localeId: String,
         maxResults: Int? = nil,
         sortBy: SlotSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSlotsRequest, ListSlotsResponse> {
         let input = ListSlotsRequest(
             botId: botId, 
@@ -5520,7 +5520,7 @@ extension LexModelsV2 {
     @inlinable
     public func listTestExecutionResultItemsPaginator(
         _ input: ListTestExecutionResultItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestExecutionResultItemsRequest, ListTestExecutionResultItemsResponse> {
         return .init(
             input: input,
@@ -5542,7 +5542,7 @@ extension LexModelsV2 {
         maxResults: Int? = nil,
         resultFilterBy: TestExecutionResultFilterBy,
         testExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestExecutionResultItemsRequest, ListTestExecutionResultItemsResponse> {
         let input = ListTestExecutionResultItemsRequest(
             maxResults: maxResults, 
@@ -5560,7 +5560,7 @@ extension LexModelsV2 {
     @inlinable
     public func listTestExecutionsPaginator(
         _ input: ListTestExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestExecutionsRequest, ListTestExecutionsResponse> {
         return .init(
             input: input,
@@ -5580,7 +5580,7 @@ extension LexModelsV2 {
     public func listTestExecutionsPaginator(
         maxResults: Int? = nil,
         sortBy: TestExecutionSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestExecutionsRequest, ListTestExecutionsResponse> {
         let input = ListTestExecutionsRequest(
             maxResults: maxResults, 
@@ -5597,7 +5597,7 @@ extension LexModelsV2 {
     @inlinable
     public func listTestSetRecordsPaginator(
         _ input: ListTestSetRecordsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestSetRecordsRequest, ListTestSetRecordsResponse> {
         return .init(
             input: input,
@@ -5617,7 +5617,7 @@ extension LexModelsV2 {
     public func listTestSetRecordsPaginator(
         maxResults: Int? = nil,
         testSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestSetRecordsRequest, ListTestSetRecordsResponse> {
         let input = ListTestSetRecordsRequest(
             maxResults: maxResults, 
@@ -5634,7 +5634,7 @@ extension LexModelsV2 {
     @inlinable
     public func listTestSetsPaginator(
         _ input: ListTestSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestSetsRequest, ListTestSetsResponse> {
         return .init(
             input: input,
@@ -5654,7 +5654,7 @@ extension LexModelsV2 {
     public func listTestSetsPaginator(
         maxResults: Int? = nil,
         sortBy: TestSetSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestSetsRequest, ListTestSetsResponse> {
         let input = ListTestSetsRequest(
             maxResults: maxResults, 
@@ -5671,7 +5671,7 @@ extension LexModelsV2 {
     @inlinable
     public func listUtteranceAnalyticsDataPaginator(
         _ input: ListUtteranceAnalyticsDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUtteranceAnalyticsDataRequest, ListUtteranceAnalyticsDataResponse> {
         return .init(
             input: input,
@@ -5699,7 +5699,7 @@ extension LexModelsV2 {
         maxResults: Int? = nil,
         sortBy: UtteranceDataSortBy? = nil,
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUtteranceAnalyticsDataRequest, ListUtteranceAnalyticsDataResponse> {
         let input = ListUtteranceAnalyticsDataRequest(
             botId: botId, 
@@ -5720,7 +5720,7 @@ extension LexModelsV2 {
     @inlinable
     public func listUtteranceMetricsPaginator(
         _ input: ListUtteranceMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUtteranceMetricsRequest, ListUtteranceMetricsResponse> {
         return .init(
             input: input,
@@ -5754,7 +5754,7 @@ extension LexModelsV2 {
         maxResults: Int? = nil,
         metrics: [AnalyticsUtteranceMetric],
         startDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUtteranceMetricsRequest, ListUtteranceMetricsResponse> {
         let input = ListUtteranceMetricsRequest(
             attributes: attributes, 
@@ -6198,7 +6198,7 @@ extension LexModelsV2 {
     public func waitUntilBotAliasAvailable(
         _ input: DescribeBotAliasRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeBotAliasRequest, _>(
             acceptors: [
@@ -6221,7 +6221,7 @@ extension LexModelsV2 {
     public func waitUntilBotAliasAvailable(
         botAliasId: String,
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeBotAliasRequest(
             botAliasId: botAliasId, 
@@ -6239,7 +6239,7 @@ extension LexModelsV2 {
     public func waitUntilBotAvailable(
         _ input: DescribeBotRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeBotRequest, _>(
             acceptors: [
@@ -6261,7 +6261,7 @@ extension LexModelsV2 {
     @inlinable
     public func waitUntilBotAvailable(
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeBotRequest(
             botId: botId
@@ -6278,7 +6278,7 @@ extension LexModelsV2 {
     public func waitUntilBotExportCompleted(
         _ input: DescribeExportRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeExportRequest, _>(
             acceptors: [
@@ -6299,7 +6299,7 @@ extension LexModelsV2 {
     @inlinable
     public func waitUntilBotExportCompleted(
         exportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeExportRequest(
             exportId: exportId
@@ -6316,7 +6316,7 @@ extension LexModelsV2 {
     public func waitUntilBotImportCompleted(
         _ input: DescribeImportRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImportRequest, _>(
             acceptors: [
@@ -6337,7 +6337,7 @@ extension LexModelsV2 {
     @inlinable
     public func waitUntilBotImportCompleted(
         importId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeImportRequest(
             importId: importId
@@ -6354,7 +6354,7 @@ extension LexModelsV2 {
     public func waitUntilBotLocaleBuilt(
         _ input: DescribeBotLocaleRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeBotLocaleRequest, _>(
             acceptors: [
@@ -6380,7 +6380,7 @@ extension LexModelsV2 {
         botId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeBotLocaleRequest(
             botId: botId, 
@@ -6399,7 +6399,7 @@ extension LexModelsV2 {
     public func waitUntilBotLocaleCreated(
         _ input: DescribeBotLocaleRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeBotLocaleRequest, _>(
             acceptors: [
@@ -6426,7 +6426,7 @@ extension LexModelsV2 {
         botId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeBotLocaleRequest(
             botId: botId, 
@@ -6445,7 +6445,7 @@ extension LexModelsV2 {
     public func waitUntilBotLocaleExpressTestingAvailable(
         _ input: DescribeBotLocaleRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeBotLocaleRequest, _>(
             acceptors: [
@@ -6472,7 +6472,7 @@ extension LexModelsV2 {
         botId: String,
         botVersion: String,
         localeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeBotLocaleRequest(
             botId: botId, 
@@ -6491,7 +6491,7 @@ extension LexModelsV2 {
     public func waitUntilBotVersionAvailable(
         _ input: DescribeBotVersionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeBotVersionRequest, _>(
             acceptors: [
@@ -6515,7 +6515,7 @@ extension LexModelsV2 {
     public func waitUntilBotVersionAvailable(
         botId: String,
         botVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeBotVersionRequest(
             botId: botId, 

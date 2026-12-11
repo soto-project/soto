@@ -133,7 +133,7 @@ public struct LexRuntimeService: AWSService {
     /// Removes session information for a specified bot, alias, and user ID.
     @Sendable
     @inlinable
-    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSessionResponse {
+    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = .current) async throws -> DeleteSessionResponse {
         try await self.client.execute(
             operation: "DeleteSession", 
             path: "/bot/{botName}/alias/{botAlias}/user/{userId}/session", 
@@ -155,7 +155,7 @@ public struct LexRuntimeService: AWSService {
         botAlias: String,
         botName: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSessionResponse {
         let input = DeleteSessionRequest(
             botAlias: botAlias, 
@@ -168,7 +168,7 @@ public struct LexRuntimeService: AWSService {
     /// Returns session information for a specified bot, alias, and user ID.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/bot/{botName}/alias/{botAlias}/user/{userId}/session", 
@@ -192,7 +192,7 @@ public struct LexRuntimeService: AWSService {
         botName: String,
         checkpointLabelFilter: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             botAlias: botAlias, 
@@ -206,7 +206,7 @@ public struct LexRuntimeService: AWSService {
     ///  Sends user input (text or speech) to Amazon Lex. Clients use this API to send text and audio requests to Amazon Lex at runtime. Amazon Lex interprets the user input using the machine learning model that it built for the bot.  The PostContent operation supports audio input at 8kHz and 16kHz. You can use 8kHz audio to achieve higher speech recognition accuracy in telephone audio applications.  In response, Amazon Lex returns the next message to convey to the user. Consider the following example messages:    For a user input "I would like a pizza," Amazon Lex might return a response with a message eliciting slot data (for example, PizzaSize): "What size pizza would you like?".    After the user provides all of the pizza order information, Amazon Lex might return a response with a message to get user confirmation: "Order the pizza?".    After the user replies "Yes" to the confirmation prompt, Amazon Lex might return a conclusion statement: "Thank you, your cheese pizza has been ordered.".    Not all Amazon Lex messages require a response from the user. For example, conclusion statements do not require a response. Some messages require only a yes or no response. In addition to the message, Amazon Lex provides additional context about the message in the response that you can use to enhance client behavior, such as displaying the appropriate client user interface. Consider the following examples:    If the message is to elicit slot data, Amazon Lex returns the following context information:     x-amz-lex-dialog-state header set to ElicitSlot     x-amz-lex-intent-name header set to the intent name in the current context     x-amz-lex-slot-to-elicit header set to the slot name for which the message is eliciting information     x-amz-lex-slots header set to a map of slots configured for the intent with their current values      If the message is a confirmation prompt, the x-amz-lex-dialog-state header is set to Confirmation and the x-amz-lex-slot-to-elicit header is omitted.    If the message is a clarification prompt configured for the intent, indicating that the user intent is not understood, the x-amz-dialog-state header is set to ElicitIntent and the x-amz-slot-to-elicit header is omitted.    In addition, Amazon Lex also returns your application-specific sessionAttributes. For more information, see Managing Conversation Context.
     @Sendable
     @inlinable
-    public func postContent(_ input: PostContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PostContentResponse {
+    public func postContent(_ input: PostContentRequest, logger: Logger = .current) async throws -> PostContentResponse {
         try await self.client.execute(
             operation: "PostContent", 
             path: "/bot/{botName}/alias/{botAlias}/user/{userId}/content", 
@@ -240,7 +240,7 @@ public struct LexRuntimeService: AWSService {
         requestAttributes: String? = nil,
         sessionAttributes: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PostContentResponse {
         let input = PostContentRequest(
             accept: accept, 
@@ -262,7 +262,7 @@ public struct LexRuntimeService: AWSService {
     ///  In addition, Amazon Lex also returns your application-specific sessionAttributes. For more information, see Managing Conversation Context.
     @Sendable
     @inlinable
-    public func postText(_ input: PostTextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PostTextResponse {
+    public func postText(_ input: PostTextRequest, logger: Logger = .current) async throws -> PostTextResponse {
         try await self.client.execute(
             operation: "PostText", 
             path: "/bot/{botName}/alias/{botAlias}/user/{userId}/text", 
@@ -295,7 +295,7 @@ public struct LexRuntimeService: AWSService {
         requestAttributes: [String: String]? = nil,
         sessionAttributes: [String: String]? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PostTextResponse {
         let input = PostTextRequest(
             activeContexts: activeContexts, 
@@ -312,7 +312,7 @@ public struct LexRuntimeService: AWSService {
     /// Creates a new session or modifies an existing session with an Amazon Lex bot. Use this operation to enable your application to set the state of the bot. For more information, see Managing Sessions.
     @Sendable
     @inlinable
-    public func putSession(_ input: PutSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSessionResponse {
+    public func putSession(_ input: PutSessionRequest, logger: Logger = .current) async throws -> PutSessionResponse {
         try await self.client.execute(
             operation: "PutSession", 
             path: "/bot/{botName}/alias/{botAlias}/user/{userId}/session", 
@@ -344,7 +344,7 @@ public struct LexRuntimeService: AWSService {
         recentIntentSummaryView: [IntentSummary]? = nil,
         sessionAttributes: [String: String]? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSessionResponse {
         let input = PutSessionRequest(
             accept: accept, 

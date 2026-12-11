@@ -134,7 +134,7 @@ public struct IoTDataPlane: AWSService {
     /// Disconnects a connected MQTT client from Amazon Web Services IoT Core. When you disconnect a client, Amazon Web Services IoT Core closes the client's network connection and optionally cleans the session state. Requires permission to access the DeleteConnection action.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/connections/{clientId}", 
@@ -156,7 +156,7 @@ public struct IoTDataPlane: AWSService {
         cleanSession: Bool? = nil,
         clientId: String,
         preventWillMessage: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectionRequest(
             cleanSession: cleanSession, 
@@ -169,7 +169,7 @@ public struct IoTDataPlane: AWSService {
     /// Deletes the shadow for the specified thing. Requires permission to access the DeleteThingShadow action. For more information, see DeleteThingShadow in the IoT Developer Guide.
     @Sendable
     @inlinable
-    public func deleteThingShadow(_ input: DeleteThingShadowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThingShadowResponse {
+    public func deleteThingShadow(_ input: DeleteThingShadowRequest, logger: Logger = .current) async throws -> DeleteThingShadowResponse {
         try await self.client.execute(
             operation: "DeleteThingShadow", 
             path: "/things/{thingName}/shadow", 
@@ -189,7 +189,7 @@ public struct IoTDataPlane: AWSService {
     public func deleteThingShadow(
         shadowName: String? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThingShadowResponse {
         let input = DeleteThingShadowRequest(
             shadowName: shadowName, 
@@ -201,7 +201,7 @@ public struct IoTDataPlane: AWSService {
     /// Retrieves connection information for the specified MQTT client. Requires permission to access the GetConnection action.
     @Sendable
     @inlinable
-    public func getConnection(_ input: GetConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionResponse {
+    public func getConnection(_ input: GetConnectionRequest, logger: Logger = .current) async throws -> GetConnectionResponse {
         try await self.client.execute(
             operation: "GetConnection", 
             path: "/connections/{clientId}", 
@@ -221,7 +221,7 @@ public struct IoTDataPlane: AWSService {
     public func getConnection(
         clientId: String,
         includeSocketInformation: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionResponse {
         let input = GetConnectionRequest(
             clientId: clientId, 
@@ -233,7 +233,7 @@ public struct IoTDataPlane: AWSService {
     /// Gets the details of a single retained message for the specified topic. This action returns the message payload of the retained message, which can  incur messaging costs. To list only the topic names of the retained messages, call ListRetainedMessages. Requires permission to access the GetRetainedMessage action. For more information about messaging costs, see Amazon Web Services IoT Core pricing - Messaging.
     @Sendable
     @inlinable
-    public func getRetainedMessage(_ input: GetRetainedMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRetainedMessageResponse {
+    public func getRetainedMessage(_ input: GetRetainedMessageRequest, logger: Logger = .current) async throws -> GetRetainedMessageResponse {
         try await self.client.execute(
             operation: "GetRetainedMessage", 
             path: "/retainedMessage/{topic}", 
@@ -251,7 +251,7 @@ public struct IoTDataPlane: AWSService {
     @inlinable
     public func getRetainedMessage(
         topic: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRetainedMessageResponse {
         let input = GetRetainedMessageRequest(
             topic: topic
@@ -262,7 +262,7 @@ public struct IoTDataPlane: AWSService {
     /// Gets the shadow for the specified thing. Requires permission to access the GetThingShadow action. For more information, see GetThingShadow in the IoT Developer Guide.
     @Sendable
     @inlinable
-    public func getThingShadow(_ input: GetThingShadowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetThingShadowResponse {
+    public func getThingShadow(_ input: GetThingShadowRequest, logger: Logger = .current) async throws -> GetThingShadowResponse {
         try await self.client.execute(
             operation: "GetThingShadow", 
             path: "/things/{thingName}/shadow", 
@@ -282,7 +282,7 @@ public struct IoTDataPlane: AWSService {
     public func getThingShadow(
         shadowName: String? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetThingShadowResponse {
         let input = GetThingShadowRequest(
             shadowName: shadowName, 
@@ -294,7 +294,7 @@ public struct IoTDataPlane: AWSService {
     /// Lists the shadows for the specified thing. Requires permission to access the ListNamedShadowsForThing action.
     @Sendable
     @inlinable
-    public func listNamedShadowsForThing(_ input: ListNamedShadowsForThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNamedShadowsForThingResponse {
+    public func listNamedShadowsForThing(_ input: ListNamedShadowsForThingRequest, logger: Logger = .current) async throws -> ListNamedShadowsForThingResponse {
         try await self.client.execute(
             operation: "ListNamedShadowsForThing", 
             path: "/api/things/shadow/ListNamedShadowsForThing/{thingName}", 
@@ -316,7 +316,7 @@ public struct IoTDataPlane: AWSService {
         nextToken: String? = nil,
         pageSize: Int? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNamedShadowsForThingResponse {
         let input = ListNamedShadowsForThingRequest(
             nextToken: nextToken, 
@@ -329,7 +329,7 @@ public struct IoTDataPlane: AWSService {
     /// Lists summary information about the retained messages stored for the account. This action returns only the topic names of the retained messages. It doesn't  return any message payloads. Although this action doesn't return a message payload, it can still incur messaging costs. To get the message payload of a retained message, call GetRetainedMessage with the topic name of the retained message. Requires permission to access the ListRetainedMessages action. For more information about messaging costs, see Amazon Web Services IoT Core pricing - Messaging.
     @Sendable
     @inlinable
-    public func listRetainedMessages(_ input: ListRetainedMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRetainedMessagesResponse {
+    public func listRetainedMessages(_ input: ListRetainedMessagesRequest, logger: Logger = .current) async throws -> ListRetainedMessagesResponse {
         try await self.client.execute(
             operation: "ListRetainedMessages", 
             path: "/retainedMessage", 
@@ -349,7 +349,7 @@ public struct IoTDataPlane: AWSService {
     public func listRetainedMessages(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRetainedMessagesResponse {
         let input = ListRetainedMessagesRequest(
             maxResults: maxResults, 
@@ -361,7 +361,7 @@ public struct IoTDataPlane: AWSService {
     /// Returns a list of all subscriptions for MQTT clients with active sessions, including offline clients with persistent sessions. Requires permission to access the ListSubscriptions action.
     @Sendable
     @inlinable
-    public func listSubscriptions(_ input: ListSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionsResponse {
+    public func listSubscriptions(_ input: ListSubscriptionsRequest, logger: Logger = .current) async throws -> ListSubscriptionsResponse {
         try await self.client.execute(
             operation: "ListSubscriptions", 
             path: "/connections/{clientId}/subscriptions", 
@@ -383,7 +383,7 @@ public struct IoTDataPlane: AWSService {
         clientId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscriptionsResponse {
         let input = ListSubscriptionsRequest(
             clientId: clientId, 
@@ -396,7 +396,7 @@ public struct IoTDataPlane: AWSService {
     /// Publishes an MQTT message. Requires permission to access the Publish action. For more information about MQTT messages, see  MQTT Protocol in the IoT Developer Guide. For more information about messaging costs, see Amazon Web Services IoT Core pricing - Messaging.
     @Sendable
     @inlinable
-    public func publish(_ input: PublishRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func publish(_ input: PublishRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "Publish", 
             path: "/topics/{topic}", 
@@ -432,7 +432,7 @@ public struct IoTDataPlane: AWSService {
         retain: Bool? = nil,
         topic: String,
         userProperties: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PublishRequest(
             contentType: contentType, 
@@ -452,7 +452,7 @@ public struct IoTDataPlane: AWSService {
     /// Sends an MQTT message directly to a specific client identified by its client ID.  SendDirectMessage targets a single client ID. The receiving client does not need to subscribe to the topic, but the receiver's policy must allow iot:Receive on the specified topic. Requires permission to access the SendDirectMessage action. For more information about messaging costs, see Amazon Web Services IoT Core pricing.
     @Sendable
     @inlinable
-    public func sendDirectMessage(_ input: SendDirectMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDirectMessageResponse {
+    public func sendDirectMessage(_ input: SendDirectMessageRequest, logger: Logger = .current) async throws -> SendDirectMessageResponse {
         try await self.client.execute(
             operation: "SendDirectMessage", 
             path: "/connections/{clientId}/messages", 
@@ -488,7 +488,7 @@ public struct IoTDataPlane: AWSService {
         timeout: Int? = nil,
         topic: String,
         userProperties: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDirectMessageResponse {
         let input = SendDirectMessageRequest(
             clientId: clientId, 
@@ -508,7 +508,7 @@ public struct IoTDataPlane: AWSService {
     /// Updates the shadow for the specified thing. Requires permission to access the UpdateThingShadow action. For more information, see UpdateThingShadow in the IoT Developer Guide.
     @Sendable
     @inlinable
-    public func updateThingShadow(_ input: UpdateThingShadowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThingShadowResponse {
+    public func updateThingShadow(_ input: UpdateThingShadowRequest, logger: Logger = .current) async throws -> UpdateThingShadowResponse {
         try await self.client.execute(
             operation: "UpdateThingShadow", 
             path: "/things/{thingName}/shadow", 
@@ -530,7 +530,7 @@ public struct IoTDataPlane: AWSService {
         payload: AWSHTTPBody,
         shadowName: String? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThingShadowResponse {
         let input = UpdateThingShadowRequest(
             payload: payload, 
@@ -562,7 +562,7 @@ extension IoTDataPlane {
     @inlinable
     public func listRetainedMessagesPaginator(
         _ input: ListRetainedMessagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRetainedMessagesRequest, ListRetainedMessagesResponse> {
         return .init(
             input: input,
@@ -580,7 +580,7 @@ extension IoTDataPlane {
     @inlinable
     public func listRetainedMessagesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRetainedMessagesRequest, ListRetainedMessagesResponse> {
         let input = ListRetainedMessagesRequest(
             maxResults: maxResults
@@ -596,7 +596,7 @@ extension IoTDataPlane {
     @inlinable
     public func listSubscriptionsPaginator(
         _ input: ListSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsRequest, ListSubscriptionsResponse> {
         return .init(
             input: input,
@@ -616,7 +616,7 @@ extension IoTDataPlane {
     public func listSubscriptionsPaginator(
         clientId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsRequest, ListSubscriptionsResponse> {
         let input = ListSubscriptionsRequest(
             clientId: clientId, 

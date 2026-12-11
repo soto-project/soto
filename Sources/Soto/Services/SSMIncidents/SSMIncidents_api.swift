@@ -153,7 +153,7 @@ public struct SSMIncidents: AWSService {
     /// Retrieves details about all specified findings for an incident, including descriptive details about each finding. A finding represents a recent application environment change made by an CodeDeploy deployment or an CloudFormation stack creation or update that can be investigated as a potential cause of the incident.
     @Sendable
     @inlinable
-    public func batchGetIncidentFindings(_ input: BatchGetIncidentFindingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetIncidentFindingsOutput {
+    public func batchGetIncidentFindings(_ input: BatchGetIncidentFindingsInput, logger: Logger = .current) async throws -> BatchGetIncidentFindingsOutput {
         try await self.client.execute(
             operation: "BatchGetIncidentFindings", 
             path: "/batchGetIncidentFindings", 
@@ -173,7 +173,7 @@ public struct SSMIncidents: AWSService {
     public func batchGetIncidentFindings(
         findingIds: [String],
         incidentRecordArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetIncidentFindingsOutput {
         let input = BatchGetIncidentFindingsInput(
             findingIds: findingIds, 
@@ -185,7 +185,7 @@ public struct SSMIncidents: AWSService {
     /// A replication set replicates and encrypts your data to the provided Regions with the provided KMS key.
     @Sendable
     @inlinable
-    public func createReplicationSet(_ input: CreateReplicationSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReplicationSetOutput {
+    public func createReplicationSet(_ input: CreateReplicationSetInput, logger: Logger = .current) async throws -> CreateReplicationSetOutput {
         try await self.client.execute(
             operation: "CreateReplicationSet", 
             path: "/createReplicationSet", 
@@ -207,7 +207,7 @@ public struct SSMIncidents: AWSService {
         clientToken: String? = CreateReplicationSetInput.idempotencyToken(),
         regions: [String: RegionMapInputValue],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReplicationSetOutput {
         let input = CreateReplicationSetInput(
             clientToken: clientToken, 
@@ -220,7 +220,7 @@ public struct SSMIncidents: AWSService {
     /// Creates a response plan that automates the initial response to incidents. A response plan engages contacts, starts chat channel collaboration, and initiates runbooks at the beginning of an incident.
     @Sendable
     @inlinable
-    public func createResponsePlan(_ input: CreateResponsePlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResponsePlanOutput {
+    public func createResponsePlan(_ input: CreateResponsePlanInput, logger: Logger = .current) async throws -> CreateResponsePlanOutput {
         try await self.client.execute(
             operation: "CreateResponsePlan", 
             path: "/createResponsePlan", 
@@ -254,7 +254,7 @@ public struct SSMIncidents: AWSService {
         integrations: [Integration]? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResponsePlanOutput {
         let input = CreateResponsePlanInput(
             actions: actions, 
@@ -273,7 +273,7 @@ public struct SSMIncidents: AWSService {
     /// Creates a custom timeline event on the incident details page of an incident record. Incident Manager automatically creates timeline events that mark key moments during an incident. You can create custom timeline events to mark important events that Incident Manager can detect automatically.
     @Sendable
     @inlinable
-    public func createTimelineEvent(_ input: CreateTimelineEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTimelineEventOutput {
+    public func createTimelineEvent(_ input: CreateTimelineEventInput, logger: Logger = .current) async throws -> CreateTimelineEventOutput {
         try await self.client.execute(
             operation: "CreateTimelineEvent", 
             path: "/createTimelineEvent", 
@@ -301,7 +301,7 @@ public struct SSMIncidents: AWSService {
         eventTime: Date,
         eventType: String,
         incidentRecordArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTimelineEventOutput {
         let input = CreateTimelineEventInput(
             clientToken: clientToken, 
@@ -317,7 +317,7 @@ public struct SSMIncidents: AWSService {
     /// Delete an incident record from Incident Manager.
     @Sendable
     @inlinable
-    public func deleteIncidentRecord(_ input: DeleteIncidentRecordInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIncidentRecordOutput {
+    public func deleteIncidentRecord(_ input: DeleteIncidentRecordInput, logger: Logger = .current) async throws -> DeleteIncidentRecordOutput {
         try await self.client.execute(
             operation: "DeleteIncidentRecord", 
             path: "/deleteIncidentRecord", 
@@ -335,7 +335,7 @@ public struct SSMIncidents: AWSService {
     @inlinable
     public func deleteIncidentRecord(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIncidentRecordOutput {
         let input = DeleteIncidentRecordInput(
             arn: arn
@@ -346,7 +346,7 @@ public struct SSMIncidents: AWSService {
     /// Deletes all Regions in your replication set. Deleting the replication set deletes all Incident Manager data.
     @Sendable
     @inlinable
-    public func deleteReplicationSet(_ input: DeleteReplicationSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationSetOutput {
+    public func deleteReplicationSet(_ input: DeleteReplicationSetInput, logger: Logger = .current) async throws -> DeleteReplicationSetOutput {
         try await self.client.execute(
             operation: "DeleteReplicationSet", 
             path: "/deleteReplicationSet", 
@@ -364,7 +364,7 @@ public struct SSMIncidents: AWSService {
     @inlinable
     public func deleteReplicationSet(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationSetOutput {
         let input = DeleteReplicationSetInput(
             arn: arn
@@ -375,7 +375,7 @@ public struct SSMIncidents: AWSService {
     /// Deletes the resource policy that Resource Access Manager uses to share your Incident Manager resource.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyOutput {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyInput, logger: Logger = .current) async throws -> DeleteResourcePolicyOutput {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/deleteResourcePolicy", 
@@ -395,7 +395,7 @@ public struct SSMIncidents: AWSService {
     public func deleteResourcePolicy(
         policyId: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyOutput {
         let input = DeleteResourcePolicyInput(
             policyId: policyId, 
@@ -407,7 +407,7 @@ public struct SSMIncidents: AWSService {
     /// Deletes the specified response plan. Deleting a response plan stops all linked CloudWatch alarms and EventBridge events from creating an incident with this response plan.
     @Sendable
     @inlinable
-    public func deleteResponsePlan(_ input: DeleteResponsePlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResponsePlanOutput {
+    public func deleteResponsePlan(_ input: DeleteResponsePlanInput, logger: Logger = .current) async throws -> DeleteResponsePlanOutput {
         try await self.client.execute(
             operation: "DeleteResponsePlan", 
             path: "/deleteResponsePlan", 
@@ -425,7 +425,7 @@ public struct SSMIncidents: AWSService {
     @inlinable
     public func deleteResponsePlan(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResponsePlanOutput {
         let input = DeleteResponsePlanInput(
             arn: arn
@@ -436,7 +436,7 @@ public struct SSMIncidents: AWSService {
     /// Deletes a timeline event from an incident.
     @Sendable
     @inlinable
-    public func deleteTimelineEvent(_ input: DeleteTimelineEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTimelineEventOutput {
+    public func deleteTimelineEvent(_ input: DeleteTimelineEventInput, logger: Logger = .current) async throws -> DeleteTimelineEventOutput {
         try await self.client.execute(
             operation: "DeleteTimelineEvent", 
             path: "/deleteTimelineEvent", 
@@ -456,7 +456,7 @@ public struct SSMIncidents: AWSService {
     public func deleteTimelineEvent(
         eventId: String,
         incidentRecordArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTimelineEventOutput {
         let input = DeleteTimelineEventInput(
             eventId: eventId, 
@@ -468,7 +468,7 @@ public struct SSMIncidents: AWSService {
     /// Returns the details for the specified incident record.
     @Sendable
     @inlinable
-    public func getIncidentRecord(_ input: GetIncidentRecordInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIncidentRecordOutput {
+    public func getIncidentRecord(_ input: GetIncidentRecordInput, logger: Logger = .current) async throws -> GetIncidentRecordOutput {
         try await self.client.execute(
             operation: "GetIncidentRecord", 
             path: "/getIncidentRecord", 
@@ -486,7 +486,7 @@ public struct SSMIncidents: AWSService {
     @inlinable
     public func getIncidentRecord(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIncidentRecordOutput {
         let input = GetIncidentRecordInput(
             arn: arn
@@ -497,7 +497,7 @@ public struct SSMIncidents: AWSService {
     /// Retrieve your Incident Manager replication set.
     @Sendable
     @inlinable
-    public func getReplicationSet(_ input: GetReplicationSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReplicationSetOutput {
+    public func getReplicationSet(_ input: GetReplicationSetInput, logger: Logger = .current) async throws -> GetReplicationSetOutput {
         try await self.client.execute(
             operation: "GetReplicationSet", 
             path: "/getReplicationSet", 
@@ -515,7 +515,7 @@ public struct SSMIncidents: AWSService {
     @inlinable
     public func getReplicationSet(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReplicationSetOutput {
         let input = GetReplicationSetInput(
             arn: arn
@@ -526,7 +526,7 @@ public struct SSMIncidents: AWSService {
     /// Retrieves the resource policies attached to the specified response plan.
     @Sendable
     @inlinable
-    public func getResourcePolicies(_ input: GetResourcePoliciesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePoliciesOutput {
+    public func getResourcePolicies(_ input: GetResourcePoliciesInput, logger: Logger = .current) async throws -> GetResourcePoliciesOutput {
         try await self.client.execute(
             operation: "GetResourcePolicies", 
             path: "/getResourcePolicies", 
@@ -548,7 +548,7 @@ public struct SSMIncidents: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePoliciesOutput {
         let input = GetResourcePoliciesInput(
             maxResults: maxResults, 
@@ -561,7 +561,7 @@ public struct SSMIncidents: AWSService {
     /// Retrieves the details of the specified response plan.
     @Sendable
     @inlinable
-    public func getResponsePlan(_ input: GetResponsePlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResponsePlanOutput {
+    public func getResponsePlan(_ input: GetResponsePlanInput, logger: Logger = .current) async throws -> GetResponsePlanOutput {
         try await self.client.execute(
             operation: "GetResponsePlan", 
             path: "/getResponsePlan", 
@@ -579,7 +579,7 @@ public struct SSMIncidents: AWSService {
     @inlinable
     public func getResponsePlan(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResponsePlanOutput {
         let input = GetResponsePlanInput(
             arn: arn
@@ -590,7 +590,7 @@ public struct SSMIncidents: AWSService {
     /// Retrieves a timeline event based on its ID and incident record.
     @Sendable
     @inlinable
-    public func getTimelineEvent(_ input: GetTimelineEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTimelineEventOutput {
+    public func getTimelineEvent(_ input: GetTimelineEventInput, logger: Logger = .current) async throws -> GetTimelineEventOutput {
         try await self.client.execute(
             operation: "GetTimelineEvent", 
             path: "/getTimelineEvent", 
@@ -610,7 +610,7 @@ public struct SSMIncidents: AWSService {
     public func getTimelineEvent(
         eventId: String,
         incidentRecordArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTimelineEventOutput {
         let input = GetTimelineEventInput(
             eventId: eventId, 
@@ -622,7 +622,7 @@ public struct SSMIncidents: AWSService {
     /// Retrieves a list of the IDs of findings, plus their last modified times, that have been identified for a specified incident. A finding represents a recent application environment change made by an CloudFormation stack creation or update or an CodeDeploy deployment that can be investigated as a potential cause of the incident.
     @Sendable
     @inlinable
-    public func listIncidentFindings(_ input: ListIncidentFindingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIncidentFindingsOutput {
+    public func listIncidentFindings(_ input: ListIncidentFindingsInput, logger: Logger = .current) async throws -> ListIncidentFindingsOutput {
         try await self.client.execute(
             operation: "ListIncidentFindings", 
             path: "/listIncidentFindings", 
@@ -644,7 +644,7 @@ public struct SSMIncidents: AWSService {
         incidentRecordArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIncidentFindingsOutput {
         let input = ListIncidentFindingsInput(
             incidentRecordArn: incidentRecordArn, 
@@ -657,7 +657,7 @@ public struct SSMIncidents: AWSService {
     /// Lists all incident records in your account. Use this command to retrieve the Amazon Resource Name (ARN) of the incident record you want to update.
     @Sendable
     @inlinable
-    public func listIncidentRecords(_ input: ListIncidentRecordsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIncidentRecordsOutput {
+    public func listIncidentRecords(_ input: ListIncidentRecordsInput, logger: Logger = .current) async throws -> ListIncidentRecordsOutput {
         try await self.client.execute(
             operation: "ListIncidentRecords", 
             path: "/listIncidentRecords", 
@@ -679,7 +679,7 @@ public struct SSMIncidents: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIncidentRecordsOutput {
         let input = ListIncidentRecordsInput(
             filters: filters, 
@@ -692,7 +692,7 @@ public struct SSMIncidents: AWSService {
     /// List all related items for an incident record.
     @Sendable
     @inlinable
-    public func listRelatedItems(_ input: ListRelatedItemsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRelatedItemsOutput {
+    public func listRelatedItems(_ input: ListRelatedItemsInput, logger: Logger = .current) async throws -> ListRelatedItemsOutput {
         try await self.client.execute(
             operation: "ListRelatedItems", 
             path: "/listRelatedItems", 
@@ -714,7 +714,7 @@ public struct SSMIncidents: AWSService {
         incidentRecordArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRelatedItemsOutput {
         let input = ListRelatedItemsInput(
             incidentRecordArn: incidentRecordArn, 
@@ -727,7 +727,7 @@ public struct SSMIncidents: AWSService {
     /// Lists details about the replication set configured in your account.
     @Sendable
     @inlinable
-    public func listReplicationSets(_ input: ListReplicationSetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReplicationSetsOutput {
+    public func listReplicationSets(_ input: ListReplicationSetsInput, logger: Logger = .current) async throws -> ListReplicationSetsOutput {
         try await self.client.execute(
             operation: "ListReplicationSets", 
             path: "/listReplicationSets", 
@@ -747,7 +747,7 @@ public struct SSMIncidents: AWSService {
     public func listReplicationSets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReplicationSetsOutput {
         let input = ListReplicationSetsInput(
             maxResults: maxResults, 
@@ -759,7 +759,7 @@ public struct SSMIncidents: AWSService {
     /// Lists all response plans in your account.
     @Sendable
     @inlinable
-    public func listResponsePlans(_ input: ListResponsePlansInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResponsePlansOutput {
+    public func listResponsePlans(_ input: ListResponsePlansInput, logger: Logger = .current) async throws -> ListResponsePlansOutput {
         try await self.client.execute(
             operation: "ListResponsePlans", 
             path: "/listResponsePlans", 
@@ -779,7 +779,7 @@ public struct SSMIncidents: AWSService {
     public func listResponsePlans(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResponsePlansOutput {
         let input = ListResponsePlansInput(
             maxResults: maxResults, 
@@ -791,7 +791,7 @@ public struct SSMIncidents: AWSService {
     /// Lists the tags that are attached to the specified response plan or incident.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -809,7 +809,7 @@ public struct SSMIncidents: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -820,7 +820,7 @@ public struct SSMIncidents: AWSService {
     /// Lists timeline events for the specified incident record.
     @Sendable
     @inlinable
-    public func listTimelineEvents(_ input: ListTimelineEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTimelineEventsOutput {
+    public func listTimelineEvents(_ input: ListTimelineEventsInput, logger: Logger = .current) async throws -> ListTimelineEventsOutput {
         try await self.client.execute(
             operation: "ListTimelineEvents", 
             path: "/listTimelineEvents", 
@@ -848,7 +848,7 @@ public struct SSMIncidents: AWSService {
         nextToken: String? = nil,
         sortBy: TimelineEventSort? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTimelineEventsOutput {
         let input = ListTimelineEventsInput(
             filters: filters, 
@@ -864,7 +864,7 @@ public struct SSMIncidents: AWSService {
     /// Adds a resource policy to the specified response plan. The resource policy is used to share the response plan using Resource Access Manager (RAM). For more information about cross-account sharing, see Cross-Region and cross-account incident management.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyOutput {
+    public func putResourcePolicy(_ input: PutResourcePolicyInput, logger: Logger = .current) async throws -> PutResourcePolicyOutput {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/putResourcePolicy", 
@@ -884,7 +884,7 @@ public struct SSMIncidents: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyOutput {
         let input = PutResourcePolicyInput(
             policy: policy, 
@@ -896,7 +896,7 @@ public struct SSMIncidents: AWSService {
     /// Used to start an incident from CloudWatch alarms, EventBridge events, or manually.
     @Sendable
     @inlinable
-    public func startIncident(_ input: StartIncidentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartIncidentOutput {
+    public func startIncident(_ input: StartIncidentInput, logger: Logger = .current) async throws -> StartIncidentOutput {
         try await self.client.execute(
             operation: "StartIncident", 
             path: "/startIncident", 
@@ -924,7 +924,7 @@ public struct SSMIncidents: AWSService {
         responsePlanArn: String,
         title: String? = nil,
         triggerDetails: TriggerDetails? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartIncidentOutput {
         let input = StartIncidentInput(
             clientToken: clientToken, 
@@ -940,7 +940,7 @@ public struct SSMIncidents: AWSService {
     /// Adds a tag to a response plan.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -960,7 +960,7 @@ public struct SSMIncidents: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -972,7 +972,7 @@ public struct SSMIncidents: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -992,7 +992,7 @@ public struct SSMIncidents: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1004,7 +1004,7 @@ public struct SSMIncidents: AWSService {
     /// Update deletion protection to either allow or deny deletion of the final Region in a replication set.
     @Sendable
     @inlinable
-    public func updateDeletionProtection(_ input: UpdateDeletionProtectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeletionProtectionOutput {
+    public func updateDeletionProtection(_ input: UpdateDeletionProtectionInput, logger: Logger = .current) async throws -> UpdateDeletionProtectionOutput {
         try await self.client.execute(
             operation: "UpdateDeletionProtection", 
             path: "/updateDeletionProtection", 
@@ -1026,7 +1026,7 @@ public struct SSMIncidents: AWSService {
         arn: String,
         clientToken: String? = UpdateDeletionProtectionInput.idempotencyToken(),
         deletionProtected: Bool,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeletionProtectionOutput {
         let input = UpdateDeletionProtectionInput(
             arn: arn, 
@@ -1039,7 +1039,7 @@ public struct SSMIncidents: AWSService {
     /// Update the details of an incident record. You can use this operation to update an incident record from the defined chat channel. For more information about using actions in chat channels, see Interacting through chat.
     @Sendable
     @inlinable
-    public func updateIncidentRecord(_ input: UpdateIncidentRecordInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIncidentRecordOutput {
+    public func updateIncidentRecord(_ input: UpdateIncidentRecordInput, logger: Logger = .current) async throws -> UpdateIncidentRecordOutput {
         try await self.client.execute(
             operation: "UpdateIncidentRecord", 
             path: "/updateIncidentRecord", 
@@ -1071,7 +1071,7 @@ public struct SSMIncidents: AWSService {
         status: IncidentRecordStatus? = nil,
         summary: String? = nil,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIncidentRecordOutput {
         let input = UpdateIncidentRecordInput(
             arn: arn, 
@@ -1089,7 +1089,7 @@ public struct SSMIncidents: AWSService {
     /// Add or remove related items from the related items tab of an incident record.
     @Sendable
     @inlinable
-    public func updateRelatedItems(_ input: UpdateRelatedItemsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRelatedItemsOutput {
+    public func updateRelatedItems(_ input: UpdateRelatedItemsInput, logger: Logger = .current) async throws -> UpdateRelatedItemsOutput {
         try await self.client.execute(
             operation: "UpdateRelatedItems", 
             path: "/updateRelatedItems", 
@@ -1111,7 +1111,7 @@ public struct SSMIncidents: AWSService {
         clientToken: String? = UpdateRelatedItemsInput.idempotencyToken(),
         incidentRecordArn: String,
         relatedItemsUpdate: RelatedItemsUpdate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRelatedItemsOutput {
         let input = UpdateRelatedItemsInput(
             clientToken: clientToken, 
@@ -1124,7 +1124,7 @@ public struct SSMIncidents: AWSService {
     /// Add or delete Regions from your replication set.
     @Sendable
     @inlinable
-    public func updateReplicationSet(_ input: UpdateReplicationSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReplicationSetOutput {
+    public func updateReplicationSet(_ input: UpdateReplicationSetInput, logger: Logger = .current) async throws -> UpdateReplicationSetOutput {
         try await self.client.execute(
             operation: "UpdateReplicationSet", 
             path: "/updateReplicationSet", 
@@ -1146,7 +1146,7 @@ public struct SSMIncidents: AWSService {
         actions: [UpdateReplicationSetAction],
         arn: String,
         clientToken: String? = UpdateReplicationSetInput.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReplicationSetOutput {
         let input = UpdateReplicationSetInput(
             actions: actions, 
@@ -1159,7 +1159,7 @@ public struct SSMIncidents: AWSService {
     /// Updates the specified response plan.
     @Sendable
     @inlinable
-    public func updateResponsePlan(_ input: UpdateResponsePlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResponsePlanOutput {
+    public func updateResponsePlan(_ input: UpdateResponsePlanInput, logger: Logger = .current) async throws -> UpdateResponsePlanOutput {
         try await self.client.execute(
             operation: "UpdateResponsePlan", 
             path: "/updateResponsePlan", 
@@ -1201,7 +1201,7 @@ public struct SSMIncidents: AWSService {
         incidentTemplateTags: [String: String]? = nil,
         incidentTemplateTitle: String? = nil,
         integrations: [Integration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResponsePlanOutput {
         let input = UpdateResponsePlanInput(
             actions: actions, 
@@ -1224,7 +1224,7 @@ public struct SSMIncidents: AWSService {
     /// Updates a timeline event. You can update events of type Custom Event.
     @Sendable
     @inlinable
-    public func updateTimelineEvent(_ input: UpdateTimelineEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTimelineEventOutput {
+    public func updateTimelineEvent(_ input: UpdateTimelineEventInput, logger: Logger = .current) async throws -> UpdateTimelineEventOutput {
         try await self.client.execute(
             operation: "UpdateTimelineEvent", 
             path: "/updateTimelineEvent", 
@@ -1254,7 +1254,7 @@ public struct SSMIncidents: AWSService {
         eventTime: Date? = nil,
         eventType: String? = nil,
         incidentRecordArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTimelineEventOutput {
         let input = UpdateTimelineEventInput(
             clientToken: clientToken, 
@@ -1290,7 +1290,7 @@ extension SSMIncidents {
     @inlinable
     public func getResourcePoliciesPaginator(
         _ input: GetResourcePoliciesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourcePoliciesInput, GetResourcePoliciesOutput> {
         return .init(
             input: input,
@@ -1310,7 +1310,7 @@ extension SSMIncidents {
     public func getResourcePoliciesPaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourcePoliciesInput, GetResourcePoliciesOutput> {
         let input = GetResourcePoliciesInput(
             maxResults: maxResults, 
@@ -1327,7 +1327,7 @@ extension SSMIncidents {
     @inlinable
     public func listIncidentFindingsPaginator(
         _ input: ListIncidentFindingsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIncidentFindingsInput, ListIncidentFindingsOutput> {
         return .init(
             input: input,
@@ -1347,7 +1347,7 @@ extension SSMIncidents {
     public func listIncidentFindingsPaginator(
         incidentRecordArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIncidentFindingsInput, ListIncidentFindingsOutput> {
         let input = ListIncidentFindingsInput(
             incidentRecordArn: incidentRecordArn, 
@@ -1364,7 +1364,7 @@ extension SSMIncidents {
     @inlinable
     public func listIncidentRecordsPaginator(
         _ input: ListIncidentRecordsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIncidentRecordsInput, ListIncidentRecordsOutput> {
         return .init(
             input: input,
@@ -1384,7 +1384,7 @@ extension SSMIncidents {
     public func listIncidentRecordsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIncidentRecordsInput, ListIncidentRecordsOutput> {
         let input = ListIncidentRecordsInput(
             filters: filters, 
@@ -1401,7 +1401,7 @@ extension SSMIncidents {
     @inlinable
     public func listRelatedItemsPaginator(
         _ input: ListRelatedItemsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRelatedItemsInput, ListRelatedItemsOutput> {
         return .init(
             input: input,
@@ -1421,7 +1421,7 @@ extension SSMIncidents {
     public func listRelatedItemsPaginator(
         incidentRecordArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRelatedItemsInput, ListRelatedItemsOutput> {
         let input = ListRelatedItemsInput(
             incidentRecordArn: incidentRecordArn, 
@@ -1438,7 +1438,7 @@ extension SSMIncidents {
     @inlinable
     public func listReplicationSetsPaginator(
         _ input: ListReplicationSetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReplicationSetsInput, ListReplicationSetsOutput> {
         return .init(
             input: input,
@@ -1456,7 +1456,7 @@ extension SSMIncidents {
     @inlinable
     public func listReplicationSetsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReplicationSetsInput, ListReplicationSetsOutput> {
         let input = ListReplicationSetsInput(
             maxResults: maxResults
@@ -1472,7 +1472,7 @@ extension SSMIncidents {
     @inlinable
     public func listResponsePlansPaginator(
         _ input: ListResponsePlansInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResponsePlansInput, ListResponsePlansOutput> {
         return .init(
             input: input,
@@ -1490,7 +1490,7 @@ extension SSMIncidents {
     @inlinable
     public func listResponsePlansPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResponsePlansInput, ListResponsePlansOutput> {
         let input = ListResponsePlansInput(
             maxResults: maxResults
@@ -1506,7 +1506,7 @@ extension SSMIncidents {
     @inlinable
     public func listTimelineEventsPaginator(
         _ input: ListTimelineEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTimelineEventsInput, ListTimelineEventsOutput> {
         return .init(
             input: input,
@@ -1532,7 +1532,7 @@ extension SSMIncidents {
         maxResults: Int? = nil,
         sortBy: TimelineEventSort? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTimelineEventsInput, ListTimelineEventsOutput> {
         let input = ListTimelineEventsInput(
             filters: filters, 
@@ -1636,7 +1636,7 @@ extension SSMIncidents {
     public func waitUntilWaitForReplicationSetActive(
         _ input: GetReplicationSetInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetReplicationSetInput, _>(
             acceptors: [
@@ -1659,7 +1659,7 @@ extension SSMIncidents {
     @inlinable
     public func waitUntilWaitForReplicationSetActive(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetReplicationSetInput(
             arn: arn
@@ -1676,7 +1676,7 @@ extension SSMIncidents {
     public func waitUntilWaitForReplicationSetDeleted(
         _ input: GetReplicationSetInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetReplicationSetInput, _>(
             acceptors: [
@@ -1698,7 +1698,7 @@ extension SSMIncidents {
     @inlinable
     public func waitUntilWaitForReplicationSetDeleted(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetReplicationSetInput(
             arn: arn

@@ -123,7 +123,7 @@ public struct KafkaConnect: AWSService {
     /// Creates a connector using the specified properties.
     @Sendable
     @inlinable
-    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorResponse {
+    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = .current) async throws -> CreateConnectorResponse {
         try await self.client.execute(
             operation: "CreateConnector", 
             path: "/v1/connectors", 
@@ -167,7 +167,7 @@ public struct KafkaConnect: AWSService {
         serviceExecutionRoleArn: String,
         tags: [String: String]? = nil,
         workerConfiguration: WorkerConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorResponse {
         let input = CreateConnectorRequest(
             capacity: capacity, 
@@ -191,7 +191,7 @@ public struct KafkaConnect: AWSService {
     /// Creates a custom plugin using the specified properties.
     @Sendable
     @inlinable
-    public func createCustomPlugin(_ input: CreateCustomPluginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomPluginResponse {
+    public func createCustomPlugin(_ input: CreateCustomPluginRequest, logger: Logger = .current) async throws -> CreateCustomPluginResponse {
         try await self.client.execute(
             operation: "CreateCustomPlugin", 
             path: "/v1/custom-plugins", 
@@ -217,7 +217,7 @@ public struct KafkaConnect: AWSService {
         location: CustomPluginLocation,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomPluginResponse {
         let input = CreateCustomPluginRequest(
             contentType: contentType, 
@@ -232,7 +232,7 @@ public struct KafkaConnect: AWSService {
     /// Creates a worker configuration using the specified properties.
     @Sendable
     @inlinable
-    public func createWorkerConfiguration(_ input: CreateWorkerConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkerConfigurationResponse {
+    public func createWorkerConfiguration(_ input: CreateWorkerConfigurationRequest, logger: Logger = .current) async throws -> CreateWorkerConfigurationResponse {
         try await self.client.execute(
             operation: "CreateWorkerConfiguration", 
             path: "/v1/worker-configurations", 
@@ -256,7 +256,7 @@ public struct KafkaConnect: AWSService {
         name: String,
         propertiesFileContent: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkerConfigurationResponse {
         let input = CreateWorkerConfigurationRequest(
             description: description, 
@@ -270,7 +270,7 @@ public struct KafkaConnect: AWSService {
     /// Deletes the specified connector.
     @Sendable
     @inlinable
-    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectorResponse {
+    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = .current) async throws -> DeleteConnectorResponse {
         try await self.client.execute(
             operation: "DeleteConnector", 
             path: "/v1/connectors/{connectorArn}", 
@@ -290,7 +290,7 @@ public struct KafkaConnect: AWSService {
     public func deleteConnector(
         connectorArn: String,
         currentVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectorResponse {
         let input = DeleteConnectorRequest(
             connectorArn: connectorArn, 
@@ -302,7 +302,7 @@ public struct KafkaConnect: AWSService {
     /// Deletes a custom plugin.
     @Sendable
     @inlinable
-    public func deleteCustomPlugin(_ input: DeleteCustomPluginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomPluginResponse {
+    public func deleteCustomPlugin(_ input: DeleteCustomPluginRequest, logger: Logger = .current) async throws -> DeleteCustomPluginResponse {
         try await self.client.execute(
             operation: "DeleteCustomPlugin", 
             path: "/v1/custom-plugins/{customPluginArn}", 
@@ -320,7 +320,7 @@ public struct KafkaConnect: AWSService {
     @inlinable
     public func deleteCustomPlugin(
         customPluginArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomPluginResponse {
         let input = DeleteCustomPluginRequest(
             customPluginArn: customPluginArn
@@ -331,7 +331,7 @@ public struct KafkaConnect: AWSService {
     /// Deletes the specified worker configuration.
     @Sendable
     @inlinable
-    public func deleteWorkerConfiguration(_ input: DeleteWorkerConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkerConfigurationResponse {
+    public func deleteWorkerConfiguration(_ input: DeleteWorkerConfigurationRequest, logger: Logger = .current) async throws -> DeleteWorkerConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteWorkerConfiguration", 
             path: "/v1/worker-configurations/{workerConfigurationArn}", 
@@ -349,7 +349,7 @@ public struct KafkaConnect: AWSService {
     @inlinable
     public func deleteWorkerConfiguration(
         workerConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkerConfigurationResponse {
         let input = DeleteWorkerConfigurationRequest(
             workerConfigurationArn: workerConfigurationArn
@@ -360,7 +360,7 @@ public struct KafkaConnect: AWSService {
     /// Returns summary information about the connector.
     @Sendable
     @inlinable
-    public func describeConnector(_ input: DescribeConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectorResponse {
+    public func describeConnector(_ input: DescribeConnectorRequest, logger: Logger = .current) async throws -> DescribeConnectorResponse {
         try await self.client.execute(
             operation: "DescribeConnector", 
             path: "/v1/connectors/{connectorArn}", 
@@ -378,7 +378,7 @@ public struct KafkaConnect: AWSService {
     @inlinable
     public func describeConnector(
         connectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectorResponse {
         let input = DescribeConnectorRequest(
             connectorArn: connectorArn
@@ -389,7 +389,7 @@ public struct KafkaConnect: AWSService {
     /// Returns information about the specified connector's operations.
     @Sendable
     @inlinable
-    public func describeConnectorOperation(_ input: DescribeConnectorOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectorOperationResponse {
+    public func describeConnectorOperation(_ input: DescribeConnectorOperationRequest, logger: Logger = .current) async throws -> DescribeConnectorOperationResponse {
         try await self.client.execute(
             operation: "DescribeConnectorOperation", 
             path: "/v1/connectorOperations/{connectorOperationArn}", 
@@ -407,7 +407,7 @@ public struct KafkaConnect: AWSService {
     @inlinable
     public func describeConnectorOperation(
         connectorOperationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectorOperationResponse {
         let input = DescribeConnectorOperationRequest(
             connectorOperationArn: connectorOperationArn
@@ -418,7 +418,7 @@ public struct KafkaConnect: AWSService {
     /// A summary description of the custom plugin.
     @Sendable
     @inlinable
-    public func describeCustomPlugin(_ input: DescribeCustomPluginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomPluginResponse {
+    public func describeCustomPlugin(_ input: DescribeCustomPluginRequest, logger: Logger = .current) async throws -> DescribeCustomPluginResponse {
         try await self.client.execute(
             operation: "DescribeCustomPlugin", 
             path: "/v1/custom-plugins/{customPluginArn}", 
@@ -436,7 +436,7 @@ public struct KafkaConnect: AWSService {
     @inlinable
     public func describeCustomPlugin(
         customPluginArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomPluginResponse {
         let input = DescribeCustomPluginRequest(
             customPluginArn: customPluginArn
@@ -447,7 +447,7 @@ public struct KafkaConnect: AWSService {
     /// Returns information about a worker configuration.
     @Sendable
     @inlinable
-    public func describeWorkerConfiguration(_ input: DescribeWorkerConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkerConfigurationResponse {
+    public func describeWorkerConfiguration(_ input: DescribeWorkerConfigurationRequest, logger: Logger = .current) async throws -> DescribeWorkerConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeWorkerConfiguration", 
             path: "/v1/worker-configurations/{workerConfigurationArn}", 
@@ -465,7 +465,7 @@ public struct KafkaConnect: AWSService {
     @inlinable
     public func describeWorkerConfiguration(
         workerConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkerConfigurationResponse {
         let input = DescribeWorkerConfigurationRequest(
             workerConfigurationArn: workerConfigurationArn
@@ -476,7 +476,7 @@ public struct KafkaConnect: AWSService {
     /// Lists information about a connector's operation(s).
     @Sendable
     @inlinable
-    public func listConnectorOperations(_ input: ListConnectorOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorOperationsResponse {
+    public func listConnectorOperations(_ input: ListConnectorOperationsRequest, logger: Logger = .current) async throws -> ListConnectorOperationsResponse {
         try await self.client.execute(
             operation: "ListConnectorOperations", 
             path: "/v1/connectors/{connectorArn}/operations", 
@@ -498,7 +498,7 @@ public struct KafkaConnect: AWSService {
         connectorArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorOperationsResponse {
         let input = ListConnectorOperationsRequest(
             connectorArn: connectorArn, 
@@ -511,7 +511,7 @@ public struct KafkaConnect: AWSService {
     /// Returns a list of all the connectors in this account and Region. The list is limited to connectors whose name starts with the specified prefix. The response also includes a description of each of the listed connectors.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/v1/connectors", 
@@ -533,7 +533,7 @@ public struct KafkaConnect: AWSService {
         connectorNamePrefix: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             connectorNamePrefix: connectorNamePrefix, 
@@ -546,7 +546,7 @@ public struct KafkaConnect: AWSService {
     /// Returns a list of all of the custom plugins in this account and Region.
     @Sendable
     @inlinable
-    public func listCustomPlugins(_ input: ListCustomPluginsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomPluginsResponse {
+    public func listCustomPlugins(_ input: ListCustomPluginsRequest, logger: Logger = .current) async throws -> ListCustomPluginsResponse {
         try await self.client.execute(
             operation: "ListCustomPlugins", 
             path: "/v1/custom-plugins", 
@@ -568,7 +568,7 @@ public struct KafkaConnect: AWSService {
         maxResults: Int? = nil,
         namePrefix: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomPluginsResponse {
         let input = ListCustomPluginsRequest(
             maxResults: maxResults, 
@@ -581,7 +581,7 @@ public struct KafkaConnect: AWSService {
     /// Lists all the tags attached to the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -599,7 +599,7 @@ public struct KafkaConnect: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -610,7 +610,7 @@ public struct KafkaConnect: AWSService {
     /// Returns a list of all of the worker configurations in this account and Region.
     @Sendable
     @inlinable
-    public func listWorkerConfigurations(_ input: ListWorkerConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkerConfigurationsResponse {
+    public func listWorkerConfigurations(_ input: ListWorkerConfigurationsRequest, logger: Logger = .current) async throws -> ListWorkerConfigurationsResponse {
         try await self.client.execute(
             operation: "ListWorkerConfigurations", 
             path: "/v1/worker-configurations", 
@@ -632,7 +632,7 @@ public struct KafkaConnect: AWSService {
         maxResults: Int? = nil,
         namePrefix: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkerConfigurationsResponse {
         let input = ListWorkerConfigurationsRequest(
             maxResults: maxResults, 
@@ -645,7 +645,7 @@ public struct KafkaConnect: AWSService {
     /// Restarts the specified connector. By default, this operation restarts the connector and all of its tasks. This operation is asynchronous and returns a connector operation ARN that you can pass to DescribeConnectorOperation to track the state of the restart.
     @Sendable
     @inlinable
-    public func restartConnector(_ input: RestartConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestartConnectorResponse {
+    public func restartConnector(_ input: RestartConnectorRequest, logger: Logger = .current) async throws -> RestartConnectorResponse {
         try await self.client.execute(
             operation: "RestartConnector", 
             path: "/v1/connectors/{connectorArn}/restart", 
@@ -665,7 +665,7 @@ public struct KafkaConnect: AWSService {
     public func restartConnector(
         connectorArn: String,
         onlyFailedTasks: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestartConnectorResponse {
         let input = RestartConnectorRequest(
             connectorArn: connectorArn, 
@@ -677,7 +677,7 @@ public struct KafkaConnect: AWSService {
     /// Attaches tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -697,7 +697,7 @@ public struct KafkaConnect: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -709,7 +709,7 @@ public struct KafkaConnect: AWSService {
     /// Removes tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -729,7 +729,7 @@ public struct KafkaConnect: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -741,7 +741,7 @@ public struct KafkaConnect: AWSService {
     /// Updates the specified connector. For request body, specify only one parameter: either capacity or connectorConfiguration.
     @Sendable
     @inlinable
-    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorResponse {
+    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = .current) async throws -> UpdateConnectorResponse {
         try await self.client.execute(
             operation: "UpdateConnector", 
             path: "/v1/connectors/{connectorArn}", 
@@ -765,7 +765,7 @@ public struct KafkaConnect: AWSService {
         connectorArn: String,
         connectorConfiguration: [String: String]? = nil,
         currentVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectorResponse {
         let input = UpdateConnectorRequest(
             capacity: capacity, 
@@ -798,7 +798,7 @@ extension KafkaConnect {
     @inlinable
     public func listConnectorOperationsPaginator(
         _ input: ListConnectorOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorOperationsRequest, ListConnectorOperationsResponse> {
         return .init(
             input: input,
@@ -818,7 +818,7 @@ extension KafkaConnect {
     public func listConnectorOperationsPaginator(
         connectorArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorOperationsRequest, ListConnectorOperationsResponse> {
         let input = ListConnectorOperationsRequest(
             connectorArn: connectorArn, 
@@ -835,7 +835,7 @@ extension KafkaConnect {
     @inlinable
     public func listConnectorsPaginator(
         _ input: ListConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         return .init(
             input: input,
@@ -855,7 +855,7 @@ extension KafkaConnect {
     public func listConnectorsPaginator(
         connectorNamePrefix: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         let input = ListConnectorsRequest(
             connectorNamePrefix: connectorNamePrefix, 
@@ -872,7 +872,7 @@ extension KafkaConnect {
     @inlinable
     public func listCustomPluginsPaginator(
         _ input: ListCustomPluginsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomPluginsRequest, ListCustomPluginsResponse> {
         return .init(
             input: input,
@@ -892,7 +892,7 @@ extension KafkaConnect {
     public func listCustomPluginsPaginator(
         maxResults: Int? = nil,
         namePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomPluginsRequest, ListCustomPluginsResponse> {
         let input = ListCustomPluginsRequest(
             maxResults: maxResults, 
@@ -909,7 +909,7 @@ extension KafkaConnect {
     @inlinable
     public func listWorkerConfigurationsPaginator(
         _ input: ListWorkerConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkerConfigurationsRequest, ListWorkerConfigurationsResponse> {
         return .init(
             input: input,
@@ -929,7 +929,7 @@ extension KafkaConnect {
     public func listWorkerConfigurationsPaginator(
         maxResults: Int? = nil,
         namePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkerConfigurationsRequest, ListWorkerConfigurationsResponse> {
         let input = ListWorkerConfigurationsRequest(
             maxResults: maxResults, 

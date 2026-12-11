@@ -118,7 +118,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// Gets the token balance for a batch of tokens by using the BatchGetTokenBalance  action for every token in the request.  Only the native tokens BTC and ETH, and the ERC-20,  ERC-721, and ERC 1155 token standards are supported.
     @Sendable
     @inlinable
-    public func batchGetTokenBalance(_ input: BatchGetTokenBalanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetTokenBalanceOutput {
+    public func batchGetTokenBalance(_ input: BatchGetTokenBalanceInput, logger: Logger = .current) async throws -> BatchGetTokenBalanceOutput {
         try await self.client.execute(
             operation: "BatchGetTokenBalance", 
             path: "/batch-get-token-balance", 
@@ -136,7 +136,7 @@ public struct ManagedBlockchainQuery: AWSService {
     @inlinable
     public func batchGetTokenBalance(
         getTokenBalanceInputs: [BatchGetTokenBalanceInputItem]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetTokenBalanceOutput {
         let input = BatchGetTokenBalanceInput(
             getTokenBalanceInputs: getTokenBalanceInputs
@@ -147,7 +147,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// Gets the information about a specific contract deployed on the blockchain.    The Bitcoin blockchain networks do not support this  operation.   Metadata is currently only available for some ERC-20 contracts.  Metadata will be available for additional contracts in the future.
     @Sendable
     @inlinable
-    public func getAssetContract(_ input: GetAssetContractInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetContractOutput {
+    public func getAssetContract(_ input: GetAssetContractInput, logger: Logger = .current) async throws -> GetAssetContractOutput {
         try await self.client.execute(
             operation: "GetAssetContract", 
             path: "/get-asset-contract", 
@@ -165,7 +165,7 @@ public struct ManagedBlockchainQuery: AWSService {
     @inlinable
     public func getAssetContract(
         contractIdentifier: ContractIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetContractOutput {
         let input = GetAssetContractInput(
             contractIdentifier: contractIdentifier
@@ -176,7 +176,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// Gets the balance of a specific token, including native tokens, for a given address (wallet or contract) on the blockchain.  Only the native tokens BTC and ETH, and the ERC-20,  ERC-721, and ERC 1155 token standards are supported.
     @Sendable
     @inlinable
-    public func getTokenBalance(_ input: GetTokenBalanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTokenBalanceOutput {
+    public func getTokenBalance(_ input: GetTokenBalanceInput, logger: Logger = .current) async throws -> GetTokenBalanceOutput {
         try await self.client.execute(
             operation: "GetTokenBalance", 
             path: "/get-token-balance", 
@@ -198,7 +198,7 @@ public struct ManagedBlockchainQuery: AWSService {
         atBlockchainInstant: BlockchainInstant? = nil,
         ownerIdentifier: OwnerIdentifier,
         tokenIdentifier: TokenIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTokenBalanceOutput {
         let input = GetTokenBalanceInput(
             atBlockchainInstant: atBlockchainInstant, 
@@ -211,7 +211,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// Gets the details of a transaction.  This action will return transaction details for all transactions  that are confirmed on the blockchain, even if they have not reached  finality.
     @Sendable
     @inlinable
-    public func getTransaction(_ input: GetTransactionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransactionOutput {
+    public func getTransaction(_ input: GetTransactionInput, logger: Logger = .current) async throws -> GetTransactionOutput {
         try await self.client.execute(
             operation: "GetTransaction", 
             path: "/get-transaction", 
@@ -233,7 +233,7 @@ public struct ManagedBlockchainQuery: AWSService {
         network: QueryNetwork,
         transactionHash: String? = nil,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTransactionOutput {
         let input = GetTransactionInput(
             network: network, 
@@ -246,7 +246,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// Lists all the contracts for a given contract type deployed by an address  (either a contract address or a wallet address). The Bitcoin blockchain networks do not support this  operation.
     @Sendable
     @inlinable
-    public func listAssetContracts(_ input: ListAssetContractsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetContractsOutput {
+    public func listAssetContracts(_ input: ListAssetContractsInput, logger: Logger = .current) async throws -> ListAssetContractsOutput {
         try await self.client.execute(
             operation: "ListAssetContracts", 
             path: "/list-asset-contracts", 
@@ -268,7 +268,7 @@ public struct ManagedBlockchainQuery: AWSService {
         contractFilter: ContractFilter,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetContractsOutput {
         let input = ListAssetContractsInput(
             contractFilter: contractFilter, 
@@ -281,7 +281,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// Lists all the transaction events for an address on the blockchain.  This operation is only supported on the Bitcoin networks.
     @Sendable
     @inlinable
-    public func listFilteredTransactionEvents(_ input: ListFilteredTransactionEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFilteredTransactionEventsOutput {
+    public func listFilteredTransactionEvents(_ input: ListFilteredTransactionEventsInput, logger: Logger = .current) async throws -> ListFilteredTransactionEventsOutput {
         try await self.client.execute(
             operation: "ListFilteredTransactionEvents", 
             path: "/list-filtered-transaction-events", 
@@ -313,7 +313,7 @@ public struct ManagedBlockchainQuery: AWSService {
         sort: ListFilteredTransactionEventsSort? = nil,
         timeFilter: TimeFilter? = nil,
         voutFilter: VoutFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFilteredTransactionEventsOutput {
         let input = ListFilteredTransactionEventsInput(
             addressIdentifierFilter: addressIdentifierFilter, 
@@ -331,7 +331,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// This action returns the following for a given blockchain network:   Lists all token balances owned by an address (either a contract  address or a wallet address).   Lists all token balances for all tokens created by a contract.   Lists all token balances for a given token.    You must always specify the network property of  the tokenFilter when using this operation.
     @Sendable
     @inlinable
-    public func listTokenBalances(_ input: ListTokenBalancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTokenBalancesOutput {
+    public func listTokenBalances(_ input: ListTokenBalancesInput, logger: Logger = .current) async throws -> ListTokenBalancesOutput {
         try await self.client.execute(
             operation: "ListTokenBalances", 
             path: "/list-token-balances", 
@@ -355,7 +355,7 @@ public struct ManagedBlockchainQuery: AWSService {
         nextToken: String? = nil,
         ownerFilter: OwnerFilter? = nil,
         tokenFilter: TokenFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTokenBalancesOutput {
         let input = ListTokenBalancesInput(
             maxResults: maxResults, 
@@ -369,7 +369,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// Lists all the transaction events for a transaction   This action will return transaction details for all transactions  that are confirmed on the blockchain, even if they have not reached  finality.
     @Sendable
     @inlinable
-    public func listTransactionEvents(_ input: ListTransactionEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTransactionEventsOutput {
+    public func listTransactionEvents(_ input: ListTransactionEventsInput, logger: Logger = .current) async throws -> ListTransactionEventsOutput {
         try await self.client.execute(
             operation: "ListTransactionEvents", 
             path: "/list-transaction-events", 
@@ -395,7 +395,7 @@ public struct ManagedBlockchainQuery: AWSService {
         nextToken: String? = nil,
         transactionHash: String? = nil,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTransactionEventsOutput {
         let input = ListTransactionEventsInput(
             maxResults: maxResults, 
@@ -410,7 +410,7 @@ public struct ManagedBlockchainQuery: AWSService {
     /// Lists all the transaction events for a transaction.
     @Sendable
     @inlinable
-    public func listTransactions(_ input: ListTransactionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTransactionsOutput {
+    public func listTransactions(_ input: ListTransactionsInput, logger: Logger = .current) async throws -> ListTransactionsOutput {
         try await self.client.execute(
             operation: "ListTransactions", 
             path: "/list-transactions", 
@@ -442,7 +442,7 @@ public struct ManagedBlockchainQuery: AWSService {
         nextToken: String? = nil,
         sort: ListTransactionsSort? = nil,
         toBlockchainInstant: BlockchainInstant? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTransactionsOutput {
         let input = ListTransactionsInput(
             address: address, 
@@ -479,7 +479,7 @@ extension ManagedBlockchainQuery {
     @inlinable
     public func listAssetContractsPaginator(
         _ input: ListAssetContractsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetContractsInput, ListAssetContractsOutput> {
         return .init(
             input: input,
@@ -499,7 +499,7 @@ extension ManagedBlockchainQuery {
     public func listAssetContractsPaginator(
         contractFilter: ContractFilter,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetContractsInput, ListAssetContractsOutput> {
         let input = ListAssetContractsInput(
             contractFilter: contractFilter, 
@@ -516,7 +516,7 @@ extension ManagedBlockchainQuery {
     @inlinable
     public func listFilteredTransactionEventsPaginator(
         _ input: ListFilteredTransactionEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFilteredTransactionEventsInput, ListFilteredTransactionEventsOutput> {
         return .init(
             input: input,
@@ -546,7 +546,7 @@ extension ManagedBlockchainQuery {
         sort: ListFilteredTransactionEventsSort? = nil,
         timeFilter: TimeFilter? = nil,
         voutFilter: VoutFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFilteredTransactionEventsInput, ListFilteredTransactionEventsOutput> {
         let input = ListFilteredTransactionEventsInput(
             addressIdentifierFilter: addressIdentifierFilter, 
@@ -568,7 +568,7 @@ extension ManagedBlockchainQuery {
     @inlinable
     public func listTokenBalancesPaginator(
         _ input: ListTokenBalancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTokenBalancesInput, ListTokenBalancesOutput> {
         return .init(
             input: input,
@@ -590,7 +590,7 @@ extension ManagedBlockchainQuery {
         maxResults: Int? = nil,
         ownerFilter: OwnerFilter? = nil,
         tokenFilter: TokenFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTokenBalancesInput, ListTokenBalancesOutput> {
         let input = ListTokenBalancesInput(
             maxResults: maxResults, 
@@ -608,7 +608,7 @@ extension ManagedBlockchainQuery {
     @inlinable
     public func listTransactionEventsPaginator(
         _ input: ListTransactionEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTransactionEventsInput, ListTransactionEventsOutput> {
         return .init(
             input: input,
@@ -632,7 +632,7 @@ extension ManagedBlockchainQuery {
         network: QueryNetwork,
         transactionHash: String? = nil,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTransactionEventsInput, ListTransactionEventsOutput> {
         let input = ListTransactionEventsInput(
             maxResults: maxResults, 
@@ -651,7 +651,7 @@ extension ManagedBlockchainQuery {
     @inlinable
     public func listTransactionsPaginator(
         _ input: ListTransactionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTransactionsInput, ListTransactionsOutput> {
         return .init(
             input: input,
@@ -681,7 +681,7 @@ extension ManagedBlockchainQuery {
         network: QueryNetwork,
         sort: ListTransactionsSort? = nil,
         toBlockchainInstant: BlockchainInstant? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTransactionsInput, ListTransactionsOutput> {
         let input = ListTransactionsInput(
             address: address, 

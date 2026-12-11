@@ -128,7 +128,7 @@ public struct SSMQuickSetup: AWSService {
     /// Creates a Quick Setup configuration manager resource. This object is a collection of desired state configurations for multiple configuration definitions and summaries describing the deployments of those definitions.
     @Sendable
     @inlinable
-    public func createConfigurationManager(_ input: CreateConfigurationManagerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationManagerOutput {
+    public func createConfigurationManager(_ input: CreateConfigurationManagerInput, logger: Logger = .current) async throws -> CreateConfigurationManagerOutput {
         try await self.client.execute(
             operation: "CreateConfigurationManager", 
             path: "/configurationManager", 
@@ -152,7 +152,7 @@ public struct SSMQuickSetup: AWSService {
         description: String? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationManagerOutput {
         let input = CreateConfigurationManagerInput(
             configurationDefinitions: configurationDefinitions, 
@@ -166,7 +166,7 @@ public struct SSMQuickSetup: AWSService {
     /// Deletes a configuration manager.
     @Sendable
     @inlinable
-    public func deleteConfigurationManager(_ input: DeleteConfigurationManagerInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfigurationManager(_ input: DeleteConfigurationManagerInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfigurationManager", 
             path: "/configurationManager/{ManagerArn}", 
@@ -184,7 +184,7 @@ public struct SSMQuickSetup: AWSService {
     @inlinable
     public func deleteConfigurationManager(
         managerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfigurationManagerInput(
             managerArn: managerArn
@@ -195,7 +195,7 @@ public struct SSMQuickSetup: AWSService {
     /// Returns details about the specified configuration.
     @Sendable
     @inlinable
-    public func getConfiguration(_ input: GetConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationOutput {
+    public func getConfiguration(_ input: GetConfigurationInput, logger: Logger = .current) async throws -> GetConfigurationOutput {
         try await self.client.execute(
             operation: "GetConfiguration", 
             path: "/getConfiguration/{ConfigurationId}", 
@@ -213,7 +213,7 @@ public struct SSMQuickSetup: AWSService {
     @inlinable
     public func getConfiguration(
         configurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationOutput {
         let input = GetConfigurationInput(
             configurationId: configurationId
@@ -224,7 +224,7 @@ public struct SSMQuickSetup: AWSService {
     /// Returns a configuration manager.
     @Sendable
     @inlinable
-    public func getConfigurationManager(_ input: GetConfigurationManagerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationManagerOutput {
+    public func getConfigurationManager(_ input: GetConfigurationManagerInput, logger: Logger = .current) async throws -> GetConfigurationManagerOutput {
         try await self.client.execute(
             operation: "GetConfigurationManager", 
             path: "/configurationManager/{ManagerArn}", 
@@ -242,7 +242,7 @@ public struct SSMQuickSetup: AWSService {
     @inlinable
     public func getConfigurationManager(
         managerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationManagerOutput {
         let input = GetConfigurationManagerInput(
             managerArn: managerArn
@@ -253,7 +253,7 @@ public struct SSMQuickSetup: AWSService {
     /// Returns settings configured for Quick Setup in the requesting Amazon Web Services account and Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func getServiceSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceSettingsOutput {
+    public func getServiceSettings(logger: Logger = .current) async throws -> GetServiceSettingsOutput {
         try await self.client.execute(
             operation: "GetServiceSettings", 
             path: "/serviceSettings", 
@@ -266,7 +266,7 @@ public struct SSMQuickSetup: AWSService {
     /// Returns Quick Setup configuration managers.
     @Sendable
     @inlinable
-    public func listConfigurationManagers(_ input: ListConfigurationManagersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationManagersOutput {
+    public func listConfigurationManagers(_ input: ListConfigurationManagersInput, logger: Logger = .current) async throws -> ListConfigurationManagersOutput {
         try await self.client.execute(
             operation: "ListConfigurationManagers", 
             path: "/listConfigurationManagers", 
@@ -288,7 +288,7 @@ public struct SSMQuickSetup: AWSService {
         filters: [Filter]? = nil,
         maxItems: Int? = nil,
         startingToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationManagersOutput {
         let input = ListConfigurationManagersInput(
             filters: filters, 
@@ -301,7 +301,7 @@ public struct SSMQuickSetup: AWSService {
     /// Returns configurations deployed by Quick Setup in the requesting Amazon Web Services account and Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listConfigurations(_ input: ListConfigurationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationsOutput {
+    public func listConfigurations(_ input: ListConfigurationsInput, logger: Logger = .current) async throws -> ListConfigurationsOutput {
         try await self.client.execute(
             operation: "ListConfigurations", 
             path: "/listConfigurations", 
@@ -327,7 +327,7 @@ public struct SSMQuickSetup: AWSService {
         managerArn: String? = nil,
         maxItems: Int? = nil,
         startingToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationsOutput {
         let input = ListConfigurationsInput(
             configurationDefinitionId: configurationDefinitionId, 
@@ -342,7 +342,7 @@ public struct SSMQuickSetup: AWSService {
     /// Returns the available Quick Setup types.
     @Sendable
     @inlinable
-    public func listQuickSetupTypes(logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuickSetupTypesOutput {
+    public func listQuickSetupTypes(logger: Logger = .current) async throws -> ListQuickSetupTypesOutput {
         try await self.client.execute(
             operation: "ListQuickSetupTypes", 
             path: "/listQuickSetupTypes", 
@@ -355,7 +355,7 @@ public struct SSMQuickSetup: AWSService {
     /// Returns tags assigned to the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -373,7 +373,7 @@ public struct SSMQuickSetup: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -384,7 +384,7 @@ public struct SSMQuickSetup: AWSService {
     /// Assigns key-value pairs of metadata to Amazon Web Services resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -404,7 +404,7 @@ public struct SSMQuickSetup: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -416,7 +416,7 @@ public struct SSMQuickSetup: AWSService {
     /// Removes tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -436,7 +436,7 @@ public struct SSMQuickSetup: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -448,7 +448,7 @@ public struct SSMQuickSetup: AWSService {
     /// Updates a Quick Setup configuration definition.
     @Sendable
     @inlinable
-    public func updateConfigurationDefinition(_ input: UpdateConfigurationDefinitionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateConfigurationDefinition(_ input: UpdateConfigurationDefinitionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateConfigurationDefinition", 
             path: "/configurationDefinition/{ManagerArn}/{Id}", 
@@ -476,7 +476,7 @@ public struct SSMQuickSetup: AWSService {
         managerArn: String,
         parameters: [String: String]? = nil,
         typeVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateConfigurationDefinitionInput(
             id: id, 
@@ -492,7 +492,7 @@ public struct SSMQuickSetup: AWSService {
     /// Updates a Quick Setup configuration manager.
     @Sendable
     @inlinable
-    public func updateConfigurationManager(_ input: UpdateConfigurationManagerInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateConfigurationManager(_ input: UpdateConfigurationManagerInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateConfigurationManager", 
             path: "/configurationManager/{ManagerArn}", 
@@ -514,7 +514,7 @@ public struct SSMQuickSetup: AWSService {
         description: String? = nil,
         managerArn: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateConfigurationManagerInput(
             description: description, 
@@ -527,7 +527,7 @@ public struct SSMQuickSetup: AWSService {
     /// Updates settings configured for Quick Setup.
     @Sendable
     @inlinable
-    public func updateServiceSettings(_ input: UpdateServiceSettingsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateServiceSettings(_ input: UpdateServiceSettingsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateServiceSettings", 
             path: "/serviceSettings", 
@@ -545,7 +545,7 @@ public struct SSMQuickSetup: AWSService {
     @inlinable
     public func updateServiceSettings(
         explorerEnablingRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateServiceSettingsInput(
             explorerEnablingRoleArn: explorerEnablingRoleArn
@@ -575,7 +575,7 @@ extension SSMQuickSetup {
     @inlinable
     public func listConfigurationManagersPaginator(
         _ input: ListConfigurationManagersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationManagersInput, ListConfigurationManagersOutput> {
         return .init(
             input: input,
@@ -595,7 +595,7 @@ extension SSMQuickSetup {
     public func listConfigurationManagersPaginator(
         filters: [Filter]? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationManagersInput, ListConfigurationManagersOutput> {
         let input = ListConfigurationManagersInput(
             filters: filters, 
@@ -612,7 +612,7 @@ extension SSMQuickSetup {
     @inlinable
     public func listConfigurationsPaginator(
         _ input: ListConfigurationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationsInput, ListConfigurationsOutput> {
         return .init(
             input: input,
@@ -636,7 +636,7 @@ extension SSMQuickSetup {
         filters: [Filter]? = nil,
         managerArn: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationsInput, ListConfigurationsOutput> {
         let input = ListConfigurationsInput(
             configurationDefinitionId: configurationDefinitionId, 

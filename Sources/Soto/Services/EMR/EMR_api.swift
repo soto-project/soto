@@ -143,7 +143,7 @@ public struct EMR: AWSService {
     /// Adds an instance fleet to a running cluster.  The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x.
     @Sendable
     @inlinable
-    public func addInstanceFleet(_ input: AddInstanceFleetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddInstanceFleetOutput {
+    public func addInstanceFleet(_ input: AddInstanceFleetInput, logger: Logger = .current) async throws -> AddInstanceFleetOutput {
         try await self.client.execute(
             operation: "AddInstanceFleet", 
             path: "/", 
@@ -163,7 +163,7 @@ public struct EMR: AWSService {
     public func addInstanceFleet(
         clusterId: String? = nil,
         instanceFleet: InstanceFleetConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddInstanceFleetOutput {
         let input = AddInstanceFleetInput(
             clusterId: clusterId, 
@@ -175,7 +175,7 @@ public struct EMR: AWSService {
     /// Adds one or more instance groups to a running cluster.
     @Sendable
     @inlinable
-    public func addInstanceGroups(_ input: AddInstanceGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddInstanceGroupsOutput {
+    public func addInstanceGroups(_ input: AddInstanceGroupsInput, logger: Logger = .current) async throws -> AddInstanceGroupsOutput {
         try await self.client.execute(
             operation: "AddInstanceGroups", 
             path: "/", 
@@ -195,7 +195,7 @@ public struct EMR: AWSService {
     public func addInstanceGroups(
         instanceGroups: [InstanceGroupConfig]? = nil,
         jobFlowId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddInstanceGroupsOutput {
         let input = AddInstanceGroupsInput(
             instanceGroups: instanceGroups, 
@@ -207,7 +207,7 @@ public struct EMR: AWSService {
     /// AddJobFlowSteps adds new steps to a running cluster. A maximum of 256 steps are allowed in each job flow. If your cluster is long-running (such as a Hive data warehouse) or complex, you may require more than 256 steps to process your data. You can bypass the 256-step limitation in various ways, including using SSH to connect to the master node and submitting queries directly to the software running on the master node, such as Hive and Hadoop. A step specifies the location of a JAR file stored either on the master node of the cluster or in Amazon S3. Each step is performed by the main function of the main class of the JAR file. The main class can be specified either in the manifest of the JAR or by using the MainFunction parameter of the step. Amazon EMR executes each step in the order listed. For a step to be considered complete, the main function must exit with a zero exit code and all Hadoop jobs started while the step was running must have completed and run successfully. You can only add steps to a cluster that is in one of the following states: STARTING, BOOTSTRAPPING, RUNNING, or WAITING.  The string values passed into HadoopJarStep object cannot exceed a total of 10240 characters.
     @Sendable
     @inlinable
-    public func addJobFlowSteps(_ input: AddJobFlowStepsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddJobFlowStepsOutput {
+    public func addJobFlowSteps(_ input: AddJobFlowStepsInput, logger: Logger = .current) async throws -> AddJobFlowStepsOutput {
         try await self.client.execute(
             operation: "AddJobFlowSteps", 
             path: "/", 
@@ -229,7 +229,7 @@ public struct EMR: AWSService {
         executionRoleArn: String? = nil,
         jobFlowId: String? = nil,
         steps: [StepConfig]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddJobFlowStepsOutput {
         let input = AddJobFlowStepsInput(
             executionRoleArn: executionRoleArn, 
@@ -242,7 +242,7 @@ public struct EMR: AWSService {
     /// Adds tags to an Amazon EMR resource, such as a cluster or an Amazon EMR Studio. Tags make it easier to associate resources in various ways, such as grouping clusters to track your Amazon EMR resource allocation costs. For more information, see Tag Clusters.
     @Sendable
     @inlinable
-    public func addTags(_ input: AddTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsOutput {
+    public func addTags(_ input: AddTagsInput, logger: Logger = .current) async throws -> AddTagsOutput {
         try await self.client.execute(
             operation: "AddTags", 
             path: "/", 
@@ -264,7 +264,7 @@ public struct EMR: AWSService {
         clusterId: String? = nil,
         resourceId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsOutput {
         let input = AddTagsInput(
             clusterId: clusterId, 
@@ -277,7 +277,7 @@ public struct EMR: AWSService {
     /// Cancels a pending step or steps in a running cluster. Available only in Amazon EMR versions 4.8.0 and later, excluding version 5.0.0. A maximum of 256 steps are allowed in each CancelSteps request. CancelSteps is idempotent but asynchronous; it does not guarantee that a step will be canceled, even if the request is successfully submitted. When you use Amazon EMR releases 5.28.0 and later, you can cancel steps that are in a PENDING or RUNNING state. In earlier versions of Amazon EMR, you can only cancel steps that are in a PENDING state.
     @Sendable
     @inlinable
-    public func cancelSteps(_ input: CancelStepsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelStepsOutput {
+    public func cancelSteps(_ input: CancelStepsInput, logger: Logger = .current) async throws -> CancelStepsOutput {
         try await self.client.execute(
             operation: "CancelSteps", 
             path: "/", 
@@ -299,7 +299,7 @@ public struct EMR: AWSService {
         clusterId: String? = nil,
         stepCancellationOption: StepCancellationOption? = nil,
         stepIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelStepsOutput {
         let input = CancelStepsInput(
             clusterId: clusterId, 
@@ -312,7 +312,7 @@ public struct EMR: AWSService {
     /// Creates a persistent application user interface.
     @Sendable
     @inlinable
-    public func createPersistentAppUI(_ input: CreatePersistentAppUIInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePersistentAppUIOutput {
+    public func createPersistentAppUI(_ input: CreatePersistentAppUIInput, logger: Logger = .current) async throws -> CreatePersistentAppUIOutput {
         try await self.client.execute(
             operation: "CreatePersistentAppUI", 
             path: "/", 
@@ -338,7 +338,7 @@ public struct EMR: AWSService {
         tags: [Tag]? = nil,
         targetResourceArn: String? = nil,
         xReferer: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePersistentAppUIOutput {
         let input = CreatePersistentAppUIInput(
             emrContainersConfig: emrContainersConfig, 
@@ -353,7 +353,7 @@ public struct EMR: AWSService {
     /// Creates a security configuration, which is stored in the service and can be specified when a cluster is created.
     @Sendable
     @inlinable
-    public func createSecurityConfiguration(_ input: CreateSecurityConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityConfigurationOutput {
+    public func createSecurityConfiguration(_ input: CreateSecurityConfigurationInput, logger: Logger = .current) async throws -> CreateSecurityConfigurationOutput {
         try await self.client.execute(
             operation: "CreateSecurityConfiguration", 
             path: "/", 
@@ -373,7 +373,7 @@ public struct EMR: AWSService {
     public func createSecurityConfiguration(
         name: String? = nil,
         securityConfiguration: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityConfigurationOutput {
         let input = CreateSecurityConfigurationInput(
             name: name, 
@@ -385,7 +385,7 @@ public struct EMR: AWSService {
     /// Creates a new Amazon EMR Studio.
     @Sendable
     @inlinable
-    public func createStudio(_ input: CreateStudioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStudioOutput {
+    public func createStudio(_ input: CreateStudioInput, logger: Logger = .current) async throws -> CreateStudioOutput {
         try await self.client.execute(
             operation: "CreateStudio", 
             path: "/", 
@@ -435,7 +435,7 @@ public struct EMR: AWSService {
         userRole: String? = nil,
         vpcId: String? = nil,
         workspaceSecurityGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStudioOutput {
         let input = CreateStudioInput(
             authMode: authMode, 
@@ -462,7 +462,7 @@ public struct EMR: AWSService {
     /// Maps a user or group to the Amazon EMR Studio specified by StudioId, and applies a session policy to refine Studio permissions for that user or group. Use CreateStudioSessionMapping to assign users to a Studio when you use IAM Identity Center authentication. For instructions on how to assign users to a Studio when you use IAM authentication, see Assign a user or group to your EMR Studio.
     @Sendable
     @inlinable
-    public func createStudioSessionMapping(_ input: CreateStudioSessionMappingInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createStudioSessionMapping(_ input: CreateStudioSessionMappingInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateStudioSessionMapping", 
             path: "/", 
@@ -488,7 +488,7 @@ public struct EMR: AWSService {
         identityType: IdentityType? = nil,
         sessionPolicyArn: String? = nil,
         studioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateStudioSessionMappingInput(
             identityId: identityId, 
@@ -503,7 +503,7 @@ public struct EMR: AWSService {
     /// Deletes a security configuration.
     @Sendable
     @inlinable
-    public func deleteSecurityConfiguration(_ input: DeleteSecurityConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecurityConfigurationOutput {
+    public func deleteSecurityConfiguration(_ input: DeleteSecurityConfigurationInput, logger: Logger = .current) async throws -> DeleteSecurityConfigurationOutput {
         try await self.client.execute(
             operation: "DeleteSecurityConfiguration", 
             path: "/", 
@@ -521,7 +521,7 @@ public struct EMR: AWSService {
     @inlinable
     public func deleteSecurityConfiguration(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSecurityConfigurationOutput {
         let input = DeleteSecurityConfigurationInput(
             name: name
@@ -532,7 +532,7 @@ public struct EMR: AWSService {
     /// Removes an Amazon EMR Studio from the Studio metadata store.
     @Sendable
     @inlinable
-    public func deleteStudio(_ input: DeleteStudioInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteStudio(_ input: DeleteStudioInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteStudio", 
             path: "/", 
@@ -550,7 +550,7 @@ public struct EMR: AWSService {
     @inlinable
     public func deleteStudio(
         studioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteStudioInput(
             studioId: studioId
@@ -561,7 +561,7 @@ public struct EMR: AWSService {
     /// Removes a user or group from an Amazon EMR Studio.
     @Sendable
     @inlinable
-    public func deleteStudioSessionMapping(_ input: DeleteStudioSessionMappingInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteStudioSessionMapping(_ input: DeleteStudioSessionMappingInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteStudioSessionMapping", 
             path: "/", 
@@ -585,7 +585,7 @@ public struct EMR: AWSService {
         identityName: String? = nil,
         identityType: IdentityType? = nil,
         studioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteStudioSessionMappingInput(
             identityId: identityId, 
@@ -599,7 +599,7 @@ public struct EMR: AWSService {
     /// Provides cluster-level details including status, hardware and software configuration, VPC settings, and so on.
     @Sendable
     @inlinable
-    public func describeCluster(_ input: DescribeClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterOutput {
+    public func describeCluster(_ input: DescribeClusterInput, logger: Logger = .current) async throws -> DescribeClusterOutput {
         try await self.client.execute(
             operation: "DescribeCluster", 
             path: "/", 
@@ -617,7 +617,7 @@ public struct EMR: AWSService {
     @inlinable
     public func describeCluster(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterOutput {
         let input = DescribeClusterInput(
             clusterId: clusterId
@@ -628,7 +628,7 @@ public struct EMR: AWSService {
     /// This API is no longer supported and will eventually be removed. We recommend you use ListClusters, DescribeCluster, ListSteps, ListInstanceGroups and ListBootstrapActions instead. DescribeJobFlows returns a list of job flows that match all of the supplied parameters. The parameters can include a list of job flow IDs, job flow states, and restrictions on job flow creation date and time. Regardless of supplied parameters, only job flows created within the last two months are returned. If no parameters are supplied, then job flows matching either of the following criteria are returned:   Job flows created and completed in the last two weeks   Job flows created within the last two months that are in one of the following states: RUNNING, WAITING, SHUTTING_DOWN, STARTING    Amazon EMR can return a maximum of 512 job flow descriptions.
     @Sendable
     @inlinable
-    public func describeJobFlows(_ input: DescribeJobFlowsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobFlowsOutput {
+    public func describeJobFlows(_ input: DescribeJobFlowsInput, logger: Logger = .current) async throws -> DescribeJobFlowsOutput {
         try await self.client.execute(
             operation: "DescribeJobFlows", 
             path: "/", 
@@ -652,7 +652,7 @@ public struct EMR: AWSService {
         createdBefore: Date? = nil,
         jobFlowIds: [String]? = nil,
         jobFlowStates: [JobFlowExecutionState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobFlowsOutput {
         let input = DescribeJobFlowsInput(
             createdAfter: createdAfter, 
@@ -666,7 +666,7 @@ public struct EMR: AWSService {
     /// Provides details of a notebook execution.
     @Sendable
     @inlinable
-    public func describeNotebookExecution(_ input: DescribeNotebookExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotebookExecutionOutput {
+    public func describeNotebookExecution(_ input: DescribeNotebookExecutionInput, logger: Logger = .current) async throws -> DescribeNotebookExecutionOutput {
         try await self.client.execute(
             operation: "DescribeNotebookExecution", 
             path: "/", 
@@ -684,7 +684,7 @@ public struct EMR: AWSService {
     @inlinable
     public func describeNotebookExecution(
         notebookExecutionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotebookExecutionOutput {
         let input = DescribeNotebookExecutionInput(
             notebookExecutionId: notebookExecutionId
@@ -695,7 +695,7 @@ public struct EMR: AWSService {
     /// Describes a persistent application user interface.
     @Sendable
     @inlinable
-    public func describePersistentAppUI(_ input: DescribePersistentAppUIInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePersistentAppUIOutput {
+    public func describePersistentAppUI(_ input: DescribePersistentAppUIInput, logger: Logger = .current) async throws -> DescribePersistentAppUIOutput {
         try await self.client.execute(
             operation: "DescribePersistentAppUI", 
             path: "/", 
@@ -713,7 +713,7 @@ public struct EMR: AWSService {
     @inlinable
     public func describePersistentAppUI(
         persistentAppUIId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePersistentAppUIOutput {
         let input = DescribePersistentAppUIInput(
             persistentAppUIId: persistentAppUIId
@@ -724,7 +724,7 @@ public struct EMR: AWSService {
     /// Provides Amazon EMR release label details, such as the releases available the Region where the API request is run, and the available applications for a specific Amazon EMR release label. Can also list Amazon EMR releases that support a specified version of Spark.
     @Sendable
     @inlinable
-    public func describeReleaseLabel(_ input: DescribeReleaseLabelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReleaseLabelOutput {
+    public func describeReleaseLabel(_ input: DescribeReleaseLabelInput, logger: Logger = .current) async throws -> DescribeReleaseLabelOutput {
         try await self.client.execute(
             operation: "DescribeReleaseLabel", 
             path: "/", 
@@ -746,7 +746,7 @@ public struct EMR: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         releaseLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReleaseLabelOutput {
         let input = DescribeReleaseLabelInput(
             maxResults: maxResults, 
@@ -759,7 +759,7 @@ public struct EMR: AWSService {
     /// Provides the details of a security configuration by returning the configuration JSON.
     @Sendable
     @inlinable
-    public func describeSecurityConfiguration(_ input: DescribeSecurityConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecurityConfigurationOutput {
+    public func describeSecurityConfiguration(_ input: DescribeSecurityConfigurationInput, logger: Logger = .current) async throws -> DescribeSecurityConfigurationOutput {
         try await self.client.execute(
             operation: "DescribeSecurityConfiguration", 
             path: "/", 
@@ -777,7 +777,7 @@ public struct EMR: AWSService {
     @inlinable
     public func describeSecurityConfiguration(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSecurityConfigurationOutput {
         let input = DescribeSecurityConfigurationInput(
             name: name
@@ -788,7 +788,7 @@ public struct EMR: AWSService {
     /// Provides more detail about the cluster step.
     @Sendable
     @inlinable
-    public func describeStep(_ input: DescribeStepInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStepOutput {
+    public func describeStep(_ input: DescribeStepInput, logger: Logger = .current) async throws -> DescribeStepOutput {
         try await self.client.execute(
             operation: "DescribeStep", 
             path: "/", 
@@ -808,7 +808,7 @@ public struct EMR: AWSService {
     public func describeStep(
         clusterId: String? = nil,
         stepId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStepOutput {
         let input = DescribeStepInput(
             clusterId: clusterId, 
@@ -820,7 +820,7 @@ public struct EMR: AWSService {
     /// Returns details for the specified Amazon EMR Studio including ID, Name, VPC, Studio access URL, and so on.
     @Sendable
     @inlinable
-    public func describeStudio(_ input: DescribeStudioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStudioOutput {
+    public func describeStudio(_ input: DescribeStudioInput, logger: Logger = .current) async throws -> DescribeStudioOutput {
         try await self.client.execute(
             operation: "DescribeStudio", 
             path: "/", 
@@ -838,7 +838,7 @@ public struct EMR: AWSService {
     @inlinable
     public func describeStudio(
         studioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStudioOutput {
         let input = DescribeStudioInput(
             studioId: studioId
@@ -849,7 +849,7 @@ public struct EMR: AWSService {
     /// Returns the auto-termination policy for an Amazon EMR cluster.
     @Sendable
     @inlinable
-    public func getAutoTerminationPolicy(_ input: GetAutoTerminationPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutoTerminationPolicyOutput {
+    public func getAutoTerminationPolicy(_ input: GetAutoTerminationPolicyInput, logger: Logger = .current) async throws -> GetAutoTerminationPolicyOutput {
         try await self.client.execute(
             operation: "GetAutoTerminationPolicy", 
             path: "/", 
@@ -867,7 +867,7 @@ public struct EMR: AWSService {
     @inlinable
     public func getAutoTerminationPolicy(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutoTerminationPolicyOutput {
         let input = GetAutoTerminationPolicyInput(
             clusterId: clusterId
@@ -878,7 +878,7 @@ public struct EMR: AWSService {
     /// Returns the Amazon EMR block public access configuration for your Amazon Web Services account in the current Region. For more information see Configure Block Public Access for Amazon EMR in the Amazon EMR Management Guide.
     @Sendable
     @inlinable
-    public func getBlockPublicAccessConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlockPublicAccessConfigurationOutput {
+    public func getBlockPublicAccessConfiguration(logger: Logger = .current) async throws -> GetBlockPublicAccessConfigurationOutput {
         try await self.client.execute(
             operation: "GetBlockPublicAccessConfiguration", 
             path: "/", 
@@ -891,7 +891,7 @@ public struct EMR: AWSService {
     /// Provides temporary, HTTP basic credentials that are associated with a given runtime IAM role and used by a cluster with fine-grained access control activated. You can use these credentials to connect to cluster endpoints that support username and password authentication.
     @Sendable
     @inlinable
-    public func getClusterSessionCredentials(_ input: GetClusterSessionCredentialsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClusterSessionCredentialsOutput {
+    public func getClusterSessionCredentials(_ input: GetClusterSessionCredentialsInput, logger: Logger = .current) async throws -> GetClusterSessionCredentialsOutput {
         try await self.client.execute(
             operation: "GetClusterSessionCredentials", 
             path: "/", 
@@ -911,7 +911,7 @@ public struct EMR: AWSService {
     public func getClusterSessionCredentials(
         clusterId: String? = nil,
         executionRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClusterSessionCredentialsOutput {
         let input = GetClusterSessionCredentialsInput(
             clusterId: clusterId, 
@@ -923,7 +923,7 @@ public struct EMR: AWSService {
     /// Fetches the attached managed scaling policy for an Amazon EMR cluster.
     @Sendable
     @inlinable
-    public func getManagedScalingPolicy(_ input: GetManagedScalingPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedScalingPolicyOutput {
+    public func getManagedScalingPolicy(_ input: GetManagedScalingPolicyInput, logger: Logger = .current) async throws -> GetManagedScalingPolicyOutput {
         try await self.client.execute(
             operation: "GetManagedScalingPolicy", 
             path: "/", 
@@ -941,7 +941,7 @@ public struct EMR: AWSService {
     @inlinable
     public func getManagedScalingPolicy(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedScalingPolicyOutput {
         let input = GetManagedScalingPolicyInput(
             clusterId: clusterId
@@ -952,7 +952,7 @@ public struct EMR: AWSService {
     /// The presigned URL properties for the cluster's application user interface.
     @Sendable
     @inlinable
-    public func getOnClusterAppUIPresignedURL(_ input: GetOnClusterAppUIPresignedURLInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOnClusterAppUIPresignedURLOutput {
+    public func getOnClusterAppUIPresignedURL(_ input: GetOnClusterAppUIPresignedURLInput, logger: Logger = .current) async throws -> GetOnClusterAppUIPresignedURLOutput {
         try await self.client.execute(
             operation: "GetOnClusterAppUIPresignedURL", 
             path: "/", 
@@ -978,7 +978,7 @@ public struct EMR: AWSService {
         dryRun: Bool? = nil,
         executionRoleArn: String? = nil,
         onClusterAppUIType: OnClusterAppUIType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOnClusterAppUIPresignedURLOutput {
         let input = GetOnClusterAppUIPresignedURLInput(
             applicationId: applicationId, 
@@ -993,7 +993,7 @@ public struct EMR: AWSService {
     /// The presigned URL properties for the cluster's application user interface.
     @Sendable
     @inlinable
-    public func getPersistentAppUIPresignedURL(_ input: GetPersistentAppUIPresignedURLInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPersistentAppUIPresignedURLOutput {
+    public func getPersistentAppUIPresignedURL(_ input: GetPersistentAppUIPresignedURLInput, logger: Logger = .current) async throws -> GetPersistentAppUIPresignedURLOutput {
         try await self.client.execute(
             operation: "GetPersistentAppUIPresignedURL", 
             path: "/", 
@@ -1019,7 +1019,7 @@ public struct EMR: AWSService {
         executionRoleArn: String? = nil,
         persistentAppUIId: String? = nil,
         persistentAppUIType: PersistentAppUIType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPersistentAppUIPresignedURLOutput {
         let input = GetPersistentAppUIPresignedURLInput(
             applicationId: applicationId, 
@@ -1034,7 +1034,7 @@ public struct EMR: AWSService {
     /// Returns detailed information about a session.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionOutput {
+    public func getSession(_ input: GetSessionInput, logger: Logger = .current) async throws -> GetSessionOutput {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/", 
@@ -1054,7 +1054,7 @@ public struct EMR: AWSService {
     public func getSession(
         clusterId: String? = nil,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionOutput {
         let input = GetSessionInput(
             clusterId: clusterId, 
@@ -1066,7 +1066,7 @@ public struct EMR: AWSService {
     /// Returns the Spark Connect endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a PySpark client to the session. Call this operation again when the token expires to obtain a new one.
     @Sendable
     @inlinable
-    public func getSessionEndpoint(_ input: GetSessionEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionEndpointOutput {
+    public func getSessionEndpoint(_ input: GetSessionEndpointInput, logger: Logger = .current) async throws -> GetSessionEndpointOutput {
         try await self.client.execute(
             operation: "GetSessionEndpoint", 
             path: "/", 
@@ -1086,7 +1086,7 @@ public struct EMR: AWSService {
     public func getSessionEndpoint(
         clusterId: String? = nil,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionEndpointOutput {
         let input = GetSessionEndpointInput(
             clusterId: clusterId, 
@@ -1098,7 +1098,7 @@ public struct EMR: AWSService {
     /// Fetches mapping details for the specified Amazon EMR Studio and identity (user or group).
     @Sendable
     @inlinable
-    public func getStudioSessionMapping(_ input: GetStudioSessionMappingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStudioSessionMappingOutput {
+    public func getStudioSessionMapping(_ input: GetStudioSessionMappingInput, logger: Logger = .current) async throws -> GetStudioSessionMappingOutput {
         try await self.client.execute(
             operation: "GetStudioSessionMapping", 
             path: "/", 
@@ -1122,7 +1122,7 @@ public struct EMR: AWSService {
         identityName: String? = nil,
         identityType: IdentityType? = nil,
         studioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStudioSessionMappingOutput {
         let input = GetStudioSessionMappingInput(
             identityId: identityId, 
@@ -1136,7 +1136,7 @@ public struct EMR: AWSService {
     /// Provides information about the bootstrap actions associated with a cluster.
     @Sendable
     @inlinable
-    public func listBootstrapActions(_ input: ListBootstrapActionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBootstrapActionsOutput {
+    public func listBootstrapActions(_ input: ListBootstrapActionsInput, logger: Logger = .current) async throws -> ListBootstrapActionsOutput {
         try await self.client.execute(
             operation: "ListBootstrapActions", 
             path: "/", 
@@ -1156,7 +1156,7 @@ public struct EMR: AWSService {
     public func listBootstrapActions(
         clusterId: String? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBootstrapActionsOutput {
         let input = ListBootstrapActionsInput(
             clusterId: clusterId, 
@@ -1168,7 +1168,7 @@ public struct EMR: AWSService {
     /// Provides the status of all clusters visible to this Amazon Web Services account. Allows you to filter the list of clusters based on certain criteria; for example, filtering by cluster creation date and time or by status. This call returns a maximum of 50 clusters in unsorted order per call, but returns a marker to track the paging of the cluster list across multiple ListClusters calls.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersOutput {
+    public func listClusters(_ input: ListClustersInput, logger: Logger = .current) async throws -> ListClustersOutput {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/", 
@@ -1192,7 +1192,7 @@ public struct EMR: AWSService {
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersOutput {
         let input = ListClustersInput(
             clusterStates: clusterStates, 
@@ -1206,7 +1206,7 @@ public struct EMR: AWSService {
     /// Lists all available details about the instance fleets in a cluster.  The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions.
     @Sendable
     @inlinable
-    public func listInstanceFleets(_ input: ListInstanceFleetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstanceFleetsOutput {
+    public func listInstanceFleets(_ input: ListInstanceFleetsInput, logger: Logger = .current) async throws -> ListInstanceFleetsOutput {
         try await self.client.execute(
             operation: "ListInstanceFleets", 
             path: "/", 
@@ -1226,7 +1226,7 @@ public struct EMR: AWSService {
     public func listInstanceFleets(
         clusterId: String? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstanceFleetsOutput {
         let input = ListInstanceFleetsInput(
             clusterId: clusterId, 
@@ -1238,7 +1238,7 @@ public struct EMR: AWSService {
     /// Provides all available details about the instance groups in a cluster.
     @Sendable
     @inlinable
-    public func listInstanceGroups(_ input: ListInstanceGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstanceGroupsOutput {
+    public func listInstanceGroups(_ input: ListInstanceGroupsInput, logger: Logger = .current) async throws -> ListInstanceGroupsOutput {
         try await self.client.execute(
             operation: "ListInstanceGroups", 
             path: "/", 
@@ -1258,7 +1258,7 @@ public struct EMR: AWSService {
     public func listInstanceGroups(
         clusterId: String? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstanceGroupsOutput {
         let input = ListInstanceGroupsInput(
             clusterId: clusterId, 
@@ -1270,7 +1270,7 @@ public struct EMR: AWSService {
     /// Provides information for all active Amazon EC2 instances and Amazon EC2 instances terminated in the last 30 days, up to a maximum of 2,000. Amazon EC2 instances in any of the following states are considered active: AWAITING_FULFILLMENT, PROVISIONING, BOOTSTRAPPING, RUNNING.
     @Sendable
     @inlinable
-    public func listInstances(_ input: ListInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstancesOutput {
+    public func listInstances(_ input: ListInstancesInput, logger: Logger = .current) async throws -> ListInstancesOutput {
         try await self.client.execute(
             operation: "ListInstances", 
             path: "/", 
@@ -1300,7 +1300,7 @@ public struct EMR: AWSService {
         instanceGroupTypes: [InstanceGroupType]? = nil,
         instanceStates: [InstanceState]? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstancesOutput {
         let input = ListInstancesInput(
             clusterId: clusterId, 
@@ -1317,7 +1317,7 @@ public struct EMR: AWSService {
     /// Provides summaries of all notebook executions. You can filter the list based on multiple criteria such as status, time range, and editor id. Returns a maximum of 50 notebook executions and a marker to track the paging of a longer notebook execution list across multiple ListNotebookExecutions calls.
     @Sendable
     @inlinable
-    public func listNotebookExecutions(_ input: ListNotebookExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotebookExecutionsOutput {
+    public func listNotebookExecutions(_ input: ListNotebookExecutionsInput, logger: Logger = .current) async throws -> ListNotebookExecutionsOutput {
         try await self.client.execute(
             operation: "ListNotebookExecutions", 
             path: "/", 
@@ -1345,7 +1345,7 @@ public struct EMR: AWSService {
         marker: String? = nil,
         status: NotebookExecutionStatus? = nil,
         to: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotebookExecutionsOutput {
         let input = ListNotebookExecutionsInput(
             editorId: editorId, 
@@ -1361,7 +1361,7 @@ public struct EMR: AWSService {
     /// Retrieves release labels of Amazon EMR services in the Region where the API is called.
     @Sendable
     @inlinable
-    public func listReleaseLabels(_ input: ListReleaseLabelsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReleaseLabelsOutput {
+    public func listReleaseLabels(_ input: ListReleaseLabelsInput, logger: Logger = .current) async throws -> ListReleaseLabelsOutput {
         try await self.client.execute(
             operation: "ListReleaseLabels", 
             path: "/", 
@@ -1383,7 +1383,7 @@ public struct EMR: AWSService {
         filters: ReleaseLabelFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReleaseLabelsOutput {
         let input = ListReleaseLabelsInput(
             filters: filters, 
@@ -1396,7 +1396,7 @@ public struct EMR: AWSService {
     /// Lists all the security configurations visible to this account, providing their creation dates and times, and their names. This call returns a maximum of 50 clusters per call, but returns a marker to track the paging of the cluster list across multiple ListSecurityConfigurations calls.
     @Sendable
     @inlinable
-    public func listSecurityConfigurations(_ input: ListSecurityConfigurationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityConfigurationsOutput {
+    public func listSecurityConfigurations(_ input: ListSecurityConfigurationsInput, logger: Logger = .current) async throws -> ListSecurityConfigurationsOutput {
         try await self.client.execute(
             operation: "ListSecurityConfigurations", 
             path: "/", 
@@ -1414,7 +1414,7 @@ public struct EMR: AWSService {
     @inlinable
     public func listSecurityConfigurations(
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityConfigurationsOutput {
         let input = ListSecurityConfigurationsInput(
             marker: marker
@@ -1425,7 +1425,7 @@ public struct EMR: AWSService {
     /// Lists the sessions on a cluster. You can filter the results by session state. Newer sessions are returned first.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsOutput {
+    public func listSessions(_ input: ListSessionsInput, logger: Logger = .current) async throws -> ListSessionsOutput {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/", 
@@ -1449,7 +1449,7 @@ public struct EMR: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sessionStates: [SessionState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsOutput {
         let input = ListSessionsInput(
             clusterId: clusterId, 
@@ -1463,7 +1463,7 @@ public struct EMR: AWSService {
     /// Provides a list of steps for the cluster in reverse order unless you specify stepIds with the request or filter by StepStates. You can specify a maximum of 10 stepIDs. The CLI automatically paginates results to return a list greater than 50 steps. To return more than 50 steps using the CLI, specify a Marker, which is a pagination token that indicates the next set of steps to retrieve.
     @Sendable
     @inlinable
-    public func listSteps(_ input: ListStepsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStepsOutput {
+    public func listSteps(_ input: ListStepsInput, logger: Logger = .current) async throws -> ListStepsOutput {
         try await self.client.execute(
             operation: "ListSteps", 
             path: "/", 
@@ -1487,7 +1487,7 @@ public struct EMR: AWSService {
         marker: String? = nil,
         stepIds: [String]? = nil,
         stepStates: [StepState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStepsOutput {
         let input = ListStepsInput(
             clusterId: clusterId, 
@@ -1501,7 +1501,7 @@ public struct EMR: AWSService {
     /// Returns a list of all user or group session mappings for the Amazon EMR Studio specified by StudioId.
     @Sendable
     @inlinable
-    public func listStudioSessionMappings(_ input: ListStudioSessionMappingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStudioSessionMappingsOutput {
+    public func listStudioSessionMappings(_ input: ListStudioSessionMappingsInput, logger: Logger = .current) async throws -> ListStudioSessionMappingsOutput {
         try await self.client.execute(
             operation: "ListStudioSessionMappings", 
             path: "/", 
@@ -1523,7 +1523,7 @@ public struct EMR: AWSService {
         identityType: IdentityType? = nil,
         marker: String? = nil,
         studioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStudioSessionMappingsOutput {
         let input = ListStudioSessionMappingsInput(
             identityType: identityType, 
@@ -1536,7 +1536,7 @@ public struct EMR: AWSService {
     /// Returns a list of all Amazon EMR Studios associated with the Amazon Web Services account. The list includes details such as ID, Studio Access URL, and creation time for each Studio.
     @Sendable
     @inlinable
-    public func listStudios(_ input: ListStudiosInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStudiosOutput {
+    public func listStudios(_ input: ListStudiosInput, logger: Logger = .current) async throws -> ListStudiosOutput {
         try await self.client.execute(
             operation: "ListStudios", 
             path: "/", 
@@ -1554,7 +1554,7 @@ public struct EMR: AWSService {
     @inlinable
     public func listStudios(
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStudiosOutput {
         let input = ListStudiosInput(
             marker: marker
@@ -1565,7 +1565,7 @@ public struct EMR: AWSService {
     /// A list of the instance types that Amazon EMR supports. You can filter the list by Amazon Web Services Region and Amazon EMR release.
     @Sendable
     @inlinable
-    public func listSupportedInstanceTypes(_ input: ListSupportedInstanceTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSupportedInstanceTypesOutput {
+    public func listSupportedInstanceTypes(_ input: ListSupportedInstanceTypesInput, logger: Logger = .current) async throws -> ListSupportedInstanceTypesOutput {
         try await self.client.execute(
             operation: "ListSupportedInstanceTypes", 
             path: "/", 
@@ -1585,7 +1585,7 @@ public struct EMR: AWSService {
     public func listSupportedInstanceTypes(
         marker: String? = nil,
         releaseLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSupportedInstanceTypesOutput {
         let input = ListSupportedInstanceTypesInput(
             marker: marker, 
@@ -1597,7 +1597,7 @@ public struct EMR: AWSService {
     /// Modifies the number of steps that can be executed concurrently for the cluster specified using ClusterID.
     @Sendable
     @inlinable
-    public func modifyCluster(_ input: ModifyClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClusterOutput {
+    public func modifyCluster(_ input: ModifyClusterInput, logger: Logger = .current) async throws -> ModifyClusterOutput {
         try await self.client.execute(
             operation: "ModifyCluster", 
             path: "/", 
@@ -1619,7 +1619,7 @@ public struct EMR: AWSService {
         clusterId: String? = nil,
         extendedSupport: Bool? = nil,
         stepConcurrencyLevel: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClusterOutput {
         let input = ModifyClusterInput(
             clusterId: clusterId, 
@@ -1632,7 +1632,7 @@ public struct EMR: AWSService {
     /// Modifies the target On-Demand and target Spot capacities for the instance fleet with the specified InstanceFleetID within the cluster specified using ClusterID. The call either succeeds or fails atomically.  The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions.
     @Sendable
     @inlinable
-    public func modifyInstanceFleet(_ input: ModifyInstanceFleetInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func modifyInstanceFleet(_ input: ModifyInstanceFleetInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ModifyInstanceFleet", 
             path: "/", 
@@ -1652,7 +1652,7 @@ public struct EMR: AWSService {
     public func modifyInstanceFleet(
         clusterId: String? = nil,
         instanceFleet: InstanceFleetModifyConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ModifyInstanceFleetInput(
             clusterId: clusterId, 
@@ -1664,7 +1664,7 @@ public struct EMR: AWSService {
     /// ModifyInstanceGroups modifies the number of nodes and configuration settings of an instance group. The input parameters include the new target instance count for the group and the instance group ID. The call will either succeed or fail atomically.
     @Sendable
     @inlinable
-    public func modifyInstanceGroups(_ input: ModifyInstanceGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func modifyInstanceGroups(_ input: ModifyInstanceGroupsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ModifyInstanceGroups", 
             path: "/", 
@@ -1684,7 +1684,7 @@ public struct EMR: AWSService {
     public func modifyInstanceGroups(
         clusterId: String? = nil,
         instanceGroups: [InstanceGroupModifyConfig]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ModifyInstanceGroupsInput(
             clusterId: clusterId, 
@@ -1696,7 +1696,7 @@ public struct EMR: AWSService {
     /// Creates or updates an automatic scaling policy for a core instance group or task instance group in an Amazon EMR cluster. The automatic scaling policy defines how an instance group dynamically adds and terminates Amazon EC2 instances in response to the value of a CloudWatch metric.
     @Sendable
     @inlinable
-    public func putAutoScalingPolicy(_ input: PutAutoScalingPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAutoScalingPolicyOutput {
+    public func putAutoScalingPolicy(_ input: PutAutoScalingPolicyInput, logger: Logger = .current) async throws -> PutAutoScalingPolicyOutput {
         try await self.client.execute(
             operation: "PutAutoScalingPolicy", 
             path: "/", 
@@ -1718,7 +1718,7 @@ public struct EMR: AWSService {
         autoScalingPolicy: AutoScalingPolicy? = nil,
         clusterId: String? = nil,
         instanceGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAutoScalingPolicyOutput {
         let input = PutAutoScalingPolicyInput(
             autoScalingPolicy: autoScalingPolicy, 
@@ -1731,7 +1731,7 @@ public struct EMR: AWSService {
     ///  Auto-termination is supported in Amazon EMR releases 5.30.0 and 6.1.0 and later. For more information, see Using an auto-termination policy.  Creates or updates an auto-termination policy for an Amazon EMR cluster. An auto-termination policy defines the amount of idle time in seconds after which a cluster automatically terminates. For alternative cluster termination options, see Control cluster termination.
     @Sendable
     @inlinable
-    public func putAutoTerminationPolicy(_ input: PutAutoTerminationPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAutoTerminationPolicyOutput {
+    public func putAutoTerminationPolicy(_ input: PutAutoTerminationPolicyInput, logger: Logger = .current) async throws -> PutAutoTerminationPolicyOutput {
         try await self.client.execute(
             operation: "PutAutoTerminationPolicy", 
             path: "/", 
@@ -1751,7 +1751,7 @@ public struct EMR: AWSService {
     public func putAutoTerminationPolicy(
         autoTerminationPolicy: AutoTerminationPolicy? = nil,
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAutoTerminationPolicyOutput {
         let input = PutAutoTerminationPolicyInput(
             autoTerminationPolicy: autoTerminationPolicy, 
@@ -1763,7 +1763,7 @@ public struct EMR: AWSService {
     /// Creates or updates an Amazon EMR block public access configuration for your Amazon Web Services account in the current Region. For more information see Configure Block Public Access for Amazon EMR in the Amazon EMR Management Guide.
     @Sendable
     @inlinable
-    public func putBlockPublicAccessConfiguration(_ input: PutBlockPublicAccessConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutBlockPublicAccessConfigurationOutput {
+    public func putBlockPublicAccessConfiguration(_ input: PutBlockPublicAccessConfigurationInput, logger: Logger = .current) async throws -> PutBlockPublicAccessConfigurationOutput {
         try await self.client.execute(
             operation: "PutBlockPublicAccessConfiguration", 
             path: "/", 
@@ -1781,7 +1781,7 @@ public struct EMR: AWSService {
     @inlinable
     public func putBlockPublicAccessConfiguration(
         blockPublicAccessConfiguration: BlockPublicAccessConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutBlockPublicAccessConfigurationOutput {
         let input = PutBlockPublicAccessConfigurationInput(
             blockPublicAccessConfiguration: blockPublicAccessConfiguration
@@ -1792,7 +1792,7 @@ public struct EMR: AWSService {
     /// Creates or updates a managed scaling policy for an Amazon EMR cluster. The managed scaling policy defines the limits for resources, such as Amazon EC2 instances that can be added or terminated from a cluster. The policy only applies to the core and task nodes. The master node cannot be scaled after initial configuration.
     @Sendable
     @inlinable
-    public func putManagedScalingPolicy(_ input: PutManagedScalingPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutManagedScalingPolicyOutput {
+    public func putManagedScalingPolicy(_ input: PutManagedScalingPolicyInput, logger: Logger = .current) async throws -> PutManagedScalingPolicyOutput {
         try await self.client.execute(
             operation: "PutManagedScalingPolicy", 
             path: "/", 
@@ -1812,7 +1812,7 @@ public struct EMR: AWSService {
     public func putManagedScalingPolicy(
         clusterId: String? = nil,
         managedScalingPolicy: ManagedScalingPolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutManagedScalingPolicyOutput {
         let input = PutManagedScalingPolicyInput(
             clusterId: clusterId, 
@@ -1824,7 +1824,7 @@ public struct EMR: AWSService {
     /// Removes an automatic scaling policy from a specified instance group within an Amazon EMR cluster.
     @Sendable
     @inlinable
-    public func removeAutoScalingPolicy(_ input: RemoveAutoScalingPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveAutoScalingPolicyOutput {
+    public func removeAutoScalingPolicy(_ input: RemoveAutoScalingPolicyInput, logger: Logger = .current) async throws -> RemoveAutoScalingPolicyOutput {
         try await self.client.execute(
             operation: "RemoveAutoScalingPolicy", 
             path: "/", 
@@ -1844,7 +1844,7 @@ public struct EMR: AWSService {
     public func removeAutoScalingPolicy(
         clusterId: String? = nil,
         instanceGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveAutoScalingPolicyOutput {
         let input = RemoveAutoScalingPolicyInput(
             clusterId: clusterId, 
@@ -1856,7 +1856,7 @@ public struct EMR: AWSService {
     /// Removes an auto-termination policy from an Amazon EMR cluster.
     @Sendable
     @inlinable
-    public func removeAutoTerminationPolicy(_ input: RemoveAutoTerminationPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveAutoTerminationPolicyOutput {
+    public func removeAutoTerminationPolicy(_ input: RemoveAutoTerminationPolicyInput, logger: Logger = .current) async throws -> RemoveAutoTerminationPolicyOutput {
         try await self.client.execute(
             operation: "RemoveAutoTerminationPolicy", 
             path: "/", 
@@ -1874,7 +1874,7 @@ public struct EMR: AWSService {
     @inlinable
     public func removeAutoTerminationPolicy(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveAutoTerminationPolicyOutput {
         let input = RemoveAutoTerminationPolicyInput(
             clusterId: clusterId
@@ -1885,7 +1885,7 @@ public struct EMR: AWSService {
     ///  Removes a managed scaling policy from a specified Amazon EMR cluster.
     @Sendable
     @inlinable
-    public func removeManagedScalingPolicy(_ input: RemoveManagedScalingPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveManagedScalingPolicyOutput {
+    public func removeManagedScalingPolicy(_ input: RemoveManagedScalingPolicyInput, logger: Logger = .current) async throws -> RemoveManagedScalingPolicyOutput {
         try await self.client.execute(
             operation: "RemoveManagedScalingPolicy", 
             path: "/", 
@@ -1903,7 +1903,7 @@ public struct EMR: AWSService {
     @inlinable
     public func removeManagedScalingPolicy(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveManagedScalingPolicyOutput {
         let input = RemoveManagedScalingPolicyInput(
             clusterId: clusterId
@@ -1914,7 +1914,7 @@ public struct EMR: AWSService {
     /// Removes tags from an Amazon EMR resource, such as a cluster or Amazon EMR Studio. Tags make it easier to associate resources in various ways, such as grouping clusters to track your Amazon EMR resource allocation costs. For more information, see Tag Clusters.  The following example removes the stack tag with value Prod from a cluster:
     @Sendable
     @inlinable
-    public func removeTags(_ input: RemoveTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsOutput {
+    public func removeTags(_ input: RemoveTagsInput, logger: Logger = .current) async throws -> RemoveTagsOutput {
         try await self.client.execute(
             operation: "RemoveTags", 
             path: "/", 
@@ -1936,7 +1936,7 @@ public struct EMR: AWSService {
         clusterId: String? = nil,
         resourceId: String? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsOutput {
         let input = RemoveTagsInput(
             clusterId: clusterId, 
@@ -1949,7 +1949,7 @@ public struct EMR: AWSService {
     /// RunJobFlow creates and starts running a new cluster (job flow). The cluster runs the steps specified. After the steps complete, the cluster stops and the HDFS partition is lost. To prevent loss of data, configure the last step of the job flow to store results in Amazon S3. If the JobFlowInstancesConfig KeepJobFlowAliveWhenNoSteps parameter is set to TRUE, the cluster transitions to the WAITING state rather than shutting down after the steps have completed.  For additional protection, you can set the JobFlowInstancesConfig TerminationProtected parameter to TRUE to lock the cluster and prevent it from being terminated by API call, user intervention, or in the event of a job flow error. A maximum of 256 steps are allowed in each job flow. If your cluster is long-running (such as a Hive data warehouse) or complex, you may require more than 256 steps to process your data. You can bypass the 256-step limitation in various ways, including using the SSH shell to connect to the master node and submitting queries directly to the software running on the master node, such as Hive and Hadoop. For long-running clusters, we recommend that you periodically store your results.  The instance fleets configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions. The RunJobFlow request can contain InstanceFleets parameters or InstanceGroups parameters, but not both.
     @Sendable
     @inlinable
-    public func runJobFlow(_ input: RunJobFlowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RunJobFlowOutput {
+    public func runJobFlow(_ input: RunJobFlowInput, logger: Logger = .current) async throws -> RunJobFlowOutput {
         try await self.client.execute(
             operation: "RunJobFlow", 
             path: "/", 
@@ -2035,7 +2035,7 @@ public struct EMR: AWSService {
         supportedProducts: [String]? = nil,
         tags: [Tag]? = nil,
         visibleToAllUsers: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RunJobFlowOutput {
         let input = RunJobFlowInput(
             additionalInfo: additionalInfo, 
@@ -2080,7 +2080,7 @@ public struct EMR: AWSService {
     /// You can use the SetKeepJobFlowAliveWhenNoSteps to configure a cluster (job flow) to terminate after the step execution, i.e., all your  steps are executed. If you want a transient cluster that shuts down after the last of the current executing steps are completed,  you can configure SetKeepJobFlowAliveWhenNoSteps to false. If you want a long running cluster, configure SetKeepJobFlowAliveWhenNoSteps to true. For more information, see Managing Cluster Termination in the Amazon EMR Management Guide.
     @Sendable
     @inlinable
-    public func setKeepJobFlowAliveWhenNoSteps(_ input: SetKeepJobFlowAliveWhenNoStepsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setKeepJobFlowAliveWhenNoSteps(_ input: SetKeepJobFlowAliveWhenNoStepsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetKeepJobFlowAliveWhenNoSteps", 
             path: "/", 
@@ -2100,7 +2100,7 @@ public struct EMR: AWSService {
     public func setKeepJobFlowAliveWhenNoSteps(
         jobFlowIds: [String]? = nil,
         keepJobFlowAliveWhenNoSteps: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetKeepJobFlowAliveWhenNoStepsInput(
             jobFlowIds: jobFlowIds, 
@@ -2112,7 +2112,7 @@ public struct EMR: AWSService {
     /// SetTerminationProtection locks a cluster (job flow) so the Amazon EC2 instances in the cluster cannot be terminated by user intervention, an API call, or in the event of a job-flow error. The cluster still terminates upon successful completion of the job flow. Calling SetTerminationProtection on a cluster is similar to calling the Amazon EC2 DisableAPITermination API on all Amazon EC2 instances in a cluster.  SetTerminationProtection is used to prevent accidental termination of a cluster and to ensure that in the event of an error, the instances persist so that you can recover any data stored in their ephemeral instance storage. To terminate a cluster that has been locked by setting SetTerminationProtection to true, you must first unlock the job flow by a subsequent call to SetTerminationProtection in which you set the value to false.  For more information, see Managing Cluster Termination in the Amazon EMR Management Guide.
     @Sendable
     @inlinable
-    public func setTerminationProtection(_ input: SetTerminationProtectionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setTerminationProtection(_ input: SetTerminationProtectionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetTerminationProtection", 
             path: "/", 
@@ -2132,7 +2132,7 @@ public struct EMR: AWSService {
     public func setTerminationProtection(
         jobFlowIds: [String]? = nil,
         terminationProtected: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetTerminationProtectionInput(
             jobFlowIds: jobFlowIds, 
@@ -2144,7 +2144,7 @@ public struct EMR: AWSService {
     /// Specify whether to enable unhealthy node replacement, which lets Amazon EMR gracefully  replace core nodes on a cluster if any nodes become unhealthy. For example, a node becomes  unhealthy if disk usage is above 90%. If unhealthy node replacement is on and TerminationProtected are off,  Amazon EMR immediately terminates the unhealthy core nodes. To use unhealthy node replacement  and retain unhealthy core nodes, use  to turn on termination protection. In such cases, Amazon EMR adds  the unhealthy nodes to a denylist, reducing job interruptions and failures. If unhealthy node replacement is on, Amazon EMR  notifies YARN and other applications on the cluster to stop scheduling tasks  with these nodes, moves the data, and then terminates the nodes. For more information, see graceful  node replacement in the Amazon EMR Management Guide.
     @Sendable
     @inlinable
-    public func setUnhealthyNodeReplacement(_ input: SetUnhealthyNodeReplacementInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setUnhealthyNodeReplacement(_ input: SetUnhealthyNodeReplacementInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetUnhealthyNodeReplacement", 
             path: "/", 
@@ -2164,7 +2164,7 @@ public struct EMR: AWSService {
     public func setUnhealthyNodeReplacement(
         jobFlowIds: [String]? = nil,
         unhealthyNodeReplacement: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetUnhealthyNodeReplacementInput(
             jobFlowIds: jobFlowIds, 
@@ -2176,7 +2176,7 @@ public struct EMR: AWSService {
     ///  The SetVisibleToAllUsers parameter is no longer supported. Your cluster may be visible to all users in your account. To restrict cluster access using an IAM policy, see Identity and Access Management for Amazon EMR.   Sets the Cluster$VisibleToAllUsers value for an Amazon EMR cluster. When true, IAM principals in the Amazon Web Services account can perform Amazon EMR cluster actions that their IAM policies allow. When false, only the IAM principal that created the cluster and the Amazon Web Services account root user can perform Amazon EMR actions on the cluster, regardless of IAM permissions policies attached to other IAM principals. This action works on running clusters. When you create a cluster, use the RunJobFlowInput$VisibleToAllUsers parameter. For more information, see Understanding the Amazon EMR Cluster VisibleToAllUsers Setting in the Amazon EMR Management Guide.
     @Sendable
     @inlinable
-    public func setVisibleToAllUsers(_ input: SetVisibleToAllUsersInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setVisibleToAllUsers(_ input: SetVisibleToAllUsersInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetVisibleToAllUsers", 
             path: "/", 
@@ -2196,7 +2196,7 @@ public struct EMR: AWSService {
     public func setVisibleToAllUsers(
         jobFlowIds: [String]? = nil,
         visibleToAllUsers: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetVisibleToAllUsersInput(
             jobFlowIds: jobFlowIds, 
@@ -2208,7 +2208,7 @@ public struct EMR: AWSService {
     /// Starts a notebook execution.
     @Sendable
     @inlinable
-    public func startNotebookExecution(_ input: StartNotebookExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNotebookExecutionOutput {
+    public func startNotebookExecution(_ input: StartNotebookExecutionInput, logger: Logger = .current) async throws -> StartNotebookExecutionOutput {
         try await self.client.execute(
             operation: "StartNotebookExecution", 
             path: "/", 
@@ -2248,7 +2248,7 @@ public struct EMR: AWSService {
         relativePath: String? = nil,
         serviceRole: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNotebookExecutionOutput {
         let input = StartNotebookExecutionInput(
             editorId: editorId, 
@@ -2270,7 +2270,7 @@ public struct EMR: AWSService {
     /// Creates and starts a new Spark Connect session on the specified cluster. The cluster must be in the RUNNING or WAITING state and have sessions enabled. This operation is supported in Amazon EMR Spark 8.0.0 and later.
     @Sendable
     @inlinable
-    public func startSession(_ input: StartSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSessionOutput {
+    public func startSession(_ input: StartSessionInput, logger: Logger = .current) async throws -> StartSessionOutput {
         try await self.client.execute(
             operation: "StartSession", 
             path: "/", 
@@ -2302,7 +2302,7 @@ public struct EMR: AWSService {
         name: String? = nil,
         sessionIdleTimeoutInMinutes: Int64? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSessionOutput {
         let input = StartSessionInput(
             clientRequestToken: clientRequestToken, 
@@ -2320,7 +2320,7 @@ public struct EMR: AWSService {
     /// Stops a notebook execution.
     @Sendable
     @inlinable
-    public func stopNotebookExecution(_ input: StopNotebookExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopNotebookExecution(_ input: StopNotebookExecutionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopNotebookExecution", 
             path: "/", 
@@ -2338,7 +2338,7 @@ public struct EMR: AWSService {
     @inlinable
     public func stopNotebookExecution(
         notebookExecutionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopNotebookExecutionInput(
             notebookExecutionId: notebookExecutionId
@@ -2349,7 +2349,7 @@ public struct EMR: AWSService {
     /// TerminateJobFlows shuts a list of clusters (job flows) down. When a job flow is shut down, any step not yet completed is canceled and the Amazon EC2 instances on which the cluster is running are stopped. Any log files not already saved are uploaded to Amazon S3 if a LogUri was specified when the cluster was created. The maximum number of clusters allowed is 10. The call to TerminateJobFlows is asynchronous. Depending on the configuration of the cluster, it may take up to 1-5 minutes for the cluster to completely terminate and release allocated resources, such as Amazon EC2 instances.
     @Sendable
     @inlinable
-    public func terminateJobFlows(_ input: TerminateJobFlowsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func terminateJobFlows(_ input: TerminateJobFlowsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TerminateJobFlows", 
             path: "/", 
@@ -2367,7 +2367,7 @@ public struct EMR: AWSService {
     @inlinable
     public func terminateJobFlows(
         jobFlowIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TerminateJobFlowsInput(
             jobFlowIds: jobFlowIds
@@ -2378,7 +2378,7 @@ public struct EMR: AWSService {
     /// Terminates an active session. After you call this operation, the session enters the TERMINATING state and then transitions to TERMINATED.
     @Sendable
     @inlinable
-    public func terminateSession(_ input: TerminateSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateSessionOutput {
+    public func terminateSession(_ input: TerminateSessionInput, logger: Logger = .current) async throws -> TerminateSessionOutput {
         try await self.client.execute(
             operation: "TerminateSession", 
             path: "/", 
@@ -2398,7 +2398,7 @@ public struct EMR: AWSService {
     public func terminateSession(
         clusterId: String? = nil,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateSessionOutput {
         let input = TerminateSessionInput(
             clusterId: clusterId, 
@@ -2410,7 +2410,7 @@ public struct EMR: AWSService {
     /// Updates an Amazon EMR Studio configuration, including attributes such as name, description, and subnets.
     @Sendable
     @inlinable
-    public func updateStudio(_ input: UpdateStudioInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateStudio(_ input: UpdateStudioInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateStudio", 
             path: "/", 
@@ -2438,7 +2438,7 @@ public struct EMR: AWSService {
         name: String? = nil,
         studioId: String? = nil,
         subnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateStudioInput(
             defaultS3Location: defaultS3Location, 
@@ -2454,7 +2454,7 @@ public struct EMR: AWSService {
     /// Updates the session policy attached to the user or group for the specified Amazon EMR Studio.
     @Sendable
     @inlinable
-    public func updateStudioSessionMapping(_ input: UpdateStudioSessionMappingInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateStudioSessionMapping(_ input: UpdateStudioSessionMappingInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateStudioSessionMapping", 
             path: "/", 
@@ -2480,7 +2480,7 @@ public struct EMR: AWSService {
         identityType: IdentityType? = nil,
         sessionPolicyArn: String? = nil,
         studioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateStudioSessionMappingInput(
             identityId: identityId, 
@@ -2514,7 +2514,7 @@ extension EMR {
     @inlinable
     public func listBootstrapActionsPaginator(
         _ input: ListBootstrapActionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBootstrapActionsInput, ListBootstrapActionsOutput> {
         return .init(
             input: input,
@@ -2532,7 +2532,7 @@ extension EMR {
     @inlinable
     public func listBootstrapActionsPaginator(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBootstrapActionsInput, ListBootstrapActionsOutput> {
         let input = ListBootstrapActionsInput(
             clusterId: clusterId
@@ -2548,7 +2548,7 @@ extension EMR {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersInput, ListClustersOutput> {
         return .init(
             input: input,
@@ -2570,7 +2570,7 @@ extension EMR {
         clusterStates: [ClusterState]? = nil,
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersInput, ListClustersOutput> {
         let input = ListClustersInput(
             clusterStates: clusterStates, 
@@ -2588,7 +2588,7 @@ extension EMR {
     @inlinable
     public func listInstanceFleetsPaginator(
         _ input: ListInstanceFleetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstanceFleetsInput, ListInstanceFleetsOutput> {
         return .init(
             input: input,
@@ -2606,7 +2606,7 @@ extension EMR {
     @inlinable
     public func listInstanceFleetsPaginator(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstanceFleetsInput, ListInstanceFleetsOutput> {
         let input = ListInstanceFleetsInput(
             clusterId: clusterId
@@ -2622,7 +2622,7 @@ extension EMR {
     @inlinable
     public func listInstanceGroupsPaginator(
         _ input: ListInstanceGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstanceGroupsInput, ListInstanceGroupsOutput> {
         return .init(
             input: input,
@@ -2640,7 +2640,7 @@ extension EMR {
     @inlinable
     public func listInstanceGroupsPaginator(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstanceGroupsInput, ListInstanceGroupsOutput> {
         let input = ListInstanceGroupsInput(
             clusterId: clusterId
@@ -2656,7 +2656,7 @@ extension EMR {
     @inlinable
     public func listInstancesPaginator(
         _ input: ListInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstancesInput, ListInstancesOutput> {
         return .init(
             input: input,
@@ -2684,7 +2684,7 @@ extension EMR {
         instanceGroupId: String? = nil,
         instanceGroupTypes: [InstanceGroupType]? = nil,
         instanceStates: [InstanceState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstancesInput, ListInstancesOutput> {
         let input = ListInstancesInput(
             clusterId: clusterId, 
@@ -2705,7 +2705,7 @@ extension EMR {
     @inlinable
     public func listNotebookExecutionsPaginator(
         _ input: ListNotebookExecutionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotebookExecutionsInput, ListNotebookExecutionsOutput> {
         return .init(
             input: input,
@@ -2731,7 +2731,7 @@ extension EMR {
         from: Date? = nil,
         status: NotebookExecutionStatus? = nil,
         to: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotebookExecutionsInput, ListNotebookExecutionsOutput> {
         let input = ListNotebookExecutionsInput(
             editorId: editorId, 
@@ -2751,7 +2751,7 @@ extension EMR {
     @inlinable
     public func listReleaseLabelsPaginator(
         _ input: ListReleaseLabelsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReleaseLabelsInput, ListReleaseLabelsOutput> {
         return .init(
             input: input,
@@ -2771,7 +2771,7 @@ extension EMR {
     public func listReleaseLabelsPaginator(
         filters: ReleaseLabelFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReleaseLabelsInput, ListReleaseLabelsOutput> {
         let input = ListReleaseLabelsInput(
             filters: filters, 
@@ -2788,7 +2788,7 @@ extension EMR {
     @inlinable
     public func listSecurityConfigurationsPaginator(
         _ input: ListSecurityConfigurationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityConfigurationsInput, ListSecurityConfigurationsOutput> {
         return .init(
             input: input,
@@ -2804,7 +2804,7 @@ extension EMR {
     ///   - logger: Logger used for logging
     @inlinable
     public func listSecurityConfigurationsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityConfigurationsInput, ListSecurityConfigurationsOutput> {
         let input = ListSecurityConfigurationsInput(
         )
@@ -2819,7 +2819,7 @@ extension EMR {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsInput, ListSessionsOutput> {
         return .init(
             input: input,
@@ -2841,7 +2841,7 @@ extension EMR {
         clusterId: String? = nil,
         maxResults: Int? = nil,
         sessionStates: [SessionState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsInput, ListSessionsOutput> {
         let input = ListSessionsInput(
             clusterId: clusterId, 
@@ -2859,7 +2859,7 @@ extension EMR {
     @inlinable
     public func listStepsPaginator(
         _ input: ListStepsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStepsInput, ListStepsOutput> {
         return .init(
             input: input,
@@ -2881,7 +2881,7 @@ extension EMR {
         clusterId: String? = nil,
         stepIds: [String]? = nil,
         stepStates: [StepState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStepsInput, ListStepsOutput> {
         let input = ListStepsInput(
             clusterId: clusterId, 
@@ -2899,7 +2899,7 @@ extension EMR {
     @inlinable
     public func listStudioSessionMappingsPaginator(
         _ input: ListStudioSessionMappingsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStudioSessionMappingsInput, ListStudioSessionMappingsOutput> {
         return .init(
             input: input,
@@ -2919,7 +2919,7 @@ extension EMR {
     public func listStudioSessionMappingsPaginator(
         identityType: IdentityType? = nil,
         studioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStudioSessionMappingsInput, ListStudioSessionMappingsOutput> {
         let input = ListStudioSessionMappingsInput(
             identityType: identityType, 
@@ -2936,7 +2936,7 @@ extension EMR {
     @inlinable
     public func listStudiosPaginator(
         _ input: ListStudiosInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStudiosInput, ListStudiosOutput> {
         return .init(
             input: input,
@@ -2952,7 +2952,7 @@ extension EMR {
     ///   - logger: Logger used for logging
     @inlinable
     public func listStudiosPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStudiosInput, ListStudiosOutput> {
         let input = ListStudiosInput(
         )
@@ -2967,7 +2967,7 @@ extension EMR {
     @inlinable
     public func listSupportedInstanceTypesPaginator(
         _ input: ListSupportedInstanceTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSupportedInstanceTypesInput, ListSupportedInstanceTypesOutput> {
         return .init(
             input: input,
@@ -2985,7 +2985,7 @@ extension EMR {
     @inlinable
     public func listSupportedInstanceTypesPaginator(
         releaseLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSupportedInstanceTypesInput, ListSupportedInstanceTypesOutput> {
         let input = ListSupportedInstanceTypesInput(
             releaseLabel: releaseLabel
@@ -3152,7 +3152,7 @@ extension EMR {
     public func waitUntilClusterRunning(
         _ input: DescribeClusterInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterInput, _>(
             acceptors: [
@@ -3175,7 +3175,7 @@ extension EMR {
     @inlinable
     public func waitUntilClusterRunning(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterInput(
             clusterId: clusterId
@@ -3192,7 +3192,7 @@ extension EMR {
     public func waitUntilClusterTerminated(
         _ input: DescribeClusterInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterInput, _>(
             acceptors: [
@@ -3212,7 +3212,7 @@ extension EMR {
     @inlinable
     public func waitUntilClusterTerminated(
         clusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterInput(
             clusterId: clusterId
@@ -3229,7 +3229,7 @@ extension EMR {
     public func waitUntilStepComplete(
         _ input: DescribeStepInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeStepInput, _>(
             acceptors: [
@@ -3252,7 +3252,7 @@ extension EMR {
     public func waitUntilStepComplete(
         clusterId: String? = nil,
         stepId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeStepInput(
             clusterId: clusterId, 

@@ -195,7 +195,7 @@ public struct DataZone: AWSService {
     /// Accepts automatically generated business-friendly metadata for your Amazon DataZone assets.
     @Sendable
     @inlinable
-    public func acceptPredictions(_ input: AcceptPredictionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptPredictionsOutput {
+    public func acceptPredictions(_ input: AcceptPredictionsInput, logger: Logger = .current) async throws -> AcceptPredictionsOutput {
         try await self.client.execute(
             operation: "AcceptPredictions", 
             path: "/v2/domains/{domainIdentifier}/assets/{identifier}/accept-predictions", 
@@ -223,7 +223,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptPredictionsOutput {
         let input = AcceptPredictionsInput(
             acceptChoices: acceptChoices, 
@@ -239,7 +239,7 @@ public struct DataZone: AWSService {
     /// Accepts a subscription request to a specific asset.
     @Sendable
     @inlinable
-    public func acceptSubscriptionRequest(_ input: AcceptSubscriptionRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptSubscriptionRequestOutput {
+    public func acceptSubscriptionRequest(_ input: AcceptSubscriptionRequestInput, logger: Logger = .current) async throws -> AcceptSubscriptionRequestOutput {
         try await self.client.execute(
             operation: "AcceptSubscriptionRequest", 
             path: "/v2/domains/{domainIdentifier}/subscription-requests/{identifier}/accept", 
@@ -265,7 +265,7 @@ public struct DataZone: AWSService {
         decisionComment: String? = nil,
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptSubscriptionRequestOutput {
         let input = AcceptSubscriptionRequestInput(
             assetPermissions: assetPermissions, 
@@ -280,7 +280,7 @@ public struct DataZone: AWSService {
     /// Adds the owner of an entity (a domain unit).
     @Sendable
     @inlinable
-    public func addEntityOwner(_ input: AddEntityOwnerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddEntityOwnerOutput {
+    public func addEntityOwner(_ input: AddEntityOwnerInput, logger: Logger = .current) async throws -> AddEntityOwnerOutput {
         try await self.client.execute(
             operation: "AddEntityOwner", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/addOwner", 
@@ -306,7 +306,7 @@ public struct DataZone: AWSService {
         entityIdentifier: String,
         entityType: DataZoneEntityType,
         owner: OwnerProperties,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddEntityOwnerOutput {
         let input = AddEntityOwnerInput(
             clientToken: clientToken, 
@@ -321,7 +321,7 @@ public struct DataZone: AWSService {
     /// Adds a policy grant (an authorization policy) to a specified entity, including domain units, environment blueprint configurations, or environment profiles.
     @Sendable
     @inlinable
-    public func addPolicyGrant(_ input: AddPolicyGrantInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddPolicyGrantOutput {
+    public func addPolicyGrant(_ input: AddPolicyGrantInput, logger: Logger = .current) async throws -> AddPolicyGrantOutput {
         try await self.client.execute(
             operation: "AddPolicyGrant", 
             path: "/v2/domains/{domainIdentifier}/policies/managed/{entityType}/{entityIdentifier}/addGrant", 
@@ -351,7 +351,7 @@ public struct DataZone: AWSService {
         entityType: TargetEntityType,
         policyType: ManagedPolicyType,
         principal: PolicyGrantPrincipal,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddPolicyGrantOutput {
         let input = AddPolicyGrantInput(
             clientToken: clientToken, 
@@ -368,7 +368,7 @@ public struct DataZone: AWSService {
     /// Associates the environment role in Amazon DataZone.
     @Sendable
     @inlinable
-    public func associateEnvironmentRole(_ input: AssociateEnvironmentRoleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateEnvironmentRoleOutput {
+    public func associateEnvironmentRole(_ input: AssociateEnvironmentRoleInput, logger: Logger = .current) async throws -> AssociateEnvironmentRoleOutput {
         try await self.client.execute(
             operation: "AssociateEnvironmentRole", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/roles/{environmentRoleArn}", 
@@ -390,7 +390,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         environmentIdentifier: String,
         environmentRoleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateEnvironmentRoleOutput {
         let input = AssociateEnvironmentRoleInput(
             domainIdentifier: domainIdentifier, 
@@ -403,7 +403,7 @@ public struct DataZone: AWSService {
     /// Associates governed terms with an asset.
     @Sendable
     @inlinable
-    public func associateGovernedTerms(_ input: AssociateGovernedTermsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateGovernedTermsOutput {
+    public func associateGovernedTerms(_ input: AssociateGovernedTermsInput, logger: Logger = .current) async throws -> AssociateGovernedTermsOutput {
         try await self.client.execute(
             operation: "AssociateGovernedTerms", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/associate-governed-terms", 
@@ -427,7 +427,7 @@ public struct DataZone: AWSService {
         entityIdentifier: String,
         entityType: GovernedEntityType,
         governedGlossaryTerms: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateGovernedTermsOutput {
         let input = AssociateGovernedTermsInput(
             domainIdentifier: domainIdentifier, 
@@ -441,7 +441,7 @@ public struct DataZone: AWSService {
     /// Gets the attribute metadata.
     @Sendable
     @inlinable
-    public func batchGetAttributesMetadata(_ input: BatchGetAttributesMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAttributesMetadataOutput {
+    public func batchGetAttributesMetadata(_ input: BatchGetAttributesMetadataInput, logger: Logger = .current) async throws -> BatchGetAttributesMetadataOutput {
         try await self.client.execute(
             operation: "BatchGetAttributesMetadata", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/attributes-metadata", 
@@ -467,7 +467,7 @@ public struct DataZone: AWSService {
         entityIdentifier: String,
         entityRevision: String? = nil,
         entityType: AttributeEntityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAttributesMetadataOutput {
         let input = BatchGetAttributesMetadataInput(
             attributeIdentifiers: attributeIdentifiers, 
@@ -482,7 +482,7 @@ public struct DataZone: AWSService {
     /// Writes the attribute metadata.
     @Sendable
     @inlinable
-    public func batchPutAttributesMetadata(_ input: BatchPutAttributesMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutAttributesMetadataOutput {
+    public func batchPutAttributesMetadata(_ input: BatchPutAttributesMetadataInput, logger: Logger = .current) async throws -> BatchPutAttributesMetadataOutput {
         try await self.client.execute(
             operation: "BatchPutAttributesMetadata", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/attributes-metadata", 
@@ -508,7 +508,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         entityIdentifier: String,
         entityType: AttributeEntityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutAttributesMetadataOutput {
         let input = BatchPutAttributesMetadataInput(
             attributes: attributes, 
@@ -523,7 +523,7 @@ public struct DataZone: AWSService {
     /// Cancels the metadata generation run. Prerequisites:   The run must exist and be in a cancelable status (e.g., SUBMITTED, IN_PROGRESS).    Runs in SUCCEEDED status cannot be cancelled.   User must have access to the run and cancel permissions.
     @Sendable
     @inlinable
-    public func cancelMetadataGenerationRun(_ input: CancelMetadataGenerationRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMetadataGenerationRunOutput {
+    public func cancelMetadataGenerationRun(_ input: CancelMetadataGenerationRunInput, logger: Logger = .current) async throws -> CancelMetadataGenerationRunOutput {
         try await self.client.execute(
             operation: "CancelMetadataGenerationRun", 
             path: "/v2/domains/{domainIdentifier}/metadata-generation-runs/{identifier}/cancel", 
@@ -543,7 +543,7 @@ public struct DataZone: AWSService {
     public func cancelMetadataGenerationRun(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMetadataGenerationRunOutput {
         let input = CancelMetadataGenerationRunInput(
             domainIdentifier: domainIdentifier, 
@@ -555,7 +555,7 @@ public struct DataZone: AWSService {
     /// Cancels the subscription to the specified asset.
     @Sendable
     @inlinable
-    public func cancelSubscription(_ input: CancelSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelSubscriptionOutput {
+    public func cancelSubscription(_ input: CancelSubscriptionInput, logger: Logger = .current) async throws -> CancelSubscriptionOutput {
         try await self.client.execute(
             operation: "CancelSubscription", 
             path: "/v2/domains/{domainIdentifier}/subscriptions/{identifier}/cancel", 
@@ -575,7 +575,7 @@ public struct DataZone: AWSService {
     public func cancelSubscription(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelSubscriptionOutput {
         let input = CancelSubscriptionInput(
             domainIdentifier: domainIdentifier, 
@@ -587,7 +587,7 @@ public struct DataZone: AWSService {
     /// Creates an account pool.
     @Sendable
     @inlinable
-    public func createAccountPool(_ input: CreateAccountPoolInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccountPoolOutput {
+    public func createAccountPool(_ input: CreateAccountPoolInput, logger: Logger = .current) async throws -> CreateAccountPoolOutput {
         try await self.client.execute(
             operation: "CreateAccountPool", 
             path: "/v2/domains/{domainIdentifier}/account-pools", 
@@ -613,7 +613,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         name: String,
         resolutionStrategy: ResolutionStrategy,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccountPoolOutput {
         let input = CreateAccountPoolInput(
             accountSource: accountSource, 
@@ -628,7 +628,7 @@ public struct DataZone: AWSService {
     /// Creates an asset in Amazon DataZone catalog. Before creating assets, make sure that the following requirements are met:    --domain-identifier must refer to an existing domain.    --owning-project-identifier must be a valid project within the domain.   Asset type must be created beforehand using create-asset-type, or be a supported system-defined type. For more information, see create-asset-type.    --type-revision (if used) must match a valid revision of the asset type.    formsInput is required when it is associated as required in the asset-type. For more information, see create-form-type.   Form content must include all required fields as per the form schema (e.g., bucketArn).   You must invoke the following pre-requisite commands before invoking this API:    CreateFormType     CreateAssetType
     @Sendable
     @inlinable
-    public func createAsset(_ input: CreateAssetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetOutput {
+    public func createAsset(_ input: CreateAssetInput, logger: Logger = .current) async throws -> CreateAssetOutput {
         try await self.client.execute(
             operation: "CreateAsset", 
             path: "/v2/domains/{domainIdentifier}/assets", 
@@ -666,7 +666,7 @@ public struct DataZone: AWSService {
         predictionConfiguration: PredictionConfiguration? = nil,
         typeIdentifier: String,
         typeRevision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetOutput {
         let input = CreateAssetInput(
             clientToken: clientToken, 
@@ -687,7 +687,7 @@ public struct DataZone: AWSService {
     /// Creates a data asset filter. Asset filters provide a sophisticated way to create controlled views of data assets by selecting specific columns or applying row-level filters. This capability is crucial for organizations that need to share data while maintaining security and privacy controls. For example, your database might be filtered to show only non-PII fields to certain users, or sales data might be filtered by region for different regional teams. Asset filters enable fine-grained access control while maintaining a single source of truth. Prerequisites:   A valid domain (--domain-identifier) must exist.    A data asset (--asset-identifier) must already be created under that domain.   The asset must have the referenced columns available in its schema for column-based filtering.   You cannot specify both (columnConfiguration, rowConfiguration)at the same time.
     @Sendable
     @inlinable
-    public func createAssetFilter(_ input: CreateAssetFilterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetFilterOutput {
+    public func createAssetFilter(_ input: CreateAssetFilterInput, logger: Logger = .current) async throws -> CreateAssetFilterOutput {
         try await self.client.execute(
             operation: "CreateAssetFilter", 
             path: "/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters", 
@@ -715,7 +715,7 @@ public struct DataZone: AWSService {
         description: String? = nil,
         domainIdentifier: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetFilterOutput {
         let input = CreateAssetFilterInput(
             assetIdentifier: assetIdentifier, 
@@ -731,7 +731,7 @@ public struct DataZone: AWSService {
     /// Creates a revision of the asset. Asset revisions represent new versions of existing assets, capturing changes to either the underlying data or its metadata. They maintain a historical record of how assets evolve over time, who made changes, and when those changes occurred. This versioning capability is crucial for governance and compliance, allowing organizations to track changes, understand their impact, and roll back if necessary. Prerequisites:   Asset must already exist in the domain with identifier.     formsInput is required when asset has the form type. typeRevision should be the latest version of form type.    The form content must include all required fields (e.g., bucketArn for S3ObjectCollectionForm).   The owning project of the original asset must still exist and be active.   User must have write access to the project and domain.
     @Sendable
     @inlinable
-    public func createAssetRevision(_ input: CreateAssetRevisionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetRevisionOutput {
+    public func createAssetRevision(_ input: CreateAssetRevisionInput, logger: Logger = .current) async throws -> CreateAssetRevisionOutput {
         try await self.client.execute(
             operation: "CreateAssetRevision", 
             path: "/v2/domains/{domainIdentifier}/assets/{identifier}/revisions", 
@@ -765,7 +765,7 @@ public struct DataZone: AWSService {
         name: String,
         predictionConfiguration: PredictionConfiguration? = nil,
         typeRevision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetRevisionOutput {
         let input = CreateAssetRevisionInput(
             clientToken: clientToken, 
@@ -784,7 +784,7 @@ public struct DataZone: AWSService {
     /// Creates a custom asset type. Prerequisites:   The formsInput field is required, however, can be passed as empty (e.g. -forms-input {}).    You must have CreateAssetType permissions.   The domain-identifier and owning-project-identifier must be valid and active.   The name of the asset type must be unique within the domain — duplicate names will cause failure.   JSON input must be valid — incorrect formatting causes Invalid JSON errors.
     @Sendable
     @inlinable
-    public func createAssetType(_ input: CreateAssetTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetTypeOutput {
+    public func createAssetType(_ input: CreateAssetTypeInput, logger: Logger = .current) async throws -> CreateAssetTypeOutput {
         try await self.client.execute(
             operation: "CreateAssetType", 
             path: "/v2/domains/{domainIdentifier}/asset-types", 
@@ -810,7 +810,7 @@ public struct DataZone: AWSService {
         formsInput: [String: FormEntryInput],
         name: String,
         owningProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetTypeOutput {
         let input = CreateAssetTypeInput(
             description: description, 
@@ -825,7 +825,7 @@ public struct DataZone: AWSService {
     /// Creates a new connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services.
     @Sendable
     @inlinable
-    public func createConnection(_ input: CreateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionOutput {
+    public func createConnection(_ input: CreateConnectionInput, logger: Logger = .current) async throws -> CreateConnectionOutput {
         try await self.client.execute(
             operation: "CreateConnection", 
             path: "/v2/domains/{domainIdentifier}/connections", 
@@ -861,7 +861,7 @@ public struct DataZone: AWSService {
         name: String,
         props: ConnectionPropertiesInput? = nil,
         scope: ConnectionScope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionOutput {
         let input = CreateConnectionInput(
             awsLocation: awsLocation, 
@@ -881,7 +881,7 @@ public struct DataZone: AWSService {
     /// Creates a data product. A data product is a comprehensive package that combines data assets with their associated metadata, documentation, and access controls. It's designed to serve specific business needs or use cases, making it easier for users to find and consume data appropriately. Data products include important information about data quality, freshness, and usage guidelines, effectively bridging the gap between data producers and consumers while ensuring proper governance. Prerequisites:   The domain must exist and be accessible.    The owning project must be valid and active.   The name must be unique within the domain (no existing data product with the same name).   User must have create permissions for data products in the project.
     @Sendable
     @inlinable
-    public func createDataProduct(_ input: CreateDataProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataProductOutput {
+    public func createDataProduct(_ input: CreateDataProductInput, logger: Logger = .current) async throws -> CreateDataProductOutput {
         try await self.client.execute(
             operation: "CreateDataProduct", 
             path: "/v2/domains/{domainIdentifier}/data-products", 
@@ -913,7 +913,7 @@ public struct DataZone: AWSService {
         items: [DataProductItem]? = nil,
         name: String,
         owningProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataProductOutput {
         let input = CreateDataProductInput(
             clientToken: clientToken, 
@@ -931,7 +931,7 @@ public struct DataZone: AWSService {
     /// Creates a data product revision. Prerequisites:   The original data product must exist in the given domain.    User must have permissions on the data product.   The domain must be valid and accessible.   The new revision name must comply with naming constraints (if required).
     @Sendable
     @inlinable
-    public func createDataProductRevision(_ input: CreateDataProductRevisionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataProductRevisionOutput {
+    public func createDataProductRevision(_ input: CreateDataProductRevisionInput, logger: Logger = .current) async throws -> CreateDataProductRevisionOutput {
         try await self.client.execute(
             operation: "CreateDataProductRevision", 
             path: "/v2/domains/{domainIdentifier}/data-products/{identifier}/revisions", 
@@ -963,7 +963,7 @@ public struct DataZone: AWSService {
         identifier: String,
         items: [DataProductItem]? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataProductRevisionOutput {
         let input = CreateDataProductRevisionInput(
             clientToken: clientToken, 
@@ -981,7 +981,7 @@ public struct DataZone: AWSService {
     /// Creates an Amazon DataZone data source.
     @Sendable
     @inlinable
-    public func createDataSource(_ input: CreateDataSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceOutput {
+    public func createDataSource(_ input: CreateDataSourceInput, logger: Logger = .current) async throws -> CreateDataSourceOutput {
         try await self.client.execute(
             operation: "CreateDataSource", 
             path: "/v2/domains/{domainIdentifier}/data-sources", 
@@ -1025,7 +1025,7 @@ public struct DataZone: AWSService {
         recommendation: RecommendationConfiguration? = nil,
         schedule: ScheduleConfiguration? = nil,
         type: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceOutput {
         let input = CreateDataSourceInput(
             assetFormsInput: assetFormsInput, 
@@ -1049,7 +1049,7 @@ public struct DataZone: AWSService {
     /// Creates an Amazon DataZone domain.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainOutput {
+    public func createDomain(_ input: CreateDomainInput, logger: Logger = .current) async throws -> CreateDomainOutput {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/v2/domains", 
@@ -1083,7 +1083,7 @@ public struct DataZone: AWSService {
         serviceRole: String? = nil,
         singleSignOn: SingleSignOn? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainOutput {
         let input = CreateDomainInput(
             clientToken: clientToken, 
@@ -1102,7 +1102,7 @@ public struct DataZone: AWSService {
     /// Creates a domain unit in Amazon DataZone.
     @Sendable
     @inlinable
-    public func createDomainUnit(_ input: CreateDomainUnitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainUnitOutput {
+    public func createDomainUnit(_ input: CreateDomainUnitInput, logger: Logger = .current) async throws -> CreateDomainUnitOutput {
         try await self.client.execute(
             operation: "CreateDomainUnit", 
             path: "/v2/domains/{domainIdentifier}/domain-units", 
@@ -1128,7 +1128,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         name: String,
         parentDomainUnitIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainUnitOutput {
         let input = CreateDomainUnitInput(
             clientToken: clientToken, 
@@ -1143,7 +1143,7 @@ public struct DataZone: AWSService {
     /// Create an Amazon DataZone environment.
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentOutput {
+    public func createEnvironment(_ input: CreateEnvironmentInput, logger: Logger = .current) async throws -> CreateEnvironmentOutput {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/v2/domains/{domainIdentifier}/environments", 
@@ -1185,7 +1185,7 @@ public struct DataZone: AWSService {
         name: String,
         projectIdentifier: String,
         userParameters: [EnvironmentParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentOutput {
         let input = CreateEnvironmentInput(
             deploymentOrder: deploymentOrder, 
@@ -1208,7 +1208,7 @@ public struct DataZone: AWSService {
     /// Creates an action for the environment, for example, creates a console link for an analytics tool that is available in this environment.
     @Sendable
     @inlinable
-    public func createEnvironmentAction(_ input: CreateEnvironmentActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentActionOutput {
+    public func createEnvironmentAction(_ input: CreateEnvironmentActionInput, logger: Logger = .current) async throws -> CreateEnvironmentActionOutput {
         try await self.client.execute(
             operation: "CreateEnvironmentAction", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions", 
@@ -1234,7 +1234,7 @@ public struct DataZone: AWSService {
         environmentIdentifier: String,
         name: String,
         parameters: ActionParameters,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentActionOutput {
         let input = CreateEnvironmentActionInput(
             description: description, 
@@ -1249,7 +1249,7 @@ public struct DataZone: AWSService {
     /// Creates a Amazon DataZone blueprint.
     @Sendable
     @inlinable
-    public func createEnvironmentBlueprint(_ input: CreateEnvironmentBlueprintInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentBlueprintOutput {
+    public func createEnvironmentBlueprint(_ input: CreateEnvironmentBlueprintInput, logger: Logger = .current) async throws -> CreateEnvironmentBlueprintOutput {
         try await self.client.execute(
             operation: "CreateEnvironmentBlueprint", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprints", 
@@ -1277,7 +1277,7 @@ public struct DataZone: AWSService {
         name: String,
         provisioningProperties: ProvisioningProperties,
         userParameters: [CustomParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentBlueprintOutput {
         let input = CreateEnvironmentBlueprintInput(
             blueprintCategory: blueprintCategory, 
@@ -1293,7 +1293,7 @@ public struct DataZone: AWSService {
     /// Creates an Amazon DataZone environment profile.
     @Sendable
     @inlinable
-    public func createEnvironmentProfile(_ input: CreateEnvironmentProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentProfileOutput {
+    public func createEnvironmentProfile(_ input: CreateEnvironmentProfileInput, logger: Logger = .current) async throws -> CreateEnvironmentProfileOutput {
         try await self.client.execute(
             operation: "CreateEnvironmentProfile", 
             path: "/v2/domains/{domainIdentifier}/environment-profiles", 
@@ -1325,7 +1325,7 @@ public struct DataZone: AWSService {
         name: String,
         projectIdentifier: String,
         userParameters: [EnvironmentParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentProfileOutput {
         let input = CreateEnvironmentProfileInput(
             awsAccountId: awsAccountId, 
@@ -1343,7 +1343,7 @@ public struct DataZone: AWSService {
     /// Creates a metadata form type. Prerequisites:   The domain must exist and be in an ENABLED state.    The owning project must exist and be accessible.   The name must be unique within the domain.   For custom form types, to indicate that a field should be searchable, annotate it with @amazon.datazone#searchable. By default, searchable fields are indexed for semantic search, where related query terms will match the attribute value even if they are not stemmed or keyword matches. To indicate that a field should be indexed for lexical search (which disables semantic search but supports stemmed and partial matches), annotate it with @amazon.datazone#searchable(modes:["LEXICAL"]). To indicate that a field should be indexed for technical identifier search (for more information on technical identifier search, see: https://aws.amazon.com/blogs/big-data/streamline-data-discovery-with-precise-technical-identifier-search-in-amazon-sagemaker-unified-studio/), annotate it with @amazon.datazone#searchable(modes:["TECHNICAL"]). To denote that a field will store glossary term ids (which are filterable via the Search/SearchListings APIs), annotate it with @amazon.datazone#glossaryterm("${GLOSSARY_ID}"), where ${GLOSSARY_ID} is the id of the glossary that the glossary terms stored in the field belong to.
     @Sendable
     @inlinable
-    public func createFormType(_ input: CreateFormTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFormTypeOutput {
+    public func createFormType(_ input: CreateFormTypeInput, logger: Logger = .current) async throws -> CreateFormTypeOutput {
         try await self.client.execute(
             operation: "CreateFormType", 
             path: "/v2/domains/{domainIdentifier}/form-types", 
@@ -1371,7 +1371,7 @@ public struct DataZone: AWSService {
         name: String,
         owningProjectIdentifier: String,
         status: FormTypeStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFormTypeOutput {
         let input = CreateFormTypeInput(
             description: description, 
@@ -1387,7 +1387,7 @@ public struct DataZone: AWSService {
     /// Creates an Amazon DataZone business glossary. Specifies that this is a create glossary policy. A glossary serves as the central repository for business terminology and definitions within an organization. It helps establish and maintain a common language across different departments and teams, reducing miscommunication and ensuring consistent interpretation of business concepts. Glossaries can include hierarchical relationships between terms, cross-references, and links to actual data assets, making them invaluable for both business users and technical teams trying to understand and use data correctly. Prerequisites:   Domain must exist and be in an active state.    Owning project must exist and be accessible by the caller.   The glossary name must be unique within the domain.
     @Sendable
     @inlinable
-    public func createGlossary(_ input: CreateGlossaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlossaryOutput {
+    public func createGlossary(_ input: CreateGlossaryInput, logger: Logger = .current) async throws -> CreateGlossaryOutput {
         try await self.client.execute(
             operation: "CreateGlossary", 
             path: "/v2/domains/{domainIdentifier}/glossaries", 
@@ -1417,7 +1417,7 @@ public struct DataZone: AWSService {
         owningProjectIdentifier: String,
         status: GlossaryStatus? = nil,
         usageRestrictions: [GlossaryUsageRestriction]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlossaryOutput {
         let input = CreateGlossaryInput(
             clientToken: clientToken, 
@@ -1434,7 +1434,7 @@ public struct DataZone: AWSService {
     /// Creates a business glossary term. A glossary term represents an individual entry within the Amazon DataZone glossary, serving as a standardized definition for a specific business concept or data element. Each term can include rich metadata such as detailed definitions, synonyms, related terms, and usage examples. Glossary terms can be linked directly to data assets, providing business context to technical data elements. This linking capability helps users understand the business meaning of data fields and ensures consistent interpretation across different systems and teams. Terms can also have relationships with other terms, creating a semantic network that reflects the complexity of business concepts. Prerequisites:   Domain must exist.    Glossary must exist.   The term name must be unique within the glossary.   Ensure term does not conflict with existing terms in hierarchy.
     @Sendable
     @inlinable
-    public func createGlossaryTerm(_ input: CreateGlossaryTermInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlossaryTermOutput {
+    public func createGlossaryTerm(_ input: CreateGlossaryTermInput, logger: Logger = .current) async throws -> CreateGlossaryTermOutput {
         try await self.client.execute(
             operation: "CreateGlossaryTerm", 
             path: "/v2/domains/{domainIdentifier}/glossary-terms", 
@@ -1466,7 +1466,7 @@ public struct DataZone: AWSService {
         shortDescription: String? = nil,
         status: GlossaryTermStatus? = nil,
         termRelations: TermRelations? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlossaryTermOutput {
         let input = CreateGlossaryTermInput(
             clientToken: clientToken, 
@@ -1484,7 +1484,7 @@ public struct DataZone: AWSService {
     /// Creates a group profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func createGroupProfile(_ input: CreateGroupProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupProfileOutput {
+    public func createGroupProfile(_ input: CreateGroupProfileInput, logger: Logger = .current) async throws -> CreateGroupProfileOutput {
         try await self.client.execute(
             operation: "CreateGroupProfile", 
             path: "/v2/domains/{domainIdentifier}/group-profiles", 
@@ -1508,7 +1508,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         groupIdentifier: String? = nil,
         rolePrincipalArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupProfileOutput {
         let input = CreateGroupProfileInput(
             clientToken: clientToken, 
@@ -1522,7 +1522,7 @@ public struct DataZone: AWSService {
     /// Publishes a listing (a record of an asset at a given time) or removes a listing from the catalog.
     @Sendable
     @inlinable
-    public func createListingChangeSet(_ input: CreateListingChangeSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateListingChangeSetOutput {
+    public func createListingChangeSet(_ input: CreateListingChangeSetInput, logger: Logger = .current) async throws -> CreateListingChangeSetOutput {
         try await self.client.execute(
             operation: "CreateListingChangeSet", 
             path: "/v2/domains/{domainIdentifier}/listings/change-set", 
@@ -1550,7 +1550,7 @@ public struct DataZone: AWSService {
         entityIdentifier: String,
         entityRevision: String? = nil,
         entityType: EntityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateListingChangeSetOutput {
         let input = CreateListingChangeSetInput(
             action: action, 
@@ -1566,7 +1566,7 @@ public struct DataZone: AWSService {
     /// Creates a notebook in Amazon SageMaker Unified Studio. A notebook is a collaborative document within a project that contains code cells for interactive computing.
     @Sendable
     @inlinable
-    public func createNotebook(_ input: CreateNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotebookOutput {
+    public func createNotebook(_ input: CreateNotebookInput, logger: Logger = .current) async throws -> CreateNotebookOutput {
         try await self.client.execute(
             operation: "CreateNotebook", 
             path: "/v2/domains/{domainIdentifier}/notebooks", 
@@ -1598,7 +1598,7 @@ public struct DataZone: AWSService {
         owningProjectIdentifier: String,
         parameters: [String: String]? = nil,
         type: NotebookType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotebookOutput {
         let input = CreateNotebookInput(
             clientToken: clientToken, 
@@ -1616,7 +1616,7 @@ public struct DataZone: AWSService {
     /// Creates an Amazon DataZone project.
     @Sendable
     @inlinable
-    public func createProject(_ input: CreateProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectOutput {
+    public func createProject(_ input: CreateProjectInput, logger: Logger = .current) async throws -> CreateProjectOutput {
         try await self.client.execute(
             operation: "CreateProject", 
             path: "/v2/domains/{domainIdentifier}/projects", 
@@ -1654,7 +1654,7 @@ public struct DataZone: AWSService {
         projectProfileId: String? = nil,
         resourceTags: [String: String]? = nil,
         userParameters: [EnvironmentConfigurationUserParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectOutput {
         let input = CreateProjectInput(
             description: description, 
@@ -1675,7 +1675,7 @@ public struct DataZone: AWSService {
     /// Creates a project membership in Amazon DataZone.
     @Sendable
     @inlinable
-    public func createProjectMembership(_ input: CreateProjectMembershipInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectMembershipOutput {
+    public func createProjectMembership(_ input: CreateProjectMembershipInput, logger: Logger = .current) async throws -> CreateProjectMembershipOutput {
         try await self.client.execute(
             operation: "CreateProjectMembership", 
             path: "/v2/domains/{domainIdentifier}/projects/{projectIdentifier}/createMembership", 
@@ -1699,7 +1699,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         member: Member,
         projectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectMembershipOutput {
         let input = CreateProjectMembershipInput(
             designation: designation, 
@@ -1713,7 +1713,7 @@ public struct DataZone: AWSService {
     /// Creates a project profile.
     @Sendable
     @inlinable
-    public func createProjectProfile(_ input: CreateProjectProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectProfileOutput {
+    public func createProjectProfile(_ input: CreateProjectProfileInput, logger: Logger = .current) async throws -> CreateProjectProfileOutput {
         try await self.client.execute(
             operation: "CreateProjectProfile", 
             path: "/v2/domains/{domainIdentifier}/project-profiles", 
@@ -1747,7 +1747,7 @@ public struct DataZone: AWSService {
         projectResourceTags: [ResourceTagParameter]? = nil,
         projectResourceTagsDescription: String? = nil,
         status: Status? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectProfileOutput {
         let input = CreateProjectProfileInput(
             allowCustomProjectResourceTags: allowCustomProjectResourceTags, 
@@ -1766,7 +1766,7 @@ public struct DataZone: AWSService {
     /// Creates a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.
     @Sendable
     @inlinable
-    public func createRule(_ input: CreateRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleOutput {
+    public func createRule(_ input: CreateRuleInput, logger: Logger = .current) async throws -> CreateRuleOutput {
         try await self.client.execute(
             operation: "CreateRule", 
             path: "/v2/domains/{domainIdentifier}/rules", 
@@ -1798,7 +1798,7 @@ public struct DataZone: AWSService {
         name: String,
         scope: RuleScope,
         target: RuleTarget,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleOutput {
         let input = CreateRuleInput(
             action: action, 
@@ -1816,7 +1816,7 @@ public struct DataZone: AWSService {
     /// Creates a subsscription grant in Amazon DataZone.
     @Sendable
     @inlinable
-    public func createSubscriptionGrant(_ input: CreateSubscriptionGrantInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriptionGrantOutput {
+    public func createSubscriptionGrant(_ input: CreateSubscriptionGrantInput, logger: Logger = .current) async throws -> CreateSubscriptionGrantOutput {
         try await self.client.execute(
             operation: "CreateSubscriptionGrant", 
             path: "/v2/domains/{domainIdentifier}/subscription-grants", 
@@ -1844,7 +1844,7 @@ public struct DataZone: AWSService {
         environmentIdentifier: String,
         grantedEntity: GrantedEntityInput,
         subscriptionTargetIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriptionGrantOutput {
         let input = CreateSubscriptionGrantInput(
             assetTargetNames: assetTargetNames, 
@@ -1860,7 +1860,7 @@ public struct DataZone: AWSService {
     /// Creates a subscription request in Amazon DataZone.
     @Sendable
     @inlinable
-    public func createSubscriptionRequest(_ input: CreateSubscriptionRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriptionRequestOutput {
+    public func createSubscriptionRequest(_ input: CreateSubscriptionRequestInput, logger: Logger = .current) async throws -> CreateSubscriptionRequestOutput {
         try await self.client.execute(
             operation: "CreateSubscriptionRequest", 
             path: "/v2/domains/{domainIdentifier}/subscription-requests", 
@@ -1892,7 +1892,7 @@ public struct DataZone: AWSService {
         requestReason: String,
         subscribedListings: [SubscribedListingInput],
         subscribedPrincipals: [SubscribedPrincipalInput],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriptionRequestOutput {
         let input = CreateSubscriptionRequestInput(
             assetPermissions: assetPermissions, 
@@ -1910,7 +1910,7 @@ public struct DataZone: AWSService {
     /// Creates a subscription target in Amazon DataZone.
     @Sendable
     @inlinable
-    public func createSubscriptionTarget(_ input: CreateSubscriptionTargetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriptionTargetOutput {
+    public func createSubscriptionTarget(_ input: CreateSubscriptionTargetInput, logger: Logger = .current) async throws -> CreateSubscriptionTargetOutput {
         try await self.client.execute(
             operation: "CreateSubscriptionTarget", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets", 
@@ -1948,7 +1948,7 @@ public struct DataZone: AWSService {
         subscriptionGrantCreationMode: SubscriptionGrantCreationMode? = nil,
         subscriptionTargetConfig: [SubscriptionTargetForm],
         type: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriptionTargetOutput {
         let input = CreateSubscriptionTargetInput(
             applicableAssetTypes: applicableAssetTypes, 
@@ -1969,7 +1969,7 @@ public struct DataZone: AWSService {
     /// Creates a user profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func createUserProfile(_ input: CreateUserProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserProfileOutput {
+    public func createUserProfile(_ input: CreateUserProfileInput, logger: Logger = .current) async throws -> CreateUserProfileOutput {
         try await self.client.execute(
             operation: "CreateUserProfile", 
             path: "/v2/domains/{domainIdentifier}/user-profiles", 
@@ -1995,7 +1995,7 @@ public struct DataZone: AWSService {
         sessionName: String? = nil,
         userIdentifier: String,
         userType: UserType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserProfileOutput {
         let input = CreateUserProfileInput(
             clientToken: clientToken, 
@@ -2010,7 +2010,7 @@ public struct DataZone: AWSService {
     /// Deletes an account pool.
     @Sendable
     @inlinable
-    public func deleteAccountPool(_ input: DeleteAccountPoolInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountPoolOutput {
+    public func deleteAccountPool(_ input: DeleteAccountPoolInput, logger: Logger = .current) async throws -> DeleteAccountPoolOutput {
         try await self.client.execute(
             operation: "DeleteAccountPool", 
             path: "/v2/domains/{domainIdentifier}/account-pools/{identifier}", 
@@ -2030,7 +2030,7 @@ public struct DataZone: AWSService {
     public func deleteAccountPool(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccountPoolOutput {
         let input = DeleteAccountPoolInput(
             domainIdentifier: domainIdentifier, 
@@ -2042,7 +2042,7 @@ public struct DataZone: AWSService {
     /// Deletes an asset in Amazon DataZone.   --domain-identifier must refer to a valid and existing domain.    --identifier must refer to an existing asset in the specified domain.   Asset must not be referenced in any existing asset filters.   Asset must not be linked to any draft or published data product.   User must have delete permissions for the domain and project.
     @Sendable
     @inlinable
-    public func deleteAsset(_ input: DeleteAssetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetOutput {
+    public func deleteAsset(_ input: DeleteAssetInput, logger: Logger = .current) async throws -> DeleteAssetOutput {
         try await self.client.execute(
             operation: "DeleteAsset", 
             path: "/v2/domains/{domainIdentifier}/assets/{identifier}", 
@@ -2062,7 +2062,7 @@ public struct DataZone: AWSService {
     public func deleteAsset(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetOutput {
         let input = DeleteAssetInput(
             domainIdentifier: domainIdentifier, 
@@ -2074,7 +2074,7 @@ public struct DataZone: AWSService {
     /// Deletes an asset filter. Prerequisites:   The asset filter must exist.    The domain and asset must not have been deleted.   Ensure the --identifier refers to a valid filter ID.
     @Sendable
     @inlinable
-    public func deleteAssetFilter(_ input: DeleteAssetFilterInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAssetFilter(_ input: DeleteAssetFilterInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAssetFilter", 
             path: "/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters/{identifier}", 
@@ -2096,7 +2096,7 @@ public struct DataZone: AWSService {
         assetIdentifier: String,
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAssetFilterInput(
             assetIdentifier: assetIdentifier, 
@@ -2109,7 +2109,7 @@ public struct DataZone: AWSService {
     /// Deletes an asset type in Amazon DataZone. Prerequisites:   The asset type must exist in the domain.    You must have DeleteAssetType permission.   The asset type must not be in use (e.g., assigned to any asset). If used, deletion will fail.   You should retrieve the asset type using get-asset-type to confirm its presence before deletion.
     @Sendable
     @inlinable
-    public func deleteAssetType(_ input: DeleteAssetTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetTypeOutput {
+    public func deleteAssetType(_ input: DeleteAssetTypeInput, logger: Logger = .current) async throws -> DeleteAssetTypeOutput {
         try await self.client.execute(
             operation: "DeleteAssetType", 
             path: "/v2/domains/{domainIdentifier}/asset-types/{identifier}", 
@@ -2129,7 +2129,7 @@ public struct DataZone: AWSService {
     public func deleteAssetType(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetTypeOutput {
         let input = DeleteAssetTypeInput(
             domainIdentifier: domainIdentifier, 
@@ -2141,7 +2141,7 @@ public struct DataZone: AWSService {
     /// Deletes and connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionOutput {
+    public func deleteConnection(_ input: DeleteConnectionInput, logger: Logger = .current) async throws -> DeleteConnectionOutput {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/v2/domains/{domainIdentifier}/connections/{identifier}", 
@@ -2161,7 +2161,7 @@ public struct DataZone: AWSService {
     public func deleteConnection(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionOutput {
         let input = DeleteConnectionInput(
             domainIdentifier: domainIdentifier, 
@@ -2173,7 +2173,7 @@ public struct DataZone: AWSService {
     /// Deletes data export configuration for a domain. This operation does not delete the S3 table created by the PutDataExportConfiguration operation. To temporarily disable export without deleting the configuration, use the PutDataExportConfiguration operation with the --no-enable-export flag instead. This allows you to re-enable export for the same domain using the --enable-export flag without deleting S3 table.
     @Sendable
     @inlinable
-    public func deleteDataExportConfiguration(_ input: DeleteDataExportConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataExportConfigurationOutput {
+    public func deleteDataExportConfiguration(_ input: DeleteDataExportConfigurationInput, logger: Logger = .current) async throws -> DeleteDataExportConfigurationOutput {
         try await self.client.execute(
             operation: "DeleteDataExportConfiguration", 
             path: "/v2/domains/{domainIdentifier}/data-export-configuration", 
@@ -2191,7 +2191,7 @@ public struct DataZone: AWSService {
     @inlinable
     public func deleteDataExportConfiguration(
         domainIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataExportConfigurationOutput {
         let input = DeleteDataExportConfigurationInput(
             domainIdentifier: domainIdentifier
@@ -2202,7 +2202,7 @@ public struct DataZone: AWSService {
     /// Deletes a data product in Amazon DataZone. Prerequisites:   The data product must exist and not be deleted or archived.    The user must have delete permissions for the data product.   Domain and project must be active.
     @Sendable
     @inlinable
-    public func deleteDataProduct(_ input: DeleteDataProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataProductOutput {
+    public func deleteDataProduct(_ input: DeleteDataProductInput, logger: Logger = .current) async throws -> DeleteDataProductOutput {
         try await self.client.execute(
             operation: "DeleteDataProduct", 
             path: "/v2/domains/{domainIdentifier}/data-products/{identifier}", 
@@ -2222,7 +2222,7 @@ public struct DataZone: AWSService {
     public func deleteDataProduct(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataProductOutput {
         let input = DeleteDataProductInput(
             domainIdentifier: domainIdentifier, 
@@ -2234,7 +2234,7 @@ public struct DataZone: AWSService {
     /// Deletes a data source in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteDataSource(_ input: DeleteDataSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSourceOutput {
+    public func deleteDataSource(_ input: DeleteDataSourceInput, logger: Logger = .current) async throws -> DeleteDataSourceOutput {
         try await self.client.execute(
             operation: "DeleteDataSource", 
             path: "/v2/domains/{domainIdentifier}/data-sources/{identifier}", 
@@ -2256,7 +2256,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         retainPermissionsOnRevokeFailure: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSourceOutput {
         let input = DeleteDataSourceInput(
             domainIdentifier: domainIdentifier, 
@@ -2269,7 +2269,7 @@ public struct DataZone: AWSService {
     /// Deletes a Amazon DataZone domain.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainOutput {
+    public func deleteDomain(_ input: DeleteDomainInput, logger: Logger = .current) async throws -> DeleteDomainOutput {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/v2/domains/{identifier}", 
@@ -2293,7 +2293,7 @@ public struct DataZone: AWSService {
         clientToken: String? = DeleteDomainInput.idempotencyToken(),
         identifier: String,
         skipDeletionCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainOutput {
         let input = DeleteDomainInput(
             cascadeDelete: cascadeDelete, 
@@ -2307,7 +2307,7 @@ public struct DataZone: AWSService {
     /// Deletes a domain unit.
     @Sendable
     @inlinable
-    public func deleteDomainUnit(_ input: DeleteDomainUnitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainUnitOutput {
+    public func deleteDomainUnit(_ input: DeleteDomainUnitInput, logger: Logger = .current) async throws -> DeleteDomainUnitOutput {
         try await self.client.execute(
             operation: "DeleteDomainUnit", 
             path: "/v2/domains/{domainIdentifier}/domain-units/{identifier}", 
@@ -2327,7 +2327,7 @@ public struct DataZone: AWSService {
     public func deleteDomainUnit(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainUnitOutput {
         let input = DeleteDomainUnitInput(
             domainIdentifier: domainIdentifier, 
@@ -2339,7 +2339,7 @@ public struct DataZone: AWSService {
     /// Deletes an environment in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEnvironment(_ input: DeleteEnvironmentInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/v2/domains/{domainIdentifier}/environments/{identifier}", 
@@ -2359,7 +2359,7 @@ public struct DataZone: AWSService {
     public func deleteEnvironment(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEnvironmentInput(
             domainIdentifier: domainIdentifier, 
@@ -2371,7 +2371,7 @@ public struct DataZone: AWSService {
     /// Deletes an action for the environment, for example, deletes a console link for an analytics tool that is available in this environment.
     @Sendable
     @inlinable
-    public func deleteEnvironmentAction(_ input: DeleteEnvironmentActionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEnvironmentAction(_ input: DeleteEnvironmentActionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEnvironmentAction", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions/{identifier}", 
@@ -2393,7 +2393,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         environmentIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEnvironmentActionInput(
             domainIdentifier: domainIdentifier, 
@@ -2406,7 +2406,7 @@ public struct DataZone: AWSService {
     /// Deletes a blueprint in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteEnvironmentBlueprint(_ input: DeleteEnvironmentBlueprintInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEnvironmentBlueprint(_ input: DeleteEnvironmentBlueprintInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEnvironmentBlueprint", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprints/{identifier}", 
@@ -2426,7 +2426,7 @@ public struct DataZone: AWSService {
     public func deleteEnvironmentBlueprint(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEnvironmentBlueprintInput(
             domainIdentifier: domainIdentifier, 
@@ -2438,7 +2438,7 @@ public struct DataZone: AWSService {
     /// Deletes the blueprint configuration in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteEnvironmentBlueprintConfiguration(_ input: DeleteEnvironmentBlueprintConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentBlueprintConfigurationOutput {
+    public func deleteEnvironmentBlueprintConfiguration(_ input: DeleteEnvironmentBlueprintConfigurationInput, logger: Logger = .current) async throws -> DeleteEnvironmentBlueprintConfigurationOutput {
         try await self.client.execute(
             operation: "DeleteEnvironmentBlueprintConfiguration", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprint-configurations/{environmentBlueprintIdentifier}", 
@@ -2458,7 +2458,7 @@ public struct DataZone: AWSService {
     public func deleteEnvironmentBlueprintConfiguration(
         domainIdentifier: String,
         environmentBlueprintIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentBlueprintConfigurationOutput {
         let input = DeleteEnvironmentBlueprintConfigurationInput(
             domainIdentifier: domainIdentifier, 
@@ -2470,7 +2470,7 @@ public struct DataZone: AWSService {
     /// Deletes an environment profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteEnvironmentProfile(_ input: DeleteEnvironmentProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEnvironmentProfile(_ input: DeleteEnvironmentProfileInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEnvironmentProfile", 
             path: "/v2/domains/{domainIdentifier}/environment-profiles/{identifier}", 
@@ -2490,7 +2490,7 @@ public struct DataZone: AWSService {
     public func deleteEnvironmentProfile(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEnvironmentProfileInput(
             domainIdentifier: domainIdentifier, 
@@ -2502,7 +2502,7 @@ public struct DataZone: AWSService {
     /// Deletes and metadata form type in Amazon DataZone. Prerequisites:   The form type must exist in the domain.    The form type must not be in use by any asset types or assets.   The domain must be valid and accessible.   User must have delete permissions on the form type.   Any dependencies (such as linked asset types) must be removed first.
     @Sendable
     @inlinable
-    public func deleteFormType(_ input: DeleteFormTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFormTypeOutput {
+    public func deleteFormType(_ input: DeleteFormTypeInput, logger: Logger = .current) async throws -> DeleteFormTypeOutput {
         try await self.client.execute(
             operation: "DeleteFormType", 
             path: "/v2/domains/{domainIdentifier}/form-types/{formTypeIdentifier}", 
@@ -2522,7 +2522,7 @@ public struct DataZone: AWSService {
     public func deleteFormType(
         domainIdentifier: String,
         formTypeIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFormTypeOutput {
         let input = DeleteFormTypeInput(
             domainIdentifier: domainIdentifier, 
@@ -2534,7 +2534,7 @@ public struct DataZone: AWSService {
     /// Deletes a business glossary in Amazon DataZone. Prerequisites:   The glossary must be in DISABLED state.    The glossary must not have any glossary terms associated with it.   The glossary must exist in the specified domain.   The caller must have the datazone:DeleteGlossary permission in the domain and glossary.   Glossary should not be linked to any active metadata forms.
     @Sendable
     @inlinable
-    public func deleteGlossary(_ input: DeleteGlossaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlossaryOutput {
+    public func deleteGlossary(_ input: DeleteGlossaryInput, logger: Logger = .current) async throws -> DeleteGlossaryOutput {
         try await self.client.execute(
             operation: "DeleteGlossary", 
             path: "/v2/domains/{domainIdentifier}/glossaries/{identifier}", 
@@ -2554,7 +2554,7 @@ public struct DataZone: AWSService {
     public func deleteGlossary(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGlossaryOutput {
         let input = DeleteGlossaryInput(
             domainIdentifier: domainIdentifier, 
@@ -2566,7 +2566,7 @@ public struct DataZone: AWSService {
     /// Deletes a business glossary term in Amazon DataZone. Prerequisites:   Glossary term must exist and be active.    The term must not be linked to other assets or child terms.   Caller must have delete permissions in the domain/glossary.   Ensure all associations (such as to assets or parent terms) are removed before deletion.
     @Sendable
     @inlinable
-    public func deleteGlossaryTerm(_ input: DeleteGlossaryTermInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlossaryTermOutput {
+    public func deleteGlossaryTerm(_ input: DeleteGlossaryTermInput, logger: Logger = .current) async throws -> DeleteGlossaryTermOutput {
         try await self.client.execute(
             operation: "DeleteGlossaryTerm", 
             path: "/v2/domains/{domainIdentifier}/glossary-terms/{identifier}", 
@@ -2586,7 +2586,7 @@ public struct DataZone: AWSService {
     public func deleteGlossaryTerm(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGlossaryTermOutput {
         let input = DeleteGlossaryTermInput(
             domainIdentifier: domainIdentifier, 
@@ -2598,7 +2598,7 @@ public struct DataZone: AWSService {
     /// Deletes the specified lineage event.
     @Sendable
     @inlinable
-    public func deleteLineageEvent(_ input: DeleteLineageEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLineageEventOutput {
+    public func deleteLineageEvent(_ input: DeleteLineageEventInput, logger: Logger = .current) async throws -> DeleteLineageEventOutput {
         try await self.client.execute(
             operation: "DeleteLineageEvent", 
             path: "/v2/domains/{domainIdentifier}/lineage/events/{identifier}", 
@@ -2618,7 +2618,7 @@ public struct DataZone: AWSService {
     public func deleteLineageEvent(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLineageEventOutput {
         let input = DeleteLineageEventInput(
             domainIdentifier: domainIdentifier, 
@@ -2630,7 +2630,7 @@ public struct DataZone: AWSService {
     /// Deletes a listing (a record of an asset at a given time).
     @Sendable
     @inlinable
-    public func deleteListing(_ input: DeleteListingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteListingOutput {
+    public func deleteListing(_ input: DeleteListingInput, logger: Logger = .current) async throws -> DeleteListingOutput {
         try await self.client.execute(
             operation: "DeleteListing", 
             path: "/v2/domains/{domainIdentifier}/listings/{identifier}", 
@@ -2650,7 +2650,7 @@ public struct DataZone: AWSService {
     public func deleteListing(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteListingOutput {
         let input = DeleteListingInput(
             domainIdentifier: domainIdentifier, 
@@ -2662,7 +2662,7 @@ public struct DataZone: AWSService {
     /// Deletes a notebook in Amazon SageMaker Unified Studio.
     @Sendable
     @inlinable
-    public func deleteNotebook(_ input: DeleteNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNotebookOutput {
+    public func deleteNotebook(_ input: DeleteNotebookInput, logger: Logger = .current) async throws -> DeleteNotebookOutput {
         try await self.client.execute(
             operation: "DeleteNotebook", 
             path: "/v2/domains/{domainIdentifier}/notebooks/{identifier}", 
@@ -2682,7 +2682,7 @@ public struct DataZone: AWSService {
     public func deleteNotebook(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNotebookOutput {
         let input = DeleteNotebookInput(
             domainIdentifier: domainIdentifier, 
@@ -2694,7 +2694,7 @@ public struct DataZone: AWSService {
     /// Deletes a project in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteProject(_ input: DeleteProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectOutput {
+    public func deleteProject(_ input: DeleteProjectInput, logger: Logger = .current) async throws -> DeleteProjectOutput {
         try await self.client.execute(
             operation: "DeleteProject", 
             path: "/v2/domains/{domainIdentifier}/projects/{identifier}", 
@@ -2716,7 +2716,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         skipDeletionCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectOutput {
         let input = DeleteProjectInput(
             domainIdentifier: domainIdentifier, 
@@ -2729,7 +2729,7 @@ public struct DataZone: AWSService {
     /// Deletes project membership in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteProjectMembership(_ input: DeleteProjectMembershipInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectMembershipOutput {
+    public func deleteProjectMembership(_ input: DeleteProjectMembershipInput, logger: Logger = .current) async throws -> DeleteProjectMembershipOutput {
         try await self.client.execute(
             operation: "DeleteProjectMembership", 
             path: "/v2/domains/{domainIdentifier}/projects/{projectIdentifier}/deleteMembership", 
@@ -2751,7 +2751,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         member: Member,
         projectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectMembershipOutput {
         let input = DeleteProjectMembershipInput(
             domainIdentifier: domainIdentifier, 
@@ -2764,7 +2764,7 @@ public struct DataZone: AWSService {
     /// Deletes a project profile.
     @Sendable
     @inlinable
-    public func deleteProjectProfile(_ input: DeleteProjectProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectProfileOutput {
+    public func deleteProjectProfile(_ input: DeleteProjectProfileInput, logger: Logger = .current) async throws -> DeleteProjectProfileOutput {
         try await self.client.execute(
             operation: "DeleteProjectProfile", 
             path: "/v2/domains/{domainIdentifier}/project-profiles/{identifier}", 
@@ -2784,7 +2784,7 @@ public struct DataZone: AWSService {
     public func deleteProjectProfile(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectProfileOutput {
         let input = DeleteProjectProfileInput(
             domainIdentifier: domainIdentifier, 
@@ -2796,7 +2796,7 @@ public struct DataZone: AWSService {
     /// Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.
     @Sendable
     @inlinable
-    public func deleteRule(_ input: DeleteRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleOutput {
+    public func deleteRule(_ input: DeleteRuleInput, logger: Logger = .current) async throws -> DeleteRuleOutput {
         try await self.client.execute(
             operation: "DeleteRule", 
             path: "/v2/domains/{domainIdentifier}/rules/{identifier}", 
@@ -2816,7 +2816,7 @@ public struct DataZone: AWSService {
     public func deleteRule(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleOutput {
         let input = DeleteRuleInput(
             domainIdentifier: domainIdentifier, 
@@ -2828,7 +2828,7 @@ public struct DataZone: AWSService {
     /// Deletes and subscription grant in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteSubscriptionGrant(_ input: DeleteSubscriptionGrantInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSubscriptionGrantOutput {
+    public func deleteSubscriptionGrant(_ input: DeleteSubscriptionGrantInput, logger: Logger = .current) async throws -> DeleteSubscriptionGrantOutput {
         try await self.client.execute(
             operation: "DeleteSubscriptionGrant", 
             path: "/v2/domains/{domainIdentifier}/subscription-grants/{identifier}", 
@@ -2848,7 +2848,7 @@ public struct DataZone: AWSService {
     public func deleteSubscriptionGrant(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSubscriptionGrantOutput {
         let input = DeleteSubscriptionGrantInput(
             domainIdentifier: domainIdentifier, 
@@ -2860,7 +2860,7 @@ public struct DataZone: AWSService {
     /// Deletes a subscription request in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteSubscriptionRequest(_ input: DeleteSubscriptionRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSubscriptionRequest(_ input: DeleteSubscriptionRequestInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSubscriptionRequest", 
             path: "/v2/domains/{domainIdentifier}/subscription-requests/{identifier}", 
@@ -2880,7 +2880,7 @@ public struct DataZone: AWSService {
     public func deleteSubscriptionRequest(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSubscriptionRequestInput(
             domainIdentifier: domainIdentifier, 
@@ -2892,7 +2892,7 @@ public struct DataZone: AWSService {
     /// Deletes a subscription target in Amazon DataZone.
     @Sendable
     @inlinable
-    public func deleteSubscriptionTarget(_ input: DeleteSubscriptionTargetInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSubscriptionTarget(_ input: DeleteSubscriptionTargetInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSubscriptionTarget", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets/{identifier}", 
@@ -2914,7 +2914,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         environmentIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSubscriptionTargetInput(
             domainIdentifier: domainIdentifier, 
@@ -2927,7 +2927,7 @@ public struct DataZone: AWSService {
     /// Deletes the specified time series form for the specified asset.
     @Sendable
     @inlinable
-    public func deleteTimeSeriesDataPoints(_ input: DeleteTimeSeriesDataPointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTimeSeriesDataPointsOutput {
+    public func deleteTimeSeriesDataPoints(_ input: DeleteTimeSeriesDataPointsInput, logger: Logger = .current) async throws -> DeleteTimeSeriesDataPointsOutput {
         try await self.client.execute(
             operation: "DeleteTimeSeriesDataPoints", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/time-series-data-points", 
@@ -2953,7 +2953,7 @@ public struct DataZone: AWSService {
         entityIdentifier: String,
         entityType: TimeSeriesEntityType,
         formName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTimeSeriesDataPointsOutput {
         let input = DeleteTimeSeriesDataPointsInput(
             clientToken: clientToken, 
@@ -2968,7 +2968,7 @@ public struct DataZone: AWSService {
     /// Disassociates the environment role in Amazon DataZone.
     @Sendable
     @inlinable
-    public func disassociateEnvironmentRole(_ input: DisassociateEnvironmentRoleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateEnvironmentRoleOutput {
+    public func disassociateEnvironmentRole(_ input: DisassociateEnvironmentRoleInput, logger: Logger = .current) async throws -> DisassociateEnvironmentRoleOutput {
         try await self.client.execute(
             operation: "DisassociateEnvironmentRole", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/roles/{environmentRoleArn}", 
@@ -2990,7 +2990,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         environmentIdentifier: String,
         environmentRoleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateEnvironmentRoleOutput {
         let input = DisassociateEnvironmentRoleInput(
             domainIdentifier: domainIdentifier, 
@@ -3003,7 +3003,7 @@ public struct DataZone: AWSService {
     /// Disassociates restricted terms from an asset.
     @Sendable
     @inlinable
-    public func disassociateGovernedTerms(_ input: DisassociateGovernedTermsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateGovernedTermsOutput {
+    public func disassociateGovernedTerms(_ input: DisassociateGovernedTermsInput, logger: Logger = .current) async throws -> DisassociateGovernedTermsOutput {
         try await self.client.execute(
             operation: "DisassociateGovernedTerms", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/disassociate-governed-terms", 
@@ -3027,7 +3027,7 @@ public struct DataZone: AWSService {
         entityIdentifier: String,
         entityType: GovernedEntityType,
         governedGlossaryTerms: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateGovernedTermsOutput {
         let input = DisassociateGovernedTermsInput(
             domainIdentifier: domainIdentifier, 
@@ -3041,7 +3041,7 @@ public struct DataZone: AWSService {
     /// Gets the details of the account pool.
     @Sendable
     @inlinable
-    public func getAccountPool(_ input: GetAccountPoolInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountPoolOutput {
+    public func getAccountPool(_ input: GetAccountPoolInput, logger: Logger = .current) async throws -> GetAccountPoolOutput {
         try await self.client.execute(
             operation: "GetAccountPool", 
             path: "/v2/domains/{domainIdentifier}/account-pools/{identifier}", 
@@ -3061,7 +3061,7 @@ public struct DataZone: AWSService {
     public func getAccountPool(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountPoolOutput {
         let input = GetAccountPoolInput(
             domainIdentifier: domainIdentifier, 
@@ -3073,7 +3073,7 @@ public struct DataZone: AWSService {
     /// Gets an Amazon DataZone asset. An asset is the fundamental building block in Amazon DataZone, representing any data resource that needs to be cataloged and managed. It can take many forms, from Amazon S3 buckets and database tables to dashboards and machine learning models. Each asset contains comprehensive metadata about the resource, including its location, schema, ownership, and lineage information. Assets are essential for organizing and managing data resources across an organization, making them discoverable and usable while maintaining proper governance. Before using the Amazon DataZone GetAsset command, ensure the following prerequisites are met:   Domain identifier must exist and be valid   Asset identifier must exist   User must have the required permissions to perform the action
     @Sendable
     @inlinable
-    public func getAsset(_ input: GetAssetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetOutput {
+    public func getAsset(_ input: GetAssetInput, logger: Logger = .current) async throws -> GetAssetOutput {
         try await self.client.execute(
             operation: "GetAsset", 
             path: "/v2/domains/{domainIdentifier}/assets/{identifier}", 
@@ -3095,7 +3095,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetOutput {
         let input = GetAssetInput(
             domainIdentifier: domainIdentifier, 
@@ -3108,7 +3108,7 @@ public struct DataZone: AWSService {
     /// Gets an asset filter. Prerequisites:   Domain (--domain-identifier), asset (--asset-identifier), and filter (--identifier) must all exist.    The asset filter should not have been deleted.   The asset must still exist (since the filter is linked to it).
     @Sendable
     @inlinable
-    public func getAssetFilter(_ input: GetAssetFilterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetFilterOutput {
+    public func getAssetFilter(_ input: GetAssetFilterInput, logger: Logger = .current) async throws -> GetAssetFilterOutput {
         try await self.client.execute(
             operation: "GetAssetFilter", 
             path: "/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters/{identifier}", 
@@ -3130,7 +3130,7 @@ public struct DataZone: AWSService {
         assetIdentifier: String,
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetFilterOutput {
         let input = GetAssetFilterInput(
             assetIdentifier: assetIdentifier, 
@@ -3143,7 +3143,7 @@ public struct DataZone: AWSService {
     /// Gets an Amazon DataZone asset type. Asset types define the categories and characteristics of different kinds of data assets within Amazon DataZone.. They determine what metadata fields are required, what operations are possible, and how the asset integrates with other Amazon Web Services services. Asset types can range from built-in types like Amazon S3 buckets and Amazon Web Services Glue tables to custom types defined for specific organizational needs. Understanding asset types is crucial for properly organizing and managing different kinds of data resources. Prerequisites:   The asset type with identifier must exist in the domain. ResourceNotFoundException.   You must have the GetAssetType permission.   Ensure the domain-identifier value is correct and accessible.
     @Sendable
     @inlinable
-    public func getAssetType(_ input: GetAssetTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetTypeOutput {
+    public func getAssetType(_ input: GetAssetTypeInput, logger: Logger = .current) async throws -> GetAssetTypeOutput {
         try await self.client.execute(
             operation: "GetAssetType", 
             path: "/v2/domains/{domainIdentifier}/asset-types/{identifier}", 
@@ -3165,7 +3165,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetTypeOutput {
         let input = GetAssetTypeInput(
             domainIdentifier: domainIdentifier, 
@@ -3178,7 +3178,7 @@ public struct DataZone: AWSService {
     /// Gets a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services.
     @Sendable
     @inlinable
-    public func getConnection(_ input: GetConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionOutput {
+    public func getConnection(_ input: GetConnectionInput, logger: Logger = .current) async throws -> GetConnectionOutput {
         try await self.client.execute(
             operation: "GetConnection", 
             path: "/v2/domains/{domainIdentifier}/connections/{identifier}", 
@@ -3200,7 +3200,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         withSecret: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionOutput {
         let input = GetConnectionInput(
             domainIdentifier: domainIdentifier, 
@@ -3213,7 +3213,7 @@ public struct DataZone: AWSService {
     /// Gets data export configuration details.
     @Sendable
     @inlinable
-    public func getDataExportConfiguration(_ input: GetDataExportConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataExportConfigurationOutput {
+    public func getDataExportConfiguration(_ input: GetDataExportConfigurationInput, logger: Logger = .current) async throws -> GetDataExportConfigurationOutput {
         try await self.client.execute(
             operation: "GetDataExportConfiguration", 
             path: "/v2/domains/{domainIdentifier}/data-export-configuration", 
@@ -3231,7 +3231,7 @@ public struct DataZone: AWSService {
     @inlinable
     public func getDataExportConfiguration(
         domainIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataExportConfigurationOutput {
         let input = GetDataExportConfigurationInput(
             domainIdentifier: domainIdentifier
@@ -3242,7 +3242,7 @@ public struct DataZone: AWSService {
     /// Gets the data product. Prerequisites:   The data product ID must exist.    The domain must be valid and accessible.   User must have read or discovery permissions for the data product.
     @Sendable
     @inlinable
-    public func getDataProduct(_ input: GetDataProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataProductOutput {
+    public func getDataProduct(_ input: GetDataProductInput, logger: Logger = .current) async throws -> GetDataProductOutput {
         try await self.client.execute(
             operation: "GetDataProduct", 
             path: "/v2/domains/{domainIdentifier}/data-products/{identifier}", 
@@ -3264,7 +3264,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataProductOutput {
         let input = GetDataProductInput(
             domainIdentifier: domainIdentifier, 
@@ -3277,7 +3277,7 @@ public struct DataZone: AWSService {
     /// Gets an Amazon DataZone data source.
     @Sendable
     @inlinable
-    public func getDataSource(_ input: GetDataSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSourceOutput {
+    public func getDataSource(_ input: GetDataSourceInput, logger: Logger = .current) async throws -> GetDataSourceOutput {
         try await self.client.execute(
             operation: "GetDataSource", 
             path: "/v2/domains/{domainIdentifier}/data-sources/{identifier}", 
@@ -3297,7 +3297,7 @@ public struct DataZone: AWSService {
     public func getDataSource(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSourceOutput {
         let input = GetDataSourceInput(
             domainIdentifier: domainIdentifier, 
@@ -3309,7 +3309,7 @@ public struct DataZone: AWSService {
     /// Gets an Amazon DataZone data source run.
     @Sendable
     @inlinable
-    public func getDataSourceRun(_ input: GetDataSourceRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSourceRunOutput {
+    public func getDataSourceRun(_ input: GetDataSourceRunInput, logger: Logger = .current) async throws -> GetDataSourceRunOutput {
         try await self.client.execute(
             operation: "GetDataSourceRun", 
             path: "/v2/domains/{domainIdentifier}/data-source-runs/{identifier}", 
@@ -3329,7 +3329,7 @@ public struct DataZone: AWSService {
     public func getDataSourceRun(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSourceRunOutput {
         let input = GetDataSourceRunInput(
             domainIdentifier: domainIdentifier, 
@@ -3341,7 +3341,7 @@ public struct DataZone: AWSService {
     /// Gets an Amazon DataZone domain.
     @Sendable
     @inlinable
-    public func getDomain(_ input: GetDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainOutput {
+    public func getDomain(_ input: GetDomainInput, logger: Logger = .current) async throws -> GetDomainOutput {
         try await self.client.execute(
             operation: "GetDomain", 
             path: "/v2/domains/{identifier}", 
@@ -3359,7 +3359,7 @@ public struct DataZone: AWSService {
     @inlinable
     public func getDomain(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainOutput {
         let input = GetDomainInput(
             identifier: identifier
@@ -3370,7 +3370,7 @@ public struct DataZone: AWSService {
     /// Gets the details of the specified domain unit.
     @Sendable
     @inlinable
-    public func getDomainUnit(_ input: GetDomainUnitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainUnitOutput {
+    public func getDomainUnit(_ input: GetDomainUnitInput, logger: Logger = .current) async throws -> GetDomainUnitOutput {
         try await self.client.execute(
             operation: "GetDomainUnit", 
             path: "/v2/domains/{domainIdentifier}/domain-units/{identifier}", 
@@ -3390,7 +3390,7 @@ public struct DataZone: AWSService {
     public func getDomainUnit(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainUnitOutput {
         let input = GetDomainUnitInput(
             domainIdentifier: domainIdentifier, 
@@ -3402,7 +3402,7 @@ public struct DataZone: AWSService {
     /// Gets an Amazon DataZone environment.
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentOutput {
+    public func getEnvironment(_ input: GetEnvironmentInput, logger: Logger = .current) async throws -> GetEnvironmentOutput {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/v2/domains/{domainIdentifier}/environments/{identifier}", 
@@ -3422,7 +3422,7 @@ public struct DataZone: AWSService {
     public func getEnvironment(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentOutput {
         let input = GetEnvironmentInput(
             domainIdentifier: domainIdentifier, 
@@ -3434,7 +3434,7 @@ public struct DataZone: AWSService {
     /// Gets the specified environment action.
     @Sendable
     @inlinable
-    public func getEnvironmentAction(_ input: GetEnvironmentActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentActionOutput {
+    public func getEnvironmentAction(_ input: GetEnvironmentActionInput, logger: Logger = .current) async throws -> GetEnvironmentActionOutput {
         try await self.client.execute(
             operation: "GetEnvironmentAction", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions/{identifier}", 
@@ -3456,7 +3456,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         environmentIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentActionOutput {
         let input = GetEnvironmentActionInput(
             domainIdentifier: domainIdentifier, 
@@ -3469,7 +3469,7 @@ public struct DataZone: AWSService {
     /// Gets an Amazon DataZone blueprint.
     @Sendable
     @inlinable
-    public func getEnvironmentBlueprint(_ input: GetEnvironmentBlueprintInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentBlueprintOutput {
+    public func getEnvironmentBlueprint(_ input: GetEnvironmentBlueprintInput, logger: Logger = .current) async throws -> GetEnvironmentBlueprintOutput {
         try await self.client.execute(
             operation: "GetEnvironmentBlueprint", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprints/{identifier}", 
@@ -3489,7 +3489,7 @@ public struct DataZone: AWSService {
     public func getEnvironmentBlueprint(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentBlueprintOutput {
         let input = GetEnvironmentBlueprintInput(
             domainIdentifier: domainIdentifier, 
@@ -3501,7 +3501,7 @@ public struct DataZone: AWSService {
     /// Gets the blueprint configuration in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getEnvironmentBlueprintConfiguration(_ input: GetEnvironmentBlueprintConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentBlueprintConfigurationOutput {
+    public func getEnvironmentBlueprintConfiguration(_ input: GetEnvironmentBlueprintConfigurationInput, logger: Logger = .current) async throws -> GetEnvironmentBlueprintConfigurationOutput {
         try await self.client.execute(
             operation: "GetEnvironmentBlueprintConfiguration", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprint-configurations/{environmentBlueprintIdentifier}", 
@@ -3521,7 +3521,7 @@ public struct DataZone: AWSService {
     public func getEnvironmentBlueprintConfiguration(
         domainIdentifier: String,
         environmentBlueprintIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentBlueprintConfigurationOutput {
         let input = GetEnvironmentBlueprintConfigurationInput(
             domainIdentifier: domainIdentifier, 
@@ -3533,7 +3533,7 @@ public struct DataZone: AWSService {
     /// Gets the credentials of an environment in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getEnvironmentCredentials(_ input: GetEnvironmentCredentialsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentCredentialsOutput {
+    public func getEnvironmentCredentials(_ input: GetEnvironmentCredentialsInput, logger: Logger = .current) async throws -> GetEnvironmentCredentialsOutput {
         try await self.client.execute(
             operation: "GetEnvironmentCredentials", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/credentials", 
@@ -3553,7 +3553,7 @@ public struct DataZone: AWSService {
     public func getEnvironmentCredentials(
         domainIdentifier: String,
         environmentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentCredentialsOutput {
         let input = GetEnvironmentCredentialsInput(
             domainIdentifier: domainIdentifier, 
@@ -3565,7 +3565,7 @@ public struct DataZone: AWSService {
     /// Gets an evinronment profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getEnvironmentProfile(_ input: GetEnvironmentProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentProfileOutput {
+    public func getEnvironmentProfile(_ input: GetEnvironmentProfileInput, logger: Logger = .current) async throws -> GetEnvironmentProfileOutput {
         try await self.client.execute(
             operation: "GetEnvironmentProfile", 
             path: "/v2/domains/{domainIdentifier}/environment-profiles/{identifier}", 
@@ -3585,7 +3585,7 @@ public struct DataZone: AWSService {
     public func getEnvironmentProfile(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentProfileOutput {
         let input = GetEnvironmentProfileInput(
             domainIdentifier: domainIdentifier, 
@@ -3597,7 +3597,7 @@ public struct DataZone: AWSService {
     /// Gets a metadata form type in Amazon DataZone. Form types define the structure and validation rules for collecting metadata about assets in Amazon DataZone. They act as templates that ensure consistent metadata capture across similar types of assets, while allowing for customization to meet specific organizational needs. Form types can include required fields, validation rules, and dependencies, helping maintain high-quality metadata that makes data assets more discoverable and usable.   The form type with the specified identifier must exist in the given domain.    The domain must be valid and active.   User must have permission on the form type.   The form type should not be deleted or in an invalid state.   One use case for this API is to determine whether a form field is indexed for search.  A searchable field will be annotated with @amazon.datazone#searchable. By default, searchable fields are indexed for semantic search, where related query terms will match the attribute value even if they are not stemmed or keyword matches. If a field is indexed technical identifier search, it will be annotated with @amazon.datazone#searchable(modes:["TECHNICAL"]). If a field is indexed for lexical search (supports stemmed and prefix matches but not semantic matches), it will be annotated with @amazon.datazone#searchable(modes:["LEXICAL"]). A field storing glossary term IDs (which is filterable) will be annotated with @amazon.datazone#glossaryterm("${glossaryId}").
     @Sendable
     @inlinable
-    public func getFormType(_ input: GetFormTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFormTypeOutput {
+    public func getFormType(_ input: GetFormTypeInput, logger: Logger = .current) async throws -> GetFormTypeOutput {
         try await self.client.execute(
             operation: "GetFormType", 
             path: "/v2/domains/{domainIdentifier}/form-types/{formTypeIdentifier}", 
@@ -3619,7 +3619,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         formTypeIdentifier: String,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFormTypeOutput {
         let input = GetFormTypeInput(
             domainIdentifier: domainIdentifier, 
@@ -3632,7 +3632,7 @@ public struct DataZone: AWSService {
     /// Gets a business glossary in Amazon DataZone. Prerequisites:   The specified glossary ID must exist and be associated with the given domain.    The caller must have the datazone:GetGlossary permission on the domain.
     @Sendable
     @inlinable
-    public func getGlossary(_ input: GetGlossaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlossaryOutput {
+    public func getGlossary(_ input: GetGlossaryInput, logger: Logger = .current) async throws -> GetGlossaryOutput {
         try await self.client.execute(
             operation: "GetGlossary", 
             path: "/v2/domains/{domainIdentifier}/glossaries/{identifier}", 
@@ -3652,7 +3652,7 @@ public struct DataZone: AWSService {
     public func getGlossary(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGlossaryOutput {
         let input = GetGlossaryInput(
             domainIdentifier: domainIdentifier, 
@@ -3664,7 +3664,7 @@ public struct DataZone: AWSService {
     /// Gets a business glossary term in Amazon DataZone. Prerequisites:   Glossary term with identifier must exist in the domain.    User must have permission on the glossary term.   Domain must be accessible and active.
     @Sendable
     @inlinable
-    public func getGlossaryTerm(_ input: GetGlossaryTermInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlossaryTermOutput {
+    public func getGlossaryTerm(_ input: GetGlossaryTermInput, logger: Logger = .current) async throws -> GetGlossaryTermOutput {
         try await self.client.execute(
             operation: "GetGlossaryTerm", 
             path: "/v2/domains/{domainIdentifier}/glossary-terms/{identifier}", 
@@ -3684,7 +3684,7 @@ public struct DataZone: AWSService {
     public func getGlossaryTerm(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGlossaryTermOutput {
         let input = GetGlossaryTermInput(
             domainIdentifier: domainIdentifier, 
@@ -3696,7 +3696,7 @@ public struct DataZone: AWSService {
     /// Gets a group profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getGroupProfile(_ input: GetGroupProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupProfileOutput {
+    public func getGroupProfile(_ input: GetGroupProfileInput, logger: Logger = .current) async throws -> GetGroupProfileOutput {
         try await self.client.execute(
             operation: "GetGroupProfile", 
             path: "/v2/domains/{domainIdentifier}/group-profiles/{groupIdentifier}", 
@@ -3716,7 +3716,7 @@ public struct DataZone: AWSService {
     public func getGroupProfile(
         domainIdentifier: String,
         groupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupProfileOutput {
         let input = GetGroupProfileInput(
             domainIdentifier: domainIdentifier, 
@@ -3728,7 +3728,7 @@ public struct DataZone: AWSService {
     /// Gets the data portal URL for the specified Amazon DataZone domain.
     @Sendable
     @inlinable
-    public func getIamPortalLoginUrl(_ input: GetIamPortalLoginUrlInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIamPortalLoginUrlOutput {
+    public func getIamPortalLoginUrl(_ input: GetIamPortalLoginUrlInput, logger: Logger = .current) async throws -> GetIamPortalLoginUrlOutput {
         try await self.client.execute(
             operation: "GetIamPortalLoginUrl", 
             path: "/v2/domains/{domainIdentifier}/get-portal-login-url", 
@@ -3746,7 +3746,7 @@ public struct DataZone: AWSService {
     @inlinable
     public func getIamPortalLoginUrl(
         domainIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIamPortalLoginUrlOutput {
         let input = GetIamPortalLoginUrlInput(
             domainIdentifier: domainIdentifier
@@ -3757,7 +3757,7 @@ public struct DataZone: AWSService {
     /// The details of the job run.
     @Sendable
     @inlinable
-    public func getJobRun(_ input: GetJobRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobRunOutput {
+    public func getJobRun(_ input: GetJobRunInput, logger: Logger = .current) async throws -> GetJobRunOutput {
         try await self.client.execute(
             operation: "GetJobRun", 
             path: "/v2/domains/{domainIdentifier}/jobRuns/{identifier}", 
@@ -3777,7 +3777,7 @@ public struct DataZone: AWSService {
     public func getJobRun(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobRunOutput {
         let input = GetJobRunInput(
             domainIdentifier: domainIdentifier, 
@@ -3789,7 +3789,7 @@ public struct DataZone: AWSService {
     /// Describes the lineage event.
     @Sendable
     @inlinable
-    public func getLineageEvent(_ input: GetLineageEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLineageEventOutput {
+    public func getLineageEvent(_ input: GetLineageEventInput, logger: Logger = .current) async throws -> GetLineageEventOutput {
         try await self.client.execute(
             operation: "GetLineageEvent", 
             path: "/v2/domains/{domainIdentifier}/lineage/events/{identifier}", 
@@ -3809,7 +3809,7 @@ public struct DataZone: AWSService {
     public func getLineageEvent(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLineageEventOutput {
         let input = GetLineageEventInput(
             domainIdentifier: domainIdentifier, 
@@ -3821,7 +3821,7 @@ public struct DataZone: AWSService {
     /// Gets the data lineage node.
     @Sendable
     @inlinable
-    public func getLineageNode(_ input: GetLineageNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLineageNodeOutput {
+    public func getLineageNode(_ input: GetLineageNodeInput, logger: Logger = .current) async throws -> GetLineageNodeOutput {
         try await self.client.execute(
             operation: "GetLineageNode", 
             path: "/v2/domains/{domainIdentifier}/lineage/nodes/{identifier}", 
@@ -3843,7 +3843,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         eventTimestamp: Date? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLineageNodeOutput {
         let input = GetLineageNodeInput(
             domainIdentifier: domainIdentifier, 
@@ -3856,7 +3856,7 @@ public struct DataZone: AWSService {
     /// Gets a listing (a record of an asset at a given time). If you specify a listing version, only details that are specific to that version are returned.
     @Sendable
     @inlinable
-    public func getListing(_ input: GetListingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetListingOutput {
+    public func getListing(_ input: GetListingInput, logger: Logger = .current) async throws -> GetListingOutput {
         try await self.client.execute(
             operation: "GetListing", 
             path: "/v2/domains/{domainIdentifier}/listings/{identifier}", 
@@ -3878,7 +3878,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         listingRevision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetListingOutput {
         let input = GetListingInput(
             domainIdentifier: domainIdentifier, 
@@ -3891,7 +3891,7 @@ public struct DataZone: AWSService {
     /// Gets a metadata generation run in Amazon DataZone. Prerequisites:   Valid domain and run identifier.    The metadata generation run must exist.   User must have read access to the metadata run.
     @Sendable
     @inlinable
-    public func getMetadataGenerationRun(_ input: GetMetadataGenerationRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetadataGenerationRunOutput {
+    public func getMetadataGenerationRun(_ input: GetMetadataGenerationRunInput, logger: Logger = .current) async throws -> GetMetadataGenerationRunOutput {
         try await self.client.execute(
             operation: "GetMetadataGenerationRun", 
             path: "/v2/domains/{domainIdentifier}/metadata-generation-runs/{identifier}", 
@@ -3913,7 +3913,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         type: MetadataGenerationRunType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetadataGenerationRunOutput {
         let input = GetMetadataGenerationRunInput(
             domainIdentifier: domainIdentifier, 
@@ -3926,7 +3926,7 @@ public struct DataZone: AWSService {
     /// Gets the details of a notebook in Amazon SageMaker Unified Studio.
     @Sendable
     @inlinable
-    public func getNotebook(_ input: GetNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotebookOutput {
+    public func getNotebook(_ input: GetNotebookInput, logger: Logger = .current) async throws -> GetNotebookOutput {
         try await self.client.execute(
             operation: "GetNotebook", 
             path: "/v2/domains/{domainIdentifier}/notebooks/{identifier}", 
@@ -3946,7 +3946,7 @@ public struct DataZone: AWSService {
     public func getNotebook(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNotebookOutput {
         let input = GetNotebookInput(
             domainIdentifier: domainIdentifier, 
@@ -3958,7 +3958,7 @@ public struct DataZone: AWSService {
     /// Gets the details of a notebook export in Amazon SageMaker Unified Studio.
     @Sendable
     @inlinable
-    public func getNotebookExport(_ input: GetNotebookExportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotebookExportOutput {
+    public func getNotebookExport(_ input: GetNotebookExportInput, logger: Logger = .current) async throws -> GetNotebookExportOutput {
         try await self.client.execute(
             operation: "GetNotebookExport", 
             path: "/v2/domains/{domainIdentifier}/notebook-exports/{identifier}", 
@@ -3978,7 +3978,7 @@ public struct DataZone: AWSService {
     public func getNotebookExport(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNotebookExportOutput {
         let input = GetNotebookExportInput(
             domainIdentifier: domainIdentifier, 
@@ -3990,7 +3990,7 @@ public struct DataZone: AWSService {
     /// Gets the details of a notebook run in Amazon SageMaker Unified Studio.
     @Sendable
     @inlinable
-    public func getNotebookRun(_ input: GetNotebookRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotebookRunOutput {
+    public func getNotebookRun(_ input: GetNotebookRunInput, logger: Logger = .current) async throws -> GetNotebookRunOutput {
         try await self.client.execute(
             operation: "GetNotebookRun", 
             path: "/v2/domains/{domainIdentifier}/notebook-runs/{identifier}", 
@@ -4010,7 +4010,7 @@ public struct DataZone: AWSService {
     public func getNotebookRun(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNotebookRunOutput {
         let input = GetNotebookRunInput(
             domainIdentifier: domainIdentifier, 
@@ -4022,7 +4022,7 @@ public struct DataZone: AWSService {
     /// Gets a project in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getProject(_ input: GetProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProjectOutput {
+    public func getProject(_ input: GetProjectInput, logger: Logger = .current) async throws -> GetProjectOutput {
         try await self.client.execute(
             operation: "GetProject", 
             path: "/v2/domains/{domainIdentifier}/projects/{identifier}", 
@@ -4042,7 +4042,7 @@ public struct DataZone: AWSService {
     public func getProject(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProjectOutput {
         let input = GetProjectInput(
             domainIdentifier: domainIdentifier, 
@@ -4054,7 +4054,7 @@ public struct DataZone: AWSService {
     /// The details of the project profile.
     @Sendable
     @inlinable
-    public func getProjectProfile(_ input: GetProjectProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProjectProfileOutput {
+    public func getProjectProfile(_ input: GetProjectProfileInput, logger: Logger = .current) async throws -> GetProjectProfileOutput {
         try await self.client.execute(
             operation: "GetProjectProfile", 
             path: "/v2/domains/{domainIdentifier}/project-profiles/{identifier}", 
@@ -4074,7 +4074,7 @@ public struct DataZone: AWSService {
     public func getProjectProfile(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProjectProfileOutput {
         let input = GetProjectProfileInput(
             domainIdentifier: domainIdentifier, 
@@ -4086,7 +4086,7 @@ public struct DataZone: AWSService {
     /// Gets the details of a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.
     @Sendable
     @inlinable
-    public func getRule(_ input: GetRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuleOutput {
+    public func getRule(_ input: GetRuleInput, logger: Logger = .current) async throws -> GetRuleOutput {
         try await self.client.execute(
             operation: "GetRule", 
             path: "/v2/domains/{domainIdentifier}/rules/{identifier}", 
@@ -4108,7 +4108,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuleOutput {
         let input = GetRuleInput(
             domainIdentifier: domainIdentifier, 
@@ -4121,7 +4121,7 @@ public struct DataZone: AWSService {
     /// Gets a subscription in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getSubscription(_ input: GetSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionOutput {
+    public func getSubscription(_ input: GetSubscriptionInput, logger: Logger = .current) async throws -> GetSubscriptionOutput {
         try await self.client.execute(
             operation: "GetSubscription", 
             path: "/v2/domains/{domainIdentifier}/subscriptions/{identifier}", 
@@ -4141,7 +4141,7 @@ public struct DataZone: AWSService {
     public func getSubscription(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSubscriptionOutput {
         let input = GetSubscriptionInput(
             domainIdentifier: domainIdentifier, 
@@ -4153,7 +4153,7 @@ public struct DataZone: AWSService {
     /// Gets the subscription grant in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getSubscriptionGrant(_ input: GetSubscriptionGrantInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionGrantOutput {
+    public func getSubscriptionGrant(_ input: GetSubscriptionGrantInput, logger: Logger = .current) async throws -> GetSubscriptionGrantOutput {
         try await self.client.execute(
             operation: "GetSubscriptionGrant", 
             path: "/v2/domains/{domainIdentifier}/subscription-grants/{identifier}", 
@@ -4173,7 +4173,7 @@ public struct DataZone: AWSService {
     public func getSubscriptionGrant(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSubscriptionGrantOutput {
         let input = GetSubscriptionGrantInput(
             domainIdentifier: domainIdentifier, 
@@ -4185,7 +4185,7 @@ public struct DataZone: AWSService {
     /// Gets the details of the specified subscription request.
     @Sendable
     @inlinable
-    public func getSubscriptionRequestDetails(_ input: GetSubscriptionRequestDetailsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionRequestDetailsOutput {
+    public func getSubscriptionRequestDetails(_ input: GetSubscriptionRequestDetailsInput, logger: Logger = .current) async throws -> GetSubscriptionRequestDetailsOutput {
         try await self.client.execute(
             operation: "GetSubscriptionRequestDetails", 
             path: "/v2/domains/{domainIdentifier}/subscription-requests/{identifier}", 
@@ -4205,7 +4205,7 @@ public struct DataZone: AWSService {
     public func getSubscriptionRequestDetails(
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSubscriptionRequestDetailsOutput {
         let input = GetSubscriptionRequestDetailsInput(
             domainIdentifier: domainIdentifier, 
@@ -4217,7 +4217,7 @@ public struct DataZone: AWSService {
     /// Gets the subscription target in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getSubscriptionTarget(_ input: GetSubscriptionTargetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionTargetOutput {
+    public func getSubscriptionTarget(_ input: GetSubscriptionTargetInput, logger: Logger = .current) async throws -> GetSubscriptionTargetOutput {
         try await self.client.execute(
             operation: "GetSubscriptionTarget", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets/{identifier}", 
@@ -4239,7 +4239,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         environmentIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSubscriptionTargetOutput {
         let input = GetSubscriptionTargetInput(
             domainIdentifier: domainIdentifier, 
@@ -4252,7 +4252,7 @@ public struct DataZone: AWSService {
     /// Gets the existing data point for the asset.
     @Sendable
     @inlinable
-    public func getTimeSeriesDataPoint(_ input: GetTimeSeriesDataPointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTimeSeriesDataPointOutput {
+    public func getTimeSeriesDataPoint(_ input: GetTimeSeriesDataPointInput, logger: Logger = .current) async throws -> GetTimeSeriesDataPointOutput {
         try await self.client.execute(
             operation: "GetTimeSeriesDataPoint", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/time-series-data-points/{identifier}", 
@@ -4278,7 +4278,7 @@ public struct DataZone: AWSService {
         entityType: TimeSeriesEntityType,
         formName: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTimeSeriesDataPointOutput {
         let input = GetTimeSeriesDataPointInput(
             domainIdentifier: domainIdentifier, 
@@ -4293,7 +4293,7 @@ public struct DataZone: AWSService {
     /// Gets a user profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func getUserProfile(_ input: GetUserProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserProfileOutput {
+    public func getUserProfile(_ input: GetUserProfileInput, logger: Logger = .current) async throws -> GetUserProfileOutput {
         try await self.client.execute(
             operation: "GetUserProfile", 
             path: "/v2/domains/{domainIdentifier}/user-profiles/{userIdentifier}", 
@@ -4317,7 +4317,7 @@ public struct DataZone: AWSService {
         sessionName: String? = nil,
         type: UserProfileType? = nil,
         userIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserProfileOutput {
         let input = GetUserProfileInput(
             domainIdentifier: domainIdentifier, 
@@ -4331,7 +4331,7 @@ public struct DataZone: AWSService {
     /// Lists existing account pools.
     @Sendable
     @inlinable
-    public func listAccountPools(_ input: ListAccountPoolsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountPoolsOutput {
+    public func listAccountPools(_ input: ListAccountPoolsInput, logger: Logger = .current) async throws -> ListAccountPoolsOutput {
         try await self.client.execute(
             operation: "ListAccountPools", 
             path: "/v2/domains/{domainIdentifier}/account-pools", 
@@ -4359,7 +4359,7 @@ public struct DataZone: AWSService {
         nextToken: String? = nil,
         sortBy: SortFieldAccountPool? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountPoolsOutput {
         let input = ListAccountPoolsInput(
             domainIdentifier: domainIdentifier, 
@@ -4375,7 +4375,7 @@ public struct DataZone: AWSService {
     /// Lists the accounts in the specified account pool.
     @Sendable
     @inlinable
-    public func listAccountsInAccountPool(_ input: ListAccountsInAccountPoolInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountsInAccountPoolOutput {
+    public func listAccountsInAccountPool(_ input: ListAccountsInAccountPoolInput, logger: Logger = .current) async throws -> ListAccountsInAccountPoolOutput {
         try await self.client.execute(
             operation: "ListAccountsInAccountPool", 
             path: "/v2/domains/{domainIdentifier}/account-pools/{identifier}/accounts", 
@@ -4399,7 +4399,7 @@ public struct DataZone: AWSService {
         identifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountsInAccountPoolOutput {
         let input = ListAccountsInAccountPoolInput(
             domainIdentifier: domainIdentifier, 
@@ -4413,7 +4413,7 @@ public struct DataZone: AWSService {
     /// Lists asset filters. Prerequisites:   A valid domain and asset must exist.    The asset must have at least one filter created to return results.
     @Sendable
     @inlinable
-    public func listAssetFilters(_ input: ListAssetFiltersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetFiltersOutput {
+    public func listAssetFilters(_ input: ListAssetFiltersInput, logger: Logger = .current) async throws -> ListAssetFiltersOutput {
         try await self.client.execute(
             operation: "ListAssetFilters", 
             path: "/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters", 
@@ -4439,7 +4439,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: FilterStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetFiltersOutput {
         let input = ListAssetFiltersInput(
             assetIdentifier: assetIdentifier, 
@@ -4454,7 +4454,7 @@ public struct DataZone: AWSService {
     /// Lists the revisions for the asset. Prerequisites:   The asset must exist in the domain.    There must be at least one revision of the asset (which happens automatically after creation).   The domain must be valid and active.   User must have permissions on the asset and domain.
     @Sendable
     @inlinable
-    public func listAssetRevisions(_ input: ListAssetRevisionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetRevisionsOutput {
+    public func listAssetRevisions(_ input: ListAssetRevisionsInput, logger: Logger = .current) async throws -> ListAssetRevisionsOutput {
         try await self.client.execute(
             operation: "ListAssetRevisions", 
             path: "/v2/domains/{domainIdentifier}/assets/{identifier}/revisions", 
@@ -4478,7 +4478,7 @@ public struct DataZone: AWSService {
         identifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetRevisionsOutput {
         let input = ListAssetRevisionsInput(
             domainIdentifier: domainIdentifier, 
@@ -4492,7 +4492,7 @@ public struct DataZone: AWSService {
     /// Lists connections. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services.
     @Sendable
     @inlinable
-    public func listConnections(_ input: ListConnectionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionsOutput {
+    public func listConnections(_ input: ListConnectionsInput, logger: Logger = .current) async throws -> ListConnectionsOutput {
         try await self.client.execute(
             operation: "ListConnections", 
             path: "/v2/domains/{domainIdentifier}/connections", 
@@ -4528,7 +4528,7 @@ public struct DataZone: AWSService {
         sortBy: SortFieldConnection? = nil,
         sortOrder: SortOrder? = nil,
         type: ConnectionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionsOutput {
         let input = ListConnectionsInput(
             domainIdentifier: domainIdentifier, 
@@ -4548,7 +4548,7 @@ public struct DataZone: AWSService {
     /// Lists data product revisions. Prerequisites:   The data product ID must exist within the domain.    User must have view permissions on the data product.   The domain must be in a valid and accessible state.
     @Sendable
     @inlinable
-    public func listDataProductRevisions(_ input: ListDataProductRevisionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataProductRevisionsOutput {
+    public func listDataProductRevisions(_ input: ListDataProductRevisionsInput, logger: Logger = .current) async throws -> ListDataProductRevisionsOutput {
         try await self.client.execute(
             operation: "ListDataProductRevisions", 
             path: "/v2/domains/{domainIdentifier}/data-products/{identifier}/revisions", 
@@ -4572,7 +4572,7 @@ public struct DataZone: AWSService {
         identifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataProductRevisionsOutput {
         let input = ListDataProductRevisionsInput(
             domainIdentifier: domainIdentifier, 
@@ -4586,7 +4586,7 @@ public struct DataZone: AWSService {
     /// Lists data source run activities.
     @Sendable
     @inlinable
-    public func listDataSourceRunActivities(_ input: ListDataSourceRunActivitiesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourceRunActivitiesOutput {
+    public func listDataSourceRunActivities(_ input: ListDataSourceRunActivitiesInput, logger: Logger = .current) async throws -> ListDataSourceRunActivitiesOutput {
         try await self.client.execute(
             operation: "ListDataSourceRunActivities", 
             path: "/v2/domains/{domainIdentifier}/data-source-runs/{identifier}/activities", 
@@ -4612,7 +4612,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: DataAssetActivityStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourceRunActivitiesOutput {
         let input = ListDataSourceRunActivitiesInput(
             domainIdentifier: domainIdentifier, 
@@ -4627,7 +4627,7 @@ public struct DataZone: AWSService {
     /// Lists data source runs in Amazon DataZone.
     @Sendable
     @inlinable
-    public func listDataSourceRuns(_ input: ListDataSourceRunsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourceRunsOutput {
+    public func listDataSourceRuns(_ input: ListDataSourceRunsInput, logger: Logger = .current) async throws -> ListDataSourceRunsOutput {
         try await self.client.execute(
             operation: "ListDataSourceRuns", 
             path: "/v2/domains/{domainIdentifier}/data-sources/{dataSourceIdentifier}/runs", 
@@ -4653,7 +4653,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: DataSourceRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourceRunsOutput {
         let input = ListDataSourceRunsInput(
             dataSourceIdentifier: dataSourceIdentifier, 
@@ -4668,7 +4668,7 @@ public struct DataZone: AWSService {
     /// Lists data sources in Amazon DataZone.
     @Sendable
     @inlinable
-    public func listDataSources(_ input: ListDataSourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourcesOutput {
+    public func listDataSources(_ input: ListDataSourcesInput, logger: Logger = .current) async throws -> ListDataSourcesOutput {
         try await self.client.execute(
             operation: "ListDataSources", 
             path: "/v2/domains/{domainIdentifier}/data-sources", 
@@ -4702,7 +4702,7 @@ public struct DataZone: AWSService {
         projectIdentifier: String,
         status: DataSourceStatus? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourcesOutput {
         let input = ListDataSourcesInput(
             connectionIdentifier: connectionIdentifier, 
@@ -4721,7 +4721,7 @@ public struct DataZone: AWSService {
     /// Lists child domain units for the specified parent domain unit.
     @Sendable
     @inlinable
-    public func listDomainUnitsForParent(_ input: ListDomainUnitsForParentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainUnitsForParentOutput {
+    public func listDomainUnitsForParent(_ input: ListDomainUnitsForParentInput, logger: Logger = .current) async throws -> ListDomainUnitsForParentOutput {
         try await self.client.execute(
             operation: "ListDomainUnitsForParent", 
             path: "/v2/domains/{domainIdentifier}/domain-units", 
@@ -4745,7 +4745,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parentDomainUnitIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainUnitsForParentOutput {
         let input = ListDomainUnitsForParentInput(
             domainIdentifier: domainIdentifier, 
@@ -4759,7 +4759,7 @@ public struct DataZone: AWSService {
     /// Lists Amazon DataZone domains.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsOutput {
+    public func listDomains(_ input: ListDomainsInput, logger: Logger = .current) async throws -> ListDomainsOutput {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/v2/domains", 
@@ -4781,7 +4781,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: DomainStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsOutput {
         let input = ListDomainsInput(
             maxResults: maxResults, 
@@ -4794,7 +4794,7 @@ public struct DataZone: AWSService {
     /// Lists the entity (domain units) owners.
     @Sendable
     @inlinable
-    public func listEntityOwners(_ input: ListEntityOwnersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntityOwnersOutput {
+    public func listEntityOwners(_ input: ListEntityOwnersInput, logger: Logger = .current) async throws -> ListEntityOwnersOutput {
         try await self.client.execute(
             operation: "ListEntityOwners", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/owners", 
@@ -4820,7 +4820,7 @@ public struct DataZone: AWSService {
         entityType: DataZoneEntityType,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntityOwnersOutput {
         let input = ListEntityOwnersInput(
             domainIdentifier: domainIdentifier, 
@@ -4835,7 +4835,7 @@ public struct DataZone: AWSService {
     /// Lists existing environment actions.
     @Sendable
     @inlinable
-    public func listEnvironmentActions(_ input: ListEnvironmentActionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentActionsOutput {
+    public func listEnvironmentActions(_ input: ListEnvironmentActionsInput, logger: Logger = .current) async throws -> ListEnvironmentActionsOutput {
         try await self.client.execute(
             operation: "ListEnvironmentActions", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions", 
@@ -4859,7 +4859,7 @@ public struct DataZone: AWSService {
         environmentIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentActionsOutput {
         let input = ListEnvironmentActionsInput(
             domainIdentifier: domainIdentifier, 
@@ -4873,7 +4873,7 @@ public struct DataZone: AWSService {
     /// Lists blueprint configurations for a Amazon DataZone environment.
     @Sendable
     @inlinable
-    public func listEnvironmentBlueprintConfigurations(_ input: ListEnvironmentBlueprintConfigurationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentBlueprintConfigurationsOutput {
+    public func listEnvironmentBlueprintConfigurations(_ input: ListEnvironmentBlueprintConfigurationsInput, logger: Logger = .current) async throws -> ListEnvironmentBlueprintConfigurationsOutput {
         try await self.client.execute(
             operation: "ListEnvironmentBlueprintConfigurations", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprint-configurations", 
@@ -4895,7 +4895,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentBlueprintConfigurationsOutput {
         let input = ListEnvironmentBlueprintConfigurationsInput(
             domainIdentifier: domainIdentifier, 
@@ -4908,7 +4908,7 @@ public struct DataZone: AWSService {
     /// Lists blueprints in an Amazon DataZone environment.
     @Sendable
     @inlinable
-    public func listEnvironmentBlueprints(_ input: ListEnvironmentBlueprintsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentBlueprintsOutput {
+    public func listEnvironmentBlueprints(_ input: ListEnvironmentBlueprintsInput, logger: Logger = .current) async throws -> ListEnvironmentBlueprintsOutput {
         try await self.client.execute(
             operation: "ListEnvironmentBlueprints", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprints", 
@@ -4934,7 +4934,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentBlueprintsOutput {
         let input = ListEnvironmentBlueprintsInput(
             domainIdentifier: domainIdentifier, 
@@ -4949,7 +4949,7 @@ public struct DataZone: AWSService {
     /// Lists Amazon DataZone environment profiles.
     @Sendable
     @inlinable
-    public func listEnvironmentProfiles(_ input: ListEnvironmentProfilesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentProfilesOutput {
+    public func listEnvironmentProfiles(_ input: ListEnvironmentProfilesInput, logger: Logger = .current) async throws -> ListEnvironmentProfilesOutput {
         try await self.client.execute(
             operation: "ListEnvironmentProfiles", 
             path: "/v2/domains/{domainIdentifier}/environment-profiles", 
@@ -4981,7 +4981,7 @@ public struct DataZone: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         projectIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentProfilesOutput {
         let input = ListEnvironmentProfilesInput(
             awsAccountId: awsAccountId, 
@@ -4999,7 +4999,7 @@ public struct DataZone: AWSService {
     /// Lists Amazon DataZone environments.
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsOutput {
+    public func listEnvironments(_ input: ListEnvironmentsInput, logger: Logger = .current) async throws -> ListEnvironmentsOutput {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/v2/domains/{domainIdentifier}/environments", 
@@ -5037,7 +5037,7 @@ public struct DataZone: AWSService {
         projectIdentifier: String,
         provider: String? = nil,
         status: EnvironmentStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsOutput {
         let input = ListEnvironmentsInput(
             awsAccountId: awsAccountId, 
@@ -5058,7 +5058,7 @@ public struct DataZone: AWSService {
     /// Lists job runs.
     @Sendable
     @inlinable
-    public func listJobRuns(_ input: ListJobRunsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobRunsOutput {
+    public func listJobRuns(_ input: ListJobRunsInput, logger: Logger = .current) async throws -> ListJobRunsOutput {
         try await self.client.execute(
             operation: "ListJobRuns", 
             path: "/v2/domains/{domainIdentifier}/jobs/{jobIdentifier}/runs", 
@@ -5086,7 +5086,7 @@ public struct DataZone: AWSService {
         nextToken: String? = nil,
         sortOrder: SortOrder? = nil,
         status: JobRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobRunsOutput {
         let input = ListJobRunsInput(
             domainIdentifier: domainIdentifier, 
@@ -5102,7 +5102,7 @@ public struct DataZone: AWSService {
     /// Lists lineage events.
     @Sendable
     @inlinable
-    public func listLineageEvents(_ input: ListLineageEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLineageEventsOutput {
+    public func listLineageEvents(_ input: ListLineageEventsInput, logger: Logger = .current) async throws -> ListLineageEventsOutput {
         try await self.client.execute(
             operation: "ListLineageEvents", 
             path: "/v2/domains/{domainIdentifier}/lineage/events", 
@@ -5132,7 +5132,7 @@ public struct DataZone: AWSService {
         sortOrder: SortOrder? = nil,
         timestampAfter: Date? = nil,
         timestampBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLineageEventsOutput {
         let input = ListLineageEventsInput(
             domainIdentifier: domainIdentifier, 
@@ -5149,7 +5149,7 @@ public struct DataZone: AWSService {
     /// Lists the history of the specified data lineage node.
     @Sendable
     @inlinable
-    public func listLineageNodeHistory(_ input: ListLineageNodeHistoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLineageNodeHistoryOutput {
+    public func listLineageNodeHistory(_ input: ListLineageNodeHistoryInput, logger: Logger = .current) async throws -> ListLineageNodeHistoryOutput {
         try await self.client.execute(
             operation: "ListLineageNodeHistory", 
             path: "/v2/domains/{domainIdentifier}/lineage/nodes/{identifier}/history", 
@@ -5181,7 +5181,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLineageNodeHistoryOutput {
         let input = ListLineageNodeHistoryInput(
             direction: direction, 
@@ -5199,7 +5199,7 @@ public struct DataZone: AWSService {
     /// Lists all metadata generation runs. Metadata generation runs represent automated processes that leverage AI/ML capabilities to create or enhance asset metadata at scale. This feature helps organizations maintain comprehensive and consistent metadata across large numbers of assets without manual intervention. It can automatically generate business descriptions, tags, and other metadata elements, significantly reducing the time and effort required for metadata management while improving consistency and completeness. Prerequisites:   Valid domain identifier.    User must have access to metadata generation runs in the domain.
     @Sendable
     @inlinable
-    public func listMetadataGenerationRuns(_ input: ListMetadataGenerationRunsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMetadataGenerationRunsOutput {
+    public func listMetadataGenerationRuns(_ input: ListMetadataGenerationRunsInput, logger: Logger = .current) async throws -> ListMetadataGenerationRunsOutput {
         try await self.client.execute(
             operation: "ListMetadataGenerationRuns", 
             path: "/v2/domains/{domainIdentifier}/metadata-generation-runs", 
@@ -5227,7 +5227,7 @@ public struct DataZone: AWSService {
         status: MetadataGenerationRunStatus? = nil,
         targetIdentifier: String? = nil,
         type: MetadataGenerationRunType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMetadataGenerationRunsOutput {
         let input = ListMetadataGenerationRunsInput(
             domainIdentifier: domainIdentifier, 
@@ -5243,7 +5243,7 @@ public struct DataZone: AWSService {
     /// Lists notebook runs in Amazon SageMaker Unified Studio.
     @Sendable
     @inlinable
-    public func listNotebookRuns(_ input: ListNotebookRunsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotebookRunsOutput {
+    public func listNotebookRuns(_ input: ListNotebookRunsInput, logger: Logger = .current) async throws -> ListNotebookRunsOutput {
         try await self.client.execute(
             operation: "ListNotebookRuns", 
             path: "/v2/domains/{domainIdentifier}/notebook-runs", 
@@ -5275,7 +5275,7 @@ public struct DataZone: AWSService {
         scheduleIdentifier: String? = nil,
         sortOrder: SortOrder? = nil,
         status: NotebookRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotebookRunsOutput {
         let input = ListNotebookRunsInput(
             domainIdentifier: domainIdentifier, 
@@ -5293,7 +5293,7 @@ public struct DataZone: AWSService {
     /// Lists notebooks in Amazon SageMaker Unified Studio.
     @Sendable
     @inlinable
-    public func listNotebooks(_ input: ListNotebooksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotebooksOutput {
+    public func listNotebooks(_ input: ListNotebooksInput, logger: Logger = .current) async throws -> ListNotebooksOutput {
         try await self.client.execute(
             operation: "ListNotebooks", 
             path: "/v2/domains/{domainIdentifier}/notebooks", 
@@ -5325,7 +5325,7 @@ public struct DataZone: AWSService {
         sortOrder: SortOrder? = nil,
         status: NotebookStatus? = nil,
         type: NotebookType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotebooksOutput {
         let input = ListNotebooksInput(
             domainIdentifier: domainIdentifier, 
@@ -5343,7 +5343,7 @@ public struct DataZone: AWSService {
     /// Lists all Amazon DataZone notifications.
     @Sendable
     @inlinable
-    public func listNotifications(_ input: ListNotificationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationsOutput {
+    public func listNotifications(_ input: ListNotificationsInput, logger: Logger = .current) async throws -> ListNotificationsOutput {
         try await self.client.execute(
             operation: "ListNotifications", 
             path: "/v2/domains/{domainIdentifier}/notifications", 
@@ -5375,7 +5375,7 @@ public struct DataZone: AWSService {
         subjects: [String]? = nil,
         taskStatus: TaskStatus? = nil,
         type: NotificationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationsOutput {
         let input = ListNotificationsInput(
             afterTimestamp: afterTimestamp, 
@@ -5393,7 +5393,7 @@ public struct DataZone: AWSService {
     /// Lists policy grants.
     @Sendable
     @inlinable
-    public func listPolicyGrants(_ input: ListPolicyGrantsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyGrantsOutput {
+    public func listPolicyGrants(_ input: ListPolicyGrantsInput, logger: Logger = .current) async throws -> ListPolicyGrantsOutput {
         try await self.client.execute(
             operation: "ListPolicyGrants", 
             path: "/v2/domains/{domainIdentifier}/policies/managed/{entityType}/{entityIdentifier}/grants", 
@@ -5421,7 +5421,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyType: ManagedPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyGrantsOutput {
         let input = ListPolicyGrantsInput(
             domainIdentifier: domainIdentifier, 
@@ -5437,7 +5437,7 @@ public struct DataZone: AWSService {
     /// Lists all members of the specified project.
     @Sendable
     @inlinable
-    public func listProjectMemberships(_ input: ListProjectMembershipsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectMembershipsOutput {
+    public func listProjectMemberships(_ input: ListProjectMembershipsInput, logger: Logger = .current) async throws -> ListProjectMembershipsOutput {
         try await self.client.execute(
             operation: "ListProjectMemberships", 
             path: "/v2/domains/{domainIdentifier}/projects/{projectIdentifier}/memberships", 
@@ -5465,7 +5465,7 @@ public struct DataZone: AWSService {
         projectIdentifier: String,
         sortBy: SortFieldProject? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectMembershipsOutput {
         let input = ListProjectMembershipsInput(
             domainIdentifier: domainIdentifier, 
@@ -5481,7 +5481,7 @@ public struct DataZone: AWSService {
     /// Lists project profiles.
     @Sendable
     @inlinable
-    public func listProjectProfiles(_ input: ListProjectProfilesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectProfilesOutput {
+    public func listProjectProfiles(_ input: ListProjectProfilesInput, logger: Logger = .current) async throws -> ListProjectProfilesOutput {
         try await self.client.execute(
             operation: "ListProjectProfiles", 
             path: "/v2/domains/{domainIdentifier}/project-profiles", 
@@ -5509,7 +5509,7 @@ public struct DataZone: AWSService {
         nextToken: String? = nil,
         sortBy: SortFieldProject? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectProfilesOutput {
         let input = ListProjectProfilesInput(
             domainIdentifier: domainIdentifier, 
@@ -5525,7 +5525,7 @@ public struct DataZone: AWSService {
     /// Lists Amazon DataZone projects.
     @Sendable
     @inlinable
-    public func listProjects(_ input: ListProjectsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsOutput {
+    public func listProjects(_ input: ListProjectsInput, logger: Logger = .current) async throws -> ListProjectsOutput {
         try await self.client.execute(
             operation: "ListProjects", 
             path: "/v2/domains/{domainIdentifier}/projects", 
@@ -5555,7 +5555,7 @@ public struct DataZone: AWSService {
         nextToken: String? = nil,
         projectCategory: String? = nil,
         userIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectsOutput {
         let input = ListProjectsInput(
             domainIdentifier: domainIdentifier, 
@@ -5572,7 +5572,7 @@ public struct DataZone: AWSService {
     /// Lists existing rules. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.
     @Sendable
     @inlinable
-    public func listRules(_ input: ListRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRulesOutput {
+    public func listRules(_ input: ListRulesInput, logger: Logger = .current) async throws -> ListRulesOutput {
         try await self.client.execute(
             operation: "ListRules", 
             path: "/v2/domains/{domainIdentifier}/list-rules/{targetType}/{targetIdentifier}", 
@@ -5610,7 +5610,7 @@ public struct DataZone: AWSService {
         ruleType: RuleType? = nil,
         targetIdentifier: String,
         targetType: RuleTargetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRulesOutput {
         let input = ListRulesInput(
             action: action, 
@@ -5631,7 +5631,7 @@ public struct DataZone: AWSService {
     /// Lists subscription grants.
     @Sendable
     @inlinable
-    public func listSubscriptionGrants(_ input: ListSubscriptionGrantsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionGrantsOutput {
+    public func listSubscriptionGrants(_ input: ListSubscriptionGrantsInput, logger: Logger = .current) async throws -> ListSubscriptionGrantsOutput {
         try await self.client.execute(
             operation: "ListSubscriptionGrants", 
             path: "/v2/domains/{domainIdentifier}/subscription-grants", 
@@ -5671,7 +5671,7 @@ public struct DataZone: AWSService {
         subscribedListingId: String? = nil,
         subscriptionId: String? = nil,
         subscriptionTargetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscriptionGrantsOutput {
         let input = ListSubscriptionGrantsInput(
             domainIdentifier: domainIdentifier, 
@@ -5693,7 +5693,7 @@ public struct DataZone: AWSService {
     /// Lists Amazon DataZone subscription requests.
     @Sendable
     @inlinable
-    public func listSubscriptionRequests(_ input: ListSubscriptionRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionRequestsOutput {
+    public func listSubscriptionRequests(_ input: ListSubscriptionRequestsInput, logger: Logger = .current) async throws -> ListSubscriptionRequestsOutput {
         try await self.client.execute(
             operation: "ListSubscriptionRequests", 
             path: "/v2/domains/{domainIdentifier}/subscription-requests", 
@@ -5731,7 +5731,7 @@ public struct DataZone: AWSService {
         sortOrder: SortOrder? = nil,
         status: SubscriptionRequestStatus? = nil,
         subscribedListingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscriptionRequestsOutput {
         let input = ListSubscriptionRequestsInput(
             approverProjectId: approverProjectId, 
@@ -5752,7 +5752,7 @@ public struct DataZone: AWSService {
     /// Lists subscription targets in Amazon DataZone.
     @Sendable
     @inlinable
-    public func listSubscriptionTargets(_ input: ListSubscriptionTargetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionTargetsOutput {
+    public func listSubscriptionTargets(_ input: ListSubscriptionTargetsInput, logger: Logger = .current) async throws -> ListSubscriptionTargetsOutput {
         try await self.client.execute(
             operation: "ListSubscriptionTargets", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets", 
@@ -5780,7 +5780,7 @@ public struct DataZone: AWSService {
         nextToken: String? = nil,
         sortBy: SortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscriptionTargetsOutput {
         let input = ListSubscriptionTargetsInput(
             domainIdentifier: domainIdentifier, 
@@ -5796,7 +5796,7 @@ public struct DataZone: AWSService {
     /// Lists subscriptions in Amazon DataZone.
     @Sendable
     @inlinable
-    public func listSubscriptions(_ input: ListSubscriptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionsOutput {
+    public func listSubscriptions(_ input: ListSubscriptionsInput, logger: Logger = .current) async throws -> ListSubscriptionsOutput {
         try await self.client.execute(
             operation: "ListSubscriptions", 
             path: "/v2/domains/{domainIdentifier}/subscriptions", 
@@ -5836,7 +5836,7 @@ public struct DataZone: AWSService {
         status: SubscriptionStatus? = nil,
         subscribedListingId: String? = nil,
         subscriptionRequestIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscriptionsOutput {
         let input = ListSubscriptionsInput(
             approverProjectId: approverProjectId, 
@@ -5858,7 +5858,7 @@ public struct DataZone: AWSService {
     /// Lists tags for the specified resource in Amazon DataZone.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -5876,7 +5876,7 @@ public struct DataZone: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -5887,7 +5887,7 @@ public struct DataZone: AWSService {
     /// Lists time series data points.
     @Sendable
     @inlinable
-    public func listTimeSeriesDataPoints(_ input: ListTimeSeriesDataPointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTimeSeriesDataPointsOutput {
+    public func listTimeSeriesDataPoints(_ input: ListTimeSeriesDataPointsInput, logger: Logger = .current) async throws -> ListTimeSeriesDataPointsOutput {
         try await self.client.execute(
             operation: "ListTimeSeriesDataPoints", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/time-series-data-points", 
@@ -5919,7 +5919,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startedAt: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTimeSeriesDataPointsOutput {
         let input = ListTimeSeriesDataPointsInput(
             domainIdentifier: domainIdentifier, 
@@ -5937,7 +5937,7 @@ public struct DataZone: AWSService {
     /// Posts a data lineage event.
     @Sendable
     @inlinable
-    public func postLineageEvent(_ input: PostLineageEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PostLineageEventOutput {
+    public func postLineageEvent(_ input: PostLineageEventInput, logger: Logger = .current) async throws -> PostLineageEventOutput {
         try await self.client.execute(
             operation: "PostLineageEvent", 
             path: "/v2/domains/{domainIdentifier}/lineage/events", 
@@ -5959,7 +5959,7 @@ public struct DataZone: AWSService {
         clientToken: String? = PostLineageEventInput.idempotencyToken(),
         domainIdentifier: String,
         event: AWSHTTPBody,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PostLineageEventOutput {
         let input = PostLineageEventInput(
             clientToken: clientToken, 
@@ -5972,7 +5972,7 @@ public struct DataZone: AWSService {
     /// Posts time series data points to Amazon DataZone for the specified asset.
     @Sendable
     @inlinable
-    public func postTimeSeriesDataPoints(_ input: PostTimeSeriesDataPointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PostTimeSeriesDataPointsOutput {
+    public func postTimeSeriesDataPoints(_ input: PostTimeSeriesDataPointsInput, logger: Logger = .current) async throws -> PostTimeSeriesDataPointsOutput {
         try await self.client.execute(
             operation: "PostTimeSeriesDataPoints", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/time-series-data-points", 
@@ -5998,7 +5998,7 @@ public struct DataZone: AWSService {
         entityIdentifier: String,
         entityType: TimeSeriesEntityType,
         forms: [TimeSeriesDataPointFormInput],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PostTimeSeriesDataPointsOutput {
         let input = PostTimeSeriesDataPointsInput(
             clientToken: clientToken, 
@@ -6013,7 +6013,7 @@ public struct DataZone: AWSService {
     /// Creates data export configuration details. If you want to temporarily disable export and later re-enable it for the same domain, use the --no-enable-export flag to disable and the --enable-export flag to re-enable. This preserves the configuration and allows you to re-enable export without deleting S3 table.  You can enable asset metadata export for only one domain per account per Region. To enable export for a different domain, complete the following steps:   Delete the export configuration for the currently enabled domain using the DeleteDataExportConfiguration operation.   Delete the asset S3 table under the aws-sagemaker-catalog S3 table bucket. We recommend backing up the S3 table before deletion.   Call the PutDataExportConfiguration API to enable export for the new domain.
     @Sendable
     @inlinable
-    public func putDataExportConfiguration(_ input: PutDataExportConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDataExportConfigurationOutput {
+    public func putDataExportConfiguration(_ input: PutDataExportConfigurationInput, logger: Logger = .current) async throws -> PutDataExportConfigurationOutput {
         try await self.client.execute(
             operation: "PutDataExportConfiguration", 
             path: "/v2/domains/{domainIdentifier}/data-export-configuration", 
@@ -6037,7 +6037,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         enableExport: Bool,
         encryptionConfiguration: EncryptionConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDataExportConfigurationOutput {
         let input = PutDataExportConfigurationInput(
             clientToken: clientToken, 
@@ -6051,7 +6051,7 @@ public struct DataZone: AWSService {
     /// Writes the configuration for the specified environment blueprint in Amazon DataZone.
     @Sendable
     @inlinable
-    public func putEnvironmentBlueprintConfiguration(_ input: PutEnvironmentBlueprintConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEnvironmentBlueprintConfigurationOutput {
+    public func putEnvironmentBlueprintConfiguration(_ input: PutEnvironmentBlueprintConfigurationInput, logger: Logger = .current) async throws -> PutEnvironmentBlueprintConfigurationOutput {
         try await self.client.execute(
             operation: "PutEnvironmentBlueprintConfiguration", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprint-configurations/{environmentBlueprintIdentifier}", 
@@ -6089,7 +6089,7 @@ public struct DataZone: AWSService {
         provisioningRoleArn: String? = nil,
         regionalParameters: [String: [String: String]]? = nil,
         resourceConfigurations: [PutResourceConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEnvironmentBlueprintConfigurationOutput {
         let input = PutEnvironmentBlueprintConfigurationInput(
             allowUserProvidedConfigurations: allowUserProvidedConfigurations, 
@@ -6110,7 +6110,7 @@ public struct DataZone: AWSService {
     /// Queries entities in the graph store.
     @Sendable
     @inlinable
-    public func queryGraph(_ input: QueryGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryGraphOutput {
+    public func queryGraph(_ input: QueryGraphInput, logger: Logger = .current) async throws -> QueryGraphOutput {
         try await self.client.execute(
             operation: "QueryGraph", 
             path: "/v2/domains/{domainIdentifier}/graph/query", 
@@ -6136,7 +6136,7 @@ public struct DataZone: AWSService {
         match: [MatchClause],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QueryGraphOutput {
         let input = QueryGraphInput(
             additionalAttributes: additionalAttributes, 
@@ -6151,7 +6151,7 @@ public struct DataZone: AWSService {
     /// Rejects automatically generated business-friendly metadata for your Amazon DataZone assets.
     @Sendable
     @inlinable
-    public func rejectPredictions(_ input: RejectPredictionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectPredictionsOutput {
+    public func rejectPredictions(_ input: RejectPredictionsInput, logger: Logger = .current) async throws -> RejectPredictionsOutput {
         try await self.client.execute(
             operation: "RejectPredictions", 
             path: "/v2/domains/{domainIdentifier}/assets/{identifier}/reject-predictions", 
@@ -6179,7 +6179,7 @@ public struct DataZone: AWSService {
         rejectChoices: [RejectChoice]? = nil,
         rejectRule: RejectRule? = nil,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectPredictionsOutput {
         let input = RejectPredictionsInput(
             clientToken: clientToken, 
@@ -6195,7 +6195,7 @@ public struct DataZone: AWSService {
     /// Rejects the specified subscription request.
     @Sendable
     @inlinable
-    public func rejectSubscriptionRequest(_ input: RejectSubscriptionRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectSubscriptionRequestOutput {
+    public func rejectSubscriptionRequest(_ input: RejectSubscriptionRequestInput, logger: Logger = .current) async throws -> RejectSubscriptionRequestOutput {
         try await self.client.execute(
             operation: "RejectSubscriptionRequest", 
             path: "/v2/domains/{domainIdentifier}/subscription-requests/{identifier}/reject", 
@@ -6217,7 +6217,7 @@ public struct DataZone: AWSService {
         decisionComment: String? = nil,
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectSubscriptionRequestOutput {
         let input = RejectSubscriptionRequestInput(
             decisionComment: decisionComment, 
@@ -6230,7 +6230,7 @@ public struct DataZone: AWSService {
     /// Removes an owner from an entity.
     @Sendable
     @inlinable
-    public func removeEntityOwner(_ input: RemoveEntityOwnerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveEntityOwnerOutput {
+    public func removeEntityOwner(_ input: RemoveEntityOwnerInput, logger: Logger = .current) async throws -> RemoveEntityOwnerOutput {
         try await self.client.execute(
             operation: "RemoveEntityOwner", 
             path: "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/removeOwner", 
@@ -6256,7 +6256,7 @@ public struct DataZone: AWSService {
         entityIdentifier: String,
         entityType: DataZoneEntityType,
         owner: OwnerProperties,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveEntityOwnerOutput {
         let input = RemoveEntityOwnerInput(
             clientToken: clientToken, 
@@ -6271,7 +6271,7 @@ public struct DataZone: AWSService {
     /// Removes a policy grant.
     @Sendable
     @inlinable
-    public func removePolicyGrant(_ input: RemovePolicyGrantInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemovePolicyGrantOutput {
+    public func removePolicyGrant(_ input: RemovePolicyGrantInput, logger: Logger = .current) async throws -> RemovePolicyGrantOutput {
         try await self.client.execute(
             operation: "RemovePolicyGrant", 
             path: "/v2/domains/{domainIdentifier}/policies/managed/{entityType}/{entityIdentifier}/removeGrant", 
@@ -6301,7 +6301,7 @@ public struct DataZone: AWSService {
         grantIdentifier: String? = nil,
         policyType: ManagedPolicyType,
         principal: PolicyGrantPrincipal,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemovePolicyGrantOutput {
         let input = RemovePolicyGrantInput(
             clientToken: clientToken, 
@@ -6318,7 +6318,7 @@ public struct DataZone: AWSService {
     /// Revokes a specified subscription in Amazon DataZone.
     @Sendable
     @inlinable
-    public func revokeSubscription(_ input: RevokeSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeSubscriptionOutput {
+    public func revokeSubscription(_ input: RevokeSubscriptionInput, logger: Logger = .current) async throws -> RevokeSubscriptionOutput {
         try await self.client.execute(
             operation: "RevokeSubscription", 
             path: "/v2/domains/{domainIdentifier}/subscriptions/{identifier}/revoke", 
@@ -6340,7 +6340,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         retainPermissions: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeSubscriptionOutput {
         let input = RevokeSubscriptionInput(
             domainIdentifier: domainIdentifier, 
@@ -6353,7 +6353,7 @@ public struct DataZone: AWSService {
     /// Searches for assets in Amazon DataZone. Search in Amazon DataZone is a powerful capability that enables users to discover and explore data assets, glossary terms, and data products across their organization. It provides both basic and advanced search functionality, allowing users to find resources based on names, descriptions, metadata, and other attributes. Search can be scoped to specific types of resources (like assets, glossary terms, or data products) and can be filtered using various criteria such as creation date, owner, or status. The search functionality is essential for making the wealth of data resources in an organization discoverable and usable, helping users find the right data for their needs quickly and efficiently. Many search commands in Amazon DataZone are paginated, including search and search-types. When the result set is large, Amazon DataZone returns a nextToken in the response. This token can be used to retrieve the next page of results.  Prerequisites:   The --domain-identifier must refer to an existing Amazon DataZone domain.    --search-scope must be one of: ASSET, GLOSSARY_TERM, DATA_PRODUCT, or GLOSSARY.   The user must have search permissions in the specified domain.   If using --filters, ensure that the JSON is well-formed and that each filter includes valid attribute and value keys.    For paginated results, be prepared to use --next-token to fetch additional pages.   To run a standard free-text search, the searchText parameter must be supplied. By default, all searchable fields are indexed for semantic search and will return semantic matches for SearchListings queries. To prevent semantic search indexing for a custom form attribute, see the CreateFormType API documentation. To run a lexical search query, enclose the query with double quotes (""). This will disable semantic search even for fields that have semantic search enabled and will only return results that contain the keywords wrapped by double quotes (order of tokens in the query is not enforced). Free-text search is supported for all attributes annotated with @amazon.datazone#searchable. To run a filtered search, provide filter clause using the filters parameter. To filter on glossary terms, use the special attribute __DataZoneGlossaryTerms. To filter on an indexed numeric attribute (i.e., a numeric attribute annotated with @amazon.datazone#sortable), provide a filter using the intValue parameter. The filters parameter can also be used to run more advanced free-text searches that target specific attributes (attributes must be annotated with @amazon.datazone#searchable for free-text search). Create/update timestamp filtering is supported using the special creationTime/lastUpdatedTime attributes. Filter types can be mixed and matched to power complex queries.  To find out whether an attribute has been annotated and indexed for a given search type, use the GetFormType API to retrieve the form containing the attribute.
     @Sendable
     @inlinable
-    public func search(_ input: SearchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchOutput {
+    public func search(_ input: SearchInput, logger: Logger = .current) async throws -> SearchOutput {
         try await self.client.execute(
             operation: "Search", 
             path: "/v2/domains/{domainIdentifier}/search", 
@@ -6389,7 +6389,7 @@ public struct DataZone: AWSService {
         searchScope: InventorySearchScope,
         searchText: String? = nil,
         sort: SearchSort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchOutput {
         let input = SearchInput(
             additionalAttributes: additionalAttributes, 
@@ -6409,7 +6409,7 @@ public struct DataZone: AWSService {
     /// Searches group profiles in Amazon DataZone.
     @Sendable
     @inlinable
-    public func searchGroupProfiles(_ input: SearchGroupProfilesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchGroupProfilesOutput {
+    public func searchGroupProfiles(_ input: SearchGroupProfilesInput, logger: Logger = .current) async throws -> SearchGroupProfilesOutput {
         try await self.client.execute(
             operation: "SearchGroupProfiles", 
             path: "/v2/domains/{domainIdentifier}/search-group-profiles", 
@@ -6435,7 +6435,7 @@ public struct DataZone: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchGroupProfilesOutput {
         let input = SearchGroupProfilesInput(
             domainIdentifier: domainIdentifier, 
@@ -6450,7 +6450,7 @@ public struct DataZone: AWSService {
     /// Searches listings in Amazon DataZone. SearchListings is a powerful capability that enables users to discover and explore published assets and data products across their organization. It provides both basic and advanced search functionality, allowing users to find resources based on names, descriptions, metadata, and other attributes. SearchListings also supports filtering using various criteria such as creation date, owner, or status. This API is essential for making the wealth of data resources in an organization discoverable and usable, helping users find the right data for their needs quickly and efficiently. SearchListings returns results in a paginated format. When the result set is large, the response will include a nextToken, which can be used to retrieve the next page of results. The SearchListings API gives users flexibility in specifying what kind of search is run. To run a standard free-text search, the searchText parameter must be supplied. By default, all searchable fields are indexed for semantic search and will return semantic matches for SearchListings queries. To prevent semantic search indexing for a custom form attribute, see the CreateFormType API documentation. To run a lexical search query, enclose the query with double quotes (""). This will disable semantic search even for fields that have semantic search enabled and will only return results that contain the keywords wrapped by double quotes (order of tokens in the query is not enforced). Free-text search is supported for all attributes annotated with @amazon.datazone#searchable. To run a filtered search, provide filter clause using the filters parameter. To filter on glossary terms, use the special attribute __DataZoneGlossaryTerms. To filter on an indexed numeric attribute (i.e., a numeric attribute annotated with @amazon.datazone#sortable), provide a filter using the intValue parameter. The filters parameter can also be used to run more advanced free-text searches that target specific attributes (attributes must be annotated with @amazon.datazone#searchable for free-text search). Create/update timestamp filtering is supported using the special creationTime/lastUpdatedTime attributes. Filter types can be mixed and matched to power complex queries.  To find out whether an attribute has been annotated and indexed for a given search type, use the GetFormType API to retrieve the form containing the attribute.
     @Sendable
     @inlinable
-    public func searchListings(_ input: SearchListingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchListingsOutput {
+    public func searchListings(_ input: SearchListingsInput, logger: Logger = .current) async throws -> SearchListingsOutput {
         try await self.client.execute(
             operation: "SearchListings", 
             path: "/v2/domains/{domainIdentifier}/listings/search", 
@@ -6484,7 +6484,7 @@ public struct DataZone: AWSService {
         searchIn: [SearchInItem]? = nil,
         searchText: String? = nil,
         sort: SearchSort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchListingsOutput {
         let input = SearchListingsInput(
             additionalAttributes: additionalAttributes, 
@@ -6503,7 +6503,7 @@ public struct DataZone: AWSService {
     /// Searches for types in Amazon DataZone. Prerequisites:   The --domain-identifier must refer to an existing Amazon DataZone domain.    --search-scope must be one of the valid values including: ASSET_TYPE, GLOSSARY_TERM_TYPE, DATA_PRODUCT_TYPE.   The --managed flag must be present without a value.   The user must have permissions for form or asset types in the domain.   If using --filters, ensure that the JSON is valid.   Filters contain correct structure (attribute, value, operator).
     @Sendable
     @inlinable
-    public func searchTypes(_ input: SearchTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTypesOutput {
+    public func searchTypes(_ input: SearchTypesInput, logger: Logger = .current) async throws -> SearchTypesOutput {
         try await self.client.execute(
             operation: "SearchTypes", 
             path: "/v2/domains/{domainIdentifier}/types-search", 
@@ -6537,7 +6537,7 @@ public struct DataZone: AWSService {
         searchScope: TypesSearchScope,
         searchText: String? = nil,
         sort: SearchSort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTypesOutput {
         let input = SearchTypesInput(
             domainIdentifier: domainIdentifier, 
@@ -6556,7 +6556,7 @@ public struct DataZone: AWSService {
     /// Searches user profiles in Amazon DataZone.
     @Sendable
     @inlinable
-    public func searchUserProfiles(_ input: SearchUserProfilesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchUserProfilesOutput {
+    public func searchUserProfiles(_ input: SearchUserProfilesInput, logger: Logger = .current) async throws -> SearchUserProfilesOutput {
         try await self.client.execute(
             operation: "SearchUserProfiles", 
             path: "/v2/domains/{domainIdentifier}/search-user-profiles", 
@@ -6582,7 +6582,7 @@ public struct DataZone: AWSService {
         nextToken: String? = nil,
         searchText: String? = nil,
         userType: UserSearchType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchUserProfilesOutput {
         let input = SearchUserProfilesInput(
             domainIdentifier: domainIdentifier, 
@@ -6597,7 +6597,7 @@ public struct DataZone: AWSService {
     /// Start the run of the specified data source in Amazon DataZone.
     @Sendable
     @inlinable
-    public func startDataSourceRun(_ input: StartDataSourceRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataSourceRunOutput {
+    public func startDataSourceRun(_ input: StartDataSourceRunInput, logger: Logger = .current) async throws -> StartDataSourceRunOutput {
         try await self.client.execute(
             operation: "StartDataSourceRun", 
             path: "/v2/domains/{domainIdentifier}/data-sources/{dataSourceIdentifier}/runs", 
@@ -6619,7 +6619,7 @@ public struct DataZone: AWSService {
         clientToken: String? = StartDataSourceRunInput.idempotencyToken(),
         dataSourceIdentifier: String,
         domainIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataSourceRunOutput {
         let input = StartDataSourceRunInput(
             clientToken: clientToken, 
@@ -6632,7 +6632,7 @@ public struct DataZone: AWSService {
     /// Starts the metadata generation run. Prerequisites:   Asset must be created and belong to the specified domain and project.    Asset type must be supported for metadata generation (e.g., Amazon Web Services Glue table).   Asset must have a structured schema with valid rows and columns.   Valid values for --type: BUSINESS_DESCRIPTIONS, BUSINESS_NAMES, BUSINESS_GLOSSARY_ASSOCIATIONS.   The user must have permission to run metadata generation in the domain/project.
     @Sendable
     @inlinable
-    public func startMetadataGenerationRun(_ input: StartMetadataGenerationRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetadataGenerationRunOutput {
+    public func startMetadataGenerationRun(_ input: StartMetadataGenerationRunInput, logger: Logger = .current) async throws -> StartMetadataGenerationRunOutput {
         try await self.client.execute(
             operation: "StartMetadataGenerationRun", 
             path: "/v2/domains/{domainIdentifier}/metadata-generation-runs", 
@@ -6658,7 +6658,7 @@ public struct DataZone: AWSService {
         owningProjectIdentifier: String,
         target: MetadataGenerationRunTarget,
         types: [MetadataGenerationRunType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetadataGenerationRunOutput {
         let input = StartMetadataGenerationRunInput(
             clientToken: clientToken, 
@@ -6673,7 +6673,7 @@ public struct DataZone: AWSService {
     /// Starts a notebook export in Amazon SageMaker Unified Studio. This operation exports a notebook to a specified file format and stores the output in Amazon Simple Storage Service.
     @Sendable
     @inlinable
-    public func startNotebookExport(_ input: StartNotebookExportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNotebookExportOutput {
+    public func startNotebookExport(_ input: StartNotebookExportInput, logger: Logger = .current) async throws -> StartNotebookExportOutput {
         try await self.client.execute(
             operation: "StartNotebookExport", 
             path: "/v2/domains/{domainIdentifier}/notebook-exports", 
@@ -6699,7 +6699,7 @@ public struct DataZone: AWSService {
         fileFormat: FileFormat,
         notebookIdentifier: String,
         owningProjectIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNotebookExportOutput {
         let input = StartNotebookExportInput(
             clientToken: clientToken, 
@@ -6714,7 +6714,7 @@ public struct DataZone: AWSService {
     /// Starts a notebook import in Amazon SageMaker Unified Studio. This operation imports a notebook from an Amazon Simple Storage Service location into a project.
     @Sendable
     @inlinable
-    public func startNotebookImport(_ input: StartNotebookImportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNotebookImportOutput {
+    public func startNotebookImport(_ input: StartNotebookImportInput, logger: Logger = .current) async throws -> StartNotebookImportOutput {
         try await self.client.execute(
             operation: "StartNotebookImport", 
             path: "/v2/domains/{domainIdentifier}/notebook-imports", 
@@ -6742,7 +6742,7 @@ public struct DataZone: AWSService {
         name: String,
         owningProjectIdentifier: String,
         sourceLocation: SourceLocation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNotebookImportOutput {
         let input = StartNotebookImportInput(
             clientToken: clientToken, 
@@ -6758,7 +6758,7 @@ public struct DataZone: AWSService {
     /// Starts a notebook run in Amazon SageMaker Unified Studio. A notebook run represents the execution of an Amazon SageMaker notebook within a project. You can configure compute, network, timeout, and environment settings for the run.
     @Sendable
     @inlinable
-    public func startNotebookRun(_ input: StartNotebookRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNotebookRunOutput {
+    public func startNotebookRun(_ input: StartNotebookRunInput, logger: Logger = .current) async throws -> StartNotebookRunOutput {
         try await self.client.execute(
             operation: "StartNotebookRun", 
             path: "/v2/domains/{domainIdentifier}/notebook-runs", 
@@ -6796,7 +6796,7 @@ public struct DataZone: AWSService {
         scheduleIdentifier: String? = nil,
         timeoutConfiguration: TimeoutConfig? = nil,
         triggerSource: TriggerSource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNotebookRunOutput {
         let input = StartNotebookRunInput(
             clientToken: clientToken, 
@@ -6817,7 +6817,7 @@ public struct DataZone: AWSService {
     /// Starts a notebook sync in Amazon SageMaker Unified Studio. This operation syncs a notebook from a Git repository into a project.
     @Sendable
     @inlinable
-    public func startNotebookSync(_ input: StartNotebookSyncInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNotebookSyncOutput {
+    public func startNotebookSync(_ input: StartNotebookSyncInput, logger: Logger = .current) async throws -> StartNotebookSyncOutput {
         try await self.client.execute(
             operation: "StartNotebookSync", 
             path: "/v2/domains/{domainIdentifier}/notebook-syncs", 
@@ -6849,7 +6849,7 @@ public struct DataZone: AWSService {
         notebookId: String? = nil,
         owningProjectIdentifier: String,
         sourceLocation: SourceLocation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNotebookSyncOutput {
         let input = StartNotebookSyncInput(
             clientToken: clientToken, 
@@ -6867,7 +6867,7 @@ public struct DataZone: AWSService {
     /// Stops a running notebook run in Amazon SageMaker Unified Studio.
     @Sendable
     @inlinable
-    public func stopNotebookRun(_ input: StopNotebookRunInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopNotebookRunOutput {
+    public func stopNotebookRun(_ input: StopNotebookRunInput, logger: Logger = .current) async throws -> StopNotebookRunOutput {
         try await self.client.execute(
             operation: "StopNotebookRun", 
             path: "/v2/domains/{domainIdentifier}/notebook-runs/{identifier}/stop", 
@@ -6889,7 +6889,7 @@ public struct DataZone: AWSService {
         clientToken: String? = StopNotebookRunInput.idempotencyToken(),
         domainIdentifier: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopNotebookRunOutput {
         let input = StopNotebookRunInput(
             clientToken: clientToken, 
@@ -6902,7 +6902,7 @@ public struct DataZone: AWSService {
     /// Tags a resource in Amazon DataZone.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -6922,7 +6922,7 @@ public struct DataZone: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -6934,7 +6934,7 @@ public struct DataZone: AWSService {
     /// Untags a resource in Amazon DataZone.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -6954,7 +6954,7 @@ public struct DataZone: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -6966,7 +6966,7 @@ public struct DataZone: AWSService {
     /// Updates the account pool.
     @Sendable
     @inlinable
-    public func updateAccountPool(_ input: UpdateAccountPoolInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountPoolOutput {
+    public func updateAccountPool(_ input: UpdateAccountPoolInput, logger: Logger = .current) async throws -> UpdateAccountPoolOutput {
         try await self.client.execute(
             operation: "UpdateAccountPool", 
             path: "/v2/domains/{domainIdentifier}/account-pools/{identifier}", 
@@ -6994,7 +6994,7 @@ public struct DataZone: AWSService {
         identifier: String,
         name: String? = nil,
         resolutionStrategy: ResolutionStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountPoolOutput {
         let input = UpdateAccountPoolInput(
             accountSource: accountSource, 
@@ -7010,7 +7010,7 @@ public struct DataZone: AWSService {
     /// Updates an asset filter. Prerequisites:   The domain, asset, and asset filter identifier must all exist.    The asset must contain the columns being referenced in the update.   If applying a row filter, ensure the column referenced in the expression exists in the asset schema.
     @Sendable
     @inlinable
-    public func updateAssetFilter(_ input: UpdateAssetFilterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssetFilterOutput {
+    public func updateAssetFilter(_ input: UpdateAssetFilterInput, logger: Logger = .current) async throws -> UpdateAssetFilterOutput {
         try await self.client.execute(
             operation: "UpdateAssetFilter", 
             path: "/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters/{identifier}", 
@@ -7038,7 +7038,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssetFilterOutput {
         let input = UpdateAssetFilterInput(
             assetIdentifier: assetIdentifier, 
@@ -7054,7 +7054,7 @@ public struct DataZone: AWSService {
     /// Updates a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services.
     @Sendable
     @inlinable
-    public func updateConnection(_ input: UpdateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionOutput {
+    public func updateConnection(_ input: UpdateConnectionInput, logger: Logger = .current) async throws -> UpdateConnectionOutput {
         try await self.client.execute(
             operation: "UpdateConnection", 
             path: "/v2/domains/{domainIdentifier}/connections/{identifier}", 
@@ -7082,7 +7082,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         props: ConnectionPropertiesPatch? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionOutput {
         let input = UpdateConnectionInput(
             awsLocation: awsLocation, 
@@ -7098,7 +7098,7 @@ public struct DataZone: AWSService {
     /// Updates the specified data source in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateDataSource(_ input: UpdateDataSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSourceOutput {
+    public func updateDataSource(_ input: UpdateDataSourceInput, logger: Logger = .current) async throws -> UpdateDataSourceOutput {
         try await self.client.execute(
             operation: "UpdateDataSource", 
             path: "/v2/domains/{domainIdentifier}/data-sources/{identifier}", 
@@ -7136,7 +7136,7 @@ public struct DataZone: AWSService {
         recommendation: RecommendationConfiguration? = nil,
         retainPermissionsOnRevokeFailure: Bool? = nil,
         schedule: ScheduleConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSourceOutput {
         let input = UpdateDataSourceInput(
             assetFormsInput: assetFormsInput, 
@@ -7157,7 +7157,7 @@ public struct DataZone: AWSService {
     /// Updates a Amazon DataZone domain.
     @Sendable
     @inlinable
-    public func updateDomain(_ input: UpdateDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainOutput {
+    public func updateDomain(_ input: UpdateDomainInput, logger: Logger = .current) async throws -> UpdateDomainOutput {
         try await self.client.execute(
             operation: "UpdateDomain", 
             path: "/v2/domains/{identifier}", 
@@ -7187,7 +7187,7 @@ public struct DataZone: AWSService {
         name: String? = nil,
         serviceRole: String? = nil,
         singleSignOn: SingleSignOn? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainOutput {
         let input = UpdateDomainInput(
             clientToken: clientToken, 
@@ -7204,7 +7204,7 @@ public struct DataZone: AWSService {
     /// Updates the domain unit.
     @Sendable
     @inlinable
-    public func updateDomainUnit(_ input: UpdateDomainUnitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainUnitOutput {
+    public func updateDomainUnit(_ input: UpdateDomainUnitInput, logger: Logger = .current) async throws -> UpdateDomainUnitOutput {
         try await self.client.execute(
             operation: "UpdateDomainUnit", 
             path: "/v2/domains/{domainIdentifier}/domain-units/{identifier}", 
@@ -7228,7 +7228,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainUnitOutput {
         let input = UpdateDomainUnitInput(
             description: description, 
@@ -7242,7 +7242,7 @@ public struct DataZone: AWSService {
     /// Updates the specified environment in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentOutput {
+    public func updateEnvironment(_ input: UpdateEnvironmentInput, logger: Logger = .current) async throws -> UpdateEnvironmentOutput {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/v2/domains/{domainIdentifier}/environments/{identifier}", 
@@ -7274,7 +7274,7 @@ public struct DataZone: AWSService {
         identifier: String,
         name: String? = nil,
         userParameters: [EnvironmentParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentOutput {
         let input = UpdateEnvironmentInput(
             blueprintVersion: blueprintVersion, 
@@ -7292,7 +7292,7 @@ public struct DataZone: AWSService {
     /// Updates an environment action.
     @Sendable
     @inlinable
-    public func updateEnvironmentAction(_ input: UpdateEnvironmentActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentActionOutput {
+    public func updateEnvironmentAction(_ input: UpdateEnvironmentActionInput, logger: Logger = .current) async throws -> UpdateEnvironmentActionOutput {
         try await self.client.execute(
             operation: "UpdateEnvironmentAction", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions/{identifier}", 
@@ -7320,7 +7320,7 @@ public struct DataZone: AWSService {
         identifier: String,
         name: String? = nil,
         parameters: ActionParameters? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentActionOutput {
         let input = UpdateEnvironmentActionInput(
             description: description, 
@@ -7336,7 +7336,7 @@ public struct DataZone: AWSService {
     /// Updates an environment blueprint in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateEnvironmentBlueprint(_ input: UpdateEnvironmentBlueprintInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentBlueprintOutput {
+    public func updateEnvironmentBlueprint(_ input: UpdateEnvironmentBlueprintInput, logger: Logger = .current) async throws -> UpdateEnvironmentBlueprintOutput {
         try await self.client.execute(
             operation: "UpdateEnvironmentBlueprint", 
             path: "/v2/domains/{domainIdentifier}/environment-blueprints/{identifier}", 
@@ -7364,7 +7364,7 @@ public struct DataZone: AWSService {
         identifier: String,
         provisioningProperties: ProvisioningProperties? = nil,
         userParameters: [CustomParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentBlueprintOutput {
         let input = UpdateEnvironmentBlueprintInput(
             blueprintCategory: blueprintCategory, 
@@ -7380,7 +7380,7 @@ public struct DataZone: AWSService {
     /// Updates the specified environment profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateEnvironmentProfile(_ input: UpdateEnvironmentProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentProfileOutput {
+    public func updateEnvironmentProfile(_ input: UpdateEnvironmentProfileInput, logger: Logger = .current) async throws -> UpdateEnvironmentProfileOutput {
         try await self.client.execute(
             operation: "UpdateEnvironmentProfile", 
             path: "/v2/domains/{domainIdentifier}/environment-profiles/{identifier}", 
@@ -7410,7 +7410,7 @@ public struct DataZone: AWSService {
         identifier: String,
         name: String? = nil,
         userParameters: [EnvironmentParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentProfileOutput {
         let input = UpdateEnvironmentProfileInput(
             awsAccountId: awsAccountId, 
@@ -7427,7 +7427,7 @@ public struct DataZone: AWSService {
     /// Updates the business glossary in Amazon DataZone. Prerequisites:   The glossary must exist in the given domain.    The caller must have the datazone:UpdateGlossary permission to update it.   When updating the name, the new name must be unique within the domain.   The glossary must not be deleted or in a terminal state.
     @Sendable
     @inlinable
-    public func updateGlossary(_ input: UpdateGlossaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGlossaryOutput {
+    public func updateGlossary(_ input: UpdateGlossaryInput, logger: Logger = .current) async throws -> UpdateGlossaryOutput {
         try await self.client.execute(
             operation: "UpdateGlossary", 
             path: "/v2/domains/{domainIdentifier}/glossaries/{identifier}", 
@@ -7455,7 +7455,7 @@ public struct DataZone: AWSService {
         identifier: String,
         name: String? = nil,
         status: GlossaryStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGlossaryOutput {
         let input = UpdateGlossaryInput(
             clientToken: clientToken, 
@@ -7471,7 +7471,7 @@ public struct DataZone: AWSService {
     /// Updates a business glossary term in Amazon DataZone. Prerequisites:   Glossary term must exist in the specified domain.    New name must not conflict with existing terms in the same glossary.   User must have permissions on the term.   The term must not be in DELETED status.
     @Sendable
     @inlinable
-    public func updateGlossaryTerm(_ input: UpdateGlossaryTermInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGlossaryTermOutput {
+    public func updateGlossaryTerm(_ input: UpdateGlossaryTermInput, logger: Logger = .current) async throws -> UpdateGlossaryTermOutput {
         try await self.client.execute(
             operation: "UpdateGlossaryTerm", 
             path: "/v2/domains/{domainIdentifier}/glossary-terms/{identifier}", 
@@ -7503,7 +7503,7 @@ public struct DataZone: AWSService {
         shortDescription: String? = nil,
         status: GlossaryTermStatus? = nil,
         termRelations: TermRelations? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGlossaryTermOutput {
         let input = UpdateGlossaryTermInput(
             domainIdentifier: domainIdentifier, 
@@ -7521,7 +7521,7 @@ public struct DataZone: AWSService {
     /// Updates the specified group profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateGroupProfile(_ input: UpdateGroupProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupProfileOutput {
+    public func updateGroupProfile(_ input: UpdateGroupProfileInput, logger: Logger = .current) async throws -> UpdateGroupProfileOutput {
         try await self.client.execute(
             operation: "UpdateGroupProfile", 
             path: "/v2/domains/{domainIdentifier}/group-profiles/{groupIdentifier}", 
@@ -7543,7 +7543,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         groupIdentifier: String,
         status: GroupProfileStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupProfileOutput {
         let input = UpdateGroupProfileInput(
             domainIdentifier: domainIdentifier, 
@@ -7556,7 +7556,7 @@ public struct DataZone: AWSService {
     /// Updates a notebook in Amazon SageMaker Unified Studio.
     @Sendable
     @inlinable
-    public func updateNotebook(_ input: UpdateNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotebookOutput {
+    public func updateNotebook(_ input: UpdateNotebookInput, logger: Logger = .current) async throws -> UpdateNotebookOutput {
         try await self.client.execute(
             operation: "UpdateNotebook", 
             path: "/v2/domains/{domainIdentifier}/notebooks/{identifier}", 
@@ -7594,7 +7594,7 @@ public struct DataZone: AWSService {
         parameters: [String: String]? = nil,
         status: NotebookStatus? = nil,
         type: NotebookType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotebookOutput {
         let input = UpdateNotebookInput(
             cellOrder: cellOrder, 
@@ -7615,7 +7615,7 @@ public struct DataZone: AWSService {
     /// Updates the specified project in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateProject(_ input: UpdateProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectOutput {
+    public func updateProject(_ input: UpdateProjectInput, logger: Logger = .current) async throws -> UpdateProjectOutput {
         try await self.client.execute(
             operation: "UpdateProject", 
             path: "/v2/domains/{domainIdentifier}/projects/{identifier}", 
@@ -7651,7 +7651,7 @@ public struct DataZone: AWSService {
         projectProfileVersion: String? = nil,
         resourceTags: [String: String]? = nil,
         userParameters: [EnvironmentConfigurationUserParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectOutput {
         let input = UpdateProjectInput(
             description: description, 
@@ -7671,7 +7671,7 @@ public struct DataZone: AWSService {
     /// Updates a project profile.
     @Sendable
     @inlinable
-    public func updateProjectProfile(_ input: UpdateProjectProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectProfileOutput {
+    public func updateProjectProfile(_ input: UpdateProjectProfileInput, logger: Logger = .current) async throws -> UpdateProjectProfileOutput {
         try await self.client.execute(
             operation: "UpdateProjectProfile", 
             path: "/v2/domains/{domainIdentifier}/project-profiles/{identifier}", 
@@ -7707,7 +7707,7 @@ public struct DataZone: AWSService {
         projectResourceTags: [ResourceTagParameter]? = nil,
         projectResourceTagsDescription: String? = nil,
         status: Status? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectProfileOutput {
         let input = UpdateProjectProfileInput(
             allowCustomProjectResourceTags: allowCustomProjectResourceTags, 
@@ -7727,7 +7727,7 @@ public struct DataZone: AWSService {
     /// Updates the owner of the root domain unit.
     @Sendable
     @inlinable
-    public func updateRootDomainUnitOwner(_ input: UpdateRootDomainUnitOwnerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRootDomainUnitOwnerOutput {
+    public func updateRootDomainUnitOwner(_ input: UpdateRootDomainUnitOwnerInput, logger: Logger = .current) async throws -> UpdateRootDomainUnitOwnerOutput {
         try await self.client.execute(
             operation: "UpdateRootDomainUnitOwner", 
             path: "/v2/domains/{domainIdentifier}/root-domain-unit-owner", 
@@ -7751,7 +7751,7 @@ public struct DataZone: AWSService {
         currentOwner: String,
         domainIdentifier: String,
         newOwner: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRootDomainUnitOwnerOutput {
         let input = UpdateRootDomainUnitOwnerInput(
             clientToken: clientToken, 
@@ -7765,7 +7765,7 @@ public struct DataZone: AWSService {
     /// Updates a rule. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.
     @Sendable
     @inlinable
-    public func updateRule(_ input: UpdateRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleOutput {
+    public func updateRule(_ input: UpdateRuleInput, logger: Logger = .current) async throws -> UpdateRuleOutput {
         try await self.client.execute(
             operation: "UpdateRule", 
             path: "/v2/domains/{domainIdentifier}/rules/{identifier}", 
@@ -7795,7 +7795,7 @@ public struct DataZone: AWSService {
         includeChildDomainUnits: Bool? = nil,
         name: String? = nil,
         scope: RuleScope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleOutput {
         let input = UpdateRuleInput(
             description: description, 
@@ -7812,7 +7812,7 @@ public struct DataZone: AWSService {
     /// Updates the status of the specified subscription grant status in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateSubscriptionGrantStatus(_ input: UpdateSubscriptionGrantStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriptionGrantStatusOutput {
+    public func updateSubscriptionGrantStatus(_ input: UpdateSubscriptionGrantStatusInput, logger: Logger = .current) async throws -> UpdateSubscriptionGrantStatusOutput {
         try await self.client.execute(
             operation: "UpdateSubscriptionGrantStatus", 
             path: "/v2/domains/{domainIdentifier}/subscription-grants/{identifier}/status/{assetIdentifier}", 
@@ -7840,7 +7840,7 @@ public struct DataZone: AWSService {
         identifier: String,
         status: SubscriptionGrantStatus,
         targetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriptionGrantStatusOutput {
         let input = UpdateSubscriptionGrantStatusInput(
             assetIdentifier: assetIdentifier, 
@@ -7856,7 +7856,7 @@ public struct DataZone: AWSService {
     /// Updates a specified subscription request in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateSubscriptionRequest(_ input: UpdateSubscriptionRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriptionRequestOutput {
+    public func updateSubscriptionRequest(_ input: UpdateSubscriptionRequestInput, logger: Logger = .current) async throws -> UpdateSubscriptionRequestOutput {
         try await self.client.execute(
             operation: "UpdateSubscriptionRequest", 
             path: "/v2/domains/{domainIdentifier}/subscription-requests/{identifier}", 
@@ -7878,7 +7878,7 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         identifier: String,
         requestReason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriptionRequestOutput {
         let input = UpdateSubscriptionRequestInput(
             domainIdentifier: domainIdentifier, 
@@ -7891,7 +7891,7 @@ public struct DataZone: AWSService {
     /// Updates the specified subscription target in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateSubscriptionTarget(_ input: UpdateSubscriptionTargetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriptionTargetOutput {
+    public func updateSubscriptionTarget(_ input: UpdateSubscriptionTargetInput, logger: Logger = .current) async throws -> UpdateSubscriptionTargetOutput {
         try await self.client.execute(
             operation: "UpdateSubscriptionTarget", 
             path: "/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets/{identifier}", 
@@ -7927,7 +7927,7 @@ public struct DataZone: AWSService {
         provider: String? = nil,
         subscriptionGrantCreationMode: SubscriptionGrantCreationMode? = nil,
         subscriptionTargetConfig: [SubscriptionTargetForm]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriptionTargetOutput {
         let input = UpdateSubscriptionTargetInput(
             applicableAssetTypes: applicableAssetTypes, 
@@ -7947,7 +7947,7 @@ public struct DataZone: AWSService {
     /// Updates the specified user profile in Amazon DataZone.
     @Sendable
     @inlinable
-    public func updateUserProfile(_ input: UpdateUserProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserProfileOutput {
+    public func updateUserProfile(_ input: UpdateUserProfileInput, logger: Logger = .current) async throws -> UpdateUserProfileOutput {
         try await self.client.execute(
             operation: "UpdateUserProfile", 
             path: "/v2/domains/{domainIdentifier}/user-profiles/{userIdentifier}", 
@@ -7973,7 +7973,7 @@ public struct DataZone: AWSService {
         status: UserProfileStatus,
         type: UserProfileType? = nil,
         userIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserProfileOutput {
         let input = UpdateUserProfileInput(
             domainIdentifier: domainIdentifier, 
@@ -8007,7 +8007,7 @@ extension DataZone {
     @inlinable
     public func listAccountPoolsPaginator(
         _ input: ListAccountPoolsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountPoolsInput, ListAccountPoolsOutput> {
         return .init(
             input: input,
@@ -8033,7 +8033,7 @@ extension DataZone {
         name: String? = nil,
         sortBy: SortFieldAccountPool? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountPoolsInput, ListAccountPoolsOutput> {
         let input = ListAccountPoolsInput(
             domainIdentifier: domainIdentifier, 
@@ -8053,7 +8053,7 @@ extension DataZone {
     @inlinable
     public func listAccountsInAccountPoolPaginator(
         _ input: ListAccountsInAccountPoolInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountsInAccountPoolInput, ListAccountsInAccountPoolOutput> {
         return .init(
             input: input,
@@ -8075,7 +8075,7 @@ extension DataZone {
         domainIdentifier: String,
         identifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountsInAccountPoolInput, ListAccountsInAccountPoolOutput> {
         let input = ListAccountsInAccountPoolInput(
             domainIdentifier: domainIdentifier, 
@@ -8093,7 +8093,7 @@ extension DataZone {
     @inlinable
     public func listAssetFiltersPaginator(
         _ input: ListAssetFiltersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetFiltersInput, ListAssetFiltersOutput> {
         return .init(
             input: input,
@@ -8117,7 +8117,7 @@ extension DataZone {
         domainIdentifier: String,
         maxResults: Int? = nil,
         status: FilterStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetFiltersInput, ListAssetFiltersOutput> {
         let input = ListAssetFiltersInput(
             assetIdentifier: assetIdentifier, 
@@ -8136,7 +8136,7 @@ extension DataZone {
     @inlinable
     public func listConnectionsPaginator(
         _ input: ListConnectionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionsInput, ListConnectionsOutput> {
         return .init(
             input: input,
@@ -8170,7 +8170,7 @@ extension DataZone {
         sortBy: SortFieldConnection? = nil,
         sortOrder: SortOrder? = nil,
         type: ConnectionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionsInput, ListConnectionsOutput> {
         let input = ListConnectionsInput(
             domainIdentifier: domainIdentifier, 
@@ -8194,7 +8194,7 @@ extension DataZone {
     @inlinable
     public func listDataProductRevisionsPaginator(
         _ input: ListDataProductRevisionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataProductRevisionsInput, ListDataProductRevisionsOutput> {
         return .init(
             input: input,
@@ -8216,7 +8216,7 @@ extension DataZone {
         domainIdentifier: String,
         identifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataProductRevisionsInput, ListDataProductRevisionsOutput> {
         let input = ListDataProductRevisionsInput(
             domainIdentifier: domainIdentifier, 
@@ -8234,7 +8234,7 @@ extension DataZone {
     @inlinable
     public func listDataSourceRunActivitiesPaginator(
         _ input: ListDataSourceRunActivitiesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourceRunActivitiesInput, ListDataSourceRunActivitiesOutput> {
         return .init(
             input: input,
@@ -8258,7 +8258,7 @@ extension DataZone {
         identifier: String,
         maxResults: Int? = nil,
         status: DataAssetActivityStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourceRunActivitiesInput, ListDataSourceRunActivitiesOutput> {
         let input = ListDataSourceRunActivitiesInput(
             domainIdentifier: domainIdentifier, 
@@ -8277,7 +8277,7 @@ extension DataZone {
     @inlinable
     public func listDataSourceRunsPaginator(
         _ input: ListDataSourceRunsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourceRunsInput, ListDataSourceRunsOutput> {
         return .init(
             input: input,
@@ -8301,7 +8301,7 @@ extension DataZone {
         domainIdentifier: String,
         maxResults: Int? = nil,
         status: DataSourceRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourceRunsInput, ListDataSourceRunsOutput> {
         let input = ListDataSourceRunsInput(
             dataSourceIdentifier: dataSourceIdentifier, 
@@ -8320,7 +8320,7 @@ extension DataZone {
     @inlinable
     public func listDataSourcesPaginator(
         _ input: ListDataSourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourcesInput, ListDataSourcesOutput> {
         return .init(
             input: input,
@@ -8352,7 +8352,7 @@ extension DataZone {
         projectIdentifier: String,
         status: DataSourceStatus? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourcesInput, ListDataSourcesOutput> {
         let input = ListDataSourcesInput(
             connectionIdentifier: connectionIdentifier, 
@@ -8375,7 +8375,7 @@ extension DataZone {
     @inlinable
     public func listDomainUnitsForParentPaginator(
         _ input: ListDomainUnitsForParentInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainUnitsForParentInput, ListDomainUnitsForParentOutput> {
         return .init(
             input: input,
@@ -8397,7 +8397,7 @@ extension DataZone {
         domainIdentifier: String,
         maxResults: Int? = nil,
         parentDomainUnitIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainUnitsForParentInput, ListDomainUnitsForParentOutput> {
         let input = ListDomainUnitsForParentInput(
             domainIdentifier: domainIdentifier, 
@@ -8415,7 +8415,7 @@ extension DataZone {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsInput, ListDomainsOutput> {
         return .init(
             input: input,
@@ -8435,7 +8435,7 @@ extension DataZone {
     public func listDomainsPaginator(
         maxResults: Int? = nil,
         status: DomainStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsInput, ListDomainsOutput> {
         let input = ListDomainsInput(
             maxResults: maxResults, 
@@ -8452,7 +8452,7 @@ extension DataZone {
     @inlinable
     public func listEntityOwnersPaginator(
         _ input: ListEntityOwnersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntityOwnersInput, ListEntityOwnersOutput> {
         return .init(
             input: input,
@@ -8476,7 +8476,7 @@ extension DataZone {
         entityIdentifier: String,
         entityType: DataZoneEntityType,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntityOwnersInput, ListEntityOwnersOutput> {
         let input = ListEntityOwnersInput(
             domainIdentifier: domainIdentifier, 
@@ -8495,7 +8495,7 @@ extension DataZone {
     @inlinable
     public func listEnvironmentActionsPaginator(
         _ input: ListEnvironmentActionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentActionsInput, ListEnvironmentActionsOutput> {
         return .init(
             input: input,
@@ -8517,7 +8517,7 @@ extension DataZone {
         domainIdentifier: String,
         environmentIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentActionsInput, ListEnvironmentActionsOutput> {
         let input = ListEnvironmentActionsInput(
             domainIdentifier: domainIdentifier, 
@@ -8535,7 +8535,7 @@ extension DataZone {
     @inlinable
     public func listEnvironmentBlueprintConfigurationsPaginator(
         _ input: ListEnvironmentBlueprintConfigurationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentBlueprintConfigurationsInput, ListEnvironmentBlueprintConfigurationsOutput> {
         return .init(
             input: input,
@@ -8555,7 +8555,7 @@ extension DataZone {
     public func listEnvironmentBlueprintConfigurationsPaginator(
         domainIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentBlueprintConfigurationsInput, ListEnvironmentBlueprintConfigurationsOutput> {
         let input = ListEnvironmentBlueprintConfigurationsInput(
             domainIdentifier: domainIdentifier, 
@@ -8572,7 +8572,7 @@ extension DataZone {
     @inlinable
     public func listEnvironmentBlueprintsPaginator(
         _ input: ListEnvironmentBlueprintsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentBlueprintsInput, ListEnvironmentBlueprintsOutput> {
         return .init(
             input: input,
@@ -8596,7 +8596,7 @@ extension DataZone {
         managed: Bool? = nil,
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentBlueprintsInput, ListEnvironmentBlueprintsOutput> {
         let input = ListEnvironmentBlueprintsInput(
             domainIdentifier: domainIdentifier, 
@@ -8615,7 +8615,7 @@ extension DataZone {
     @inlinable
     public func listEnvironmentProfilesPaginator(
         _ input: ListEnvironmentProfilesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentProfilesInput, ListEnvironmentProfilesOutput> {
         return .init(
             input: input,
@@ -8645,7 +8645,7 @@ extension DataZone {
         maxResults: Int? = nil,
         name: String? = nil,
         projectIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentProfilesInput, ListEnvironmentProfilesOutput> {
         let input = ListEnvironmentProfilesInput(
             awsAccountId: awsAccountId, 
@@ -8667,7 +8667,7 @@ extension DataZone {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsInput, ListEnvironmentsOutput> {
         return .init(
             input: input,
@@ -8703,7 +8703,7 @@ extension DataZone {
         projectIdentifier: String,
         provider: String? = nil,
         status: EnvironmentStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsInput, ListEnvironmentsOutput> {
         let input = ListEnvironmentsInput(
             awsAccountId: awsAccountId, 
@@ -8728,7 +8728,7 @@ extension DataZone {
     @inlinable
     public func listJobRunsPaginator(
         _ input: ListJobRunsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobRunsInput, ListJobRunsOutput> {
         return .init(
             input: input,
@@ -8754,7 +8754,7 @@ extension DataZone {
         maxResults: Int? = nil,
         sortOrder: SortOrder? = nil,
         status: JobRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobRunsInput, ListJobRunsOutput> {
         let input = ListJobRunsInput(
             domainIdentifier: domainIdentifier, 
@@ -8774,7 +8774,7 @@ extension DataZone {
     @inlinable
     public func listLineageEventsPaginator(
         _ input: ListLineageEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLineageEventsInput, ListLineageEventsOutput> {
         return .init(
             input: input,
@@ -8802,7 +8802,7 @@ extension DataZone {
         sortOrder: SortOrder? = nil,
         timestampAfter: Date? = nil,
         timestampBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLineageEventsInput, ListLineageEventsOutput> {
         let input = ListLineageEventsInput(
             domainIdentifier: domainIdentifier, 
@@ -8823,7 +8823,7 @@ extension DataZone {
     @inlinable
     public func listLineageNodeHistoryPaginator(
         _ input: ListLineageNodeHistoryInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLineageNodeHistoryInput, ListLineageNodeHistoryOutput> {
         return .init(
             input: input,
@@ -8853,7 +8853,7 @@ extension DataZone {
         identifier: String,
         maxResults: Int? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLineageNodeHistoryInput, ListLineageNodeHistoryOutput> {
         let input = ListLineageNodeHistoryInput(
             direction: direction, 
@@ -8875,7 +8875,7 @@ extension DataZone {
     @inlinable
     public func listMetadataGenerationRunsPaginator(
         _ input: ListMetadataGenerationRunsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMetadataGenerationRunsInput, ListMetadataGenerationRunsOutput> {
         return .init(
             input: input,
@@ -8901,7 +8901,7 @@ extension DataZone {
         status: MetadataGenerationRunStatus? = nil,
         targetIdentifier: String? = nil,
         type: MetadataGenerationRunType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMetadataGenerationRunsInput, ListMetadataGenerationRunsOutput> {
         let input = ListMetadataGenerationRunsInput(
             domainIdentifier: domainIdentifier, 
@@ -8921,7 +8921,7 @@ extension DataZone {
     @inlinable
     public func listNotebookRunsPaginator(
         _ input: ListNotebookRunsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotebookRunsInput, ListNotebookRunsOutput> {
         return .init(
             input: input,
@@ -8951,7 +8951,7 @@ extension DataZone {
         scheduleIdentifier: String? = nil,
         sortOrder: SortOrder? = nil,
         status: NotebookRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotebookRunsInput, ListNotebookRunsOutput> {
         let input = ListNotebookRunsInput(
             domainIdentifier: domainIdentifier, 
@@ -8973,7 +8973,7 @@ extension DataZone {
     @inlinable
     public func listNotebooksPaginator(
         _ input: ListNotebooksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotebooksInput, ListNotebooksOutput> {
         return .init(
             input: input,
@@ -9003,7 +9003,7 @@ extension DataZone {
         sortOrder: SortOrder? = nil,
         status: NotebookStatus? = nil,
         type: NotebookType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotebooksInput, ListNotebooksOutput> {
         let input = ListNotebooksInput(
             domainIdentifier: domainIdentifier, 
@@ -9025,7 +9025,7 @@ extension DataZone {
     @inlinable
     public func listNotificationsPaginator(
         _ input: ListNotificationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationsInput, ListNotificationsOutput> {
         return .init(
             input: input,
@@ -9055,7 +9055,7 @@ extension DataZone {
         subjects: [String]? = nil,
         taskStatus: TaskStatus? = nil,
         type: NotificationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationsInput, ListNotificationsOutput> {
         let input = ListNotificationsInput(
             afterTimestamp: afterTimestamp, 
@@ -9077,7 +9077,7 @@ extension DataZone {
     @inlinable
     public func listPolicyGrantsPaginator(
         _ input: ListPolicyGrantsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyGrantsInput, ListPolicyGrantsOutput> {
         return .init(
             input: input,
@@ -9103,7 +9103,7 @@ extension DataZone {
         entityType: TargetEntityType,
         maxResults: Int? = nil,
         policyType: ManagedPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyGrantsInput, ListPolicyGrantsOutput> {
         let input = ListPolicyGrantsInput(
             domainIdentifier: domainIdentifier, 
@@ -9123,7 +9123,7 @@ extension DataZone {
     @inlinable
     public func listProjectMembershipsPaginator(
         _ input: ListProjectMembershipsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectMembershipsInput, ListProjectMembershipsOutput> {
         return .init(
             input: input,
@@ -9149,7 +9149,7 @@ extension DataZone {
         projectIdentifier: String,
         sortBy: SortFieldProject? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectMembershipsInput, ListProjectMembershipsOutput> {
         let input = ListProjectMembershipsInput(
             domainIdentifier: domainIdentifier, 
@@ -9169,7 +9169,7 @@ extension DataZone {
     @inlinable
     public func listProjectProfilesPaginator(
         _ input: ListProjectProfilesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectProfilesInput, ListProjectProfilesOutput> {
         return .init(
             input: input,
@@ -9195,7 +9195,7 @@ extension DataZone {
         name: String? = nil,
         sortBy: SortFieldProject? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectProfilesInput, ListProjectProfilesOutput> {
         let input = ListProjectProfilesInput(
             domainIdentifier: domainIdentifier, 
@@ -9215,7 +9215,7 @@ extension DataZone {
     @inlinable
     public func listProjectsPaginator(
         _ input: ListProjectsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectsInput, ListProjectsOutput> {
         return .init(
             input: input,
@@ -9243,7 +9243,7 @@ extension DataZone {
         name: String? = nil,
         projectCategory: String? = nil,
         userIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectsInput, ListProjectsOutput> {
         let input = ListProjectsInput(
             domainIdentifier: domainIdentifier, 
@@ -9264,7 +9264,7 @@ extension DataZone {
     @inlinable
     public func listRulesPaginator(
         _ input: ListRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRulesInput, ListRulesOutput> {
         return .init(
             input: input,
@@ -9300,7 +9300,7 @@ extension DataZone {
         ruleType: RuleType? = nil,
         targetIdentifier: String,
         targetType: RuleTargetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRulesInput, ListRulesOutput> {
         let input = ListRulesInput(
             action: action, 
@@ -9325,7 +9325,7 @@ extension DataZone {
     @inlinable
     public func listSubscriptionGrantsPaginator(
         _ input: ListSubscriptionGrantsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscriptionGrantsInput, ListSubscriptionGrantsOutput> {
         return .init(
             input: input,
@@ -9363,7 +9363,7 @@ extension DataZone {
         subscribedListingId: String? = nil,
         subscriptionId: String? = nil,
         subscriptionTargetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscriptionGrantsInput, ListSubscriptionGrantsOutput> {
         let input = ListSubscriptionGrantsInput(
             domainIdentifier: domainIdentifier, 
@@ -9389,7 +9389,7 @@ extension DataZone {
     @inlinable
     public func listSubscriptionRequestsPaginator(
         _ input: ListSubscriptionRequestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscriptionRequestsInput, ListSubscriptionRequestsOutput> {
         return .init(
             input: input,
@@ -9425,7 +9425,7 @@ extension DataZone {
         sortOrder: SortOrder? = nil,
         status: SubscriptionRequestStatus? = nil,
         subscribedListingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscriptionRequestsInput, ListSubscriptionRequestsOutput> {
         let input = ListSubscriptionRequestsInput(
             approverProjectId: approverProjectId, 
@@ -9450,7 +9450,7 @@ extension DataZone {
     @inlinable
     public func listSubscriptionTargetsPaginator(
         _ input: ListSubscriptionTargetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscriptionTargetsInput, ListSubscriptionTargetsOutput> {
         return .init(
             input: input,
@@ -9476,7 +9476,7 @@ extension DataZone {
         maxResults: Int? = nil,
         sortBy: SortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscriptionTargetsInput, ListSubscriptionTargetsOutput> {
         let input = ListSubscriptionTargetsInput(
             domainIdentifier: domainIdentifier, 
@@ -9496,7 +9496,7 @@ extension DataZone {
     @inlinable
     public func listSubscriptionsPaginator(
         _ input: ListSubscriptionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsInput, ListSubscriptionsOutput> {
         return .init(
             input: input,
@@ -9534,7 +9534,7 @@ extension DataZone {
         status: SubscriptionStatus? = nil,
         subscribedListingId: String? = nil,
         subscriptionRequestIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsInput, ListSubscriptionsOutput> {
         let input = ListSubscriptionsInput(
             approverProjectId: approverProjectId, 
@@ -9560,7 +9560,7 @@ extension DataZone {
     @inlinable
     public func listTimeSeriesDataPointsPaginator(
         _ input: ListTimeSeriesDataPointsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTimeSeriesDataPointsInput, ListTimeSeriesDataPointsOutput> {
         return .init(
             input: input,
@@ -9590,7 +9590,7 @@ extension DataZone {
         formName: String,
         maxResults: Int? = nil,
         startedAt: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTimeSeriesDataPointsInput, ListTimeSeriesDataPointsOutput> {
         let input = ListTimeSeriesDataPointsInput(
             domainIdentifier: domainIdentifier, 
@@ -9612,7 +9612,7 @@ extension DataZone {
     @inlinable
     public func queryGraphPaginator(
         _ input: QueryGraphInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<QueryGraphInput, QueryGraphOutput> {
         return .init(
             input: input,
@@ -9636,7 +9636,7 @@ extension DataZone {
         domainIdentifier: String,
         match: [MatchClause],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<QueryGraphInput, QueryGraphOutput> {
         let input = QueryGraphInput(
             additionalAttributes: additionalAttributes, 
@@ -9655,7 +9655,7 @@ extension DataZone {
     @inlinable
     public func searchPaginator(
         _ input: SearchInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchInput, SearchOutput> {
         return .init(
             input: input,
@@ -9689,7 +9689,7 @@ extension DataZone {
         searchScope: InventorySearchScope,
         searchText: String? = nil,
         sort: SearchSort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchInput, SearchOutput> {
         let input = SearchInput(
             additionalAttributes: additionalAttributes, 
@@ -9713,7 +9713,7 @@ extension DataZone {
     @inlinable
     public func searchGroupProfilesPaginator(
         _ input: SearchGroupProfilesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchGroupProfilesInput, SearchGroupProfilesOutput> {
         return .init(
             input: input,
@@ -9737,7 +9737,7 @@ extension DataZone {
         groupType: GroupSearchType,
         maxResults: Int? = nil,
         searchText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchGroupProfilesInput, SearchGroupProfilesOutput> {
         let input = SearchGroupProfilesInput(
             domainIdentifier: domainIdentifier, 
@@ -9756,7 +9756,7 @@ extension DataZone {
     @inlinable
     public func searchListingsPaginator(
         _ input: SearchListingsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchListingsInput, SearchListingsOutput> {
         return .init(
             input: input,
@@ -9788,7 +9788,7 @@ extension DataZone {
         searchIn: [SearchInItem]? = nil,
         searchText: String? = nil,
         sort: SearchSort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchListingsInput, SearchListingsOutput> {
         let input = SearchListingsInput(
             additionalAttributes: additionalAttributes, 
@@ -9811,7 +9811,7 @@ extension DataZone {
     @inlinable
     public func searchTypesPaginator(
         _ input: SearchTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchTypesInput, SearchTypesOutput> {
         return .init(
             input: input,
@@ -9843,7 +9843,7 @@ extension DataZone {
         searchScope: TypesSearchScope,
         searchText: String? = nil,
         sort: SearchSort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchTypesInput, SearchTypesOutput> {
         let input = SearchTypesInput(
             domainIdentifier: domainIdentifier, 
@@ -9866,7 +9866,7 @@ extension DataZone {
     @inlinable
     public func searchUserProfilesPaginator(
         _ input: SearchUserProfilesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchUserProfilesInput, SearchUserProfilesOutput> {
         return .init(
             input: input,
@@ -9890,7 +9890,7 @@ extension DataZone {
         maxResults: Int? = nil,
         searchText: String? = nil,
         userType: UserSearchType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchUserProfilesInput, SearchUserProfilesOutput> {
         let input = SearchUserProfilesInput(
             domainIdentifier: domainIdentifier, 

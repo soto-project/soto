@@ -119,7 +119,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Modifies an existing benefit application by applying amendments to specific fields while maintaining revision control.
     @Sendable
     @inlinable
-    public func amendBenefitApplication(_ input: AmendBenefitApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AmendBenefitApplicationOutput {
+    public func amendBenefitApplication(_ input: AmendBenefitApplicationInput, logger: Logger = .current) async throws -> AmendBenefitApplicationOutput {
         try await self.client.execute(
             operation: "AmendBenefitApplication", 
             path: "/AmendBenefitApplication", 
@@ -147,7 +147,7 @@ public struct PartnerCentralBenefits: AWSService {
         clientToken: String,
         identifier: String,
         revision: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AmendBenefitApplicationOutput {
         let input = AmendBenefitApplicationInput(
             amendmentReason: amendmentReason, 
@@ -163,7 +163,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Links an AWS resource to an existing benefit application for tracking and management purposes.
     @Sendable
     @inlinable
-    public func associateBenefitApplicationResource(_ input: AssociateBenefitApplicationResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateBenefitApplicationResourceOutput {
+    public func associateBenefitApplicationResource(_ input: AssociateBenefitApplicationResourceInput, logger: Logger = .current) async throws -> AssociateBenefitApplicationResourceOutput {
         try await self.client.execute(
             operation: "AssociateBenefitApplicationResource", 
             path: "/AssociateBenefitApplicationResource", 
@@ -185,7 +185,7 @@ public struct PartnerCentralBenefits: AWSService {
         benefitApplicationIdentifier: String,
         catalog: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateBenefitApplicationResourceOutput {
         let input = AssociateBenefitApplicationResourceInput(
             benefitApplicationIdentifier: benefitApplicationIdentifier, 
@@ -198,7 +198,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Cancels a benefit application that is currently in progress, preventing further processing.
     @Sendable
     @inlinable
-    public func cancelBenefitApplication(_ input: CancelBenefitApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelBenefitApplicationOutput {
+    public func cancelBenefitApplication(_ input: CancelBenefitApplicationInput, logger: Logger = .current) async throws -> CancelBenefitApplicationOutput {
         try await self.client.execute(
             operation: "CancelBenefitApplication", 
             path: "/CancelBenefitApplication", 
@@ -222,7 +222,7 @@ public struct PartnerCentralBenefits: AWSService {
         clientToken: String,
         identifier: String,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelBenefitApplicationOutput {
         let input = CancelBenefitApplicationInput(
             catalog: catalog, 
@@ -236,7 +236,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Creates a new benefit application for a partner to request access to AWS benefits and programs.
     @Sendable
     @inlinable
-    public func createBenefitApplication(_ input: CreateBenefitApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBenefitApplicationOutput {
+    public func createBenefitApplication(_ input: CreateBenefitApplicationInput, logger: Logger = .current) async throws -> CreateBenefitApplicationOutput {
         try await self.client.execute(
             operation: "CreateBenefitApplication", 
             path: "/CreateBenefitApplication", 
@@ -274,7 +274,7 @@ public struct PartnerCentralBenefits: AWSService {
         name: String? = nil,
         partnerContacts: [Contact]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBenefitApplicationOutput {
         let input = CreateBenefitApplicationInput(
             associatedResources: associatedResources, 
@@ -295,7 +295,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Removes the association between an AWS resource and a benefit application.
     @Sendable
     @inlinable
-    public func disassociateBenefitApplicationResource(_ input: DisassociateBenefitApplicationResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateBenefitApplicationResourceOutput {
+    public func disassociateBenefitApplicationResource(_ input: DisassociateBenefitApplicationResourceInput, logger: Logger = .current) async throws -> DisassociateBenefitApplicationResourceOutput {
         try await self.client.execute(
             operation: "DisassociateBenefitApplicationResource", 
             path: "/DisassociateBenefitApplicationResource", 
@@ -317,7 +317,7 @@ public struct PartnerCentralBenefits: AWSService {
         benefitApplicationIdentifier: String,
         catalog: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateBenefitApplicationResourceOutput {
         let input = DisassociateBenefitApplicationResourceInput(
             benefitApplicationIdentifier: benefitApplicationIdentifier, 
@@ -330,7 +330,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Retrieves detailed information about a specific benefit available in the partner catalog.
     @Sendable
     @inlinable
-    public func getBenefit(_ input: GetBenefitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBenefitOutput {
+    public func getBenefit(_ input: GetBenefitInput, logger: Logger = .current) async throws -> GetBenefitOutput {
         try await self.client.execute(
             operation: "GetBenefit", 
             path: "/GetBenefit", 
@@ -350,7 +350,7 @@ public struct PartnerCentralBenefits: AWSService {
     public func getBenefit(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBenefitOutput {
         let input = GetBenefitInput(
             catalog: catalog, 
@@ -362,7 +362,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Retrieves detailed information about a specific benefit allocation that has been granted to a partner.
     @Sendable
     @inlinable
-    public func getBenefitAllocation(_ input: GetBenefitAllocationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBenefitAllocationOutput {
+    public func getBenefitAllocation(_ input: GetBenefitAllocationInput, logger: Logger = .current) async throws -> GetBenefitAllocationOutput {
         try await self.client.execute(
             operation: "GetBenefitAllocation", 
             path: "/GetBenefitAllocation", 
@@ -382,7 +382,7 @@ public struct PartnerCentralBenefits: AWSService {
     public func getBenefitAllocation(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBenefitAllocationOutput {
         let input = GetBenefitAllocationInput(
             catalog: catalog, 
@@ -394,7 +394,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Retrieves detailed information about a specific benefit application.
     @Sendable
     @inlinable
-    public func getBenefitApplication(_ input: GetBenefitApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBenefitApplicationOutput {
+    public func getBenefitApplication(_ input: GetBenefitApplicationInput, logger: Logger = .current) async throws -> GetBenefitApplicationOutput {
         try await self.client.execute(
             operation: "GetBenefitApplication", 
             path: "/GetBenefitApplication", 
@@ -414,7 +414,7 @@ public struct PartnerCentralBenefits: AWSService {
     public func getBenefitApplication(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBenefitApplicationOutput {
         let input = GetBenefitApplicationInput(
             catalog: catalog, 
@@ -426,7 +426,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Retrieves a paginated list of benefit allocations based on specified filter criteria.
     @Sendable
     @inlinable
-    public func listBenefitAllocations(_ input: ListBenefitAllocationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBenefitAllocationsOutput {
+    public func listBenefitAllocations(_ input: ListBenefitAllocationsInput, logger: Logger = .current) async throws -> ListBenefitAllocationsOutput {
         try await self.client.execute(
             operation: "ListBenefitAllocations", 
             path: "/ListBenefitAllocations", 
@@ -456,7 +456,7 @@ public struct PartnerCentralBenefits: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: [BenefitAllocationStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBenefitAllocationsOutput {
         let input = ListBenefitAllocationsInput(
             benefitApplicationIdentifiers: benefitApplicationIdentifiers, 
@@ -473,7 +473,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Retrieves a paginated list of benefit applications based on specified filter criteria.
     @Sendable
     @inlinable
-    public func listBenefitApplications(_ input: ListBenefitApplicationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBenefitApplicationsOutput {
+    public func listBenefitApplications(_ input: ListBenefitApplicationsInput, logger: Logger = .current) async throws -> ListBenefitApplicationsOutput {
         try await self.client.execute(
             operation: "ListBenefitApplications", 
             path: "/ListBenefitApplications", 
@@ -507,7 +507,7 @@ public struct PartnerCentralBenefits: AWSService {
         programs: [String]? = nil,
         stages: [String]? = nil,
         status: [BenefitApplicationStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBenefitApplicationsOutput {
         let input = ListBenefitApplicationsInput(
             associatedResourceArns: associatedResourceArns, 
@@ -526,7 +526,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Retrieves a paginated list of available benefits based on specified filter criteria.
     @Sendable
     @inlinable
-    public func listBenefits(_ input: ListBenefitsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBenefitsOutput {
+    public func listBenefits(_ input: ListBenefitsInput, logger: Logger = .current) async throws -> ListBenefitsOutput {
         try await self.client.execute(
             operation: "ListBenefits", 
             path: "/ListBenefits", 
@@ -554,7 +554,7 @@ public struct PartnerCentralBenefits: AWSService {
         nextToken: String? = nil,
         programs: [String]? = nil,
         status: [BenefitStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBenefitsOutput {
         let input = ListBenefitsInput(
             catalog: catalog, 
@@ -570,7 +570,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Retrieves all tags associated with a specific resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/ListTagsForResource", 
@@ -588,7 +588,7 @@ public struct PartnerCentralBenefits: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -599,7 +599,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Recalls a submitted benefit application, returning it to draft status for further modifications.
     @Sendable
     @inlinable
-    public func recallBenefitApplication(_ input: RecallBenefitApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RecallBenefitApplicationOutput {
+    public func recallBenefitApplication(_ input: RecallBenefitApplicationInput, logger: Logger = .current) async throws -> RecallBenefitApplicationOutput {
         try await self.client.execute(
             operation: "RecallBenefitApplication", 
             path: "/RecallBenefitApplication", 
@@ -623,7 +623,7 @@ public struct PartnerCentralBenefits: AWSService {
         clientToken: String? = nil,
         identifier: String,
         reason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RecallBenefitApplicationOutput {
         let input = RecallBenefitApplicationInput(
             catalog: catalog, 
@@ -637,7 +637,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Submits a benefit application for review and processing by AWS.
     @Sendable
     @inlinable
-    public func submitBenefitApplication(_ input: SubmitBenefitApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SubmitBenefitApplicationOutput {
+    public func submitBenefitApplication(_ input: SubmitBenefitApplicationInput, logger: Logger = .current) async throws -> SubmitBenefitApplicationOutput {
         try await self.client.execute(
             operation: "SubmitBenefitApplication", 
             path: "/SubmitBenefitApplication", 
@@ -657,7 +657,7 @@ public struct PartnerCentralBenefits: AWSService {
     public func submitBenefitApplication(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubmitBenefitApplicationOutput {
         let input = SubmitBenefitApplicationInput(
             catalog: catalog, 
@@ -669,7 +669,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Adds or updates tags for a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/TagResource", 
@@ -689,7 +689,7 @@ public struct PartnerCentralBenefits: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -701,7 +701,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Removes specified tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/UntagResource", 
@@ -721,7 +721,7 @@ public struct PartnerCentralBenefits: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -733,7 +733,7 @@ public struct PartnerCentralBenefits: AWSService {
     /// Updates an existing benefit application with new information while maintaining revision control.
     @Sendable
     @inlinable
-    public func updateBenefitApplication(_ input: UpdateBenefitApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBenefitApplicationOutput {
+    public func updateBenefitApplication(_ input: UpdateBenefitApplicationInput, logger: Logger = .current) async throws -> UpdateBenefitApplicationOutput {
         try await self.client.execute(
             operation: "UpdateBenefitApplication", 
             path: "/UpdateBenefitApplication", 
@@ -767,7 +767,7 @@ public struct PartnerCentralBenefits: AWSService {
         name: String? = nil,
         partnerContacts: [Contact]? = nil,
         revision: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBenefitApplicationOutput {
         let input = UpdateBenefitApplicationInput(
             benefitApplicationDetails: benefitApplicationDetails, 
@@ -805,7 +805,7 @@ extension PartnerCentralBenefits {
     @inlinable
     public func listBenefitAllocationsPaginator(
         _ input: ListBenefitAllocationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBenefitAllocationsInput, ListBenefitAllocationsOutput> {
         return .init(
             input: input,
@@ -833,7 +833,7 @@ extension PartnerCentralBenefits {
         fulfillmentTypes: [FulfillmentType]? = nil,
         maxResults: Int? = nil,
         status: [BenefitAllocationStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBenefitAllocationsInput, ListBenefitAllocationsOutput> {
         let input = ListBenefitAllocationsInput(
             benefitApplicationIdentifiers: benefitApplicationIdentifiers, 
@@ -854,7 +854,7 @@ extension PartnerCentralBenefits {
     @inlinable
     public func listBenefitApplicationsPaginator(
         _ input: ListBenefitApplicationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBenefitApplicationsInput, ListBenefitApplicationsOutput> {
         return .init(
             input: input,
@@ -886,7 +886,7 @@ extension PartnerCentralBenefits {
         programs: [String]? = nil,
         stages: [String]? = nil,
         status: [BenefitApplicationStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBenefitApplicationsInput, ListBenefitApplicationsOutput> {
         let input = ListBenefitApplicationsInput(
             associatedResourceArns: associatedResourceArns, 
@@ -909,7 +909,7 @@ extension PartnerCentralBenefits {
     @inlinable
     public func listBenefitsPaginator(
         _ input: ListBenefitsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBenefitsInput, ListBenefitsOutput> {
         return .init(
             input: input,
@@ -935,7 +935,7 @@ extension PartnerCentralBenefits {
         maxResults: Int? = nil,
         programs: [String]? = nil,
         status: [BenefitStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBenefitsInput, ListBenefitsOutput> {
         let input = ListBenefitsInput(
             catalog: catalog, 

@@ -118,7 +118,7 @@ public struct S3Vectors: AWSService {
     /// Creates a vector index within a vector bucket. To specify the vector bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).  Permissions  You must have the s3vectors:CreateIndex permission to use this operation. You must have the s3vectors:TagResource permission in addition to s3vectors:CreateIndex permission to create a vector index with tags.
     @Sendable
     @inlinable
-    public func createIndex(_ input: CreateIndexInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIndexOutput {
+    public func createIndex(_ input: CreateIndexInput, logger: Logger = .current) async throws -> CreateIndexOutput {
         try await self.client.execute(
             operation: "CreateIndex", 
             path: "/CreateIndex", 
@@ -152,7 +152,7 @@ public struct S3Vectors: AWSService {
         tags: [String: String]? = nil,
         vectorBucketArn: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIndexOutput {
         let input = CreateIndexInput(
             dataType: dataType, 
@@ -171,7 +171,7 @@ public struct S3Vectors: AWSService {
     /// Creates a vector bucket in the Amazon Web Services Region that you want your bucket to be in.   Permissions  You must have the s3vectors:CreateVectorBucket permission to use this operation.  You must have the s3vectors:TagResource permission in addition to s3vectors:CreateVectorBucket permission to create a vector bucket with tags.
     @Sendable
     @inlinable
-    public func createVectorBucket(_ input: CreateVectorBucketInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVectorBucketOutput {
+    public func createVectorBucket(_ input: CreateVectorBucketInput, logger: Logger = .current) async throws -> CreateVectorBucketOutput {
         try await self.client.execute(
             operation: "CreateVectorBucket", 
             path: "/CreateVectorBucket", 
@@ -193,7 +193,7 @@ public struct S3Vectors: AWSService {
         encryptionConfiguration: EncryptionConfiguration? = nil,
         tags: [String: String]? = nil,
         vectorBucketName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVectorBucketOutput {
         let input = CreateVectorBucketInput(
             encryptionConfiguration: encryptionConfiguration, 
@@ -206,7 +206,7 @@ public struct S3Vectors: AWSService {
     /// Deletes a vector index. To specify the vector index, you can either use both the vector bucket name and vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:DeleteIndex permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteIndex(_ input: DeleteIndexInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIndexOutput {
+    public func deleteIndex(_ input: DeleteIndexInput, logger: Logger = .current) async throws -> DeleteIndexOutput {
         try await self.client.execute(
             operation: "DeleteIndex", 
             path: "/DeleteIndex", 
@@ -228,7 +228,7 @@ public struct S3Vectors: AWSService {
         indexArn: String? = nil,
         indexName: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIndexOutput {
         let input = DeleteIndexInput(
             indexArn: indexArn, 
@@ -241,7 +241,7 @@ public struct S3Vectors: AWSService {
     /// Deletes a vector bucket. All vector indexes in the vector bucket must be deleted before the vector bucket can be deleted. To perform this operation, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:DeleteVectorBucket permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteVectorBucket(_ input: DeleteVectorBucketInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVectorBucketOutput {
+    public func deleteVectorBucket(_ input: DeleteVectorBucketInput, logger: Logger = .current) async throws -> DeleteVectorBucketOutput {
         try await self.client.execute(
             operation: "DeleteVectorBucket", 
             path: "/DeleteVectorBucket", 
@@ -261,7 +261,7 @@ public struct S3Vectors: AWSService {
     public func deleteVectorBucket(
         vectorBucketArn: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVectorBucketOutput {
         let input = DeleteVectorBucketInput(
             vectorBucketArn: vectorBucketArn, 
@@ -273,7 +273,7 @@ public struct S3Vectors: AWSService {
     /// Deletes a vector bucket policy. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).  Permissions  You must have the s3vectors:DeleteVectorBucketPolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteVectorBucketPolicy(_ input: DeleteVectorBucketPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVectorBucketPolicyOutput {
+    public func deleteVectorBucketPolicy(_ input: DeleteVectorBucketPolicyInput, logger: Logger = .current) async throws -> DeleteVectorBucketPolicyOutput {
         try await self.client.execute(
             operation: "DeleteVectorBucketPolicy", 
             path: "/DeleteVectorBucketPolicy", 
@@ -293,7 +293,7 @@ public struct S3Vectors: AWSService {
     public func deleteVectorBucketPolicy(
         vectorBucketArn: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVectorBucketPolicyOutput {
         let input = DeleteVectorBucketPolicyInput(
             vectorBucketArn: vectorBucketArn, 
@@ -305,7 +305,7 @@ public struct S3Vectors: AWSService {
     /// Deletes one or more vectors in a vector index. To specify the vector index, you can either use both the vector bucket name and vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:DeleteVectors permission to use this operation.
     @Sendable
     @inlinable
-    public func deleteVectors(_ input: DeleteVectorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVectorsOutput {
+    public func deleteVectors(_ input: DeleteVectorsInput, logger: Logger = .current) async throws -> DeleteVectorsOutput {
         try await self.client.execute(
             operation: "DeleteVectors", 
             path: "/DeleteVectors", 
@@ -329,7 +329,7 @@ public struct S3Vectors: AWSService {
         indexName: String? = nil,
         keys: [String],
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVectorsOutput {
         let input = DeleteVectorsInput(
             indexArn: indexArn, 
@@ -343,7 +343,7 @@ public struct S3Vectors: AWSService {
     /// Returns vector index attributes. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:GetIndex permission to use this operation.
     @Sendable
     @inlinable
-    public func getIndex(_ input: GetIndexInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIndexOutput {
+    public func getIndex(_ input: GetIndexInput, logger: Logger = .current) async throws -> GetIndexOutput {
         try await self.client.execute(
             operation: "GetIndex", 
             path: "/GetIndex", 
@@ -365,7 +365,7 @@ public struct S3Vectors: AWSService {
         indexArn: String? = nil,
         indexName: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIndexOutput {
         let input = GetIndexInput(
             indexArn: indexArn, 
@@ -378,7 +378,7 @@ public struct S3Vectors: AWSService {
     /// Returns vector bucket attributes. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:GetVectorBucket permission to use this operation.
     @Sendable
     @inlinable
-    public func getVectorBucket(_ input: GetVectorBucketInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVectorBucketOutput {
+    public func getVectorBucket(_ input: GetVectorBucketInput, logger: Logger = .current) async throws -> GetVectorBucketOutput {
         try await self.client.execute(
             operation: "GetVectorBucket", 
             path: "/GetVectorBucket", 
@@ -398,7 +398,7 @@ public struct S3Vectors: AWSService {
     public func getVectorBucket(
         vectorBucketArn: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVectorBucketOutput {
         let input = GetVectorBucketInput(
             vectorBucketArn: vectorBucketArn, 
@@ -410,7 +410,7 @@ public struct S3Vectors: AWSService {
     /// Gets details about a vector bucket policy. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:GetVectorBucketPolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func getVectorBucketPolicy(_ input: GetVectorBucketPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVectorBucketPolicyOutput {
+    public func getVectorBucketPolicy(_ input: GetVectorBucketPolicyInput, logger: Logger = .current) async throws -> GetVectorBucketPolicyOutput {
         try await self.client.execute(
             operation: "GetVectorBucketPolicy", 
             path: "/GetVectorBucketPolicy", 
@@ -430,7 +430,7 @@ public struct S3Vectors: AWSService {
     public func getVectorBucketPolicy(
         vectorBucketArn: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVectorBucketPolicyOutput {
         let input = GetVectorBucketPolicyInput(
             vectorBucketArn: vectorBucketArn, 
@@ -442,7 +442,7 @@ public struct S3Vectors: AWSService {
     /// Returns vector attributes. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:GetVectors permission to use this operation.
     @Sendable
     @inlinable
-    public func getVectors(_ input: GetVectorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVectorsOutput {
+    public func getVectors(_ input: GetVectorsInput, logger: Logger = .current) async throws -> GetVectorsOutput {
         try await self.client.execute(
             operation: "GetVectors", 
             path: "/GetVectors", 
@@ -470,7 +470,7 @@ public struct S3Vectors: AWSService {
         returnData: Bool? = nil,
         returnMetadata: Bool? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVectorsOutput {
         let input = GetVectorsInput(
             indexArn: indexArn, 
@@ -486,7 +486,7 @@ public struct S3Vectors: AWSService {
     /// Returns a list of all the vector indexes within the specified vector bucket. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:ListIndexes permission to use this operation.
     @Sendable
     @inlinable
-    public func listIndexes(_ input: ListIndexesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIndexesOutput {
+    public func listIndexes(_ input: ListIndexesInput, logger: Logger = .current) async throws -> ListIndexesOutput {
         try await self.client.execute(
             operation: "ListIndexes", 
             path: "/ListIndexes", 
@@ -512,7 +512,7 @@ public struct S3Vectors: AWSService {
         prefix: String? = nil,
         vectorBucketArn: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIndexesOutput {
         let input = ListIndexesInput(
             maxResults: maxResults, 
@@ -527,7 +527,7 @@ public struct S3Vectors: AWSService {
     /// Lists all of the tags applied to a specified Amazon S3 Vectors resource. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to resources.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For vector buckets and vector indexes, you must have the s3vectors:ListTagsForResource permission to use this operation.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -545,7 +545,7 @@ public struct S3Vectors: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -556,7 +556,7 @@ public struct S3Vectors: AWSService {
     /// Returns a list of all the vector buckets that are owned by the authenticated sender of the request.  Permissions  You must have the s3vectors:ListVectorBuckets permission to use this operation.
     @Sendable
     @inlinable
-    public func listVectorBuckets(_ input: ListVectorBucketsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVectorBucketsOutput {
+    public func listVectorBuckets(_ input: ListVectorBucketsInput, logger: Logger = .current) async throws -> ListVectorBucketsOutput {
         try await self.client.execute(
             operation: "ListVectorBuckets", 
             path: "/ListVectorBuckets", 
@@ -578,7 +578,7 @@ public struct S3Vectors: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVectorBucketsOutput {
         let input = ListVectorBucketsInput(
             maxResults: maxResults, 
@@ -591,7 +591,7 @@ public struct S3Vectors: AWSService {
     /// List vectors in the specified vector index. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).   ListVectors operations proceed sequentially; however, for faster performance on a large number of vectors in a vector index, applications can request a parallel ListVectors operation by providing the segmentCount and segmentIndex parameters.  Permissions  You must have the s3vectors:ListVectors permission to use this operation. Additional permissions are required based on the request parameters you specify:   With only s3vectors:ListVectors permission, you can list vector keys when returnData and returnMetadata are both set to false or not specified..   If you set returnData or returnMetadata to true, you must have both s3vectors:ListVectors and s3vectors:GetVectors permissions. The request fails with a 403 Forbidden error if you request vector data or metadata without the s3vectors:GetVectors permission.
     @Sendable
     @inlinable
-    public func listVectors(_ input: ListVectorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVectorsOutput {
+    public func listVectors(_ input: ListVectorsInput, logger: Logger = .current) async throws -> ListVectorsOutput {
         try await self.client.execute(
             operation: "ListVectors", 
             path: "/ListVectors", 
@@ -625,7 +625,7 @@ public struct S3Vectors: AWSService {
         segmentCount: Int? = nil,
         segmentIndex: Int? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVectorsOutput {
         let input = ListVectorsInput(
             indexArn: indexArn, 
@@ -644,7 +644,7 @@ public struct S3Vectors: AWSService {
     /// Creates a bucket policy for a vector bucket. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:PutVectorBucketPolicy permission to use this operation.
     @Sendable
     @inlinable
-    public func putVectorBucketPolicy(_ input: PutVectorBucketPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVectorBucketPolicyOutput {
+    public func putVectorBucketPolicy(_ input: PutVectorBucketPolicyInput, logger: Logger = .current) async throws -> PutVectorBucketPolicyOutput {
         try await self.client.execute(
             operation: "PutVectorBucketPolicy", 
             path: "/PutVectorBucketPolicy", 
@@ -666,7 +666,7 @@ public struct S3Vectors: AWSService {
         policy: String,
         vectorBucketArn: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVectorBucketPolicyOutput {
         let input = PutVectorBucketPolicyInput(
             policy: policy, 
@@ -679,7 +679,7 @@ public struct S3Vectors: AWSService {
     /// Adds one or more vectors to a vector index. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).  For more information about limits, see Limitations and restrictions in the Amazon S3 User Guide.  When inserting vector data into your vector index, you must provide the vector data as float32 (32-bit floating point) values. If you pass higher-precision values to an Amazon Web Services SDK, S3 Vectors converts the values to 32-bit floating point before storing them, and GetVectors, ListVectors, and QueryVectors operations return the float32 values. Different Amazon Web Services SDKs may have different default numeric types, so ensure your vectors are properly formatted as float32 values regardless of which SDK you're using. For example, in Python, use numpy.float32 or explicitly cast your values.   Permissions  You must have the s3vectors:PutVectors permission to use this operation.
     @Sendable
     @inlinable
-    public func putVectors(_ input: PutVectorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVectorsOutput {
+    public func putVectors(_ input: PutVectorsInput, logger: Logger = .current) async throws -> PutVectorsOutput {
         try await self.client.execute(
             operation: "PutVectors", 
             path: "/PutVectors", 
@@ -703,7 +703,7 @@ public struct S3Vectors: AWSService {
         indexName: String? = nil,
         vectorBucketName: String? = nil,
         vectors: [PutInputVector],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVectorsOutput {
         let input = PutVectorsInput(
             indexArn: indexArn, 
@@ -717,7 +717,7 @@ public struct S3Vectors: AWSService {
     /// Performs an approximate nearest neighbor search query in a vector index using a query vector. By default, it returns the keys of approximate nearest neighbors. You can optionally include the computed distance (between the query vector and each vector in the response) and metadata of each vector in the response. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:QueryVectors permission to use this operation. Additional permissions are required based on the request parameters you specify:   With only s3vectors:QueryVectors permission, you can retrieve vector keys of approximate nearest neighbors and computed distances between these vectors. This permission is sufficient only when you don't set any metadata filters and don't request metadata (by keeping the returnMetadata parameter set to false or not specified).   If you specify a metadata filter or set returnMetadata to true, you must have both s3vectors:QueryVectors and s3vectors:GetVectors permissions. The request fails with a 403 Forbidden error if you request metadata filtering or metadata without the s3vectors:GetVectors permission.
     @Sendable
     @inlinable
-    public func queryVectors(_ input: QueryVectorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryVectorsOutput {
+    public func queryVectors(_ input: QueryVectorsInput, logger: Logger = .current) async throws -> QueryVectorsOutput {
         try await self.client.execute(
             operation: "QueryVectors", 
             path: "/QueryVectors", 
@@ -751,7 +751,7 @@ public struct S3Vectors: AWSService {
         returnMetadata: Bool? = nil,
         topK: Int,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QueryVectorsOutput {
         let input = QueryVectorsInput(
             filter: filter, 
@@ -770,7 +770,7 @@ public struct S3Vectors: AWSService {
     /// Applies one or more user-defined tags to an Amazon S3 Vectors resource or updates existing tags. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 tags for each resource.  For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For vector buckets and vector indexes, you must have the s3vectors:TagResource permission to use this operation.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -790,7 +790,7 @@ public struct S3Vectors: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -802,7 +802,7 @@ public struct S3Vectors: AWSService {
     /// Removes the specified user-defined tags from an Amazon S3 Vectors resource. You can pass one or more tag keys.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For vector buckets and vector indexes, you must have the s3vectors:UntagResource permission to use this operation.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -822,7 +822,7 @@ public struct S3Vectors: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -853,7 +853,7 @@ extension S3Vectors {
     @inlinable
     public func listIndexesPaginator(
         _ input: ListIndexesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIndexesInput, ListIndexesOutput> {
         return .init(
             input: input,
@@ -877,7 +877,7 @@ extension S3Vectors {
         prefix: String? = nil,
         vectorBucketArn: String? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIndexesInput, ListIndexesOutput> {
         let input = ListIndexesInput(
             maxResults: maxResults, 
@@ -896,7 +896,7 @@ extension S3Vectors {
     @inlinable
     public func listVectorBucketsPaginator(
         _ input: ListVectorBucketsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVectorBucketsInput, ListVectorBucketsOutput> {
         return .init(
             input: input,
@@ -916,7 +916,7 @@ extension S3Vectors {
     public func listVectorBucketsPaginator(
         maxResults: Int? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVectorBucketsInput, ListVectorBucketsOutput> {
         let input = ListVectorBucketsInput(
             maxResults: maxResults, 
@@ -933,7 +933,7 @@ extension S3Vectors {
     @inlinable
     public func listVectorsPaginator(
         _ input: ListVectorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVectorsInput, ListVectorsOutput> {
         return .init(
             input: input,
@@ -965,7 +965,7 @@ extension S3Vectors {
         segmentCount: Int? = nil,
         segmentIndex: Int? = nil,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVectorsInput, ListVectorsOutput> {
         let input = ListVectorsInput(
             indexArn: indexArn, 
@@ -988,7 +988,7 @@ extension S3Vectors {
     @inlinable
     public func queryVectorsPaginator(
         _ input: QueryVectorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<QueryVectorsInput, QueryVectorsOutput> {
         return .init(
             input: input,
@@ -1020,7 +1020,7 @@ extension S3Vectors {
         returnMetadata: Bool? = nil,
         topK: Int,
         vectorBucketName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<QueryVectorsInput, QueryVectorsOutput> {
         let input = QueryVectorsInput(
             filter: filter, 

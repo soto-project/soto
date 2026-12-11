@@ -118,7 +118,7 @@ public struct AccountAccess: AWSService {
     /// Creates an account access manager instance and its Amazon Web Services account access application in the associated IAM Identity Center instance. This operation is idempotent; calling it multiple times with the same parameters returns the existing application.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -138,7 +138,7 @@ public struct AccountAccess: AWSService {
     public func createApplication(
         identitySource: IdentitySource,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             identitySource: identitySource, 
@@ -150,7 +150,7 @@ public struct AccountAccess: AWSService {
     /// Creates an entitlement (assignment) in account access manager. An entitlement (assignment) grants a principal (IAM Identity Center user or group) permission to assume a specified IAM role in an Amazon Web Services account. This operation is idempotent.
     @Sendable
     @inlinable
-    public func createEntitlement(_ input: CreateEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEntitlementResponse {
+    public func createEntitlement(_ input: CreateEntitlementRequest, logger: Logger = .current) async throws -> CreateEntitlementResponse {
         try await self.client.execute(
             operation: "CreateEntitlement", 
             path: "/entitlements", 
@@ -170,7 +170,7 @@ public struct AccountAccess: AWSService {
     public func createEntitlement(
         applicationArn: String,
         entitlement: Entitlement,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEntitlementResponse {
         let input = CreateEntitlementRequest(
             applicationArn: applicationArn, 
@@ -182,7 +182,7 @@ public struct AccountAccess: AWSService {
     /// Deletes an account access manager application. This operation is idempotent; deleting an application that has already been deleted does not return an error.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/applications/{applicationArn}", 
@@ -200,7 +200,7 @@ public struct AccountAccess: AWSService {
     @inlinable
     public func deleteApplication(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             applicationArn: applicationArn
@@ -211,7 +211,7 @@ public struct AccountAccess: AWSService {
     /// Deletes an entitlement from an account access manager application. This operation is idempotent; deleting an entitlement that has already been deleted does not return an error.
     @Sendable
     @inlinable
-    public func deleteEntitlement(_ input: DeleteEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEntitlementResponse {
+    public func deleteEntitlement(_ input: DeleteEntitlementRequest, logger: Logger = .current) async throws -> DeleteEntitlementResponse {
         try await self.client.execute(
             operation: "DeleteEntitlement", 
             path: "/entitlements/{entitlementId}", 
@@ -231,7 +231,7 @@ public struct AccountAccess: AWSService {
     public func deleteEntitlement(
         applicationArn: String,
         entitlementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEntitlementResponse {
         let input = DeleteEntitlementRequest(
             applicationArn: applicationArn, 
@@ -243,7 +243,7 @@ public struct AccountAccess: AWSService {
     /// Retrieves details about an account access manager application, including its status, identity source, and tags.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/applications/{applicationArn}", 
@@ -261,7 +261,7 @@ public struct AccountAccess: AWSService {
     @inlinable
     public func getApplication(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             applicationArn: applicationArn
@@ -272,7 +272,7 @@ public struct AccountAccess: AWSService {
     /// Retrieves details about a specific entitlement for an account access manager application, including the principal, IAM role, and target account.
     @Sendable
     @inlinable
-    public func getEntitlement(_ input: GetEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEntitlementResponse {
+    public func getEntitlement(_ input: GetEntitlementRequest, logger: Logger = .current) async throws -> GetEntitlementResponse {
         try await self.client.execute(
             operation: "GetEntitlement", 
             path: "/entitlements/{entitlementId}", 
@@ -292,7 +292,7 @@ public struct AccountAccess: AWSService {
     public func getEntitlement(
         applicationArn: String,
         entitlementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEntitlementResponse {
         let input = GetEntitlementRequest(
             applicationArn: applicationArn, 
@@ -304,7 +304,7 @@ public struct AccountAccess: AWSService {
     /// Lists the account access manager applications in your account. Use pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications-list", 
@@ -324,7 +324,7 @@ public struct AccountAccess: AWSService {
     public func listApplications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -336,7 +336,7 @@ public struct AccountAccess: AWSService {
     /// Lists the entitlements for a specified account access manager application. You can filter results by principal, IAM role, or account. Use pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listEntitlements(_ input: ListEntitlementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitlementsResponse {
+    public func listEntitlements(_ input: ListEntitlementsRequest, logger: Logger = .current) async throws -> ListEntitlementsResponse {
         try await self.client.execute(
             operation: "ListEntitlements", 
             path: "/entitlements-list", 
@@ -360,7 +360,7 @@ public struct AccountAccess: AWSService {
         filter: EntitlementFilter,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitlementsResponse {
         let input = ListEntitlementsRequest(
             applicationArn: applicationArn, 
@@ -374,7 +374,7 @@ public struct AccountAccess: AWSService {
     /// Lists the tags associated with an account access manager resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -392,7 +392,7 @@ public struct AccountAccess: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -403,7 +403,7 @@ public struct AccountAccess: AWSService {
     /// Adds tags to an account access manager resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -423,7 +423,7 @@ public struct AccountAccess: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -435,7 +435,7 @@ public struct AccountAccess: AWSService {
     /// Removes tags from an account access manager resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -455,7 +455,7 @@ public struct AccountAccess: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -486,7 +486,7 @@ extension AccountAccess {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -504,7 +504,7 @@ extension AccountAccess {
     @inlinable
     public func listApplicationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             maxResults: maxResults
@@ -520,7 +520,7 @@ extension AccountAccess {
     @inlinable
     public func listEntitlementsPaginator(
         _ input: ListEntitlementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntitlementsRequest, ListEntitlementsResponse> {
         return .init(
             input: input,
@@ -542,7 +542,7 @@ extension AccountAccess {
         applicationArn: String,
         filter: EntitlementFilter,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntitlementsRequest, ListEntitlementsResponse> {
         let input = ListEntitlementsRequest(
             applicationArn: applicationArn, 
@@ -588,7 +588,7 @@ extension AccountAccess {
     public func waitUntilApplicationActive(
         _ input: GetApplicationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetApplicationRequest, _>(
             acceptors: [
@@ -609,7 +609,7 @@ extension AccountAccess {
     @inlinable
     public func waitUntilApplicationActive(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetApplicationRequest(
             applicationArn: applicationArn

@@ -153,7 +153,7 @@ public struct Resiliencehub: AWSService {
     /// Accepts the resource grouping recommendations suggested by Resilience Hub for your application.
     @Sendable
     @inlinable
-    public func acceptResourceGroupingRecommendations(_ input: AcceptResourceGroupingRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptResourceGroupingRecommendationsResponse {
+    public func acceptResourceGroupingRecommendations(_ input: AcceptResourceGroupingRecommendationsRequest, logger: Logger = .current) async throws -> AcceptResourceGroupingRecommendationsResponse {
         try await self.client.execute(
             operation: "AcceptResourceGroupingRecommendations", 
             path: "/accept-resource-grouping-recommendations", 
@@ -173,7 +173,7 @@ public struct Resiliencehub: AWSService {
     public func acceptResourceGroupingRecommendations(
         appArn: String,
         entries: [AcceptGroupingRecommendationEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptResourceGroupingRecommendationsResponse {
         let input = AcceptResourceGroupingRecommendationsRequest(
             appArn: appArn, 
@@ -185,7 +185,7 @@ public struct Resiliencehub: AWSService {
     /// Adds the source of resource-maps to the draft version of an application. During assessment, Resilience Hub will use these resource-maps to resolve the latest physical ID for each resource in the application template. For more information about different types of resources supported by Resilience Hub and how to add them in your application, see Step 2: How is your application managed? in the Resilience Hub User Guide.
     @Sendable
     @inlinable
-    public func addDraftAppVersionResourceMappings(_ input: AddDraftAppVersionResourceMappingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddDraftAppVersionResourceMappingsResponse {
+    public func addDraftAppVersionResourceMappings(_ input: AddDraftAppVersionResourceMappingsRequest, logger: Logger = .current) async throws -> AddDraftAppVersionResourceMappingsResponse {
         try await self.client.execute(
             operation: "AddDraftAppVersionResourceMappings", 
             path: "/add-draft-app-version-resource-mappings", 
@@ -205,7 +205,7 @@ public struct Resiliencehub: AWSService {
     public func addDraftAppVersionResourceMappings(
         appArn: String,
         resourceMappings: [ResourceMapping],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddDraftAppVersionResourceMappingsResponse {
         let input = AddDraftAppVersionResourceMappingsRequest(
             appArn: appArn, 
@@ -217,7 +217,7 @@ public struct Resiliencehub: AWSService {
     /// Enables you to include or exclude one or more operational recommendations.
     @Sendable
     @inlinable
-    public func batchUpdateRecommendationStatus(_ input: BatchUpdateRecommendationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateRecommendationStatusResponse {
+    public func batchUpdateRecommendationStatus(_ input: BatchUpdateRecommendationStatusRequest, logger: Logger = .current) async throws -> BatchUpdateRecommendationStatusResponse {
         try await self.client.execute(
             operation: "BatchUpdateRecommendationStatus", 
             path: "/batch-update-recommendation-status", 
@@ -237,7 +237,7 @@ public struct Resiliencehub: AWSService {
     public func batchUpdateRecommendationStatus(
         appArn: String,
         requestEntries: [UpdateRecommendationStatusRequestEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateRecommendationStatusResponse {
         let input = BatchUpdateRecommendationStatusRequest(
             appArn: appArn, 
@@ -249,7 +249,7 @@ public struct Resiliencehub: AWSService {
     /// Creates an Resilience Hub application. An Resilience Hub application is a collection of Amazon Web Services resources structured to prevent and recover Amazon Web Services application disruptions. To describe a Resilience Hub application, you provide an application name, resources from one or more CloudFormation stacks, Resource Groups, Terraform state files, AppRegistry applications, and an appropriate resiliency policy. In addition, you can also add resources that are located on Amazon Elastic Kubernetes Service (Amazon EKS) clusters as optional resources. For more information about the number of resources supported per application, see Service quotas. After you create an Resilience Hub application, you publish it so that you can run a resiliency assessment on it. You can then use recommendations from the assessment to improve resiliency by running another assessment, comparing results, and then iterating the process until you achieve your goals for recovery time objective (RTO) and recovery point objective (RPO).
     @Sendable
     @inlinable
-    public func createApp(_ input: CreateAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppResponse {
+    public func createApp(_ input: CreateAppRequest, logger: Logger = .current) async throws -> CreateAppResponse {
         try await self.client.execute(
             operation: "CreateApp", 
             path: "/create-app", 
@@ -283,7 +283,7 @@ public struct Resiliencehub: AWSService {
         permissionModel: PermissionModel? = nil,
         policyArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppResponse {
         let input = CreateAppRequest(
             assessmentSchedule: assessmentSchedule, 
@@ -302,7 +302,7 @@ public struct Resiliencehub: AWSService {
     /// Creates a new Application Component in the Resilience Hub application.  This API updates the Resilience Hub application draft version. To use this Application Component for running assessments, you must publish the Resilience Hub application using the PublishAppVersion API.
     @Sendable
     @inlinable
-    public func createAppVersionAppComponent(_ input: CreateAppVersionAppComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppVersionAppComponentResponse {
+    public func createAppVersionAppComponent(_ input: CreateAppVersionAppComponentRequest, logger: Logger = .current) async throws -> CreateAppVersionAppComponentResponse {
         try await self.client.execute(
             operation: "CreateAppVersionAppComponent", 
             path: "/create-app-version-app-component", 
@@ -330,7 +330,7 @@ public struct Resiliencehub: AWSService {
         id: String? = nil,
         name: String,
         type: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppVersionAppComponentResponse {
         let input = CreateAppVersionAppComponentRequest(
             additionalInfo: additionalInfo, 
@@ -346,7 +346,7 @@ public struct Resiliencehub: AWSService {
     /// Adds a resource to the Resilience Hub application and assigns it to the specified Application Components. If you specify a new Application Component, Resilience Hub will automatically create the Application Component.    This action has no effect outside Resilience Hub.   This API updates the Resilience Hub application draft version. To use this resource for running resiliency assessments, you must publish the Resilience Hub application using the PublishAppVersion API.   To update application version with new physicalResourceID, you must call ResolveAppVersionResources API.
     @Sendable
     @inlinable
-    public func createAppVersionResource(_ input: CreateAppVersionResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppVersionResourceResponse {
+    public func createAppVersionResource(_ input: CreateAppVersionResourceRequest, logger: Logger = .current) async throws -> CreateAppVersionResourceResponse {
         try await self.client.execute(
             operation: "CreateAppVersionResource", 
             path: "/create-app-version-resource", 
@@ -382,7 +382,7 @@ public struct Resiliencehub: AWSService {
         physicalResourceId: String,
         resourceName: String? = nil,
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppVersionResourceResponse {
         let input = CreateAppVersionResourceRequest(
             additionalInfo: additionalInfo, 
@@ -402,7 +402,7 @@ public struct Resiliencehub: AWSService {
     /// Creates a new recommendation template for the Resilience Hub application.
     @Sendable
     @inlinable
-    public func createRecommendationTemplate(_ input: CreateRecommendationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecommendationTemplateResponse {
+    public func createRecommendationTemplate(_ input: CreateRecommendationTemplateRequest, logger: Logger = .current) async throws -> CreateRecommendationTemplateResponse {
         try await self.client.execute(
             operation: "CreateRecommendationTemplate", 
             path: "/create-recommendation-template", 
@@ -434,7 +434,7 @@ public struct Resiliencehub: AWSService {
         recommendationIds: [String]? = nil,
         recommendationTypes: [RenderRecommendationType]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecommendationTemplateResponse {
         let input = CreateRecommendationTemplateRequest(
             assessmentArn: assessmentArn, 
@@ -452,7 +452,7 @@ public struct Resiliencehub: AWSService {
     /// Creates a resiliency policy for an application.  Resilience Hub allows you to provide a value of zero for rtoInSecs and rpoInSecs of your resiliency policy. But, while assessing your application, the lowest possible assessment result is near zero. Hence, if you provide value zero for rtoInSecs and rpoInSecs, the estimated workload RTO and estimated workload RPO result will be near zero and the Compliance status for your application will be set to Policy breached.
     @Sendable
     @inlinable
-    public func createResiliencyPolicy(_ input: CreateResiliencyPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResiliencyPolicyResponse {
+    public func createResiliencyPolicy(_ input: CreateResiliencyPolicyRequest, logger: Logger = .current) async throws -> CreateResiliencyPolicyResponse {
         try await self.client.execute(
             operation: "CreateResiliencyPolicy", 
             path: "/create-resiliency-policy", 
@@ -482,7 +482,7 @@ public struct Resiliencehub: AWSService {
         policyName: String,
         tags: [String: String]? = nil,
         tier: ResiliencyPolicyTier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResiliencyPolicyResponse {
         let input = CreateResiliencyPolicyRequest(
             clientToken: clientToken, 
@@ -499,7 +499,7 @@ public struct Resiliencehub: AWSService {
     /// Deletes an Resilience Hub application. This is a destructive action that can't be undone.
     @Sendable
     @inlinable
-    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppResponse {
+    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = .current) async throws -> DeleteAppResponse {
         try await self.client.execute(
             operation: "DeleteApp", 
             path: "/delete-app", 
@@ -521,7 +521,7 @@ public struct Resiliencehub: AWSService {
         appArn: String,
         clientToken: String? = DeleteAppRequest.idempotencyToken(),
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppResponse {
         let input = DeleteAppRequest(
             appArn: appArn, 
@@ -534,7 +534,7 @@ public struct Resiliencehub: AWSService {
     /// Deletes an Resilience Hub application assessment. This is a destructive action that can't be undone.
     @Sendable
     @inlinable
-    public func deleteAppAssessment(_ input: DeleteAppAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppAssessmentResponse {
+    public func deleteAppAssessment(_ input: DeleteAppAssessmentRequest, logger: Logger = .current) async throws -> DeleteAppAssessmentResponse {
         try await self.client.execute(
             operation: "DeleteAppAssessment", 
             path: "/delete-app-assessment", 
@@ -554,7 +554,7 @@ public struct Resiliencehub: AWSService {
     public func deleteAppAssessment(
         assessmentArn: String,
         clientToken: String? = DeleteAppAssessmentRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppAssessmentResponse {
         let input = DeleteAppAssessmentRequest(
             assessmentArn: assessmentArn, 
@@ -566,7 +566,7 @@ public struct Resiliencehub: AWSService {
     /// Deletes the input source and all of its imported resources from the Resilience Hub application.
     @Sendable
     @inlinable
-    public func deleteAppInputSource(_ input: DeleteAppInputSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppInputSourceResponse {
+    public func deleteAppInputSource(_ input: DeleteAppInputSourceRequest, logger: Logger = .current) async throws -> DeleteAppInputSourceResponse {
         try await self.client.execute(
             operation: "DeleteAppInputSource", 
             path: "/delete-app-input-source", 
@@ -592,7 +592,7 @@ public struct Resiliencehub: AWSService {
         eksSourceClusterNamespace: EksSourceClusterNamespace? = nil,
         sourceArn: String? = nil,
         terraformSource: TerraformSource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppInputSourceResponse {
         let input = DeleteAppInputSourceRequest(
             appArn: appArn, 
@@ -607,7 +607,7 @@ public struct Resiliencehub: AWSService {
     /// Deletes an Application Component from the Resilience Hub application.    This API updates the Resilience Hub application draft version. To use this Application Component for running assessments, you must publish the Resilience Hub application using the PublishAppVersion API.   You will not be able to delete an Application Component if it has resources associated with it.
     @Sendable
     @inlinable
-    public func deleteAppVersionAppComponent(_ input: DeleteAppVersionAppComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppVersionAppComponentResponse {
+    public func deleteAppVersionAppComponent(_ input: DeleteAppVersionAppComponentRequest, logger: Logger = .current) async throws -> DeleteAppVersionAppComponentResponse {
         try await self.client.execute(
             operation: "DeleteAppVersionAppComponent", 
             path: "/delete-app-version-app-component", 
@@ -629,7 +629,7 @@ public struct Resiliencehub: AWSService {
         appArn: String,
         clientToken: String? = DeleteAppVersionAppComponentRequest.idempotencyToken(),
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppVersionAppComponentResponse {
         let input = DeleteAppVersionAppComponentRequest(
             appArn: appArn, 
@@ -642,7 +642,7 @@ public struct Resiliencehub: AWSService {
     /// Deletes a resource from the Resilience Hub application.    You can only delete a manually added resource. To exclude non-manually added resources, use the UpdateAppVersionResource API.   This action has no effect outside Resilience Hub.   This API updates the Resilience Hub application draft version. To use this resource for running resiliency assessments, you must publish the Resilience Hub application using the PublishAppVersion API.
     @Sendable
     @inlinable
-    public func deleteAppVersionResource(_ input: DeleteAppVersionResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppVersionResourceResponse {
+    public func deleteAppVersionResource(_ input: DeleteAppVersionResourceRequest, logger: Logger = .current) async throws -> DeleteAppVersionResourceResponse {
         try await self.client.execute(
             operation: "DeleteAppVersionResource", 
             path: "/delete-app-version-resource", 
@@ -672,7 +672,7 @@ public struct Resiliencehub: AWSService {
         logicalResourceId: LogicalResourceId? = nil,
         physicalResourceId: String? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppVersionResourceResponse {
         let input = DeleteAppVersionResourceRequest(
             appArn: appArn, 
@@ -689,7 +689,7 @@ public struct Resiliencehub: AWSService {
     /// Deletes a recommendation template. This is a destructive action that can't be undone.
     @Sendable
     @inlinable
-    public func deleteRecommendationTemplate(_ input: DeleteRecommendationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecommendationTemplateResponse {
+    public func deleteRecommendationTemplate(_ input: DeleteRecommendationTemplateRequest, logger: Logger = .current) async throws -> DeleteRecommendationTemplateResponse {
         try await self.client.execute(
             operation: "DeleteRecommendationTemplate", 
             path: "/delete-recommendation-template", 
@@ -709,7 +709,7 @@ public struct Resiliencehub: AWSService {
     public func deleteRecommendationTemplate(
         clientToken: String? = DeleteRecommendationTemplateRequest.idempotencyToken(),
         recommendationTemplateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecommendationTemplateResponse {
         let input = DeleteRecommendationTemplateRequest(
             clientToken: clientToken, 
@@ -721,7 +721,7 @@ public struct Resiliencehub: AWSService {
     /// Deletes a resiliency policy. This is a destructive action that can't be undone.
     @Sendable
     @inlinable
-    public func deleteResiliencyPolicy(_ input: DeleteResiliencyPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResiliencyPolicyResponse {
+    public func deleteResiliencyPolicy(_ input: DeleteResiliencyPolicyRequest, logger: Logger = .current) async throws -> DeleteResiliencyPolicyResponse {
         try await self.client.execute(
             operation: "DeleteResiliencyPolicy", 
             path: "/delete-resiliency-policy", 
@@ -741,7 +741,7 @@ public struct Resiliencehub: AWSService {
     public func deleteResiliencyPolicy(
         clientToken: String? = DeleteResiliencyPolicyRequest.idempotencyToken(),
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResiliencyPolicyResponse {
         let input = DeleteResiliencyPolicyRequest(
             clientToken: clientToken, 
@@ -753,7 +753,7 @@ public struct Resiliencehub: AWSService {
     /// Describes an Resilience Hub application.
     @Sendable
     @inlinable
-    public func describeApp(_ input: DescribeAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppResponse {
+    public func describeApp(_ input: DescribeAppRequest, logger: Logger = .current) async throws -> DescribeAppResponse {
         try await self.client.execute(
             operation: "DescribeApp", 
             path: "/describe-app", 
@@ -771,7 +771,7 @@ public struct Resiliencehub: AWSService {
     @inlinable
     public func describeApp(
         appArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppResponse {
         let input = DescribeAppRequest(
             appArn: appArn
@@ -782,7 +782,7 @@ public struct Resiliencehub: AWSService {
     /// Describes an assessment for an Resilience Hub application.
     @Sendable
     @inlinable
-    public func describeAppAssessment(_ input: DescribeAppAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppAssessmentResponse {
+    public func describeAppAssessment(_ input: DescribeAppAssessmentRequest, logger: Logger = .current) async throws -> DescribeAppAssessmentResponse {
         try await self.client.execute(
             operation: "DescribeAppAssessment", 
             path: "/describe-app-assessment", 
@@ -800,7 +800,7 @@ public struct Resiliencehub: AWSService {
     @inlinable
     public func describeAppAssessment(
         assessmentArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppAssessmentResponse {
         let input = DescribeAppAssessmentRequest(
             assessmentArn: assessmentArn
@@ -811,7 +811,7 @@ public struct Resiliencehub: AWSService {
     /// Describes the Resilience Hub application version.
     @Sendable
     @inlinable
-    public func describeAppVersion(_ input: DescribeAppVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppVersionResponse {
+    public func describeAppVersion(_ input: DescribeAppVersionRequest, logger: Logger = .current) async throws -> DescribeAppVersionResponse {
         try await self.client.execute(
             operation: "DescribeAppVersion", 
             path: "/describe-app-version", 
@@ -831,7 +831,7 @@ public struct Resiliencehub: AWSService {
     public func describeAppVersion(
         appArn: String,
         appVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppVersionResponse {
         let input = DescribeAppVersionRequest(
             appArn: appArn, 
@@ -843,7 +843,7 @@ public struct Resiliencehub: AWSService {
     /// Describes an Application Component in the Resilience Hub application.
     @Sendable
     @inlinable
-    public func describeAppVersionAppComponent(_ input: DescribeAppVersionAppComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppVersionAppComponentResponse {
+    public func describeAppVersionAppComponent(_ input: DescribeAppVersionAppComponentRequest, logger: Logger = .current) async throws -> DescribeAppVersionAppComponentResponse {
         try await self.client.execute(
             operation: "DescribeAppVersionAppComponent", 
             path: "/describe-app-version-app-component", 
@@ -865,7 +865,7 @@ public struct Resiliencehub: AWSService {
         appArn: String,
         appVersion: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppVersionAppComponentResponse {
         let input = DescribeAppVersionAppComponentRequest(
             appArn: appArn, 
@@ -878,7 +878,7 @@ public struct Resiliencehub: AWSService {
     /// Describes a resource of the Resilience Hub application.  This API accepts only one of the following parameters to describe the resource:    resourceName     logicalResourceId     physicalResourceId (Along with physicalResourceId, you can also provide awsAccountId, and awsRegion)
     @Sendable
     @inlinable
-    public func describeAppVersionResource(_ input: DescribeAppVersionResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppVersionResourceResponse {
+    public func describeAppVersionResource(_ input: DescribeAppVersionResourceRequest, logger: Logger = .current) async throws -> DescribeAppVersionResourceResponse {
         try await self.client.execute(
             operation: "DescribeAppVersionResource", 
             path: "/describe-app-version-resource", 
@@ -908,7 +908,7 @@ public struct Resiliencehub: AWSService {
         logicalResourceId: LogicalResourceId? = nil,
         physicalResourceId: String? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppVersionResourceResponse {
         let input = DescribeAppVersionResourceRequest(
             appArn: appArn, 
@@ -925,7 +925,7 @@ public struct Resiliencehub: AWSService {
     /// Returns the resolution status for the specified resolution identifier for an application version. If resolutionId is not specified, the current resolution status is returned.
     @Sendable
     @inlinable
-    public func describeAppVersionResourcesResolutionStatus(_ input: DescribeAppVersionResourcesResolutionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppVersionResourcesResolutionStatusResponse {
+    public func describeAppVersionResourcesResolutionStatus(_ input: DescribeAppVersionResourcesResolutionStatusRequest, logger: Logger = .current) async throws -> DescribeAppVersionResourcesResolutionStatusResponse {
         try await self.client.execute(
             operation: "DescribeAppVersionResourcesResolutionStatus", 
             path: "/describe-app-version-resources-resolution-status", 
@@ -947,7 +947,7 @@ public struct Resiliencehub: AWSService {
         appArn: String,
         appVersion: String,
         resolutionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppVersionResourcesResolutionStatusResponse {
         let input = DescribeAppVersionResourcesResolutionStatusRequest(
             appArn: appArn, 
@@ -960,7 +960,7 @@ public struct Resiliencehub: AWSService {
     /// Describes details about an Resilience Hub application.
     @Sendable
     @inlinable
-    public func describeAppVersionTemplate(_ input: DescribeAppVersionTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppVersionTemplateResponse {
+    public func describeAppVersionTemplate(_ input: DescribeAppVersionTemplateRequest, logger: Logger = .current) async throws -> DescribeAppVersionTemplateResponse {
         try await self.client.execute(
             operation: "DescribeAppVersionTemplate", 
             path: "/describe-app-version-template", 
@@ -980,7 +980,7 @@ public struct Resiliencehub: AWSService {
     public func describeAppVersionTemplate(
         appArn: String,
         appVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppVersionTemplateResponse {
         let input = DescribeAppVersionTemplateRequest(
             appArn: appArn, 
@@ -992,7 +992,7 @@ public struct Resiliencehub: AWSService {
     /// Describes the status of importing resources to an application version.  If you get a 404 error with ResourceImportStatusNotFoundAppMetadataException, you must call importResourcesToDraftAppVersion after creating the application and before calling describeDraftAppVersionResourcesImportStatus to obtain the status.
     @Sendable
     @inlinable
-    public func describeDraftAppVersionResourcesImportStatus(_ input: DescribeDraftAppVersionResourcesImportStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDraftAppVersionResourcesImportStatusResponse {
+    public func describeDraftAppVersionResourcesImportStatus(_ input: DescribeDraftAppVersionResourcesImportStatusRequest, logger: Logger = .current) async throws -> DescribeDraftAppVersionResourcesImportStatusResponse {
         try await self.client.execute(
             operation: "DescribeDraftAppVersionResourcesImportStatus", 
             path: "/describe-draft-app-version-resources-import-status", 
@@ -1010,7 +1010,7 @@ public struct Resiliencehub: AWSService {
     @inlinable
     public func describeDraftAppVersionResourcesImportStatus(
         appArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDraftAppVersionResourcesImportStatusResponse {
         let input = DescribeDraftAppVersionResourcesImportStatusRequest(
             appArn: appArn
@@ -1021,7 +1021,7 @@ public struct Resiliencehub: AWSService {
     /// Describes the metrics of the application configuration being exported.
     @Sendable
     @inlinable
-    public func describeMetricsExport(_ input: DescribeMetricsExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetricsExportResponse {
+    public func describeMetricsExport(_ input: DescribeMetricsExportRequest, logger: Logger = .current) async throws -> DescribeMetricsExportResponse {
         try await self.client.execute(
             operation: "DescribeMetricsExport", 
             path: "/describe-metrics-export", 
@@ -1039,7 +1039,7 @@ public struct Resiliencehub: AWSService {
     @inlinable
     public func describeMetricsExport(
         metricsExportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetricsExportResponse {
         let input = DescribeMetricsExportRequest(
             metricsExportId: metricsExportId
@@ -1050,7 +1050,7 @@ public struct Resiliencehub: AWSService {
     /// Describes a specified resiliency policy for an Resilience Hub application. The returned policy object includes creation time, data location constraints, the Amazon Resource Name (ARN) for the policy, tags, tier, and more.
     @Sendable
     @inlinable
-    public func describeResiliencyPolicy(_ input: DescribeResiliencyPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResiliencyPolicyResponse {
+    public func describeResiliencyPolicy(_ input: DescribeResiliencyPolicyRequest, logger: Logger = .current) async throws -> DescribeResiliencyPolicyResponse {
         try await self.client.execute(
             operation: "DescribeResiliencyPolicy", 
             path: "/describe-resiliency-policy", 
@@ -1068,7 +1068,7 @@ public struct Resiliencehub: AWSService {
     @inlinable
     public func describeResiliencyPolicy(
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResiliencyPolicyResponse {
         let input = DescribeResiliencyPolicyRequest(
             policyArn: policyArn
@@ -1079,7 +1079,7 @@ public struct Resiliencehub: AWSService {
     /// Describes the resource grouping recommendation tasks run by Resilience Hub for your application.
     @Sendable
     @inlinable
-    public func describeResourceGroupingRecommendationTask(_ input: DescribeResourceGroupingRecommendationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourceGroupingRecommendationTaskResponse {
+    public func describeResourceGroupingRecommendationTask(_ input: DescribeResourceGroupingRecommendationTaskRequest, logger: Logger = .current) async throws -> DescribeResourceGroupingRecommendationTaskResponse {
         try await self.client.execute(
             operation: "DescribeResourceGroupingRecommendationTask", 
             path: "/describe-resource-grouping-recommendation-task", 
@@ -1099,7 +1099,7 @@ public struct Resiliencehub: AWSService {
     public func describeResourceGroupingRecommendationTask(
         appArn: String,
         groupingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourceGroupingRecommendationTaskResponse {
         let input = DescribeResourceGroupingRecommendationTaskRequest(
             appArn: appArn, 
@@ -1111,7 +1111,7 @@ public struct Resiliencehub: AWSService {
     /// Imports resources to Resilience Hub application draft version from different input sources. For more information about the input sources supported by Resilience Hub, see Discover the structure and describe your Resilience Hub application.
     @Sendable
     @inlinable
-    public func importResourcesToDraftAppVersion(_ input: ImportResourcesToDraftAppVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportResourcesToDraftAppVersionResponse {
+    public func importResourcesToDraftAppVersion(_ input: ImportResourcesToDraftAppVersionRequest, logger: Logger = .current) async throws -> ImportResourcesToDraftAppVersionResponse {
         try await self.client.execute(
             operation: "ImportResourcesToDraftAppVersion", 
             path: "/import-resources-to-draft-app-version", 
@@ -1137,7 +1137,7 @@ public struct Resiliencehub: AWSService {
         importStrategy: ResourceImportStrategyType? = nil,
         sourceArns: [String]? = nil,
         terraformSources: [TerraformSource]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportResourcesToDraftAppVersionResponse {
         let input = ImportResourcesToDraftAppVersionRequest(
             appArn: appArn, 
@@ -1152,7 +1152,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the alarm recommendations for an Resilience Hub application.
     @Sendable
     @inlinable
-    public func listAlarmRecommendations(_ input: ListAlarmRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAlarmRecommendationsResponse {
+    public func listAlarmRecommendations(_ input: ListAlarmRecommendationsRequest, logger: Logger = .current) async throws -> ListAlarmRecommendationsResponse {
         try await self.client.execute(
             operation: "ListAlarmRecommendations", 
             path: "/list-alarm-recommendations", 
@@ -1174,7 +1174,7 @@ public struct Resiliencehub: AWSService {
         assessmentArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAlarmRecommendationsResponse {
         let input = ListAlarmRecommendationsRequest(
             assessmentArn: assessmentArn, 
@@ -1187,7 +1187,7 @@ public struct Resiliencehub: AWSService {
     /// List of compliance drifts that were detected while running an assessment.
     @Sendable
     @inlinable
-    public func listAppAssessmentComplianceDrifts(_ input: ListAppAssessmentComplianceDriftsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppAssessmentComplianceDriftsResponse {
+    public func listAppAssessmentComplianceDrifts(_ input: ListAppAssessmentComplianceDriftsRequest, logger: Logger = .current) async throws -> ListAppAssessmentComplianceDriftsResponse {
         try await self.client.execute(
             operation: "ListAppAssessmentComplianceDrifts", 
             path: "/list-app-assessment-compliance-drifts", 
@@ -1209,7 +1209,7 @@ public struct Resiliencehub: AWSService {
         assessmentArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppAssessmentComplianceDriftsResponse {
         let input = ListAppAssessmentComplianceDriftsRequest(
             assessmentArn: assessmentArn, 
@@ -1222,7 +1222,7 @@ public struct Resiliencehub: AWSService {
     /// List of resource drifts that were detected while running an assessment.
     @Sendable
     @inlinable
-    public func listAppAssessmentResourceDrifts(_ input: ListAppAssessmentResourceDriftsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppAssessmentResourceDriftsResponse {
+    public func listAppAssessmentResourceDrifts(_ input: ListAppAssessmentResourceDriftsRequest, logger: Logger = .current) async throws -> ListAppAssessmentResourceDriftsResponse {
         try await self.client.execute(
             operation: "ListAppAssessmentResourceDrifts", 
             path: "/list-app-assessment-resource-drifts", 
@@ -1244,7 +1244,7 @@ public struct Resiliencehub: AWSService {
         assessmentArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppAssessmentResourceDriftsResponse {
         let input = ListAppAssessmentResourceDriftsRequest(
             assessmentArn: assessmentArn, 
@@ -1257,7 +1257,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the assessments for an Resilience Hub application. You can use request parameters to refine the results for the response object.
     @Sendable
     @inlinable
-    public func listAppAssessments(_ input: ListAppAssessmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppAssessmentsResponse {
+    public func listAppAssessments(_ input: ListAppAssessmentsRequest, logger: Logger = .current) async throws -> ListAppAssessmentsResponse {
         try await self.client.execute(
             operation: "ListAppAssessments", 
             path: "/list-app-assessments", 
@@ -1289,7 +1289,7 @@ public struct Resiliencehub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppAssessmentsResponse {
         let input = ListAppAssessmentsRequest(
             appArn: appArn, 
@@ -1307,7 +1307,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the compliances for an Resilience Hub Application Component.
     @Sendable
     @inlinable
-    public func listAppComponentCompliances(_ input: ListAppComponentCompliancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppComponentCompliancesResponse {
+    public func listAppComponentCompliances(_ input: ListAppComponentCompliancesRequest, logger: Logger = .current) async throws -> ListAppComponentCompliancesResponse {
         try await self.client.execute(
             operation: "ListAppComponentCompliances", 
             path: "/list-app-component-compliances", 
@@ -1329,7 +1329,7 @@ public struct Resiliencehub: AWSService {
         assessmentArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppComponentCompliancesResponse {
         let input = ListAppComponentCompliancesRequest(
             assessmentArn: assessmentArn, 
@@ -1342,7 +1342,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the recommendations for an Resilience Hub Application Component.
     @Sendable
     @inlinable
-    public func listAppComponentRecommendations(_ input: ListAppComponentRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppComponentRecommendationsResponse {
+    public func listAppComponentRecommendations(_ input: ListAppComponentRecommendationsRequest, logger: Logger = .current) async throws -> ListAppComponentRecommendationsResponse {
         try await self.client.execute(
             operation: "ListAppComponentRecommendations", 
             path: "/list-app-component-recommendations", 
@@ -1364,7 +1364,7 @@ public struct Resiliencehub: AWSService {
         assessmentArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppComponentRecommendationsResponse {
         let input = ListAppComponentRecommendationsRequest(
             assessmentArn: assessmentArn, 
@@ -1377,7 +1377,7 @@ public struct Resiliencehub: AWSService {
     /// Lists all the input sources of the Resilience Hub application. For more information about the input sources supported by Resilience Hub, see Discover the structure and describe your Resilience Hub application.
     @Sendable
     @inlinable
-    public func listAppInputSources(_ input: ListAppInputSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppInputSourcesResponse {
+    public func listAppInputSources(_ input: ListAppInputSourcesRequest, logger: Logger = .current) async throws -> ListAppInputSourcesResponse {
         try await self.client.execute(
             operation: "ListAppInputSources", 
             path: "/list-app-input-sources", 
@@ -1401,7 +1401,7 @@ public struct Resiliencehub: AWSService {
         appVersion: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppInputSourcesResponse {
         let input = ListAppInputSourcesRequest(
             appArn: appArn, 
@@ -1415,7 +1415,7 @@ public struct Resiliencehub: AWSService {
     /// Lists all the Application Components in the Resilience Hub application.
     @Sendable
     @inlinable
-    public func listAppVersionAppComponents(_ input: ListAppVersionAppComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppVersionAppComponentsResponse {
+    public func listAppVersionAppComponents(_ input: ListAppVersionAppComponentsRequest, logger: Logger = .current) async throws -> ListAppVersionAppComponentsResponse {
         try await self.client.execute(
             operation: "ListAppVersionAppComponents", 
             path: "/list-app-version-app-components", 
@@ -1439,7 +1439,7 @@ public struct Resiliencehub: AWSService {
         appVersion: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppVersionAppComponentsResponse {
         let input = ListAppVersionAppComponentsRequest(
             appArn: appArn, 
@@ -1453,7 +1453,7 @@ public struct Resiliencehub: AWSService {
     /// Lists how the resources in an application version are mapped/sourced from. Mappings can be physical resource identifiers, CloudFormation stacks, resource-groups, or an application registry app.
     @Sendable
     @inlinable
-    public func listAppVersionResourceMappings(_ input: ListAppVersionResourceMappingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppVersionResourceMappingsResponse {
+    public func listAppVersionResourceMappings(_ input: ListAppVersionResourceMappingsRequest, logger: Logger = .current) async throws -> ListAppVersionResourceMappingsResponse {
         try await self.client.execute(
             operation: "ListAppVersionResourceMappings", 
             path: "/list-app-version-resource-mappings", 
@@ -1477,7 +1477,7 @@ public struct Resiliencehub: AWSService {
         appVersion: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppVersionResourceMappingsResponse {
         let input = ListAppVersionResourceMappingsRequest(
             appArn: appArn, 
@@ -1491,7 +1491,7 @@ public struct Resiliencehub: AWSService {
     /// Lists all the resources in an Resilience Hub application.
     @Sendable
     @inlinable
-    public func listAppVersionResources(_ input: ListAppVersionResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppVersionResourcesResponse {
+    public func listAppVersionResources(_ input: ListAppVersionResourcesRequest, logger: Logger = .current) async throws -> ListAppVersionResourcesResponse {
         try await self.client.execute(
             operation: "ListAppVersionResources", 
             path: "/list-app-version-resources", 
@@ -1517,7 +1517,7 @@ public struct Resiliencehub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resolutionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppVersionResourcesResponse {
         let input = ListAppVersionResourcesRequest(
             appArn: appArn, 
@@ -1532,7 +1532,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the different versions for the Resilience Hub applications.
     @Sendable
     @inlinable
-    public func listAppVersions(_ input: ListAppVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppVersionsResponse {
+    public func listAppVersions(_ input: ListAppVersionsRequest, logger: Logger = .current) async throws -> ListAppVersionsResponse {
         try await self.client.execute(
             operation: "ListAppVersions", 
             path: "/list-app-versions", 
@@ -1558,7 +1558,7 @@ public struct Resiliencehub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppVersionsResponse {
         let input = ListAppVersionsRequest(
             appArn: appArn, 
@@ -1573,7 +1573,7 @@ public struct Resiliencehub: AWSService {
     /// Lists your Resilience Hub applications.  You can filter applications using only one filter at a time or without using any filter. If you try to filter applications using multiple filters, you will get the following error:  An error occurred (ValidationException) when calling the ListApps operation: Only one filter is supported for this operation.
     @Sendable
     @inlinable
-    public func listApps(_ input: ListAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppsResponse {
+    public func listApps(_ input: ListAppsRequest, logger: Logger = .current) async throws -> ListAppsResponse {
         try await self.client.execute(
             operation: "ListApps", 
             path: "/list-apps", 
@@ -1605,7 +1605,7 @@ public struct Resiliencehub: AWSService {
         nextToken: String? = nil,
         reverseOrder: Bool? = nil,
         toLastAssessmentTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppsResponse {
         let input = ListAppsRequest(
             appArn: appArn, 
@@ -1623,7 +1623,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the metrics that can be exported.
     @Sendable
     @inlinable
-    public func listMetrics(_ input: ListMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMetricsResponse {
+    public func listMetrics(_ input: ListMetricsRequest, logger: Logger = .current) async throws -> ListMetricsResponse {
         try await self.client.execute(
             operation: "ListMetrics", 
             path: "/list-metrics", 
@@ -1651,7 +1651,7 @@ public struct Resiliencehub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sorts: [Sort]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMetricsResponse {
         let input = ListMetricsRequest(
             conditions: conditions, 
@@ -1667,7 +1667,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the recommendation templates for the Resilience Hub applications.
     @Sendable
     @inlinable
-    public func listRecommendationTemplates(_ input: ListRecommendationTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationTemplatesResponse {
+    public func listRecommendationTemplates(_ input: ListRecommendationTemplatesRequest, logger: Logger = .current) async throws -> ListRecommendationTemplatesResponse {
         try await self.client.execute(
             operation: "ListRecommendationTemplates", 
             path: "/list-recommendation-templates", 
@@ -1697,7 +1697,7 @@ public struct Resiliencehub: AWSService {
         recommendationTemplateArn: String? = nil,
         reverseOrder: Bool? = nil,
         status: [RecommendationTemplateStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationTemplatesResponse {
         let input = ListRecommendationTemplatesRequest(
             assessmentArn: assessmentArn, 
@@ -1714,7 +1714,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the resiliency policies for the Resilience Hub applications.
     @Sendable
     @inlinable
-    public func listResiliencyPolicies(_ input: ListResiliencyPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResiliencyPoliciesResponse {
+    public func listResiliencyPolicies(_ input: ListResiliencyPoliciesRequest, logger: Logger = .current) async throws -> ListResiliencyPoliciesResponse {
         try await self.client.execute(
             operation: "ListResiliencyPolicies", 
             path: "/list-resiliency-policies", 
@@ -1736,7 +1736,7 @@ public struct Resiliencehub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResiliencyPoliciesResponse {
         let input = ListResiliencyPoliciesRequest(
             maxResults: maxResults, 
@@ -1749,7 +1749,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the resource grouping recommendations suggested by Resilience Hub for your application.
     @Sendable
     @inlinable
-    public func listResourceGroupingRecommendations(_ input: ListResourceGroupingRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceGroupingRecommendationsResponse {
+    public func listResourceGroupingRecommendations(_ input: ListResourceGroupingRecommendationsRequest, logger: Logger = .current) async throws -> ListResourceGroupingRecommendationsResponse {
         try await self.client.execute(
             operation: "ListResourceGroupingRecommendations", 
             path: "/list-resource-grouping-recommendations", 
@@ -1771,7 +1771,7 @@ public struct Resiliencehub: AWSService {
         appArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceGroupingRecommendationsResponse {
         let input = ListResourceGroupingRecommendationsRequest(
             appArn: appArn, 
@@ -1784,7 +1784,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the standard operating procedure (SOP) recommendations for the Resilience Hub applications.
     @Sendable
     @inlinable
-    public func listSopRecommendations(_ input: ListSopRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSopRecommendationsResponse {
+    public func listSopRecommendations(_ input: ListSopRecommendationsRequest, logger: Logger = .current) async throws -> ListSopRecommendationsResponse {
         try await self.client.execute(
             operation: "ListSopRecommendations", 
             path: "/list-sop-recommendations", 
@@ -1806,7 +1806,7 @@ public struct Resiliencehub: AWSService {
         assessmentArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSopRecommendationsResponse {
         let input = ListSopRecommendationsRequest(
             assessmentArn: assessmentArn, 
@@ -1819,7 +1819,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the suggested resiliency policies for the Resilience Hub applications.
     @Sendable
     @inlinable
-    public func listSuggestedResiliencyPolicies(_ input: ListSuggestedResiliencyPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSuggestedResiliencyPoliciesResponse {
+    public func listSuggestedResiliencyPolicies(_ input: ListSuggestedResiliencyPoliciesRequest, logger: Logger = .current) async throws -> ListSuggestedResiliencyPoliciesResponse {
         try await self.client.execute(
             operation: "ListSuggestedResiliencyPolicies", 
             path: "/list-suggested-resiliency-policies", 
@@ -1839,7 +1839,7 @@ public struct Resiliencehub: AWSService {
     public func listSuggestedResiliencyPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSuggestedResiliencyPoliciesResponse {
         let input = ListSuggestedResiliencyPoliciesRequest(
             maxResults: maxResults, 
@@ -1851,7 +1851,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the tags for your resources in your Resilience Hub applications.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1869,7 +1869,7 @@ public struct Resiliencehub: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1880,7 +1880,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the test recommendations for the Resilience Hub application.
     @Sendable
     @inlinable
-    public func listTestRecommendations(_ input: ListTestRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestRecommendationsResponse {
+    public func listTestRecommendations(_ input: ListTestRecommendationsRequest, logger: Logger = .current) async throws -> ListTestRecommendationsResponse {
         try await self.client.execute(
             operation: "ListTestRecommendations", 
             path: "/list-test-recommendations", 
@@ -1902,7 +1902,7 @@ public struct Resiliencehub: AWSService {
         assessmentArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestRecommendationsResponse {
         let input = ListTestRecommendationsRequest(
             assessmentArn: assessmentArn, 
@@ -1915,7 +1915,7 @@ public struct Resiliencehub: AWSService {
     /// Lists the resources that are not currently supported in Resilience Hub. An unsupported resource is a resource that exists in the object that was used to create an app, but is not supported by Resilience Hub.
     @Sendable
     @inlinable
-    public func listUnsupportedAppVersionResources(_ input: ListUnsupportedAppVersionResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUnsupportedAppVersionResourcesResponse {
+    public func listUnsupportedAppVersionResources(_ input: ListUnsupportedAppVersionResourcesRequest, logger: Logger = .current) async throws -> ListUnsupportedAppVersionResourcesResponse {
         try await self.client.execute(
             operation: "ListUnsupportedAppVersionResources", 
             path: "/list-unsupported-app-version-resources", 
@@ -1941,7 +1941,7 @@ public struct Resiliencehub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resolutionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUnsupportedAppVersionResourcesResponse {
         let input = ListUnsupportedAppVersionResourcesRequest(
             appArn: appArn, 
@@ -1956,7 +1956,7 @@ public struct Resiliencehub: AWSService {
     /// Publishes a new version of a specific Resilience Hub application.
     @Sendable
     @inlinable
-    public func publishAppVersion(_ input: PublishAppVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishAppVersionResponse {
+    public func publishAppVersion(_ input: PublishAppVersionRequest, logger: Logger = .current) async throws -> PublishAppVersionResponse {
         try await self.client.execute(
             operation: "PublishAppVersion", 
             path: "/publish-app-version", 
@@ -1976,7 +1976,7 @@ public struct Resiliencehub: AWSService {
     public func publishAppVersion(
         appArn: String,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishAppVersionResponse {
         let input = PublishAppVersionRequest(
             appArn: appArn, 
@@ -1988,7 +1988,7 @@ public struct Resiliencehub: AWSService {
     /// Adds or updates the app template for an Resilience Hub application draft version.
     @Sendable
     @inlinable
-    public func putDraftAppVersionTemplate(_ input: PutDraftAppVersionTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDraftAppVersionTemplateResponse {
+    public func putDraftAppVersionTemplate(_ input: PutDraftAppVersionTemplateRequest, logger: Logger = .current) async throws -> PutDraftAppVersionTemplateResponse {
         try await self.client.execute(
             operation: "PutDraftAppVersionTemplate", 
             path: "/put-draft-app-version-template", 
@@ -2008,7 +2008,7 @@ public struct Resiliencehub: AWSService {
     public func putDraftAppVersionTemplate(
         appArn: String,
         appTemplateBody: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDraftAppVersionTemplateResponse {
         let input = PutDraftAppVersionTemplateRequest(
             appArn: appArn, 
@@ -2020,7 +2020,7 @@ public struct Resiliencehub: AWSService {
     /// Rejects resource grouping recommendations.
     @Sendable
     @inlinable
-    public func rejectResourceGroupingRecommendations(_ input: RejectResourceGroupingRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectResourceGroupingRecommendationsResponse {
+    public func rejectResourceGroupingRecommendations(_ input: RejectResourceGroupingRecommendationsRequest, logger: Logger = .current) async throws -> RejectResourceGroupingRecommendationsResponse {
         try await self.client.execute(
             operation: "RejectResourceGroupingRecommendations", 
             path: "/reject-resource-grouping-recommendations", 
@@ -2040,7 +2040,7 @@ public struct Resiliencehub: AWSService {
     public func rejectResourceGroupingRecommendations(
         appArn: String,
         entries: [RejectGroupingRecommendationEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectResourceGroupingRecommendationsResponse {
         let input = RejectResourceGroupingRecommendationsRequest(
             appArn: appArn, 
@@ -2052,7 +2052,7 @@ public struct Resiliencehub: AWSService {
     /// Removes resource mappings from a draft application version.
     @Sendable
     @inlinable
-    public func removeDraftAppVersionResourceMappings(_ input: RemoveDraftAppVersionResourceMappingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveDraftAppVersionResourceMappingsResponse {
+    public func removeDraftAppVersionResourceMappings(_ input: RemoveDraftAppVersionResourceMappingsRequest, logger: Logger = .current) async throws -> RemoveDraftAppVersionResourceMappingsResponse {
         try await self.client.execute(
             operation: "RemoveDraftAppVersionResourceMappings", 
             path: "/remove-draft-app-version-resource-mappings", 
@@ -2082,7 +2082,7 @@ public struct Resiliencehub: AWSService {
         resourceGroupNames: [String]? = nil,
         resourceNames: [String]? = nil,
         terraformSourceNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveDraftAppVersionResourceMappingsResponse {
         let input = RemoveDraftAppVersionResourceMappingsRequest(
             appArn: appArn, 
@@ -2099,7 +2099,7 @@ public struct Resiliencehub: AWSService {
     /// Resolves the resources for an application version.
     @Sendable
     @inlinable
-    public func resolveAppVersionResources(_ input: ResolveAppVersionResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResolveAppVersionResourcesResponse {
+    public func resolveAppVersionResources(_ input: ResolveAppVersionResourcesRequest, logger: Logger = .current) async throws -> ResolveAppVersionResourcesResponse {
         try await self.client.execute(
             operation: "ResolveAppVersionResources", 
             path: "/resolve-app-version-resources", 
@@ -2119,7 +2119,7 @@ public struct Resiliencehub: AWSService {
     public func resolveAppVersionResources(
         appArn: String,
         appVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResolveAppVersionResourcesResponse {
         let input = ResolveAppVersionResourcesRequest(
             appArn: appArn, 
@@ -2131,7 +2131,7 @@ public struct Resiliencehub: AWSService {
     /// Creates a new application assessment for an application.
     @Sendable
     @inlinable
-    public func startAppAssessment(_ input: StartAppAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAppAssessmentResponse {
+    public func startAppAssessment(_ input: StartAppAssessmentRequest, logger: Logger = .current) async throws -> StartAppAssessmentResponse {
         try await self.client.execute(
             operation: "StartAppAssessment", 
             path: "/start-app-assessment", 
@@ -2157,7 +2157,7 @@ public struct Resiliencehub: AWSService {
         assessmentName: String,
         clientToken: String? = StartAppAssessmentRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAppAssessmentResponse {
         let input = StartAppAssessmentRequest(
             appArn: appArn, 
@@ -2172,7 +2172,7 @@ public struct Resiliencehub: AWSService {
     /// Initiates the export task of metrics.
     @Sendable
     @inlinable
-    public func startMetricsExport(_ input: StartMetricsExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetricsExportResponse {
+    public func startMetricsExport(_ input: StartMetricsExportRequest, logger: Logger = .current) async throws -> StartMetricsExportResponse {
         try await self.client.execute(
             operation: "StartMetricsExport", 
             path: "/start-metrics-export", 
@@ -2192,7 +2192,7 @@ public struct Resiliencehub: AWSService {
     public func startMetricsExport(
         bucketName: String? = nil,
         clientToken: String? = StartMetricsExportRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetricsExportResponse {
         let input = StartMetricsExportRequest(
             bucketName: bucketName, 
@@ -2204,7 +2204,7 @@ public struct Resiliencehub: AWSService {
     /// Starts grouping recommendation task.
     @Sendable
     @inlinable
-    public func startResourceGroupingRecommendationTask(_ input: StartResourceGroupingRecommendationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartResourceGroupingRecommendationTaskResponse {
+    public func startResourceGroupingRecommendationTask(_ input: StartResourceGroupingRecommendationTaskRequest, logger: Logger = .current) async throws -> StartResourceGroupingRecommendationTaskResponse {
         try await self.client.execute(
             operation: "StartResourceGroupingRecommendationTask", 
             path: "/start-resource-grouping-recommendation-task", 
@@ -2222,7 +2222,7 @@ public struct Resiliencehub: AWSService {
     @inlinable
     public func startResourceGroupingRecommendationTask(
         appArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartResourceGroupingRecommendationTaskResponse {
         let input = StartResourceGroupingRecommendationTaskRequest(
             appArn: appArn
@@ -2233,7 +2233,7 @@ public struct Resiliencehub: AWSService {
     /// Applies one or more tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2253,7 +2253,7 @@ public struct Resiliencehub: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2265,7 +2265,7 @@ public struct Resiliencehub: AWSService {
     /// Removes one or more tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -2285,7 +2285,7 @@ public struct Resiliencehub: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2297,7 +2297,7 @@ public struct Resiliencehub: AWSService {
     /// Updates an application.
     @Sendable
     @inlinable
-    public func updateApp(_ input: UpdateAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppResponse {
+    public func updateApp(_ input: UpdateAppRequest, logger: Logger = .current) async throws -> UpdateAppResponse {
         try await self.client.execute(
             operation: "UpdateApp", 
             path: "/update-app", 
@@ -2327,7 +2327,7 @@ public struct Resiliencehub: AWSService {
         eventSubscriptions: [EventSubscription]? = nil,
         permissionModel: PermissionModel? = nil,
         policyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppResponse {
         let input = UpdateAppRequest(
             appArn: appArn, 
@@ -2344,7 +2344,7 @@ public struct Resiliencehub: AWSService {
     /// Updates the Resilience Hub application version.  This API updates the Resilience Hub application draft version. To use this information for running resiliency assessments, you must publish the Resilience Hub application using the PublishAppVersion API.
     @Sendable
     @inlinable
-    public func updateAppVersion(_ input: UpdateAppVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppVersionResponse {
+    public func updateAppVersion(_ input: UpdateAppVersionRequest, logger: Logger = .current) async throws -> UpdateAppVersionResponse {
         try await self.client.execute(
             operation: "UpdateAppVersion", 
             path: "/update-app-version", 
@@ -2364,7 +2364,7 @@ public struct Resiliencehub: AWSService {
     public func updateAppVersion(
         additionalInfo: [String: [String]]? = nil,
         appArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppVersionResponse {
         let input = UpdateAppVersionRequest(
             additionalInfo: additionalInfo, 
@@ -2376,7 +2376,7 @@ public struct Resiliencehub: AWSService {
     /// Updates an existing Application Component in the Resilience Hub application.  This API updates the Resilience Hub application draft version. To use this Application Component for running assessments, you must publish the Resilience Hub application using the PublishAppVersion API.
     @Sendable
     @inlinable
-    public func updateAppVersionAppComponent(_ input: UpdateAppVersionAppComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppVersionAppComponentResponse {
+    public func updateAppVersionAppComponent(_ input: UpdateAppVersionAppComponentRequest, logger: Logger = .current) async throws -> UpdateAppVersionAppComponentResponse {
         try await self.client.execute(
             operation: "UpdateAppVersionAppComponent", 
             path: "/update-app-version-app-component", 
@@ -2402,7 +2402,7 @@ public struct Resiliencehub: AWSService {
         id: String,
         name: String? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppVersionAppComponentResponse {
         let input = UpdateAppVersionAppComponentRequest(
             additionalInfo: additionalInfo, 
@@ -2417,7 +2417,7 @@ public struct Resiliencehub: AWSService {
     /// Updates the resource details in the Resilience Hub application.    This action has no effect outside Resilience Hub.   This API updates the Resilience Hub application draft version. To use this resource for running resiliency assessments, you must publish the Resilience Hub application using the PublishAppVersion API.   To update application version with new physicalResourceID, you must call ResolveAppVersionResources API.
     @Sendable
     @inlinable
-    public func updateAppVersionResource(_ input: UpdateAppVersionResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppVersionResourceResponse {
+    public func updateAppVersionResource(_ input: UpdateAppVersionResourceRequest, logger: Logger = .current) async throws -> UpdateAppVersionResourceResponse {
         try await self.client.execute(
             operation: "UpdateAppVersionResource", 
             path: "/update-app-version-resource", 
@@ -2453,7 +2453,7 @@ public struct Resiliencehub: AWSService {
         physicalResourceId: String? = nil,
         resourceName: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppVersionResourceResponse {
         let input = UpdateAppVersionResourceRequest(
             additionalInfo: additionalInfo, 
@@ -2473,7 +2473,7 @@ public struct Resiliencehub: AWSService {
     /// Updates a resiliency policy.  Resilience Hub allows you to provide a value of zero for rtoInSecs and rpoInSecs of your resiliency policy. But, while assessing your application, the lowest possible assessment result is near zero. Hence, if you provide value zero for rtoInSecs and rpoInSecs, the estimated workload RTO and estimated workload RPO result will be near zero and the Compliance status for your application will be set to Policy breached.
     @Sendable
     @inlinable
-    public func updateResiliencyPolicy(_ input: UpdateResiliencyPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResiliencyPolicyResponse {
+    public func updateResiliencyPolicy(_ input: UpdateResiliencyPolicyRequest, logger: Logger = .current) async throws -> UpdateResiliencyPolicyResponse {
         try await self.client.execute(
             operation: "UpdateResiliencyPolicy", 
             path: "/update-resiliency-policy", 
@@ -2501,7 +2501,7 @@ public struct Resiliencehub: AWSService {
         policyDescription: String? = nil,
         policyName: String? = nil,
         tier: ResiliencyPolicyTier? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResiliencyPolicyResponse {
         let input = UpdateResiliencyPolicyRequest(
             dataLocationConstraint: dataLocationConstraint, 
@@ -2536,7 +2536,7 @@ extension Resiliencehub {
     @inlinable
     public func listAlarmRecommendationsPaginator(
         _ input: ListAlarmRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAlarmRecommendationsRequest, ListAlarmRecommendationsResponse> {
         return .init(
             input: input,
@@ -2556,7 +2556,7 @@ extension Resiliencehub {
     public func listAlarmRecommendationsPaginator(
         assessmentArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAlarmRecommendationsRequest, ListAlarmRecommendationsResponse> {
         let input = ListAlarmRecommendationsRequest(
             assessmentArn: assessmentArn, 
@@ -2573,7 +2573,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppAssessmentComplianceDriftsPaginator(
         _ input: ListAppAssessmentComplianceDriftsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppAssessmentComplianceDriftsRequest, ListAppAssessmentComplianceDriftsResponse> {
         return .init(
             input: input,
@@ -2593,7 +2593,7 @@ extension Resiliencehub {
     public func listAppAssessmentComplianceDriftsPaginator(
         assessmentArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppAssessmentComplianceDriftsRequest, ListAppAssessmentComplianceDriftsResponse> {
         let input = ListAppAssessmentComplianceDriftsRequest(
             assessmentArn: assessmentArn, 
@@ -2610,7 +2610,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppAssessmentResourceDriftsPaginator(
         _ input: ListAppAssessmentResourceDriftsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppAssessmentResourceDriftsRequest, ListAppAssessmentResourceDriftsResponse> {
         return .init(
             input: input,
@@ -2630,7 +2630,7 @@ extension Resiliencehub {
     public func listAppAssessmentResourceDriftsPaginator(
         assessmentArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppAssessmentResourceDriftsRequest, ListAppAssessmentResourceDriftsResponse> {
         let input = ListAppAssessmentResourceDriftsRequest(
             assessmentArn: assessmentArn, 
@@ -2647,7 +2647,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppAssessmentsPaginator(
         _ input: ListAppAssessmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppAssessmentsRequest, ListAppAssessmentsResponse> {
         return .init(
             input: input,
@@ -2677,7 +2677,7 @@ extension Resiliencehub {
         invoker: AssessmentInvoker? = nil,
         maxResults: Int? = nil,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppAssessmentsRequest, ListAppAssessmentsResponse> {
         let input = ListAppAssessmentsRequest(
             appArn: appArn, 
@@ -2699,7 +2699,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppComponentCompliancesPaginator(
         _ input: ListAppComponentCompliancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppComponentCompliancesRequest, ListAppComponentCompliancesResponse> {
         return .init(
             input: input,
@@ -2719,7 +2719,7 @@ extension Resiliencehub {
     public func listAppComponentCompliancesPaginator(
         assessmentArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppComponentCompliancesRequest, ListAppComponentCompliancesResponse> {
         let input = ListAppComponentCompliancesRequest(
             assessmentArn: assessmentArn, 
@@ -2736,7 +2736,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppComponentRecommendationsPaginator(
         _ input: ListAppComponentRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppComponentRecommendationsRequest, ListAppComponentRecommendationsResponse> {
         return .init(
             input: input,
@@ -2756,7 +2756,7 @@ extension Resiliencehub {
     public func listAppComponentRecommendationsPaginator(
         assessmentArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppComponentRecommendationsRequest, ListAppComponentRecommendationsResponse> {
         let input = ListAppComponentRecommendationsRequest(
             assessmentArn: assessmentArn, 
@@ -2773,7 +2773,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppInputSourcesPaginator(
         _ input: ListAppInputSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppInputSourcesRequest, ListAppInputSourcesResponse> {
         return .init(
             input: input,
@@ -2795,7 +2795,7 @@ extension Resiliencehub {
         appArn: String,
         appVersion: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppInputSourcesRequest, ListAppInputSourcesResponse> {
         let input = ListAppInputSourcesRequest(
             appArn: appArn, 
@@ -2813,7 +2813,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppVersionAppComponentsPaginator(
         _ input: ListAppVersionAppComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppVersionAppComponentsRequest, ListAppVersionAppComponentsResponse> {
         return .init(
             input: input,
@@ -2835,7 +2835,7 @@ extension Resiliencehub {
         appArn: String,
         appVersion: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppVersionAppComponentsRequest, ListAppVersionAppComponentsResponse> {
         let input = ListAppVersionAppComponentsRequest(
             appArn: appArn, 
@@ -2853,7 +2853,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppVersionResourceMappingsPaginator(
         _ input: ListAppVersionResourceMappingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppVersionResourceMappingsRequest, ListAppVersionResourceMappingsResponse> {
         return .init(
             input: input,
@@ -2875,7 +2875,7 @@ extension Resiliencehub {
         appArn: String,
         appVersion: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppVersionResourceMappingsRequest, ListAppVersionResourceMappingsResponse> {
         let input = ListAppVersionResourceMappingsRequest(
             appArn: appArn, 
@@ -2893,7 +2893,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppVersionResourcesPaginator(
         _ input: ListAppVersionResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppVersionResourcesRequest, ListAppVersionResourcesResponse> {
         return .init(
             input: input,
@@ -2917,7 +2917,7 @@ extension Resiliencehub {
         appVersion: String,
         maxResults: Int? = nil,
         resolutionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppVersionResourcesRequest, ListAppVersionResourcesResponse> {
         let input = ListAppVersionResourcesRequest(
             appArn: appArn, 
@@ -2936,7 +2936,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppVersionsPaginator(
         _ input: ListAppVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppVersionsRequest, ListAppVersionsResponse> {
         return .init(
             input: input,
@@ -2960,7 +2960,7 @@ extension Resiliencehub {
         endTime: Date? = nil,
         maxResults: Int? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppVersionsRequest, ListAppVersionsResponse> {
         let input = ListAppVersionsRequest(
             appArn: appArn, 
@@ -2979,7 +2979,7 @@ extension Resiliencehub {
     @inlinable
     public func listAppsPaginator(
         _ input: ListAppsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppsRequest, ListAppsResponse> {
         return .init(
             input: input,
@@ -3009,7 +3009,7 @@ extension Resiliencehub {
         name: String? = nil,
         reverseOrder: Bool? = nil,
         toLastAssessmentTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppsRequest, ListAppsResponse> {
         let input = ListAppsRequest(
             appArn: appArn, 
@@ -3031,7 +3031,7 @@ extension Resiliencehub {
     @inlinable
     public func listMetricsPaginator(
         _ input: ListMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMetricsRequest, ListMetricsResponse> {
         return .init(
             input: input,
@@ -3057,7 +3057,7 @@ extension Resiliencehub {
         fields: [Field]? = nil,
         maxResults: Int? = nil,
         sorts: [Sort]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMetricsRequest, ListMetricsResponse> {
         let input = ListMetricsRequest(
             conditions: conditions, 
@@ -3077,7 +3077,7 @@ extension Resiliencehub {
     @inlinable
     public func listRecommendationTemplatesPaginator(
         _ input: ListRecommendationTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationTemplatesRequest, ListRecommendationTemplatesResponse> {
         return .init(
             input: input,
@@ -3105,7 +3105,7 @@ extension Resiliencehub {
         recommendationTemplateArn: String? = nil,
         reverseOrder: Bool? = nil,
         status: [RecommendationTemplateStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationTemplatesRequest, ListRecommendationTemplatesResponse> {
         let input = ListRecommendationTemplatesRequest(
             assessmentArn: assessmentArn, 
@@ -3126,7 +3126,7 @@ extension Resiliencehub {
     @inlinable
     public func listResiliencyPoliciesPaginator(
         _ input: ListResiliencyPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResiliencyPoliciesRequest, ListResiliencyPoliciesResponse> {
         return .init(
             input: input,
@@ -3146,7 +3146,7 @@ extension Resiliencehub {
     public func listResiliencyPoliciesPaginator(
         maxResults: Int? = nil,
         policyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResiliencyPoliciesRequest, ListResiliencyPoliciesResponse> {
         let input = ListResiliencyPoliciesRequest(
             maxResults: maxResults, 
@@ -3163,7 +3163,7 @@ extension Resiliencehub {
     @inlinable
     public func listResourceGroupingRecommendationsPaginator(
         _ input: ListResourceGroupingRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceGroupingRecommendationsRequest, ListResourceGroupingRecommendationsResponse> {
         return .init(
             input: input,
@@ -3183,7 +3183,7 @@ extension Resiliencehub {
     public func listResourceGroupingRecommendationsPaginator(
         appArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceGroupingRecommendationsRequest, ListResourceGroupingRecommendationsResponse> {
         let input = ListResourceGroupingRecommendationsRequest(
             appArn: appArn, 
@@ -3200,7 +3200,7 @@ extension Resiliencehub {
     @inlinable
     public func listSopRecommendationsPaginator(
         _ input: ListSopRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSopRecommendationsRequest, ListSopRecommendationsResponse> {
         return .init(
             input: input,
@@ -3220,7 +3220,7 @@ extension Resiliencehub {
     public func listSopRecommendationsPaginator(
         assessmentArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSopRecommendationsRequest, ListSopRecommendationsResponse> {
         let input = ListSopRecommendationsRequest(
             assessmentArn: assessmentArn, 
@@ -3237,7 +3237,7 @@ extension Resiliencehub {
     @inlinable
     public func listSuggestedResiliencyPoliciesPaginator(
         _ input: ListSuggestedResiliencyPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSuggestedResiliencyPoliciesRequest, ListSuggestedResiliencyPoliciesResponse> {
         return .init(
             input: input,
@@ -3255,7 +3255,7 @@ extension Resiliencehub {
     @inlinable
     public func listSuggestedResiliencyPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSuggestedResiliencyPoliciesRequest, ListSuggestedResiliencyPoliciesResponse> {
         let input = ListSuggestedResiliencyPoliciesRequest(
             maxResults: maxResults
@@ -3271,7 +3271,7 @@ extension Resiliencehub {
     @inlinable
     public func listTestRecommendationsPaginator(
         _ input: ListTestRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestRecommendationsRequest, ListTestRecommendationsResponse> {
         return .init(
             input: input,
@@ -3291,7 +3291,7 @@ extension Resiliencehub {
     public func listTestRecommendationsPaginator(
         assessmentArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestRecommendationsRequest, ListTestRecommendationsResponse> {
         let input = ListTestRecommendationsRequest(
             assessmentArn: assessmentArn, 
@@ -3308,7 +3308,7 @@ extension Resiliencehub {
     @inlinable
     public func listUnsupportedAppVersionResourcesPaginator(
         _ input: ListUnsupportedAppVersionResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUnsupportedAppVersionResourcesRequest, ListUnsupportedAppVersionResourcesResponse> {
         return .init(
             input: input,
@@ -3332,7 +3332,7 @@ extension Resiliencehub {
         appVersion: String,
         maxResults: Int? = nil,
         resolutionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUnsupportedAppVersionResourcesRequest, ListUnsupportedAppVersionResourcesResponse> {
         let input = ListUnsupportedAppVersionResourcesRequest(
             appArn: appArn, 

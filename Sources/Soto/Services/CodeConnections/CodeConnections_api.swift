@@ -119,7 +119,7 @@ public struct CodeConnections: AWSService {
     /// Creates a connection that can then be given to other Amazon Web Services services like CodePipeline so that it can access third-party code repositories. The connection is in pending status until the third-party connection handshake is completed from the console.
     @Sendable
     @inlinable
-    public func createConnection(_ input: CreateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionOutput {
+    public func createConnection(_ input: CreateConnectionInput, logger: Logger = .current) async throws -> CreateConnectionOutput {
         try await self.client.execute(
             operation: "CreateConnection", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct CodeConnections: AWSService {
         hostArn: String? = nil,
         providerType: ProviderType? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionOutput {
         let input = CreateConnectionInput(
             connectionName: connectionName, 
@@ -157,7 +157,7 @@ public struct CodeConnections: AWSService {
     /// Creates a resource that represents the infrastructure where a third-party provider is installed. The host is used when you create connections to an installed third-party provider type, such as GitHub Enterprise Server. You create one host for all connections to that provider.  A host created through the CLI or the SDK is in `PENDING` status by default. You can make its status `AVAILABLE` by setting up the host in the console.
     @Sendable
     @inlinable
-    public func createHost(_ input: CreateHostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHostOutput {
+    public func createHost(_ input: CreateHostInput, logger: Logger = .current) async throws -> CreateHostOutput {
         try await self.client.execute(
             operation: "CreateHost", 
             path: "/", 
@@ -183,7 +183,7 @@ public struct CodeConnections: AWSService {
         providerType: ProviderType,
         tags: [Tag]? = nil,
         vpcConfiguration: VpcConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHostOutput {
         let input = CreateHostInput(
             name: name, 
@@ -198,7 +198,7 @@ public struct CodeConnections: AWSService {
     /// Creates a link to a specified external Git repository. A repository link allows Git sync to monitor and sync changes to files in a specified Git repository.
     @Sendable
     @inlinable
-    public func createRepositoryLink(_ input: CreateRepositoryLinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRepositoryLinkOutput {
+    public func createRepositoryLink(_ input: CreateRepositoryLinkInput, logger: Logger = .current) async throws -> CreateRepositoryLinkOutput {
         try await self.client.execute(
             operation: "CreateRepositoryLink", 
             path: "/", 
@@ -224,7 +224,7 @@ public struct CodeConnections: AWSService {
         ownerId: String,
         repositoryName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRepositoryLinkOutput {
         let input = CreateRepositoryLinkInput(
             connectionArn: connectionArn, 
@@ -239,7 +239,7 @@ public struct CodeConnections: AWSService {
     /// Creates a sync configuration which allows Amazon Web Services to sync content from a Git repository to update a specified Amazon Web Services resource. Parameters for the sync configuration are determined by the sync type.
     @Sendable
     @inlinable
-    public func createSyncConfiguration(_ input: CreateSyncConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSyncConfigurationOutput {
+    public func createSyncConfiguration(_ input: CreateSyncConfigurationInput, logger: Logger = .current) async throws -> CreateSyncConfigurationOutput {
         try await self.client.execute(
             operation: "CreateSyncConfiguration", 
             path: "/", 
@@ -273,7 +273,7 @@ public struct CodeConnections: AWSService {
         roleArn: String,
         syncType: SyncConfigurationType,
         triggerResourceUpdateOn: TriggerResourceUpdateOn? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSyncConfigurationOutput {
         let input = CreateSyncConfigurationInput(
             branch: branch, 
@@ -292,7 +292,7 @@ public struct CodeConnections: AWSService {
     /// The connection to be deleted.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionOutput {
+    public func deleteConnection(_ input: DeleteConnectionInput, logger: Logger = .current) async throws -> DeleteConnectionOutput {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/", 
@@ -310,7 +310,7 @@ public struct CodeConnections: AWSService {
     @inlinable
     public func deleteConnection(
         connectionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionOutput {
         let input = DeleteConnectionInput(
             connectionArn: connectionArn
@@ -321,7 +321,7 @@ public struct CodeConnections: AWSService {
     /// The host to be deleted. Before you delete a host, all connections associated to the host must be deleted.  A host cannot be deleted if it is in the VPC_CONFIG_INITIALIZING or VPC_CONFIG_DELETING state.
     @Sendable
     @inlinable
-    public func deleteHost(_ input: DeleteHostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHostOutput {
+    public func deleteHost(_ input: DeleteHostInput, logger: Logger = .current) async throws -> DeleteHostOutput {
         try await self.client.execute(
             operation: "DeleteHost", 
             path: "/", 
@@ -339,7 +339,7 @@ public struct CodeConnections: AWSService {
     @inlinable
     public func deleteHost(
         hostArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHostOutput {
         let input = DeleteHostInput(
             hostArn: hostArn
@@ -350,7 +350,7 @@ public struct CodeConnections: AWSService {
     /// Deletes the association between your connection and a specified external Git repository.
     @Sendable
     @inlinable
-    public func deleteRepositoryLink(_ input: DeleteRepositoryLinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRepositoryLinkOutput {
+    public func deleteRepositoryLink(_ input: DeleteRepositoryLinkInput, logger: Logger = .current) async throws -> DeleteRepositoryLinkOutput {
         try await self.client.execute(
             operation: "DeleteRepositoryLink", 
             path: "/", 
@@ -368,7 +368,7 @@ public struct CodeConnections: AWSService {
     @inlinable
     public func deleteRepositoryLink(
         repositoryLinkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRepositoryLinkOutput {
         let input = DeleteRepositoryLinkInput(
             repositoryLinkId: repositoryLinkId
@@ -379,7 +379,7 @@ public struct CodeConnections: AWSService {
     /// Deletes the sync configuration for a specified repository and connection.
     @Sendable
     @inlinable
-    public func deleteSyncConfiguration(_ input: DeleteSyncConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSyncConfigurationOutput {
+    public func deleteSyncConfiguration(_ input: DeleteSyncConfigurationInput, logger: Logger = .current) async throws -> DeleteSyncConfigurationOutput {
         try await self.client.execute(
             operation: "DeleteSyncConfiguration", 
             path: "/", 
@@ -399,7 +399,7 @@ public struct CodeConnections: AWSService {
     public func deleteSyncConfiguration(
         resourceName: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSyncConfigurationOutput {
         let input = DeleteSyncConfigurationInput(
             resourceName: resourceName, 
@@ -411,7 +411,7 @@ public struct CodeConnections: AWSService {
     /// Returns the connection ARN and details such as status, owner, and provider type.
     @Sendable
     @inlinable
-    public func getConnection(_ input: GetConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionOutput {
+    public func getConnection(_ input: GetConnectionInput, logger: Logger = .current) async throws -> GetConnectionOutput {
         try await self.client.execute(
             operation: "GetConnection", 
             path: "/", 
@@ -429,7 +429,7 @@ public struct CodeConnections: AWSService {
     @inlinable
     public func getConnection(
         connectionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionOutput {
         let input = GetConnectionInput(
             connectionArn: connectionArn
@@ -440,7 +440,7 @@ public struct CodeConnections: AWSService {
     /// Returns the host ARN and details such as status, provider type, endpoint, and, if applicable, the VPC configuration.
     @Sendable
     @inlinable
-    public func getHost(_ input: GetHostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHostOutput {
+    public func getHost(_ input: GetHostInput, logger: Logger = .current) async throws -> GetHostOutput {
         try await self.client.execute(
             operation: "GetHost", 
             path: "/", 
@@ -458,7 +458,7 @@ public struct CodeConnections: AWSService {
     @inlinable
     public func getHost(
         hostArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHostOutput {
         let input = GetHostInput(
             hostArn: hostArn
@@ -469,7 +469,7 @@ public struct CodeConnections: AWSService {
     /// Returns details about a repository link. A repository link allows Git sync to monitor and sync changes from files in a specified Git repository.
     @Sendable
     @inlinable
-    public func getRepositoryLink(_ input: GetRepositoryLinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositoryLinkOutput {
+    public func getRepositoryLink(_ input: GetRepositoryLinkInput, logger: Logger = .current) async throws -> GetRepositoryLinkOutput {
         try await self.client.execute(
             operation: "GetRepositoryLink", 
             path: "/", 
@@ -487,7 +487,7 @@ public struct CodeConnections: AWSService {
     @inlinable
     public func getRepositoryLink(
         repositoryLinkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositoryLinkOutput {
         let input = GetRepositoryLinkInput(
             repositoryLinkId: repositoryLinkId
@@ -498,7 +498,7 @@ public struct CodeConnections: AWSService {
     /// Returns details about the sync status for a repository. A repository sync uses Git sync to push and pull changes from your remote repository.
     @Sendable
     @inlinable
-    public func getRepositorySyncStatus(_ input: GetRepositorySyncStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositorySyncStatusOutput {
+    public func getRepositorySyncStatus(_ input: GetRepositorySyncStatusInput, logger: Logger = .current) async throws -> GetRepositorySyncStatusOutput {
         try await self.client.execute(
             operation: "GetRepositorySyncStatus", 
             path: "/", 
@@ -520,7 +520,7 @@ public struct CodeConnections: AWSService {
         branch: String,
         repositoryLinkId: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositorySyncStatusOutput {
         let input = GetRepositorySyncStatusInput(
             branch: branch, 
@@ -533,7 +533,7 @@ public struct CodeConnections: AWSService {
     /// Returns the status of the sync with the Git repository for a specific Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func getResourceSyncStatus(_ input: GetResourceSyncStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceSyncStatusOutput {
+    public func getResourceSyncStatus(_ input: GetResourceSyncStatusInput, logger: Logger = .current) async throws -> GetResourceSyncStatusOutput {
         try await self.client.execute(
             operation: "GetResourceSyncStatus", 
             path: "/", 
@@ -553,7 +553,7 @@ public struct CodeConnections: AWSService {
     public func getResourceSyncStatus(
         resourceName: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceSyncStatusOutput {
         let input = GetResourceSyncStatusInput(
             resourceName: resourceName, 
@@ -565,7 +565,7 @@ public struct CodeConnections: AWSService {
     /// Returns a list of the most recent sync blockers.
     @Sendable
     @inlinable
-    public func getSyncBlockerSummary(_ input: GetSyncBlockerSummaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSyncBlockerSummaryOutput {
+    public func getSyncBlockerSummary(_ input: GetSyncBlockerSummaryInput, logger: Logger = .current) async throws -> GetSyncBlockerSummaryOutput {
         try await self.client.execute(
             operation: "GetSyncBlockerSummary", 
             path: "/", 
@@ -585,7 +585,7 @@ public struct CodeConnections: AWSService {
     public func getSyncBlockerSummary(
         resourceName: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSyncBlockerSummaryOutput {
         let input = GetSyncBlockerSummaryInput(
             resourceName: resourceName, 
@@ -597,7 +597,7 @@ public struct CodeConnections: AWSService {
     /// Returns details about a sync configuration, including the sync type and resource name. A sync configuration allows the configuration to sync (push and pull) changes from the remote repository for a specified branch in a Git repository.
     @Sendable
     @inlinable
-    public func getSyncConfiguration(_ input: GetSyncConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSyncConfigurationOutput {
+    public func getSyncConfiguration(_ input: GetSyncConfigurationInput, logger: Logger = .current) async throws -> GetSyncConfigurationOutput {
         try await self.client.execute(
             operation: "GetSyncConfiguration", 
             path: "/", 
@@ -617,7 +617,7 @@ public struct CodeConnections: AWSService {
     public func getSyncConfiguration(
         resourceName: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSyncConfigurationOutput {
         let input = GetSyncConfigurationInput(
             resourceName: resourceName, 
@@ -629,7 +629,7 @@ public struct CodeConnections: AWSService {
     /// Lists the connections associated with your account.
     @Sendable
     @inlinable
-    public func listConnections(_ input: ListConnectionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionsOutput {
+    public func listConnections(_ input: ListConnectionsInput, logger: Logger = .current) async throws -> ListConnectionsOutput {
         try await self.client.execute(
             operation: "ListConnections", 
             path: "/", 
@@ -653,7 +653,7 @@ public struct CodeConnections: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         providerTypeFilter: ProviderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionsOutput {
         let input = ListConnectionsInput(
             hostArnFilter: hostArnFilter, 
@@ -667,7 +667,7 @@ public struct CodeConnections: AWSService {
     /// Lists the hosts associated with your account.
     @Sendable
     @inlinable
-    public func listHosts(_ input: ListHostsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHostsOutput {
+    public func listHosts(_ input: ListHostsInput, logger: Logger = .current) async throws -> ListHostsOutput {
         try await self.client.execute(
             operation: "ListHosts", 
             path: "/", 
@@ -687,7 +687,7 @@ public struct CodeConnections: AWSService {
     public func listHosts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHostsOutput {
         let input = ListHostsInput(
             maxResults: maxResults, 
@@ -699,7 +699,7 @@ public struct CodeConnections: AWSService {
     /// Lists the repository links created for connections in your account.
     @Sendable
     @inlinable
-    public func listRepositoryLinks(_ input: ListRepositoryLinksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositoryLinksOutput {
+    public func listRepositoryLinks(_ input: ListRepositoryLinksInput, logger: Logger = .current) async throws -> ListRepositoryLinksOutput {
         try await self.client.execute(
             operation: "ListRepositoryLinks", 
             path: "/", 
@@ -719,7 +719,7 @@ public struct CodeConnections: AWSService {
     public func listRepositoryLinks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositoryLinksOutput {
         let input = ListRepositoryLinksInput(
             maxResults: maxResults, 
@@ -731,7 +731,7 @@ public struct CodeConnections: AWSService {
     /// Lists the repository sync definitions for repository links in your account.
     @Sendable
     @inlinable
-    public func listRepositorySyncDefinitions(_ input: ListRepositorySyncDefinitionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositorySyncDefinitionsOutput {
+    public func listRepositorySyncDefinitions(_ input: ListRepositorySyncDefinitionsInput, logger: Logger = .current) async throws -> ListRepositorySyncDefinitionsOutput {
         try await self.client.execute(
             operation: "ListRepositorySyncDefinitions", 
             path: "/", 
@@ -751,7 +751,7 @@ public struct CodeConnections: AWSService {
     public func listRepositorySyncDefinitions(
         repositoryLinkId: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositorySyncDefinitionsOutput {
         let input = ListRepositorySyncDefinitionsInput(
             repositoryLinkId: repositoryLinkId, 
@@ -763,7 +763,7 @@ public struct CodeConnections: AWSService {
     /// Returns a list of sync configurations for a specified repository.
     @Sendable
     @inlinable
-    public func listSyncConfigurations(_ input: ListSyncConfigurationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSyncConfigurationsOutput {
+    public func listSyncConfigurations(_ input: ListSyncConfigurationsInput, logger: Logger = .current) async throws -> ListSyncConfigurationsOutput {
         try await self.client.execute(
             operation: "ListSyncConfigurations", 
             path: "/", 
@@ -787,7 +787,7 @@ public struct CodeConnections: AWSService {
         nextToken: String? = nil,
         repositoryLinkId: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSyncConfigurationsOutput {
         let input = ListSyncConfigurationsInput(
             maxResults: maxResults, 
@@ -801,7 +801,7 @@ public struct CodeConnections: AWSService {
     /// Gets the set of key-value pairs (metadata) that are used to manage the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -819,7 +819,7 @@ public struct CodeConnections: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -830,7 +830,7 @@ public struct CodeConnections: AWSService {
     /// Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -850,7 +850,7 @@ public struct CodeConnections: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -862,7 +862,7 @@ public struct CodeConnections: AWSService {
     /// Removes tags from an Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -882,7 +882,7 @@ public struct CodeConnections: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -894,7 +894,7 @@ public struct CodeConnections: AWSService {
     /// Updates a specified host with the provided configurations.
     @Sendable
     @inlinable
-    public func updateHost(_ input: UpdateHostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHostOutput {
+    public func updateHost(_ input: UpdateHostInput, logger: Logger = .current) async throws -> UpdateHostOutput {
         try await self.client.execute(
             operation: "UpdateHost", 
             path: "/", 
@@ -916,7 +916,7 @@ public struct CodeConnections: AWSService {
         hostArn: String,
         providerEndpoint: String? = nil,
         vpcConfiguration: VpcConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHostOutput {
         let input = UpdateHostInput(
             hostArn: hostArn, 
@@ -929,7 +929,7 @@ public struct CodeConnections: AWSService {
     /// Updates the association between your connection and a specified external Git repository. A repository link allows Git sync to monitor and sync changes to files in a specified Git repository.
     @Sendable
     @inlinable
-    public func updateRepositoryLink(_ input: UpdateRepositoryLinkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRepositoryLinkOutput {
+    public func updateRepositoryLink(_ input: UpdateRepositoryLinkInput, logger: Logger = .current) async throws -> UpdateRepositoryLinkOutput {
         try await self.client.execute(
             operation: "UpdateRepositoryLink", 
             path: "/", 
@@ -951,7 +951,7 @@ public struct CodeConnections: AWSService {
         connectionArn: String? = nil,
         encryptionKeyArn: String? = nil,
         repositoryLinkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRepositoryLinkOutput {
         let input = UpdateRepositoryLinkInput(
             connectionArn: connectionArn, 
@@ -964,7 +964,7 @@ public struct CodeConnections: AWSService {
     /// Allows you to update the status of a sync blocker, resolving the blocker and allowing syncing to continue.
     @Sendable
     @inlinable
-    public func updateSyncBlocker(_ input: UpdateSyncBlockerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSyncBlockerOutput {
+    public func updateSyncBlocker(_ input: UpdateSyncBlockerInput, logger: Logger = .current) async throws -> UpdateSyncBlockerOutput {
         try await self.client.execute(
             operation: "UpdateSyncBlocker", 
             path: "/", 
@@ -988,7 +988,7 @@ public struct CodeConnections: AWSService {
         resolvedReason: String,
         resourceName: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSyncBlockerOutput {
         let input = UpdateSyncBlockerInput(
             id: id, 
@@ -1002,7 +1002,7 @@ public struct CodeConnections: AWSService {
     /// Updates the sync configuration for your connection and a specified external Git repository.
     @Sendable
     @inlinable
-    public func updateSyncConfiguration(_ input: UpdateSyncConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSyncConfigurationOutput {
+    public func updateSyncConfiguration(_ input: UpdateSyncConfigurationInput, logger: Logger = .current) async throws -> UpdateSyncConfigurationOutput {
         try await self.client.execute(
             operation: "UpdateSyncConfiguration", 
             path: "/", 
@@ -1036,7 +1036,7 @@ public struct CodeConnections: AWSService {
         roleArn: String? = nil,
         syncType: SyncConfigurationType,
         triggerResourceUpdateOn: TriggerResourceUpdateOn? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSyncConfigurationOutput {
         let input = UpdateSyncConfigurationInput(
             branch: branch, 
@@ -1074,7 +1074,7 @@ extension CodeConnections {
     @inlinable
     public func listConnectionsPaginator(
         _ input: ListConnectionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionsInput, ListConnectionsOutput> {
         return .init(
             input: input,
@@ -1096,7 +1096,7 @@ extension CodeConnections {
         hostArnFilter: String? = nil,
         maxResults: Int? = nil,
         providerTypeFilter: ProviderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionsInput, ListConnectionsOutput> {
         let input = ListConnectionsInput(
             hostArnFilter: hostArnFilter, 
@@ -1114,7 +1114,7 @@ extension CodeConnections {
     @inlinable
     public func listHostsPaginator(
         _ input: ListHostsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHostsInput, ListHostsOutput> {
         return .init(
             input: input,
@@ -1132,7 +1132,7 @@ extension CodeConnections {
     @inlinable
     public func listHostsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHostsInput, ListHostsOutput> {
         let input = ListHostsInput(
             maxResults: maxResults
@@ -1148,7 +1148,7 @@ extension CodeConnections {
     @inlinable
     public func listRepositoryLinksPaginator(
         _ input: ListRepositoryLinksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRepositoryLinksInput, ListRepositoryLinksOutput> {
         return .init(
             input: input,
@@ -1166,7 +1166,7 @@ extension CodeConnections {
     @inlinable
     public func listRepositoryLinksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRepositoryLinksInput, ListRepositoryLinksOutput> {
         let input = ListRepositoryLinksInput(
             maxResults: maxResults
@@ -1182,7 +1182,7 @@ extension CodeConnections {
     @inlinable
     public func listSyncConfigurationsPaginator(
         _ input: ListSyncConfigurationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSyncConfigurationsInput, ListSyncConfigurationsOutput> {
         return .init(
             input: input,
@@ -1204,7 +1204,7 @@ extension CodeConnections {
         maxResults: Int? = nil,
         repositoryLinkId: String,
         syncType: SyncConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSyncConfigurationsInput, ListSyncConfigurationsOutput> {
         let input = ListSyncConfigurationsInput(
             maxResults: maxResults, 
