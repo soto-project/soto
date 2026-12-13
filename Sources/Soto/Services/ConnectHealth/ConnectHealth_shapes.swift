@@ -1614,7 +1614,7 @@ extension ConnectHealth {
         }
     }
 
-    @available(Soto 8.0, *)
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct StartMedicalScribeListeningSessionInput: AWSEncodableShape {
         /// The Domain identifier
         public let domainId: String
@@ -1670,7 +1670,7 @@ extension ConnectHealth {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(Soto 8.0, *)
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct StartMedicalScribeListeningSessionOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The Domain identifier
