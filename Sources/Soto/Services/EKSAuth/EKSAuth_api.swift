@@ -147,6 +147,7 @@ public struct EKSAuth: AWSService {
                                 "me-south-1": "eks-auth-fips.me-south-1.api.aws",
                                 "mx-central-1": "eks-auth-fips.mx-central-1.api.aws",
                                 "sa-east-1": "eks-auth-fips.sa-east-1.api.aws",
+                                "sa-west-1": "eks-auth-fips.sa-west-1.api.aws",
                                 "us-east-1": "eks-auth-fips.us-east-1.api.aws",
                                 "us-east-2": "eks-auth-fips.us-east-2.api.aws",
                                 "us-gov-east-1": "eks-auth-fips.us-gov-east-1.api.aws",

@@ -245,10 +245,10 @@ public struct ElasticLoadBalancingV2: AWSService {
     ///   - certificates: [HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set CertificateArn to the certificate ARN but do not set IsDefault.
     ///   - defaultActions: The actions for the default rule.
     ///   - loadBalancerArn: The Amazon Resource Name (ARN) of the load balancer.
-    ///   - mutualAuthentication: [HTTPS listeners] The mutual authentication configuration information.
+    ///   - mutualAuthentication: [HTTPS and TLS listeners] The mutual authentication configuration information.
     ///   - port: The port on which the load balancer is listening. You can't specify a port for a Gateway Load Balancer.
     ///   - protocol: The protocol for connections from clients to the load balancer. For Application Load Balancers, the supported protocols are HTTP and HTTPS. For Network Load Balancers, the supported protocols are TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC. You can’t specify the UDP, TCP_UDP, QUIC, or TCP_QUIC protocol if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer.
-    ///   - sslPolicy: [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see Security policies in the Application Load Balancers Guide and Security policies in the Network Load Balancers Guide.
+    ///   - sslPolicy: [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. We recommend ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see Migrating to quantum-resistant cryptography on the Amazon Web Services website.   If you need a FIPS security policy, we recommend ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09.   [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07.   For more information, see Security policies in the Application Load Balancers Guide and Security policies in the Network Load Balancers Guide.
     ///   - tags: The tags to assign to the listener.
     ///   - logger: Logger use during operation
     @inlinable
@@ -410,6 +410,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     ///   - port: The port on which the targets receive traffic. This port is used unless you specify a port override when registering the target. If the target is a Lambda function, this parameter does not apply. If the protocol is GENEVE, the supported port is 6081.
     ///   - protocol: The protocol to use for routing traffic to the targets. For Application Load Balancers, the supported protocols are HTTP and HTTPS. For Network Load Balancers, the supported protocols are TCP, TLS, UDP, TCP_UDP, QUIC, or TCP_QUIC. For Gateway Load Balancers, the supported protocol is GENEVE. A TCP_UDP listener must be associated with a TCP_UDP target group. A TCP_QUIC listener must be associated with a TCP_QUIC target group. If the target is a Lambda function, this parameter does not apply.
     ///   - protocolVersion: [HTTP/HTTPS protocol] The protocol version. Specify GRPC to send requests to targets using gRPC. Specify HTTP2 to send requests to targets using HTTP/2. The default is HTTP1, which sends requests to targets using HTTP/1.1.
+    ///   - quicCidEncryptionEnabled: Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is QUIC or TCP_QUIC and the IP address type is ipv4. The default is false. If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see Encrypt QUIC connection IDs for your Network Load Balancer target groups.
     ///   - tags: The tags to assign to the target group.
     ///   - targetControlPort: The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature.
     ///   - targetType: The type of target that you must specify when registering targets with this target group. You can't specify targets for a target group using more than one target type.    instance - Register targets by instance ID. This is the default value.    ip - Register targets by IP address. You can specify IP addresses from the subnets of the virtual private cloud (VPC) for the target group, the RFC 1918 range (10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16), and the RFC 6598 range (100.64.0.0/10). You can't specify publicly routable IP addresses.    lambda - Register a single Lambda function as a target.    alb - Register a single Application Load Balancer as a target.
@@ -431,6 +432,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         port: Int? = nil,
         protocol: ProtocolEnum? = nil,
         protocolVersion: String? = nil,
+        quicCidEncryptionEnabled: Bool? = nil,
         tags: [Tag]? = nil,
         targetControlPort: Int? = nil,
         targetType: TargetTypeEnum? = nil,
@@ -452,6 +454,7 @@ public struct ElasticLoadBalancingV2: AWSService {
             port: port, 
             protocol: `protocol`, 
             protocolVersion: protocolVersion, 
+            quicCidEncryptionEnabled: quicCidEncryptionEnabled, 
             tags: tags, 
             targetControlPort: targetControlPort, 
             targetType: targetType, 
@@ -461,7 +464,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         return try await self.createTargetGroup(input, logger: logger)
     }
 
-    /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers.
+    /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers or Mutual TLS for Network Load Balancers.
     @Sendable
     @inlinable
     public func createTrustStore(_ input: CreateTrustStoreInput, logger: Logger = .current) async throws -> CreateTrustStoreOutput {
@@ -474,7 +477,7 @@ public struct ElasticLoadBalancingV2: AWSService {
             logger: logger
         )
     }
-    /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers.
+    /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers or Mutual TLS for Network Load Balancers.
     ///
     /// Parameters:
     ///   - caCertificatesBundleS3Bucket: The Amazon S3 bucket for the ca certificates bundle.
@@ -1442,10 +1445,10 @@ public struct ElasticLoadBalancingV2: AWSService {
     ///   - certificates: [HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set CertificateArn to the certificate ARN but do not set IsDefault.
     ///   - defaultActions: The actions for the default rule.
     ///   - listenerArn: The Amazon Resource Name (ARN) of the listener.
-    ///   - mutualAuthentication: [HTTPS listeners] The mutual authentication configuration information.
+    ///   - mutualAuthentication: [HTTPS and TLS listeners] The mutual authentication configuration information.
     ///   - port: The port for connections from clients to the load balancer. You can't specify a port for a Gateway Load Balancer.
     ///   - protocol: The protocol for connections from clients to the load balancer. Application Load Balancers support the HTTP and HTTPS protocols. Network Load Balancers support the TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC protocols. You can’t change the protocol to UDP, TCP_UDP, QUIC, or TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer.
-    ///   - sslPolicy: [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see Security policies in the Application Load Balancers Guide or Security policies in the Network Load Balancers Guide.
+    ///   - sslPolicy: [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. We recommend ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see Migrating to quantum-resistant cryptography on the Amazon Web Services website.   If you need a FIPS security policy, we recommend ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09.   [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07.   For more information, see Security policies in the Application Load Balancers Guide or Security policies in the Network Load Balancers Guide.
     ///   - logger: Logger use during operation
     @inlinable
     public func modifyListener(

@@ -74,7 +74,14 @@ public struct PcaConnectorAd: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Pca Connector Ad"),
-                    StandardEndpointProvider()
+                    StandardEndpointProvider(
+                        partitionSpecialCases: [
+                            .awsusgov: [
+                                .init(endpoint: .init("https://pca-connector-ad.{region}.{dnsSuffix}"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://pca-connector-ad.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: true),
+                            ],
+                        ]
+                    )
                 ),
                 middleware: middleware,
                 timeout: timeout,

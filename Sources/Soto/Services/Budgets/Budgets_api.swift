@@ -581,18 +581,21 @@ public struct Budgets: AWSService {
     /// Parameters:
     ///   - accountId: 
     ///   - maxResults: 
+    ///   - metrics:  The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics.
     ///   - nextToken: 
     ///   - logger: Logger use during operation
     @inlinable
     public func describeBudgetActionsForAccount(
         accountId: String,
         maxResults: Int? = nil,
+        metrics: [Metric]? = nil,
         nextToken: String? = nil,
         logger: Logger = .current        
     ) async throws -> DescribeBudgetActionsForAccountResponse {
         let input = DescribeBudgetActionsForAccountRequest(
             accountId: accountId, 
             maxResults: maxResults, 
+            metrics: metrics, 
             nextToken: nextToken
         )
         return try await self.describeBudgetActionsForAccount(input, logger: logger)
@@ -654,18 +657,21 @@ public struct Budgets: AWSService {
     /// Parameters:
     ///   - accountId: 
     ///   - maxResults:  An integer that represents how many budgets a paginated response contains. The
+    ///   - metrics: The metrics to filter by. If you specify this parameter, the response includes only
     ///   - nextToken: 
     ///   - logger: Logger use during operation
     @inlinable
     public func describeBudgetNotificationsForAccount(
         accountId: String,
         maxResults: Int? = nil,
+        metrics: [Metric]? = nil,
         nextToken: String? = nil,
         logger: Logger = .current        
     ) async throws -> DescribeBudgetNotificationsForAccountResponse {
         let input = DescribeBudgetNotificationsForAccountRequest(
             accountId: accountId, 
             maxResults: maxResults, 
+            metrics: metrics, 
             nextToken: nextToken
         )
         return try await self.describeBudgetNotificationsForAccount(input, logger: logger)
@@ -712,6 +718,88 @@ public struct Budgets: AWSService {
         return try await self.describeBudgetPerformanceHistory(input, logger: logger)
     }
 
+    /// Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the PublicOnDemandCost or EstimatedContractedCost metric. By default, the response has one row for each budget limit. If the budget has BudgetLimitDimensions, set GroupBy to the budget's SpendAttributions key to get one row for each principal instead. Use FilterExpression to return only some principals. Rows are sorted by spend, from highest to lowest. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func describeBudgetSpend(_ input: DescribeBudgetSpendRequest, logger: Logger = .current) async throws -> DescribeBudgetSpendResponse {
+        try await self.client.execute(
+            operation: "DescribeBudgetSpend", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the PublicOnDemandCost or EstimatedContractedCost metric. By default, the response has one row for each budget limit. If the budget has BudgetLimitDimensions, set GroupBy to the budget's SpendAttributions key to get one row for each principal instead. Use FilterExpression to return only some principals. Rows are sorted by spend, from highest to lowest. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - accountId: The accountId that is associated with the budget.
+    ///   - budgetName: The name of the budget whose spend you want to describe.
+    ///   - filterExpression: The principals to return spend for. Specify one Dimensions clause whose key is the budget's SpendAttributions value, with the EQUALS match option and 1 to 20 principal IDs. If you don't specify FilterExpression, Amazon Web Services Budgets returns spend for every principal that has spend in the budget.
+    ///   - groupBy: How to group the spend. You can specify no entry or one entry. To get one row for each principal, specify one DIMENSION entry whose key is the budget's SpendAttributions value. If you don't specify GroupBy, the response uses the budget's BudgetLimitDimensions.
+    ///   - maxResults: The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify MaxResults, the default is 100.
+    ///   - nextToken: The pagination token that you include in your request to indicate the next set of results that you want to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeBudgetSpend(
+        accountId: String,
+        budgetName: String,
+        filterExpression: Expression? = nil,
+        groupBy: [GroupDefinition]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DescribeBudgetSpendResponse {
+        let input = DescribeBudgetSpendRequest(
+            accountId: accountId, 
+            budgetName: budgetName, 
+            filterExpression: filterExpression, 
+            groupBy: groupBy, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeBudgetSpend(input, logger: logger)
+    }
+
+    /// Describes one principal's spend in each user-based budget in the account, for each budget's current period. A user-based budget uses the PublicOnDemandCost or EstimatedContractedCost metric. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func describeBudgetSpendForPrincipal(_ input: DescribeBudgetSpendForPrincipalRequest, logger: Logger = .current) async throws -> DescribeBudgetSpendForPrincipalResponse {
+        try await self.client.execute(
+            operation: "DescribeBudgetSpendForPrincipal", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one principal's spend in each user-based budget in the account, for each budget's current period. A user-based budget uses the PublicOnDemandCost or EstimatedContractedCost metric. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - accountId: The accountId that is associated with the budgets.
+    ///   - maxResults: The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify MaxResults, the default is 100.
+    ///   - nextToken: The pagination token that you include in your request to indicate the next set of results that you want to retrieve.
+    ///   - principal: The principal whose spend you want to describe.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeBudgetSpendForPrincipal(
+        accountId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        principal: SpendPrincipal,
+        logger: Logger = .current        
+    ) async throws -> DescribeBudgetSpendForPrincipalResponse {
+        let input = DescribeBudgetSpendForPrincipalRequest(
+            accountId: accountId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            principal: principal
+        )
+        return try await self.describeBudgetSpendForPrincipal(input, logger: logger)
+    }
+
     /// Lists the budgets that are associated with an account.  The Request Syntax section shows the BudgetLimit syntax. For PlannedBudgetLimits, see the Examples section.
     @Sendable
     @inlinable
@@ -730,6 +818,7 @@ public struct Budgets: AWSService {
     /// Parameters:
     ///   - accountId: The accountId that is associated with the budgets that you want to describe.
     ///   - maxResults: An integer that represents how many budgets a paginated response contains. The default is 100.
+    ///   - metrics: The metrics to filter by. If you specify this parameter, the response includes only
     ///   - nextToken: The pagination token that you include in your request to indicate the next set of results that you want to retrieve.
     ///   - showFilterExpression: Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked.
     ///   - logger: Logger use during operation
@@ -737,6 +826,7 @@ public struct Budgets: AWSService {
     public func describeBudgets(
         accountId: String,
         maxResults: Int? = nil,
+        metrics: [Metric]? = nil,
         nextToken: String? = nil,
         showFilterExpression: Bool? = nil,
         logger: Logger = .current        
@@ -744,6 +834,7 @@ public struct Budgets: AWSService {
         let input = DescribeBudgetsRequest(
             accountId: accountId, 
             maxResults: maxResults, 
+            metrics: metrics, 
             nextToken: nextToken, 
             showFilterExpression: showFilterExpression
         )
@@ -1207,16 +1298,19 @@ extension Budgets {
     /// - Parameters:
     ///   - accountId: 
     ///   - maxResults: 
+    ///   - metrics:  The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeBudgetActionsForAccountPaginator(
         accountId: String,
         maxResults: Int? = nil,
+        metrics: [Metric]? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetActionsForAccountRequest, DescribeBudgetActionsForAccountResponse> {
         let input = DescribeBudgetActionsForAccountRequest(
             accountId: accountId, 
-            maxResults: maxResults
+            maxResults: maxResults, 
+            metrics: metrics
         )
         return self.describeBudgetActionsForAccountPaginator(input, logger: logger)
     }
@@ -1284,16 +1378,19 @@ extension Budgets {
     /// - Parameters:
     ///   - accountId: 
     ///   - maxResults:  An integer that represents how many budgets a paginated response contains. The
+    ///   - metrics: The metrics to filter by. If you specify this parameter, the response includes only
     ///   - logger: Logger used for logging
     @inlinable
     public func describeBudgetNotificationsForAccountPaginator(
         accountId: String,
         maxResults: Int? = nil,
+        metrics: [Metric]? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetNotificationsForAccountRequest, DescribeBudgetNotificationsForAccountResponse> {
         let input = DescribeBudgetNotificationsForAccountRequest(
             accountId: accountId, 
-            maxResults: maxResults
+            maxResults: maxResults, 
+            metrics: metrics
         )
         return self.describeBudgetNotificationsForAccountPaginator(input, logger: logger)
     }
@@ -1341,6 +1438,92 @@ extension Budgets {
         return self.describeBudgetPerformanceHistoryPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``describeBudgetSpend(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeBudgetSpendPaginator(
+        _ input: DescribeBudgetSpendRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<DescribeBudgetSpendRequest, DescribeBudgetSpendResponse> {
+        return .init(
+            input: input,
+            command: self.describeBudgetSpend,
+            inputKey: \DescribeBudgetSpendRequest.nextToken,
+            outputKey: \DescribeBudgetSpendResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeBudgetSpend(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - accountId: The accountId that is associated with the budget.
+    ///   - budgetName: The name of the budget whose spend you want to describe.
+    ///   - filterExpression: The principals to return spend for. Specify one Dimensions clause whose key is the budget's SpendAttributions value, with the EQUALS match option and 1 to 20 principal IDs. If you don't specify FilterExpression, Amazon Web Services Budgets returns spend for every principal that has spend in the budget.
+    ///   - groupBy: How to group the spend. You can specify no entry or one entry. To get one row for each principal, specify one DIMENSION entry whose key is the budget's SpendAttributions value. If you don't specify GroupBy, the response uses the budget's BudgetLimitDimensions.
+    ///   - maxResults: The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify MaxResults, the default is 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeBudgetSpendPaginator(
+        accountId: String,
+        budgetName: String,
+        filterExpression: Expression? = nil,
+        groupBy: [GroupDefinition]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<DescribeBudgetSpendRequest, DescribeBudgetSpendResponse> {
+        let input = DescribeBudgetSpendRequest(
+            accountId: accountId, 
+            budgetName: budgetName, 
+            filterExpression: filterExpression, 
+            groupBy: groupBy, 
+            maxResults: maxResults
+        )
+        return self.describeBudgetSpendPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeBudgetSpendForPrincipal(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeBudgetSpendForPrincipalPaginator(
+        _ input: DescribeBudgetSpendForPrincipalRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<DescribeBudgetSpendForPrincipalRequest, DescribeBudgetSpendForPrincipalResponse> {
+        return .init(
+            input: input,
+            command: self.describeBudgetSpendForPrincipal,
+            inputKey: \DescribeBudgetSpendForPrincipalRequest.nextToken,
+            outputKey: \DescribeBudgetSpendForPrincipalResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeBudgetSpendForPrincipal(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - accountId: The accountId that is associated with the budgets.
+    ///   - maxResults: The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify MaxResults, the default is 100.
+    ///   - principal: The principal whose spend you want to describe.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeBudgetSpendForPrincipalPaginator(
+        accountId: String,
+        maxResults: Int? = nil,
+        principal: SpendPrincipal,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<DescribeBudgetSpendForPrincipalRequest, DescribeBudgetSpendForPrincipalResponse> {
+        let input = DescribeBudgetSpendForPrincipalRequest(
+            accountId: accountId, 
+            maxResults: maxResults, 
+            principal: principal
+        )
+        return self.describeBudgetSpendForPrincipalPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeBudgets(_:logger:)``.
     ///
     /// - Parameters:
@@ -1364,18 +1547,21 @@ extension Budgets {
     /// - Parameters:
     ///   - accountId: The accountId that is associated with the budgets that you want to describe.
     ///   - maxResults: An integer that represents how many budgets a paginated response contains. The default is 100.
+    ///   - metrics: The metrics to filter by. If you specify this parameter, the response includes only
     ///   - showFilterExpression: Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeBudgetsPaginator(
         accountId: String,
         maxResults: Int? = nil,
+        metrics: [Metric]? = nil,
         showFilterExpression: Bool? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetsRequest, DescribeBudgetsResponse> {
         let input = DescribeBudgetsRequest(
             accountId: accountId, 
             maxResults: maxResults, 
+            metrics: metrics, 
             showFilterExpression: showFilterExpression
         )
         return self.describeBudgetsPaginator(input, logger: logger)
@@ -1485,6 +1671,7 @@ extension Budgets.DescribeBudgetActionsForAccountRequest: AWSPaginateToken {
         return .init(
             accountId: self.accountId,
             maxResults: self.maxResults,
+            metrics: self.metrics,
             nextToken: token
         )
     }
@@ -1508,6 +1695,7 @@ extension Budgets.DescribeBudgetNotificationsForAccountRequest: AWSPaginateToken
         return .init(
             accountId: self.accountId,
             maxResults: self.maxResults,
+            metrics: self.metrics,
             nextToken: token
         )
     }
@@ -1526,12 +1714,39 @@ extension Budgets.DescribeBudgetPerformanceHistoryRequest: AWSPaginateToken {
     }
 }
 
+extension Budgets.DescribeBudgetSpendForPrincipalRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetSpendForPrincipalRequest {
+        return .init(
+            accountId: self.accountId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            principal: self.principal
+        )
+    }
+}
+
+extension Budgets.DescribeBudgetSpendRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetSpendRequest {
+        return .init(
+            accountId: self.accountId,
+            budgetName: self.budgetName,
+            filterExpression: self.filterExpression,
+            groupBy: self.groupBy,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
 extension Budgets.DescribeBudgetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetsRequest {
         return .init(
             accountId: self.accountId,
             maxResults: self.maxResults,
+            metrics: self.metrics,
             nextToken: token,
             showFilterExpression: self.showFilterExpression
         )

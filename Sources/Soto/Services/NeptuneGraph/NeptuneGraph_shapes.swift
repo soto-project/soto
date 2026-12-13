@@ -254,6 +254,56 @@ extension NeptuneGraph {
         @inlinable public static var unsupportedOperation: Self { .init(rawValue: "UNSUPPORTED_OPERATION") }
     }
 
+    public enum ComputeConfiguration: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Configuration for a graph session. A graph session uses ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic; the next query bootstraps the compute again. Queries that bootstrap the compute are subject to cold start latency.
+        case graphSession(GraphSessionConfiguration)
+        /// Configuration for a provisioned graph. A provisioned graph uses dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.
+        case provisionedGraph(ProvisionedGraphConfiguration)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .graphSession:
+                let value = try container.decode(GraphSessionConfiguration.self, forKey: .graphSession)
+                self = .graphSession(value)
+            case .provisionedGraph:
+                let value = try container.decode(ProvisionedGraphConfiguration.self, forKey: .provisionedGraph)
+                self = .provisionedGraph(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .graphSession(let value):
+                try container.encode(value, forKey: .graphSession)
+            case .provisionedGraph(let value):
+                try container.encode(value, forKey: .provisionedGraph)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .graphSession(let value):
+                try value.validate(name: "\(name).graphSession")
+            case .provisionedGraph(let value):
+                try value.validate(name: "\(name).provisionedGraph")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case graphSession = "graphSession"
+            case provisionedGraph = "provisionedGraph"
+        }
+    }
+
     // MARK: Shapes
 
     public struct CancelExportTaskInput: AWSEncodableShape {
@@ -426,14 +476,16 @@ extension NeptuneGraph {
     }
 
     public struct CreateGraphInput: AWSEncodableShape {
+        /// The compute configuration for the new graph. Specify provisionedGraph to create a provisioned graph with dedicated, always-available compute, or graphSession to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.
+        public let computeConfiguration: ComputeConfiguration?
         /// Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (true or false).
         public let deletionProtection: Bool?
         /// A name for the new Neptune Analytics graph to be created. The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.
         public let graphName: String
         /// Specifies a KMS key to use to encrypt data in the new graph.
         public let kmsKeyIdentifier: String?
-        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16
-        public let provisionedMemory: Int
+        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16  This field is deprecated. We recommend using computeConfiguration instead.
+        public let provisionedMemory: Int?
         /// Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (true to enable, or false to disable.
         public let publicConnectivity: Bool?
         /// The number of replicas in other AZs. Min =0, Max = 2, Default = 1.   Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.
@@ -444,7 +496,22 @@ extension NeptuneGraph {
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(deletionProtection: Bool? = nil, graphName: String, kmsKeyIdentifier: String? = nil, provisionedMemory: Int, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, tags: [String: String]? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(computeConfiguration: ComputeConfiguration? = nil, deletionProtection: Bool? = nil, graphName: String, kmsKeyIdentifier: String? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, tags: [String: String]? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.computeConfiguration = computeConfiguration
+            self.deletionProtection = deletionProtection
+            self.graphName = graphName
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.tags = tags
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(computeConfiguration: ComputeConfiguration? = nil, deletionProtection: Bool? = nil, graphName: String, kmsKeyIdentifier: String? = nil, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, tags: [String: String]? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.computeConfiguration = computeConfiguration
             self.deletionProtection = deletionProtection
             self.graphName = graphName
             self.kmsKeyIdentifier = kmsKeyIdentifier
@@ -456,6 +523,7 @@ extension NeptuneGraph {
         }
 
         public func validate(name: String) throws {
+            try self.computeConfiguration?.validate(name: "\(name).computeConfiguration")
             try self.validate(self.graphName, name: "graphName", parent: name, max: 63)
             try self.validate(self.graphName, name: "graphName", parent: name, min: 1)
             try self.validate(self.graphName, name: "graphName", parent: name, pattern: "^(?!g-)[a-z][a-z0-9]*(-[a-z0-9]+)*$")
@@ -463,7 +531,7 @@ extension NeptuneGraph {
             try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, min: 1)
             try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, pattern: "^arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$")
             try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, max: 24576)
-            try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, min: 16)
+            try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, min: 1)
             try self.validate(self.replicaCount, name: "replicaCount", parent: name, max: 2)
             try self.validate(self.replicaCount, name: "replicaCount", parent: name, min: 0)
             try self.tags?.forEach {
@@ -477,6 +545,7 @@ extension NeptuneGraph {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case computeConfiguration = "computeConfiguration"
             case deletionProtection = "deletionProtection"
             case graphName = "graphName"
             case kmsKeyIdentifier = "kmsKeyIdentifier"
@@ -493,6 +562,8 @@ extension NeptuneGraph {
         public let arn: String
         /// The build number of the graph software.
         public let buildNumber: String?
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// The time when the graph was created.
         public let createTime: Date?
         /// A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
@@ -505,7 +576,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The graph name. For example: my-graph-1. The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.
         public let name: String
-        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16
+        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated.  If enabling public connectivity for the first time, there will be a delay while it is enabled.
         public let publicConnectivity: Bool?
@@ -521,9 +592,31 @@ extension NeptuneGraph {
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(arn: String, buildNumber: String? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
             self.arn = arn
             self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
+            self.createTime = createTime
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.sourceSnapshotId = sourceSnapshotId
+            self.status = status
+            self.statusReason = statusReason
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.arn = arn
+            self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
             self.createTime = createTime
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
@@ -542,6 +635,7 @@ extension NeptuneGraph {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case buildNumber = "buildNumber"
+            case computeConfiguration = "computeConfiguration"
             case createTime = "createTime"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"
@@ -694,9 +788,9 @@ extension NeptuneGraph {
             try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, min: 1)
             try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, pattern: "^arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$")
             try self.validate(self.maxProvisionedMemory, name: "maxProvisionedMemory", parent: name, max: 24576)
-            try self.validate(self.maxProvisionedMemory, name: "maxProvisionedMemory", parent: name, min: 16)
+            try self.validate(self.maxProvisionedMemory, name: "maxProvisionedMemory", parent: name, min: 1)
             try self.validate(self.minProvisionedMemory, name: "minProvisionedMemory", parent: name, max: 24576)
-            try self.validate(self.minProvisionedMemory, name: "minProvisionedMemory", parent: name, min: 16)
+            try self.validate(self.minProvisionedMemory, name: "minProvisionedMemory", parent: name, min: 1)
             try self.validate(self.replicaCount, name: "replicaCount", parent: name, max: 2)
             try self.validate(self.replicaCount, name: "replicaCount", parent: name, min: 0)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[^:]*:iam::\\d{12}:(role|role/service-role)(/[\\w+=,.@-]+)+$")
@@ -878,6 +972,8 @@ extension NeptuneGraph {
         public let arn: String
         /// The build number associated with the graph.
         public let buildNumber: String?
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// The time at which the graph was created.
         public let createTime: Date?
         /// If true, deletion protection was enabled for the graph.
@@ -890,7 +986,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The name of the graph.
         public let name: String
-        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// If true, the graph has a public endpoint, otherwise not.
         public let publicConnectivity: Bool?
@@ -902,12 +998,35 @@ extension NeptuneGraph {
         public let status: GraphStatus?
         /// The reason for the status of the graph.
         public let statusReason: String?
+        /// The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(arn: String, buildNumber: String? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
             self.arn = arn
             self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
+            self.createTime = createTime
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.sourceSnapshotId = sourceSnapshotId
+            self.status = status
+            self.statusReason = statusReason
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.arn = arn
+            self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
             self.createTime = createTime
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
@@ -926,6 +1045,7 @@ extension NeptuneGraph {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case buildNumber = "buildNumber"
+            case computeConfiguration = "computeConfiguration"
             case createTime = "createTime"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"
@@ -1406,6 +1526,8 @@ extension NeptuneGraph {
         public let arn: String
         /// The build number of the graph.
         public let buildNumber: String?
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// The time at which the graph was created.
         public let createTime: Date?
         /// If true, deletion protection is enabled for the graph.
@@ -1418,7 +1540,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The name of the graph.
         public let name: String
-        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// If true, the graph has a public endpoint, otherwise not.
         public let publicConnectivity: Bool?
@@ -1430,12 +1552,35 @@ extension NeptuneGraph {
         public let status: GraphStatus?
         /// The reason that the graph has this status.
         public let statusReason: String?
+        /// The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(arn: String, buildNumber: String? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
             self.arn = arn
             self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
+            self.createTime = createTime
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.sourceSnapshotId = sourceSnapshotId
+            self.status = status
+            self.statusReason = statusReason
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.arn = arn
+            self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
             self.createTime = createTime
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
@@ -1454,6 +1599,7 @@ extension NeptuneGraph {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case buildNumber = "buildNumber"
+            case computeConfiguration = "computeConfiguration"
             case createTime = "createTime"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"
@@ -1831,6 +1977,25 @@ extension NeptuneGraph {
         }
     }
 
+    public struct GraphSessionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The minimum Session Neptune Capacity Units (s-NCUs) available to the graph session. A graph session can burst up to 2x the configured min memory. For example, a minMemory of 4 can burst up to 8 s-NCUs, and a minMemory of 8 can burst up to 16 s-NCUs.
+        public let minMemory: Int?
+
+        @inlinable
+        public init(minMemory: Int? = nil) {
+            self.minMemory = minMemory
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.minMemory, name: "minMemory", parent: name, max: 8)
+            try self.validate(self.minMemory, name: "minMemory", parent: name, min: 4)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case minMemory = "minMemory"
+        }
+    }
+
     public struct GraphSnapshotSummary: AWSDecodableShape {
         /// The ARN of the graph snapshot.
         public let arn: String
@@ -1872,6 +2037,8 @@ extension NeptuneGraph {
     public struct GraphSummary: AWSDecodableShape {
         /// The ARN associated with the graph.
         public let arn: String
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// If true, deletion protection is enabled for the graph.
         public let deletionProtection: Bool?
         /// The graph endpoint.
@@ -1882,7 +2049,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The name of the graph.
         public let name: String
-        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// If true, the graph has a public endpoint, otherwise not.
         public let publicConnectivity: Bool?
@@ -1892,8 +2059,25 @@ extension NeptuneGraph {
         public let status: GraphStatus?
 
         @inlinable
-        public init(arn: String, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, status: GraphStatus? = nil) {
+        public init(arn: String, computeConfiguration: ComputeConfiguration? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, status: GraphStatus? = nil) {
             self.arn = arn
+            self.computeConfiguration = computeConfiguration
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.status = status
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, computeConfiguration: ComputeConfiguration? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, status: GraphStatus? = nil) {
+            self.arn = arn
+            self.computeConfiguration = computeConfiguration
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
             self.id = id
@@ -1907,6 +2091,7 @@ extension NeptuneGraph {
 
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
+            case computeConfiguration = "computeConfiguration"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"
             case id = "id"
@@ -2411,6 +2596,25 @@ extension NeptuneGraph {
         }
     }
 
+    public struct ProvisionedGraphConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+        public let memory: Int
+
+        @inlinable
+        public init(memory: Int) {
+            self.memory = memory
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.memory, name: "memory", parent: name, max: 24576)
+            try self.validate(self.memory, name: "memory", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case memory = "memory"
+        }
+    }
+
     public struct QuerySummary: AWSDecodableShape {
         /// The running time of the query, in milliseconds.
         public let elapsed: Int?
@@ -2474,6 +2678,8 @@ extension NeptuneGraph {
         public let arn: String
         /// The build number of the graph.
         public let buildNumber: String?
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// The time at which the graph was created.
         public let createTime: Date?
         /// If true, deletion protection is enabled for the graph.
@@ -2486,7 +2692,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The name of the graph.
         public let name: String
-        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// If true, the graph has a public endpoint, otherwise not.
         public let publicConnectivity: Bool?
@@ -2498,12 +2704,35 @@ extension NeptuneGraph {
         public let status: GraphStatus?
         /// The reason that the graph has this status.
         public let statusReason: String?
+        /// The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(arn: String, buildNumber: String? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
             self.arn = arn
             self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
+            self.createTime = createTime
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.sourceSnapshotId = sourceSnapshotId
+            self.status = status
+            self.statusReason = statusReason
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.arn = arn
+            self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
             self.createTime = createTime
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
@@ -2522,6 +2751,7 @@ extension NeptuneGraph {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case buildNumber = "buildNumber"
+            case computeConfiguration = "computeConfiguration"
             case createTime = "createTime"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"
@@ -2539,11 +2769,13 @@ extension NeptuneGraph {
     }
 
     public struct RestoreGraphFromSnapshotInput: AWSEncodableShape {
+        /// The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
         public let deletionProtection: Bool?
         /// A name for the new Neptune Analytics graph to be created from the snapshot. The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.
         public let graphName: String
-        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16
+        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16  This field is deprecated. We recommend using computeConfiguration instead.
         public let provisionedMemory: Int?
         /// Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (true to enable, or false to disable).
         public let publicConnectivity: Bool?
@@ -2555,7 +2787,21 @@ extension NeptuneGraph {
         public let tags: [String: String]?
 
         @inlinable
-        public init(deletionProtection: Bool? = nil, graphName: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, snapshotIdentifier: String, tags: [String: String]? = nil) {
+        public init(computeConfiguration: ComputeConfiguration? = nil, deletionProtection: Bool? = nil, graphName: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, snapshotIdentifier: String, tags: [String: String]? = nil) {
+            self.computeConfiguration = computeConfiguration
+            self.deletionProtection = deletionProtection
+            self.graphName = graphName
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.snapshotIdentifier = snapshotIdentifier
+            self.tags = tags
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(computeConfiguration: ComputeConfiguration? = nil, deletionProtection: Bool? = nil, graphName: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, snapshotIdentifier: String, tags: [String: String]? = nil) {
+            self.computeConfiguration = computeConfiguration
             self.deletionProtection = deletionProtection
             self.graphName = graphName
             self.provisionedMemory = provisionedMemory
@@ -2568,6 +2814,7 @@ extension NeptuneGraph {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.computeConfiguration, forKey: .computeConfiguration)
             try container.encodeIfPresent(self.deletionProtection, forKey: .deletionProtection)
             try container.encode(self.graphName, forKey: .graphName)
             try container.encodeIfPresent(self.provisionedMemory, forKey: .provisionedMemory)
@@ -2578,11 +2825,12 @@ extension NeptuneGraph {
         }
 
         public func validate(name: String) throws {
+            try self.computeConfiguration?.validate(name: "\(name).computeConfiguration")
             try self.validate(self.graphName, name: "graphName", parent: name, max: 63)
             try self.validate(self.graphName, name: "graphName", parent: name, min: 1)
             try self.validate(self.graphName, name: "graphName", parent: name, pattern: "^(?!g-)[a-z][a-z0-9]*(-[a-z0-9]+)*$")
             try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, max: 24576)
-            try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, min: 16)
+            try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, min: 1)
             try self.validate(self.replicaCount, name: "replicaCount", parent: name, max: 2)
             try self.validate(self.replicaCount, name: "replicaCount", parent: name, min: 0)
             try self.validate(self.snapshotIdentifier, name: "snapshotIdentifier", parent: name, pattern: "^gs-[a-z0-9]{10}$")
@@ -2596,6 +2844,7 @@ extension NeptuneGraph {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case computeConfiguration = "computeConfiguration"
             case deletionProtection = "deletionProtection"
             case graphName = "graphName"
             case provisionedMemory = "provisionedMemory"
@@ -2610,6 +2859,8 @@ extension NeptuneGraph {
         public let arn: String
         /// The build number of the graph.
         public let buildNumber: String?
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// The time at which the graph was created.
         public let createTime: Date?
         /// If true, deletion protection is enabled for the graph.
@@ -2622,7 +2873,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The name of the graph.
         public let name: String
-        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// If true, the graph has a public endpoint, otherwise not.
         public let publicConnectivity: Bool?
@@ -2634,12 +2885,35 @@ extension NeptuneGraph {
         public let status: GraphStatus?
         /// The reason that the graph has this status.
         public let statusReason: String?
+        /// The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(arn: String, buildNumber: String? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
             self.arn = arn
             self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
+            self.createTime = createTime
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.sourceSnapshotId = sourceSnapshotId
+            self.status = status
+            self.statusReason = statusReason
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.arn = arn
+            self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
             self.createTime = createTime
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
@@ -2658,6 +2932,7 @@ extension NeptuneGraph {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case buildNumber = "buildNumber"
+            case computeConfiguration = "computeConfiguration"
             case createTime = "createTime"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"
@@ -2835,6 +3110,8 @@ extension NeptuneGraph {
         public let arn: String
         /// The build number of the graph.
         public let buildNumber: String?
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// The time at which the graph was created.
         public let createTime: Date?
         /// If true, deletion protection is enabled for the graph.
@@ -2847,7 +3124,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The name of the graph.
         public let name: String
-        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// If true, the graph has a public endpoint, otherwise not.
         public let publicConnectivity: Bool?
@@ -2859,12 +3136,35 @@ extension NeptuneGraph {
         public let status: GraphStatus?
         /// The reason that the graph has this status.
         public let statusReason: String?
+        /// The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(arn: String, buildNumber: String? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
             self.arn = arn
             self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
+            self.createTime = createTime
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.sourceSnapshotId = sourceSnapshotId
+            self.status = status
+            self.statusReason = statusReason
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.arn = arn
+            self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
             self.createTime = createTime
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
@@ -2883,6 +3183,7 @@ extension NeptuneGraph {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case buildNumber = "buildNumber"
+            case computeConfiguration = "computeConfiguration"
             case createTime = "createTime"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"
@@ -2908,6 +3209,7 @@ extension NeptuneGraph {
         public let format: Format?
         /// The unique identifier of the Neptune Analytics graph.
         public let graphIdentifier: String
+        /// Contains options for controlling the import process. For example, if the failOnError key is set to false, the import skips problem data and attempts to continue (whereas if set to true, the default, or if omitted, the import operation halts immediately when an error is encountered.
         public let importOptions: ImportOptions?
         /// The parquet type of the import task.
         public let parquetType: ParquetType?
@@ -2962,6 +3264,7 @@ extension NeptuneGraph {
         public let format: Format?
         /// The unique identifier of the Neptune Analytics graph.
         public let graphId: String?
+        /// Contains options for controlling the import process. For example, if the failOnError key is set to false, the import skips problem data and attempts to continue (whereas if set to true, the default, or if omitted, the import operation halts immediately when an error is encountered.
         public let importOptions: ImportOptions?
         /// The parquet type of the import task.
         public let parquetType: ParquetType?
@@ -3025,6 +3328,8 @@ extension NeptuneGraph {
         public let arn: String
         /// The build number of the graph.
         public let buildNumber: String?
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// The time at which the graph was created.
         public let createTime: Date?
         /// If true, deletion protection is enabled for the graph.
@@ -3037,7 +3342,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The name of the graph.
         public let name: String
-        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// If true, the graph has a public endpoint, otherwise not.
         public let publicConnectivity: Bool?
@@ -3049,12 +3354,35 @@ extension NeptuneGraph {
         public let status: GraphStatus?
         /// The reason that the graph has this status.
         public let statusReason: String?
+        /// The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(arn: String, buildNumber: String? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
             self.arn = arn
             self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
+            self.createTime = createTime
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.sourceSnapshotId = sourceSnapshotId
+            self.status = status
+            self.statusReason = statusReason
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.arn = arn
+            self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
             self.createTime = createTime
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
@@ -3073,6 +3401,7 @@ extension NeptuneGraph {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case buildNumber = "buildNumber"
+            case computeConfiguration = "computeConfiguration"
             case createTime = "createTime"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"
@@ -3183,17 +3512,30 @@ extension NeptuneGraph {
     }
 
     public struct UpdateGraphInput: AWSEncodableShape {
+        /// The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
         public let deletionProtection: Bool?
         /// The unique identifier of the Neptune Analytics graph.
         public let graphIdentifier: String
-        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16
+        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16  This field is deprecated. We recommend using computeConfiguration instead.
         public let provisionedMemory: Int?
         /// Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (true to enable, or false to disable.
         public let publicConnectivity: Bool?
 
         @inlinable
-        public init(deletionProtection: Bool? = nil, graphIdentifier: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil) {
+        public init(computeConfiguration: ComputeConfiguration? = nil, deletionProtection: Bool? = nil, graphIdentifier: String, publicConnectivity: Bool? = nil) {
+            self.computeConfiguration = computeConfiguration
+            self.deletionProtection = deletionProtection
+            self.graphIdentifier = graphIdentifier
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(computeConfiguration: ComputeConfiguration? = nil, deletionProtection: Bool? = nil, graphIdentifier: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil) {
+            self.computeConfiguration = computeConfiguration
             self.deletionProtection = deletionProtection
             self.graphIdentifier = graphIdentifier
             self.provisionedMemory = provisionedMemory
@@ -3203,6 +3545,7 @@ extension NeptuneGraph {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.computeConfiguration, forKey: .computeConfiguration)
             try container.encodeIfPresent(self.deletionProtection, forKey: .deletionProtection)
             request.encodePath(self.graphIdentifier, key: "graphIdentifier")
             try container.encodeIfPresent(self.provisionedMemory, forKey: .provisionedMemory)
@@ -3210,12 +3553,14 @@ extension NeptuneGraph {
         }
 
         public func validate(name: String) throws {
+            try self.computeConfiguration?.validate(name: "\(name).computeConfiguration")
             try self.validate(self.graphIdentifier, name: "graphIdentifier", parent: name, pattern: "^g-[a-z0-9]{10}$")
             try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, max: 24576)
-            try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, min: 16)
+            try self.validate(self.provisionedMemory, name: "provisionedMemory", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
+            case computeConfiguration = "computeConfiguration"
             case deletionProtection = "deletionProtection"
             case provisionedMemory = "provisionedMemory"
             case publicConnectivity = "publicConnectivity"
@@ -3227,6 +3572,8 @@ extension NeptuneGraph {
         public let arn: String
         /// The build number of the graph.
         public let buildNumber: String?
+        /// The compute configuration of the graph: either a provisioned graph or a graph session.
+        public let computeConfiguration: ComputeConfiguration?
         /// The time at which the graph was created.
         public let createTime: Date?
         /// If true, deletion protection is enabled for the graph.
@@ -3239,7 +3586,7 @@ extension NeptuneGraph {
         public let kmsKeyIdentifier: String?
         /// The name of the graph.
         public let name: String
-        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+        /// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.  This field is deprecated. For backward compatibility, it returns memory for a provisionedGraph and minMemory for a graphSession. Use computeConfiguration instead.
         public let provisionedMemory: Int?
         /// If true, the graph has a public endpoint, otherwise not.
         public let publicConnectivity: Bool?
@@ -3251,12 +3598,35 @@ extension NeptuneGraph {
         public let status: GraphStatus?
         /// The reason that the graph has this status.
         public let statusReason: String?
+        /// The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
         public let vectorSearchConfiguration: VectorSearchConfiguration?
 
         @inlinable
-        public init(arn: String, buildNumber: String? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
             self.arn = arn
             self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
+            self.createTime = createTime
+            self.deletionProtection = deletionProtection
+            self.endpoint = endpoint
+            self.id = id
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.name = name
+            self.provisionedMemory = nil
+            self.publicConnectivity = publicConnectivity
+            self.replicaCount = replicaCount
+            self.sourceSnapshotId = sourceSnapshotId
+            self.status = status
+            self.statusReason = statusReason
+            self.vectorSearchConfiguration = vectorSearchConfiguration
+        }
+
+        @available(*, deprecated, message: "Members provisionedMemory have been deprecated")
+        @inlinable
+        public init(arn: String, buildNumber: String? = nil, computeConfiguration: ComputeConfiguration? = nil, createTime: Date? = nil, deletionProtection: Bool? = nil, endpoint: String? = nil, id: String, kmsKeyIdentifier: String? = nil, name: String, provisionedMemory: Int? = nil, publicConnectivity: Bool? = nil, replicaCount: Int? = nil, sourceSnapshotId: String? = nil, status: GraphStatus? = nil, statusReason: String? = nil, vectorSearchConfiguration: VectorSearchConfiguration? = nil) {
+            self.arn = arn
+            self.buildNumber = buildNumber
+            self.computeConfiguration = computeConfiguration
             self.createTime = createTime
             self.deletionProtection = deletionProtection
             self.endpoint = endpoint
@@ -3275,6 +3645,7 @@ extension NeptuneGraph {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case buildNumber = "buildNumber"
+            case computeConfiguration = "computeConfiguration"
             case createTime = "createTime"
             case deletionProtection = "deletionProtection"
             case endpoint = "endpoint"

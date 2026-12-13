@@ -1440,6 +1440,13 @@ extension GroundStation {
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[ a-zA-Z0-9_:-]{1,256}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]*$")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1476,6 +1483,13 @@ extension GroundStation {
                 try $0.validate(name: "\(name).endpointDetails[]")
             }
             try self.validate(self.endpointDetails, name: "endpointDetails", parent: name, max: 500)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]*$")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1514,6 +1528,13 @@ extension GroundStation {
             }
             try self.validate(self.endpoints, name: "endpoints", parent: name, max: 12)
             try self.validate(self.endpoints, name: "endpoints", parent: name, min: 1)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]*$")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1578,6 +1599,13 @@ extension GroundStation {
             try self.validate(self.satelliteId, name: "satelliteId", parent: name, max: 36)
             try self.validate(self.satelliteId, name: "satelliteId", parent: name, min: 36)
             try self.validate(self.satelliteId, name: "satelliteId", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]*$")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1647,6 +1675,13 @@ extension GroundStation {
             try self.validate(self.streamsKmsRole, name: "streamsKmsRole", parent: name, max: 165)
             try self.validate(self.streamsKmsRole, name: "streamsKmsRole", parent: name, min: 30)
             try self.validate(self.streamsKmsRole, name: "streamsKmsRole", parent: name, pattern: "^arn:[a-z0-9-.]{1,63}:iam::[0-9]{12}:role/[\\w+=,.@-]{1,64}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]*$")
+            }
             try self.validate(self.telemetrySinkConfigArn, name: "telemetrySinkConfigArn", parent: name, max: 424)
             try self.validate(self.telemetrySinkConfigArn, name: "telemetrySinkConfigArn", parent: name, min: 82)
             try self.validate(self.telemetrySinkConfigArn, name: "telemetrySinkConfigArn", parent: name, pattern: "^arn:aws:groundstation:[-a-z0-9]{1,50}:[0-9]{12}:config/[a-z0-9]+(-[a-z0-9]+){0,4}/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(/.{1,256})?$")
@@ -1670,19 +1705,23 @@ extension GroundStation {
     }
 
     public struct DataflowDetail: AWSDecodableShape {
+        /// The UUID of the dataflow.
+        public let dataflowId: String?
         public let destination: Destination?
         /// Error message for a dataflow.
         public let errorMessage: String?
         public let source: Source?
 
         @inlinable
-        public init(destination: Destination? = nil, errorMessage: String? = nil, source: Source? = nil) {
+        public init(dataflowId: String? = nil, destination: Destination? = nil, errorMessage: String? = nil, source: Source? = nil) {
+            self.dataflowId = dataflowId
             self.destination = destination
             self.errorMessage = errorMessage
             self.source = source
         }
 
         private enum CodingKeys: String, CodingKey {
+            case dataflowId = "dataflowId"
             case destination = "destination"
             case errorMessage = "errorMessage"
             case source = "source"
@@ -2596,7 +2635,7 @@ extension GroundStation {
     public struct Frequency: AWSEncodableShape & AWSDecodableShape {
         /// Frequency units.
         public let units: FrequencyUnits
-        /// Frequency value. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.
+        /// Specifies the frequency value. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the AWS Ground Station Site Capabilities. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.
         public let value: Double
 
         @inlinable
@@ -2612,9 +2651,9 @@ extension GroundStation {
     }
 
     public struct FrequencyBandwidth: AWSEncodableShape & AWSDecodableShape {
-        /// Frequency bandwidth units.
+        /// Signal bandwidth units.
         public let units: BandwidthUnits
-        /// Frequency bandwidth value. AWS Ground Station currently has the following bandwidth limitations:   For AntennaDownlinkDemodDecodeconfig, valid values are between 125 kHz to 650 MHz.   For AntennaDownlinkconfig, valid values are between 10 kHz to 54 MHz.   For AntennaUplinkConfig, valid values are between 10 kHz to 54 MHz.
+        /// Specifies the signal bandwidth value. Valid values depend on the Config type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the AWS Ground Station Site Capabilities. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.
         public let value: Double
 
         @inlinable
@@ -3957,6 +3996,13 @@ extension GroundStation {
         public func validate(name: String) throws {
             try self.agentDetails.validate(name: "\(name).agentDetails")
             try self.discoveryData.validate(name: "\(name).discoveryData")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]*$")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4017,6 +4063,13 @@ extension GroundStation {
             try self.validate(self.satelliteArn, name: "satelliteArn", parent: name, max: 132)
             try self.validate(self.satelliteArn, name: "satelliteArn", parent: name, min: 82)
             try self.validate(self.satelliteArn, name: "satelliteArn", parent: name, pattern: "^arn:aws:groundstation:([-a-z0-9]{1,50})?:[0-9]{12}:satellite/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]*$")
+            }
             try self.trackingOverrides?.validate(name: "\(name).trackingOverrides")
         }
 
@@ -4245,9 +4298,9 @@ extension GroundStation {
     }
 
     public struct SpectrumConfig: AWSEncodableShape & AWSDecodableShape {
-        /// Bandwidth of a spectral Config. AWS Ground Station currently has the following bandwidth limitations:   For AntennaDownlinkDemodDecodeconfig, valid values are between 125 kHz to 650 MHz.   For AntennaDownlinkconfig valid values are between 10 kHz to 54 MHz.   For AntennaUplinkConfig, valid values are between 10 kHz to 54 MHz.
+        /// Specifies the signal bandwidth of a spectral Config. Valid values depend on the Config type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the AWS Ground Station Site Capabilities. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information. For the uplink bandwidth, use the bandwidth field of UplinkSpectrumConfig.
         public let bandwidth: FrequencyBandwidth
-        /// Center frequency of a spectral Config. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.
+        /// Specifies the center frequency of a spectral Config. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the AWS Ground Station Site Capabilities. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.
         public let centerFrequency: Frequency
         /// Polarization of a spectral Config. Capturing both "RIGHT_HAND" and "LEFT_HAND" polarization requires two separate configs.
         public let polarization: Polarization?
@@ -4347,6 +4400,13 @@ extension GroundStation {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1024)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 5)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^(arn:aws:)[\\s\\S]{0,1024}$")
+            try self.tags.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]*$")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4496,8 +4556,9 @@ extension GroundStation {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 5)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^(arn:aws:)[\\s\\S]{0,1024}$")
             try self.tagKeys.forEach {
+                try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
-                try validate($0, name: "tagKeys[]", parent: name, pattern: "^[\\s\\S]+$")
+                try validate($0, name: "tagKeys[]", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+@-]+$")
             }
             try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 500)
         }
@@ -4725,7 +4786,7 @@ extension GroundStation {
     public struct UpdateMissionProfileRequest: AWSEncodableShape {
         /// Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.
         public let contactPostPassDurationSeconds: Int?
-        /// Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.
+        /// Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.
         public let contactPrePassDurationSeconds: Int?
         /// A list of lists of ARNs. Each list of ARNs is an edge, with a from  Config and a to Config.
         public let dataflowEdges: [[String]]?
@@ -4919,25 +4980,29 @@ extension GroundStation {
     }
 
     public struct UplinkSpectrumConfig: AWSEncodableShape & AWSDecodableShape {
-        /// Center frequency of an uplink spectral Config. Valid values are between 2025 to 2120 MHz.
+        /// Specifies the signal bandwidth of an uplink spectral Config. Valid values depend on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the AWS Ground Station Site Capabilities. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information. If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning. Provide the bandwidth field so that AWS Ground Station validates your request against the antenna capabilities at scheduling time. If the bandwidth isn't supported at the selected ground station, the contact ends in FAILED_TO_SCHEDULE status. This lets you correct the configuration before the contact runs. The service can also use this value to configure the data streams, which further reduces the likelihood of data loss.
+        public let bandwidth: FrequencyBandwidth?
+        /// Specifies the center frequency of an uplink spectral Config. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the AWS Ground Station Site Capabilities. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.
         public let centerFrequency: Frequency
         /// Polarization of an uplink spectral Config. Capturing both "RIGHT_HAND" and "LEFT_HAND" polarization requires two separate configs.
         public let polarization: Polarization?
 
         @inlinable
-        public init(centerFrequency: Frequency, polarization: Polarization? = nil) {
+        public init(bandwidth: FrequencyBandwidth? = nil, centerFrequency: Frequency, polarization: Polarization? = nil) {
+            self.bandwidth = bandwidth
             self.centerFrequency = centerFrequency
             self.polarization = polarization
         }
 
         private enum CodingKeys: String, CodingKey {
+            case bandwidth = "bandwidth"
             case centerFrequency = "centerFrequency"
             case polarization = "polarization"
         }
     }
 
     public struct DownlinkDataflowDetails: AWSEncodableShape & AWSDecodableShape {
-        /// Downlink connection details for customer to Agent and Agent to Ground Station
+        /// Downlink connection details for Ground Station to Agent and Agent to customer
         public let agentConnectionDetails: DownlinkConnectionDetails?
 
         @inlinable

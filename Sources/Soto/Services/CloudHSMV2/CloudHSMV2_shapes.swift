@@ -81,6 +81,7 @@ extension CloudHSMV2 {
         @inlinable public static var initializeInProgress: Self { .init(rawValue: "INITIALIZE_IN_PROGRESS") }
         @inlinable public static var initialized: Self { .init(rawValue: "INITIALIZED") }
         @inlinable public static var modifyInProgress: Self { .init(rawValue: "MODIFY_IN_PROGRESS") }
+        @inlinable public static var pendingRollback: Self { .init(rawValue: "PENDING_ROLLBACK") }
         @inlinable public static var rollbackInProgress: Self { .init(rawValue: "ROLLBACK_IN_PROGRESS") }
         @inlinable public static var uninitialized: Self { .init(rawValue: "UNINITIALIZED") }
         @inlinable public static var updateInProgress: Self { .init(rawValue: "UPDATE_IN_PROGRESS") }

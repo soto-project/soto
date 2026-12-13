@@ -28,7 +28,7 @@ import Foundation
 
 /// Service object for interacting with AWS DSQL service.
 ///
-/// This is an interface reference for Amazon Aurora DSQL. It contains documentation for one of the programming or command line interfaces you can use to manage Amazon Aurora DSQL. Amazon Aurora DSQL is a serverless, distributed SQL database suitable for workloads of any size. is available in both single-Region and multi-Region configurations, so your clusters and databases are always available even if an Availability Zone or an Amazon Web Services Region are unavailable. lets you focus on using your data to acquire new insights for your business and customers.
+/// This is an interface reference for Amazon Aurora DSQL. It contains documentation for one of the programming or command line interfaces you can use to manage Amazon Aurora DSQL. Amazon Aurora DSQL is a serverless, distributed SQL database suitable for workloads of any size. Aurora DSQL is available in both single-Region and multi-Region configurations, so your clusters and databases are always available even if an Availability Zone or an Amazon Web Services Region are unavailable. Aurora DSQL lets you focus on using your data to acquire new insights for your business and customers. To investigate cluster cost and performance, such as database load, top SQL statements, and wait events, use Amazon CloudWatch Database Insights. For more information, see Monitoring Aurora DSQL clusters with Aurora DSQL Database Insights in the Aurora DSQL User Guide.
 public struct DSQL: AWSService {
     // MARK: Member variables
 
@@ -117,7 +117,7 @@ public struct DSQL: AWSService {
 
     // MARK: API Calls
 
-    /// The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the multiRegionProperties parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.  Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the Required permissions section below.   Required permissions   dsql:CreateCluster  Required to create a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:TagResource  Permission to add tags to a resource. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:AddPeerCluster  When specifying multiRegionProperties.clusters, permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/*    Each peer cluster: exact ARN of each specified peer cluster    dsql:PutWitnessRegion  When specifying multiRegionProperties.witnessRegion, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region. Resources: arn:aws:dsql:region:account-id:cluster/*  Condition Keys: dsql:WitnessRegion (matching the specified witness region)      The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.
+    /// The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the multiRegionProperties parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.  Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the Required permissions section below.   Required permissions   dsql:CreateCluster  Required to create a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:TagResource  Permission to add tags to a resource. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:AddPeerCluster  When specifying multiRegionProperties.clusters, permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/*    Each peer cluster: exact ARN of each specified peer cluster    dsql:UpdateClusterRecoveryConfiguration  With this permission, you can set the cluster's recovery period. You need this permission in the following cases:   You create an empty cluster and specify recoveryPeriodInDays.   You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify recoveryPeriodInDays, the new cluster copies the source cluster's recovery period.   Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:CreateClusterFromSource  With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify source. Resources: exact ARN of the source cluster  dsql:PutWitnessRegion  When specifying multiRegionProperties.witnessRegion, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region. Resources: arn:aws:dsql:region:account-id:cluster/*  Condition Keys: dsql:WitnessRegion (matching the specified witness region)      The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.
     @Sendable
     @inlinable
     public func createCluster(_ input: CreateClusterInput, logger: Logger = .current) async throws -> CreateClusterOutput {
@@ -130,15 +130,18 @@ public struct DSQL: AWSService {
             logger: logger
         )
     }
-    /// The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the multiRegionProperties parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.  Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the Required permissions section below.   Required permissions   dsql:CreateCluster  Required to create a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:TagResource  Permission to add tags to a resource. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:AddPeerCluster  When specifying multiRegionProperties.clusters, permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/*    Each peer cluster: exact ARN of each specified peer cluster    dsql:PutWitnessRegion  When specifying multiRegionProperties.witnessRegion, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region. Resources: arn:aws:dsql:region:account-id:cluster/*  Condition Keys: dsql:WitnessRegion (matching the specified witness region)      The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.
+    /// The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the multiRegionProperties parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.  Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the Required permissions section below.   Required permissions   dsql:CreateCluster  Required to create a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:TagResource  Permission to add tags to a resource. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:AddPeerCluster  When specifying multiRegionProperties.clusters, permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/*    Each peer cluster: exact ARN of each specified peer cluster    dsql:UpdateClusterRecoveryConfiguration  With this permission, you can set the cluster's recovery period. You need this permission in the following cases:   You create an empty cluster and specify recoveryPeriodInDays.   You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify recoveryPeriodInDays, the new cluster copies the source cluster's recovery period.   Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:CreateClusterFromSource  With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify source. Resources: exact ARN of the source cluster  dsql:PutWitnessRegion  When specifying multiRegionProperties.witnessRegion, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region. Resources: arn:aws:dsql:region:account-id:cluster/*  Condition Keys: dsql:WitnessRegion (matching the specified witness region)      The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.
     ///
     /// Parameters:
     ///   - bypassPolicyLockoutSafetyCheck: An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution.
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
     ///   - deletionProtectionEnabled: If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.
     ///   - kmsEncryptionKey: The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.
+    ///   - metricGroups: The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.
     ///   - multiRegionProperties: The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.
     ///   - policy: An optional resource-based policy document in JSON format that defines access permissions for the cluster.
+    ///   - recoveryPeriodInDays: The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you don't specify recoveryPeriodInDays and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.
+    ///   - source: The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify pointInTime. If you omit this parameter, the cluster is created empty. Creating a cluster from a source doesn't change the source cluster. The new cluster is CREATING until its data is restored. While it is, GetCluster returns its progress in creationProgressPercent. To create a multi-Region cluster from a multi-Region source, call CreateCluster in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and GetCluster returns the reason in statusReason.
     ///   - tags: A map of key and value pairs to use to tag your cluster.
     ///   - logger: Logger use during operation
     @inlinable
@@ -147,8 +150,11 @@ public struct DSQL: AWSService {
         clientToken: String? = CreateClusterInput.idempotencyToken(),
         deletionProtectionEnabled: Bool? = nil,
         kmsEncryptionKey: String? = nil,
+        metricGroups: [MetricGroupRequest]? = nil,
         multiRegionProperties: MultiRegionProperties? = nil,
         policy: String? = nil,
+        recoveryPeriodInDays: Int? = nil,
+        source: ClusterSource? = nil,
         tags: [String: String]? = nil,
         logger: Logger = .current        
     ) async throws -> CreateClusterOutput {
@@ -157,14 +163,17 @@ public struct DSQL: AWSService {
             clientToken: clientToken, 
             deletionProtectionEnabled: deletionProtectionEnabled, 
             kmsEncryptionKey: kmsEncryptionKey, 
+            metricGroups: metricGroups, 
             multiRegionProperties: multiRegionProperties, 
             policy: policy, 
+            recoveryPeriodInDays: recoveryPeriodInDays, 
+            source: source, 
             tags: tags
         )
         return try await self.createCluster(input, logger: logger)
     }
 
-    /// Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination.  Required permissions   dsql:CreateStream  Permission to create a new stream. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   iam:PassRole  Permission to pass the IAM role specified in the target definition to the service. Resources: ARN of the IAM role specified in targetDefinition.kinesis.roleArn   kms:Decrypt  Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK. Resources: ARN of the KMS key used by the cluster
+    /// Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination.  Required permissions   dsql:CreateStream  Permission to create a new stream. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   iam:PassRole  Permission to pass the IAM role specified in the target definition to the Aurora DSQL service. Resources: ARN of the IAM role specified in targetDefinition.kinesis.roleArn   kms:Decrypt  Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK. Resources: ARN of the KMS key used by the cluster
     @Sendable
     @inlinable
     public func createStream(_ input: CreateStreamInput, logger: Logger = .current) async throws -> CreateStreamOutput {
@@ -177,7 +186,7 @@ public struct DSQL: AWSService {
             logger: logger
         )
     }
-    /// Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination.  Required permissions   dsql:CreateStream  Permission to create a new stream. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   iam:PassRole  Permission to pass the IAM role specified in the target definition to the service. Resources: ARN of the IAM role specified in targetDefinition.kinesis.roleArn   kms:Decrypt  Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK. Resources: ARN of the KMS key used by the cluster
+    /// Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination.  Required permissions   dsql:CreateStream  Permission to create a new stream. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   iam:PassRole  Permission to pass the IAM role specified in the target definition to the Aurora DSQL service. Resources: ARN of the IAM role specified in targetDefinition.kinesis.roleArn   kms:Decrypt  Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK. Resources: ARN of the KMS key used by the cluster
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
@@ -327,14 +336,17 @@ public struct DSQL: AWSService {
     ///
     /// Parameters:
     ///   - identifier: The ID of the cluster to retrieve.
+    ///   - includeDeleted: Specifies whether to return a deleted cluster that you can still recover. If true, a deleted cluster is returned with the status DELETED until its recovery window closes. If you omit this parameter or specify false, a deleted cluster isn't found.
     ///   - logger: Logger use during operation
     @inlinable
     public func getCluster(
         identifier: String,
+        includeDeleted: Bool? = nil,
         logger: Logger = .current        
     ) async throws -> GetClusterOutput {
         let input = GetClusterInput(
-            identifier: identifier
+            identifier: identifier, 
+            includeDeleted: includeDeleted
         )
         return try await self.getCluster(input, logger: logger)
     }
@@ -445,16 +457,19 @@ public struct DSQL: AWSService {
     /// Retrieves information about a list of clusters.
     ///
     /// Parameters:
+    ///   - includeDeleted: Specifies whether to include deleted clusters that you can still recover. If true, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify false, deleted clusters aren't listed.
     ///   - maxResults: An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.
     ///   - nextToken: If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page.
     ///   - logger: Logger use during operation
     @inlinable
     public func listClusters(
+        includeDeleted: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
         logger: Logger = .current        
     ) async throws -> ListClustersOutput {
         let input = ListClustersInput(
+            includeDeleted: includeDeleted, 
             maxResults: maxResults, 
             nextToken: nextToken
         )
@@ -630,7 +645,7 @@ public struct DSQL: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
-    /// The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. With the multiRegionProperties parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.  Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.   Required permissions   dsql:UpdateCluster  Permission to update a DSQL cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:GetCluster  Permission to retrieve cluster information. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id    dsql:AddPeerCluster  Permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/cluster-id     Each peer cluster: exact ARN of each specified peer cluster    dsql:RemovePeerCluster  Permission to remove peer clusters. When you list peer clusters in multiRegionProperties.clusters, you need this permission for each current peer cluster that your list omits. Resources:   Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region      dsql:PutWitnessRegion  Permission to set a witness Region. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   Condition Keys: dsql:WitnessRegion (matching the specified witness Region)  This permission is checked both in the cluster Region and in the witness Region.       The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.   When you list peer clusters in multiRegionProperties.clusters, you need dsql:AddPeerCluster for every peer cluster in your request. You need dsql:RemovePeerCluster only for the peer clusters that the update removes.
+    /// The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. With the multiRegionProperties parameter, you can set the witness Region and peer clusters of a multi-Region cluster.   UpdateCluster accepts multiRegionProperties when a multi-Region cluster is in the PENDING_SETUP state. After peering completes, UpdateCluster rejects any request that includes multiRegionProperties. To use a different witness Region or peer clusters, create a new multi-Region cluster. Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.   Required permissions   dsql:UpdateCluster  Permission to update a DSQL cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:UpdateClusterRecoveryConfiguration  With this permission, you can set the cluster's recovery period. You need this permission when you specify recoveryPeriodInDays. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:GetCluster  Permission to retrieve cluster information. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id    dsql:AddPeerCluster  Permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/cluster-id     Each peer cluster: exact ARN of each specified peer cluster    dsql:RemovePeerCluster  Permission to remove peer clusters. When you list peer clusters in multiRegionProperties.clusters, you need this permission for each current peer cluster that your list omits. Resources:   Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region      dsql:PutWitnessRegion  Permission to set a witness Region. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   Condition Keys: dsql:WitnessRegion (matching the specified witness Region)  This permission is checked both in the cluster Region and in the witness Region.       The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.   When you list peer clusters in multiRegionProperties.clusters, you need dsql:AddPeerCluster for every peer cluster in your request. You need dsql:RemovePeerCluster only for the peer clusters that the update removes.
     @Sendable
     @inlinable
     public func updateCluster(_ input: UpdateClusterInput, logger: Logger = .current) async throws -> UpdateClusterOutput {
@@ -643,14 +658,16 @@ public struct DSQL: AWSService {
             logger: logger
         )
     }
-    /// The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. With the multiRegionProperties parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.  Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.   Required permissions   dsql:UpdateCluster  Permission to update a DSQL cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:GetCluster  Permission to retrieve cluster information. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id    dsql:AddPeerCluster  Permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/cluster-id     Each peer cluster: exact ARN of each specified peer cluster    dsql:RemovePeerCluster  Permission to remove peer clusters. When you list peer clusters in multiRegionProperties.clusters, you need this permission for each current peer cluster that your list omits. Resources:   Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region      dsql:PutWitnessRegion  Permission to set a witness Region. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   Condition Keys: dsql:WitnessRegion (matching the specified witness Region)  This permission is checked both in the cluster Region and in the witness Region.       The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.   When you list peer clusters in multiRegionProperties.clusters, you need dsql:AddPeerCluster for every peer cluster in your request. You need dsql:RemovePeerCluster only for the peer clusters that the update removes.
+    /// The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. With the multiRegionProperties parameter, you can set the witness Region and peer clusters of a multi-Region cluster.   UpdateCluster accepts multiRegionProperties when a multi-Region cluster is in the PENDING_SETUP state. After peering completes, UpdateCluster rejects any request that includes multiRegionProperties. To use a different witness Region or peer clusters, create a new multi-Region cluster. Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.   Required permissions   dsql:UpdateCluster  Permission to update a DSQL cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:UpdateClusterRecoveryConfiguration  With this permission, you can set the cluster's recovery period. You need this permission when you specify recoveryPeriodInDays. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:GetCluster  Permission to retrieve cluster information. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id    dsql:AddPeerCluster  Permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/cluster-id     Each peer cluster: exact ARN of each specified peer cluster    dsql:RemovePeerCluster  Permission to remove peer clusters. When you list peer clusters in multiRegionProperties.clusters, you need this permission for each current peer cluster that your list omits. Resources:   Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region      dsql:PutWitnessRegion  Permission to set a witness Region. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   Condition Keys: dsql:WitnessRegion (matching the specified witness Region)  This permission is checked both in the cluster Region and in the witness Region.       The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.   When you list peer clusters in multiRegionProperties.clusters, you need dsql:AddPeerCluster for every peer cluster in your request. You need dsql:RemovePeerCluster only for the peer clusters that the update removes.
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
     ///   - deletionProtectionEnabled: Specifies whether to enable deletion protection in your cluster.
     ///   - identifier: The ID of the cluster you want to update.
     ///   - kmsEncryptionKey: The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you. To switch to the key owned by Amazon Web Services, specify the reserved value AWS_OWNED_KMS_KEY.
+    ///   - metricGroups: The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list ([]). If you omit this parameter, the current setting doesn't change. To view the metric groups enabled on a cluster, use GetCluster.
     ///   - multiRegionProperties: The new multi-Region cluster configuration settings to be applied during an update operation.
+    ///   - recoveryPeriodInDays: The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateCluster(
@@ -658,7 +675,9 @@ public struct DSQL: AWSService {
         deletionProtectionEnabled: Bool? = nil,
         identifier: String,
         kmsEncryptionKey: String? = nil,
+        metricGroups: [MetricGroupRequest]? = nil,
         multiRegionProperties: MultiRegionProperties? = nil,
+        recoveryPeriodInDays: Int? = nil,
         logger: Logger = .current        
     ) async throws -> UpdateClusterOutput {
         let input = UpdateClusterInput(
@@ -666,7 +685,9 @@ public struct DSQL: AWSService {
             deletionProtectionEnabled: deletionProtectionEnabled, 
             identifier: identifier, 
             kmsEncryptionKey: kmsEncryptionKey, 
-            multiRegionProperties: multiRegionProperties
+            metricGroups: metricGroups, 
+            multiRegionProperties: multiRegionProperties, 
+            recoveryPeriodInDays: recoveryPeriodInDays
         )
         return try await self.updateCluster(input, logger: logger)
     }
@@ -706,14 +727,17 @@ extension DSQL {
     /// Return PaginatorSequence for operation ``listClusters(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - includeDeleted: Specifies whether to include deleted clusters that you can still recover. If true, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify false, deleted clusters aren't listed.
     ///   - maxResults: An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.
     ///   - logger: Logger used for logging
     @inlinable
     public func listClustersPaginator(
+        includeDeleted: Bool? = nil,
         maxResults: Int? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersInput, ListClustersOutput> {
         let input = ListClustersInput(
+            includeDeleted: includeDeleted, 
             maxResults: maxResults
         )
         return self.listClustersPaginator(input, logger: logger)
@@ -761,6 +785,7 @@ extension DSQL.ListClustersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DSQL.ListClustersInput {
         return .init(
+            includeDeleted: self.includeDeleted,
             maxResults: self.maxResults,
             nextToken: token
         )
@@ -805,14 +830,17 @@ extension DSQL {
     ///
     /// - Parameters:
     ///   - identifier: The ID of the cluster to retrieve.
+    ///   - includeDeleted: Specifies whether to return a deleted cluster that you can still recover. If true, a deleted cluster is returned with the status DELETED until its recovery window closes. If you omit this parameter or specify false, a deleted cluster isn't found.
     ///   - logger: Logger used for logging
     @inlinable
     public func waitUntilClusterActive(
         identifier: String,
+        includeDeleted: Bool? = nil,
         logger: Logger = .current        
     ) async throws {
         let input = GetClusterInput(
-            identifier: identifier
+            identifier: identifier, 
+            includeDeleted: includeDeleted
         )
         try await self.waitUntilClusterActive(input, logger: logger)
     }
@@ -840,14 +868,17 @@ extension DSQL {
     ///
     /// - Parameters:
     ///   - identifier: The ID of the cluster to retrieve.
+    ///   - includeDeleted: Specifies whether to return a deleted cluster that you can still recover. If true, a deleted cluster is returned with the status DELETED until its recovery window closes. If you omit this parameter or specify false, a deleted cluster isn't found.
     ///   - logger: Logger used for logging
     @inlinable
     public func waitUntilClusterNotExists(
         identifier: String,
+        includeDeleted: Bool? = nil,
         logger: Logger = .current        
     ) async throws {
         let input = GetClusterInput(
-            identifier: identifier
+            identifier: identifier, 
+            includeDeleted: includeDeleted
         )
         try await self.waitUntilClusterNotExists(input, logger: logger)
     }

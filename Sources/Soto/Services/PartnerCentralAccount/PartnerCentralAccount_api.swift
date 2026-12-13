@@ -194,6 +194,117 @@ public struct PartnerCentralAccount: AWSService {
         return try await self.associateAwsTrainingCertificationEmailDomain(input, logger: logger)
     }
 
+    /// Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations.
+    @Sendable
+    @inlinable
+    public func associateBusinessPlan(_ input: AssociateBusinessPlanRequest, logger: Logger = .current) async throws -> AssociateBusinessPlanResponse {
+        try await self.client.execute(
+            operation: "AssociateBusinessPlan", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations.
+    ///
+    /// Parameters:
+    ///   - associationResourceIdentifier: The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match Catalog.
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of the business plan item to link.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateBusinessPlan(
+        associationResourceIdentifier: String,
+        catalog: String,
+        planIdentifier: String,
+        planItemId: String,
+        logger: Logger = .current        
+    ) async throws -> AssociateBusinessPlanResponse {
+        let input = AssociateBusinessPlanRequest(
+            associationResourceIdentifier: associationResourceIdentifier, 
+            catalog: catalog, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId
+        )
+        return try await self.associateBusinessPlan(input, logger: logger)
+    }
+
+    /// Cancels a business plan in DRAFT, IN_REVIEW, or ACTIVE status and returns the canceled plan. You can't undo this action. Canceling an IN_REVIEW plan also cancels its open submission task.
+    @Sendable
+    @inlinable
+    public func cancelBusinessPlan(_ input: CancelBusinessPlanRequest, logger: Logger = .current) async throws -> CancelBusinessPlanResponse {
+        try await self.client.execute(
+            operation: "CancelBusinessPlan", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Cancels a business plan in DRAFT, IN_REVIEW, or ACTIVE status and returns the canceled plan. You can't undo this action. Canceling an IN_REVIEW plan also cancels its open submission task.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+    ///   - identifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelBusinessPlan(
+        catalog: String,
+        clientToken: String? = CancelBusinessPlanRequest.idempotencyToken(),
+        identifier: String,
+        logger: Logger = .current        
+    ) async throws -> CancelBusinessPlanResponse {
+        let input = CancelBusinessPlanRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            identifier: identifier
+        )
+        return try await self.cancelBusinessPlan(input, logger: logger)
+    }
+
+    /// Cancels the open submission task of a business plan, which withdraws the plan from review. The task status changes to CANCELED, and the plan returns from IN_REVIEW to DRAFT status. You can cancel only the plan's most recent submission task, and only while its status is IN_PROGRESS.
+    @Sendable
+    @inlinable
+    public func cancelBusinessPlanSubmissionTask(_ input: CancelBusinessPlanSubmissionTaskRequest, logger: Logger = .current) async throws -> CancelBusinessPlanSubmissionTaskResponse {
+        try await self.client.execute(
+            operation: "CancelBusinessPlanSubmissionTask", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Cancels the open submission task of a business plan, which withdraws the plan from review. The task status changes to CANCELED, and the plan returns from IN_REVIEW to DRAFT status. You can cancel only the plan's most recent submission task, and only while its status is IN_PROGRESS.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - taskId: The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be IN_PROGRESS.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelBusinessPlanSubmissionTask(
+        catalog: String,
+        clientToken: String? = CancelBusinessPlanSubmissionTaskRequest.idempotencyToken(),
+        planIdentifier: String,
+        taskId: String,
+        logger: Logger = .current        
+    ) async throws -> CancelBusinessPlanSubmissionTaskResponse {
+        let input = CancelBusinessPlanSubmissionTaskRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            planIdentifier: planIdentifier, 
+            taskId: taskId
+        )
+        return try await self.cancelBusinessPlanSubmissionTask(input, logger: logger)
+    }
+
     /// Cancels an existing connection between partners, terminating the partnership relationship.
     @Sendable
     @inlinable
@@ -308,6 +419,121 @@ public struct PartnerCentralAccount: AWSService {
         return try await self.cancelProfileUpdateTask(input, logger: logger)
     }
 
+    /// Creates a business plan in DRAFT status. The UTC calendar year of EndedAt is the plan year, and it must be the current year or the next year. Plan names must be unique in your account for each catalog. If you don't provide an AnalysisDocument, the plan starts with a narrative template. The Rate of business plans per account per year quota limits how many business plans you can create each year. For more information, see Quotas for the AWS Partner Central Account API. For more information about business plans, see Working with business plans in the AWS Partner Central Developer Guide.
+    @Sendable
+    @inlinable
+    public func createBusinessPlan(_ input: CreateBusinessPlanRequest, logger: Logger = .current) async throws -> CreateBusinessPlanResponse {
+        try await self.client.execute(
+            operation: "CreateBusinessPlan", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a business plan in DRAFT status. The UTC calendar year of EndedAt is the plan year, and it must be the current year or the next year. Plan names must be unique in your account for each catalog. If you don't provide an AnalysisDocument, the plan starts with a narrative template. The Rate of business plans per account per year quota limits how many business plans you can create each year. For more information, see Quotas for the AWS Partner Central Account API. For more information about business plans, see Working with business plans in the AWS Partner Central Developer Guide.
+    ///
+    /// Parameters:
+    ///   - analysisDocument: The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.
+    ///   - catalog: The catalog to create the business plan in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+    ///   - endedAt: The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year or the next year.
+    ///   - location: The location that the business plan covers. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it.
+    ///   - name: The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.
+    ///   - tags: The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call ListTagsForResource.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createBusinessPlan(
+        analysisDocument: String? = nil,
+        catalog: String,
+        clientToken: String? = CreateBusinessPlanRequest.idempotencyToken(),
+        endedAt: Date? = nil,
+        location: BusinessPlanLocation,
+        name: String,
+        tags: [Tag]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateBusinessPlanResponse {
+        let input = CreateBusinessPlanRequest(
+            analysisDocument: analysisDocument, 
+            catalog: catalog, 
+            clientToken: clientToken, 
+            endedAt: endedAt, 
+            location: location, 
+            name: name, 
+            tags: tags
+        )
+        return try await self.createBusinessPlan(input, logger: logger)
+    }
+
+    /// Creates an item in a business plan. An item is a goal, key performance indicator (KPI), initiative, or activity. The plan must be in DRAFT or ACTIVE status. The item's Detail must follow the plan's item schema. To get the schema, call GetBusinessPlanItemSchema. The Items per business plan quota limits how many items a plan can contain. For more information, see Quotas for the AWS Partner Central Account API.
+    @Sendable
+    @inlinable
+    public func createBusinessPlanItem(_ input: CreateBusinessPlanItemRequest, logger: Logger = .current) async throws -> CreateBusinessPlanItemResponse {
+        try await self.client.execute(
+            operation: "CreateBusinessPlanItem", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an item in a business plan. An item is a goal, key performance indicator (KPI), initiative, or activity. The plan must be in DRAFT or ACTIVE status. The item's Detail must follow the plan's item schema. To get the schema, call GetBusinessPlanItemSchema. The Items per business plan quota limits how many items a plan can contain. For more information, see Quotas for the AWS Partner Central Account API.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+    ///   - contributesToItemIds: The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs. When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.
+    ///   - detail: The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's Type and, for an activity, its Stage. To get the schema, call GetBusinessPlanItemSchema.
+    ///   - dueAt: The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.
+    ///   - keywords: Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.
+    ///   - location: The location of the item. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is NORTH_AMERICA, an item can use NORTH_AMERICA, CANADA_SUB_REGION, or CA, but not GLOBAL or EUROPE_NORTH. If you don't provide a location when you create an item, the item has the plan's location.
+    ///   - name: The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.
+    ///   - owner: The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.
+    ///   - parentItemId: The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - stage: The stage that the item belongs to: BUILD, MARKET, SELL, or ONBOARD. If an activity's stage is MARKET, its Detail must follow the MARKETING_ACTIVITY entry of the plan's item schema.
+    ///   - status: The progress status of the item. If you don't provide a status when you create an item, the status is NOT_STARTED. You can use the following statuses:    NOT_STARTED - Work on the item hasn't started.    ON_TRACK - The item is on track.    AT_RISK - The item is at risk.    DROPPED - You stopped working on the item. You can change the status again later.    COMPLETED - The item is complete.    MISSED - The item didn't meet its target. Applies only to GOAL, KPI, PARTNERSHIP_GOAL, and STRATEGIC_GOAL items.    NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and ACTIVITY items.
+    ///   - type: The type of the item. You can create items of the following types:    GOAL - A revenue objective for the plan year, with a target.    KPI - A key performance indicator (KPI) that measures one of the predefined business plan metrics.    INITIATIVE - A program that you run during the plan year.    ACTIVITY - A task in an initiative.   You can't create PARTNERSHIP_GOAL or STRATEGIC_GOAL items.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createBusinessPlanItem(
+        catalog: String,
+        clientToken: String? = CreateBusinessPlanItemRequest.idempotencyToken(),
+        contributesToItemIds: [String]? = nil,
+        detail: AWSDocument,
+        dueAt: Date? = nil,
+        keywords: [String]? = nil,
+        location: BusinessPlanLocation? = nil,
+        name: String,
+        owner: String? = nil,
+        parentItemId: String? = nil,
+        planIdentifier: String,
+        stage: BusinessPlanItemStage? = nil,
+        status: BusinessPlanItemStatus? = nil,
+        type: BusinessPlanItemType,
+        logger: Logger = .current        
+    ) async throws -> CreateBusinessPlanItemResponse {
+        let input = CreateBusinessPlanItemRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            contributesToItemIds: contributesToItemIds, 
+            detail: detail, 
+            dueAt: dueAt, 
+            keywords: keywords, 
+            location: location, 
+            name: name, 
+            owner: owner, 
+            parentItemId: parentItemId, 
+            planIdentifier: planIdentifier, 
+            stage: stage, 
+            status: status, 
+            type: type
+        )
+        return try await self.createBusinessPlanItem(input, logger: logger)
+    }
+
     /// Creates a new connection invitation to establish a partnership with another organization.
     @Sendable
     @inlinable
@@ -402,6 +628,79 @@ public struct PartnerCentralAccount: AWSService {
         return try await self.createPartner(input, logger: logger)
     }
 
+    /// Deletes an attachment from a business plan and returns the details of the deleted attachment. The plan must be in DRAFT or ACTIVE status. You can't delete an attachment while an attachment import task for it is in progress.
+    @Sendable
+    @inlinable
+    public func deleteBusinessPlanAttachment(_ input: DeleteBusinessPlanAttachmentRequest, logger: Logger = .current) async throws -> DeleteBusinessPlanAttachmentResponse {
+        try await self.client.execute(
+            operation: "DeleteBusinessPlanAttachment", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an attachment from a business plan and returns the details of the deleted attachment. The plan must be in DRAFT or ACTIVE status. You can't delete an attachment while an attachment import task for it is in progress.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+    ///   - fileName: The file name of the attachment to delete. To find it, call ListBusinessPlanAttachments or GetBusinessPlanAttachmentImportTask.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteBusinessPlanAttachment(
+        catalog: String,
+        clientToken: String? = DeleteBusinessPlanAttachmentRequest.idempotencyToken(),
+        fileName: String,
+        planIdentifier: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteBusinessPlanAttachmentResponse {
+        let input = DeleteBusinessPlanAttachmentRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            fileName: fileName, 
+            planIdentifier: planIdentifier
+        )
+        return try await self.deleteBusinessPlanAttachment(input, logger: logger)
+    }
+
+    /// Permanently deletes an item from a business plan. The plan must be in DRAFT status. Before you delete an item, remove its child activities, contribution links, and associations. To stop working on an item without deleting it, call UpdateBusinessPlanItem and set its Status to DROPPED.
+    @Sendable
+    @inlinable
+    public func deleteBusinessPlanItem(_ input: DeleteBusinessPlanItemRequest, logger: Logger = .current) async throws -> DeleteBusinessPlanItemResponse {
+        try await self.client.execute(
+            operation: "DeleteBusinessPlanItem", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Permanently deletes an item from a business plan. The plan must be in DRAFT status. Before you delete an item, remove its child activities, contribution links, and associations. To stop working on an item without deleting it, call UpdateBusinessPlanItem and set its Status to DROPPED.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of the item to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteBusinessPlanItem(
+        catalog: String,
+        planIdentifier: String,
+        planItemId: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteBusinessPlanItemResponse {
+        let input = DeleteBusinessPlanItemRequest(
+            catalog: catalog, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId
+        )
+        return try await self.deleteBusinessPlanItem(input, logger: logger)
+    }
+
     /// Removes the association between an email domain and AWS training and certification for the partner account.
     @Sendable
     @inlinable
@@ -440,6 +739,44 @@ public struct PartnerCentralAccount: AWSService {
         return try await self.disassociateAwsTrainingCertificationEmailDomain(input, logger: logger)
     }
 
+    /// Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything.
+    @Sendable
+    @inlinable
+    public func disassociateBusinessPlan(_ input: DisassociateBusinessPlanRequest, logger: Logger = .current) async throws -> DisassociateBusinessPlanResponse {
+        try await self.client.execute(
+            operation: "DisassociateBusinessPlan", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything.
+    ///
+    /// Parameters:
+    ///   - associationResourceIdentifier: The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of the business plan item to unlink.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateBusinessPlan(
+        associationResourceIdentifier: String,
+        catalog: String,
+        planIdentifier: String,
+        planItemId: String,
+        logger: Logger = .current        
+    ) async throws -> DisassociateBusinessPlanResponse {
+        let input = DisassociateBusinessPlanRequest(
+            associationResourceIdentifier: associationResourceIdentifier, 
+            catalog: catalog, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId
+        )
+        return try await self.disassociateBusinessPlan(input, logger: logger)
+    }
+
     /// Retrieves the alliance lead contact information for a partner account.
     @Sendable
     @inlinable
@@ -470,6 +807,239 @@ public struct PartnerCentralAccount: AWSService {
             identifier: identifier
         )
         return try await self.getAllianceLeadContact(input, logger: logger)
+    }
+
+    /// Returns the details of a business plan. To get the plan's items, attachments, and change history, call ListBusinessPlanItems, ListBusinessPlanAttachments, and ListBusinessPlanHistory.
+    @Sendable
+    @inlinable
+    public func getBusinessPlan(_ input: GetBusinessPlanRequest, logger: Logger = .current) async throws -> GetBusinessPlanResponse {
+        try await self.client.execute(
+            operation: "GetBusinessPlan", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the details of a business plan. To get the plan's items, attachments, and change history, call ListBusinessPlanItems, ListBusinessPlanAttachments, and ListBusinessPlanHistory.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - identifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getBusinessPlan(
+        catalog: String,
+        identifier: String,
+        logger: Logger = .current        
+    ) async throws -> GetBusinessPlanResponse {
+        let input = GetBusinessPlanRequest(
+            catalog: catalog, 
+            identifier: identifier
+        )
+        return try await self.getBusinessPlan(input, logger: logger)
+    }
+
+    /// Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds.
+    @Sendable
+    @inlinable
+    public func getBusinessPlanAttachment(_ input: GetBusinessPlanAttachmentRequest, logger: Logger = .current) async throws -> GetBusinessPlanAttachmentResponse {
+        try await self.client.execute(
+            operation: "GetBusinessPlanAttachment", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - fileName: The file name of the attachment. To find it, call ListBusinessPlanAttachments or GetBusinessPlanAttachmentImportTask.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getBusinessPlanAttachment(
+        catalog: String,
+        fileName: String,
+        planIdentifier: String,
+        logger: Logger = .current        
+    ) async throws -> GetBusinessPlanAttachmentResponse {
+        let input = GetBusinessPlanAttachmentRequest(
+            catalog: catalog, 
+            fileName: fileName, 
+            planIdentifier: planIdentifier
+        )
+        return try await self.getBusinessPlanAttachment(input, logger: logger)
+    }
+
+    /// Returns the details of an attachment import task. If the task status is FAILED, ErrorDetailList describes why the file wasn't attached.
+    @Sendable
+    @inlinable
+    public func getBusinessPlanAttachmentImportTask(_ input: GetBusinessPlanAttachmentImportTaskRequest, logger: Logger = .current) async throws -> GetBusinessPlanAttachmentImportTaskResponse {
+        try await self.client.execute(
+            operation: "GetBusinessPlanAttachmentImportTask", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the details of an attachment import task. If the task status is FAILED, ErrorDetailList describes why the file wasn't attached.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - taskId: The ID of the attachment import task. The task must belong to the plan in PlanIdentifier.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getBusinessPlanAttachmentImportTask(
+        catalog: String,
+        planIdentifier: String,
+        taskId: String,
+        logger: Logger = .current        
+    ) async throws -> GetBusinessPlanAttachmentImportTaskResponse {
+        let input = GetBusinessPlanAttachmentImportTaskRequest(
+            catalog: catalog, 
+            planIdentifier: planIdentifier, 
+            taskId: taskId
+        )
+        return try await self.getBusinessPlanAttachmentImportTask(input, logger: logger)
+    }
+
+    /// Returns the details of an item in a business plan, including its Detail. You can get the items of a plan in any status.
+    @Sendable
+    @inlinable
+    public func getBusinessPlanItem(_ input: GetBusinessPlanItemRequest, logger: Logger = .current) async throws -> GetBusinessPlanItemResponse {
+        try await self.client.execute(
+            operation: "GetBusinessPlanItem", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the details of an item in a business plan, including its Detail. You can get the items of a plan in any status.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of the item.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getBusinessPlanItem(
+        catalog: String,
+        planIdentifier: String,
+        planItemId: String,
+        logger: Logger = .current        
+    ) async throws -> GetBusinessPlanItemResponse {
+        let input = GetBusinessPlanItemRequest(
+            catalog: catalog, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId
+        )
+        return try await self.getBusinessPlanItem(input, logger: logger)
+    }
+
+    /// Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the Detail of each item. A plan keeps the schema that it was created with.
+    @Sendable
+    @inlinable
+    public func getBusinessPlanItemSchema(_ input: GetBusinessPlanItemSchemaRequest, logger: Logger = .current) async throws -> GetBusinessPlanItemSchemaResponse {
+        try await self.client.execute(
+            operation: "GetBusinessPlanItemSchema", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the Detail of each item. A plan keeps the schema that it was created with.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getBusinessPlanItemSchema(
+        catalog: String,
+        planIdentifier: String,
+        logger: Logger = .current        
+    ) async throws -> GetBusinessPlanItemSchemaResponse {
+        let input = GetBusinessPlanItemSchemaRequest(
+            catalog: catalog, 
+            planIdentifier: planIdentifier
+        )
+        return try await self.getBusinessPlanItemSchema(input, logger: logger)
+    }
+
+    /// Returns your business plan settings for a catalog, including whether you allow AWS to make changes to your business plans. If you have never turned on AWS engagement in the catalog, AllowAwsEngagement is DISABLED.
+    @Sendable
+    @inlinable
+    public func getBusinessPlanSettings(_ input: GetBusinessPlanSettingsRequest, logger: Logger = .current) async throws -> GetBusinessPlanSettingsResponse {
+        try await self.client.execute(
+            operation: "GetBusinessPlanSettings", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns your business plan settings for a catalog, including whether you allow AWS to make changes to your business plans. If you have never turned on AWS engagement in the catalog, AllowAwsEngagement is DISABLED.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog to get the settings for. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getBusinessPlanSettings(
+        catalog: String,
+        logger: Logger = .current        
+    ) async throws -> GetBusinessPlanSettingsResponse {
+        let input = GetBusinessPlanSettingsRequest(
+            catalog: catalog
+        )
+        return try await self.getBusinessPlanSettings(input, logger: logger)
+    }
+
+    /// Returns the details of a submission task. When AWS approves the plan, the task status is SUCCEEDED and the plan status is ACTIVE. When AWS asks for changes, the task status is FAILED, ErrorDetailList contains the reason REWORK_NEEDED, and the plan returns to DRAFT status.
+    @Sendable
+    @inlinable
+    public func getBusinessPlanSubmissionTask(_ input: GetBusinessPlanSubmissionTaskRequest, logger: Logger = .current) async throws -> GetBusinessPlanSubmissionTaskResponse {
+        try await self.client.execute(
+            operation: "GetBusinessPlanSubmissionTask", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the details of a submission task. When AWS approves the plan, the task status is SUCCEEDED and the plan status is ACTIVE. When AWS asks for changes, the task status is FAILED, ErrorDetailList contains the reason REWORK_NEEDED, and the plan returns to DRAFT status.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - taskId: The ID of the submission task. The task must belong to the plan in PlanIdentifier.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getBusinessPlanSubmissionTask(
+        catalog: String,
+        planIdentifier: String,
+        taskId: String,
+        logger: Logger = .current        
+    ) async throws -> GetBusinessPlanSubmissionTaskResponse {
+        let input = GetBusinessPlanSubmissionTaskRequest(
+            catalog: catalog, 
+            planIdentifier: planIdentifier, 
+            taskId: taskId
+        )
+        return try await self.getBusinessPlanSubmissionTask(input, logger: logger)
     }
 
     /// Retrieves detailed information about a specific connection between partners.
@@ -786,6 +1356,317 @@ public struct PartnerCentralAccount: AWSService {
         return try await self.getVerification(input, logger: logger)
     }
 
+    /// Lists the associations between your business plan items and opportunities or campaigns, newest first. To narrow the results, filter by plan, by associated resource, or by both. Without filters, the operation lists the associations of all your plans in the catalog. If the response includes NextToken, call the operation again with that token to get the next page.
+    @Sendable
+    @inlinable
+    public func listBusinessPlanAssociations(_ input: ListBusinessPlanAssociationsRequest, logger: Logger = .current) async throws -> ListBusinessPlanAssociationsResponse {
+        try await self.client.execute(
+            operation: "ListBusinessPlanAssociations", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the associations between your business plan items and opportunities or campaigns, newest first. To narrow the results, filter by plan, by associated resource, or by both. Without filters, the operation lists the associations of all your plans in the catalog. If the response includes NextToken, call the operation again with that token to get the next page.
+    ///
+    /// Parameters:
+    ///   - associationResourceIdentifier: The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.
+    ///   - catalog: The catalog to list associations in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - nextToken: The token for the next page of results, from a previous response.
+    ///   - planIdentifier: The business plan, to list only that plan's associations. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listBusinessPlanAssociations(
+        associationResourceIdentifier: String? = nil,
+        catalog: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        planIdentifier: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListBusinessPlanAssociationsResponse {
+        let input = ListBusinessPlanAssociationsRequest(
+            associationResourceIdentifier: associationResourceIdentifier, 
+            catalog: catalog, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            planIdentifier: planIdentifier
+        )
+        return try await self.listBusinessPlanAssociations(input, logger: logger)
+    }
+
+    /// Lists the attachment import tasks of a business plan, newest first. If the response includes NextToken, call the operation again with that token to get the next page.
+    @Sendable
+    @inlinable
+    public func listBusinessPlanAttachmentImportTasks(_ input: ListBusinessPlanAttachmentImportTasksRequest, logger: Logger = .current) async throws -> ListBusinessPlanAttachmentImportTasksResponse {
+        try await self.client.execute(
+            operation: "ListBusinessPlanAttachmentImportTasks", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the attachment import tasks of a business plan, newest first. If the response includes NextToken, call the operation again with that token to get the next page.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - nextToken: The token for the next page of results, from a previous response.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listBusinessPlanAttachmentImportTasks(
+        catalog: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        planIdentifier: String,
+        logger: Logger = .current        
+    ) async throws -> ListBusinessPlanAttachmentImportTasksResponse {
+        let input = ListBusinessPlanAttachmentImportTasksRequest(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            planIdentifier: planIdentifier
+        )
+        return try await self.listBusinessPlanAttachmentImportTasks(input, logger: logger)
+    }
+
+    /// Lists the attachments of a business plan in file name order. The list includes only attachments whose import task succeeded. A page can contain fewer results than MaxResults, or none, while more results remain. If the response includes NextToken, call the operation again with that token to get the next page. To download a file, call GetBusinessPlanAttachment.
+    @Sendable
+    @inlinable
+    public func listBusinessPlanAttachments(_ input: ListBusinessPlanAttachmentsRequest, logger: Logger = .current) async throws -> ListBusinessPlanAttachmentsResponse {
+        try await self.client.execute(
+            operation: "ListBusinessPlanAttachments", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the attachments of a business plan in file name order. The list includes only attachments whose import task succeeded. A page can contain fewer results than MaxResults, or none, while more results remain. If the response includes NextToken, call the operation again with that token to get the next page. To download a file, call GetBusinessPlanAttachment.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.
+    ///   - nextToken: The token for the next page of results, from a previous response.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of a business plan item, to list only the attachments that relate to it.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listBusinessPlanAttachments(
+        catalog: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        planIdentifier: String,
+        planItemId: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListBusinessPlanAttachmentsResponse {
+        let input = ListBusinessPlanAttachmentsRequest(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId
+        )
+        return try await self.listBusinessPlanAttachments(input, logger: logger)
+    }
+
+    /// Lists the change history of a business plan and its items, newest first. Each entry lists the attributes that one change modified, and whether you or AWS made the change. If the response includes NextToken, call the operation again with that token to get the next page.
+    @Sendable
+    @inlinable
+    public func listBusinessPlanHistory(_ input: ListBusinessPlanHistoryRequest, logger: Logger = .current) async throws -> ListBusinessPlanHistoryResponse {
+        try await self.client.execute(
+            operation: "ListBusinessPlanHistory", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the change history of a business plan and its items, newest first. Each entry lists the attributes that one change modified, and whether you or AWS made the change. If the response includes NextToken, call the operation again with that token to get the next page.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - nextToken: The token for the next page of results, from a previous response.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of an item, to list only the changes to that item. The history of a deleted item remains available.
+    ///   - scope: Lists only changes to the plan (PLAN) or only changes to its items (ITEM). You can't use PLAN with PlanItemId or Type.
+    ///   - type: An item type, to list only the changes to items of that type.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listBusinessPlanHistory(
+        catalog: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        planIdentifier: String,
+        planItemId: String? = nil,
+        scope: BusinessPlanHistoryScope? = nil,
+        type: BusinessPlanItemType? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListBusinessPlanHistoryResponse {
+        let input = ListBusinessPlanHistoryRequest(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId, 
+            scope: scope, 
+            type: type
+        )
+        return try await self.listBusinessPlanHistory(input, logger: logger)
+    }
+
+    /// Lists business plan items, most recently updated first. To list the items of one plan, provide PlanIdentifier. If you don't, the operation lists the items of all your plans in the catalog. If the response includes NextToken, call the operation again with that token to get the next page. The filters match item fields such as Type and Status, not the fields in an item's Detail. Use ParentItemId to list an initiative's activities, ContributionByItemId to list the goals and key performance indicators (KPIs) that an item contributes to, and ContributionToItemId to list the items that contribute to a goal or KPI.
+    @Sendable
+    @inlinable
+    public func listBusinessPlanItems(_ input: ListBusinessPlanItemsRequest, logger: Logger = .current) async throws -> ListBusinessPlanItemsResponse {
+        try await self.client.execute(
+            operation: "ListBusinessPlanItems", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists business plan items, most recently updated first. To list the items of one plan, provide PlanIdentifier. If you don't, the operation lists the items of all your plans in the catalog. If the response includes NextToken, call the operation again with that token to get the next page. The filters match item fields such as Type and Status, not the fields in an item's Detail. Use ParentItemId to list an initiative's activities, ContributionByItemId to list the goals and key performance indicators (KPIs) that an item contributes to, and ContributionToItemId to list the items that contribute to a goal or KPI.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog to list items in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - contributionByItemId: The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires PlanIdentifier. You can't use it with ContributionToItemId.
+    ///   - contributionToItemId: The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires PlanIdentifier. You can't use it with ContributionByItemId.
+    ///   - location: Lists only items with exactly this location. A geographic region such as NORTH_AMERICA doesn't match items whose location is a sub-region or country in that region.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - nextToken: The token for the next page of results, from a previous response.
+    ///   - parentItemId: The ID of an initiative, to list its activities.
+    ///   - planIdentifier: The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use ContributionByItemId or ContributionToItemId. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - status: Lists only items with this status.
+    ///   - type: Lists only items of this type.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listBusinessPlanItems(
+        catalog: String,
+        contributionByItemId: String? = nil,
+        contributionToItemId: String? = nil,
+        location: BusinessPlanLocation? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        parentItemId: String? = nil,
+        planIdentifier: String? = nil,
+        status: BusinessPlanItemStatus? = nil,
+        type: BusinessPlanItemType? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListBusinessPlanItemsResponse {
+        let input = ListBusinessPlanItemsRequest(
+            catalog: catalog, 
+            contributionByItemId: contributionByItemId, 
+            contributionToItemId: contributionToItemId, 
+            location: location, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            parentItemId: parentItemId, 
+            planIdentifier: planIdentifier, 
+            status: status, 
+            type: type
+        )
+        return try await self.listBusinessPlanItems(input, logger: logger)
+    }
+
+    /// Lists the submission tasks of a business plan, newest first. The list includes every time that the plan was submitted for review. If the response includes NextToken, call the operation again with that token to get the next page.
+    @Sendable
+    @inlinable
+    public func listBusinessPlanSubmissionTasks(_ input: ListBusinessPlanSubmissionTasksRequest, logger: Logger = .current) async throws -> ListBusinessPlanSubmissionTasksResponse {
+        try await self.client.execute(
+            operation: "ListBusinessPlanSubmissionTasks", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the submission tasks of a business plan, newest first. The list includes every time that the plan was submitted for review. If the response includes NextToken, call the operation again with that token to get the next page.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - nextToken: The token for the next page of results, from a previous response.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listBusinessPlanSubmissionTasks(
+        catalog: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        planIdentifier: String,
+        logger: Logger = .current        
+    ) async throws -> ListBusinessPlanSubmissionTasksResponse {
+        let input = ListBusinessPlanSubmissionTasksRequest(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            planIdentifier: planIdentifier
+        )
+        return try await self.listBusinessPlanSubmissionTasks(input, logger: logger)
+    }
+
+    /// Lists your business plans in a catalog, most recently updated first. You can filter the results by status, name, location, and end date. If the response includes NextToken, call the operation again with that token to get the next page.
+    @Sendable
+    @inlinable
+    public func listBusinessPlans(_ input: ListBusinessPlansRequest, logger: Logger = .current) async throws -> ListBusinessPlansResponse {
+        try await self.client.execute(
+            operation: "ListBusinessPlans", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists your business plans in a catalog, most recently updated first. You can filter the results by status, name, location, and end date. If the response includes NextToken, call the operation again with that token to get the next page.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog to list business plans in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - endedAfter: Lists only plans whose end date is on or after this date and time.
+    ///   - endedBefore: Lists only plans whose end date is before this date and time.
+    ///   - location: Lists only plans with exactly this location. A geographic region such as NORTH_AMERICA doesn't match plans whose location is a sub-region or country in that region.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - name: Lists only plans whose name contains this text. The match isn't case sensitive.
+    ///   - nextToken: The token for the next page of results, from a previous response.
+    ///   - status: Lists only plans with this status.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listBusinessPlans(
+        catalog: String,
+        endedAfter: Date? = nil,
+        endedBefore: Date? = nil,
+        location: BusinessPlanLocation? = nil,
+        maxResults: Int? = nil,
+        name: String? = nil,
+        nextToken: String? = nil,
+        status: BusinessPlanStatus? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListBusinessPlansResponse {
+        let input = ListBusinessPlansRequest(
+            catalog: catalog, 
+            endedAfter: endedAfter, 
+            endedBefore: endedBefore, 
+            location: location, 
+            maxResults: maxResults, 
+            name: name, 
+            nextToken: nextToken, 
+            status: status
+        )
+        return try await self.listBusinessPlans(input, logger: logger)
+    }
+
     /// Lists connection invitations for the partner account, with optional filtering by status, type, and other criteria.
     @Sendable
     @inlinable
@@ -973,6 +1854,41 @@ public struct PartnerCentralAccount: AWSService {
         return try await self.putAllianceLeadContact(input, logger: logger)
     }
 
+    /// Updates your business plan settings for a catalog. To allow AWS to make changes to your business plans in the catalog, set AllowAwsEngagement to ENABLED. To stop allowing changes, set it to DISABLED. The setting doesn't affect AWS access to view your plans. AWS can make changes only when your account also has the AWSServiceRoleForPartnerCentralAccount service-linked role. This operation doesn't create the role. For more information, see Managing service-linked roles for business plans in the AWS Partner Central Getting Started Guide.
+    @Sendable
+    @inlinable
+    public func putBusinessPlanSettings(_ input: PutBusinessPlanSettingsRequest, logger: Logger = .current) async throws -> PutBusinessPlanSettingsResponse {
+        try await self.client.execute(
+            operation: "PutBusinessPlanSettings", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates your business plan settings for a catalog. To allow AWS to make changes to your business plans in the catalog, set AllowAwsEngagement to ENABLED. To stop allowing changes, set it to DISABLED. The setting doesn't affect AWS access to view your plans. AWS can make changes only when your account also has the AWSServiceRoleForPartnerCentralAccount service-linked role. This operation doesn't create the role. For more information, see Managing service-linked roles for business plans in the AWS Partner Central Getting Started Guide.
+    ///
+    /// Parameters:
+    ///   - allowAwsEngagement: Specifies whether you allow AWS to make changes to your business plans in the catalog. If you don't provide a value, the current value doesn't change.
+    ///   - catalog: The catalog to update the settings for. The setting applies only to this catalog. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putBusinessPlanSettings(
+        allowAwsEngagement: AwsEngagement? = nil,
+        catalog: String,
+        clientToken: String? = PutBusinessPlanSettingsRequest.idempotencyToken(),
+        logger: Logger = .current        
+    ) async throws -> PutBusinessPlanSettingsResponse {
+        let input = PutBusinessPlanSettingsRequest(
+            allowAwsEngagement: allowAwsEngagement, 
+            catalog: catalog, 
+            clientToken: clientToken
+        )
+        return try await self.putBusinessPlanSettings(input, logger: logger)
+    }
+
     /// Sets the visibility level for a partner profile, controlling who can view the profile information.
     @Sendable
     @inlinable
@@ -1076,6 +1992,82 @@ public struct PartnerCentralAccount: AWSService {
             email: email
         )
         return try await self.sendEmailVerificationCode(input, logger: logger)
+    }
+
+    /// Starts a task that attaches a file to a business plan. In FileUrl, provide an HTTPS URL for the file. The plan must be in DRAFT or ACTIVE status. The attachment's file name is the last segment of the URL path. If the plan already has an attachment with that name, the new file replaces it. To check whether the file was attached, call GetBusinessPlanAttachmentImportTask. The Attachments per business plan quota limits how many attachments a plan can contain, including imports in progress. For more information, see Quotas for the AWS Partner Central Account API.
+    @Sendable
+    @inlinable
+    public func startBusinessPlanAttachmentImportTask(_ input: StartBusinessPlanAttachmentImportTaskRequest, logger: Logger = .current) async throws -> StartBusinessPlanAttachmentImportTaskResponse {
+        try await self.client.execute(
+            operation: "StartBusinessPlanAttachmentImportTask", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a task that attaches a file to a business plan. In FileUrl, provide an HTTPS URL for the file. The plan must be in DRAFT or ACTIVE status. The attachment's file name is the last segment of the URL path. If the plan already has an attachment with that name, the new file replaces it. To check whether the file was attached, call GetBusinessPlanAttachmentImportTask. The Attachments per business plan quota limits how many attachments a plan can contain, including imports in progress. For more information, see Quotas for the AWS Partner Central Account API.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+    ///   - fileUrl: The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for example from a presigned Amazon S3 URL. Responses don't include this value. The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startBusinessPlanAttachmentImportTask(
+        catalog: String,
+        clientToken: String? = StartBusinessPlanAttachmentImportTaskRequest.idempotencyToken(),
+        fileUrl: String,
+        planIdentifier: String,
+        planItemId: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> StartBusinessPlanAttachmentImportTaskResponse {
+        let input = StartBusinessPlanAttachmentImportTaskRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            fileUrl: fileUrl, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId
+        )
+        return try await self.startBusinessPlanAttachmentImportTask(input, logger: logger)
+    }
+
+    /// Submits a business plan in DRAFT status for AWS review. The plan status changes to IN_REVIEW, and the task status is IN_PROGRESS. To get the result of the review, call GetBusinessPlanSubmissionTask. The plan must contain the content that its item schema requires. A plan can have only one open submission task. For more information, see Working with business plans in the AWS Partner Central Developer Guide.
+    @Sendable
+    @inlinable
+    public func startBusinessPlanSubmissionTask(_ input: StartBusinessPlanSubmissionTaskRequest, logger: Logger = .current) async throws -> StartBusinessPlanSubmissionTaskResponse {
+        try await self.client.execute(
+            operation: "StartBusinessPlanSubmissionTask", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Submits a business plan in DRAFT status for AWS review. The plan status changes to IN_REVIEW, and the task status is IN_PROGRESS. To get the result of the review, call GetBusinessPlanSubmissionTask. The plan must contain the content that its item schema requires. A plan can have only one open submission task. For more information, see Working with business plans in the AWS Partner Central Developer Guide.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startBusinessPlanSubmissionTask(
+        catalog: String,
+        clientToken: String? = StartBusinessPlanSubmissionTaskRequest.idempotencyToken(),
+        planIdentifier: String,
+        logger: Logger = .current        
+    ) async throws -> StartBusinessPlanSubmissionTaskResponse {
+        let input = StartBusinessPlanSubmissionTaskRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            planIdentifier: planIdentifier
+        )
+        return try await self.startBusinessPlanSubmissionTask(input, logger: logger)
     }
 
     /// Initiates a profile update task to modify partner profile information asynchronously.
@@ -1288,6 +2280,118 @@ public struct PartnerCentralAccount: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
+    /// Updates a business plan and returns the updated plan. Only the fields that you provide change. The plan must be in DRAFT or ACTIVE status. If you change EndedAt, the new end date must be in the same UTC calendar year as the current one.
+    @Sendable
+    @inlinable
+    public func updateBusinessPlan(_ input: UpdateBusinessPlanRequest, logger: Logger = .current) async throws -> UpdateBusinessPlanResponse {
+        try await self.client.execute(
+            operation: "UpdateBusinessPlan", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates a business plan and returns the updated plan. Only the fields that you provide change. The plan must be in DRAFT or ACTIVE status. If you change EndedAt, the new end date must be in the same UTC calendar year as the current one.
+    ///
+    /// Parameters:
+    ///   - analysisDocument: The new narrative of the business plan, as Markdown text. It replaces the current narrative.
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - endedAt: The new end date of the business plan. It must be in the same UTC calendar year as the current end date.
+    ///   - identifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - location: The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an item's location is CANADA_SUB_REGION, the plan's location must be CANADA_SUB_REGION, NORTH_AMERICA, or GLOBAL.
+    ///   - name: The new name of the business plan. It must be unique among your business plans in the catalog.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateBusinessPlan(
+        analysisDocument: String? = nil,
+        catalog: String,
+        endedAt: Date? = nil,
+        identifier: String,
+        location: BusinessPlanLocation? = nil,
+        name: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateBusinessPlanResponse {
+        let input = UpdateBusinessPlanRequest(
+            analysisDocument: analysisDocument, 
+            catalog: catalog, 
+            endedAt: endedAt, 
+            identifier: identifier, 
+            location: location, 
+            name: name
+        )
+        return try await self.updateBusinessPlan(input, logger: logger)
+    }
+
+    /// Updates an item in a business plan and returns the updated item. Only the fields that you provide change. ContributesToItemIds and Keywords are exceptions: a list that you provide replaces the current list. The plan must be in DRAFT or ACTIVE status, and you can't change the item's Type. You must provide Name in every update, even one that changes only the Status. To stop working on an item without deleting it, set its Status to DROPPED.
+    @Sendable
+    @inlinable
+    public func updateBusinessPlanItem(_ input: UpdateBusinessPlanItemRequest, logger: Logger = .current) async throws -> UpdateBusinessPlanItemResponse {
+        try await self.client.execute(
+            operation: "UpdateBusinessPlanItem", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an item in a business plan and returns the updated item. Only the fields that you provide change. ContributesToItemIds and Keywords are exceptions: a list that you provide replaces the current list. The plan must be in DRAFT or ACTIVE status, and you can't change the item's Type. You must provide Name in every update, even one that changes only the Status. To stop working on an item without deleting it, set its Status to DROPPED.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - contributesToItemIds: The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs. When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.
+    ///   - detail: The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's Type and, for an activity, its Stage. To get the schema, call GetBusinessPlanItemSchema. Required when you create an item.
+    ///   - dueAt: The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.
+    ///   - keywords: Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.
+    ///   - location: The location of the item. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is NORTH_AMERICA, an item can use NORTH_AMERICA, CANADA_SUB_REGION, or CA, but not GLOBAL or EUROPE_NORTH. If you don't provide a location when you create an item, the item has the plan's location.
+    ///   - name: The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.
+    ///   - owner: The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.
+    ///   - parentItemId: The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of the item to update.
+    ///   - stage: The stage that the item belongs to: BUILD, MARKET, SELL, or ONBOARD. If an activity's stage is MARKET, its Detail must follow the MARKETING_ACTIVITY entry of the plan's item schema.
+    ///   - status: The progress status of the item. If you don't provide a status when you create an item, the status is NOT_STARTED. You can use the following statuses:    NOT_STARTED - Work on the item hasn't started.    ON_TRACK - The item is on track.    AT_RISK - The item is at risk.    DROPPED - You stopped working on the item. You can change the status again later.    COMPLETED - The item is complete.    MISSED - The item didn't meet its target. Applies only to GOAL, KPI, PARTNERSHIP_GOAL, and STRATEGIC_GOAL items.    NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and ACTIVITY items.
+    ///   - type: The type of the item. You can create items of type GOAL, KPI, INITIATIVE, and ACTIVITY. PARTNERSHIP_GOAL and STRATEGIC_GOAL items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you create an item. When you update an item, the value must match the item's current type.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateBusinessPlanItem(
+        catalog: String,
+        contributesToItemIds: [String]? = nil,
+        detail: AWSDocument? = nil,
+        dueAt: Date? = nil,
+        keywords: [String]? = nil,
+        location: BusinessPlanLocation? = nil,
+        name: String,
+        owner: String? = nil,
+        parentItemId: String? = nil,
+        planIdentifier: String,
+        planItemId: String,
+        stage: BusinessPlanItemStage? = nil,
+        status: BusinessPlanItemStatus? = nil,
+        type: BusinessPlanItemType? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateBusinessPlanItemResponse {
+        let input = UpdateBusinessPlanItemRequest(
+            catalog: catalog, 
+            contributesToItemIds: contributesToItemIds, 
+            detail: detail, 
+            dueAt: dueAt, 
+            keywords: keywords, 
+            location: location, 
+            name: name, 
+            owner: owner, 
+            parentItemId: parentItemId, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId, 
+            stage: stage, 
+            status: status, 
+            type: type
+        )
+        return try await self.updateBusinessPlanItem(input, logger: logger)
+    }
+
     /// Updates the connection preferences for a partner account, modifying access settings and exclusions.
     @Sendable
     @inlinable
@@ -1340,6 +2444,331 @@ extension PartnerCentralAccount {
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension PartnerCentralAccount {
+    /// Return PaginatorSequence for operation ``listBusinessPlanAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanAssociationsPaginator(
+        _ input: ListBusinessPlanAssociationsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanAssociationsRequest, ListBusinessPlanAssociationsResponse> {
+        return .init(
+            input: input,
+            command: self.listBusinessPlanAssociations,
+            inputKey: \ListBusinessPlanAssociationsRequest.nextToken,
+            outputKey: \ListBusinessPlanAssociationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listBusinessPlanAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - associationResourceIdentifier: The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.
+    ///   - catalog: The catalog to list associations in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - planIdentifier: The business plan, to list only that plan's associations. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanAssociationsPaginator(
+        associationResourceIdentifier: String? = nil,
+        catalog: String,
+        maxResults: Int? = nil,
+        planIdentifier: String? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanAssociationsRequest, ListBusinessPlanAssociationsResponse> {
+        let input = ListBusinessPlanAssociationsRequest(
+            associationResourceIdentifier: associationResourceIdentifier, 
+            catalog: catalog, 
+            maxResults: maxResults, 
+            planIdentifier: planIdentifier
+        )
+        return self.listBusinessPlanAssociationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listBusinessPlanAttachmentImportTasks(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanAttachmentImportTasksPaginator(
+        _ input: ListBusinessPlanAttachmentImportTasksRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanAttachmentImportTasksRequest, ListBusinessPlanAttachmentImportTasksResponse> {
+        return .init(
+            input: input,
+            command: self.listBusinessPlanAttachmentImportTasks,
+            inputKey: \ListBusinessPlanAttachmentImportTasksRequest.nextToken,
+            outputKey: \ListBusinessPlanAttachmentImportTasksResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listBusinessPlanAttachmentImportTasks(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanAttachmentImportTasksPaginator(
+        catalog: String,
+        maxResults: Int? = nil,
+        planIdentifier: String,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanAttachmentImportTasksRequest, ListBusinessPlanAttachmentImportTasksResponse> {
+        let input = ListBusinessPlanAttachmentImportTasksRequest(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            planIdentifier: planIdentifier
+        )
+        return self.listBusinessPlanAttachmentImportTasksPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listBusinessPlanAttachments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanAttachmentsPaginator(
+        _ input: ListBusinessPlanAttachmentsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanAttachmentsRequest, ListBusinessPlanAttachmentsResponse> {
+        return .init(
+            input: input,
+            command: self.listBusinessPlanAttachments,
+            inputKey: \ListBusinessPlanAttachmentsRequest.nextToken,
+            outputKey: \ListBusinessPlanAttachmentsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listBusinessPlanAttachments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of a business plan item, to list only the attachments that relate to it.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanAttachmentsPaginator(
+        catalog: String,
+        maxResults: Int? = nil,
+        planIdentifier: String,
+        planItemId: String? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanAttachmentsRequest, ListBusinessPlanAttachmentsResponse> {
+        let input = ListBusinessPlanAttachmentsRequest(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId
+        )
+        return self.listBusinessPlanAttachmentsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listBusinessPlanHistory(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanHistoryPaginator(
+        _ input: ListBusinessPlanHistoryRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanHistoryRequest, ListBusinessPlanHistoryResponse> {
+        return .init(
+            input: input,
+            command: self.listBusinessPlanHistory,
+            inputKey: \ListBusinessPlanHistoryRequest.nextToken,
+            outputKey: \ListBusinessPlanHistoryResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listBusinessPlanHistory(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - planItemId: The ID of an item, to list only the changes to that item. The history of a deleted item remains available.
+    ///   - scope: Lists only changes to the plan (PLAN) or only changes to its items (ITEM). You can't use PLAN with PlanItemId or Type.
+    ///   - type: An item type, to list only the changes to items of that type.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanHistoryPaginator(
+        catalog: String,
+        maxResults: Int? = nil,
+        planIdentifier: String,
+        planItemId: String? = nil,
+        scope: BusinessPlanHistoryScope? = nil,
+        type: BusinessPlanItemType? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanHistoryRequest, ListBusinessPlanHistoryResponse> {
+        let input = ListBusinessPlanHistoryRequest(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            planIdentifier: planIdentifier, 
+            planItemId: planItemId, 
+            scope: scope, 
+            type: type
+        )
+        return self.listBusinessPlanHistoryPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listBusinessPlanItems(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanItemsPaginator(
+        _ input: ListBusinessPlanItemsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanItemsRequest, ListBusinessPlanItemsResponse> {
+        return .init(
+            input: input,
+            command: self.listBusinessPlanItems,
+            inputKey: \ListBusinessPlanItemsRequest.nextToken,
+            outputKey: \ListBusinessPlanItemsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listBusinessPlanItems(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: The catalog to list items in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - contributionByItemId: The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires PlanIdentifier. You can't use it with ContributionToItemId.
+    ///   - contributionToItemId: The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires PlanIdentifier. You can't use it with ContributionByItemId.
+    ///   - location: Lists only items with exactly this location. A geographic region such as NORTH_AMERICA doesn't match items whose location is a sub-region or country in that region.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - parentItemId: The ID of an initiative, to list its activities.
+    ///   - planIdentifier: The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use ContributionByItemId or ContributionToItemId. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - status: Lists only items with this status.
+    ///   - type: Lists only items of this type.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanItemsPaginator(
+        catalog: String,
+        contributionByItemId: String? = nil,
+        contributionToItemId: String? = nil,
+        location: BusinessPlanLocation? = nil,
+        maxResults: Int? = nil,
+        parentItemId: String? = nil,
+        planIdentifier: String? = nil,
+        status: BusinessPlanItemStatus? = nil,
+        type: BusinessPlanItemType? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanItemsRequest, ListBusinessPlanItemsResponse> {
+        let input = ListBusinessPlanItemsRequest(
+            catalog: catalog, 
+            contributionByItemId: contributionByItemId, 
+            contributionToItemId: contributionToItemId, 
+            location: location, 
+            maxResults: maxResults, 
+            parentItemId: parentItemId, 
+            planIdentifier: planIdentifier, 
+            status: status, 
+            type: type
+        )
+        return self.listBusinessPlanItemsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listBusinessPlanSubmissionTasks(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanSubmissionTasksPaginator(
+        _ input: ListBusinessPlanSubmissionTasksRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanSubmissionTasksRequest, ListBusinessPlanSubmissionTasksResponse> {
+        return .init(
+            input: input,
+            command: self.listBusinessPlanSubmissionTasks,
+            inputKey: \ListBusinessPlanSubmissionTasksRequest.nextToken,
+            outputKey: \ListBusinessPlanSubmissionTasksResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listBusinessPlanSubmissionTasks(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - planIdentifier: The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlanSubmissionTasksPaginator(
+        catalog: String,
+        maxResults: Int? = nil,
+        planIdentifier: String,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlanSubmissionTasksRequest, ListBusinessPlanSubmissionTasksResponse> {
+        let input = ListBusinessPlanSubmissionTasksRequest(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            planIdentifier: planIdentifier
+        )
+        return self.listBusinessPlanSubmissionTasksPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listBusinessPlans(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlansPaginator(
+        _ input: ListBusinessPlansRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlansRequest, ListBusinessPlansResponse> {
+        return .init(
+            input: input,
+            command: self.listBusinessPlans,
+            inputKey: \ListBusinessPlansRequest.nextToken,
+            outputKey: \ListBusinessPlansResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listBusinessPlans(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: The catalog to list business plans in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+    ///   - endedAfter: Lists only plans whose end date is on or after this date and time.
+    ///   - endedBefore: Lists only plans whose end date is before this date and time.
+    ///   - location: Lists only plans with exactly this location. A geographic region such as NORTH_AMERICA doesn't match plans whose location is a sub-region or country in that region.
+    ///   - maxResults: The maximum number of results to return in one page. The default is 25.
+    ///   - name: Lists only plans whose name contains this text. The match isn't case sensitive.
+    ///   - status: Lists only plans with this status.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBusinessPlansPaginator(
+        catalog: String,
+        endedAfter: Date? = nil,
+        endedBefore: Date? = nil,
+        location: BusinessPlanLocation? = nil,
+        maxResults: Int? = nil,
+        name: String? = nil,
+        status: BusinessPlanStatus? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListBusinessPlansRequest, ListBusinessPlansResponse> {
+        let input = ListBusinessPlansRequest(
+            catalog: catalog, 
+            endedAfter: endedAfter, 
+            endedBefore: endedBefore, 
+            location: location, 
+            maxResults: maxResults, 
+            name: name, 
+            status: status
+        )
+        return self.listBusinessPlansPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listConnectionInvitations(_:logger:)``.
     ///
     /// - Parameters:
@@ -1464,6 +2893,105 @@ extension PartnerCentralAccount {
             catalog: catalog
         )
         return self.listPartnersPaginator(input, logger: logger)
+    }
+}
+
+extension PartnerCentralAccount.ListBusinessPlanAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralAccount.ListBusinessPlanAssociationsRequest {
+        return .init(
+            associationResourceIdentifier: self.associationResourceIdentifier,
+            catalog: self.catalog,
+            maxResults: self.maxResults,
+            nextToken: token,
+            planIdentifier: self.planIdentifier
+        )
+    }
+}
+
+extension PartnerCentralAccount.ListBusinessPlanAttachmentImportTasksRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralAccount.ListBusinessPlanAttachmentImportTasksRequest {
+        return .init(
+            catalog: self.catalog,
+            maxResults: self.maxResults,
+            nextToken: token,
+            planIdentifier: self.planIdentifier
+        )
+    }
+}
+
+extension PartnerCentralAccount.ListBusinessPlanAttachmentsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralAccount.ListBusinessPlanAttachmentsRequest {
+        return .init(
+            catalog: self.catalog,
+            maxResults: self.maxResults,
+            nextToken: token,
+            planIdentifier: self.planIdentifier,
+            planItemId: self.planItemId
+        )
+    }
+}
+
+extension PartnerCentralAccount.ListBusinessPlanHistoryRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralAccount.ListBusinessPlanHistoryRequest {
+        return .init(
+            catalog: self.catalog,
+            maxResults: self.maxResults,
+            nextToken: token,
+            planIdentifier: self.planIdentifier,
+            planItemId: self.planItemId,
+            scope: self.scope,
+            type: self.type
+        )
+    }
+}
+
+extension PartnerCentralAccount.ListBusinessPlanItemsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralAccount.ListBusinessPlanItemsRequest {
+        return .init(
+            catalog: self.catalog,
+            contributionByItemId: self.contributionByItemId,
+            contributionToItemId: self.contributionToItemId,
+            location: self.location,
+            maxResults: self.maxResults,
+            nextToken: token,
+            parentItemId: self.parentItemId,
+            planIdentifier: self.planIdentifier,
+            status: self.status,
+            type: self.type
+        )
+    }
+}
+
+extension PartnerCentralAccount.ListBusinessPlanSubmissionTasksRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralAccount.ListBusinessPlanSubmissionTasksRequest {
+        return .init(
+            catalog: self.catalog,
+            maxResults: self.maxResults,
+            nextToken: token,
+            planIdentifier: self.planIdentifier
+        )
+    }
+}
+
+extension PartnerCentralAccount.ListBusinessPlansRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralAccount.ListBusinessPlansRequest {
+        return .init(
+            catalog: self.catalog,
+            endedAfter: self.endedAfter,
+            endedBefore: self.endedBefore,
+            location: self.location,
+            maxResults: self.maxResults,
+            name: self.name,
+            nextToken: token,
+            status: self.status
+        )
     }
 }
 

@@ -151,7 +151,7 @@ public struct SecurityIR: AWSService {
         return try await self.batchGetMemberAccountDetails(input, logger: logger)
     }
 
-    /// Cancels an existing membership.
+    /// Cancels an existing membership.  When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CancelMembership.html
     @Sendable
     @inlinable
@@ -165,11 +165,11 @@ public struct SecurityIR: AWSService {
             logger: logger
         )
     }
-    /// Cancels an existing membership.
+    /// Cancels an existing membership.  When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CancelMembership.html
     ///
     /// Parameters:
-    ///   - membershipId: Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.
+    ///   - membershipId: The unique identifier of the membership to cancel.
     ///   - logger: Logger use during operation
     @inlinable
     public func cancelMembership(
@@ -336,7 +336,7 @@ public struct SecurityIR: AWSService {
     ///   - coverEntireOrganization: The coverEntireOrganization parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization. When set to true, the membership will be created for all accounts within the organization. When set to false, the membership will only be created for specified accounts.  This parameter is optional. If not specified, the default value is false.   If set to true: The membership will automatically include all existing and future accounts in the Amazon Web Services Organization.    If set to false: The membership will only apply to explicitly specified accounts.
     ///   - incidentResponseTeam: Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership.
     ///   - membershipName: Required element used in combination with CreateMembership to create a name for the membership.
-    ///   - optInFeatures: Optional element to enable the monitoring and investigation opt-in features for the service.
+    ///   - optInFeatures: A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.
     ///   - tags: Optional element for customer configured tags.
     ///   - logger: Logger use during operation
     @inlinable
@@ -463,6 +463,43 @@ public struct SecurityIR: AWSService {
             fileName: fileName
         )
         return try await self.getCaseAttachmentUploadUrl(input, logger: logger)
+    }
+
+    /// Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.
+    /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetFindingMetrics.html
+    @Sendable
+    @inlinable
+    public func getFindingMetrics(_ input: GetFindingMetricsRequest, logger: Logger = .current) async throws -> GetFindingMetricsResponse {
+        try await self.client.execute(
+            operation: "GetFindingMetrics", 
+            path: "/v1/membership/{membershipId}/finding-metrics", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.
+    /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetFindingMetrics.html
+    ///
+    /// Parameters:
+    ///   - endDate: The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.
+    ///   - membershipId: The unique identifier of the membership to retrieve finding-lifecycle metrics for.
+    ///   - startDate: The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getFindingMetrics(
+        endDate: Date,
+        membershipId: String,
+        startDate: Date,
+        logger: Logger = .current        
+    ) async throws -> GetFindingMetricsResponse {
+        let input = GetFindingMetricsRequest(
+            endDate: endDate, 
+            membershipId: membershipId, 
+            startDate: startDate
+        )
+        return try await self.getFindingMetrics(input, logger: logger)
     }
 
     /// Returns the attributes of a membership.
@@ -604,7 +641,7 @@ public struct SecurityIR: AWSService {
         return try await self.listComments(input, logger: logger)
     }
 
-    /// Investigation performed by an agent for a security incident...
+    /// Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListInvestigations.html
     @Sendable
     @inlinable
@@ -618,13 +655,13 @@ public struct SecurityIR: AWSService {
             logger: logger
         )
     }
-    /// Investigation performed by an agent for a security incident...
+    /// Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListInvestigations.html
     ///
     /// Parameters:
-    ///   - caseId: Investigation performed by an agent for a security incident per caseID
-    ///   - maxResults: Investigation performed by an agent for a security incident request, returning max results
-    ///   - nextToken: Investigation performed by an agent for a security incident request
+    ///   - caseId: Required element that specifies the unique identifier of the case for which to list investigations.
+    ///   - maxResults: Optional element for ListInvestigations to limit the number of responses.
+    ///   - nextToken: An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.
     ///   - logger: Logger use during operation
     @inlinable
     public func listInvestigations(
@@ -706,7 +743,7 @@ public struct SecurityIR: AWSService {
         return try await self.listTagsForResource(input, logger: logger)
     }
 
-    /// Send feedback based on response investigation action
+    /// Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_SendFeedback.html
     @Sendable
     @inlinable
@@ -720,14 +757,14 @@ public struct SecurityIR: AWSService {
             logger: logger
         )
     }
-    /// Send feedback based on response investigation action
+    /// Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_SendFeedback.html
     ///
     /// Parameters:
-    ///   - caseId: Send feedback based on request caseID
-    ///   - comment: Send feedback based on request comments
-    ///   - resultId: Send feedback based on request result ID
-    ///   - usefulness: Required enum value indicating user assessment of result q.....
+    ///   - caseId: Required element that specifies the unique identifier of the case for which to submit feedback.
+    ///   - comment: Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.
+    ///   - resultId: The unique identifier of the investigation result or action for which feedback is being provided.
+    ///   - usefulness: A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.
     ///   - logger: Logger use during operation
     @inlinable
     public func sendFeedback(
@@ -834,7 +871,7 @@ public struct SecurityIR: AWSService {
     /// Parameters:
     ///   - actualIncidentStartDate: Optional element for UpdateCase to provide content for the incident start date field.
     ///   - caseId: Required element for UpdateCase to identify the case ID for updates.
-    ///   - caseMetadata: Update the case request with case metadata
+    ///   - caseMetadata: Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.
     ///   - description: Optional element for UpdateCase to provide content for the description field.
     ///   - engagementType: Optional element for UpdateCase to provide content for the engagement type field. Available engagement types include Security Incident | Investigation.
     ///   - impactedAccountsToAdd: Optional element for UpdateCase to provide content to add accounts impacted.   AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be 123123123 which is nine digits, and with zero-prepend would be 000123123123. Not zero-prepending to 12 digits could result in errors.
@@ -930,7 +967,7 @@ public struct SecurityIR: AWSService {
         return try await self.updateCaseComment(input, logger: logger)
     }
 
-    /// Updates the state transitions for a designated cases.  Self-managed: the following states are available for self-managed cases.    Submitted → Detection and Analysis   Detection and Analysis → Containment, Eradication, and Recovery   Detection and Analysis → Post-incident Activities   Containment, Eradication, and Recovery → Detection and Analysis   Containment, Eradication, and Recovery → Post-incident Activities   Post-incident Activities → Containment, Eradication, and Recovery   Post-incident Activities → Detection and Analysis   Any → Closed    AWS supported: You must use the CloseCase API to close.
+    /// Updates the state transitions for a designated cases.  Self-managed: the following states are available for self-managed cases.    Submitted → Detection and Analysis   Submitted → Post-incident Activities   Submitted → Containment, Eradication, and Recovery   Detection and Analysis → Containment, Eradication, and Recovery   Detection and Analysis → Post-incident Activities   Containment, Eradication, and Recovery → Detection and Analysis   Containment, Eradication, and Recovery → Post-incident Activities   Post-incident Activities → Containment, Eradication, and Recovery   Post-incident Activities → Detection and Analysis   Any → Closed    AWS supported: You must use the CloseCase API to close.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateCaseStatus.html
     @Sendable
     @inlinable
@@ -944,7 +981,7 @@ public struct SecurityIR: AWSService {
             logger: logger
         )
     }
-    /// Updates the state transitions for a designated cases.  Self-managed: the following states are available for self-managed cases.    Submitted → Detection and Analysis   Detection and Analysis → Containment, Eradication, and Recovery   Detection and Analysis → Post-incident Activities   Containment, Eradication, and Recovery → Detection and Analysis   Containment, Eradication, and Recovery → Post-incident Activities   Post-incident Activities → Containment, Eradication, and Recovery   Post-incident Activities → Detection and Analysis   Any → Closed    AWS supported: You must use the CloseCase API to close.
+    /// Updates the state transitions for a designated cases.  Self-managed: the following states are available for self-managed cases.    Submitted → Detection and Analysis   Submitted → Post-incident Activities   Submitted → Containment, Eradication, and Recovery   Detection and Analysis → Containment, Eradication, and Recovery   Detection and Analysis → Post-incident Activities   Containment, Eradication, and Recovery → Detection and Analysis   Containment, Eradication, and Recovery → Post-incident Activities   Post-incident Activities → Containment, Eradication, and Recovery   Post-incident Activities → Detection and Analysis   Any → Closed    AWS supported: You must use the CloseCase API to close.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateCaseStatus.html
     ///
     /// Parameters:
@@ -987,7 +1024,7 @@ public struct SecurityIR: AWSService {
     ///   - membershipId: Required element for UpdateMembership to identify the membership to update.
     ///   - membershipName: Optional element for UpdateMembership to update the membership name.
     ///   - optInFeatures: Optional element for UpdateMembership to enable or disable opt-in features for the service.
-    ///   - undoMembershipCancellation: The undoMembershipCancellation parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status.  This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet.    If set to true, the cancellation request will be revoked    If set to false the service will throw a ValidationException.
+    ///   - undoMembershipCancellation: When set to true, reverses a previous membership cancellation and restores the membership to active status.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateMembership(
@@ -1010,7 +1047,7 @@ public struct SecurityIR: AWSService {
         return try await self.updateMembership(input, logger: logger)
     }
 
-    /// Updates the resolver type for a case.  This is a one-way action and cannot be reversed.
+    /// Updates the resolver type for a case.  This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateResolverType.html
     @Sendable
     @inlinable
@@ -1024,12 +1061,12 @@ public struct SecurityIR: AWSService {
             logger: logger
         )
     }
-    /// Updates the resolver type for a case.  This is a one-way action and cannot be reversed.
+    /// Updates the resolver type for a case.  This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateResolverType.html
     ///
     /// Parameters:
     ///   - caseId: Required element for UpdateResolverType to identify the case to update.
-    ///   - resolverType: Required element for UpdateResolverType to identify the new resolver.
+    ///   - resolverType: Required element for UpdateResolverType to identify the new resolver. Valid values are AWS (for AWS-supported) or Self (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateResolverType(
@@ -1187,8 +1224,8 @@ extension SecurityIR {
     /// Return PaginatorSequence for operation ``listInvestigations(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - caseId: Investigation performed by an agent for a security incident per caseID
-    ///   - maxResults: Investigation performed by an agent for a security incident request, returning max results
+    ///   - caseId: Required element that specifies the unique identifier of the case for which to list investigations.
+    ///   - maxResults: Optional element for ListInvestigations to limit the number of responses.
     ///   - logger: Logger used for logging
     @inlinable
     public func listInvestigationsPaginator(

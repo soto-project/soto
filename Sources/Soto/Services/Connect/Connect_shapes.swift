@@ -55,9 +55,11 @@ extension Connect {
         @inlinable public static var assignSla: Self { .init(rawValue: "ASSIGN_SLA") }
         @inlinable public static var createCase: Self { .init(rawValue: "CREATE_CASE") }
         @inlinable public static var createTask: Self { .init(rawValue: "CREATE_TASK") }
+        @inlinable public static var endAssociatedEmails: Self { .init(rawValue: "END_ASSOCIATED_EMAILS") }
         @inlinable public static var endAssociatedTasks: Self { .init(rawValue: "END_ASSOCIATED_TASKS") }
         @inlinable public static var extractInformation: Self { .init(rawValue: "EXTRACT_INFORMATION") }
         @inlinable public static var generateEventbridgeEvent: Self { .init(rawValue: "GENERATE_EVENTBRIDGE_EVENT") }
+        @inlinable public static var sendInAppNotification: Self { .init(rawValue: "SEND_IN_APP_NOTIFICATION") }
         @inlinable public static var sendNotification: Self { .init(rawValue: "SEND_NOTIFICATION") }
         @inlinable public static var submitAutoEvaluation: Self { .init(rawValue: "SUBMIT_AUTO_EVALUATION") }
         @inlinable public static var updateCase: Self { .init(rawValue: "UPDATE_CASE") }
@@ -209,6 +211,26 @@ extension Connect {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var customerProfile: Self { .init(rawValue: "CUSTOMER_PROFILE") }
+    }
+
+    public struct AutoEvaluationParticipantSelectionMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var all: Self { .init(rawValue: "ALL") }
+        @inlinable public static var specific: Self { .init(rawValue: "SPECIFIC") }
+    }
+
+    public struct AutoEvaluationParticipantType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var aiAgent: Self { .init(rawValue: "AI_AGENT") }
+        @inlinable public static var lexBot: Self { .init(rawValue: "LEX_BOT") }
     }
 
     public struct AutoEvaluationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -472,8 +494,10 @@ extension Connect {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var agent: Self { .init(rawValue: "AGENT") }
+        @inlinable public static var aiAgent: Self { .init(rawValue: "AI_AGENT") }
         @inlinable public static var customBot: Self { .init(rawValue: "CUSTOM_BOT") }
         @inlinable public static var customer: Self { .init(rawValue: "CUSTOMER") }
+        @inlinable public static var lexBot: Self { .init(rawValue: "LEX_BOT") }
         @inlinable public static var system: Self { .init(rawValue: "SYSTEM") }
     }
 
@@ -503,6 +527,16 @@ extension Connect {
         @inlinable public static var missed: Self { .init(rawValue: "MISSED") }
         @inlinable public static var pending: Self { .init(rawValue: "PENDING") }
         @inlinable public static var rejected: Self { .init(rawValue: "REJECTED") }
+    }
+
+    public struct ContentDisposition: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var attachment: Self { .init(rawValue: "ATTACHMENT") }
+        @inlinable public static var inline: Self { .init(rawValue: "INLINE") }
     }
 
     public struct CurrentMetricName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -680,6 +714,16 @@ extension Connect {
         @inlinable public static var user: Self { .init(rawValue: "USER") }
     }
 
+    public struct EvaluationEnablementStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
+    }
+
     public struct EvaluationFormAIVersionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -690,6 +734,75 @@ extension Connect {
         @inlinable public static var deprecated: Self { .init(rawValue: "DEPRECATED") }
         @inlinable public static var latest: Self { .init(rawValue: "LATEST") }
         @inlinable public static var preview: Self { .init(rawValue: "PREVIEW") }
+    }
+
+    public struct EvaluationFormAiMetricsField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var aiAgentGoalSuccess: Self { .init(rawValue: "AI_AGENT_GOAL_SUCCESS") }
+        @inlinable public static var aiAgentInvocationSuccess: Self { .init(rawValue: "AI_AGENT_INVOCATION_SUCCESS") }
+        @inlinable public static var aiAgentMaxPromptLatency: Self { .init(rawValue: "AI_AGENT_MAX_PROMPT_LATENCY") }
+        @inlinable public static var aiSessionCompletenessScore: Self { .init(rawValue: "AI_SESSION_COMPLETENESS_SCORE") }
+        @inlinable public static var aiSessionFaithfulnessScore: Self { .init(rawValue: "AI_SESSION_FAITHFULNESS_SCORE") }
+        @inlinable public static var aiSessionGoalSuccessRate: Self { .init(rawValue: "AI_SESSION_GOAL_SUCCESS_RATE") }
+        @inlinable public static var aiSessionIsHandedOff: Self { .init(rawValue: "AI_SESSION_IS_HANDED_OFF") }
+        @inlinable public static var aiSessionSelfServiceDuration: Self { .init(rawValue: "AI_SESSION_SELF_SERVICE_DURATION") }
+        @inlinable public static var aiToolMaxLatency: Self { .init(rawValue: "AI_TOOL_MAX_LATENCY") }
+        @inlinable public static var aiToolParameterAccuracy: Self { .init(rawValue: "AI_TOOL_PARAMETER_ACCURACY") }
+        @inlinable public static var aiToolSelectionAccuracy: Self { .init(rawValue: "AI_TOOL_SELECTION_ACCURACY") }
+        @inlinable public static var aiToolUtilizationAccuracy: Self { .init(rawValue: "AI_TOOL_UTILIZATION_ACCURACY") }
+    }
+
+    public struct EvaluationFormAutomatedParticipantRole: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var aiAgent: Self { .init(rawValue: "AI_AGENT") }
+        @inlinable public static var lexBot: Self { .init(rawValue: "LEX_BOT") }
+        @inlinable public static var system: Self { .init(rawValue: "SYSTEM") }
+    }
+
+    public struct EvaluationFormContactField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var agentArn: Self { .init(rawValue: "AGENT_ARN") }
+        @inlinable public static var agentInteractionAndHoldDuration: Self { .init(rawValue: "AGENT_INTERACTION_AND_HOLD_DURATION") }
+        @inlinable public static var agentInteractionDuration: Self { .init(rawValue: "AGENT_INTERACTION_DURATION") }
+        @inlinable public static var categories: Self { .init(rawValue: "CATEGORIES") }
+        @inlinable public static var channel: Self { .init(rawValue: "CHANNEL") }
+        @inlinable public static var contactDuration: Self { .init(rawValue: "CONTACT_DURATION") }
+        @inlinable public static var customerHoldTime: Self { .init(rawValue: "CUSTOMER_HOLD_TIME") }
+        @inlinable public static var customerSentimentScoreWithAgent: Self { .init(rawValue: "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT") }
+        @inlinable public static var customerSentimentScoreWithoutAgent: Self { .init(rawValue: "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT") }
+        @inlinable public static var initiationMethod: Self { .init(rawValue: "INITIATION_METHOD") }
+        @inlinable public static var isQueued: Self { .init(rawValue: "IS_QUEUED") }
+        @inlinable public static var longestHoldDuration: Self { .init(rawValue: "LONGEST_HOLD_DURATION") }
+        @inlinable public static var nonTalkTime: Self { .init(rawValue: "NON_TALK_TIME") }
+        @inlinable public static var nonTalkTimePercentage: Self { .init(rawValue: "NON_TALK_TIME_PERCENTAGE") }
+        @inlinable public static var numberOfHolds: Self { .init(rawValue: "NUMBER_OF_HOLDS") }
+        @inlinable public static var numberOfInterruptions: Self { .init(rawValue: "NUMBER_OF_INTERRUPTIONS") }
+        @inlinable public static var overallAgentSentimentScore: Self { .init(rawValue: "OVERALL_AGENT_SENTIMENT_SCORE") }
+        @inlinable public static var overallCustomerSentimentScore: Self { .init(rawValue: "OVERALL_CUSTOMER_SENTIMENT_SCORE") }
+        @inlinable public static var queueArn: Self { .init(rawValue: "QUEUE_ARN") }
+        @inlinable public static var recordingMediaStreamTypes: Self { .init(rawValue: "RECORDING_MEDIA_STREAM_TYPES") }
+        @inlinable public static var routingProfileArn: Self { .init(rawValue: "ROUTING_PROFILE_ARN") }
+    }
+
+    public struct EvaluationFormEvaluationMetadataField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var evaluationType: Self { .init(rawValue: "EVALUATION_TYPE") }
     }
 
     public struct EvaluationFormItemEnablementAction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -718,6 +831,10 @@ extension Connect {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var aiMetrics: Self { .init(rawValue: "AI_METRICS") }
+        @inlinable public static var contact: Self { .init(rawValue: "CONTACT") }
+        @inlinable public static var evaluationMetadata: Self { .init(rawValue: "EVALUATION_METADATA") }
+        @inlinable public static var formMetadata: Self { .init(rawValue: "FORM_METADATA") }
         @inlinable public static var questionRefId: Self { .init(rawValue: "QUESTION_REF_ID") }
     }
 
@@ -727,7 +844,11 @@ extension Connect {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var booleanValue: Self { .init(rawValue: "BOOLEAN_VALUE") }
+        @inlinable public static var datetimeValue: Self { .init(rawValue: "DATETIME_VALUE") }
+        @inlinable public static var numericValue: Self { .init(rawValue: "NUMERIC_VALUE") }
         @inlinable public static var optionRefId: Self { .init(rawValue: "OPTION_REF_ID") }
+        @inlinable public static var stringValue: Self { .init(rawValue: "STRING_VALUE") }
     }
 
     public struct EvaluationFormItemSourceValuesComparator: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -738,7 +859,13 @@ extension Connect {
 
         @inlinable public static var `in`: Self { .init(rawValue: "IN") }
         @inlinable public static var allIn: Self { .init(rawValue: "ALL_IN") }
+        @inlinable public static var equalTo: Self { .init(rawValue: "EQUAL_TO") }
         @inlinable public static var exact: Self { .init(rawValue: "EXACT") }
+        @inlinable public static var greaterThan: Self { .init(rawValue: "GREATER_THAN") }
+        @inlinable public static var greaterThanOrEqualTo: Self { .init(rawValue: "GREATER_THAN_OR_EQUAL_TO") }
+        @inlinable public static var lessThan: Self { .init(rawValue: "LESS_THAN") }
+        @inlinable public static var lessThanOrEqualTo: Self { .init(rawValue: "LESS_THAN_OR_EQUAL_TO") }
+        @inlinable public static var notEqualTo: Self { .init(rawValue: "NOT_EQUAL_TO") }
         @inlinable public static var notIn: Self { .init(rawValue: "NOT_IN") }
     }
 
@@ -748,16 +875,112 @@ extension Connect {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var afZa: Self { .init(rawValue: "af-ZA") }
+        @inlinable public static var amEt: Self { .init(rawValue: "am-ET") }
+        @inlinable public static var arAe: Self { .init(rawValue: "ar-AE") }
+        @inlinable public static var arSa: Self { .init(rawValue: "ar-SA") }
+        @inlinable public static var beBy: Self { .init(rawValue: "be-BY") }
+        @inlinable public static var bgBg: Self { .init(rawValue: "bg-BG") }
+        @inlinable public static var bnBd: Self { .init(rawValue: "bn-BD") }
+        @inlinable public static var bsBa: Self { .init(rawValue: "bs-BA") }
+        @inlinable public static var caEs: Self { .init(rawValue: "ca-ES") }
+        @inlinable public static var ckbIq: Self { .init(rawValue: "ckb-IQ") }
+        @inlinable public static var ckbIr: Self { .init(rawValue: "ckb-IR") }
+        @inlinable public static var csCz: Self { .init(rawValue: "cs-CZ") }
+        @inlinable public static var cyGb: Self { .init(rawValue: "cy-GB") }
+        @inlinable public static var daDk: Self { .init(rawValue: "da-DK") }
+        @inlinable public static var deAt: Self { .init(rawValue: "de-AT") }
+        @inlinable public static var deCh: Self { .init(rawValue: "de-CH") }
         @inlinable public static var deDe: Self { .init(rawValue: "de-DE") }
+        @inlinable public static var elGr: Self { .init(rawValue: "el-GR") }
+        @inlinable public static var enAb: Self { .init(rawValue: "en-AB") }
+        @inlinable public static var enAu: Self { .init(rawValue: "en-AU") }
+        @inlinable public static var enGb: Self { .init(rawValue: "en-GB") }
+        @inlinable public static var enIe: Self { .init(rawValue: "en-IE") }
+        @inlinable public static var enIn: Self { .init(rawValue: "en-IN") }
+        @inlinable public static var enNz: Self { .init(rawValue: "en-NZ") }
+        @inlinable public static var enSg: Self { .init(rawValue: "en-SG") }
         @inlinable public static var enUs: Self { .init(rawValue: "en-US") }
+        @inlinable public static var enWl: Self { .init(rawValue: "en-WL") }
+        @inlinable public static var enZa: Self { .init(rawValue: "en-ZA") }
         @inlinable public static var esEs: Self { .init(rawValue: "es-ES") }
+        @inlinable public static var esMx: Self { .init(rawValue: "es-MX") }
+        @inlinable public static var esUs: Self { .init(rawValue: "es-US") }
+        @inlinable public static var etEe: Self { .init(rawValue: "et-EE") }
+        @inlinable public static var euEs: Self { .init(rawValue: "eu-ES") }
+        @inlinable public static var faAf: Self { .init(rawValue: "fa-AF") }
+        @inlinable public static var faIr: Self { .init(rawValue: "fa-IR") }
+        @inlinable public static var fiFi: Self { .init(rawValue: "fi-FI") }
+        @inlinable public static var frBe: Self { .init(rawValue: "fr-BE") }
+        @inlinable public static var frCa: Self { .init(rawValue: "fr-CA") }
         @inlinable public static var frFr: Self { .init(rawValue: "fr-FR") }
+        @inlinable public static var gaIe: Self { .init(rawValue: "ga-IE") }
+        @inlinable public static var glEs: Self { .init(rawValue: "gl-ES") }
+        @inlinable public static var guIn: Self { .init(rawValue: "gu-IN") }
+        @inlinable public static var heIl: Self { .init(rawValue: "he-IL") }
+        @inlinable public static var hiIn: Self { .init(rawValue: "hi-IN") }
+        @inlinable public static var hmn: Self { .init(rawValue: "hmn") }
+        @inlinable public static var hrHr: Self { .init(rawValue: "hr-HR") }
+        @inlinable public static var htHt: Self { .init(rawValue: "ht-HT") }
+        @inlinable public static var huHu: Self { .init(rawValue: "hu-HU") }
+        @inlinable public static var hyAm: Self { .init(rawValue: "hy-AM") }
+        @inlinable public static var idId: Self { .init(rawValue: "id-ID") }
+        @inlinable public static var isIs: Self { .init(rawValue: "is-IS") }
         @inlinable public static var itIt: Self { .init(rawValue: "it-IT") }
         @inlinable public static var jaJp: Self { .init(rawValue: "ja-JP") }
+        @inlinable public static var jvId: Self { .init(rawValue: "jv-ID") }
+        @inlinable public static var kaGe: Self { .init(rawValue: "ka-GE") }
+        @inlinable public static var kkKz: Self { .init(rawValue: "kk-KZ") }
+        @inlinable public static var kmKh: Self { .init(rawValue: "km-KH") }
+        @inlinable public static var knIn: Self { .init(rawValue: "kn-IN") }
         @inlinable public static var koKr: Self { .init(rawValue: "ko-KR") }
+        @inlinable public static var lgUg: Self { .init(rawValue: "lg-UG") }
+        @inlinable public static var loLa: Self { .init(rawValue: "lo-LA") }
+        @inlinable public static var ltLt: Self { .init(rawValue: "lt-LT") }
+        @inlinable public static var lvLv: Self { .init(rawValue: "lv-LV") }
+        @inlinable public static var mkMk: Self { .init(rawValue: "mk-MK") }
+        @inlinable public static var mlIn: Self { .init(rawValue: "ml-IN") }
+        @inlinable public static var mrIn: Self { .init(rawValue: "mr-IN") }
         @inlinable public static var msMy: Self { .init(rawValue: "ms-MY") }
+        @inlinable public static var myMm: Self { .init(rawValue: "my-MM") }
+        @inlinable public static var neNp: Self { .init(rawValue: "ne-NP") }
+        @inlinable public static var nlBe: Self { .init(rawValue: "nl-BE") }
+        @inlinable public static var nlNl: Self { .init(rawValue: "nl-NL") }
+        @inlinable public static var noNo: Self { .init(rawValue: "no-NO") }
+        @inlinable public static var orIn: Self { .init(rawValue: "or-IN") }
+        @inlinable public static var paIn: Self { .init(rawValue: "pa-IN") }
+        @inlinable public static var plPl: Self { .init(rawValue: "pl-PL") }
+        @inlinable public static var psAf: Self { .init(rawValue: "ps-AF") }
         @inlinable public static var ptBr: Self { .init(rawValue: "pt-BR") }
+        @inlinable public static var ptPt: Self { .init(rawValue: "pt-PT") }
+        @inlinable public static var roRo: Self { .init(rawValue: "ro-RO") }
+        @inlinable public static var ruRu: Self { .init(rawValue: "ru-RU") }
+        @inlinable public static var siLk: Self { .init(rawValue: "si-LK") }
+        @inlinable public static var skSk: Self { .init(rawValue: "sk-SK") }
+        @inlinable public static var slSi: Self { .init(rawValue: "sl-SI") }
+        @inlinable public static var soSo: Self { .init(rawValue: "so-SO") }
+        @inlinable public static var sqAl: Self { .init(rawValue: "sq-AL") }
+        @inlinable public static var srRs: Self { .init(rawValue: "sr-RS") }
+        @inlinable public static var suId: Self { .init(rawValue: "su-ID") }
+        @inlinable public static var svSe: Self { .init(rawValue: "sv-SE") }
+        @inlinable public static var swBi: Self { .init(rawValue: "sw-BI") }
+        @inlinable public static var swKe: Self { .init(rawValue: "sw-KE") }
+        @inlinable public static var swRw: Self { .init(rawValue: "sw-RW") }
+        @inlinable public static var swTz: Self { .init(rawValue: "sw-TZ") }
+        @inlinable public static var swUg: Self { .init(rawValue: "sw-UG") }
+        @inlinable public static var taIn: Self { .init(rawValue: "ta-IN") }
+        @inlinable public static var teIn: Self { .init(rawValue: "te-IN") }
+        @inlinable public static var thTh: Self { .init(rawValue: "th-TH") }
+        @inlinable public static var tlPh: Self { .init(rawValue: "tl-PH") }
+        @inlinable public static var trTr: Self { .init(rawValue: "tr-TR") }
+        @inlinable public static var ukUa: Self { .init(rawValue: "uk-UA") }
+        @inlinable public static var uzUz: Self { .init(rawValue: "uz-UZ") }
+        @inlinable public static var viVn: Self { .init(rawValue: "vi-VN") }
+        @inlinable public static var xhZa: Self { .init(rawValue: "xh-ZA") }
+        @inlinable public static var yueHk: Self { .init(rawValue: "yue-HK") }
         @inlinable public static var zhCn: Self { .init(rawValue: "zh-CN") }
+        @inlinable public static var zhTw: Self { .init(rawValue: "zh-TW") }
+        @inlinable public static var zuZa: Self { .init(rawValue: "zu-ZA") }
     }
 
     public struct EvaluationFormMetricType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -785,6 +1008,7 @@ extension Connect {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var condition: Self { .init(rawValue: "CONDITION") }
         @inlinable public static var contactLensData: Self { .init(rawValue: "CONTACT_LENS_DATA") }
         @inlinable public static var genAi: Self { .init(rawValue: "GEN_AI") }
     }
@@ -864,12 +1088,24 @@ extension Connect {
         @inlinable public static var draft: Self { .init(rawValue: "DRAFT") }
     }
 
+    public struct EvaluationItemResolutionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var pending: Self { .init(rawValue: "PENDING") }
+        @inlinable public static var resolved: Self { .init(rawValue: "RESOLVED") }
+    }
+
     public struct EvaluationQuestionAnswerAnalysisType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var condition: Self { .init(rawValue: "CONDITION") }
         @inlinable public static var contactLensData: Self { .init(rawValue: "CONTACT_LENS_DATA") }
         @inlinable public static var genAi: Self { .init(rawValue: "GEN_AI") }
     }
@@ -932,6 +1168,7 @@ extension Connect {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var onAIAgentLogAvailable: Self { .init(rawValue: "OnAIAgentLogAvailable") }
         @inlinable public static var onAfterCallWorkAvailable: Self { .init(rawValue: "OnAfterCallWorkAvailable") }
         @inlinable public static var onAfterChatWorkAvailable: Self { .init(rawValue: "OnAfterChatWorkAvailable") }
         @inlinable public static var onAlertUpdate: Self { .init(rawValue: "OnAlertUpdate") }
@@ -991,6 +1228,7 @@ extension Connect {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var approved: Self { .init(rawValue: "APPROVED") }
+        @inlinable public static var drafting: Self { .init(rawValue: "DRAFTING") }
         @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
         @inlinable public static var processing: Self { .init(rawValue: "PROCESSING") }
         @inlinable public static var rejected: Self { .init(rawValue: "REJECTED") }
@@ -1009,6 +1247,10 @@ extension Connect {
         @inlinable public static var emailMessagePlainTextRedacted: Self { .init(rawValue: "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED") }
         @inlinable public static var emailMessageRedacted: Self { .init(rawValue: "EMAIL_MESSAGE_REDACTED") }
         @inlinable public static var voiceRecording: Self { .init(rawValue: "VOICE_RECORDING") }
+        @inlinable public static var voicemailAnalysis: Self { .init(rawValue: "VOICEMAIL_ANALYSIS") }
+        @inlinable public static var voicemailAnalysisRedacted: Self { .init(rawValue: "VOICEMAIL_ANALYSIS_REDACTED") }
+        @inlinable public static var voicemailRecording: Self { .init(rawValue: "VOICEMAIL_RECORDING") }
+        @inlinable public static var voicemailRecordingRedacted: Self { .init(rawValue: "VOICEMAIL_RECORDING_REDACTED") }
     }
 
     public struct FilterV2StringConditionComparisonOperator: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1149,6 +1391,7 @@ extension Connect {
         @inlinable public static var enhancedContactMonitoring: Self { .init(rawValue: "ENHANCED_CONTACT_MONITORING") }
         @inlinable public static var highVolumeOutbound: Self { .init(rawValue: "HIGH_VOLUME_OUTBOUND") }
         @inlinable public static var inboundCalls: Self { .init(rawValue: "INBOUND_CALLS") }
+        @inlinable public static var liveScreenMonitoring: Self { .init(rawValue: "LIVE_SCREEN_MONITORING") }
         @inlinable public static var messageStreaming: Self { .init(rawValue: "MESSAGE_STREAMING") }
         @inlinable public static var multiPartyChatConference: Self { .init(rawValue: "MULTI_PARTY_CHAT_CONFERENCE") }
         @inlinable public static var multiPartyConference: Self { .init(rawValue: "MULTI_PARTY_CONFERENCE") }
@@ -1529,10 +1772,22 @@ extension Connect {
 
         @inlinable public static var agentInteractionAndHoldDuration: Self { .init(rawValue: "AGENT_INTERACTION_AND_HOLD_DURATION") }
         @inlinable public static var agentInteractionDuration: Self { .init(rawValue: "AGENT_INTERACTION_DURATION") }
+        @inlinable public static var aiAgentContextFidelityScore: Self { .init(rawValue: "AI_AGENT_CONTEXT_FIDELITY_SCORE") }
+        @inlinable public static var aiAgentConversationTurns: Self { .init(rawValue: "AI_AGENT_CONVERSATION_TURNS") }
+        @inlinable public static var aiAgentMaxPromptLatency: Self { .init(rawValue: "AI_AGENT_MAX_PROMPT_LATENCY") }
+        @inlinable public static var aiSessionCompletenessScore: Self { .init(rawValue: "AI_SESSION_COMPLETENESS_SCORE") }
+        @inlinable public static var aiSessionFaithfulnessScore: Self { .init(rawValue: "AI_SESSION_FAITHFULNESS_SCORE") }
+        @inlinable public static var aiSessionGoalSuccessRate: Self { .init(rawValue: "AI_SESSION_GOAL_SUCCESS_RATE") }
+        @inlinable public static var aiSessionSelfServiceDuration: Self { .init(rawValue: "AI_SESSION_SELF_SERVICE_DURATION") }
+        @inlinable public static var aiToolMaxLatency: Self { .init(rawValue: "AI_TOOL_MAX_LATENCY") }
+        @inlinable public static var aiToolParameterAccuracy: Self { .init(rawValue: "AI_TOOL_PARAMETER_ACCURACY") }
+        @inlinable public static var aiToolSelectionAccuracy: Self { .init(rawValue: "AI_TOOL_SELECTION_ACCURACY") }
+        @inlinable public static var aiToolUtilizationAccuracy: Self { .init(rawValue: "AI_TOOL_UTILIZATION_ACCURACY") }
         @inlinable public static var contactDuration: Self { .init(rawValue: "CONTACT_DURATION") }
         @inlinable public static var customerHoldTime: Self { .init(rawValue: "CUSTOMER_HOLD_TIME") }
         @inlinable public static var customerSentimentScoreWithAgent: Self { .init(rawValue: "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT") }
         @inlinable public static var customerSentimentScoreWithoutAgent: Self { .init(rawValue: "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT") }
+        @inlinable public static var lexBotIntentsSuccessRate: Self { .init(rawValue: "LEX_BOT_INTENTS_SUCCESS_RATE") }
         @inlinable public static var longestHoldDuration: Self { .init(rawValue: "LONGEST_HOLD_DURATION") }
         @inlinable public static var nonTalkTime: Self { .init(rawValue: "NON_TALK_TIME") }
         @inlinable public static var nonTalkTimePercentage: Self { .init(rawValue: "NON_TALK_TIME_PERCENTAGE") }
@@ -1662,6 +1917,54 @@ extension Connect {
 
         @inlinable public static var exceedsExpectations: Self { .init(rawValue: "EXCEEDS_EXPECTATIONS") }
         @inlinable public static var needsImprovement: Self { .init(rawValue: "NEEDS_IMPROVEMENT") }
+    }
+
+    public struct PersonaCommunicationStyle: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var concise: Self { .init(rawValue: "CONCISE") }
+        @inlinable public static var standard: Self { .init(rawValue: "STANDARD") }
+        @inlinable public static var terse: Self { .init(rawValue: "TERSE") }
+        @inlinable public static var verbose: Self { .init(rawValue: "VERBOSE") }
+    }
+
+    public struct PersonaCooperativeness: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var cooperative: Self { .init(rawValue: "COOPERATIVE") }
+        @inlinable public static var neutral: Self { .init(rawValue: "NEUTRAL") }
+        @inlinable public static var uncooperative: Self { .init(rawValue: "UNCOOPERATIVE") }
+    }
+
+    public struct PersonaEmotionalState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var angry: Self { .init(rawValue: "ANGRY") }
+        @inlinable public static var anxious: Self { .init(rawValue: "ANXIOUS") }
+        @inlinable public static var confused: Self { .init(rawValue: "CONFUSED") }
+        @inlinable public static var frustrated: Self { .init(rawValue: "FRUSTRATED") }
+        @inlinable public static var happy: Self { .init(rawValue: "HAPPY") }
+        @inlinable public static var neutral: Self { .init(rawValue: "NEUTRAL") }
+    }
+
+    public struct PersonaVoiceEngine: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var generative: Self { .init(rawValue: "GENERATIVE") }
+        @inlinable public static var neural: Self { .init(rawValue: "NEURAL") }
+        @inlinable public static var standard: Self { .init(rawValue: "STANDARD") }
     }
 
     public struct PhoneNumberCountryCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1972,6 +2275,7 @@ extension Connect {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var contact: Self { .init(rawValue: "CONTACT") }
+        @inlinable public static var contactEvaluation: Self { .init(rawValue: "CONTACT_EVALUATION") }
     }
 
     public struct PreEvaluationFilterType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2133,6 +2437,19 @@ extension Connect {
         @inlinable public static var voice: Self { .init(rawValue: "VOICE") }
     }
 
+    public struct RecordType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var completion: Self { .init(rawValue: "COMPLETION") }
+        @inlinable public static var executionStart: Self { .init(rawValue: "EXECUTION_START") }
+        @inlinable public static var initiation: Self { .init(rawValue: "INITIATION") }
+        @inlinable public static var message: Self { .init(rawValue: "MESSAGE") }
+        @inlinable public static var observation: Self { .init(rawValue: "OBSERVATION") }
+    }
+
     public struct RecordingStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -2163,6 +2480,7 @@ extension Connect {
         @inlinable public static var approved: Self { .init(rawValue: "APPROVED") }
         @inlinable public static var available: Self { .init(rawValue: "AVAILABLE") }
         @inlinable public static var deleted: Self { .init(rawValue: "DELETED") }
+        @inlinable public static var drafting: Self { .init(rawValue: "DRAFTING") }
         @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
         @inlinable public static var processing: Self { .init(rawValue: "PROCESSING") }
         @inlinable public static var rejected: Self { .init(rawValue: "REJECTED") }
@@ -2185,6 +2503,10 @@ extension Connect {
         @inlinable public static var number: Self { .init(rawValue: "NUMBER") }
         @inlinable public static var string: Self { .init(rawValue: "STRING") }
         @inlinable public static var url: Self { .init(rawValue: "URL") }
+        @inlinable public static var voicemailAnalysis: Self { .init(rawValue: "VOICEMAIL_ANALYSIS") }
+        @inlinable public static var voicemailAnalysisRedacted: Self { .init(rawValue: "VOICEMAIL_ANALYSIS_REDACTED") }
+        @inlinable public static var voicemailRecording: Self { .init(rawValue: "VOICEMAIL_RECORDING") }
+        @inlinable public static var voicemailRecordingRedacted: Self { .init(rawValue: "VOICEMAIL_RECORDING_REDACTED") }
     }
 
     public struct RehydrationType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2304,6 +2626,25 @@ extension Connect {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var standard: Self { .init(rawValue: "STANDARD") }
+    }
+
+    public struct SecurityProfileType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var awsManaged: Self { .init(rawValue: "AWS_MANAGED") }
+        @inlinable public static var customerManaged: Self { .init(rawValue: "CUSTOMER_MANAGED") }
+    }
+
+    public struct SessionEntityType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var user: Self { .init(rawValue: "USER") }
     }
 
     public struct SingleSelectQuestionRuleCategoryAutomationCondition: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2556,6 +2897,15 @@ extension Connect {
         @inlinable public static var seconds: Self { .init(rawValue: "SECONDS") }
     }
 
+    public struct UpdateOutboundEmailMessageSourceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var raw: Self { .init(rawValue: "RAW") }
+    }
+
     public struct UseCaseType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -2601,6 +2951,7 @@ extension Connect {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var `public`: Self { .init(rawValue: "PUBLIC") }
         @inlinable public static var all: Self { .init(rawValue: "ALL") }
         @inlinable public static var assigned: Self { .init(rawValue: "ASSIGNED") }
         @inlinable public static var none: Self { .init(rawValue: "NONE") }
@@ -2899,6 +3250,15 @@ extension Connect {
             }
         }
 
+        public func validate(name: String) throws {
+            switch self {
+            case .condition(let value):
+                try value.validate(name: "\(name).condition")
+            case .expression(let value):
+                try value.validate(name: "\(name).expression")
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
             case condition = "Condition"
             case expression = "Expression"
@@ -3013,6 +3373,56 @@ extension Connect {
             case numeric = "Numeric"
             case singleSelect = "SingleSelect"
             case text = "Text"
+        }
+    }
+
+    public enum EvaluationFormSingleSelectQuestionAutomationOption: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The automation option based on a condition for the single select question. Use with the CONDITION answer source type.
+        case automationRule(SingleSelectQuestionAutomationRule)
+        /// The automation option based on a rule category for the single select question.
+        case ruleCategory(SingleSelectQuestionRuleCategoryAutomation)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .automationRule:
+                let value = try container.decode(SingleSelectQuestionAutomationRule.self, forKey: .automationRule)
+                self = .automationRule(value)
+            case .ruleCategory:
+                let value = try container.decode(SingleSelectQuestionRuleCategoryAutomation.self, forKey: .ruleCategory)
+                self = .ruleCategory(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .automationRule(let value):
+                try container.encode(value, forKey: .automationRule)
+            case .ruleCategory(let value):
+                try container.encode(value, forKey: .ruleCategory)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .automationRule(let value):
+                try value.validate(name: "\(name).automationRule")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case automationRule = "AutomationRule"
+            case ruleCategory = "RuleCategory"
         }
     }
 
@@ -3155,6 +3565,14 @@ extension Connect {
         case string(StringReference)
         /// Information about the reference when the referenceType is URL. Otherwise, null.
         case url(UrlReference)
+        /// Information about the reference when the referenceType is VOICEMAIL_ANALYSIS. Otherwise, null.
+        case voicemailAnalysis(VoicemailAnalysisReference)
+        /// Information about the reference when the referenceType is VOICEMAIL_ANALYSIS_REDACTED. Otherwise, null.
+        case voicemailAnalysisRedacted(VoicemailAnalysisReference)
+        /// Information about the reference when the referenceType is VOICEMAIL_RECORDING. Otherwise, null.
+        case voicemailRecording(VoicemailRecordingReference)
+        /// Information about the reference when the referenceType is VOICEMAIL_RECORDING_REDACTED. Otherwise, null.
+        case voicemailRecordingRedacted(VoicemailRecordingReference)
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -3199,6 +3617,18 @@ extension Connect {
             case .url:
                 let value = try container.decode(UrlReference.self, forKey: .url)
                 self = .url(value)
+            case .voicemailAnalysis:
+                let value = try container.decode(VoicemailAnalysisReference.self, forKey: .voicemailAnalysis)
+                self = .voicemailAnalysis(value)
+            case .voicemailAnalysisRedacted:
+                let value = try container.decode(VoicemailAnalysisReference.self, forKey: .voicemailAnalysisRedacted)
+                self = .voicemailAnalysisRedacted(value)
+            case .voicemailRecording:
+                let value = try container.decode(VoicemailRecordingReference.self, forKey: .voicemailRecording)
+                self = .voicemailRecording(value)
+            case .voicemailRecordingRedacted:
+                let value = try container.decode(VoicemailRecordingReference.self, forKey: .voicemailRecordingRedacted)
+                self = .voicemailRecordingRedacted(value)
             }
         }
 
@@ -3214,6 +3644,10 @@ extension Connect {
             case number = "Number"
             case string = "String"
             case url = "Url"
+            case voicemailAnalysis = "VoicemailAnalysis"
+            case voicemailAnalysisRedacted = "VoicemailAnalysisRedacted"
+            case voicemailRecording = "VoicemailRecording"
+            case voicemailRecordingRedacted = "VoicemailRecordingRedacted"
         }
     }
 
@@ -3327,7 +3761,7 @@ extension Connect {
     }
 
     public struct AfterContactWorkConfig: AWSEncodableShape & AWSDecodableShape {
-        /// The ACW timeout duration in seconds. Minimum: 1 second. Maximum: 2,000,000 seconds (24 days). Enter 0 for indefinite ACW time.
+        /// The after contact work (ACW) timeout duration in seconds. Minimum: 1 second. Maximum: 2,000,000 seconds (24 days). For the CHAT channel, the maximum for a specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes. For all channels, including chat, you can enter 0 for an indefinite amount of time, meaning agents must manually choose to end ACW.
         public let afterContactWorkTimeLimit: Int?
 
         @inlinable
@@ -4042,6 +4476,28 @@ extension Connect {
             case applicationPermissions = "ApplicationPermissions"
             case namespace = "Namespace"
             case type = "Type"
+        }
+    }
+
+    public struct ApproximateDriftedResourceCount: AWSDecodableShape {
+        /// The approximate number of resources of the requested type that are not yet in sync in the Region. A value of zero means the resources are in sync.
+        public let count: Int64
+        /// The Amazon Web Services Region that the count applies to.
+        public let region: String
+        /// The time, in Unix epoch time, when the count was last calculated.
+        public let timestamp: Date
+
+        @inlinable
+        public init(count: Int64, region: String, timestamp: Date) {
+            self.count = count
+            self.region = region
+            self.timestamp = timestamp
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "Count"
+            case region = "Region"
+            case timestamp = "Timestamp"
         }
     }
 
@@ -5466,6 +5922,37 @@ extension Connect {
         }
     }
 
+    public struct AutoEvaluationParticipantSelection: AWSEncodableShape & AWSDecodableShape {
+        /// The identifiers of the participants to evaluate. Each entry can be a resource ID or an ARN of an AI agent or an Amazon Lex bot alias; version qualifiers are ignored. This field is required when SelectionMode is SPECIFIC, and is not supported when SelectionMode is ALL.
+        public let participantIdentifiers: [String]?
+        /// The type of automated participant to evaluate. If the evaluation form specifies an automated participant role, this value must match it.
+        public let participantType: AutoEvaluationParticipantType
+        /// Whether to evaluate all participants of the specified type in the contact (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+        public let selectionMode: AutoEvaluationParticipantSelectionMode
+
+        @inlinable
+        public init(participantIdentifiers: [String]? = nil, participantType: AutoEvaluationParticipantType, selectionMode: AutoEvaluationParticipantSelectionMode) {
+            self.participantIdentifiers = participantIdentifiers
+            self.participantType = participantType
+            self.selectionMode = selectionMode
+        }
+
+        public func validate(name: String) throws {
+            try self.participantIdentifiers?.forEach {
+                try validate($0, name: "participantIdentifiers[]", parent: name, max: 500)
+                try validate($0, name: "participantIdentifiers[]", parent: name, min: 1)
+            }
+            try self.validate(self.participantIdentifiers, name: "participantIdentifiers", parent: name, max: 100)
+            try self.validate(self.participantIdentifiers, name: "participantIdentifiers", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case participantIdentifiers = "ParticipantIdentifiers"
+            case participantType = "ParticipantType"
+            case selectionMode = "SelectionMode"
+        }
+    }
+
     public struct AutomaticFailConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The referenceId of the target section for auto failure.
         public let targetSection: String?
@@ -6299,6 +6786,24 @@ extension Connect {
         }
     }
 
+    public struct CaseEntry: AWSDecodableShape {
+        /// Unique identifier of the case in UUID format.
+        public let caseId: String?
+        /// A friendly number for the case. Reference numbers are not guaranteed to be unique.
+        public let caseReferenceNumber: String?
+
+        @inlinable
+        public init(caseId: String? = nil, caseReferenceNumber: String? = nil) {
+            self.caseId = caseId
+            self.caseReferenceNumber = caseReferenceNumber
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseId = "CaseId"
+            case caseReferenceNumber = "CaseReferenceNumber"
+        }
+    }
+
     public struct CaseSlaConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Unique identifier of a Case field.
         public let fieldId: String?
@@ -6340,6 +6845,42 @@ extension Connect {
             case targetFieldValues = "TargetFieldValues"
             case targetSlaMinutes = "TargetSlaMinutes"
             case type = "Type"
+        }
+    }
+
+    public struct CategoriesAttributeAndCondition: AWSEncodableShape {
+        /// A list of tag conditions. All of the tag conditions must be met for the condition to match.
+        public let tagConditions: [TagCondition]?
+
+        @inlinable
+        public init(tagConditions: [TagCondition]? = nil) {
+            self.tagConditions = tagConditions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tagConditions = "TagConditions"
+        }
+    }
+
+    public struct CategoriesAttributeFilter: AWSEncodableShape {
+        /// A condition that the filter evaluates using AND logic. A category segment matches only when all of the tag conditions in the condition are met.
+        public let andCondition: CategoriesAttributeAndCondition?
+        /// A list of conditions that the filter evaluates using OR logic. A category segment matches when at least one of the conditions in the list is met.
+        public let orConditions: [CategoriesAttributeAndCondition]?
+        /// A single tag condition that a category segment must match. The category's rule must have the specified tag key and value.
+        public let tagCondition: TagCondition?
+
+        @inlinable
+        public init(andCondition: CategoriesAttributeAndCondition? = nil, orConditions: [CategoriesAttributeAndCondition]? = nil, tagCondition: TagCondition? = nil) {
+            self.andCondition = andCondition
+            self.orConditions = orConditions
+            self.tagCondition = tagCondition
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case andCondition = "AndCondition"
+            case orConditions = "OrConditions"
+            case tagCondition = "TagCondition"
         }
     }
 
@@ -6760,6 +7301,8 @@ extension Connect {
         /// The attributes of the contact.
         public let attributes: [String: String]?
         public let campaign: Campaign?
+        /// A list of cases associated with the contact. This field is populated when one or more cases have been linked to the contact.
+        public let cases: [CaseEntry]?
         /// How the contact reached your contact center.
         public let channel: Channel?
         /// Information about how agent, bot, and customer interact in a chat contact.
@@ -6772,6 +7315,8 @@ extension Connect {
         public let contactDetails: ContactDetails?
         /// Information about the contact evaluations where the key is the FormId, which is a unique identifier for the form.
         public let contactEvaluations: [String: ContactEvaluation]?
+        /// Information about the conversational analytics configuration applied to the contact. This field is present only for contacts where conversational analytics is enabled in the contact flow.
+        public let contactLens: ContactLens?
         /// Information about the Customer on the contact.
         public let customer: Customer?
         /// The customer or external third party participant endpoint.
@@ -6842,23 +7387,27 @@ extension Connect {
         public let totalPauseCount: Int?
         /// Total pause duration for a contact in seconds.
         public let totalPauseDurationInSeconds: Int?
+        /// If one or more voicemails were recorded for the contact, this contains information about the voicemails.
+        public let voicemailInfo: VoicemailInfo?
         /// Information about Connect Customer Wisdom.
         public let wisdomInfo: WisdomInfo?
 
         @inlinable
-        public init(additionalEmailRecipients: AdditionalEmailRecipients? = nil, agentInfo: AgentInfo? = nil, answeringMachineDetectionStatus: AnsweringMachineDetectionStatus? = nil, arn: String? = nil, attributes: [String: String]? = nil, campaign: Campaign? = nil, channel: Channel? = nil, chatMetrics: ChatMetrics? = nil, connectedToSystemTimestamp: Date? = nil, contactAssociationId: String? = nil, contactDetails: ContactDetails? = nil, contactEvaluations: [String: ContactEvaluation]? = nil, customer: Customer? = nil, customerEndpoint: EndpointInfo? = nil, customerId: String? = nil, customerVoiceActivity: CustomerVoiceActivity? = nil, description: String? = nil, disconnectDetails: DisconnectDetails? = nil, disconnectReason: String? = nil, disconnectTimestamp: Date? = nil, globalResiliencyMetadata: GlobalResiliencyMetadata? = nil, id: String? = nil, initialContactId: String? = nil, initiationMethod: ContactInitiationMethod? = nil, initiationTimestamp: Date? = nil, lastPausedTimestamp: Date? = nil, lastResumedTimestamp: Date? = nil, lastUpdateTimestamp: Date? = nil, name: String? = nil, nextContacts: [NextContactEntry]? = nil, outboundStrategy: OutboundStrategy? = nil, previousContactId: String? = nil, qualityMetrics: QualityMetrics? = nil, queueInfo: QueueInfo? = nil, queuePriority: Int64? = nil, queueTimeAdjustmentSeconds: Int? = nil, recordings: [RecordingInfo]? = nil, relatedContactId: String? = nil, ringStartTimestamp: Date? = nil, routingCriteria: RoutingCriteria? = nil, scheduledTimestamp: Date? = nil, segmentAttributes: [String: SegmentAttributeValue]? = nil, systemEndpoint: EndpointInfo? = nil, tags: [String: String]? = nil, taskTemplateInfo: TaskTemplateInfoV2? = nil, totalPauseCount: Int? = nil, totalPauseDurationInSeconds: Int? = nil, wisdomInfo: WisdomInfo? = nil) {
+        public init(additionalEmailRecipients: AdditionalEmailRecipients? = nil, agentInfo: AgentInfo? = nil, answeringMachineDetectionStatus: AnsweringMachineDetectionStatus? = nil, arn: String? = nil, attributes: [String: String]? = nil, campaign: Campaign? = nil, cases: [CaseEntry]? = nil, channel: Channel? = nil, chatMetrics: ChatMetrics? = nil, connectedToSystemTimestamp: Date? = nil, contactAssociationId: String? = nil, contactDetails: ContactDetails? = nil, contactEvaluations: [String: ContactEvaluation]? = nil, contactLens: ContactLens? = nil, customer: Customer? = nil, customerEndpoint: EndpointInfo? = nil, customerId: String? = nil, customerVoiceActivity: CustomerVoiceActivity? = nil, description: String? = nil, disconnectDetails: DisconnectDetails? = nil, disconnectReason: String? = nil, disconnectTimestamp: Date? = nil, globalResiliencyMetadata: GlobalResiliencyMetadata? = nil, id: String? = nil, initialContactId: String? = nil, initiationMethod: ContactInitiationMethod? = nil, initiationTimestamp: Date? = nil, lastPausedTimestamp: Date? = nil, lastResumedTimestamp: Date? = nil, lastUpdateTimestamp: Date? = nil, name: String? = nil, nextContacts: [NextContactEntry]? = nil, outboundStrategy: OutboundStrategy? = nil, previousContactId: String? = nil, qualityMetrics: QualityMetrics? = nil, queueInfo: QueueInfo? = nil, queuePriority: Int64? = nil, queueTimeAdjustmentSeconds: Int? = nil, recordings: [RecordingInfo]? = nil, relatedContactId: String? = nil, ringStartTimestamp: Date? = nil, routingCriteria: RoutingCriteria? = nil, scheduledTimestamp: Date? = nil, segmentAttributes: [String: SegmentAttributeValue]? = nil, systemEndpoint: EndpointInfo? = nil, tags: [String: String]? = nil, taskTemplateInfo: TaskTemplateInfoV2? = nil, totalPauseCount: Int? = nil, totalPauseDurationInSeconds: Int? = nil, voicemailInfo: VoicemailInfo? = nil, wisdomInfo: WisdomInfo? = nil) {
             self.additionalEmailRecipients = additionalEmailRecipients
             self.agentInfo = agentInfo
             self.answeringMachineDetectionStatus = answeringMachineDetectionStatus
             self.arn = arn
             self.attributes = attributes
             self.campaign = campaign
+            self.cases = cases
             self.channel = channel
             self.chatMetrics = chatMetrics
             self.connectedToSystemTimestamp = connectedToSystemTimestamp
             self.contactAssociationId = contactAssociationId
             self.contactDetails = contactDetails
             self.contactEvaluations = contactEvaluations
+            self.contactLens = contactLens
             self.customer = customer
             self.customerEndpoint = customerEndpoint
             self.customerId = customerId
@@ -6894,6 +7443,7 @@ extension Connect {
             self.taskTemplateInfo = taskTemplateInfo
             self.totalPauseCount = totalPauseCount
             self.totalPauseDurationInSeconds = totalPauseDurationInSeconds
+            self.voicemailInfo = voicemailInfo
             self.wisdomInfo = wisdomInfo
         }
 
@@ -6904,12 +7454,14 @@ extension Connect {
             case arn = "Arn"
             case attributes = "Attributes"
             case campaign = "Campaign"
+            case cases = "Cases"
             case channel = "Channel"
             case chatMetrics = "ChatMetrics"
             case connectedToSystemTimestamp = "ConnectedToSystemTimestamp"
             case contactAssociationId = "ContactAssociationId"
             case contactDetails = "ContactDetails"
             case contactEvaluations = "ContactEvaluations"
+            case contactLens = "ContactLens"
             case customer = "Customer"
             case customerEndpoint = "CustomerEndpoint"
             case customerId = "CustomerId"
@@ -6945,6 +7497,7 @@ extension Connect {
             case taskTemplateInfo = "TaskTemplateInfo"
             case totalPauseCount = "TotalPauseCount"
             case totalPauseDurationInSeconds = "TotalPauseDurationInSeconds"
+            case voicemailInfo = "VoicemailInfo"
             case wisdomInfo = "WisdomInfo"
         }
     }
@@ -6998,6 +7551,24 @@ extension Connect {
             case name = "Name"
             case status = "Status"
             case value = "Value"
+        }
+    }
+
+    public struct ContactAnalysisReferenceState: AWSDecodableShape {
+        /// The status of conversational analytics processing for the contact. Valid values:    REQUESTED – Analysis has been requested for the contact and has not finished.    COMPLETED – Analysis finished successfully.    FAILED – Analysis did not finish successfully. See StatusReason for the cause.
+        public let status: String?
+        /// The reason for the current analysis status. This value is populated only when the status is FAILED.
+        public let statusReason: String?
+
+        @inlinable
+        public init(status: String? = nil, statusReason: String? = nil) {
+            self.status = status
+            self.statusReason = statusReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+            case statusReason = "StatusReason"
         }
     }
 
@@ -7296,6 +7867,86 @@ extension Connect {
             case type = "Type"
             case version = "Version"
             case versionDescription = "VersionDescription"
+        }
+    }
+
+    public struct ContactFlowAliasInfo: AWSDecodableShape {
+        /// The identifier of the alias.
+        public let aliasId: String?
+        /// The Amazon Resource Name (ARN) of the flow.
+        public let contactFlowArn: String?
+        /// The identifier of the flow.
+        public let contactFlowId: String?
+        /// The description of the alias.
+        public let description: String?
+        /// The Amazon Web Services Region where this resource was last modified.
+        public let lastModifiedRegion: String?
+        /// The timestamp when this resource was last modified.
+        public let lastModifiedTime: Date?
+        /// The name of the alias.
+        public let name: String?
+        /// The version of the flow.
+        public let version: Int64?
+
+        @inlinable
+        public init(aliasId: String? = nil, contactFlowArn: String? = nil, contactFlowId: String? = nil, description: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, version: Int64? = nil) {
+            self.aliasId = aliasId
+            self.contactFlowArn = contactFlowArn
+            self.contactFlowId = contactFlowId
+            self.description = description
+            self.lastModifiedRegion = lastModifiedRegion
+            self.lastModifiedTime = lastModifiedTime
+            self.name = name
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aliasId = "AliasId"
+            case contactFlowArn = "ContactFlowArn"
+            case contactFlowId = "ContactFlowId"
+            case description = "Description"
+            case lastModifiedRegion = "LastModifiedRegion"
+            case lastModifiedTime = "LastModifiedTime"
+            case name = "Name"
+            case version = "Version"
+        }
+    }
+
+    public struct ContactFlowAliasSummary: AWSDecodableShape {
+        /// The description of the alias.
+        public let aliasDescription: String?
+        /// The identifier of the alias.
+        public let aliasId: String?
+        /// The name of the alias.
+        public let aliasName: String?
+        /// The Amazon Resource Name (ARN) of the flow alias.
+        public let arn: String?
+        /// The Amazon Web Services Region where this resource was last modified.
+        public let lastModifiedRegion: String?
+        /// The timestamp when this resource was last modified.
+        public let lastModifiedTime: Date?
+        /// The version of the flow.
+        public let version: Int64?
+
+        @inlinable
+        public init(aliasDescription: String? = nil, aliasId: String? = nil, aliasName: String? = nil, arn: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, version: Int64? = nil) {
+            self.aliasDescription = aliasDescription
+            self.aliasId = aliasId
+            self.aliasName = aliasName
+            self.arn = arn
+            self.lastModifiedRegion = lastModifiedRegion
+            self.lastModifiedTime = lastModifiedTime
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aliasDescription = "AliasDescription"
+            case aliasId = "AliasId"
+            case aliasName = "AliasName"
+            case arn = "Arn"
+            case lastModifiedRegion = "LastModifiedRegion"
+            case lastModifiedTime = "LastModifiedTime"
+            case version = "Version"
         }
     }
 
@@ -7669,24 +8320,114 @@ extension Connect {
     }
 
     public struct ContactFlowVersionSummary: AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of the view version.
+        /// The Amazon Resource Name (ARN) of the flow version.
         public let arn: String?
+        /// The Amazon Web Services Region where this resource was last modified.
+        public let lastModifiedRegion: String?
+        /// The timestamp when this resource was last modified.
+        public let lastModifiedTime: Date?
         /// The identifier of the flow version.
         public let version: Int64?
         /// The description of the flow version.
         public let versionDescription: String?
 
         @inlinable
-        public init(arn: String? = nil, version: Int64? = nil, versionDescription: String? = nil) {
+        public init(arn: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, version: Int64? = nil, versionDescription: String? = nil) {
             self.arn = arn
+            self.lastModifiedRegion = lastModifiedRegion
+            self.lastModifiedTime = lastModifiedTime
             self.version = version
             self.versionDescription = versionDescription
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
+            case lastModifiedRegion = "LastModifiedRegion"
+            case lastModifiedTime = "LastModifiedTime"
             case version = "Version"
             case versionDescription = "VersionDescription"
+        }
+    }
+
+    public struct ContactLens: AWSDecodableShape {
+        /// The conversational analytics configuration applied to the contact.
+        public let conversationalAnalytics: ConversationalAnalytics?
+
+        @inlinable
+        public init(conversationalAnalytics: ConversationalAnalytics? = nil) {
+            self.conversationalAnalytics = conversationalAnalytics
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case conversationalAnalytics = "ConversationalAnalytics"
+        }
+    }
+
+    public struct ContactLensChannelConfiguration: AWSDecodableShape {
+        /// The conversational analytics modes enabled for the channel. Valid values:    RealTime – Real-time analysis is enabled during the contact. Voice channel only.    PostContact – Post-contact analysis is enabled after the contact ends. Voice channel only.    ContactLens – Conversational analytics is enabled for the contact. Chat channel only.
+        public let analyticsModes: [String]?
+
+        @inlinable
+        public init(analyticsModes: [String]? = nil) {
+            self.analyticsModes = analyticsModes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analyticsModes = "AnalyticsModes"
+        }
+    }
+
+    public struct ContactLensRedactionConfiguration: AWSDecodableShape {
+        /// Specifies whether redaction is enabled for sensitive data, such as personal information, in the conversational analytics output. Valid values:    Enable – Redaction is applied according to the other values in this object.    Disable – Redaction is not applied, and all other values in this object are ignored.
+        public let behavior: String?
+        /// The entity types to redact from the transcript (for example, NAME, EMAIL, ADDRESS).
+        public let entities: [String]?
+        /// How sensitive information is masked in the transcript. Valid values:    PII – All redacted entities are replaced with the [PII] string.    EntityType – All redacted entities are replaced with the label of the entity. For example, when the EMAIL entity is configured for redaction, emails in the transcript are replaced with the [EMAIL] string.
+        public let maskMode: String?
+        /// The redaction policy that determines which versions of the transcript are stored. Valid values:    None – No redaction is applied.    RedactedOnly – Only the redacted transcript is stored.    RedactedAndOriginal – Both the redacted and the original transcript are stored.
+        public let policy: String?
+
+        @inlinable
+        public init(behavior: String? = nil, entities: [String]? = nil, maskMode: String? = nil, policy: String? = nil) {
+            self.behavior = behavior
+            self.entities = entities
+            self.maskMode = maskMode
+            self.policy = policy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case behavior = "Behavior"
+            case entities = "Entities"
+            case maskMode = "MaskMode"
+            case policy = "Policy"
+        }
+    }
+
+    public struct ContactLensSentimentConfiguration: AWSDecodableShape {
+        /// Specifies whether sentiment analysis is enabled for the contact. The default value is Disable. Valid values:    Enable – Sentiment analysis is performed on the contact.    Disable – Sentiment analysis is not performed on the contact.
+        public let behavior: String?
+
+        @inlinable
+        public init(behavior: String? = nil) {
+            self.behavior = behavior
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case behavior = "Behavior"
+        }
+    }
+
+    public struct ContactLensSummaryConfiguration: AWSDecodableShape {
+        /// The conversational analytics summary modes enabled for the contact. Valid values: PostContact | AutomatedInteraction | ContactChain.
+        public let summaryModes: [String]?
+
+        @inlinable
+        public init(summaryModes: [String]? = nil) {
+            self.summaryModes = summaryModes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case summaryModes = "SummaryModes"
         }
     }
 
@@ -7960,6 +8701,62 @@ extension Connect {
         }
     }
 
+    public struct ConversationalAnalytics: AWSDecodableShape {
+        /// The conversational analytics settings that apply to the contact.
+        public let configuration: ConversationalAnalyticsConfiguration?
+        /// The current state of conversational analytics processing for the contact.
+        public let contactAnalysisReferenceState: ContactAnalysisReferenceState?
+
+        @inlinable
+        public init(configuration: ConversationalAnalyticsConfiguration? = nil, contactAnalysisReferenceState: ContactAnalysisReferenceState? = nil) {
+            self.configuration = configuration
+            self.contactAnalysisReferenceState = contactAnalysisReferenceState
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "Configuration"
+            case contactAnalysisReferenceState = "ContactAnalysisReferenceState"
+        }
+    }
+
+    public struct ConversationalAnalyticsConfiguration: AWSDecodableShape {
+        /// The per-channel conversational analytics settings for the contact.
+        public let channelConfiguration: ContactLensChannelConfiguration?
+        /// Specifies whether conversational analytics is enabled for the contact.
+        public let enabled: Bool?
+        /// The language locale that conversational analytics uses to analyze the contact (for example, en-US).
+        public let languageLocale: String?
+        /// The language locales that conversational analytics uses to analyze the contact (for example, en-US and es-ES).
+        public let languageLocales: [String]?
+        /// The redaction configuration for the contact transcript.
+        public let redactionConfiguration: ContactLensRedactionConfiguration?
+        /// The sentiment analysis configuration for the contact.
+        public let sentimentConfiguration: ContactLensSentimentConfiguration?
+        /// The summary configuration for the contact.
+        public let summaryConfiguration: ContactLensSummaryConfiguration?
+
+        @inlinable
+        public init(channelConfiguration: ContactLensChannelConfiguration? = nil, enabled: Bool? = nil, languageLocale: String? = nil, languageLocales: [String]? = nil, redactionConfiguration: ContactLensRedactionConfiguration? = nil, sentimentConfiguration: ContactLensSentimentConfiguration? = nil, summaryConfiguration: ContactLensSummaryConfiguration? = nil) {
+            self.channelConfiguration = channelConfiguration
+            self.enabled = enabled
+            self.languageLocale = languageLocale
+            self.languageLocales = languageLocales
+            self.redactionConfiguration = redactionConfiguration
+            self.sentimentConfiguration = sentimentConfiguration
+            self.summaryConfiguration = summaryConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case channelConfiguration = "ChannelConfiguration"
+            case enabled = "Enabled"
+            case languageLocale = "LanguageLocale"
+            case languageLocales = "LanguageLocales"
+            case redactionConfiguration = "RedactionConfiguration"
+            case sentimentConfiguration = "SentimentConfiguration"
+            case summaryConfiguration = "SummaryConfiguration"
+        }
+    }
+
     public struct CreateAgentStatusRequest: AWSEncodableShape {
         /// The description of the status.
         public let description: String?
@@ -8219,6 +9016,70 @@ extension Connect {
         private enum CodingKeys: String, CodingKey {
             case fields = "Fields"
             case templateId = "TemplateId"
+        }
+    }
+
+    public struct CreateContactFlowAliasRequest: AWSEncodableShape {
+        /// The name of the alias.
+        public let aliasName: String
+        /// The identifier of the flow.
+        public let contactFlowId: String
+        /// The version of the flow.
+        public let contactFlowVersion: Int64
+        /// The description of the alias.
+        public let description: String?
+        /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
+        public let instanceId: String
+
+        @inlinable
+        public init(aliasName: String, contactFlowId: String, contactFlowVersion: Int64, description: String? = nil, instanceId: String) {
+            self.aliasName = aliasName
+            self.contactFlowId = contactFlowId
+            self.contactFlowVersion = contactFlowVersion
+            self.description = description
+            self.instanceId = instanceId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.aliasName, forKey: .aliasName)
+            request.encodePath(self.contactFlowId, key: "ContactFlowId")
+            try container.encode(self.contactFlowVersion, forKey: .contactFlowVersion)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.instanceId, key: "InstanceId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.aliasName, name: "aliasName", parent: name, min: 1)
+            try self.validate(self.contactFlowVersion, name: "contactFlowVersion", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, max: 250)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "^(arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aliasName = "AliasName"
+            case contactFlowVersion = "ContactFlowVersion"
+            case description = "Description"
+        }
+    }
+
+    public struct CreateContactFlowAliasResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the flow.
+        public let contactFlowArn: String?
+        /// The identifier of the alias.
+        public let id: String?
+
+        @inlinable
+        public init(contactFlowArn: String? = nil, id: String? = nil) {
+            self.contactFlowArn = contactFlowArn
+            self.id = id
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contactFlowArn = "ContactFlowArn"
+            case id = "Id"
         }
     }
 
@@ -9654,7 +10515,7 @@ extension Connect {
         public func validate(name: String) throws {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 500)
             try self.content.forEach {
-                try validate($0.value, name: "content[\"\($0.key)\"]", parent: name, max: 500)
+                try validate($0.value, name: "content[\"\($0.key)\"]", parent: name, max: 3000)
             }
             try self.validate(self.instanceId, name: "instanceId", parent: name, max: 100)
             try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
@@ -10553,6 +11414,8 @@ extension Connect {
         public let constraints: TaskTemplateConstraints?
         /// The identifier of the flow that runs by default when a task is created by referencing this template. Although this parameter is marked as optional, the request must contain either a ContactFlowId or a field of type QUICK_CONNECT.
         public let contactFlowId: String?
+        /// The event hooks that are set on tasks created by using this template.
+        public let contactHooks: TaskTemplateContactHooks?
         /// The default values for fields when a task is created by referencing this template.
         public let defaults: TaskTemplateDefaults?
         /// The description of the task template.
@@ -10571,10 +11434,11 @@ extension Connect {
         public let status: TaskTemplateStatus?
 
         @inlinable
-        public init(clientToken: String? = CreateTaskTemplateRequest.idempotencyToken(), constraints: TaskTemplateConstraints? = nil, contactFlowId: String? = nil, defaults: TaskTemplateDefaults? = nil, description: String? = nil, fields: [TaskTemplateField], instanceId: String, name: String, selfAssignFlowId: String? = nil, status: TaskTemplateStatus? = nil) {
+        public init(clientToken: String? = CreateTaskTemplateRequest.idempotencyToken(), constraints: TaskTemplateConstraints? = nil, contactFlowId: String? = nil, contactHooks: TaskTemplateContactHooks? = nil, defaults: TaskTemplateDefaults? = nil, description: String? = nil, fields: [TaskTemplateField], instanceId: String, name: String, selfAssignFlowId: String? = nil, status: TaskTemplateStatus? = nil) {
             self.clientToken = clientToken
             self.constraints = constraints
             self.contactFlowId = contactFlowId
+            self.contactHooks = contactHooks
             self.defaults = defaults
             self.description = description
             self.fields = fields
@@ -10590,6 +11454,7 @@ extension Connect {
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.constraints, forKey: .constraints)
             try container.encodeIfPresent(self.contactFlowId, forKey: .contactFlowId)
+            try container.encodeIfPresent(self.contactHooks, forKey: .contactHooks)
             try container.encodeIfPresent(self.defaults, forKey: .defaults)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encode(self.fields, forKey: .fields)
@@ -10603,6 +11468,7 @@ extension Connect {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 500)
             try self.constraints?.validate(name: "\(name).constraints")
             try self.validate(self.contactFlowId, name: "contactFlowId", parent: name, max: 500)
+            try self.contactHooks?.validate(name: "\(name).contactHooks")
             try self.defaults?.validate(name: "\(name).defaults")
             try self.validate(self.description, name: "description", parent: name, max: 255)
             try self.validate(self.description, name: "description", parent: name, min: 1)
@@ -10620,6 +11486,7 @@ extension Connect {
             case clientToken = "ClientToken"
             case constraints = "Constraints"
             case contactFlowId = "ContactFlowId"
+            case contactHooks = "ContactHooks"
             case defaults = "Defaults"
             case description = "Description"
             case fields = "Fields"
@@ -10667,13 +11534,15 @@ extension Connect {
         public let name: String
         /// Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.
         public let status: TestCaseStatus?
+        /// The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set Enabled to true and the test case status to PUBLISHED, you must provide a Persona with a Name, and a Scenario with a Name, Goal, and ExpectedOutcome. If the test case status is SAVED, you can provide a partial configuration.
+        public let syntheticCustomerConfiguration: SyntheticCustomerConfiguration?
         /// The tags used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// Id of the test case if you want to create it in a replica region using Amazon Connect Global Resiliency
         public let testCaseId: String?
 
         @inlinable
-        public init(content: String, description: String? = nil, entryPoint: TestCaseEntryPoint? = nil, initializationData: String? = nil, instanceId: String, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String, status: TestCaseStatus? = nil, tags: [String: String]? = nil, testCaseId: String? = nil) {
+        public init(content: String, description: String? = nil, entryPoint: TestCaseEntryPoint? = nil, initializationData: String? = nil, instanceId: String, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String, status: TestCaseStatus? = nil, syntheticCustomerConfiguration: SyntheticCustomerConfiguration? = nil, tags: [String: String]? = nil, testCaseId: String? = nil) {
             self.content = content
             self.description = description
             self.entryPoint = entryPoint
@@ -10683,6 +11552,7 @@ extension Connect {
             self.lastModifiedTime = lastModifiedTime
             self.name = name
             self.status = status
+            self.syntheticCustomerConfiguration = syntheticCustomerConfiguration
             self.tags = tags
             self.testCaseId = testCaseId
         }
@@ -10699,6 +11569,7 @@ extension Connect {
             request.encodeHeader(self._lastModifiedTime, key: "x-amz-last-modified-time")
             try container.encode(self.name, forKey: .name)
             try container.encodeIfPresent(self.status, forKey: .status)
+            try container.encodeIfPresent(self.syntheticCustomerConfiguration, forKey: .syntheticCustomerConfiguration)
             try container.encodeIfPresent(self.tags, forKey: .tags)
             request.encodeHeader(self.testCaseId, key: "x-amz-resource-id")
         }
@@ -10710,6 +11581,7 @@ extension Connect {
             try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "^(arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
             try self.validate(self.lastModifiedRegion, name: "lastModifiedRegion", parent: name, pattern: "^[a-z]{2}(-[a-z]+){1,2}(-[0-9])?$")
             try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.syntheticCustomerConfiguration?.validate(name: "\(name).syntheticCustomerConfiguration")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -10728,6 +11600,7 @@ extension Connect {
             case initializationData = "InitializationData"
             case name = "Name"
             case status = "Status"
+            case syntheticCustomerConfiguration = "SyntheticCustomerConfiguration"
             case tags = "Tags"
         }
     }
@@ -12275,6 +13148,40 @@ extension Connect {
         }
     }
 
+    public struct DeleteAllEntitySessionsRequest: AWSEncodableShape {
+        /// The identifier of the entity whose sessions you want to delete. For USER, use the user ID or the user ARN.
+        public let entityId: String
+        /// The type of entity whose sessions you want to delete.  The only valid value is USER, which signs out a user in your Connect Customer instance.
+        public let entityType: SessionEntityType
+        /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
+        public let instanceId: String
+
+        @inlinable
+        public init(entityId: String, entityType: SessionEntityType, instanceId: String) {
+            self.entityId = entityId
+            self.entityType = entityType
+            self.instanceId = instanceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.entityId, name: "entityId", parent: name, max: 256)
+            try self.validate(self.entityId, name: "entityId", parent: name, min: 1)
+            try self.validate(self.entityId, name: "entityId", parent: name, pattern: ".*")
+            try self.validate(self.instanceId, name: "instanceId", parent: name, max: 100)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entityId = "EntityId"
+            case entityType = "EntityType"
+            case instanceId = "InstanceId"
+        }
+    }
+
+    public struct DeleteAllEntitySessionsResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteAttachedFileRequest: AWSEncodableShape {
         /// The resource to which the attached file is (being) uploaded to. The supported resources are Cases, Email, and Task.  This value must be a valid ARN.
         public let associatedResourceArn: String
@@ -12378,6 +13285,44 @@ extension Connect {
         }
 
         private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteContactFlowAliasRequest: AWSEncodableShape {
+        /// The identifier of the alias.
+        public let aliasId: String
+        /// The identifier of the flow.
+        public let contactFlowId: String
+        /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
+        public let instanceId: String
+
+        @inlinable
+        public init(aliasId: String, contactFlowId: String, instanceId: String) {
+            self.aliasId = aliasId
+            self.contactFlowId = contactFlowId
+            self.instanceId = instanceId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.aliasId, key: "AliasId")
+            request.encodePath(self.contactFlowId, key: "ContactFlowId")
+            request.encodePath(self.instanceId, key: "InstanceId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.aliasId, name: "aliasId", parent: name, max: 500)
+            try self.validate(self.aliasId, name: "aliasId", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, max: 250)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "^(arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteContactFlowAliasResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct DeleteContactFlowModuleAliasRequest: AWSEncodableShape {
@@ -13774,6 +14719,54 @@ extension Connect {
         private enum CodingKeys: String, CodingKey {
             case evaluation = "Evaluation"
             case evaluationForm = "EvaluationForm"
+        }
+    }
+
+    public struct DescribeContactFlowAliasRequest: AWSEncodableShape {
+        /// The identifier of the alias.
+        public let aliasId: String
+        /// The identifier of the flow.
+        public let contactFlowId: String
+        /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
+        public let instanceId: String
+
+        @inlinable
+        public init(aliasId: String, contactFlowId: String, instanceId: String) {
+            self.aliasId = aliasId
+            self.contactFlowId = contactFlowId
+            self.instanceId = instanceId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.aliasId, key: "AliasId")
+            request.encodePath(self.contactFlowId, key: "ContactFlowId")
+            request.encodePath(self.instanceId, key: "InstanceId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.aliasId, name: "aliasId", parent: name, max: 500)
+            try self.validate(self.aliasId, name: "aliasId", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, max: 250)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "^(arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DescribeContactFlowAliasResponse: AWSDecodableShape {
+        /// Information about the flow alias.
+        public let contactFlowAlias: ContactFlowAliasInfo?
+
+        @inlinable
+        public init(contactFlowAlias: ContactFlowAliasInfo? = nil) {
+            self.contactFlowAlias = contactFlowAlias
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contactFlowAlias = "ContactFlowAlias"
         }
     }
 
@@ -16308,6 +17301,10 @@ extension Connect {
         }
     }
 
+    public struct EndAssociatedEmailsActionDefinition: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
     public struct EndAssociatedTasksActionDefinition: AWSEncodableShape & AWSDecodableShape {
         public init() {}
     }
@@ -16456,6 +17453,8 @@ extension Connect {
         public let evaluationId: String
         /// Type of the evaluation.
         public let evaluationType: EvaluationType?
+        /// A map of item (section or question) identifiers to their enablement status, computed by the service from each item's conditional enablement configuration. Disabled items are excluded from scoring. Valid values: ENABLED | DISABLED.
+        public let itemEnablementStatus: [String: EvaluationEnablementStatus]?
         /// The timestamp for when the evaluation was last updated.
         public let lastModifiedTime: Date
         /// Metadata about the contact evaluation.
@@ -16464,22 +17463,29 @@ extension Connect {
         public let notes: [String: EvaluationNote]
         /// A map of item (section or question) identifiers to score value.
         public let scores: [String: EvaluationScore]?
+        /// The aggregate status of resolving the external source data (such as Contact Lens analysis and AI metrics) that is used by conditional enablement in the evaluation. Source data is resolved asynchronously after the evaluation is started. While a source is pending or after it fails to resolve, conditions that depend on it evaluate to the item's DefaultAction. Valid values:    PENDING - One or more sources have not been resolved yet. Call DescribeContactEvaluation again to get updated ItemEnablementStatus values.    RESOLVED - All sources have been resolved.    FAILED - One or more sources could not be resolved. Dependent conditions use the item's DefaultAction.
+        public let sourceResolutionStatus: EvaluationItemResolutionStatus?
+        /// The resolved values of the external sources (such as contact data, evaluation metadata, form metadata, and AI metrics) that are used by the conditions in the evaluation form. You can use these values to evaluate the conditions against the current answers without calling DescribeContactEvaluation again.
+        public let sourceValues: [EvaluationResolvedSource]?
         /// The status of the contact evaluation.
         public let status: EvaluationStatus
         /// The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.
         public let tags: [String: String]?
 
         @inlinable
-        public init(answers: [String: EvaluationAnswerOutput], createdTime: Date, evaluationArn: String, evaluationId: String, evaluationType: EvaluationType? = nil, lastModifiedTime: Date, metadata: EvaluationMetadata, notes: [String: EvaluationNote], scores: [String: EvaluationScore]? = nil, status: EvaluationStatus, tags: [String: String]? = nil) {
+        public init(answers: [String: EvaluationAnswerOutput], createdTime: Date, evaluationArn: String, evaluationId: String, evaluationType: EvaluationType? = nil, itemEnablementStatus: [String: EvaluationEnablementStatus]? = nil, lastModifiedTime: Date, metadata: EvaluationMetadata, notes: [String: EvaluationNote], scores: [String: EvaluationScore]? = nil, sourceResolutionStatus: EvaluationItemResolutionStatus? = nil, sourceValues: [EvaluationResolvedSource]? = nil, status: EvaluationStatus, tags: [String: String]? = nil) {
             self.answers = answers
             self.createdTime = createdTime
             self.evaluationArn = evaluationArn
             self.evaluationId = evaluationId
             self.evaluationType = evaluationType
+            self.itemEnablementStatus = itemEnablementStatus
             self.lastModifiedTime = lastModifiedTime
             self.metadata = metadata
             self.notes = notes
             self.scores = scores
+            self.sourceResolutionStatus = sourceResolutionStatus
+            self.sourceValues = sourceValues
             self.status = status
             self.tags = tags
         }
@@ -16490,10 +17496,13 @@ extension Connect {
             case evaluationArn = "EvaluationArn"
             case evaluationId = "EvaluationId"
             case evaluationType = "EvaluationType"
+            case itemEnablementStatus = "ItemEnablementStatus"
             case lastModifiedTime = "LastModifiedTime"
             case metadata = "Metadata"
             case notes = "Notes"
             case scores = "Scores"
+            case sourceResolutionStatus = "SourceResolutionStatus"
+            case sourceValues = "SourceValues"
             case status = "Status"
             case tags = "Tags"
         }
@@ -16619,7 +17628,7 @@ extension Connect {
         }
     }
 
-    public struct EvaluationContactParticipant: AWSDecodableShape {
+    public struct EvaluationContactParticipant: AWSEncodableShape & AWSDecodableShape {
         /// The identifier for the contact participant.
         public let contactParticipantId: String?
         /// The role of the contact participant.
@@ -16629,6 +17638,11 @@ extension Connect {
         public init(contactParticipantId: String? = nil, contactParticipantRole: ContactParticipantRole? = nil) {
             self.contactParticipantId = contactParticipantId
             self.contactParticipantRole = contactParticipantRole
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contactParticipantId, name: "contactParticipantId", parent: name, max: 500)
+            try self.validate(self.contactParticipantId, name: "contactParticipantId", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -16846,13 +17860,19 @@ extension Connect {
     public struct EvaluationFormItemEnablementCondition: AWSEncodableShape & AWSDecodableShape {
         /// Operands of the enablement condition.
         public let operands: [EvaluationFormItemEnablementConditionOperand]
-        /// The operator to be used to be applied to operands if more than one provided.
+        /// The operator to apply to the operands when more than one operand is provided.
         public let `operator`: EvaluationFormItemEnablementOperator?
 
         @inlinable
         public init(operands: [EvaluationFormItemEnablementConditionOperand], operator: EvaluationFormItemEnablementOperator? = nil) {
             self.operands = operands
             self.`operator` = `operator`
+        }
+
+        public func validate(name: String) throws {
+            try self.operands.forEach {
+                try $0.validate(name: "\(name).operands[]")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -16862,11 +17882,11 @@ extension Connect {
     }
 
     public struct EvaluationFormItemEnablementConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// An enablement action that if condition is satisfied.
+        /// The enablement action to apply if the condition is satisfied.
         public let action: EvaluationFormItemEnablementAction
         /// A condition for item enablement configuration.
         public let condition: EvaluationFormItemEnablementCondition
-        /// An enablement action that if condition is not satisfied.
+        /// The enablement action to apply if the condition is not satisfied. This action is also applied when the condition depends on an external source that is still pending or could not be resolved.
         public let defaultAction: EvaluationFormItemEnablementAction?
 
         @inlinable
@@ -16874,6 +17894,10 @@ extension Connect {
             self.action = action
             self.condition = condition
             self.defaultAction = defaultAction
+        }
+
+        public func validate(name: String) throws {
+            try self.condition.validate(name: "\(name).condition")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -16884,7 +17908,7 @@ extension Connect {
     }
 
     public struct EvaluationFormItemEnablementExpression: AWSEncodableShape & AWSDecodableShape {
-        /// A comparator to be used against list of values.
+        /// A comparator to be used against a list of values. IN, NOT_IN, ALL_IN, and EXACT compare sets of values. GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL_TO, and LESS_THAN_OR_EQUAL_TO compare a single numeric or date and time value. EQUAL_TO and NOT_EQUAL_TO compare a single value.
         public let comparator: EvaluationFormItemSourceValuesComparator
         /// A source item of enablement expression.
         public let source: EvaluationFormItemEnablementSource
@@ -16898,6 +17922,13 @@ extension Connect {
             self.values = values
         }
 
+        public func validate(name: String) throws {
+            try self.source.validate(name: "\(name).source")
+            try self.values.forEach {
+                try $0.validate(name: "\(name).values[]")
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
             case comparator = "Comparator"
             case source = "Source"
@@ -16906,37 +17937,84 @@ extension Connect {
     }
 
     public struct EvaluationFormItemEnablementSource: AWSEncodableShape & AWSDecodableShape {
-        /// A referenceId of the source item.
+        /// The AI metrics field to use as the source. Use when Type is AI_METRICS.
+        public let aiMetricsField: EvaluationFormAiMetricsField?
+        /// The key of the contact attribute to use as the source. Use when Type is CONTACT.
+        public let contactAttributeKey: String?
+        /// The contact field to use as the source, such as CHANNEL, QUEUE_ARN, OVERALL_CUSTOMER_SENTIMENT_SCORE, or RECORDING_MEDIA_STREAM_TYPES. Use when Type is CONTACT.
+        public let contactField: EvaluationFormContactField?
+        /// The evaluation metadata field to use as the source. Use when Type is EVALUATION_METADATA.
+        public let evaluationMetadataField: EvaluationFormEvaluationMetadataField?
+        /// A referenceId of the source item. Use when Type is QUESTION_REF_ID.
         public let refId: String?
-        /// A type of source item.
+        /// The key of the contact segment attribute to use as the source. Use when Type is CONTACT.
+        public let segmentAttributeKey: String?
+        /// A type of source item. Valid values:    QUESTION_REF_ID - The answer to another question in the evaluation form.    CONTACT - Data from the evaluated contact.    EVALUATION_METADATA - Metadata of the evaluation, such as the evaluation type.    AI_METRICS - Metrics about AI agents, AI sessions, and AI tools on the contact.
         public let type: EvaluationFormItemEnablementSourceType
 
         @inlinable
-        public init(refId: String? = nil, type: EvaluationFormItemEnablementSourceType) {
+        public init(aiMetricsField: EvaluationFormAiMetricsField? = nil, contactAttributeKey: String? = nil, contactField: EvaluationFormContactField? = nil, evaluationMetadataField: EvaluationFormEvaluationMetadataField? = nil, refId: String? = nil, segmentAttributeKey: String? = nil, type: EvaluationFormItemEnablementSourceType) {
+            self.aiMetricsField = aiMetricsField
+            self.contactAttributeKey = contactAttributeKey
+            self.contactField = contactField
+            self.evaluationMetadataField = evaluationMetadataField
             self.refId = refId
+            self.segmentAttributeKey = segmentAttributeKey
             self.type = type
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.contactAttributeKey, name: "contactAttributeKey", parent: name, max: 32767)
+            try self.validate(self.contactAttributeKey, name: "contactAttributeKey", parent: name, min: 1)
+            try self.validate(self.segmentAttributeKey, name: "segmentAttributeKey", parent: name, max: 128)
+            try self.validate(self.segmentAttributeKey, name: "segmentAttributeKey", parent: name, min: 1)
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case aiMetricsField = "AiMetricsField"
+            case contactAttributeKey = "ContactAttributeKey"
+            case contactField = "ContactField"
+            case evaluationMetadataField = "EvaluationMetadataField"
             case refId = "RefId"
+            case segmentAttributeKey = "SegmentAttributeKey"
             case type = "Type"
         }
     }
 
     public struct EvaluationFormItemEnablementSourceValue: AWSEncodableShape & AWSDecodableShape {
-        /// A referenceId of the source value.
+        /// A Boolean value to compare against the source. Use when Type is BOOLEAN_VALUE.
+        public let booleanValue: Bool?
+        /// A date and time value to compare against the source. Use when Type is DATETIME_VALUE.
+        public let dateTimeValue: Date?
+        /// A numeric value to compare against the source. Use when Type is NUMERIC_VALUE.
+        public let numericValue: Double?
+        /// A referenceId of the source value. Use when Type is OPTION_REF_ID.
         public let refId: String?
-        /// A type of source item value.
+        /// A string value to compare against the source. Use when Type is STRING_VALUE.
+        public let stringValue: String?
+        /// A type of source item value. Valid values: OPTION_REF_ID | STRING_VALUE | NUMERIC_VALUE | BOOLEAN_VALUE | DATETIME_VALUE.
         public let type: EvaluationFormItemEnablementSourceValueType
 
         @inlinable
-        public init(refId: String? = nil, type: EvaluationFormItemEnablementSourceValueType) {
+        public init(booleanValue: Bool? = nil, dateTimeValue: Date? = nil, numericValue: Double? = nil, refId: String? = nil, stringValue: String? = nil, type: EvaluationFormItemEnablementSourceValueType) {
+            self.booleanValue = booleanValue
+            self.dateTimeValue = dateTimeValue
+            self.numericValue = numericValue
             self.refId = refId
+            self.stringValue = stringValue
             self.type = type
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.stringValue, name: "stringValue", parent: name, max: 512)
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case booleanValue = "BooleanValue"
+            case dateTimeValue = "DateTimeValue"
+            case numericValue = "NumericValue"
             case refId = "RefId"
+            case stringValue = "StringValue"
             case type = "Type"
         }
     }
@@ -16980,6 +18058,7 @@ extension Connect {
     }
 
     public struct EvaluationFormMultiSelectQuestionAutomation: AWSEncodableShape & AWSDecodableShape {
+        /// Automation answer source.
         public let answerSource: EvaluationFormQuestionAutomationAnswerSource?
         /// Reference IDs of default options.
         public let defaultOptionRefIds: [String]?
@@ -17180,6 +18259,7 @@ extension Connect {
         }
 
         public func validate(name: String) throws {
+            try self.enablement?.validate(name: "\(name).enablement")
             try self.metricConfiguration?.validate(name: "\(name).metricConfiguration")
             try self.questionTypeProperties?.validate(name: "\(name).questionTypeProperties")
             try self.scoringConfiguration?.validate(name: "\(name).scoringConfiguration")
@@ -17200,7 +18280,7 @@ extension Connect {
     }
 
     public struct EvaluationFormQuestionAutomationAnswerSource: AWSEncodableShape & AWSDecodableShape {
-        /// The automation answer source type.
+        /// The automation answer source type. Valid values:    CONTACT_LENS_DATA - The answer is based on Contact Lens data, such as rule categories and metrics.    GEN_AI - The answer is generated by generative AI.    CONDITION - The answer is determined by evaluating the conditions defined in the automation rules of the question.
         public let sourceType: EvaluationFormQuestionAutomationAnswerSourceType
 
         @inlinable
@@ -17345,6 +18425,8 @@ extension Connect {
         public let aiVersion: String?
         /// Whether automated evaluation is enabled.
         public let autoEvaluationEnabled: Bool?
+        /// The role of the automated participant that this evaluation form targets. This applies when the ContactInteractionType is AUTOMATED, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (LEX_BOT), an AI agent (AI_AGENT), or the system (SYSTEM).
+        public let automatedParticipantRole: EvaluationFormAutomatedParticipantRole?
         /// The contact interaction type for this evaluation form.
         public let contactInteractionType: ContactInteractionType?
         /// Who created the evaluation form.
@@ -17377,10 +18459,11 @@ extension Connect {
         public let title: String
 
         @inlinable
-        public init(activeVersion: Int? = nil, aiVersion: String? = nil, autoEvaluationEnabled: Bool? = nil, contactInteractionType: ContactInteractionType? = nil, createdBy: String, createdTime: Date, description: String? = nil, evaluationFormArn: String, evaluationFormId: String, evaluationFormLanguage: EvaluationFormLanguageCode? = nil, lastActivatedBy: String? = nil, lastActivatedTime: Date? = nil, lastModifiedBy: String, lastModifiedTime: Date, latestVersion: Int, status: EvaluationFormVersionStatus, tags: [String: String]? = nil, title: String) {
+        public init(activeVersion: Int? = nil, aiVersion: String? = nil, autoEvaluationEnabled: Bool? = nil, automatedParticipantRole: EvaluationFormAutomatedParticipantRole? = nil, contactInteractionType: ContactInteractionType? = nil, createdBy: String, createdTime: Date, description: String? = nil, evaluationFormArn: String, evaluationFormId: String, evaluationFormLanguage: EvaluationFormLanguageCode? = nil, lastActivatedBy: String? = nil, lastActivatedTime: Date? = nil, lastModifiedBy: String, lastModifiedTime: Date, latestVersion: Int, status: EvaluationFormVersionStatus, tags: [String: String]? = nil, title: String) {
             self.activeVersion = activeVersion
             self.aiVersion = aiVersion
             self.autoEvaluationEnabled = autoEvaluationEnabled
+            self.automatedParticipantRole = automatedParticipantRole
             self.contactInteractionType = contactInteractionType
             self.createdBy = createdBy
             self.createdTime = createdTime
@@ -17402,6 +18485,7 @@ extension Connect {
             case activeVersion = "ActiveVersion"
             case aiVersion = "AIVersion"
             case autoEvaluationEnabled = "AutoEvaluationEnabled"
+            case automatedParticipantRole = "AutomatedParticipantRole"
             case contactInteractionType = "ContactInteractionType"
             case createdBy = "CreatedBy"
             case createdTime = "CreatedTime"
@@ -17421,6 +18505,8 @@ extension Connect {
     }
 
     public struct EvaluationFormSection: AWSEncodableShape & AWSDecodableShape {
+        /// The conditional enablement configuration of the section. Sections use the same enablement model as questions.
+        public let enablement: EvaluationFormItemEnablementConfiguration?
         /// The instructions of the section.
         public let instructions: String?
         /// The flag to exclude the section from scoring.
@@ -17437,7 +18523,8 @@ extension Connect {
         public let weight: Double?
 
         @inlinable
-        public init(instructions: String? = nil, isExcludedFromScoring: Bool? = nil, items: [EvaluationFormItem], refId: String, scoreThresholds: [EvaluationFormScoreThreshold]? = nil, title: String, weight: Double? = nil) {
+        public init(enablement: EvaluationFormItemEnablementConfiguration? = nil, instructions: String? = nil, isExcludedFromScoring: Bool? = nil, items: [EvaluationFormItem], refId: String, scoreThresholds: [EvaluationFormScoreThreshold]? = nil, title: String, weight: Double? = nil) {
+            self.enablement = enablement
             self.instructions = instructions
             self.isExcludedFromScoring = isExcludedFromScoring
             self.items = items
@@ -17448,12 +18535,14 @@ extension Connect {
         }
 
         public func validate(name: String) throws {
+            try self.enablement?.validate(name: "\(name).enablement")
             try self.items.forEach {
                 try $0.validate(name: "\(name).items[]")
             }
         }
 
         private enum CodingKeys: String, CodingKey {
+            case enablement = "Enablement"
             case instructions = "Instructions"
             case isExcludedFromScoring = "IsExcludedFromScoring"
             case items = "Items"
@@ -17477,6 +18566,12 @@ extension Connect {
             self.answerSource = answerSource
             self.defaultOptionRefId = defaultOptionRefId
             self.options = options
+        }
+
+        public func validate(name: String) throws {
+            try self.options?.forEach {
+                try $0.validate(name: "\(name).options[]")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -17540,6 +18635,7 @@ extension Connect {
         }
 
         public func validate(name: String) throws {
+            try self.automation?.validate(name: "\(name).automation")
             try self.options.forEach {
                 try $0.validate(name: "\(name).options[]")
             }
@@ -17607,15 +18703,19 @@ extension Connect {
     }
 
     public struct EvaluationFormTargetConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The role of the automated participant that this evaluation form targets. This applies when the ContactInteractionType is AUTOMATED, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (LEX_BOT), an AI agent (AI_AGENT), or the system (SYSTEM).
+        public let automatedParticipantRole: EvaluationFormAutomatedParticipantRole?
         /// The contact interaction type for this evaluation form.
         public let contactInteractionType: ContactInteractionType
 
         @inlinable
-        public init(contactInteractionType: ContactInteractionType) {
+        public init(automatedParticipantRole: EvaluationFormAutomatedParticipantRole? = nil, contactInteractionType: ContactInteractionType) {
+            self.automatedParticipantRole = automatedParticipantRole
             self.contactInteractionType = contactInteractionType
         }
 
         private enum CodingKeys: String, CodingKey {
+            case automatedParticipantRole = "AutomatedParticipantRole"
             case contactInteractionType = "ContactInteractionType"
         }
     }
@@ -17839,6 +18939,28 @@ extension Connect {
 
         private enum CodingKeys: String, CodingKey {
             case transcriptType = "TranscriptType"
+        }
+    }
+
+    public struct EvaluationResolvedSource: AWSDecodableShape {
+        /// The external source, such as contact data, evaluation metadata, form metadata, or AI metrics.
+        public let source: EvaluationFormItemEnablementSource
+        /// The status of resolving the source. Valid values:    PENDING - The source has not been resolved yet.    RESOLVED - The source has been resolved.    FAILED - The source could not be resolved.
+        public let status: EvaluationItemResolutionStatus
+        /// The resolved values of the source. Present when Status is RESOLVED. Contains one value for a single-valued source, any number of values for a multi-valued source, and no values when the source is not present on the contact.
+        public let values: [EvaluationFormItemEnablementSourceValue]?
+
+        @inlinable
+        public init(source: EvaluationFormItemEnablementSource, status: EvaluationItemResolutionStatus, values: [EvaluationFormItemEnablementSourceValue]? = nil) {
+            self.source = source
+            self.status = status
+            self.values = values
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case source = "Source"
+            case status = "Status"
+            case values = "Values"
         }
     }
 
@@ -18220,7 +19342,7 @@ extension Connect {
     public struct EvaluationSuggestedAnswer: AWSDecodableShape {
         /// Detailed analysis results.
         public let analysisDetails: EvaluationQuestionAnswerAnalysisDetails?
-        /// Type of analysis used to provide suggested answer.
+        /// Type of analysis used to provide suggested answer. Valid values: CONTACT_LENS_DATA | GEN_AI | CONDITION.
         public let analysisType: EvaluationQuestionAnswerAnalysisType
         /// Details about the input used to question automation.
         public let input: EvaluationQuestionInputDetails?
@@ -18372,15 +19494,18 @@ extension Connect {
         public let observationId: String?
         /// The details of the executed record.
         public let record: String?
+        /// The type of the execution record. Valid values:    INITIATION - The test case execution was requested. If the execution couldn't start, the record includes an error message.    EXECUTION_START - The test case execution started.    OBSERVATION - An observation in the test case was evaluated.    MESSAGE - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.    COMPLETION - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.
+        public let recordType: RecordType?
         /// The status of the action execution.
         public let status: ExecutionRecordStatus?
         /// The timestamp when the action was executed.
         public let timestamp: Date?
 
         @inlinable
-        public init(observationId: String? = nil, record: String? = nil, status: ExecutionRecordStatus? = nil, timestamp: Date? = nil) {
+        public init(observationId: String? = nil, record: String? = nil, recordType: RecordType? = nil, status: ExecutionRecordStatus? = nil, timestamp: Date? = nil) {
             self.observationId = observationId
             self.record = record
+            self.recordType = recordType
             self.status = status
             self.timestamp = timestamp
         }
@@ -18388,6 +19513,7 @@ extension Connect {
         private enum CodingKeys: String, CodingKey {
             case observationId = "ObservationId"
             case record = "Record"
+            case recordType = "RecordType"
             case status = "Status"
             case timestamp = "Timestamp"
         }
@@ -18931,14 +20057,17 @@ extension Connect {
         public let fileId: String
         /// The unique identifier of the Connect Customer instance.
         public let instanceId: String
+        /// Specifies how a browser handles the file at the pre-signed URL. The valid values are the following:  INLINE  Displays the file in the browser.  ATTACHMENT  Downloads the file. This is the default.
+        public let urlContentDisposition: ContentDisposition?
         /// Optional override for the expiry of the pre-signed S3 URL in seconds. The default value is 300.
         public let urlExpiryInSeconds: Int?
 
         @inlinable
-        public init(associatedResourceArn: String, fileId: String, instanceId: String, urlExpiryInSeconds: Int? = nil) {
+        public init(associatedResourceArn: String, fileId: String, instanceId: String, urlContentDisposition: ContentDisposition? = nil, urlExpiryInSeconds: Int? = nil) {
             self.associatedResourceArn = associatedResourceArn
             self.fileId = fileId
             self.instanceId = instanceId
+            self.urlContentDisposition = urlContentDisposition
             self.urlExpiryInSeconds = urlExpiryInSeconds
         }
 
@@ -18948,6 +20077,7 @@ extension Connect {
             request.encodeQuery(self.associatedResourceArn, key: "associatedResourceArn")
             request.encodePath(self.fileId, key: "FileId")
             request.encodePath(self.instanceId, key: "InstanceId")
+            request.encodeQuery(self.urlContentDisposition, key: "urlContentDisposition")
             request.encodeQuery(self.urlExpiryInSeconds, key: "urlExpiryInSeconds")
         }
 
@@ -19619,15 +20749,15 @@ extension Connect {
     public struct GetMetricDataV2Request: AWSEncodableShape {
         /// The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp.
         public let endTime: Date
-        /// Filtering is an operation that selects records that match a set of specified criteria. By narrowing the dataset before aggregation, filters ensure that only relevant records are included in the computation.  Filter keys  The following are valid filter keys for a GetMetricDataV2 request:  AGENT | AI_AGENT | AI_AGENT_ID | AI_AGENT_NAME | AI_AGENT_TYPE | AI_PROMPT | AI_PROMPT_ID | AI_PROMPT_NAME | AI_PROMPT_TYPE | AI_TOOL_ID | AI_TOOL_NAME | AI_TOOL_TYPE | AI_USE_CASE | AGENT_HIERARCHY_LEVEL_ONE | AGENT_HIERARCHY_LEVEL_TWO | AGENT_HIERARCHY_LEVEL_THREE | AGENT_HIERARCHY_LEVEL_FOUR | AGENT_HIERARCHY_LEVEL_FIVE | ANSWERING_MACHINE_DETECTION_STATUS | BOT_ALIAS | BOT_ID | BOT_INTENT_NAME | BOT_LOCALE | BOT_VERSION | BROWSER_NAME | CAMPAIGN | CAMPAIGN_DELIVERY_EVENT_TYPE | CAMPAIGN_EXCLUDED_EVENT_TYPE | CASE_STATUS | CASE_TEMPLATE_ARN | CHANNEL | contact/segmentAttributes/connect:Subtype | contact/segmentAttributes/connect:ValidationTestType | DEVICE_MODEL | DEVICE_TYPE | DISCONNECT_REASON | EVALUATION_FORM | EVALUATION_QUESTION | EVALUATION_SECTION | EVALUATION_SOURCE | EVALUATOR_ID | FEATURE | FLOW_ACTION_ID | FLOW_TYPE | FLOWS_MODULE_RESOURCE_ID | FLOWS_NEXT_RESOURCE_ID | FLOWS_NEXT_RESOURCE_QUEUE_ID | FLOWS_OUTCOME_TYPE | FLOWS_RESOURCE_ID | FORM_VERSION | INITIATING_FLOW | INITIATION_METHOD | INVOKING_RESOURCE_PUBLISHED_TIMESTAMP | INVOKING_RESOURCE_TYPE | KNOWLEDGE_BASE_NAME | PARENT_FLOWS_RESOURCE_ID | Q_CONNECT_ENABLED | QUEUE | RESOURCE_PUBLISHED_TIMESTAMP | ROUTING_PROFILE | ROUTING_STEP_EXPRESSION | SESSION_ID | TEST_CASE | TEST_CASE_EXECUTION_FAILURE_REASON | TEST_CASE_EXECUTION_RESULT | TEST_CASE_EXECUTION_STATE | WEB_NOTIFICATION_TYPE   The following filter keys correspond to Connect Customer resources and are used for authorizing requests. A GetMetricDataV2 request requires at least one of these filters:  QUEUE, ROUTING_PROFILE, AGENT, AGENT_HIERARCHY_LEVEL_ONE, AGENT_HIERARCHY_LEVEL_TWO, AGENT_HIERARCHY_LEVEL_THREE, AGENT_HIERARCHY_LEVEL_FOUR, AGENT_HIERARCHY_LEVEL_FIVE, CAMPAIGN, EVALUATION_FORM, EVALUATOR_ID  You can use up to 5 filter keys in a single request, and up to 100 filter values across all filter keys.   Filter values    VOICE, CHAT, TASK, and EMAIL are valid filter values for the CHANNEL filter key. They do not count towards the limit of 100 filter values. For example, a GetMetricDataV2 request can filter by 50 queues, 35 agents, and 15 routing profiles for a total of 100 filter values, along with 4 channel filters.    contact_lens_conversational_analytics is a valid filter value for the FEATURE filter key. It is available only for contacts analyzed by Contact Lens conversational analytics.    connect:Chat, connect:SMS, connect:Telephony, and connect:WebRTC are valid filter value examples (not exhaustive) for the contact/segmentAttributes/connect:Subtype filter key.    ROUTING_STEP_EXPRESSION accepts a filter value up to 3,000 characters in length. Filter values are case-sensitive. JSON object key order and whitespace may be arbitrary; array order and tree structure must be preserved.   TRUE and FALSE are the only valid filter values for the Q_CONNECT_ENABLED filter key.   TRUE includes all contacts that had Connect AI Agents enabled as part of the flow.   FALSE includes all contacts that did not have Connect AI Agents enabled as part of the flow.      EXPERIENCE_VALIDATION and FLOW_VALIDATION are the only valid filter values for the contact/segmentAttributes/connect:ValidationTestType filter key. This filter is available only for contact record-driven metrics.    Campaign ARNs are valid filter values for the CAMPAIGN filter key.   To filter by phone number, see Create a historical metrics report in the Connect Customer Administrator Guide.
+        /// Filtering is an operation that selects records that match a set of specified criteria. By narrowing the dataset before aggregation, filters ensure that only relevant records are included in the computation.  Filter keys  The following are valid filter keys for a GetMetricDataV2 request:  AGENT | AI_AGENT | AI_AGENT_ID | AI_AGENT_NAME | AI_AGENT_NAME_VERSION | AI_AGENT_TYPE | AI_PROMPT | AI_PROMPT_ID | AI_PROMPT_NAME | AI_PROMPT_TYPE | AI_TOOL_ID | AI_TOOL_NAME | AI_TOOL_TYPE | AI_USE_CASE | AGENT_HIERARCHY_LEVEL_ONE | AGENT_HIERARCHY_LEVEL_TWO | AGENT_HIERARCHY_LEVEL_THREE | AGENT_HIERARCHY_LEVEL_FOUR | AGENT_HIERARCHY_LEVEL_FIVE | ANSWERING_MACHINE_DETECTION_STATUS | BOT_ALIAS | BOT_ID | BOT_INTENT_NAME | BOT_LOCALE | BOT_VERSION | BROWSER_NAME | CAMPAIGN | CAMPAIGN_DELIVERY_EVENT_TYPE | CAMPAIGN_EXCLUDED_EVENT_TYPE | CASE_STATUS | CASE_TEMPLATE_ARN | CHANNEL | contact/segmentAttributes/connect:Subtype | contact/segmentAttributes/connect:ValidationTestType | DEVICE_MODEL | DEVICE_TYPE | DISCONNECT_REASON | EVALUATION_FORM | EVALUATION_QUESTION | EVALUATION_SECTION | EVALUATION_SOURCE | EVALUATOR_ID | FEATURE | FLOW_ACTION_ID | FLOW_TYPE | FLOWS_MODULE_RESOURCE_ID | FLOWS_NEXT_RESOURCE_ID | FLOWS_NEXT_RESOURCE_QUEUE_ID | FLOWS_OUTCOME_TYPE | FLOWS_RESOURCE_ID | FORM_VERSION | INITIATING_FLOW | INITIATION_METHOD | INVOKING_RESOURCE_PUBLISHED_TIMESTAMP | INVOKING_RESOURCE_TYPE | KNOWLEDGE_BASE_NAME | LIFETIME_VALUE | PARENT_FLOWS_RESOURCE_ID | Q_CONNECT_ENABLED | QUEUE | REPEAT_CALLER | RESOURCE_PUBLISHED_TIMESTAMP | ROUTING_PROFILE | ROUTING_STEP_EXPRESSION | SESSION_ID | TEST_CASE | TEST_CASE_EXECUTION_FAILURE_REASON | TEST_CASE_EXECUTION_RESULT | TEST_CASE_EXECUTION_STATE | WEB_NOTIFICATION_TYPE   The following filter keys correspond to Connect Customer resources and are used for authorizing requests. A GetMetricDataV2 request requires at least one of these filters:  QUEUE, ROUTING_PROFILE, AGENT, AGENT_HIERARCHY_LEVEL_ONE, AGENT_HIERARCHY_LEVEL_TWO, AGENT_HIERARCHY_LEVEL_THREE, AGENT_HIERARCHY_LEVEL_FOUR, AGENT_HIERARCHY_LEVEL_FIVE, CAMPAIGN, EVALUATION_FORM, EVALUATOR_ID  You can use up to 5 filter keys in a single request, and up to 100 filter values across all filter keys.   Filter values    VOICE, CHAT, TASK, and EMAIL are valid filter values for the CHANNEL filter key. They do not count towards the limit of 100 filter values. For example, a GetMetricDataV2 request can filter by 50 queues, 35 agents, and 15 routing profiles for a total of 100 filter values, along with 4 channel filters.    contact_lens_conversational_analytics is a valid filter value for the FEATURE filter key. It is available only for contacts analyzed by Contact Lens conversational analytics.    connect:Chat, connect:SMS, connect:Telephony, and connect:WebRTC are valid filter value examples (not exhaustive) for the contact/segmentAttributes/connect:Subtype filter key.    ROUTING_STEP_EXPRESSION accepts a filter value up to 3,000 characters in length. Filter values are case-sensitive. JSON object key order and whitespace may be arbitrary; array order and tree structure must be preserved.   TRUE and FALSE are the only valid filter values for the Q_CONNECT_ENABLED filter key.   TRUE includes all contacts that had Connect AI Agents enabled as part of the flow.   FALSE includes all contacts that did not have Connect AI Agents enabled as part of the flow.      EXPERIENCE_VALIDATION and FLOW_VALIDATION are the only valid filter values for the contact/segmentAttributes/connect:ValidationTestType filter key. This filter is available only for contact record-driven metrics.    Campaign ARNs are valid filter values for the CAMPAIGN filter key.   To filter by phone number, see Create a historical metrics report in the Connect Customer Administrator Guide.    LIFETIME_VALUE filters and groups by customer lifetime value segment (High lifetime value, Medium lifetime value, Low lifetime value). For more information about the calculated attributes that drive these segments, see Default calculated attributes in the Connect Customer Administrator Guide.    REPEAT_CALLER filters and groups by repeat caller status.   The LIFETIME_VALUE and REPEAT_CALLER filters and groupings use customer segment data from Customer Profiles. For more information, see Default segments in the Connect Customer Administrator Guide.    To use the LIFETIME_VALUE and REPEAT_CALLER filters and groupings, users must have the Customer segments - View permission enabled in their security profile. For more information, see List of security profile permissions in the Connect Customer Administrator Guide.
         public let filters: [FilterV2]
-        /// The grouping applied to the metrics that are returned. For example, when results are grouped by queue, the metrics returned are grouped by queue. The values that are returned apply to the metrics for each queue. They are not aggregated for all queues. If no grouping is specified, a summary of all metrics is returned. Valid grouping keys: AGENT | AI_AGENT | AI_AGENT_ID | AI_AGENT_NAME | AI_AGENT_NAME_VERSION | AI_AGENT_TYPE | AI_PROMPT | AI_PROMPT_ID | AI_PROMPT_NAME | AI_PROMPT_NAME_VERSION | AI_PROMPT_TYPE | AI_TOOL_ID | AI_TOOL_NAME | AI_TOOL_TYPE | AI_USE_CASE | AGENT_HIERARCHY_LEVEL_ONE | AGENT_HIERARCHY_LEVEL_TWO | AGENT_HIERARCHY_LEVEL_THREE | AGENT_HIERARCHY_LEVEL_FOUR | AGENT_HIERARCHY_LEVEL_FIVE | ANSWERING_MACHINE_DETECTION_STATUS | BOT_ID | BOT_ALIAS | BOT_VERSION | BOT_LOCALE | BOT_INTENT_NAME | BROWSER_NAME | CAMPAIGN | CAMPAIGN_DELIVERY_EVENT_TYPE | CAMPAIGN_EXCLUDED_EVENT_TYPE | CAMPAIGN_EXECUTION_TIMESTAMP | CASE_TEMPLATE_ARN | CASE_STATUS | CHANNEL | contact/segmentAttributes/connect:Subtype | DEVICE_MODEL | DEVICE_TYPE | DISCONNECT_REASON | EVALUATION_FORM | EVALUATION_SECTION | EVALUATION_QUESTION | EVALUATION_SOURCE | EVALUATOR_ID | FLOWS_RESOURCE_ID | FLOWS_MODULE_RESOURCE_ID | FLOW_ACTION_ID | FLOW_TYPE | FLOWS_OUTCOME_TYPE | FORM_VERSION | INITIATION_METHOD | INVOKING_RESOURCE_PUBLISHED_TIMESTAMP | INVOKING_RESOURCE_TYPE | KNOWLEDGE_ARTICLE_NAME | KNOWLEDGE_BASE_NAME | PARENT_FLOWS_RESOURCE_ID | Q_CONNECT_ENABLED | QUEUE | RESOURCE_PUBLISHED_TIMESTAMP | ROUTING_PROFILE | ROUTING_STEP_EXPRESSION | SESSION_ID | TEST_CASE | TEST_CASE_EXECUTION_FAILURE_REASON | TEST_CASE_INVOCATION_METHOD | WEB_NOTIFICATION_TYPE    AI_AGENT_NAME_VERSION, AI_PROMPT_NAME_VERSION, and KNOWLEDGE_ARTICLE_NAME are valid groupings but not valid filters.  API, SCHEDULE, and EVENT are the only valid filterValues for TEST_CASE_INVOCATION_METHOD. OBSERVE_EVENT, SEND_INSTRUCTION, ASSERT_DATA, and OVERRIDE_SYSTEM_BEHAVIOR are the only valid filterValues for TEST_CASE_EXECUTION_FAILURE_REASON Type: Array of strings Array Members: Maximum number of 4 items Required: No
+        /// The grouping applied to the metrics that are returned. For example, when results are grouped by queue, the metrics returned are grouped by queue. The values that are returned apply to the metrics for each queue. They are not aggregated for all queues. If no grouping is specified, a summary of all metrics is returned. Valid grouping keys: AGENT | AI_AGENT | AI_AGENT_ID | AI_AGENT_NAME | AI_AGENT_NAME_VERSION | AI_AGENT_TYPE | AI_PROMPT | AI_PROMPT_ID | AI_PROMPT_NAME | AI_PROMPT_NAME_VERSION | AI_PROMPT_TYPE | AI_TOOL_ID | AI_TOOL_NAME | AI_TOOL_TYPE | AI_USE_CASE | AGENT_HIERARCHY_LEVEL_ONE | AGENT_HIERARCHY_LEVEL_TWO | AGENT_HIERARCHY_LEVEL_THREE | AGENT_HIERARCHY_LEVEL_FOUR | AGENT_HIERARCHY_LEVEL_FIVE | ANSWERING_MACHINE_DETECTION_STATUS | BOT_ID | BOT_ALIAS | BOT_VERSION | BOT_LOCALE | BOT_INTENT_NAME | BROWSER_NAME | CAMPAIGN | CAMPAIGN_DELIVERY_EVENT_TYPE | CAMPAIGN_EXCLUDED_EVENT_TYPE | CAMPAIGN_EXECUTION_TIMESTAMP | CASE_TEMPLATE_ARN | CASE_STATUS | CHANNEL | contact/segmentAttributes/connect:Subtype | DEVICE_MODEL | DEVICE_TYPE | DISCONNECT_REASON | EVALUATION_FORM | EVALUATION_SECTION | EVALUATION_QUESTION | EVALUATION_SOURCE | EVALUATOR_ID | FLOWS_RESOURCE_ID | FLOWS_MODULE_RESOURCE_ID | FLOW_ACTION_ID | FLOW_TYPE | FLOWS_OUTCOME_TYPE | FORM_VERSION | INITIATION_METHOD | INVOKING_RESOURCE_PUBLISHED_TIMESTAMP | INVOKING_RESOURCE_TYPE | KNOWLEDGE_ARTICLE_NAME | KNOWLEDGE_BASE_NAME | LIFETIME_VALUE | PARENT_FLOWS_RESOURCE_ID | Q_CONNECT_ENABLED | QUEUE | REPEAT_CALLER | RESOURCE_PUBLISHED_TIMESTAMP | ROUTING_PROFILE | ROUTING_STEP_EXPRESSION | SESSION_ID | TEST_CASE | TEST_CASE_EXECUTION_FAILURE_REASON | TEST_CASE_INVOCATION_METHOD | WEB_NOTIFICATION_TYPE    AI_PROMPT_NAME_VERSION and KNOWLEDGE_ARTICLE_NAME are valid groupings but not valid filters.  API, SCHEDULE, and EVENT are the only valid filterValues for TEST_CASE_INVOCATION_METHOD. OBSERVE_EVENT, SEND_INSTRUCTION, ASSERT_DATA, and OVERRIDE_SYSTEM_BEHAVIOR are the only valid filterValues for TEST_CASE_EXECUTION_FAILURE_REASON Type: Array of strings Array Members: Maximum number of 4 items Required: No
         public let groupings: [String]?
         /// The interval period and timezone to apply to returned metrics.    IntervalPeriod: An aggregated grouping applied to request metrics. Valid IntervalPeriod values are: FIFTEEN_MIN | THIRTY_MIN | HOUR | DAY | WEEK | TOTAL.  For example, if IntervalPeriod is selected THIRTY_MIN, StartTime and EndTime differs by 1 day, then Connect Customer returns 48 results in the response. Each result is aggregated by the THIRTY_MIN period. By default Connect Customer aggregates results based on the TOTAL interval period.  The following list describes restrictions on StartTime and EndTime based on which IntervalPeriod is requested.     FIFTEEN_MIN: The difference between StartTime and EndTime must be less than 3 days.    THIRTY_MIN: The difference between StartTime and EndTime must be less than 3 days.    HOUR: The difference between StartTime and EndTime must be less than 3 days.    DAY: The difference between StartTime and EndTime must be less than 35 days.    WEEK: The difference between StartTime and EndTime must be less than 35 days.    TOTAL: The difference between StartTime and EndTime must be less than 35 days.      TimeZone: The timezone applied to requested metrics.
         public let interval: IntervalDetails?
         /// The maximum number of results to return per page.
         public let maxResults: Int?
-        /// The metrics to retrieve. Specify the name or metricId, groupings, and filters for each metric. The following historical metrics are available. For a description of each metric, see Metrics definition in the Connect Customer Administrator Guide.  MetricId should be used to reference custom metrics or out of the box metrics as Arn. If using MetricId, the limit is 20 MetricId per request.   ABANDONMENT_RATE  Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Abandonment rate   AGENT_ADHERENT_TIME  This metric is available only in Amazon Web Services Regions where Forecasting, capacity planning, and scheduling is available. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy  UI name: Adherent time   AGENT_ANSWER_RATE  Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Agent answer rate   AGENT_NON_ADHERENT_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Non-adherent time   AGENT_NON_RESPONSE  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy  UI name: Agent non-response   AGENT_NON_RESPONSE_WITHOUT_CUSTOMER_ABANDONS  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy Data for this metric is available starting from October 1, 2023 0:00:00 GMT. UI name: Agent non-response without customer abandons   AGENT_OCCUPANCY  Unit: Percentage Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy  UI name: Occupancy   AGENT_SCHEDULE_ADHERENCE  This metric is available only in Amazon Web Services Regions where Forecasting, capacity planning, and scheduling is available. Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Adherence   AGENT_SCHEDULED_TIME  This metric is available only in Amazon Web Services Regions where Forecasting, capacity planning, and scheduling is available. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Scheduled time   AVG_ABANDON_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect Valid metric filter key: INITIATION_METHOD  UI name: Average queue abandon time   AVG_ACTIVE_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Average active time   AVG_AFTER_CONTACT_WORK_TIME  Unit: Seconds Valid metric filter key: INITIATION_METHOD  Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average after contact work time   Feature is a valid filter but not a valid grouping.   AVG_AGENT_CONCURRENCY  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Average agent concurrency   AVG_AGENT_CONNECTING_TIME  Unit: Seconds Valid metric filter key: INITIATION_METHOD. For now, this metric only supports the following as INITIATION_METHOD: INBOUND | OUTBOUND | CALLBACK | API  Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Average agent API connecting time   The Negate key in metric-level filters is not applicable for this metric.   AVG_AGENT_PAUSE_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Average agent pause time   AVG_BOT_CONVERSATION_TIME  Unit: Seconds Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Average bot conversation time   AVG_BOT_CONVERSATION_TURNS  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Average bot conversation turns   AVG_CASE_RELATED_CONTACTS  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Average contacts per case   AVG_CASE_RESOLUTION_TIME  Unit: Seconds Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Average case resolution time   AVG_CONTACT_DURATION  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average contact duration   Feature is a valid filter but not a valid grouping.   AVG_CONTACT_FIRST_RESPONSE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Agent average contact first response wait time   AVG_CONVERSATION_CLOSE_TIME  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average conversation close time   AVG_CONVERSATION_DURATION  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average conversation duration   AVG_DIALS_PER_MINUTE  This metric is available only for outbound campaigns that use the agent assisted voice and automated voice delivery modes. Unit: Count Valid groupings and filters: Agent, Campaign, Queue, Routing Profile UI name: Average dials per minute   AVG_EVALUATION_SCORE  Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Section ID, Evaluation Question ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Average evaluation score   AVG_FIRST_RESPONSE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average agent first response time   AVG_FLOW_TIME  Unit: Seconds Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Average flow time   AVG_GREETING_TIME_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent greeting time   AVG_HANDLE_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, AI Use Case, Feature, contact/segmentAttributes/connect:Subtype, RoutingStepExpression UI name: Average handle time   Feature is a valid filter but not a valid grouping.   ACTIVE_AI_AGENTS  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: Active AI Agents   AI_HANDOFF_RATE  Unit: Percent Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Handoff Rate   AI_HANDOFFS  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Handoff Count   AI_AGENT_INVOCATION_SUCCESS  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Agent Invocation Success   AI Agent Name Version is not a valid filter but a valid grouping.   AI_AGENT_INVOCATION_SUCCESS_RATE  Unit: Percent Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Agent Invocation Success Rate   AI Agent Name Version is not a valid filter but a valid grouping.   AI_AGENT_INVOCATIONS  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Type, AI Agent Name Version, AI Use Case, Channel, Queue, Routing Profile UI name: AI Agent Invocation Count   AI Agent Name Version is not a valid filter but a valid grouping.   AI_AGENT_RESPONSE_HELPFUL  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Agent Response Helpful   AI Agent Name Version is not a valid filter but a valid grouping.   AI_AGENT_RESPONSE_NOT_HELPFUL  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Agent Response Not Helpful   AI Agent Name Version is not a valid filter but a valid grouping.   AI_RESPONSE_COMPLETION_RATE  Unit: Percent Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Response Completion Rate   AI_INVOLVED_CONTACTS  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Involved Contacts   AI_PROMPT_INVOCATION_SUCCESS  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Prompt Invocation Success   AI Agent Name Version is not a valid filter but a valid grouping.   AI_PROMPT_INVOCATION_SUCCESS_RATE  Unit: Percent Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Prompt Invocation Success Rate   AI Agent Name Version is not a valid filter but a valid grouping.   AI_PROMPT_INVOCATIONS  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Prompt Invocations   AI Agent Name Version is not a valid filter but a valid grouping.   AI_TOOL_INVOCATION_SUCCESS  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Tool Invocation Success   AI Agent Name Version is not a valid filter but a valid grouping.   AI_TOOL_INVOCATION_SUCCESS_RATE  Unit: Percent Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Tool Invocation Success Rate   AI Agent Name Version is not a valid filter but a valid grouping.   AI_TOOL_INVOCATIONS  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Tool Invocations   AI Agent Name Version is not a valid filter but a valid grouping.   AVG_AI_AGENT_CONVERSATION_TURNS  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile  UI name: Average AI Agent Conversation Turns   AI Agent Name Version is not a valid filter but a valid grouping.   AVG_AI_CONVERSATION_TURNS  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: Average AI Conversation Turns   AVG_AI_PROMPT_INVOCATION_LATENCY  Unit: Milliseconds Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing Profile UI name: Average AI Prompt Invocation Latency   AI Agent Name Version is not a valid filter but a valid grouping.   AVG_AI_TOOL_INVOCATION_LATENCY  Unit: Milliseconds Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile UI name: Average AI Tool Invocation Latency   AI Agent Name Version is not a valid filter but a valid grouping.   AI_TOOL_PARAMETER_ACCURACY  Unit: Double Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Tool Parameter Accuracy   AI Agent Name Version is not a valid filter but a valid grouping.   AI_TOOL_SELECTION_ACCURACY  Unit: Double Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile UI name: AI Tool Selection Accuracy   AI Agent Name Version is not a valid filter but a valid grouping.   AI_TOOL_UTILIZATION_ACCURACY  Unit: Double Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Tool Utilization Accuracy   AI Agent Name Version is not a valid filter but a valid grouping.   COMPLETENESS_SCORE  Unit: Double Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Completeness Score   FAITHFULNESS_SCORE  Unit: Double Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Faithfulness Score   GOAL_SUCCESS_RATE  Unit: Double Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Goal Success Rate   KNOWLEDGE_CONTENT_REFERENCES  Unit: Count Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Type, AI Use Case, Channel, Knowledge Base Name, Queue, Routing Profile UI name: Knowledge Content References   PROACTIVE_INTENT_ENGAGEMENT_RATE  Unit: Percent Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: Proactive Intent Engagement Rate   PROACTIVE_INTENT_RESPONSE_RATE  Unit: Percent Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: Proactive Intent Response Rate   PROACTIVE_INTENTS_ANSWERED  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: Proactive Intents Answered   PROACTIVE_INTENTS_DETECTED  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: Proactive Intents Detected   PROACTIVE_INTENTS_ENGAGED  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile UI name: Proactive Intents Engaged   AVG_HOLD_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average customer hold time   Feature is a valid filter but not a valid grouping.   AVG_HOLD_TIME_ALL_CONTACTS  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average customer hold time all contacts   AVG_HOLDS  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average holds   Feature is a valid filter but not a valid grouping.   AVG_INTERACTION_AND_HOLD_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent interaction and customer hold time   AVG_INTERACTION_TIME  Unit: Seconds Valid metric filter key: INITIATION_METHOD  Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent interaction time   Feature is a valid filter but not a valid grouping.   AVG_INTERRUPTIONS_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent interruptions   AVG_INTERRUPTION_TIME_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent interruption time   AVG_MESSAGE_LENGTH_AGENT  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average agent message length   AVG_MESSAGE_LENGTH_CUSTOMER  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average customer message length   AVG_MESSAGES  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average messages   AVG_MESSAGES_AGENT  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average agent messages   AVG_MESSAGES_BOT  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average bot messages   AVG_MESSAGES_CUSTOMER  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average customer messages   AVG_NON_TALK_TIME  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average non-talk time   AVG_QUEUE_ANSWER_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average queue answer time  Valid metric level filters: INITIATION_METHOD, FEATURE, DISCONNECT_REASON   Feature is a valid filter but not a valid grouping.   AVG_QUEUE_ANSWER_TIME_CUSTOMER_FIRST_CALLBACK  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect, Agent Hierarchy UI name: Avg. queue answer time - customer first callback   AVG_RESPONSE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average agent response time   AVG_RESPONSE_TIME_CUSTOMER  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average customer response time   AVG_RESOLUTION_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average resolution time   AVG_TALK_TIME  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average talk time   AVG_TALK_TIME_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent talk time   AVG_TALK_TIME_CUSTOMER  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average customer talk time   AVG_WAIT_TIME_AFTER_CUSTOMER_CONNECTION  This metric is available only for outbound campaigns that use the agent assisted voice and automated voice delivery modes. Unit: Seconds Valid groupings and filters: Campaign UI name: Average wait time after customer connection   AVG_WAIT_TIME_AFTER_CUSTOMER_FIRST_CALLBACK_CONNECTION  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect, Agent Hierarchy UI name: Avg. wait time after customer connection - customer first callback   AVG_WEIGHTED_EVALUATION_SCORE  Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form Id, Evaluation Section ID, Evaluation Question ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Average weighted evaluation score   BOT_CONVERSATIONS_COMPLETED  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Bot conversations completed   BOT_INTENTS_COMPLETED  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Bot intent name, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Bot intents completed   CAMPAIGN_CONTACTS_ABANDONED_AFTER_X  This metric is available only for outbound campaigns using the agent assisted voice and automated voice delivery modes. Unit: Count Valid groupings and filters: Agent, Campaign Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you must enter GT (for Greater than). UI name: Campaign contacts abandoned after X   CAMPAIGN_CONTACTS_ABANDONED_AFTER_X_RATE  This metric is available only for outbound campaigns using the agent assisted voice and automated voice delivery modes. Unit: Percent Valid groupings and filters: Agent, Campaign Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you must enter GT (for Greater than). UI name: Campaign contacts abandoned after X rate   CAMPAIGN_INTERACTIONS  This metric is available only for outbound campaigns using the email, WhatsApp, and web notification delivery modes.  Unit: Count Valid metric filter key: CAMPAIGN_INTERACTION_EVENT_TYPE Valid groupings and filters: Browser Name, Campaign, Channel, contact/segmentAttributes/connect:Subtype, Device Model, Device Type, Web Notification Type UI name: Campaign interactions   CAMPAIGN_PROGRESS_RATE  This metric is only available for outbound campaigns initiated using a customer segment. It is not available for event triggered campaigns. Unit: Percent Valid groupings and filters: Campaign, Campaign Execution Timestamp UI name: Campaign progress rate   CAMPAIGN_SEND_ATTEMPTS  This metric is available only for outbound campaigns. Unit: Count Valid groupings and filters: Campaign, Channel, contact/segmentAttributes/connect:Subtype  UI name: Campaign send attempts   CAMPAIGN_SEND_EXCLUSIONS  This metric is available only for outbound campaigns. Valid metric filter key: CAMPAIGN_EXCLUDED_EVENT_TYPE Unit: Count Valid groupings and filters: Campaign, Campaign Excluded Event Type, Campaign Execution Timestamp UI name: Campaign send exclusions   CASES_CREATED  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Cases created   CONTACTS_CREATED  Unit: Count Valid metric filter key: INITIATION_METHOD  Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts created   Feature is a valid filter but not a valid grouping.   CONTACTS_HANDLED  Unit: Count Valid metric filter key: INITIATION_METHOD, DISCONNECT_REASON  Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, RoutingStepExpression, Q in Connect UI name: Contacts handled   Feature is a valid filter but not a valid grouping.   CONTACTS_HANDLED_BY_CONNECTED_TO_AGENT  Unit: Count Valid metric filter key: INITIATION_METHOD  Valid groupings and filters: Queue, Channel, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts handled (connected to agent timestamp)   CONTACTS_HOLD_ABANDONS  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts hold disconnect   CONTACTS_ON_HOLD_AGENT_DISCONNECT  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts hold agent disconnect   CONTACTS_ON_HOLD_CUSTOMER_DISCONNECT  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts hold customer disconnect   CONTACTS_PUT_ON_HOLD  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts put on hold   CONTACTS_TRANSFERRED_OUT_EXTERNAL  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts transferred out external   CONTACTS_TRANSFERRED_OUT_INTERNAL  Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts transferred out internal   CONTACTS_QUEUED  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts queued   CONTACTS_QUEUED_BY_ENQUEUE  Unit: Count Valid groupings and filters: Queue, Channel, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype UI name: Contacts queued (enqueue timestamp)   CONTACTS_REMOVED_FROM_QUEUE_IN_X  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Contacts removed from queue in X seconds   CONTACTS_RESOLVED_IN_X  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Contacts resolved in X   CONTACTS_TRANSFERRED_OUT  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts transferred out   Feature is a valid filter but not a valid grouping.   CONTACTS_TRANSFERRED_OUT_BY_AGENT  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts transferred out by agent   CONTACTS_TRANSFERRED_OUT_FROM_QUEUE  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts transferred out queue   CURRENT_CASES  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Current cases   CONVERSATIONS_ABANDONED  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Conversations abandoned   DELIVERY_ATTEMPTS  This metric is available only for outbound campaigns. Unit: Count Valid metric filter key: ANSWERING_MACHINE_DETECTION_STATUS, CAMPAIGN_DELIVERY_EVENT_TYPE, DISCONNECT_REASON  Valid groupings and filters: Agent, Answering Machine Detection Status, Browser Name, Campaign, Campaign Delivery EventType, Channel, contact/segmentAttributes/connect:Subtype, Device Model, Device Type, Disconnect Reason, Queue, Routing Profile, Web Notification Type UI name: Delivery attempts   Campaign Delivery EventType filter and grouping are only available for SMS, Email, WhatsApp, and web notification campaign delivery modes. Agent, Queue, Routing Profile, Answering Machine Detection Status and Disconnect Reason are only available for agent assisted voice and automated voice delivery modes.    DELIVERY_ATTEMPT_DISPOSITION_RATE  This metric is available only for outbound campaigns. Dispositions for the agent assisted voice and automated voice delivery modes are only available with answering machine detection enabled. Unit: Percent Valid metric filter key: ANSWERING_MACHINE_DETECTION_STATUS, CAMPAIGN_DELIVERY_EVENT_TYPE, DISCONNECT_REASON  Valid groupings and filters: Agent, Answering Machine Detection Status, Browser Name, Campaign, Channel, contact/segmentAttributes/connect:Subtype, Device Model, Device Type, Disconnect Reason, Queue, Routing Profile, Web Notification Type UI name: Delivery attempt disposition rate   Campaign Delivery Event Type filter and grouping are only available for SMS, Email, WhatsApp, and web notification campaign delivery modes. Agent, Queue, Routing Profile, Answering Machine Detection Status and Disconnect Reason are only available for agent assisted voice and automated voice delivery modes.    EVALUATIONS_PERFORMED  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Evaluations performed   FLOWS_OUTCOME  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Flows outcome   FLOWS_STARTED  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows resource ID, Initiation method, Resource published timestamp UI name: Flows started   HUMAN_ANSWERED_CALLS  This metric is available only for outbound campaigns. Dispositions for the agent assisted voice and automated voice delivery modes are only available with answering machine detection enabled.  Unit: Count Valid groupings and filters: Agent, Campaign UI name: Human answered   MAX_FLOW_TIME  Unit: Seconds Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Maximum flow time   MAX_QUEUED_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Maximum queued time   MIN_FLOW_TIME  Unit: Seconds Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Minimum flow time   PERCENT_AUTOMATIC_FAILS  Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Automatic fails percent   PERCENT_BOT_CONVERSATIONS_OUTCOME  Unit: Percent Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Percent bot conversations outcome   PERCENT_BOT_INTENTS_OUTCOME  Unit: Percent Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Bot intent name, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Percent bot intents outcome   PERCENT_CASES_FIRST_CONTACT_RESOLVED  Unit: Percent Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Cases resolved on first contact   PERCENT_CONTACTS_STEP_EXPIRED  Unit: Percent Valid groupings and filters: Queue, RoutingStepExpression UI name: This metric is available in Real-time Metrics UI but not on the Historical Metrics UI.  PERCENT_CONTACTS_STEP_JOINED  Unit: Percent Valid groupings and filters: Queue, RoutingStepExpression UI name: This metric is available in Real-time Metrics UI but not on the Historical Metrics UI.  PERCENT_FLOWS_OUTCOME  Unit: Percent Valid metric filter key: FLOWS_OUTCOME_TYPE  Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Flows outcome percentage.  The FLOWS_OUTCOME_TYPE is not a valid grouping.   PERCENT_NON_TALK_TIME  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Percentage Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Non-talk time percent   PERCENT_TALK_TIME  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Percentage Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Talk time percent   PERCENT_TALK_TIME_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Percentage Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Agent talk time percent   PERCENT_TALK_TIME_CUSTOMER  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Percentage Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Customer talk time percent   RECIPIENTS_ATTEMPTED  This metric is only available for outbound campaigns initiated using a customer segment. It is not available for event triggered campaigns. Unit: Count Valid groupings and filters: Campaign, Campaign Execution Timestamp UI name: Recipients attempted   RECIPIENTS_INTERACTED  This metric is only available for outbound campaigns initiated using a customer segment. It is not available for event triggered campaigns. Valid metric filter key: CAMPAIGN_INTERACTION_EVENT_TYPE Unit: Count Valid groupings and filters: Campaign, Channel, contact/segmentAttributes/connect:Subtype, Campaign Execution Timestamp UI name: Recipients interacted   RECIPIENTS_TARGETED  This metric is only available for outbound campaigns initiated using a customer segment. It is not available for event triggered campaigns. Unit: Count Valid groupings and filters: Campaign, Campaign Execution Timestamp UI name: Recipients targeted   REOPENED_CASE_ACTIONS  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Cases reopened   RESOLVED_CASE_ACTIONS  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Cases resolved   SERVICE_LEVEL  You can include up to 20 SERVICE_LEVEL metrics in a request. Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Service level X   STEP_CONTACTS_QUEUED  Unit: Count Valid groupings and filters: Queue, RoutingStepExpression UI name: This metric is available in Real-time Metrics UI but not on the Historical Metrics UI.  SUM_AFTER_CONTACT_WORK_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: After contact work time   SUM_CONNECTING_TIME_AGENT  Unit: Seconds Valid metric filter key: INITIATION_METHOD. This metric only supports the following filter keys as INITIATION_METHOD: INBOUND | OUTBOUND | CALLBACK | API | CALLBACK_CUSTOMER_FIRST_DIALED  Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Agent API connecting time   The Negate key in metric-level filters is not applicable for this metric.   CONTACTS_ABANDONED  Unit: Count Metric filter:    Valid values: API| INCOMING | OUTBOUND | TRANSFER | CALLBACK | QUEUE_TRANSFER| Disconnect | CALLBACK_CUSTOMER_FIRST_DIALED    Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, RoutingStepExpression, Q in Connect UI name: Contact abandoned   SUM_CONTACTS_ABANDONED_IN_X  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Contacts abandoned in X seconds   SUM_CONTACTS_ANSWERED_IN_X  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Contacts answered in X seconds   SUM_CONTACT_FLOW_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contact flow time   SUM_CONTACT_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Agent on contact time   SUM_CONTACTS_DISCONNECTED   Valid metric filter key: DISCONNECT_REASON  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contact disconnected   SUM_ERROR_STATUS_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Error status time   SUM_HANDLE_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contact handle time   SUM_HOLD_TIME  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Customer hold time   SUM_IDLE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Agent idle time   SUM_INTERACTION_AND_HOLD_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Agent interaction and hold time   SUM_INTERACTION_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Agent interaction time   SUM_NON_PRODUCTIVE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Agent non-productive time   SUM_ONLINE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Online time   SUM_RETRY_CALLBACK_ATTEMPTS  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Callback attempts
+        /// The metrics to retrieve. Specify the name or metricId, groupings, and filters for each metric. The following historical metrics are available. For a description of each metric, see Metrics definition in the Connect Customer Administrator Guide.  MetricId should be used to reference custom metrics or out of the box metrics as Arn. If using MetricId, the limit is 20 MetricId per request.   ABANDONMENT_RATE  Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Abandonment rate   AGENT_ADHERENT_TIME  This metric is available only in Amazon Web Services Regions where Forecasting, capacity planning, and scheduling is available. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy  UI name: Adherent time   AGENT_ANSWER_RATE  Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Agent answer rate   AGENT_NON_ADHERENT_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Non-adherent time   AGENT_NON_RESPONSE  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy  UI name: Agent non-response   AGENT_NON_RESPONSE_WITHOUT_CUSTOMER_ABANDONS  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy Data for this metric is available starting from October 1, 2023 0:00:00 GMT. UI name: Agent non-response without customer abandons   AGENT_OCCUPANCY  Unit: Percentage Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy  UI name: Occupancy   AGENT_SCHEDULE_ADHERENCE  This metric is available only in Amazon Web Services Regions where Forecasting, capacity planning, and scheduling is available. Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Adherence   AGENT_SCHEDULED_TIME  This metric is available only in Amazon Web Services Regions where Forecasting, capacity planning, and scheduling is available. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Scheduled time   AVG_ABANDON_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect Valid metric filter key: INITIATION_METHOD  UI name: Average queue abandon time   AVG_ACTIVE_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Average active time   AVG_AFTER_CONTACT_WORK_TIME  Unit: Seconds Valid metric filter key: INITIATION_METHOD  Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average after contact work time   Feature is a valid filter but not a valid grouping.   AVG_AGENT_CONCURRENCY  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Average agent concurrency   AVG_AGENT_CONNECTING_TIME  Unit: Seconds Valid metric filter key: INITIATION_METHOD. For now, this metric only supports the following as INITIATION_METHOD: INBOUND | OUTBOUND | CALLBACK | API  Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Average agent API connecting time   The Negate key in metric-level filters is not applicable for this metric.   AVG_AGENT_PAUSE_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Average agent pause time   AVG_BOT_CONVERSATION_TIME  Unit: Seconds Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Average bot conversation time   AVG_BOT_CONVERSATION_TURNS  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Average bot conversation turns   AVG_CASE_RELATED_CONTACTS  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Average contacts per case   AVG_CASE_RESOLUTION_TIME  Unit: Seconds Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Average case resolution time   AVG_CONTACT_DURATION  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average contact duration   Feature is a valid filter but not a valid grouping.   AVG_CONTACT_FIRST_RESPONSE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Agent average contact first response wait time   AVG_CONVERSATION_CLOSE_TIME  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average conversation close time   AVG_CONVERSATION_DURATION  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average conversation duration   AVG_DIALS_PER_MINUTE  This metric is available only for outbound campaigns that use the agent assisted voice and automated voice delivery modes. Unit: Count Valid groupings and filters: Agent, Campaign, Queue, Routing Profile UI name: Average dials per minute   AVG_EVALUATION_SCORE  Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Section ID, Evaluation Question ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Average evaluation score   AVG_EVALUATION_SCORE_BY_SUBMIT_TIME  Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Average evaluation score (Submit time)   AVG_FIRST_RESPONSE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average agent first response time   AVG_FLOW_TIME  Unit: Seconds Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Average flow time   AVG_GREETING_TIME_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent greeting time   AVG_HANDLE_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, AI Use Case, Feature, contact/segmentAttributes/connect:Subtype, RoutingStepExpression UI name: Average handle time   Feature is a valid filter but not a valid grouping.   ACTIVE_AI_AGENTS  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Active AI Agents   AI_HANDOFF_RATE  Unit: Percent Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Handoff Rate   AI_HANDOFFS  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Handoff Count   AI_AGENT_INVOCATION_SUCCESS  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Agent Invocation Success   AI_AGENT_INVOCATION_SUCCESS_RATE  Unit: Percent Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Agent Invocation Success Rate   AI_AGENT_INVOCATIONS  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Agent Invocation Count   AI_AGENT_RESPONSE_HELPFUL  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Agent Response Helpful   AI_AGENT_RESPONSE_NOT_HELPFUL  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Agent Response Not Helpful   AI_RESPONSE_COMPLETION_RATE  Unit: Percent Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Response Completion Rate   AI_INVOLVED_CONTACTS  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Involved Contacts   AI_PROMPT_INVOCATION_SUCCESS  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Prompt Invocation Success   AI_PROMPT_INVOCATION_SUCCESS_RATE  Unit: Percent Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Prompt Invocation Success Rate   AI_PROMPT_INVOCATIONS  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Prompt Invocations   AI_TOOL_INVOCATION_SUCCESS  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Tool Invocation Success   AI_TOOL_INVOCATION_SUCCESS_RATE  Unit: Percent Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Tool Invocation Success Rate   AI_TOOL_INVOCATIONS  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Tool Invocations   AVG_AI_AGENT_CONVERSATION_TURNS  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Average AI Agent Conversation Turns   AVG_AI_CONVERSATION_TURNS  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Average AI Conversation Turns   AVG_AI_PROMPT_INVOCATION_LATENCY  Unit: Milliseconds Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Average AI Prompt Invocation Latency   AVG_AI_TOOL_INVOCATION_LATENCY  Unit: Milliseconds Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Average AI Tool Invocation Latency   AI_TOOL_PARAMETER_ACCURACY  Unit: Double Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Tool Parameter Accuracy   AI_TOOL_SELECTION_ACCURACY  Unit: Double Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Tool Selection Accuracy   AI_TOOL_UTILIZATION_ACCURACY  Unit: Double Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Tool Utilization Accuracy   COMPLETENESS_SCORE  Unit: Double Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Completeness Score   FAITHFULNESS_SCORE  Unit: Double Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Faithfulness Score   GOAL_SUCCESS_RATE  Unit: Double Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Goal Success Rate   KNOWLEDGE_CONTENT_REFERENCES  Unit: Count Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Knowledge Base Name, Queue, Routing Profile, Session ID UI name: Knowledge Content References   PROACTIVE_INTENT_ENGAGEMENT_RATE  Unit: Percent Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Proactive Intent Engagement Rate   PROACTIVE_INTENT_RESPONSE_RATE  Unit: Percent Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Proactive Intent Response Rate   PROACTIVE_INTENTS_ANSWERED  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Proactive Intents Answered   PROACTIVE_INTENTS_DETECTED  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Proactive Intents Detected   PROACTIVE_INTENTS_ENGAGED  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Proactive Intents Engaged   AVG_HOLD_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average customer hold time   Feature is a valid filter but not a valid grouping.   AVG_HOLD_TIME_ALL_CONTACTS  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average customer hold time all contacts   AVG_HOLDS  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average holds   Feature is a valid filter but not a valid grouping.   AVG_INTERACTION_AND_HOLD_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent interaction and customer hold time   AVG_INTERACTION_TIME  Unit: Seconds Valid metric filter key: INITIATION_METHOD  Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent interaction time   Feature is a valid filter but not a valid grouping.   AVG_INTERRUPTIONS_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent interruptions   AVG_INTERRUPTION_TIME_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent interruption time   AVG_MESSAGE_LENGTH_AGENT  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average agent message length   AVG_MESSAGE_LENGTH_CUSTOMER  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average customer message length   AVG_MESSAGES  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average messages   AVG_MESSAGES_AGENT  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average agent messages   AVG_MESSAGES_BOT  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average bot messages   AVG_MESSAGES_CUSTOMER  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average customer messages   AVG_NON_TALK_TIME  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average non-talk time   AVG_QUEUE_ANSWER_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average queue answer time  Valid metric level filters: INITIATION_METHOD, FEATURE, DISCONNECT_REASON   Feature is a valid filter but not a valid grouping.   AVG_QUEUE_ANSWER_TIME_CUSTOMER_FIRST_CALLBACK  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect, Agent Hierarchy UI name: Avg. queue answer time - customer first callback   AVG_RESPONSE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average agent response time   AVG_RESPONSE_TIME_CUSTOMER  Unit: Seconds Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Average customer response time   AVG_RESOLUTION_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average resolution time   AVG_TALK_TIME  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average talk time   AVG_TALK_TIME_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average agent talk time   AVG_TALK_TIME_CUSTOMER  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Average customer talk time   AVG_WAIT_TIME_AFTER_CUSTOMER_CONNECTION  This metric is available only for outbound campaigns that use the agent assisted voice and automated voice delivery modes. Unit: Seconds Valid groupings and filters: Campaign UI name: Average wait time after customer connection   AVG_WAIT_TIME_AFTER_CUSTOMER_FIRST_CALLBACK_CONNECTION  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect, Agent Hierarchy UI name: Avg. wait time after customer connection - customer first callback   AVG_WEIGHTED_EVALUATION_SCORE  Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form Id, Evaluation Section ID, Evaluation Question ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Average weighted evaluation score   BOT_CONVERSATIONS_COMPLETED  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Bot conversations completed   BOT_INTENTS_COMPLETED  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Bot intent name, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Bot intents completed   CAMPAIGN_CONTACTS_ABANDONED_AFTER_X  This metric is available only for outbound campaigns using the agent assisted voice and automated voice delivery modes. Unit: Count Valid groupings and filters: Agent, Campaign Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you must enter GT (for Greater than). UI name: Campaign contacts abandoned after X   CAMPAIGN_CONTACTS_ABANDONED_AFTER_X_RATE  This metric is available only for outbound campaigns using the agent assisted voice and automated voice delivery modes. Unit: Percent Valid groupings and filters: Agent, Campaign Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you must enter GT (for Greater than). UI name: Campaign contacts abandoned after X rate   CAMPAIGN_INTERACTIONS  This metric is available only for outbound campaigns using the email, WhatsApp, and web notification delivery modes.  Unit: Count Valid metric filter key: CAMPAIGN_INTERACTION_EVENT_TYPE Valid groupings and filters: Browser Name, Campaign, Channel, contact/segmentAttributes/connect:Subtype, Device Model, Device Type, Web Notification Type UI name: Campaign interactions   CAMPAIGN_PROGRESS_RATE  This metric is only available for outbound campaigns initiated using a customer segment. It is not available for event triggered campaigns. Unit: Percent Valid groupings and filters: Campaign, Campaign Execution Timestamp UI name: Campaign progress rate   CAMPAIGN_SEND_ATTEMPTS  This metric is available only for outbound campaigns. Unit: Count Valid groupings and filters: Campaign, Channel, contact/segmentAttributes/connect:Subtype  UI name: Campaign send attempts   CAMPAIGN_SEND_EXCLUSIONS  This metric is available only for outbound campaigns. Valid metric filter key: CAMPAIGN_EXCLUDED_EVENT_TYPE Unit: Count Valid groupings and filters: Campaign, Campaign Excluded Event Type, Campaign Execution Timestamp UI name: Campaign send exclusions   CASES_CREATED  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Cases created   CONTACTS_CREATED  Unit: Count Valid metric filter key: INITIATION_METHOD  Valid groupings and filters: Queue, Channel, Routing Profile, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts created   Feature is a valid filter but not a valid grouping.   CONTACTS_HANDLED  Unit: Count Valid metric filter key: INITIATION_METHOD, DISCONNECT_REASON  Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, RoutingStepExpression, Q in Connect UI name: Contacts handled   Feature is a valid filter but not a valid grouping.   CONTACTS_HANDLED_BY_CONNECTED_TO_AGENT  Unit: Count Valid metric filter key: INITIATION_METHOD  Valid groupings and filters: Queue, Channel, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts handled (connected to agent timestamp)   CONTACTS_HOLD_ABANDONS  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts hold disconnect   CONTACTS_ON_HOLD_AGENT_DISCONNECT  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts hold agent disconnect   CONTACTS_ON_HOLD_CUSTOMER_DISCONNECT  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts hold customer disconnect   CONTACTS_PUT_ON_HOLD  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts put on hold   CONTACTS_TRANSFERRED_OUT_EXTERNAL  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts transferred out external   CONTACTS_TRANSFERRED_OUT_INTERNAL  Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contacts transferred out internal   CONTACTS_QUEUED  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts queued   CONTACTS_QUEUED_BY_ENQUEUE  Unit: Count Valid groupings and filters: Queue, Channel, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype UI name: Contacts queued (enqueue timestamp)   CONTACTS_REMOVED_FROM_QUEUE_IN_X  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Contacts removed from queue in X seconds   CONTACTS_RESOLVED_IN_X  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Contacts resolved in X   CONTACTS_TRANSFERRED_OUT  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts transferred out   Feature is a valid filter but not a valid grouping.   CONTACTS_TRANSFERRED_OUT_BY_AGENT  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts transferred out by agent   CONTACTS_TRANSFERRED_OUT_FROM_QUEUE  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contacts transferred out queue   CURRENT_CASES  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Current cases   CONVERSATIONS_ABANDONED  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, contact/segmentAttributes/connect:Subtype, Disconnect Reason, Feature, RoutingStepExpression, Initiation method, Routing Profile, Queue, Q in Connect UI name: Conversations abandoned   DELIVERY_ATTEMPTS  This metric is available only for outbound campaigns. Unit: Count Valid metric filter key: ANSWERING_MACHINE_DETECTION_STATUS, CAMPAIGN_DELIVERY_EVENT_TYPE, DISCONNECT_REASON  Valid groupings and filters: Agent, Answering Machine Detection Status, Browser Name, Campaign, Campaign Delivery EventType, Channel, contact/segmentAttributes/connect:Subtype, Device Model, Device Type, Disconnect Reason, Queue, Routing Profile, Web Notification Type UI name: Delivery attempts   Campaign Delivery EventType filter and grouping are only available for SMS, Email, WhatsApp, and web notification campaign delivery modes. Agent, Queue, Routing Profile, Answering Machine Detection Status and Disconnect Reason are only available for agent assisted voice and automated voice delivery modes.    DELIVERY_ATTEMPT_DISPOSITION_RATE  This metric is available only for outbound campaigns. Dispositions for the agent assisted voice and automated voice delivery modes are only available with answering machine detection enabled. Unit: Percent Valid metric filter key: ANSWERING_MACHINE_DETECTION_STATUS, CAMPAIGN_DELIVERY_EVENT_TYPE, DISCONNECT_REASON  Valid groupings and filters: Agent, Answering Machine Detection Status, Browser Name, Campaign, Channel, contact/segmentAttributes/connect:Subtype, Device Model, Device Type, Disconnect Reason, Queue, Routing Profile, Web Notification Type UI name: Delivery attempt disposition rate   Campaign Delivery Event Type filter and grouping are only available for SMS, Email, WhatsApp, and web notification campaign delivery modes. Agent, Queue, Routing Profile, Answering Machine Detection Status and Disconnect Reason are only available for agent assisted voice and automated voice delivery modes.    EVALUATED_CHURN_PROPENSITY_RATE  This metric requires an evaluation form with business outcome questions. For more information, see Create an evaluation form in the Connect Customer Administrator Guide. Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type, Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step Expression, Session ID, Subtype, Telephone Number UI name: Evaluated churn propensity rate   Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource Published Timestamp, and Session ID are valid filters but not valid groupings. AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name are valid groupings but not valid filters. When requesting business outcome metrics, the filters and groupings used in a single request must belong to the same metric scope. Filters and groupings from different metric scopes cannot be combined in one request.   EVALUATED_CSAT_PERCENT  This metric requires an evaluation form with business outcome questions. For more information, see Create an evaluation form in the Connect Customer Administrator Guide. Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type, Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step Expression, Session ID, Subtype, Telephone Number UI name: Evaluated CSAT percent   Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource Published Timestamp, and Session ID are valid filters but not valid groupings. AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name are valid groupings but not valid filters. When requesting business outcome metrics, the filters and groupings used in a single request must belong to the same metric scope. Filters and groupings from different metric scopes cannot be combined in one request.   EVALUATED_PARTIAL_SELF_SERVICE_SUCCESS_RATE  This metric requires an evaluation form with business outcome questions. For more information, see Create an evaluation form in the Connect Customer Administrator Guide. Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type, Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step Expression, Session ID, Subtype, Telephone Number UI name: Evaluated partial self-service resolution rate   Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource Published Timestamp, and Session ID are valid filters but not valid groupings. AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name are valid groupings but not valid filters. When requesting business outcome metrics, the filters and groupings used in a single request must belong to the same metric scope. Filters and groupings from different metric scopes cannot be combined in one request.   EVALUATED_SELF_SERVICE_SUCCESS_RATE  This metric requires an evaluation form with business outcome questions. For more information, see Create an evaluation form in the Connect Customer Administrator Guide. Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type, Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step Expression, Session ID, Subtype, Telephone Number UI name: Evaluated self-service resolution rate   Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource Published Timestamp, and Session ID are valid filters but not valid groupings. AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name are valid groupings but not valid filters. When requesting business outcome metrics, the filters and groupings used in a single request must belong to the same metric scope. Filters and groupings from different metric scopes cannot be combined in one request.   EVALUATED_SUCCESSFUL_SALE_RATE  This metric requires an evaluation form with business outcome questions. For more information, see Create an evaluation form in the Connect Customer Administrator Guide. Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type, Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step Expression, Session ID, Subtype, Telephone Number UI name: Evaluated successful sale rate   Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource Published Timestamp, and Session ID are valid filters but not valid groupings. AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name are valid groupings but not valid filters. When requesting business outcome metrics, the filters and groupings used in a single request must belong to the same metric scope. Filters and groupings from different metric scopes cannot be combined in one request.   EVALUATIONS_PERFORMED  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Evaluations performed   EVALUATIONS_PERFORMED_BY_SUBMIT_TIME  Unit: Count Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Evaluations performed (Submit time)   FLOWS_OUTCOME  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Flows outcome   FLOWS_STARTED  Unit: Count Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows resource ID, Initiation method, Resource published timestamp UI name: Flows started   HUMAN_ANSWERED_CALLS  This metric is available only for outbound campaigns. Dispositions for the agent assisted voice and automated voice delivery modes are only available with answering machine detection enabled.  Unit: Count Valid groupings and filters: Agent, Campaign UI name: Human answered   MAX_FLOW_TIME  Unit: Seconds Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Maximum flow time   MAX_QUEUED_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Maximum queued time   MIN_FLOW_TIME  Unit: Seconds Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Minimum flow time   PERCENT_AUTOMATIC_FAILS  Unit: Percent Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing Profile UI name: Automatic fails percent   PERCENT_BOT_CONVERSATIONS_OUTCOME  Unit: Percent Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Percent bot conversations outcome   PERCENT_BOT_INTENTS_OUTCOME  Unit: Percent Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Bot ID, Bot alias, Bot version, Bot locale, Bot intent name, Flows resource ID, Flows module resource ID, Flow type, Flow action ID, Invoking resource published timestamp, Initiation method, Invoking resource type, Parent flows resource ID UI name: Percent bot intents outcome   PERCENT_CASES_FIRST_CONTACT_RESOLVED  Unit: Percent Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Cases resolved on first contact   PERCENT_CONTACTS_STEP_EXPIRED  Unit: Percent Valid groupings and filters: Queue, RoutingStepExpression UI name: This metric is available in Real-time Metrics UI but not on the Historical Metrics UI.  PERCENT_CONTACTS_STEP_JOINED  Unit: Percent Valid groupings and filters: Queue, RoutingStepExpression UI name: This metric is available in Real-time Metrics UI but not on the Historical Metrics UI.  PERCENT_FLOWS_OUTCOME  Unit: Percent Valid metric filter key: FLOWS_OUTCOME_TYPE  Valid groupings and filters: Channel, contact/segmentAttributes/connect:Subtype, Flow type, Flows module resource ID, Flows next resource ID, Flows next resource queue ID, Flows outcome type, Flows resource ID, Initiation method, Resource published timestamp UI name: Flows outcome percentage.  The FLOWS_OUTCOME_TYPE is not a valid grouping.   PERCENT_NON_TALK_TIME  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Percentage Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Non-talk time percent   PERCENT_TALK_TIME  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Percentage Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Talk time percent   PERCENT_TALK_TIME_AGENT  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Percentage Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Agent talk time percent   PERCENT_TALK_TIME_CUSTOMER  This metric is available only for contacts analyzed by Contact Lens conversational analytics. Unit: Percentage Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Customer talk time percent   RECIPIENTS_ATTEMPTED  This metric is only available for outbound campaigns initiated using a customer segment. It is not available for event triggered campaigns. Unit: Count Valid groupings and filters: Campaign, Campaign Execution Timestamp UI name: Recipients attempted   RECIPIENTS_INTERACTED  This metric is only available for outbound campaigns initiated using a customer segment. It is not available for event triggered campaigns. Valid metric filter key: CAMPAIGN_INTERACTION_EVENT_TYPE Unit: Count Valid groupings and filters: Campaign, Channel, contact/segmentAttributes/connect:Subtype, Campaign Execution Timestamp UI name: Recipients interacted   AI_AGENT_COLLABORATORS  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Agent Collaborators   AI_AGENT_COLLABORATION_INVOCATIONS  Unit: Count Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Agent Collaboration Invocations   AI_AGENT_SELECTION_ACCURACY  Unit: Double Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: AI Agent Selection Accuracy   This metric is available as part of Connect Customer AI.   AVG_AI_AGENT_INVOCATION_LATENCY  Unit: Milliseconds Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Average AI Agent Invocation Latency   CONTEXT_FIDELITY_SCORE  Unit: Double Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID UI name: Context Fidelity Score   This metric is available as part of Connect Customer AI.   RECIPIENTS_TARGETED  This metric is only available for outbound campaigns initiated using a customer segment. It is not available for event triggered campaigns. Unit: Count Valid groupings and filters: Campaign, Campaign Execution Timestamp UI name: Recipients targeted   REOPENED_CASE_ACTIONS  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Cases reopened   RESOLVED_CASE_ACTIONS  Unit: Count Required filter key: CASE_TEMPLATE_ARN Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS UI name: Cases resolved   SERVICE_LEVEL  You can include up to 20 SERVICE_LEVEL metrics in a request. Unit: Percent Valid groupings and filters: Queue, Channel, Routing Profile, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Service level X   STEP_CONTACTS_QUEUED  Unit: Count Valid groupings and filters: Queue, RoutingStepExpression UI name: This metric is available in Real-time Metrics UI but not on the Historical Metrics UI.  SUM_AFTER_CONTACT_WORK_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: After contact work time   SUM_CONNECTING_TIME_AGENT  Unit: Seconds Valid metric filter key: INITIATION_METHOD. This metric only supports the following filter keys as INITIATION_METHOD: INBOUND | OUTBOUND | CALLBACK | API | CALLBACK_CUSTOMER_FIRST_DIALED  Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Agent API connecting time   The Negate key in metric-level filters is not applicable for this metric.   CONTACTS_ABANDONED  Unit: Count Metric filter:    Valid values: API| INCOMING | OUTBOUND | TRANSFER | CALLBACK | QUEUE_TRANSFER| Disconnect | CALLBACK_CUSTOMER_FIRST_DIALED    Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, RoutingStepExpression, Q in Connect UI name: Contact abandoned   SUM_CONTACTS_ABANDONED_IN_X  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Contacts abandoned in X seconds   SUM_CONTACTS_ANSWERED_IN_X  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect Threshold: For ThresholdValue, enter any whole number from 1 to 604800 (inclusive), in seconds. For Comparison, you can use LT (for "Less than") or LTE (for "Less than equal"). UI name: Contacts answered in X seconds   SUM_CONTACT_FLOW_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contact flow time   SUM_CONTACT_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Agent on contact time   SUM_CONTACTS_DISCONNECTED   Valid metric filter key: DISCONNECT_REASON  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Contact disconnected   SUM_ERROR_STATUS_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Error status time   SUM_HANDLE_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Contact handle time   SUM_HOLD_TIME  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Customer hold time   SUM_IDLE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Agent idle time   SUM_INTERACTION_AND_HOLD_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, Q in Connect UI name: Agent interaction and hold time   SUM_INTERACTION_TIME  Unit: Seconds Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy UI name: Agent interaction time   SUM_NON_PRODUCTIVE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Agent non-productive time   SUM_ONLINE_TIME_AGENT  Unit: Seconds Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy UI name: Online time   SUM_RETRY_CALLBACK_ATTEMPTS  Unit: Count Valid groupings and filters: Queue, Channel, Routing Profile, contact/segmentAttributes/connect:Subtype, Q in Connect UI name: Callback attempts
         public let metrics: [MetricV2]
         /// The token for the next set of results. Use the value returned in the previous
         /// response in the next request to retrieve the next set of results.
@@ -19790,6 +20920,8 @@ extension Connect {
         public let constraints: TaskTemplateConstraints?
         /// The identifier of the flow that runs by default when a task is created by referencing this template.
         public let contactFlowId: String?
+        /// The event hooks that are set on tasks created by using this template.
+        public let contactHooks: TaskTemplateContactHooks?
         /// The timestamp when the task template was created.
         public let createdTime: Date?
         /// The default values for fields when a task is created by referencing this template.
@@ -19816,10 +20948,11 @@ extension Connect {
         public let tags: [String: String]?
 
         @inlinable
-        public init(arn: String, constraints: TaskTemplateConstraints? = nil, contactFlowId: String? = nil, createdTime: Date? = nil, defaults: TaskTemplateDefaults? = nil, description: String? = nil, fields: [TaskTemplateField]? = nil, id: String, instanceId: String? = nil, lastModifiedTime: Date? = nil, name: String, selfAssignFlowId: String? = nil, status: TaskTemplateStatus? = nil, tags: [String: String]? = nil) {
+        public init(arn: String, constraints: TaskTemplateConstraints? = nil, contactFlowId: String? = nil, contactHooks: TaskTemplateContactHooks? = nil, createdTime: Date? = nil, defaults: TaskTemplateDefaults? = nil, description: String? = nil, fields: [TaskTemplateField]? = nil, id: String, instanceId: String? = nil, lastModifiedTime: Date? = nil, name: String, selfAssignFlowId: String? = nil, status: TaskTemplateStatus? = nil, tags: [String: String]? = nil) {
             self.arn = arn
             self.constraints = constraints
             self.contactFlowId = contactFlowId
+            self.contactHooks = contactHooks
             self.createdTime = createdTime
             self.defaults = defaults
             self.description = description
@@ -19837,6 +20970,7 @@ extension Connect {
             case arn = "Arn"
             case constraints = "Constraints"
             case contactFlowId = "ContactFlowId"
+            case contactHooks = "ContactHooks"
             case createdTime = "CreatedTime"
             case defaults = "Defaults"
             case description = "Description"
@@ -19943,16 +21077,19 @@ extension Connect {
         /// This can be the ID or the ARN if the API is being called in the Region where the traffic distribution group was created.
         /// The ARN must be provided if the call is from the replicated Region.
         public let id: String?
+        /// The timestamp of the most recent failover for the traffic distribution group. This value is updated each time UpdateTrafficDistribution is called to change the traffic distribution.
+        public let lastFailoverTime: Date?
         /// The distribution that determines which Amazon Web Services Regions should be used to sign in agents in to both the instance and its replica(s).
         public let signInConfig: SignInConfig?
         /// The distribution of traffic between the instance and its replicas.
         public let telephonyConfig: TelephonyConfig?
 
         @inlinable
-        public init(agentConfig: AgentConfig? = nil, arn: String? = nil, id: String? = nil, signInConfig: SignInConfig? = nil, telephonyConfig: TelephonyConfig? = nil) {
+        public init(agentConfig: AgentConfig? = nil, arn: String? = nil, id: String? = nil, lastFailoverTime: Date? = nil, signInConfig: SignInConfig? = nil, telephonyConfig: TelephonyConfig? = nil) {
             self.agentConfig = agentConfig
             self.arn = arn
             self.id = id
+            self.lastFailoverTime = lastFailoverTime
             self.signInConfig = signInConfig
             self.telephonyConfig = telephonyConfig
         }
@@ -19961,6 +21098,7 @@ extension Connect {
             case agentConfig = "AgentConfig"
             case arn = "Arn"
             case id = "Id"
+            case lastFailoverTime = "LastFailoverTime"
             case signInConfig = "SignInConfig"
             case telephonyConfig = "TelephonyConfig"
         }
@@ -21088,6 +22226,10 @@ extension Connect {
         public let integrationAssociationId: String?
         /// The integration type.
         public let integrationType: IntegrationType?
+        /// The Amazon Web Services Region where the integration association was last modified.
+        public let lastModifiedRegion: String?
+        /// The timestamp when the integration association was last modified.
+        public let lastModifiedTime: Date?
         /// The user-provided, friendly name for the external application.
         public let sourceApplicationName: String?
         /// The URL for the external application.
@@ -21096,12 +22238,14 @@ extension Connect {
         public let sourceType: SourceType?
 
         @inlinable
-        public init(instanceId: String? = nil, integrationArn: String? = nil, integrationAssociationArn: String? = nil, integrationAssociationId: String? = nil, integrationType: IntegrationType? = nil, sourceApplicationName: String? = nil, sourceApplicationUrl: String? = nil, sourceType: SourceType? = nil) {
+        public init(instanceId: String? = nil, integrationArn: String? = nil, integrationAssociationArn: String? = nil, integrationAssociationId: String? = nil, integrationType: IntegrationType? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, sourceApplicationName: String? = nil, sourceApplicationUrl: String? = nil, sourceType: SourceType? = nil) {
             self.instanceId = instanceId
             self.integrationArn = integrationArn
             self.integrationAssociationArn = integrationAssociationArn
             self.integrationAssociationId = integrationAssociationId
             self.integrationType = integrationType
+            self.lastModifiedRegion = lastModifiedRegion
+            self.lastModifiedTime = lastModifiedTime
             self.sourceApplicationName = sourceApplicationName
             self.sourceApplicationUrl = sourceApplicationUrl
             self.sourceType = sourceType
@@ -21113,6 +22257,8 @@ extension Connect {
             case integrationAssociationArn = "IntegrationAssociationArn"
             case integrationAssociationId = "IntegrationAssociationId"
             case integrationType = "IntegrationType"
+            case lastModifiedRegion = "LastModifiedRegion"
+            case lastModifiedTime = "LastModifiedTime"
             case sourceApplicationName = "SourceApplicationName"
             case sourceApplicationUrl = "SourceApplicationUrl"
             case sourceType = "SourceType"
@@ -21907,6 +23053,63 @@ extension Connect {
 
         private enum CodingKeys: String, CodingKey {
             case evaluationSummaryList = "EvaluationSummaryList"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListContactFlowAliasesRequest: AWSEncodableShape {
+        /// The identifier of the flow.
+        public let contactFlowId: String
+        /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
+        public let instanceId: String
+        /// The maximum number of results to return per page.
+        public let maxResults: Int?
+        /// The token for the next set of results. Use the value returned in the previous
+        /// response in the next request to retrieve the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(contactFlowId: String, instanceId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.contactFlowId = contactFlowId
+            self.instanceId = instanceId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contactFlowId, key: "ContactFlowId")
+            request.encodePath(self.instanceId, key: "InstanceId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.instanceId, name: "instanceId", parent: name, max: 250)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "^(arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListContactFlowAliasesResponse: AWSDecodableShape {
+        /// Information about the flow aliases.
+        public let contactFlowAliasSummaryList: [ContactFlowAliasSummary]?
+        /// If there are additional results, this is the token for the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(contactFlowAliasSummaryList: [ContactFlowAliasSummary]? = nil, nextToken: String? = nil) {
+            self.contactFlowAliasSummaryList = contactFlowAliasSummaryList
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contactFlowAliasSummaryList = "ContactFlowAliasSummaryList"
             case nextToken = "NextToken"
         }
     }
@@ -23988,6 +25191,8 @@ extension Connect {
         public let contactId: String
         /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
         public let instanceId: String
+        /// A filter that restricts the segments returned by the API. When SegmentTypes includes Categories, use CategoriesAttributeFilter to return only the category segments whose rules have tags that match the filter. This enforces tag-based access control on the categories a caller can view.
+        public let listFilter: RealTimeContactAnalysisSegmentsFilter?
         /// The maximum number of results to return per page.
         public let maxResults: Int?
         /// The token for the next set of results. Use the value returned in the previous
@@ -23999,9 +25204,10 @@ extension Connect {
         public let segmentTypes: [RealTimeContactAnalysisSegmentType]
 
         @inlinable
-        public init(contactId: String, instanceId: String, maxResults: Int? = nil, nextToken: String? = nil, outputType: RealTimeContactAnalysisOutputType, segmentTypes: [RealTimeContactAnalysisSegmentType]) {
+        public init(contactId: String, instanceId: String, listFilter: RealTimeContactAnalysisSegmentsFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil, outputType: RealTimeContactAnalysisOutputType, segmentTypes: [RealTimeContactAnalysisSegmentType]) {
             self.contactId = contactId
             self.instanceId = instanceId
+            self.listFilter = listFilter
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.outputType = outputType
@@ -24013,6 +25219,7 @@ extension Connect {
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactId, key: "ContactId")
             request.encodePath(self.instanceId, key: "InstanceId")
+            try container.encodeIfPresent(self.listFilter, forKey: .listFilter)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
             try container.encode(self.outputType, forKey: .outputType)
@@ -24032,6 +25239,7 @@ extension Connect {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case listFilter = "ListFilter"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
             case outputType = "OutputType"
@@ -24062,6 +25270,75 @@ extension Connect {
             case nextToken = "NextToken"
             case segments = "Segments"
             case status = "Status"
+        }
+    }
+
+    public struct ListReplicationFindingsRequest: AWSEncodableShape {
+        /// The identifier of the Connect Customer instance. You can provide either the instance ID or the full instance ARN. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
+        public let instanceId: String
+        /// The maximum number of results to return per page.
+        public let maxResults: Int?
+        /// The token for the next set of results. Use the value returned in the previous
+        /// response in the next request to retrieve the next set of results.
+        public let nextToken: String?
+        /// The type of resource to list replication findings for. The following values are currently supported: AGENT, AGENT_GROUP, AGENT_GROUP_LEVEL, AGENT_STATE, ATTRIBUTE, CONTACT_FLOW, DATA_TABLE, DATA_TABLE_ATTRIBUTE, DATA_TABLE_RECORD, DATA_TABLE_VALUE, FLOW_MODULE, FLOW_MODULE_ALIAS, FLOW_MODULE_VERSION, METRIC, NOTIFICATION, OPERATING_HOURS, PHONE_NUMBER, PROMPT, QUEUE, REPORT, ROUTING_PROFILE, SECURITY_PROFILE, TASK_TEMPLATE, TEST_CASE, TRANSFER_DESTINATION, VIEW, and WORKSPACE. Additional resource types can be supported over time. Specifying a value that is not currently supported returns an InvalidRequestException.
+        public let resourceType: String
+
+        @inlinable
+        public init(instanceId: String, maxResults: Int? = nil, nextToken: String? = nil, resourceType: String) {
+            self.instanceId = instanceId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.resourceType = resourceType
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.instanceId, key: "InstanceId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.resourceType, key: "resourceType")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.instanceId, name: "instanceId", parent: name, max: 250)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "^(arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 100000)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.resourceType, name: "resourceType", parent: name, max: 128)
+            try self.validate(self.resourceType, name: "resourceType", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListReplicationFindingsResponse: AWSDecodableShape {
+        /// The approximate number of resources of the requested type that are not yet in sync, reported per Amazon Web Services Region. This count is independent of ReplicationFindingsList and can be higher than the number of findings returned. It is eventually consistent and can lag the current state of the instance. Each entry is the ApproximateDriftedResourceCount for one Region; a Region appears only when its count has been computed.
+        public let approximateDriftedResourceCounts: [ApproximateDriftedResourceCount]?
+        /// If there are additional results, this is the token for retrieving the next page of ReplicationFindingsList.
+        public let nextToken: String?
+        /// A list of replication findings for the requested resource type. Only findings that require your action are returned, so this list can be empty even when a drift count is nonzero. Results are paginated.
+        public let replicationFindingsList: [ReplicationFinding]
+        /// The replication status of the requested resource type in each Amazon Web Services Region across which the Connect Customer instance is deployed for Global Resiliency, with one entry per Region. This set describes the overall replication state for the request and is returned in full on every page of results, so it does not change as you paginate.
+        public let resourceReplicationStatuses: [ResourceReplicationStatus]?
+
+        @inlinable
+        public init(approximateDriftedResourceCounts: [ApproximateDriftedResourceCount]? = nil, nextToken: String? = nil, replicationFindingsList: [ReplicationFinding], resourceReplicationStatuses: [ResourceReplicationStatus]? = nil) {
+            self.approximateDriftedResourceCounts = approximateDriftedResourceCounts
+            self.nextToken = nextToken
+            self.replicationFindingsList = replicationFindingsList
+            self.resourceReplicationStatuses = resourceReplicationStatuses
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approximateDriftedResourceCounts = "ApproximateDriftedResourceCounts"
+            case nextToken = "NextToken"
+            case replicationFindingsList = "ReplicationFindingsList"
+            case resourceReplicationStatuses = "ResourceReplicationStatuses"
         }
     }
 
@@ -26525,6 +27802,27 @@ extension Connect {
         }
     }
 
+    public struct NullableAdditionalRecipients: AWSEncodableShape {
+        /// The additional CC email address recipients. You can specify up to 50 addresses. Provide an empty list to clear the existing CC recipients.
+        public let ccEmailAddresses: [EmailAddressInfo]?
+
+        @inlinable
+        public init(ccEmailAddresses: [EmailAddressInfo]? = nil) {
+            self.ccEmailAddresses = ccEmailAddresses
+        }
+
+        public func validate(name: String) throws {
+            try self.ccEmailAddresses?.forEach {
+                try $0.validate(name: "\(name).ccEmailAddresses[]")
+            }
+            try self.validate(self.ccEmailAddresses, name: "ccEmailAddresses", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ccEmailAddresses = "CcEmailAddresses"
+        }
+    }
+
     public struct NumberCondition: AWSEncodableShape {
         /// The type of comparison to be made when evaluating the number condition.
         public let comparisonType: NumberComparisonType?
@@ -27379,7 +28677,7 @@ extension Connect {
         public let filterValue: String
         /// The comparison operator for the filter condition. Valid values: EQUALS.
         public let `operator`: PreEvaluationFilterOperator
-        /// The type of resource to filter on. Valid values: CONTACT.
+        /// The type of resource to filter on. Valid values:    CONTACT - Filter on attributes of the contact, such as tags assigned to the contact.    CONTACT_EVALUATION - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the OnContactEvaluationSubmit event source.
         public let resourceType: PreEvaluationFilterResourceType
 
         @inlinable
@@ -28368,14 +29666,18 @@ extension Connect {
     public struct RealTimeContactAnalysisCategoryDetails: AWSDecodableShape {
         /// List of PointOfInterest - objects describing a single match of a rule.
         public let pointsOfInterest: [RealTimeContactAnalysisPointOfInterest]
+        /// The unique identifier of the rule that created the matched category.
+        public let ruleId: String?
 
         @inlinable
-        public init(pointsOfInterest: [RealTimeContactAnalysisPointOfInterest]) {
+        public init(pointsOfInterest: [RealTimeContactAnalysisPointOfInterest], ruleId: String? = nil) {
             self.pointsOfInterest = pointsOfInterest
+            self.ruleId = ruleId
         }
 
         private enum CodingKeys: String, CodingKey {
             case pointsOfInterest = "PointsOfInterest"
+            case ruleId = "RuleId"
         }
     }
 
@@ -28634,6 +29936,20 @@ extension Connect {
             case redaction = "Redaction"
             case sentiment = "Sentiment"
             case time = "Time"
+        }
+    }
+
+    public struct RealTimeContactAnalysisSegmentsFilter: AWSEncodableShape {
+        /// A filter applied to category segments based on the tags of the rules that create the matched categories. This filter applies only when SegmentTypes includes Categories.
+        public let categoriesAttributeFilter: CategoriesAttributeFilter?
+
+        @inlinable
+        public init(categoriesAttributeFilter: CategoriesAttributeFilter? = nil) {
+            self.categoriesAttributeFilter = categoriesAttributeFilter
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case categoriesAttributeFilter = "CategoriesAttributeFilter"
         }
     }
 
@@ -29056,23 +30372,69 @@ extension Connect {
         }
     }
 
+    public struct ReplicationFinding: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the resource that the finding is for.
+        public let arn: String
+        /// The identifier of the resource that the finding is for.
+        public let id: String
+        /// A human-readable description of the finding and the action, if any, required to resolve it.
+        public let message: String?
+        /// The name of the resource that the finding is for.
+        public let name: String?
+        /// The replication operation that produced the finding, such as a create, update, or delete of the resource.
+        public let operation: String?
+        /// A stable code that identifies the class of the finding. Use this code to look up the recommended steps to resolve the finding.
+        public let referenceCode: String?
+        /// The Amazon Web Services Region that the finding was detected in.
+        public let region: String?
+        /// The type of resource that the finding is for, such as QUEUE or ROUTING_PROFILE.
+        public let resourceType: String
+
+        @inlinable
+        public init(arn: String, id: String, message: String? = nil, name: String? = nil, operation: String? = nil, referenceCode: String? = nil, region: String? = nil, resourceType: String) {
+            self.arn = arn
+            self.id = id
+            self.message = message
+            self.name = name
+            self.operation = operation
+            self.referenceCode = referenceCode
+            self.region = region
+            self.resourceType = resourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case id = "Id"
+            case message = "Message"
+            case name = "Name"
+            case operation = "Operation"
+            case referenceCode = "ReferenceCode"
+            case region = "Region"
+            case resourceType = "ResourceType"
+        }
+    }
+
     public struct ReplicationStatusSummary: AWSDecodableShape {
         /// The Amazon Web Services Region. This can be either the source or the replica Region, depending where it appears in the summary list.
         public let region: String?
+        /// The URL that you use to access your Connect Customer instance in this Region. This value is returned only when ReplicationStatus is INSTANCE_REPLICATION_COMPLETE.
+        public let regionalAccessUrl: String?
         /// The state of the replication.
         public let replicationStatus: InstanceReplicationStatus?
         /// A description of the replication status. Use this information to resolve any issues that are preventing the successful replication of your Connect Customer instance to another Region.
         public let replicationStatusReason: String?
 
         @inlinable
-        public init(region: String? = nil, replicationStatus: InstanceReplicationStatus? = nil, replicationStatusReason: String? = nil) {
+        public init(region: String? = nil, regionalAccessUrl: String? = nil, replicationStatus: InstanceReplicationStatus? = nil, replicationStatusReason: String? = nil) {
             self.region = region
+            self.regionalAccessUrl = regionalAccessUrl
             self.replicationStatus = replicationStatus
             self.replicationStatusReason = replicationStatusReason
         }
 
         private enum CodingKeys: String, CodingKey {
             case region = "Region"
+            case regionalAccessUrl = "RegionalAccessUrl"
             case replicationStatus = "ReplicationStatus"
             case replicationStatusReason = "ReplicationStatusReason"
         }
@@ -29111,6 +30473,24 @@ extension Connect {
         private enum CodingKeys: String, CodingKey {
             case resourceId = "ResourceId"
             case resourceType = "ResourceType"
+        }
+    }
+
+    public struct ResourceReplicationStatus: AWSDecodableShape {
+        /// The Amazon Web Services Region that the replication status applies to.
+        public let region: String
+        /// The replication status of the resource type in the Region, such as ENABLED, BLOCKED, or DISABLED.
+        public let status: String
+
+        @inlinable
+        public init(region: String, status: String) {
+            self.region = region
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case region = "Region"
+            case status = "Status"
         }
     }
 
@@ -29635,12 +31015,16 @@ extension Connect {
         public let assignSlaAction: AssignSlaActionDefinition?
         /// Information about the create case action. Supported only for TriggerEventSource values: OnPostCallAnalysisAvailable | OnPostChatAnalysisAvailable.
         public let createCaseAction: CreateCaseActionDefinition?
+        /// Information about the end associated emails action. Supported only for TriggerEventSource values: OnCaseUpdate.
+        public let endAssociatedEmailsAction: EndAssociatedEmailsActionDefinition?
         /// Information about the end associated tasks action. Supported only for TriggerEventSource values: OnCaseUpdate.
         public let endAssociatedTasksAction: EndAssociatedTasksActionDefinition?
         /// Information about the EventBridge action. Supported only for TriggerEventSource values: OnPostCallAnalysisAvailable | OnRealTimeCallAnalysisAvailable | OnRealTimeChatAnalysisAvailable | OnPostChatAnalysisAvailable | OnContactEvaluationSubmit | OnMetricDataUpdate
         public let eventBridgeAction: EventBridgeActionDefinition?
         /// Information about the extract information action.
         public let extractInformationAction: ExtractInformationActionDefinition?
+        /// Information about the send in-app notification action. Supported only for TriggerEventSource values: OnPostCallAnalysisAvailable | OnRealTimeCallAnalysisAvailable | OnRealTimeChatAnalysisAvailable | OnPostChatAnalysisAvailable | OnAfterCallWorkAvailable | OnAfterChatWorkAvailable | OnEmailAnalysisAvailable | OnContactEvaluationSubmit | OnCaseCreate | OnCaseUpdate | OnSlaBreach | OnSchedulePublish | OnScheduleUpdate | OnScheduleTimeOffRequestActivity
+        public let sendInAppNotificationAction: SendInAppNotificationActionDefinition?
         /// Information about the send notification action. Supported only for TriggerEventSource values: OnPostCallAnalysisAvailable | OnRealTimeCallAnalysisAvailable | OnRealTimeChatAnalysisAvailable | OnPostChatAnalysisAvailable | OnContactEvaluationSubmit | OnMetricDataUpdate
         public let sendNotificationAction: SendNotificationActionDefinition?
         /// Information about the submit automated evaluation action.
@@ -29651,14 +31035,16 @@ extension Connect {
         public let updateCaseAction: UpdateCaseActionDefinition?
 
         @inlinable
-        public init(actionType: ActionType, assignContactCategoryAction: AssignContactCategoryActionDefinition? = nil, assignSlaAction: AssignSlaActionDefinition? = nil, createCaseAction: CreateCaseActionDefinition? = nil, endAssociatedTasksAction: EndAssociatedTasksActionDefinition? = nil, eventBridgeAction: EventBridgeActionDefinition? = nil, extractInformationAction: ExtractInformationActionDefinition? = nil, sendNotificationAction: SendNotificationActionDefinition? = nil, submitAutoEvaluationAction: SubmitAutoEvaluationActionDefinition? = nil, taskAction: TaskActionDefinition? = nil, updateCaseAction: UpdateCaseActionDefinition? = nil) {
+        public init(actionType: ActionType, assignContactCategoryAction: AssignContactCategoryActionDefinition? = nil, assignSlaAction: AssignSlaActionDefinition? = nil, createCaseAction: CreateCaseActionDefinition? = nil, endAssociatedEmailsAction: EndAssociatedEmailsActionDefinition? = nil, endAssociatedTasksAction: EndAssociatedTasksActionDefinition? = nil, eventBridgeAction: EventBridgeActionDefinition? = nil, extractInformationAction: ExtractInformationActionDefinition? = nil, sendInAppNotificationAction: SendInAppNotificationActionDefinition? = nil, sendNotificationAction: SendNotificationActionDefinition? = nil, submitAutoEvaluationAction: SubmitAutoEvaluationActionDefinition? = nil, taskAction: TaskActionDefinition? = nil, updateCaseAction: UpdateCaseActionDefinition? = nil) {
             self.actionType = actionType
             self.assignContactCategoryAction = assignContactCategoryAction
             self.assignSlaAction = assignSlaAction
             self.createCaseAction = createCaseAction
+            self.endAssociatedEmailsAction = endAssociatedEmailsAction
             self.endAssociatedTasksAction = endAssociatedTasksAction
             self.eventBridgeAction = eventBridgeAction
             self.extractInformationAction = extractInformationAction
+            self.sendInAppNotificationAction = sendInAppNotificationAction
             self.sendNotificationAction = sendNotificationAction
             self.submitAutoEvaluationAction = submitAutoEvaluationAction
             self.taskAction = taskAction
@@ -29670,6 +31056,7 @@ extension Connect {
             try self.createCaseAction?.validate(name: "\(name).createCaseAction")
             try self.eventBridgeAction?.validate(name: "\(name).eventBridgeAction")
             try self.extractInformationAction?.validate(name: "\(name).extractInformationAction")
+            try self.sendInAppNotificationAction?.validate(name: "\(name).sendInAppNotificationAction")
             try self.sendNotificationAction?.validate(name: "\(name).sendNotificationAction")
             try self.submitAutoEvaluationAction?.validate(name: "\(name).submitAutoEvaluationAction")
             try self.taskAction?.validate(name: "\(name).taskAction")
@@ -29681,9 +31068,11 @@ extension Connect {
             case assignContactCategoryAction = "AssignContactCategoryAction"
             case assignSlaAction = "AssignSlaAction"
             case createCaseAction = "CreateCaseAction"
+            case endAssociatedEmailsAction = "EndAssociatedEmailsAction"
             case endAssociatedTasksAction = "EndAssociatedTasksAction"
             case eventBridgeAction = "EventBridgeAction"
             case extractInformationAction = "ExtractInformationAction"
+            case sendInAppNotificationAction = "SendInAppNotificationAction"
             case sendNotificationAction = "SendNotificationAction"
             case submitAutoEvaluationAction = "SubmitAutoEvaluationAction"
             case taskAction = "TaskAction"
@@ -29949,6 +31338,50 @@ extension Connect {
             case bucketName = "BucketName"
             case bucketPrefix = "BucketPrefix"
             case encryptionConfig = "EncryptionConfig"
+        }
+    }
+
+    public struct ScenarioKnownInput: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the input, for example ReservationId.
+        public let inputName: String
+        /// The value of the input.
+        public let inputValue: String
+
+        @inlinable
+        public init(inputName: String, inputValue: String) {
+            self.inputName = inputName
+            self.inputValue = inputValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.inputName, name: "inputName", parent: name, max: 32)
+            try self.validate(self.inputName, name: "inputName", parent: name, min: 1)
+            try self.validate(self.inputValue, name: "inputValue", parent: name, max: 256)
+            try self.validate(self.inputValue, name: "inputValue", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inputName = "InputName"
+            case inputValue = "InputValue"
+        }
+    }
+
+    public struct ScenarioStopConditions: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum number of exchanges between the synthetic customer and your flow. If you don't specify a value, the default is 50.
+        public let maxTurns: Int?
+
+        @inlinable
+        public init(maxTurns: Int? = nil) {
+            self.maxTurns = maxTurns
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxTurns, name: "maxTurns", parent: name, max: 50)
+            try self.validate(self.maxTurns, name: "maxTurns", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxTurns = "MaxTurns"
         }
     }
 
@@ -32065,9 +33498,11 @@ extension Connect {
         public let tagRestrictedResources: [String]?
         /// The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.
         public let tags: [String: String]?
+        /// The type of the security profile: AWS_MANAGED or CUSTOMER_MANAGED.
+        public let type: SecurityProfileType?
 
         @inlinable
-        public init(allowedAccessControlHierarchyGroupId: String? = nil, allowedAccessControlTags: [String: String]? = nil, arn: String? = nil, description: String? = nil, granularAccessControlConfiguration: GranularAccessControlConfiguration? = nil, hierarchyRestrictedResources: [String]? = nil, id: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, organizationResourceId: String? = nil, securityProfileName: String? = nil, tagRestrictedResources: [String]? = nil, tags: [String: String]? = nil) {
+        public init(allowedAccessControlHierarchyGroupId: String? = nil, allowedAccessControlTags: [String: String]? = nil, arn: String? = nil, description: String? = nil, granularAccessControlConfiguration: GranularAccessControlConfiguration? = nil, hierarchyRestrictedResources: [String]? = nil, id: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, organizationResourceId: String? = nil, securityProfileName: String? = nil, tagRestrictedResources: [String]? = nil, tags: [String: String]? = nil, type: SecurityProfileType? = nil) {
             self.allowedAccessControlHierarchyGroupId = allowedAccessControlHierarchyGroupId
             self.allowedAccessControlTags = allowedAccessControlTags
             self.arn = arn
@@ -32081,6 +33516,7 @@ extension Connect {
             self.securityProfileName = securityProfileName
             self.tagRestrictedResources = tagRestrictedResources
             self.tags = tags
+            self.type = type
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -32097,6 +33533,7 @@ extension Connect {
             case securityProfileName = "SecurityProfileName"
             case tagRestrictedResources = "TagRestrictedResources"
             case tags = "Tags"
+            case type = "Type"
         }
     }
 
@@ -32148,15 +33585,18 @@ extension Connect {
         public let securityProfileName: String?
         /// The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.
         public let tags: [String: String]?
+        /// The type of the security profile: AWS_MANAGED or CUSTOMER_MANAGED.
+        public let type: SecurityProfileType?
 
         @inlinable
-        public init(arn: String? = nil, description: String? = nil, id: String? = nil, organizationResourceId: String? = nil, securityProfileName: String? = nil, tags: [String: String]? = nil) {
+        public init(arn: String? = nil, description: String? = nil, id: String? = nil, organizationResourceId: String? = nil, securityProfileName: String? = nil, tags: [String: String]? = nil, type: SecurityProfileType? = nil) {
             self.arn = arn
             self.description = description
             self.id = id
             self.organizationResourceId = organizationResourceId
             self.securityProfileName = securityProfileName
             self.tags = tags
+            self.type = type
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -32166,6 +33606,7 @@ extension Connect {
             case organizationResourceId = "OrganizationResourceId"
             case securityProfileName = "SecurityProfileName"
             case tags = "Tags"
+            case type = "Type"
         }
     }
 
@@ -32180,14 +33621,17 @@ extension Connect {
         public let lastModifiedTime: Date?
         /// The name of the security profile.
         public let name: String?
+        /// The type of the security profile: AWS_MANAGED or CUSTOMER_MANAGED.
+        public let type: SecurityProfileType?
 
         @inlinable
-        public init(arn: String? = nil, id: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil) {
+        public init(arn: String? = nil, id: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, type: SecurityProfileType? = nil) {
             self.arn = arn
             self.id = id
             self.lastModifiedRegion = lastModifiedRegion
             self.lastModifiedTime = lastModifiedTime
             self.name = name
+            self.type = type
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -32196,6 +33640,7 @@ extension Connect {
             case lastModifiedRegion = "LastModifiedRegion"
             case lastModifiedTime = "LastModifiedTime"
             case name = "Name"
+            case type = "Type"
         }
     }
 
@@ -32311,6 +33756,40 @@ extension Connect {
         private enum CodingKeys: String, CodingKey {
             case initialContactId = "InitialContactId"
             case newChatCreated = "NewChatCreated"
+        }
+    }
+
+    public struct SendInAppNotificationActionDefinition: AWSEncodableShape & AWSDecodableShape {
+        /// Notification content. Supports variable injection. For more information, see
+        /// JSONPath reference
+        /// in the Connect Customer Administrators Guide.
+        public let content: [LocaleCode: String]
+        /// Recipients to exclude from notification.
+        public let exclusion: NotificationRecipientType?
+        /// Notification priority.
+        public let priority: ConfigurableNotificationPriority?
+        /// Notification recipient.
+        public let recipient: NotificationRecipientType
+
+        @inlinable
+        public init(content: [LocaleCode: String], exclusion: NotificationRecipientType? = nil, priority: ConfigurableNotificationPriority? = nil, recipient: NotificationRecipientType) {
+            self.content = content
+            self.exclusion = exclusion
+            self.priority = priority
+            self.recipient = recipient
+        }
+
+        public func validate(name: String) throws {
+            try self.content.forEach {
+                try validate($0.value, name: "content[\"\($0.key)\"]", parent: name, max: 3000)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case content = "Content"
+            case exclusion = "Exclusion"
+            case priority = "Priority"
+            case recipient = "Recipient"
         }
     }
 
@@ -32570,8 +34049,30 @@ extension Connect {
         }
     }
 
+    public struct SingleSelectQuestionAutomationRule: AWSEncodableShape & AWSDecodableShape {
+        /// The condition that must be satisfied for the answer option to be selected. The condition uses the same sources, comparators, and operators as item enablement conditions.
+        public let condition: EvaluationFormItemEnablementCondition
+        /// The identifier of the answer option to select when the condition is satisfied.
+        public let optionRefId: String
+
+        @inlinable
+        public init(condition: EvaluationFormItemEnablementCondition, optionRefId: String) {
+            self.condition = condition
+            self.optionRefId = optionRefId
+        }
+
+        public func validate(name: String) throws {
+            try self.condition.validate(name: "\(name).condition")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case condition = "Condition"
+            case optionRefId = "OptionRefId"
+        }
+    }
+
     public struct SingleSelectQuestionRuleCategoryAutomation: AWSEncodableShape & AWSDecodableShape {
-        ///  The category name, as defined in Rules.
+        /// The category name, as defined in Rules. This is equivalent to a conversational analytics rule with the same name: the automation option is applied based on whether that rule matched the contact. For more information about creating rules, see Create rules in the Connect Customer Administrator Guide.
         public let category: String
         /// The condition to apply for the automation option. If the condition is PRESENT, then the option is applied when the contact data includes the category. Similarly, if the condition is NOT_PRESENT, then the option is applied when the contact data does not include the category.
         public let condition: SingleSelectQuestionRuleCategoryAutomationCondition
@@ -32837,11 +34338,11 @@ extension Connect {
         public let attributes: [String: String]?
         /// The total duration of the newly started chat session. If not specified, the chat session duration defaults to 25 hour. The minimum configurable time is 60 minutes. The maximum configurable time is 10,080 minutes (7 days).
         public let chatDurationInMinutes: Int?
-        /// The streaming configuration, such as the Amazon SNS streaming endpoint. Use it to initiate real-time message streaming when the chat is created. This parameter is optional. When you set this parameter, the response includes StreamingId. You do not need to call StartContactStreaming.  This parameter starts message streaming only. The response does not include connection information, and setting this parameter does not remove the need to call CreateParticipantConnection.
+        /// The streaming configuration, such as the Amazon SNS streaming endpoint. Use it to initiate real-time message streaming when the chat is created. This parameter is optional. Setting this parameter returns a StreamingId in the response, and you do not need to call StartContactStreaming.  This parameter starts message streaming only. The response does not include connection information, and setting this parameter does not remove the need to call CreateParticipantConnection.
         public let chatStreamingConfiguration: ChatStreamingConfiguration?
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see Making retries safe with idempotent APIs.
         public let clientToken: String?
-        /// The types of connection information to return in the response. This parameter is optional. Specify CONNECTION_CREDENTIALS to receive a connection token. Specify WEBSOCKET to receive a websocket URL. You can specify both. No other value returns connection information. Request WEBSOCKET to get a URL the participant connects to directly. You do not need to call CreateParticipantConnection for it. Request CONNECTION_CREDENTIALS on its own and the response returns a connection token but no websocket URL. If you omit this parameter, the response has no connection information.  If the information you request cannot be returned, StartChatContact returns an error rather than a response that omits it.
+        /// The types of connection information to return in the response. This parameter is optional. To receive connection information, specify one or both of the following values:    CONNECTION_CREDENTIALS: Returns a connection token.    WEBSOCKET: Returns a websocket URL.    WEBSOCKET and CONNECTION_CREDENTIALS are the values this operation acts on. No other value returns connection information. Request WEBSOCKET to get a URL the participant connects to directly. You do not need to call CreateParticipantConnection for it. Request CONNECTION_CREDENTIALS on its own and the response returns a connection token but no websocket URL. If you omit this parameter, the response has no connection information.  When you start a new chat contact and the information you request cannot be returned, StartChatContact returns an error rather than a response that omits it. When you retry a request with the same ClientToken, the response repeats the original contact and can omit a websocket URL if the chat has already ended.
         public let connectionTypes: [ConnectionType]?
         /// The identifier of the flow for initiating the chat. To see the ContactFlowId in the Connect Customer admin website, on the navigation menu go to Routing, Flows. Choose the flow. On the flow page, under the name of the flow, choose Show additional flow information. The ContactFlowId is the last part of the ARN, shown here in bold:  arn:aws:connect:us-west-2:xxxxxxxxxxxx:instance/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/contact-flow/846ec553-a005-41c0-8341-xxxxxxxxxxxx
         public let contactFlowId: String
@@ -33051,6 +34552,8 @@ extension Connect {
         public let clientToken: String?
         /// The identifier of the contact in this instance of Connect Customer.
         public let contactId: String
+        /// The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.
+        public let contactParticipant: EvaluationContactParticipant?
         /// The unique identifier for the evaluation form.
         public let evaluationFormId: String
         /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
@@ -33059,10 +34562,11 @@ extension Connect {
         public let tags: [String: String]?
 
         @inlinable
-        public init(autoEvaluationConfiguration: AutoEvaluationConfiguration? = nil, clientToken: String? = StartContactEvaluationRequest.idempotencyToken(), contactId: String, evaluationFormId: String, instanceId: String, tags: [String: String]? = nil) {
+        public init(autoEvaluationConfiguration: AutoEvaluationConfiguration? = nil, clientToken: String? = StartContactEvaluationRequest.idempotencyToken(), contactId: String, contactParticipant: EvaluationContactParticipant? = nil, evaluationFormId: String, instanceId: String, tags: [String: String]? = nil) {
             self.autoEvaluationConfiguration = autoEvaluationConfiguration
             self.clientToken = clientToken
             self.contactId = contactId
+            self.contactParticipant = contactParticipant
             self.evaluationFormId = evaluationFormId
             self.instanceId = instanceId
             self.tags = tags
@@ -33074,6 +34578,7 @@ extension Connect {
             try container.encodeIfPresent(self.autoEvaluationConfiguration, forKey: .autoEvaluationConfiguration)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.contactId, forKey: .contactId)
+            try container.encodeIfPresent(self.contactParticipant, forKey: .contactParticipant)
             try container.encode(self.evaluationFormId, forKey: .evaluationFormId)
             request.encodePath(self.instanceId, key: "InstanceId")
             try container.encodeIfPresent(self.tags, forKey: .tags)
@@ -33083,6 +34588,7 @@ extension Connect {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 500)
             try self.validate(self.contactId, name: "contactId", parent: name, max: 256)
             try self.validate(self.contactId, name: "contactId", parent: name, min: 1)
+            try self.contactParticipant?.validate(name: "\(name).contactParticipant")
             try self.validate(self.evaluationFormId, name: "evaluationFormId", parent: name, max: 500)
             try self.validate(self.evaluationFormId, name: "evaluationFormId", parent: name, min: 1)
             try self.validate(self.instanceId, name: "instanceId", parent: name, max: 100)
@@ -33101,6 +34607,7 @@ extension Connect {
             case autoEvaluationConfiguration = "AutoEvaluationConfiguration"
             case clientToken = "ClientToken"
             case contactId = "ContactId"
+            case contactParticipant = "ContactParticipant"
             case evaluationFormId = "EvaluationFormId"
             case tags = "Tags"
         }
@@ -34277,19 +35784,24 @@ extension Connect {
     public struct SubmitAutoEvaluationActionDefinition: AWSEncodableShape & AWSDecodableShape {
         /// The identifier of the auto-evaluation enabled form.
         public let evaluationFormId: String
+        /// The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when TriggerEventSource is OnAIAgentLogAvailable, and is not supported for any other event source.
+        public let participantSelection: AutoEvaluationParticipantSelection?
 
         @inlinable
-        public init(evaluationFormId: String) {
+        public init(evaluationFormId: String, participantSelection: AutoEvaluationParticipantSelection? = nil) {
             self.evaluationFormId = evaluationFormId
+            self.participantSelection = participantSelection
         }
 
         public func validate(name: String) throws {
             try self.validate(self.evaluationFormId, name: "evaluationFormId", parent: name, max: 256)
             try self.validate(self.evaluationFormId, name: "evaluationFormId", parent: name, min: 1)
+            try self.participantSelection?.validate(name: "\(name).participantSelection")
         }
 
         private enum CodingKeys: String, CodingKey {
             case evaluationFormId = "EvaluationFormId"
+            case participantSelection = "ParticipantSelection"
         }
     }
 
@@ -34455,6 +35967,132 @@ extension Connect {
 
     public struct SuspendContactRecordingResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct SyntheticCustomerConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether the test case runs with the AI-driven synthetic customer. If you set this to true, the synthetic customer interacts with your flow, and you must include a Persona with a Name, and a Scenario with a Name, Goal, and ExpectedOutcome, before you publish the test case. If you set this to false, the test case runs from its observations. Your Persona and Scenario remain part of the test case, so you can turn the synthetic customer back on later, but they aren't used in the test.
+        public let enabled: Bool
+        /// Who the synthetic customer is.
+        public let persona: SyntheticCustomerPersona?
+        /// The situation and goal of the synthetic customer.
+        public let scenario: SyntheticCustomerScenario?
+
+        @inlinable
+        public init(enabled: Bool, persona: SyntheticCustomerPersona? = nil, scenario: SyntheticCustomerScenario? = nil) {
+            self.enabled = enabled
+            self.persona = persona
+            self.scenario = scenario
+        }
+
+        public func validate(name: String) throws {
+            try self.persona?.validate(name: "\(name).persona")
+            try self.scenario?.validate(name: "\(name).scenario")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
+            case persona = "Persona"
+            case scenario = "Scenario"
+        }
+    }
+
+    public struct SyntheticCustomerPersona: AWSEncodableShape & AWSDecodableShape {
+        /// How the synthetic customer communicates.
+        public let communicationStyle: PersonaCommunicationStyle?
+        /// How cooperative the synthetic customer is.
+        public let cooperativeness: PersonaCooperativeness?
+        /// The background knowledge that the synthetic customer brings to the conversation.
+        public let domainKnowledge: String?
+        /// How the synthetic customer feels during the conversation.
+        public let emotionalState: PersonaEmotionalState?
+        /// The language that the synthetic customer uses, for example en-US.
+        public let language: String?
+        /// The name of the persona.
+        public let name: String?
+        /// The Amazon Polly voice for the synthetic customer, for example Joanna.
+        public let voice: String?
+        /// The Amazon Polly engine that synthesizes the speech of the synthetic customer. Choose an engine that the selected Voice supports. If you don't specify an engine, Amazon Polly uses the standard engine.
+        public let voiceEngine: PersonaVoiceEngine?
+
+        @inlinable
+        public init(communicationStyle: PersonaCommunicationStyle? = nil, cooperativeness: PersonaCooperativeness? = nil, domainKnowledge: String? = nil, emotionalState: PersonaEmotionalState? = nil, language: String? = nil, name: String? = nil, voice: String? = nil, voiceEngine: PersonaVoiceEngine? = nil) {
+            self.communicationStyle = communicationStyle
+            self.cooperativeness = cooperativeness
+            self.domainKnowledge = domainKnowledge
+            self.emotionalState = emotionalState
+            self.language = language
+            self.name = name
+            self.voice = voice
+            self.voiceEngine = voiceEngine
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainKnowledge, name: "domainKnowledge", parent: name, max: 1024)
+            try self.validate(self.language, name: "language", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.voice, name: "voice", parent: name, max: 256)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case communicationStyle = "CommunicationStyle"
+            case cooperativeness = "Cooperativeness"
+            case domainKnowledge = "DomainKnowledge"
+            case emotionalState = "EmotionalState"
+            case language = "Language"
+            case name = "Name"
+            case voice = "Voice"
+            case voiceEngine = "VoiceEngine"
+        }
+    }
+
+    public struct SyntheticCustomerScenario: AWSEncodableShape & AWSDecodableShape {
+        /// The result that counts as a successful test.
+        public let expectedOutcome: String?
+        /// What the synthetic customer is trying to accomplish.
+        public let goal: String?
+        /// The opening message of the synthetic customer.
+        public let initialQuery: String?
+        /// The information that the synthetic customer knows and provides when asked, such as a reservation number. You can specify up to 20 inputs.
+        public let knownInputs: [ScenarioKnownInput]?
+        /// The name of the scenario.
+        public let name: String?
+        /// The limits that end the simulation if the expected outcome isn't reached.
+        public let stopConditions: ScenarioStopConditions?
+
+        @inlinable
+        public init(expectedOutcome: String? = nil, goal: String? = nil, initialQuery: String? = nil, knownInputs: [ScenarioKnownInput]? = nil, name: String? = nil, stopConditions: ScenarioStopConditions? = nil) {
+            self.expectedOutcome = expectedOutcome
+            self.goal = goal
+            self.initialQuery = initialQuery
+            self.knownInputs = knownInputs
+            self.name = name
+            self.stopConditions = stopConditions
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.expectedOutcome, name: "expectedOutcome", parent: name, max: 512)
+            try self.validate(self.expectedOutcome, name: "expectedOutcome", parent: name, min: 1)
+            try self.validate(self.goal, name: "goal", parent: name, max: 512)
+            try self.validate(self.goal, name: "goal", parent: name, min: 1)
+            try self.validate(self.initialQuery, name: "initialQuery", parent: name, max: 512)
+            try self.knownInputs?.forEach {
+                try $0.validate(name: "\(name).knownInputs[]")
+            }
+            try self.validate(self.knownInputs, name: "knownInputs", parent: name, max: 20)
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.stopConditions?.validate(name: "\(name).stopConditions")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expectedOutcome = "ExpectedOutcome"
+            case goal = "Goal"
+            case initialQuery = "InitialQuery"
+            case knownInputs = "KnownInputs"
+            case name = "Name"
+            case stopConditions = "StopConditions"
+        }
     }
 
     public struct TagCondition: AWSEncodableShape {
@@ -34699,6 +36337,26 @@ extension Connect {
             case invisibleFields = "InvisibleFields"
             case readOnlyFields = "ReadOnlyFields"
             case requiredFields = "RequiredFields"
+        }
+    }
+
+    public struct TaskTemplateContactHooks: AWSEncodableShape & AWSDecodableShape {
+        /// The identifier of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template.
+        /// If no agent ever connects to the task, the flow module runs when the task is terminated.
+        public let wrapUpFlowId: String?
+
+        @inlinable
+        public init(wrapUpFlowId: String? = nil) {
+            self.wrapUpFlowId = wrapUpFlowId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.wrapUpFlowId, name: "wrapUpFlowId", parent: name, max: 256)
+            try self.validate(self.wrapUpFlowId, name: "wrapUpFlowId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case wrapUpFlowId = "WrapUpFlowId"
         }
     }
 
@@ -34955,13 +36613,15 @@ extension Connect {
         public let name: String?
         /// Indicates the test status as either SAVED or PUBLISHED.
         public let status: TestCaseStatus?
+        /// The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.
+        public let syntheticCustomerConfiguration: SyntheticCustomerConfiguration?
         /// The tags used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// The SHA256 hash of the test case content.
         public let testCaseSha256: String?
 
         @inlinable
-        public init(arn: String? = nil, content: String? = nil, description: String? = nil, entryPoint: TestCaseEntryPoint? = nil, id: String? = nil, initializationData: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, status: TestCaseStatus? = nil, tags: [String: String]? = nil, testCaseSha256: String? = nil) {
+        public init(arn: String? = nil, content: String? = nil, description: String? = nil, entryPoint: TestCaseEntryPoint? = nil, id: String? = nil, initializationData: String? = nil, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, status: TestCaseStatus? = nil, syntheticCustomerConfiguration: SyntheticCustomerConfiguration? = nil, tags: [String: String]? = nil, testCaseSha256: String? = nil) {
             self.arn = arn
             self.content = content
             self.description = description
@@ -34972,6 +36632,7 @@ extension Connect {
             self.lastModifiedTime = lastModifiedTime
             self.name = name
             self.status = status
+            self.syntheticCustomerConfiguration = syntheticCustomerConfiguration
             self.tags = tags
             self.testCaseSha256 = testCaseSha256
         }
@@ -34987,6 +36648,7 @@ extension Connect {
             case lastModifiedTime = "LastModifiedTime"
             case name = "Name"
             case status = "Status"
+            case syntheticCustomerConfiguration = "SyntheticCustomerConfiguration"
             case tags = "Tags"
             case testCaseSha256 = "TestCaseSha256"
         }
@@ -35816,6 +37478,62 @@ extension Connect {
         }
     }
 
+    public struct UpdateContactFlowAliasRequest: AWSEncodableShape {
+        /// The identifier of the alias.
+        public let aliasId: String
+        /// The identifier of the flow.
+        public let contactFlowId: String
+        /// The version of the flow.
+        public let contactFlowVersion: Int64?
+        /// The description of the alias.
+        public let description: String?
+        /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
+        public let instanceId: String
+        /// The name of the alias.
+        public let name: String?
+
+        @inlinable
+        public init(aliasId: String, contactFlowId: String, contactFlowVersion: Int64? = nil, description: String? = nil, instanceId: String, name: String? = nil) {
+            self.aliasId = aliasId
+            self.contactFlowId = contactFlowId
+            self.contactFlowVersion = contactFlowVersion
+            self.description = description
+            self.instanceId = instanceId
+            self.name = name
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.aliasId, key: "AliasId")
+            request.encodePath(self.contactFlowId, key: "ContactFlowId")
+            try container.encodeIfPresent(self.contactFlowVersion, forKey: .contactFlowVersion)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.instanceId, key: "InstanceId")
+            try container.encodeIfPresent(self.name, forKey: .name)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.aliasId, name: "aliasId", parent: name, max: 500)
+            try self.validate(self.aliasId, name: "aliasId", parent: name, min: 1)
+            try self.validate(self.contactFlowVersion, name: "contactFlowVersion", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, max: 250)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "^(arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contactFlowVersion = "ContactFlowVersion"
+            case description = "Description"
+            case name = "Name"
+        }
+    }
+
+    public struct UpdateContactFlowAliasResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct UpdateContactFlowContentRequest: AWSEncodableShape {
         /// The identifier of the flow.
         public let contactFlowId: String
@@ -36110,9 +37828,11 @@ extension Connect {
     }
 
     public struct UpdateContactRequest: AWSEncodableShape {
+        /// The additional recipients of an outbound email. Use this field to update the CC email address recipients of a contact. An empty list clears the existing CC recipients.
+        public let additionalRecipients: NullableAdditionalRecipients?
         /// The identifier of the contact. This is the identifier of the contact associated with the first interaction with your contact center.
         public let contactId: String
-        /// The endpoint of the customer for which the contact was initiated. For external audio contacts, this is usually the end customer's phone number. This value can only be updated for external audio contacts. For more information, see Connect Customer Contact Lens integration in the Connect Customer Administrator Guide.
+        /// The endpoint of the customer for which the contact was initiated. For external audio contacts, this is usually the end customer's phone number. This value can only be updated for external audio contacts. For more information, see Connect Customer Contact Lens integration in the Connect Customer Administrator Guide. For email contacts with an OUTBOUND or AGENT_REPLY initiation method, this value can be updated while the outbound email is still a draft, before you send it.
         public let customerEndpoint: Endpoint?
         /// The description of the contact.
         public let description: String?
@@ -36126,13 +37846,14 @@ extension Connect {
         public let references: [String: Reference]?
         /// A set of system defined key-value pairs stored on individual contact segments (unique contact ID) using an attribute map. The attributes are standard Connect Customer attributes. They can be accessed in flows. Attribute keys can include only alphanumeric, -, and _. This field can be used to show channel subtype, such as connect:Guide. Contact Expiry, and user-defined attributes (String - String) that are defined in predefined attributes, can be updated by using the UpdateContact API.
         public let segmentAttributes: [String: SegmentAttributeValue]?
-        /// External system endpoint for the contact was initiated. For external audio contacts, this is the phone number of the external system such as the contact center. This value can only be updated for external audio contacts. For more information, see Connect Customer Contact Lens integration in the Connect Customer Administrator Guide.
+        /// External system endpoint for the contact was initiated. For external audio contacts, this is the phone number of the external system such as the contact center. This value can only be updated for external audio contacts. For more information, see Connect Customer Contact Lens integration in the Connect Customer Administrator Guide. For email contacts with an OUTBOUND or AGENT_REPLY initiation method, this value can be updated while the outbound email is still a draft, before you send it.
         public let systemEndpoint: Endpoint?
         /// Information about the agent associated with a contact. This parameter can only be updated for external audio contacts. It is used when you integrate third-party systems with Contact Lens for analytics. For more information, see Connect Customer Contact Lens integration in the  Connect Customer Administrator Guide.
         public let userInfo: UserInfo?
 
         @inlinable
-        public init(contactId: String, customerEndpoint: Endpoint? = nil, description: String? = nil, instanceId: String, name: String? = nil, queueInfo: QueueInfoInput? = nil, references: [String: Reference]? = nil, segmentAttributes: [String: SegmentAttributeValue]? = nil, systemEndpoint: Endpoint? = nil, userInfo: UserInfo? = nil) {
+        public init(additionalRecipients: NullableAdditionalRecipients? = nil, contactId: String, customerEndpoint: Endpoint? = nil, description: String? = nil, instanceId: String, name: String? = nil, queueInfo: QueueInfoInput? = nil, references: [String: Reference]? = nil, segmentAttributes: [String: SegmentAttributeValue]? = nil, systemEndpoint: Endpoint? = nil, userInfo: UserInfo? = nil) {
+            self.additionalRecipients = additionalRecipients
             self.contactId = contactId
             self.customerEndpoint = customerEndpoint
             self.description = description
@@ -36148,6 +37869,7 @@ extension Connect {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.additionalRecipients, forKey: .additionalRecipients)
             request.encodePath(self.contactId, key: "ContactId")
             try container.encodeIfPresent(self.customerEndpoint, forKey: .customerEndpoint)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -36161,6 +37883,7 @@ extension Connect {
         }
 
         public func validate(name: String) throws {
+            try self.additionalRecipients?.validate(name: "\(name).additionalRecipients")
             try self.validate(self.contactId, name: "contactId", parent: name, max: 256)
             try self.validate(self.contactId, name: "contactId", parent: name, min: 1)
             try self.customerEndpoint?.validate(name: "\(name).customerEndpoint")
@@ -36183,6 +37906,7 @@ extension Connect {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case additionalRecipients = "AdditionalRecipients"
             case customerEndpoint = "CustomerEndpoint"
             case description = "Description"
             case name = "Name"
@@ -36955,7 +38679,7 @@ extension Connect {
     }
 
     public struct UpdateInstanceAttributeRequest: AWSEncodableShape {
-        /// The type of attribute.  Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.   If you set the attribute type as MESSAGE_STREAMING, you need to update the Lex bot alias resource based policy to include the lex:RecognizeMessageAsync action for the connect instance ARN resource.
+        /// The type of attribute.  Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.   If you set the attribute type as MESSAGE_STREAMING, you need to update the Lex bot alias resource based policy to include the lex:RecognizeMessageAsync action for the connect instance ARN resource.   If you set the attribute type AUTO_MUTE_AGENT_ON_HOLD to true, the system automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't change their mute state while on hold.   If you set the attribute type LIVE_SCREEN_MONITORING to true, Amazon Connect records live screen monitoring sessions. The instance must also have a storage configuration for the SCREEN_RECORDINGS resource type. For more information about storage configurations, see AssociateInstanceStorageConfig.
         public let attributeType: InstanceAttributeType
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see Making retries safe with idempotent APIs.
         public let clientToken: String?
@@ -37138,7 +38862,7 @@ extension Connect {
     }
 
     public struct UpdateNotificationContentRequest: AWSEncodableShape {
-        /// The updated localized content of the notification. A map of locale codes and values. Maximum 500 characters per locale.
+        /// The updated localized content of the notification. A map of locale codes and values. Maximum 500 visible characters per locale.
         public let content: [LocaleCode: String]
         /// The identifier of the Amazon Connect instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
         public let instanceId: String
@@ -37162,7 +38886,7 @@ extension Connect {
 
         public func validate(name: String) throws {
             try self.content.forEach {
-                try validate($0.value, name: "content[\"\($0.key)\"]", parent: name, max: 500)
+                try validate($0.value, name: "content[\"\($0.key)\"]", parent: name, max: 3000)
             }
             try self.validate(self.instanceId, name: "instanceId", parent: name, max: 100)
             try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
@@ -37177,6 +38901,103 @@ extension Connect {
 
     public struct UpdateNotificationContentResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct UpdateOutboundEmailContactMessageRequest: AWSEncodableShape {
+        /// The identifier of the contact in this instance of Connect Customer.
+        public let contactId: String
+        /// The email message body to update on the outbound email draft.
+        public let emailMessage: UpdateOutboundEmailContent
+        /// The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
+        public let instanceId: String
+
+        @inlinable
+        public init(contactId: String, emailMessage: UpdateOutboundEmailContent, instanceId: String) {
+            self.contactId = contactId
+            self.emailMessage = emailMessage
+            self.instanceId = instanceId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contactId, key: "ContactId")
+            try container.encode(self.emailMessage, forKey: .emailMessage)
+            request.encodePath(self.instanceId, key: "InstanceId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contactId, name: "contactId", parent: name, max: 256)
+            try self.validate(self.contactId, name: "contactId", parent: name, min: 1)
+            try self.emailMessage.validate(name: "\(name).emailMessage")
+            try self.validate(self.instanceId, name: "instanceId", parent: name, max: 100)
+            try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case emailMessage = "EmailMessage"
+        }
+    }
+
+    public struct UpdateOutboundEmailContactMessageResponse: AWSDecodableShape {
+        /// The identifier of the contact in this instance of Connect Customer.
+        public let contactId: String
+
+        @inlinable
+        public init(contactId: String) {
+            self.contactId = contactId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contactId = "ContactId"
+        }
+    }
+
+    public struct UpdateOutboundEmailContent: AWSEncodableShape {
+        /// The message source type. The only supported value is RAW.
+        public let messageSourceType: UpdateOutboundEmailMessageSourceType
+        /// The raw email body content.
+        public let rawMessage: UpdateOutboundRawMessage
+
+        @inlinable
+        public init(messageSourceType: UpdateOutboundEmailMessageSourceType, rawMessage: UpdateOutboundRawMessage) {
+            self.messageSourceType = messageSourceType
+            self.rawMessage = rawMessage
+        }
+
+        public func validate(name: String) throws {
+            try self.rawMessage.validate(name: "\(name).rawMessage")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case messageSourceType = "MessageSourceType"
+            case rawMessage = "RawMessage"
+        }
+    }
+
+    public struct UpdateOutboundRawMessage: AWSEncodableShape {
+        /// The email message body.
+        public let body: String
+        /// The content type of the email body. Valid values:    text/plain – Plain text content.    text/html – HTML-formatted content.
+        public let contentType: String
+
+        @inlinable
+        public init(body: String, contentType: String) {
+            self.body = body
+            self.contentType = contentType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.body, name: "body", parent: name, max: 5242880)
+            try self.validate(self.body, name: "body", parent: name, min: 1)
+            try self.validate(self.contentType, name: "contentType", parent: name, max: 100)
+            try self.validate(self.contentType, name: "contentType", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case body = "Body"
+            case contentType = "ContentType"
+        }
     }
 
     public struct UpdateParticipantAuthenticationRequest: AWSEncodableShape {
@@ -38129,6 +39950,8 @@ extension Connect {
         public let constraints: TaskTemplateConstraints?
         /// The identifier of the flow that runs by default when a task is created by referencing this template. Although this parameter is marked as optional, the request must contain either a ContactFlowId or a field of type QUICK_CONNECT.
         public let contactFlowId: String?
+        /// The event hooks that are set on tasks created by using this template.
+        public let contactHooks: TaskTemplateContactHooks?
         /// The default values for fields when a task is created by referencing this template.
         public let defaults: TaskTemplateDefaults?
         /// The description of the task template.
@@ -38149,9 +39972,10 @@ extension Connect {
         public let taskTemplateId: String
 
         @inlinable
-        public init(constraints: TaskTemplateConstraints? = nil, contactFlowId: String? = nil, defaults: TaskTemplateDefaults? = nil, description: String? = nil, fields: [TaskTemplateField]? = nil, instanceId: String, name: String? = nil, selfAssignFlowId: String? = nil, status: TaskTemplateStatus? = nil, taskTemplateId: String) {
+        public init(constraints: TaskTemplateConstraints? = nil, contactFlowId: String? = nil, contactHooks: TaskTemplateContactHooks? = nil, defaults: TaskTemplateDefaults? = nil, description: String? = nil, fields: [TaskTemplateField]? = nil, instanceId: String, name: String? = nil, selfAssignFlowId: String? = nil, status: TaskTemplateStatus? = nil, taskTemplateId: String) {
             self.constraints = constraints
             self.contactFlowId = contactFlowId
+            self.contactHooks = contactHooks
             self.defaults = defaults
             self.description = description
             self.fields = fields
@@ -38167,6 +39991,7 @@ extension Connect {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.constraints, forKey: .constraints)
             try container.encodeIfPresent(self.contactFlowId, forKey: .contactFlowId)
+            try container.encodeIfPresent(self.contactHooks, forKey: .contactHooks)
             try container.encodeIfPresent(self.defaults, forKey: .defaults)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.fields, forKey: .fields)
@@ -38180,6 +40005,7 @@ extension Connect {
         public func validate(name: String) throws {
             try self.constraints?.validate(name: "\(name).constraints")
             try self.validate(self.contactFlowId, name: "contactFlowId", parent: name, max: 500)
+            try self.contactHooks?.validate(name: "\(name).contactHooks")
             try self.defaults?.validate(name: "\(name).defaults")
             try self.validate(self.description, name: "description", parent: name, max: 255)
             try self.validate(self.description, name: "description", parent: name, min: 1)
@@ -38198,6 +40024,7 @@ extension Connect {
         private enum CodingKeys: String, CodingKey {
             case constraints = "Constraints"
             case contactFlowId = "ContactFlowId"
+            case contactHooks = "ContactHooks"
             case defaults = "Defaults"
             case description = "Description"
             case fields = "Fields"
@@ -38216,6 +40043,8 @@ extension Connect {
         public let constraints: TaskTemplateConstraints?
         /// The identifier of the flow that runs by default when a task is created by referencing this template.
         public let contactFlowId: String?
+        /// The event hooks that are set on tasks created by using this template.
+        public let contactHooks: TaskTemplateContactHooks?
         /// The timestamp when the task template was created.
         public let createdTime: Date?
         /// The default values for fields when a task is created by referencing this template.
@@ -38240,10 +40069,11 @@ extension Connect {
         public let status: TaskTemplateStatus?
 
         @inlinable
-        public init(arn: String? = nil, constraints: TaskTemplateConstraints? = nil, contactFlowId: String? = nil, createdTime: Date? = nil, defaults: TaskTemplateDefaults? = nil, description: String? = nil, fields: [TaskTemplateField]? = nil, id: String? = nil, instanceId: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, selfAssignFlowId: String? = nil, status: TaskTemplateStatus? = nil) {
+        public init(arn: String? = nil, constraints: TaskTemplateConstraints? = nil, contactFlowId: String? = nil, contactHooks: TaskTemplateContactHooks? = nil, createdTime: Date? = nil, defaults: TaskTemplateDefaults? = nil, description: String? = nil, fields: [TaskTemplateField]? = nil, id: String? = nil, instanceId: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, selfAssignFlowId: String? = nil, status: TaskTemplateStatus? = nil) {
             self.arn = arn
             self.constraints = constraints
             self.contactFlowId = contactFlowId
+            self.contactHooks = contactHooks
             self.createdTime = createdTime
             self.defaults = defaults
             self.description = description
@@ -38260,6 +40090,7 @@ extension Connect {
             case arn = "Arn"
             case constraints = "Constraints"
             case contactFlowId = "ContactFlowId"
+            case contactHooks = "ContactHooks"
             case createdTime = "CreatedTime"
             case defaults = "Defaults"
             case description = "Description"
@@ -38293,11 +40124,13 @@ extension Connect {
         public let name: String?
         /// Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.
         public let status: TestCaseStatus?
+        /// The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set Enabled to true and the test case status to PUBLISHED, you must provide a Persona with a Name, and a Scenario with a Name, Goal, and ExpectedOutcome.
+        public let syntheticCustomerConfiguration: SyntheticCustomerConfiguration?
         /// The identifier of the test case to update.
         public let testCaseId: String
 
         @inlinable
-        public init(content: String? = nil, description: String? = nil, entryPoint: TestCaseEntryPoint? = nil, initializationData: String? = nil, instanceId: String, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, status: TestCaseStatus? = nil, testCaseId: String) {
+        public init(content: String? = nil, description: String? = nil, entryPoint: TestCaseEntryPoint? = nil, initializationData: String? = nil, instanceId: String, lastModifiedRegion: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, status: TestCaseStatus? = nil, syntheticCustomerConfiguration: SyntheticCustomerConfiguration? = nil, testCaseId: String) {
             self.content = content
             self.description = description
             self.entryPoint = entryPoint
@@ -38307,6 +40140,7 @@ extension Connect {
             self.lastModifiedTime = lastModifiedTime
             self.name = name
             self.status = status
+            self.syntheticCustomerConfiguration = syntheticCustomerConfiguration
             self.testCaseId = testCaseId
         }
 
@@ -38322,6 +40156,7 @@ extension Connect {
             request.encodeHeader(self._lastModifiedTime, key: "x-amz-last-modified-time")
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.status, forKey: .status)
+            try container.encodeIfPresent(self.syntheticCustomerConfiguration, forKey: .syntheticCustomerConfiguration)
             request.encodePath(self.testCaseId, key: "TestCaseId")
         }
 
@@ -38332,6 +40167,7 @@ extension Connect {
             try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "^(arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
             try self.validate(self.lastModifiedRegion, name: "lastModifiedRegion", parent: name, pattern: "^[a-z]{2}(-[a-z]+){1,2}(-[0-9])?$")
             try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.syntheticCustomerConfiguration?.validate(name: "\(name).syntheticCustomerConfiguration")
             try self.validate(self.testCaseId, name: "testCaseId", parent: name, max: 500)
         }
 
@@ -38342,6 +40178,7 @@ extension Connect {
             case initializationData = "InitializationData"
             case name = "Name"
             case status = "Status"
+            case syntheticCustomerConfiguration = "SyntheticCustomerConfiguration"
         }
     }
 
@@ -38397,7 +40234,7 @@ extension Connect {
     }
 
     public struct UpdateUserConfigRequest: AWSEncodableShape {
-        /// The list of after contact work (ACW) timeout configuration settings for each channel. ACW timeout specifies how many seconds agents have for after contact work, such as entering notes about the contact. The minimum setting is 1 second, and the maximum is 2,000,000 seconds (24 days). Enter 0 for an indefinite amount of time, meaning agents must manually choose to end ACW.
+        /// The list of after contact work (ACW) timeout configuration settings for each channel. ACW timeout specifies how many seconds agents have for after contact work, such as entering notes about the contact. The minimum setting is 1 second, and the maximum is 2,000,000 seconds (24 days). For the CHAT channel, the maximum for a specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes. For all channels, including chat, you can enter 0 for an indefinite amount of time, meaning agents must manually choose to end ACW.
         public let afterContactWorkConfigs: [AfterContactWorkConfigPerChannel]?
         /// The list of auto-accept configuration settings for each channel. When auto-accept is enabled for a channel, available agents are automatically connected to contacts from that channel without needing to manually accept. Auto-accept connects agents to contacts in less than one second.
         public let autoAcceptConfigs: [AutoAcceptConfig]?
@@ -39050,7 +40887,7 @@ extension Connect {
     public struct UpdateWorkspaceVisibilityRequest: AWSEncodableShape {
         /// The identifier of the Amazon Connect instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.
         public let instanceId: String
-        /// The visibility setting for the workspace. Valid values are: ALL (available to all users), ASSIGNED (available only to assigned users and routing profiles), and NONE (not visible to any users).
+        /// The visibility setting for the workspace. Valid values are: ALL (available to all users), ASSIGNED (available only to assigned users and routing profiles), PUBLIC (available to end customers who sign in with a customer profile), and NONE (not visible to any users).
         public let visibility: Visibility
         /// The identifier of the workspace.
         public let workspaceId: String
@@ -39470,7 +41307,7 @@ extension Connect {
     }
 
     public struct UserPhoneConfig: AWSEncodableShape & AWSDecodableShape {
-        /// The After Call Work (ACW) timeout setting, in seconds. This parameter has a minimum value of 0 and a maximum value of 2,000,000 seconds (24 days). Enter 0 if you don't want to allocate a specific amount of ACW time. It essentially means an indefinite amount of time. When the conversation ends, ACW starts; the agent must choose Close contact to end ACW.   When returned by a SearchUsers call, AfterContactWorkTimeLimit is returned in milliseconds.
+        /// The After Call Work (ACW) timeout setting, in seconds. This parameter has a minimum value of 0 and a maximum value of 2,000,000 seconds (24 days). For the CHAT channel, the maximum for a specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes. For all channels, including chat, you can enter 0 if you don't want to allocate a specific amount of ACW time. It essentially means an indefinite amount of time. When the conversation ends, ACW starts; the agent must choose Close contact to end ACW.   When returned by a SearchUsers call, AfterContactWorkTimeLimit is returned in milliseconds.
         public let afterContactWorkTimeLimit: Int?
         /// The Auto accept setting.
         public let autoAccept: Bool?
@@ -40147,24 +41984,34 @@ extension Connect {
         public let flowId: String?
         /// The source phone number for the test.
         public let sourcePhoneNumber: String?
+        /// The language codes that Amazon Connect uses to transcribe the voice call during the test, for example en-US. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.
+        public let transcriptionLanguageCodes: [String]?
 
         @inlinable
-        public init(destinationPhoneNumber: String? = nil, flowId: String? = nil, sourcePhoneNumber: String? = nil) {
+        public init(destinationPhoneNumber: String? = nil, flowId: String? = nil, sourcePhoneNumber: String? = nil, transcriptionLanguageCodes: [String]? = nil) {
             self.destinationPhoneNumber = destinationPhoneNumber
             self.flowId = flowId
             self.sourcePhoneNumber = sourcePhoneNumber
+            self.transcriptionLanguageCodes = transcriptionLanguageCodes
         }
 
         public func validate(name: String) throws {
             try self.validate(self.destinationPhoneNumber, name: "destinationPhoneNumber", parent: name, pattern: "^\\\\+[1-9]\\\\d{1,14}$")
             try self.validate(self.flowId, name: "flowId", parent: name, max: 500)
             try self.validate(self.sourcePhoneNumber, name: "sourcePhoneNumber", parent: name, pattern: "^\\\\+[1-9]\\\\d{1,14}$")
+            try self.transcriptionLanguageCodes?.forEach {
+                try validate($0, name: "transcriptionLanguageCodes[]", parent: name, max: 20)
+                try validate($0, name: "transcriptionLanguageCodes[]", parent: name, min: 1)
+                try validate($0, name: "transcriptionLanguageCodes[]", parent: name, pattern: "^[a-z]{2,3}-[A-Z]{2}$")
+            }
+            try self.validate(self.transcriptionLanguageCodes, name: "transcriptionLanguageCodes", parent: name, max: 5)
         }
 
         private enum CodingKeys: String, CodingKey {
             case destinationPhoneNumber = "DestinationPhoneNumber"
             case flowId = "FlowId"
             case sourcePhoneNumber = "SourcePhoneNumber"
+            case transcriptionLanguageCodes = "TranscriptionLanguageCodes"
         }
     }
 
@@ -40201,6 +42048,72 @@ extension Connect {
         private enum CodingKeys: String, CodingKey {
             case ivrRecordingTrack = "IvrRecordingTrack"
             case voiceRecordingTrack = "VoiceRecordingTrack"
+        }
+    }
+
+    public struct VoicemailAnalysisReference: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the voicemail analysis reference.
+        public let arn: String?
+        /// Identifier of the voicemail analysis reference.
+        public let name: String?
+        /// Status of the voicemail analysis reference type.
+        public let status: ReferenceStatus?
+        /// The location path of the voicemail analysis reference.
+        public let value: String?
+
+        @inlinable
+        public init(arn: String? = nil, name: String? = nil, status: ReferenceStatus? = nil, value: String? = nil) {
+            self.arn = arn
+            self.name = name
+            self.status = status
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case name = "Name"
+            case status = "Status"
+            case value = "Value"
+        }
+    }
+
+    public struct VoicemailInfo: AWSDecodableShape {
+        /// The number of voicemails recorded for the contact. Valid range is 1-3.
+        public let numberOfVoicemails: Int?
+
+        @inlinable
+        public init(numberOfVoicemails: Int? = nil) {
+            self.numberOfVoicemails = numberOfVoicemails
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case numberOfVoicemails = "NumberOfVoicemails"
+        }
+    }
+
+    public struct VoicemailRecordingReference: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the voicemail recording reference.
+        public let arn: String?
+        /// Identifier of the voicemail recording reference.
+        public let name: String?
+        /// Status of the voicemail recording reference type.
+        public let status: ReferenceStatus?
+        /// The location path of the voicemail recording reference.
+        public let value: String?
+
+        @inlinable
+        public init(arn: String? = nil, name: String? = nil, status: ReferenceStatus? = nil, value: String? = nil) {
+            self.arn = arn
+            self.name = name
+            self.status = status
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case name = "Name"
+            case status = "Status"
+            case value = "Value"
         }
     }
 
@@ -40357,7 +42270,7 @@ extension Connect {
         public let theme: WorkspaceTheme?
         /// The title displayed for the workspace.
         public let title: String?
-        /// Controls who can access the workspace. Valid values are: ALL (all users), ASSIGNED (only assigned users and routing profiles), and NONE (not visible).
+        /// Controls who can access the workspace. Valid values are: ALL (all users), ASSIGNED (only assigned users and routing profiles), PUBLIC (end customers who sign in with a customer profile), and NONE (not visible).
         public let visibility: Visibility?
 
         @inlinable
@@ -40531,7 +42444,7 @@ extension Connect {
         public let tags: [String: String]?
         /// The title displayed for the workspace.
         public let title: String?
-        /// The visibility setting of the workspace.
+        /// The visibility setting of the workspace. Valid values are: ALL (all users), ASSIGNED (only assigned users and routing profiles), PUBLIC (end customers who sign in with a customer profile), and NONE (not visible).
         public let visibility: Visibility?
 
         @inlinable
@@ -40728,20 +42641,6 @@ extension Connect {
 
         public func validate(name: String) throws {
             try self.ruleCategory?.validate(name: "\(name).ruleCategory")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case ruleCategory = "RuleCategory"
-        }
-    }
-
-    public struct EvaluationFormSingleSelectQuestionAutomationOption: AWSEncodableShape & AWSDecodableShape {
-        /// The automation option based on a rule category for the single select question.
-        public let ruleCategory: SingleSelectQuestionRuleCategoryAutomation?
-
-        @inlinable
-        public init(ruleCategory: SingleSelectQuestionRuleCategoryAutomation? = nil) {
-            self.ruleCategory = ruleCategory
         }
 
         private enum CodingKeys: String, CodingKey {

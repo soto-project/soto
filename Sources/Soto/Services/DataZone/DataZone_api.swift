@@ -143,6 +143,7 @@ public struct DataZone: AWSService {
                                 "me-south-1": "datazone-fips.me-south-1.api.aws",
                                 "mx-central-1": "datazone-fips.mx-central-1.api.aws",
                                 "sa-east-1": "datazone-fips.sa-east-1.api.aws",
+                                "sa-west-1": "datazone-fips.sa-west-1.api.aws",
                                 "us-east-1": "datazone-fips.us-east-1.amazonaws.com",
                                 "us-east-2": "datazone-fips.us-east-2.amazonaws.com",
                                 "us-gov-east-1": "datazone-fips.us-gov-east-1.api.aws",
@@ -1048,6 +1049,47 @@ public struct DataZone: AWSService {
         return try await self.createDataSource(input, logger: logger)
     }
 
+    /// Creates a new user-defined designation with a Cedar permit policy. The designation defines a named role that can be assigned to project members through CreateProjectMembership or granted through AddPolicyGrant.
+    @Sendable
+    @inlinable
+    public func createDesignation(_ input: CreateDesignationInput, logger: Logger = .current) async throws -> CreateDesignationOutput {
+        try await self.client.execute(
+            operation: "CreateDesignation", 
+            path: "/v2/domains/{domainIdentifier}/designations", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a new user-defined designation with a Cedar permit policy. The designation defines a named role that can be assigned to project members through CreateProjectMembership or granted through AddPolicyGrant.
+    ///
+    /// Parameters:
+    ///   - deletionProtection: Specifies whether deletion protection is enabled for this designation. Defaults to true when omitted. When enabled, DeleteDesignation is rejected until protection is disabled through UpdateDesignation.
+    ///   - description: A human-readable description of the designation and its intended use.
+    ///   - domainIdentifier: The identifier of the Amazon DataZone domain in which the designation is created.
+    ///   - name: The name of the designation. The name must be unique within the domain.
+    ///   - policy: The Cedar permit policy that defines the actions holders of this designation are allowed to perform.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDesignation(
+        deletionProtection: Bool? = nil,
+        description: String? = nil,
+        domainIdentifier: String,
+        name: String,
+        policy: String,
+        logger: Logger = .current        
+    ) async throws -> CreateDesignationOutput {
+        let input = CreateDesignationInput(
+            deletionProtection: deletionProtection, 
+            description: description, 
+            domainIdentifier: domainIdentifier, 
+            name: name, 
+            policy: policy
+        )
+        return try await self.createDesignation(input, logger: logger)
+    }
+
     /// Creates an Amazon DataZone domain.
     @Sendable
     @inlinable
@@ -1694,6 +1736,7 @@ public struct DataZone: AWSService {
     ///   - domainIdentifier: The ID of the Amazon DataZone domain in which project membership is created.
     ///   - member: The project member whose project membership was created.
     ///   - projectIdentifier: The ID of the project for which this project membership was created.
+    ///   - userCreatedDesignationId: The ID of the user-created designation to assign to the project member. Required when designation is USER_CREATED_DESIGNATION; must not be provided otherwise.
     ///   - logger: Logger use during operation
     @inlinable
     public func createProjectMembership(
@@ -1701,13 +1744,15 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         member: Member,
         projectIdentifier: String,
+        userCreatedDesignationId: String? = nil,
         logger: Logger = .current        
     ) async throws -> CreateProjectMembershipOutput {
         let input = CreateProjectMembershipInput(
             designation: designation, 
             domainIdentifier: domainIdentifier, 
             member: member, 
-            projectIdentifier: projectIdentifier
+            projectIdentifier: projectIdentifier, 
+            userCreatedDesignationId: userCreatedDesignationId
         )
         return try await self.createProjectMembership(input, logger: logger)
     }
@@ -1836,6 +1881,8 @@ public struct DataZone: AWSService {
     ///   - domainIdentifier: The ID of the Amazon DataZone domain in which the subscription grant is created.
     ///   - environmentIdentifier: The ID of the environment in which the subscription grant is created.
     ///   - grantedEntity: The entity to which the subscription is to be granted.
+    ///   - subscribedLocation: The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.
+    ///   - subscribedPrincipal: The principal to which the subscription grant is given.
     ///   - subscriptionTargetIdentifier: The ID of the subscription target for which the subscription grant is created.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1845,6 +1892,8 @@ public struct DataZone: AWSService {
         domainIdentifier: String,
         environmentIdentifier: String,
         grantedEntity: GrantedEntityInput,
+        subscribedLocation: SubscribedLocation? = nil,
+        subscribedPrincipal: SubscribedPrincipalInput? = nil,
         subscriptionTargetIdentifier: String? = nil,
         logger: Logger = .current        
     ) async throws -> CreateSubscriptionGrantOutput {
@@ -1854,6 +1903,8 @@ public struct DataZone: AWSService {
             domainIdentifier: domainIdentifier, 
             environmentIdentifier: environmentIdentifier, 
             grantedEntity: grantedEntity, 
+            subscribedLocation: subscribedLocation, 
+            subscribedPrincipal: subscribedPrincipal, 
             subscriptionTargetIdentifier: subscriptionTargetIdentifier
         )
         return try await self.createSubscriptionGrant(input, logger: logger)
@@ -1878,6 +1929,7 @@ public struct DataZone: AWSService {
     ///   - assetPermissions: The asset permissions of the subscription request.
     ///   - assetScopes: The asset scopes of the subscription request.
     ///   - clientToken: A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.
+    ///   - defaultSubscribedLocation: The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.
     ///   - domainIdentifier: The ID of the Amazon DataZone domain in which the subscription request is created.
     ///   - metadataForms: The metadata form included in the subscription request.
     ///   - requestReason: The reason for the subscription request.
@@ -1889,6 +1941,7 @@ public struct DataZone: AWSService {
         assetPermissions: [AssetPermission]? = nil,
         assetScopes: [AcceptedAssetScope]? = nil,
         clientToken: String? = CreateSubscriptionRequestInput.idempotencyToken(),
+        defaultSubscribedLocation: SubscribedLocation? = nil,
         domainIdentifier: String,
         metadataForms: [FormInput]? = nil,
         requestReason: String,
@@ -1900,6 +1953,7 @@ public struct DataZone: AWSService {
             assetPermissions: assetPermissions, 
             assetScopes: assetScopes, 
             clientToken: clientToken, 
+            defaultSubscribedLocation: defaultSubscribedLocation, 
             domainIdentifier: domainIdentifier, 
             metadataForms: metadataForms, 
             requestReason: requestReason, 
@@ -2266,6 +2320,38 @@ public struct DataZone: AWSService {
             retainPermissionsOnRevokeFailure: retainPermissionsOnRevokeFailure
         )
         return try await self.deleteDataSource(input, logger: logger)
+    }
+
+    /// Deletes a user-created designation. Managed designations cannot be deleted. The call fails if the designation has deletionProtection enabled or if any project member still holds it. This operation is idempotent.
+    @Sendable
+    @inlinable
+    public func deleteDesignation(_ input: DeleteDesignationInput, logger: Logger = .current) async throws -> DeleteDesignationOutput {
+        try await self.client.execute(
+            operation: "DeleteDesignation", 
+            path: "/v2/domains/{domainIdentifier}/designations/{identifier}", 
+            httpMethod: .delete, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a user-created designation. Managed designations cannot be deleted. The call fails if the designation has deletionProtection enabled or if any project member still holds it. This operation is idempotent.
+    ///
+    /// Parameters:
+    ///   - domainIdentifier: The identifier of the Amazon DataZone domain that contains the designation to delete.
+    ///   - identifier: The unique ID of the designation to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDesignation(
+        domainIdentifier: String,
+        identifier: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteDesignationOutput {
+        let input = DeleteDesignationInput(
+            domainIdentifier: domainIdentifier, 
+            identifier: identifier
+        )
+        return try await self.deleteDesignation(input, logger: logger)
     }
 
     /// Deletes a Amazon DataZone domain.
@@ -3338,6 +3424,38 @@ public struct DataZone: AWSService {
             identifier: identifier
         )
         return try await self.getDataSourceRun(input, logger: logger)
+    }
+
+    /// Gets the details of a designation, including its Cedar permit policy. Returns the full designation record for both system-managed and user-created designations.
+    @Sendable
+    @inlinable
+    public func getDesignation(_ input: GetDesignationInput, logger: Logger = .current) async throws -> GetDesignationOutput {
+        try await self.client.execute(
+            operation: "GetDesignation", 
+            path: "/v2/domains/{domainIdentifier}/designations/{identifier}", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the details of a designation, including its Cedar permit policy. Returns the full designation record for both system-managed and user-created designations.
+    ///
+    /// Parameters:
+    ///   - domainIdentifier: The identifier of the Amazon DataZone domain that contains the designation.
+    ///   - identifier: The unique ID of the designation to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDesignation(
+        domainIdentifier: String,
+        identifier: String,
+        logger: Logger = .current        
+    ) async throws -> GetDesignationOutput {
+        let input = GetDesignationInput(
+            domainIdentifier: domainIdentifier, 
+            identifier: identifier
+        )
+        return try await self.getDesignation(input, logger: logger)
     }
 
     /// Gets an Amazon DataZone domain.
@@ -4720,6 +4838,41 @@ public struct DataZone: AWSService {
         return try await self.listDataSources(input, logger: logger)
     }
 
+    /// Lists the designations in a domain. The response returns system-managed designations first, followed by user-created designations in alphabetical order by name. Results are paginated. Use nextToken to retrieve additional pages of results.
+    @Sendable
+    @inlinable
+    public func listDesignations(_ input: ListDesignationsInput, logger: Logger = .current) async throws -> ListDesignationsOutput {
+        try await self.client.execute(
+            operation: "ListDesignations", 
+            path: "/v2/domains/{domainIdentifier}/designations", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the designations in a domain. The response returns system-managed designations first, followed by user-created designations in alphabetical order by name. Results are paginated. Use nextToken to retrieve additional pages of results.
+    ///
+    /// Parameters:
+    ///   - domainIdentifier: The identifier of the Amazon DataZone domain that contains the designations to list.
+    ///   - maxResults: The maximum number of designations to return in a single call to ListDesignations. If the number of designations exceeds MaxResults, the response includes a NextToken value. Use that token in a subsequent call to ListDesignations to retrieve the next set of designations. The default value is 20.
+    ///   - nextToken: If the results exceed the value of MaxResults, the previous call returns a pagination token. Specify this token in a subsequent call to ListDesignations to retrieve the next set of results. If not specified, the operation returns the first page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listDesignations(
+        domainIdentifier: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListDesignationsOutput {
+        let input = ListDesignationsInput(
+            domainIdentifier: domainIdentifier, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listDesignations(input, logger: logger)
+    }
+
     /// Lists child domain units for the specified parent domain unit.
     @Sendable
     @inlinable
@@ -5654,6 +5807,7 @@ public struct DataZone: AWSService {
     ///   - owningIamPrincipalArn: The ARN of the owning IAM principal.
     ///   - owningProjectId: The ID of the owning project of the subscription grants.
     ///   - owningUserId: The ID of the owning user.
+    ///   - requesterId: The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.
     ///   - sortOrder: Specifies the sort order of this action.
     ///   - subscribedListingId: The identifier of the subscribed listing.
     ///   - subscriptionId: The identifier of the subscription.
@@ -5669,6 +5823,7 @@ public struct DataZone: AWSService {
         owningIamPrincipalArn: String? = nil,
         owningProjectId: String? = nil,
         owningUserId: String? = nil,
+        requesterId: String? = nil,
         sortOrder: SortOrder? = nil,
         subscribedListingId: String? = nil,
         subscriptionId: String? = nil,
@@ -5684,6 +5839,7 @@ public struct DataZone: AWSService {
             owningIamPrincipalArn: owningIamPrincipalArn, 
             owningProjectId: owningProjectId, 
             owningUserId: owningUserId, 
+            requesterId: requesterId, 
             sortOrder: sortOrder, 
             subscribedListingId: subscribedListingId, 
             subscriptionId: subscriptionId, 
@@ -5716,6 +5872,7 @@ public struct DataZone: AWSService {
     ///   - owningIamPrincipalArn: The ARN of the owning IAM principal.
     ///   - owningProjectId: The identifier of the project for the subscription requests.
     ///   - owningUserId: The ID of the owning user.
+    ///   - requesterId: The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.
     ///   - sortOrder: Specifies the sort order for the results of this action.
     ///   - status: Specifies the status of the subscription requests.  This is not a required parameter, but if not specified, by default, Amazon DataZone returns only PENDING subscription requests.
     ///   - subscribedListingId: The identifier of the subscribed listing.
@@ -5730,6 +5887,7 @@ public struct DataZone: AWSService {
         owningIamPrincipalArn: String? = nil,
         owningProjectId: String? = nil,
         owningUserId: String? = nil,
+        requesterId: String? = nil,
         sortOrder: SortOrder? = nil,
         status: SubscriptionRequestStatus? = nil,
         subscribedListingId: String? = nil,
@@ -5744,6 +5902,7 @@ public struct DataZone: AWSService {
             owningIamPrincipalArn: owningIamPrincipalArn, 
             owningProjectId: owningProjectId, 
             owningUserId: owningUserId, 
+            requesterId: requesterId, 
             sortOrder: sortOrder, 
             status: status, 
             subscribedListingId: subscribedListingId
@@ -5819,6 +5978,7 @@ public struct DataZone: AWSService {
     ///   - owningIamPrincipalArn: The ARN of the owning IAM principal.
     ///   - owningProjectId: The identifier of the owning project.
     ///   - owningUserId: The ID of the owning user.
+    ///   - requesterId: The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group.
     ///   - sortOrder: Specifies the sort order for the results of this action.
     ///   - status: The status of the subscriptions that you want to list.  This is not a required parameter, but if not provided, by default, Amazon DataZone returns only APPROVED subscriptions.
     ///   - subscribedListingId: The identifier of the subscribed listing for the subscriptions that you want to list.
@@ -5834,6 +5994,7 @@ public struct DataZone: AWSService {
         owningIamPrincipalArn: String? = nil,
         owningProjectId: String? = nil,
         owningUserId: String? = nil,
+        requesterId: String? = nil,
         sortOrder: SortOrder? = nil,
         status: SubscriptionStatus? = nil,
         subscribedListingId: String? = nil,
@@ -5849,6 +6010,7 @@ public struct DataZone: AWSService {
             owningIamPrincipalArn: owningIamPrincipalArn, 
             owningProjectId: owningProjectId, 
             owningUserId: owningUserId, 
+            requesterId: requesterId, 
             sortOrder: sortOrder, 
             status: status, 
             subscribedListingId: subscribedListingId, 
@@ -6734,7 +6896,8 @@ public struct DataZone: AWSService {
     ///   - domainIdentifier: The identifier of the Amazon SageMaker Unified Studio domain in which to import the notebook.
     ///   - name: The name of the imported notebook. The name must be between 1 and 256 characters.
     ///   - owningProjectIdentifier: The identifier of the project that will own the imported notebook.
-    ///   - sourceLocation: The source location of the notebook to import. This specifies the Amazon Simple Storage Service URI of the notebook file.
+    ///   - sourceLocation: The source location of the notebook to import. Specify either a single Amazon Simple Storage Service URI, or a list of objects to import as the notebook's cells.
+    ///   - type: The type of the notebook to import. If not specified, defaults to DATA.
     ///   - logger: Logger use during operation
     @inlinable
     public func startNotebookImport(
@@ -6744,6 +6907,7 @@ public struct DataZone: AWSService {
         name: String,
         owningProjectIdentifier: String,
         sourceLocation: SourceLocation,
+        type: NotebookType? = nil,
         logger: Logger = .current        
     ) async throws -> StartNotebookImportOutput {
         let input = StartNotebookImportInput(
@@ -6752,7 +6916,8 @@ public struct DataZone: AWSService {
             domainIdentifier: domainIdentifier, 
             name: name, 
             owningProjectIdentifier: owningProjectIdentifier, 
-            sourceLocation: sourceLocation
+            sourceLocation: sourceLocation, 
+            type: type
         )
         return try await self.startNotebookImport(input, logger: logger)
     }
@@ -6779,6 +6944,7 @@ public struct DataZone: AWSService {
     ///   - metadata: The metadata for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.
     ///   - networkConfiguration: The network configuration for the notebook run, including network access type and optional VPC settings.
     ///   - notebookIdentifier: The identifier of the notebook to run.
+    ///   - notificationConfiguration: The notification configuration for the notebook run. Use this to specify the notebook run states that trigger notifications.
     ///   - owningProjectIdentifier: The identifier of the project that owns the notebook run.
     ///   - parameters: The sensitive parameters for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.
     ///   - scheduleIdentifier: The identifier of the schedule associated with the notebook run.
@@ -6793,6 +6959,7 @@ public struct DataZone: AWSService {
         metadata: [String: String]? = nil,
         networkConfiguration: NetworkConfig? = nil,
         notebookIdentifier: String,
+        notificationConfiguration: NotificationConfig? = nil,
         owningProjectIdentifier: String,
         parameters: [String: String]? = nil,
         scheduleIdentifier: String? = nil,
@@ -6807,6 +6974,7 @@ public struct DataZone: AWSService {
             metadata: metadata, 
             networkConfiguration: networkConfiguration, 
             notebookIdentifier: notebookIdentifier, 
+            notificationConfiguration: notificationConfiguration, 
             owningProjectIdentifier: owningProjectIdentifier, 
             parameters: parameters, 
             scheduleIdentifier: scheduleIdentifier, 
@@ -7053,6 +7221,44 @@ public struct DataZone: AWSService {
         return try await self.updateAssetFilter(input, logger: logger)
     }
 
+    /// Transfers the ownership of an asset to another project in the same Amazon DataZone domain. The transfer changes the asset's owning project and moves its published listing, subscriptions, and subscription grants to the target project. The transfer runs asynchronously, and the operation returns HTTP status code 202. To follow the transfer, call GetAsset and check ownershipTransfer.status until it is SUCCEEDED or FAILED. You need to be an owner of the project that currently owns the asset. You can transfer an asset from the domain's administration project to any project. You can also transfer an asset from any project to the administration project. An asset can have only one ownership transfer in progress at a time. While a transfer is in progress, requests that change the asset or its listing fail with a ConflictException.
+    @Sendable
+    @inlinable
+    public func updateAssetOwner(_ input: UpdateAssetOwnerInput, logger: Logger = .current) async throws -> UpdateAssetOwnerOutput {
+        try await self.client.execute(
+            operation: "UpdateAssetOwner", 
+            path: "/v2/domains/{domainIdentifier}/assets/{identifier}", 
+            httpMethod: .patch, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Transfers the ownership of an asset to another project in the same Amazon DataZone domain. The transfer changes the asset's owning project and moves its published listing, subscriptions, and subscription grants to the target project. The transfer runs asynchronously, and the operation returns HTTP status code 202. To follow the transfer, call GetAsset and check ownershipTransfer.status until it is SUCCEEDED or FAILED. You need to be an owner of the project that currently owns the asset. You can transfer an asset from the domain's administration project to any project. You can also transfer an asset from any project to the administration project. An asset can have only one ownership transfer in progress at a time. While a transfer is in progress, requests that change the asset or its listing fail with a ConflictException.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request while its transfer is in progress, the service returns that transfer and doesn't start a new one. This field is automatically populated if not provided.
+    ///   - domainIdentifier: The ID of the Amazon DataZone domain that contains the asset.
+    ///   - identifier: The ID of the asset whose ownership is transferred.
+    ///   - targetProjectIdentifier: The ID of the project that the asset is transferred to. The project must be in the same domain and must be different from the project that currently owns the asset. If the domain's administration project owns the asset, the target can be any project. Otherwise, the target must be the administration project.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateAssetOwner(
+        clientToken: String? = UpdateAssetOwnerInput.idempotencyToken(),
+        domainIdentifier: String,
+        identifier: String,
+        targetProjectIdentifier: String,
+        logger: Logger = .current        
+    ) async throws -> UpdateAssetOwnerOutput {
+        let input = UpdateAssetOwnerInput(
+            clientToken: clientToken, 
+            domainIdentifier: domainIdentifier, 
+            identifier: identifier, 
+            targetProjectIdentifier: targetProjectIdentifier
+        )
+        return try await self.updateAssetOwner(input, logger: logger)
+    }
+
     /// Updates a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services.
     @Sendable
     @inlinable
@@ -7154,6 +7360,50 @@ public struct DataZone: AWSService {
             schedule: schedule
         )
         return try await self.updateDataSource(input, logger: logger)
+    }
+
+    /// Updates an existing user-created designation. Managed designations cannot be modified. Omit a field to leave its current value unchanged.
+    @Sendable
+    @inlinable
+    public func updateDesignation(_ input: UpdateDesignationInput, logger: Logger = .current) async throws -> UpdateDesignationOutput {
+        try await self.client.execute(
+            operation: "UpdateDesignation", 
+            path: "/v2/domains/{domainIdentifier}/designations/{identifier}", 
+            httpMethod: .patch, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an existing user-created designation. Managed designations cannot be modified. Omit a field to leave its current value unchanged.
+    ///
+    /// Parameters:
+    ///   - deletionProtection: Specifies whether deletion protection is enabled for this designation. Omit to keep the existing value.
+    ///   - description: The updated human-readable description of the designation and its intended use.
+    ///   - domainIdentifier: The identifier of the Amazon DataZone domain that contains the designation to update.
+    ///   - identifier: The unique ID of the designation to update.
+    ///   - name: The updated name of the designation. The name must be unique within the domain.
+    ///   - policy: The updated Cedar permit policy. Omit to keep the existing policy.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateDesignation(
+        deletionProtection: Bool? = nil,
+        description: String? = nil,
+        domainIdentifier: String,
+        identifier: String,
+        name: String? = nil,
+        policy: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateDesignationOutput {
+        let input = UpdateDesignationInput(
+            deletionProtection: deletionProtection, 
+            description: description, 
+            domainIdentifier: domainIdentifier, 
+            identifier: identifier, 
+            name: name, 
+            policy: policy
+        )
+        return try await self.updateDesignation(input, logger: logger)
     }
 
     /// Updates a Amazon DataZone domain.
@@ -7637,6 +7887,7 @@ public struct DataZone: AWSService {
     ///   - glossaryTerms: The glossary terms to be updated as part of the UpdateProject action.
     ///   - identifier: The identifier of the project that is to be updated.
     ///   - name: The name to be updated as part of the UpdateProject action.
+    ///   - projectProfileAction: The action to perform on the project profile of the project. Specify DISASSOCIATE to disassociate the project from its project profile.
     ///   - projectProfileVersion: The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.
     ///   - resourceTags: The resource tags of the project.
     ///   - userParameters: The user parameters of the project.
@@ -7650,6 +7901,7 @@ public struct DataZone: AWSService {
         glossaryTerms: [String]? = nil,
         identifier: String,
         name: String? = nil,
+        projectProfileAction: ProjectProfileAction? = nil,
         projectProfileVersion: String? = nil,
         resourceTags: [String: String]? = nil,
         userParameters: [EnvironmentConfigurationUserParameter]? = nil,
@@ -7663,6 +7915,7 @@ public struct DataZone: AWSService {
             glossaryTerms: glossaryTerms, 
             identifier: identifier, 
             name: name, 
+            projectProfileAction: projectProfileAction, 
             projectProfileVersion: projectProfileVersion, 
             resourceTags: resourceTags, 
             userParameters: userParameters
@@ -8367,6 +8620,43 @@ extension DataZone {
             type: type
         )
         return self.listDataSourcesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listDesignations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDesignationsPaginator(
+        _ input: ListDesignationsInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListDesignationsInput, ListDesignationsOutput> {
+        return .init(
+            input: input,
+            command: self.listDesignations,
+            inputKey: \ListDesignationsInput.nextToken,
+            outputKey: \ListDesignationsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listDesignations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - domainIdentifier: The identifier of the Amazon DataZone domain that contains the designations to list.
+    ///   - maxResults: The maximum number of designations to return in a single call to ListDesignations. If the number of designations exceeds MaxResults, the response includes a NextToken value. Use that token in a subsequent call to ListDesignations to retrieve the next set of designations. The default value is 20.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDesignationsPaginator(
+        domainIdentifier: String,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListDesignationsInput, ListDesignationsOutput> {
+        let input = ListDesignationsInput(
+            domainIdentifier: domainIdentifier, 
+            maxResults: maxResults
+        )
+        return self.listDesignationsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listDomainUnitsForParent(_:logger:)``.
@@ -9347,6 +9637,7 @@ extension DataZone {
     ///   - owningIamPrincipalArn: The ARN of the owning IAM principal.
     ///   - owningProjectId: The ID of the owning project of the subscription grants.
     ///   - owningUserId: The ID of the owning user.
+    ///   - requesterId: The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.
     ///   - sortOrder: Specifies the sort order of this action.
     ///   - subscribedListingId: The identifier of the subscribed listing.
     ///   - subscriptionId: The identifier of the subscription.
@@ -9361,6 +9652,7 @@ extension DataZone {
         owningIamPrincipalArn: String? = nil,
         owningProjectId: String? = nil,
         owningUserId: String? = nil,
+        requesterId: String? = nil,
         sortOrder: SortOrder? = nil,
         subscribedListingId: String? = nil,
         subscriptionId: String? = nil,
@@ -9375,6 +9667,7 @@ extension DataZone {
             owningIamPrincipalArn: owningIamPrincipalArn, 
             owningProjectId: owningProjectId, 
             owningUserId: owningUserId, 
+            requesterId: requesterId, 
             sortOrder: sortOrder, 
             subscribedListingId: subscribedListingId, 
             subscriptionId: subscriptionId, 
@@ -9411,6 +9704,7 @@ extension DataZone {
     ///   - owningIamPrincipalArn: The ARN of the owning IAM principal.
     ///   - owningProjectId: The identifier of the project for the subscription requests.
     ///   - owningUserId: The ID of the owning user.
+    ///   - requesterId: The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.
     ///   - sortOrder: Specifies the sort order for the results of this action.
     ///   - status: Specifies the status of the subscription requests.  This is not a required parameter, but if not specified, by default, Amazon DataZone returns only PENDING subscription requests.
     ///   - subscribedListingId: The identifier of the subscribed listing.
@@ -9424,6 +9718,7 @@ extension DataZone {
         owningIamPrincipalArn: String? = nil,
         owningProjectId: String? = nil,
         owningUserId: String? = nil,
+        requesterId: String? = nil,
         sortOrder: SortOrder? = nil,
         status: SubscriptionRequestStatus? = nil,
         subscribedListingId: String? = nil,
@@ -9437,6 +9732,7 @@ extension DataZone {
             owningIamPrincipalArn: owningIamPrincipalArn, 
             owningProjectId: owningProjectId, 
             owningUserId: owningUserId, 
+            requesterId: requesterId, 
             sortOrder: sortOrder, 
             status: status, 
             subscribedListingId: subscribedListingId
@@ -9518,6 +9814,7 @@ extension DataZone {
     ///   - owningIamPrincipalArn: The ARN of the owning IAM principal.
     ///   - owningProjectId: The identifier of the owning project.
     ///   - owningUserId: The ID of the owning user.
+    ///   - requesterId: The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group.
     ///   - sortOrder: Specifies the sort order for the results of this action.
     ///   - status: The status of the subscriptions that you want to list.  This is not a required parameter, but if not provided, by default, Amazon DataZone returns only APPROVED subscriptions.
     ///   - subscribedListingId: The identifier of the subscribed listing for the subscriptions that you want to list.
@@ -9532,6 +9829,7 @@ extension DataZone {
         owningIamPrincipalArn: String? = nil,
         owningProjectId: String? = nil,
         owningUserId: String? = nil,
+        requesterId: String? = nil,
         sortOrder: SortOrder? = nil,
         status: SubscriptionStatus? = nil,
         subscribedListingId: String? = nil,
@@ -9546,6 +9844,7 @@ extension DataZone {
             owningIamPrincipalArn: owningIamPrincipalArn, 
             owningProjectId: owningProjectId, 
             owningUserId: owningUserId, 
+            requesterId: requesterId, 
             sortOrder: sortOrder, 
             status: status, 
             subscribedListingId: subscribedListingId, 
@@ -10016,6 +10315,17 @@ extension DataZone.ListDataSourcesInput: AWSPaginateToken {
     }
 }
 
+extension DataZone.ListDesignationsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> DataZone.ListDesignationsInput {
+        return .init(
+            domainIdentifier: self.domainIdentifier,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
 extension DataZone.ListDomainUnitsForParentInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListDomainUnitsForParentInput {
@@ -10318,6 +10628,7 @@ extension DataZone.ListSubscriptionGrantsInput: AWSPaginateToken {
             owningIamPrincipalArn: self.owningIamPrincipalArn,
             owningProjectId: self.owningProjectId,
             owningUserId: self.owningUserId,
+            requesterId: self.requesterId,
             sortOrder: self.sortOrder,
             subscribedListingId: self.subscribedListingId,
             subscriptionId: self.subscriptionId,
@@ -10338,6 +10649,7 @@ extension DataZone.ListSubscriptionRequestsInput: AWSPaginateToken {
             owningIamPrincipalArn: self.owningIamPrincipalArn,
             owningProjectId: self.owningProjectId,
             owningUserId: self.owningUserId,
+            requesterId: self.requesterId,
             sortOrder: self.sortOrder,
             status: self.status,
             subscribedListingId: self.subscribedListingId
@@ -10371,6 +10683,7 @@ extension DataZone.ListSubscriptionsInput: AWSPaginateToken {
             owningIamPrincipalArn: self.owningIamPrincipalArn,
             owningProjectId: self.owningProjectId,
             owningUserId: self.owningUserId,
+            requesterId: self.requesterId,
             sortOrder: self.sortOrder,
             status: self.status,
             subscribedListingId: self.subscribedListingId,

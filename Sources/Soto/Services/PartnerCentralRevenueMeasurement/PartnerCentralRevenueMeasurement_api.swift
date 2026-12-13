@@ -137,27 +137,27 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Parameters:
     ///   - catalog: The catalog in which to create the marketplace revenue share.
     ///   - clientToken: A unique token to ensure idempotency of the create request.
-    ///   - productId: The AWS Marketplace product identifier for this revenue share.
+    ///   - products: The products in the marketplace revenue share, each with its typed account lists. 1 to 25 products.
     ///   - tags: Tags to associate with the marketplace revenue share upon creation.
     ///   - logger: Logger use during operation
     @inlinable
     public func createMarketplaceRevenueShare(
         catalog: CatalogName,
         clientToken: String? = CreateMarketplaceRevenueShareInput.idempotencyToken(),
-        productId: String,
+        products: [MarketplaceRevenueShareProductEntry]? = nil,
         tags: [Tag]? = nil,
         logger: Logger = .current        
     ) async throws -> CreateMarketplaceRevenueShareOutput {
         let input = CreateMarketplaceRevenueShareInput(
             catalog: catalog, 
             clientToken: clientToken, 
-            productId: productId, 
+            products: products, 
             tags: tags
         )
         return try await self.createMarketplaceRevenueShare(input, logger: logger)
     }
 
-    /// Creates a new marketplace revenue share allocation for the specified product.
+    /// Creates a new allocation under the specified marketplace revenue share.
     @Sendable
     @inlinable
     public func createMarketplaceRevenueShareAllocation(_ input: CreateMarketplaceRevenueShareAllocationInput, logger: Logger = .current) async throws -> CreateMarketplaceRevenueShareAllocationOutput {
@@ -170,14 +170,15 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
             logger: logger
         )
     }
-    /// Creates a new marketplace revenue share allocation for the specified product.
+    /// Creates a new allocation under the specified marketplace revenue share.
     ///
     /// Parameters:
     ///   - catalog: The catalog in which to create the allocation.
     ///   - clientToken: A unique token to ensure idempotency of the create request.
     ///   - effectiveFrom: The effective start date for the allocation. Must be the first day of a month.
-    ///   - effectiveUntil: The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD). Omit for open-ended allocations.
-    ///   - productId: The AWS Marketplace product identifier for the parent revenue share.
+    ///   - effectiveUntil: The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD).
+    ///   - marketplaceRevenueShareIdentifier: The parent marketplace revenue share, by ID (mrs-...) or ARN.
+    ///   - marketplaceRevenueShareRevision: The revision of the parent marketplace revenue share that the caller last read, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.
     ///   - revenueSharePercent: The revenue share percentage for this allocation.
     ///   - logger: Logger use during operation
     @inlinable
@@ -185,8 +186,9 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         catalog: CatalogName,
         clientToken: String? = CreateMarketplaceRevenueShareAllocationInput.idempotencyToken(),
         effectiveFrom: String,
-        effectiveUntil: String? = nil,
-        productId: String,
+        effectiveUntil: String,
+        marketplaceRevenueShareIdentifier: String? = nil,
+        marketplaceRevenueShareRevision: String? = nil,
         revenueSharePercent: String,
         logger: Logger = .current        
     ) async throws -> CreateMarketplaceRevenueShareAllocationOutput {
@@ -195,7 +197,8 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
             clientToken: clientToken, 
             effectiveFrom: effectiveFrom, 
             effectiveUntil: effectiveUntil, 
-            productId: productId, 
+            marketplaceRevenueShareIdentifier: marketplaceRevenueShareIdentifier, 
+            marketplaceRevenueShareRevision: marketplaceRevenueShareRevision, 
             revenueSharePercent: revenueSharePercent
         )
         return try await self.createMarketplaceRevenueShareAllocation(input, logger: logger)
@@ -219,6 +222,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Parameters:
     ///   - catalog: The catalog in which to create the revenue attribution.
     ///   - clientToken: A unique token to ensure idempotency of the create request.
+    ///   - context: Program-defined key-value attributes for the revenue attribution.
     ///   - description: A description of the revenue attribution.
     ///   - name: The name of the revenue attribution. Must be unique within the catalog and the partner's account.
     ///   - productIdentifier: The unique product identifier in AWS Marketplace. Accepts a product entity ID (e.g., prod-abc123def4567) or a product ARN.
@@ -229,6 +233,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     public func createRevenueAttribution(
         catalog: CatalogName,
         clientToken: String? = CreateRevenueAttributionInput.idempotencyToken(),
+        context: [String: String]? = nil,
         description: String? = nil,
         name: String,
         productIdentifier: String? = nil,
@@ -239,6 +244,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         let input = CreateRevenueAttributionInput(
             catalog: catalog, 
             clientToken: clientToken, 
+            context: context, 
             description: description, 
             name: name, 
             productIdentifier: productIdentifier, 
@@ -265,19 +271,19 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     ///
     /// Parameters:
     ///   - catalog: The catalog that the marketplace revenue share belongs to.
-    ///   - productId: The AWS Marketplace product identifier of the revenue share to retrieve.
+    ///   - identifier: The marketplace revenue share to retrieve, by ID (mrs-...) or ARN.
     ///   - revision: The revision of the marketplace revenue share to retrieve. Omit to return the latest revision.
     ///   - logger: Logger use during operation
     @inlinable
     public func getMarketplaceRevenueShare(
         catalog: CatalogName,
-        productId: String,
-        revision: Int? = nil,
+        identifier: String? = nil,
+        revision: String? = nil,
         logger: Logger = .current        
     ) async throws -> GetMarketplaceRevenueShareOutput {
         let input = GetMarketplaceRevenueShareInput(
             catalog: catalog, 
-            productId: productId, 
+            identifier: identifier, 
             revision: revision
         )
         return try await self.getMarketplaceRevenueShare(input, logger: logger)
@@ -301,22 +307,22 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Parameters:
     ///   - catalog: The catalog that the allocation belongs to.
     ///   - marketplaceRevenueShareAllocationId: The unique identifier of the allocation to retrieve.
+    ///   - marketplaceRevenueShareIdentifier: The parent marketplace revenue share, by ID (mrs-...) or ARN.
     ///   - marketplaceRevenueShareRevision: The revision of the parent marketplace revenue share at which to retrieve the allocation. Omit to return the latest.
-    ///   - productId: The AWS Marketplace product identifier of the parent revenue share.
     ///   - logger: Logger use during operation
     @inlinable
     public func getMarketplaceRevenueShareAllocation(
         catalog: CatalogName,
         marketplaceRevenueShareAllocationId: String,
+        marketplaceRevenueShareIdentifier: String? = nil,
         marketplaceRevenueShareRevision: String? = nil,
-        productId: String,
         logger: Logger = .current        
     ) async throws -> GetMarketplaceRevenueShareAllocationOutput {
         let input = GetMarketplaceRevenueShareAllocationInput(
             catalog: catalog, 
             marketplaceRevenueShareAllocationId: marketplaceRevenueShareAllocationId, 
-            marketplaceRevenueShareRevision: marketplaceRevenueShareRevision, 
-            productId: productId
+            marketplaceRevenueShareIdentifier: marketplaceRevenueShareIdentifier, 
+            marketplaceRevenueShareRevision: marketplaceRevenueShareRevision
         )
         return try await self.getMarketplaceRevenueShareAllocation(input, logger: logger)
     }
@@ -443,41 +449,47 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     ///
     /// Parameters:
     ///   - afterEffectiveFrom: Inclusive lower bound for EffectiveFrom date filter.
+    ///   - afterEffectiveUntil: Inclusive lower bound for EffectiveUntil date filter.
     ///   - beforeEffectiveFrom: Exclusive upper bound for EffectiveFrom date filter (half-open range).
+    ///   - beforeEffectiveUntil: Exclusive upper bound for EffectiveUntil date filter (half-open range).
     ///   - catalog: The catalog containing the allocations.
+    ///   - marketplaceRevenueShareIdentifier: The parent marketplace revenue share, by ID (mrs-...) or ARN.
     ///   - marketplaceRevenueShareRevision: Optional share revision for historical list. Returns allocations as they existed at this revision.
     ///   - maxResults: Maximum number of results per page.
     ///   - nextToken: Pagination token from a previous response.
-    ///   - productId: The AWS Marketplace product identifier for the parent revenue share.
     ///   - sortBy: The field to sort marketplace revenue share allocations by.
-    ///   - sortOrder: The direction to sort results. Defaults to DESCENDING.
-    ///   - status: Filter by allocation status.
+    ///   - sortOrder: The direction to sort results. Defaults to ASCENDING.
+    ///   - statusFilter: Filter by allocation status.
     ///   - logger: Logger use during operation
     @inlinable
     public func listMarketplaceRevenueShareAllocations(
         afterEffectiveFrom: String? = nil,
+        afterEffectiveUntil: String? = nil,
         beforeEffectiveFrom: String? = nil,
+        beforeEffectiveUntil: String? = nil,
         catalog: CatalogName,
+        marketplaceRevenueShareIdentifier: String? = nil,
         marketplaceRevenueShareRevision: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        productId: String,
         sortBy: MarketplaceRevenueShareAllocationSortField? = nil,
         sortOrder: SortOrder? = nil,
-        status: AllocationStatus? = nil,
+        statusFilter: AllocationStatus? = nil,
         logger: Logger = .current        
     ) async throws -> ListMarketplaceRevenueShareAllocationsOutput {
         let input = ListMarketplaceRevenueShareAllocationsInput(
             afterEffectiveFrom: afterEffectiveFrom, 
+            afterEffectiveUntil: afterEffectiveUntil, 
             beforeEffectiveFrom: beforeEffectiveFrom, 
+            beforeEffectiveUntil: beforeEffectiveUntil, 
             catalog: catalog, 
+            marketplaceRevenueShareIdentifier: marketplaceRevenueShareIdentifier, 
             marketplaceRevenueShareRevision: marketplaceRevenueShareRevision, 
             maxResults: maxResults, 
             nextToken: nextToken, 
-            productId: productId, 
             sortBy: sortBy, 
             sortOrder: sortOrder, 
-            status: status
+            statusFilter: statusFilter
         )
         return try await self.listMarketplaceRevenueShareAllocations(input, logger: logger)
     }
@@ -499,12 +511,13 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     ///
     /// Parameters:
     ///   - catalog: The catalog to list marketplace revenue shares from.
-    ///   - createdAfter: Filter results to only include marketplace revenue shares created after this timestamp.
-    ///   - createdBefore: Filter results to only include marketplace revenue shares created before this timestamp.
+    ///   - createdAfter: Filter results to marketplace revenue shares created at or after this timestamp (inclusive).
+    ///   - createdBefore: Filter results to marketplace revenue shares created before this timestamp (exclusive).
+    ///   - identifiers: Filter results to only include these marketplace revenue shares, by ID or ARN. 1 to 100 identifiers. When several filters are sent, a share must match all of them.
     ///   - maxResults: The maximum number of results to return in a single call.
     ///   - nextToken: Token for pagination. Use the value returned in the previous response to retrieve the next page.
-    ///   - productCodes: Filter results to only include shares with these product codes.
-    ///   - productIds: Filter results to only include shares with these product identifiers.
+    ///   - productCodes: Filter results to the marketplace revenue shares that contain a product with any of these product codes. 1 to 10 product codes.
+    ///   - productIds: Filter results to the marketplace revenue shares that contain any of these products. 1 to 10 product IDs or product ARNs. Shares the caller does not own are never returned.
     ///   - sortBy: The field to sort marketplace revenue shares by.
     ///   - sortOrder: The direction to sort results.
     ///   - logger: Logger use during operation
@@ -513,6 +526,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         catalog: CatalogName,
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
+        identifiers: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
         productCodes: [String]? = nil,
@@ -525,6 +539,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
             catalog: catalog, 
             createdAfter: createdAfter, 
             createdBefore: createdBefore, 
+            identifiers: identifiers, 
             maxResults: maxResults, 
             nextToken: nextToken, 
             productCodes: productCodes, 
@@ -623,6 +638,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     ///
     /// Parameters:
     ///   - catalog: The catalog to list revenue attributions from.
+    ///   - contextFilters: Filter results by context. Filters are combined with AND; values within a filter are combined with OR.
     ///   - createdAfter: Filter results to only include revenue attributions created after this timestamp.
     ///   - createdBefore: Filter results to only include revenue attributions created before this timestamp.
     ///   - identifiers: Filter results to only include revenue attributions with the specified identifiers.
@@ -634,6 +650,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     @inlinable
     public func listRevenueAttributions(
         catalog: CatalogName,
+        contextFilters: [ContextFilter]? = nil,
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
         identifiers: [String]? = nil,
@@ -645,6 +662,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     ) async throws -> ListRevenueAttributionsOutput {
         let input = ListRevenueAttributionsInput(
             catalog: catalog, 
+            contextFilters: contextFilters, 
             createdAfter: createdAfter, 
             createdBefore: createdBefore, 
             identifiers: identifiers, 
@@ -793,7 +811,48 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
-    /// Updates an existing marketplace revenue share allocation. Supports modifying effective dates, revenue share percentage, and status with time-based mutability rules.
+    /// Replaces the products of a marketplace revenue share. The request carries the complete desired set of products and their typed account lists; a product not listed is removed and its account lists cleared, and an empty Products list closes the marketplace revenue share. Closing is one-way.
+    @Sendable
+    @inlinable
+    public func updateMarketplaceRevenueShare(_ input: UpdateMarketplaceRevenueShareInput, logger: Logger = .current) async throws -> UpdateMarketplaceRevenueShareOutput {
+        try await self.client.execute(
+            operation: "UpdateMarketplaceRevenueShare", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Replaces the products of a marketplace revenue share. The request carries the complete desired set of products and their typed account lists; a product not listed is removed and its account lists cleared, and an empty Products list closes the marketplace revenue share. Closing is one-way.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog that the marketplace revenue share belongs to.
+    ///   - clientToken: A unique token to ensure idempotency of the update request.
+    ///   - identifier: The marketplace revenue share to update, by ID (mrs-...) or ARN.
+    ///   - products: The complete desired set of products in the marketplace revenue share, each with its typed account lists. 0 to 25 products; an empty list closes the marketplace revenue share.
+    ///   - revision: The current revision of the marketplace revenue share, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateMarketplaceRevenueShare(
+        catalog: CatalogName,
+        clientToken: String? = UpdateMarketplaceRevenueShareInput.idempotencyToken(),
+        identifier: String,
+        products: [MarketplaceRevenueShareProductEntry],
+        revision: String,
+        logger: Logger = .current        
+    ) async throws -> UpdateMarketplaceRevenueShareOutput {
+        let input = UpdateMarketplaceRevenueShareInput(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            identifier: identifier, 
+            products: products, 
+            revision: revision
+        )
+        return try await self.updateMarketplaceRevenueShare(input, logger: logger)
+    }
+
+    /// Updates an existing marketplace revenue share allocation. Supports modifying the revenue share percentage and status only, with time-based mutability rules.
     @Sendable
     @inlinable
     public func updateMarketplaceRevenueShareAllocation(_ input: UpdateMarketplaceRevenueShareAllocationInput, logger: Logger = .current) async throws -> UpdateMarketplaceRevenueShareAllocationOutput {
@@ -806,16 +865,14 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
             logger: logger
         )
     }
-    /// Updates an existing marketplace revenue share allocation. Supports modifying effective dates, revenue share percentage, and status with time-based mutability rules.
+    /// Updates an existing marketplace revenue share allocation. Supports modifying the revenue share percentage and status only, with time-based mutability rules.
     ///
     /// Parameters:
     ///   - catalog: The catalog containing the allocation.
     ///   - clientToken: A unique token to ensure idempotency of the update request.
-    ///   - effectiveFrom: The new effective start date. Must be the first day of a month. Only modifiable on future-dated allocations.
-    ///   - effectiveUntil: The new effective end date. Must be the last day of a month and on or after today.
     ///   - marketplaceRevenueShareAllocationId: The identifier of the allocation to update.
+    ///   - marketplaceRevenueShareIdentifier: The parent marketplace revenue share, by ID (mrs-...) or ARN.
     ///   - marketplaceRevenueShareRevision: The current revision of the parent share. Must match for optimistic concurrency control.
-    ///   - productId: The AWS Marketplace product identifier for the parent revenue share.
     ///   - revenueSharePercent: The new revenue share percentage. Only modifiable on future-dated allocations.
     ///   - status: The new status. Set to INACTIVE for soft-delete. Only modifiable on future-dated allocations.
     ///   - logger: Logger use during operation
@@ -823,11 +880,9 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     public func updateMarketplaceRevenueShareAllocation(
         catalog: CatalogName,
         clientToken: String? = UpdateMarketplaceRevenueShareAllocationInput.idempotencyToken(),
-        effectiveFrom: String? = nil,
-        effectiveUntil: String? = nil,
         marketplaceRevenueShareAllocationId: String,
+        marketplaceRevenueShareIdentifier: String? = nil,
         marketplaceRevenueShareRevision: String,
-        productId: String,
         revenueSharePercent: String? = nil,
         status: AllocationStatus? = nil,
         logger: Logger = .current        
@@ -835,11 +890,9 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         let input = UpdateMarketplaceRevenueShareAllocationInput(
             catalog: catalog, 
             clientToken: clientToken, 
-            effectiveFrom: effectiveFrom, 
-            effectiveUntil: effectiveUntil, 
             marketplaceRevenueShareAllocationId: marketplaceRevenueShareAllocationId, 
+            marketplaceRevenueShareIdentifier: marketplaceRevenueShareIdentifier, 
             marketplaceRevenueShareRevision: marketplaceRevenueShareRevision, 
-            productId: productId, 
             revenueSharePercent: revenueSharePercent, 
             status: status
         )
@@ -864,6 +917,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Parameters:
     ///   - catalog: The catalog that the revenue attribution belongs to.
     ///   - clientToken: A unique token to ensure idempotency of the update request.
+    ///   - context: Full-replacement context map. Omit to leave the stored context unchanged; pass an empty map to clear it.
     ///   - description: The updated description of the revenue attribution.
     ///   - identifier: The unique identifier of the revenue attribution to update. Accepts a direct ID or ARN.
     ///   - revision: The current revision of the revenue attribution. Must match the server's current value.
@@ -872,6 +926,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     public func updateRevenueAttribution(
         catalog: CatalogName,
         clientToken: String? = UpdateRevenueAttributionInput.idempotencyToken(),
+        context: [String: String]? = nil,
         description: String? = nil,
         identifier: String,
         revision: String,
@@ -880,6 +935,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         let input = UpdateRevenueAttributionInput(
             catalog: catalog, 
             clientToken: clientToken, 
+            context: context, 
             description: description, 
             identifier: identifier, 
             revision: revision
@@ -923,38 +979,44 @@ extension PartnerCentralRevenueMeasurement {
     ///
     /// - Parameters:
     ///   - afterEffectiveFrom: Inclusive lower bound for EffectiveFrom date filter.
+    ///   - afterEffectiveUntil: Inclusive lower bound for EffectiveUntil date filter.
     ///   - beforeEffectiveFrom: Exclusive upper bound for EffectiveFrom date filter (half-open range).
+    ///   - beforeEffectiveUntil: Exclusive upper bound for EffectiveUntil date filter (half-open range).
     ///   - catalog: The catalog containing the allocations.
+    ///   - marketplaceRevenueShareIdentifier: The parent marketplace revenue share, by ID (mrs-...) or ARN.
     ///   - marketplaceRevenueShareRevision: Optional share revision for historical list. Returns allocations as they existed at this revision.
     ///   - maxResults: Maximum number of results per page.
-    ///   - productId: The AWS Marketplace product identifier for the parent revenue share.
     ///   - sortBy: The field to sort marketplace revenue share allocations by.
-    ///   - sortOrder: The direction to sort results. Defaults to DESCENDING.
-    ///   - status: Filter by allocation status.
+    ///   - sortOrder: The direction to sort results. Defaults to ASCENDING.
+    ///   - statusFilter: Filter by allocation status.
     ///   - logger: Logger used for logging
     @inlinable
     public func listMarketplaceRevenueShareAllocationsPaginator(
         afterEffectiveFrom: String? = nil,
+        afterEffectiveUntil: String? = nil,
         beforeEffectiveFrom: String? = nil,
+        beforeEffectiveUntil: String? = nil,
         catalog: CatalogName,
+        marketplaceRevenueShareIdentifier: String? = nil,
         marketplaceRevenueShareRevision: String? = nil,
         maxResults: Int? = nil,
-        productId: String,
         sortBy: MarketplaceRevenueShareAllocationSortField? = nil,
         sortOrder: SortOrder? = nil,
-        status: AllocationStatus? = nil,
+        statusFilter: AllocationStatus? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMarketplaceRevenueShareAllocationsInput, ListMarketplaceRevenueShareAllocationsOutput> {
         let input = ListMarketplaceRevenueShareAllocationsInput(
             afterEffectiveFrom: afterEffectiveFrom, 
+            afterEffectiveUntil: afterEffectiveUntil, 
             beforeEffectiveFrom: beforeEffectiveFrom, 
+            beforeEffectiveUntil: beforeEffectiveUntil, 
             catalog: catalog, 
+            marketplaceRevenueShareIdentifier: marketplaceRevenueShareIdentifier, 
             marketplaceRevenueShareRevision: marketplaceRevenueShareRevision, 
             maxResults: maxResults, 
-            productId: productId, 
             sortBy: sortBy, 
             sortOrder: sortOrder, 
-            status: status
+            statusFilter: statusFilter
         )
         return self.listMarketplaceRevenueShareAllocationsPaginator(input, logger: logger)
     }
@@ -981,11 +1043,12 @@ extension PartnerCentralRevenueMeasurement {
     ///
     /// - Parameters:
     ///   - catalog: The catalog to list marketplace revenue shares from.
-    ///   - createdAfter: Filter results to only include marketplace revenue shares created after this timestamp.
-    ///   - createdBefore: Filter results to only include marketplace revenue shares created before this timestamp.
+    ///   - createdAfter: Filter results to marketplace revenue shares created at or after this timestamp (inclusive).
+    ///   - createdBefore: Filter results to marketplace revenue shares created before this timestamp (exclusive).
+    ///   - identifiers: Filter results to only include these marketplace revenue shares, by ID or ARN. 1 to 100 identifiers. When several filters are sent, a share must match all of them.
     ///   - maxResults: The maximum number of results to return in a single call.
-    ///   - productCodes: Filter results to only include shares with these product codes.
-    ///   - productIds: Filter results to only include shares with these product identifiers.
+    ///   - productCodes: Filter results to the marketplace revenue shares that contain a product with any of these product codes. 1 to 10 product codes.
+    ///   - productIds: Filter results to the marketplace revenue shares that contain any of these products. 1 to 10 product IDs or product ARNs. Shares the caller does not own are never returned.
     ///   - sortBy: The field to sort marketplace revenue shares by.
     ///   - sortOrder: The direction to sort results.
     ///   - logger: Logger used for logging
@@ -994,6 +1057,7 @@ extension PartnerCentralRevenueMeasurement {
         catalog: CatalogName,
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
+        identifiers: [String]? = nil,
         maxResults: Int? = nil,
         productCodes: [String]? = nil,
         productIds: [String]? = nil,
@@ -1005,6 +1069,7 @@ extension PartnerCentralRevenueMeasurement {
             catalog: catalog, 
             createdAfter: createdAfter, 
             createdBefore: createdBefore, 
+            identifiers: identifiers, 
             maxResults: maxResults, 
             productCodes: productCodes, 
             productIds: productIds, 
@@ -1109,6 +1174,7 @@ extension PartnerCentralRevenueMeasurement {
     ///
     /// - Parameters:
     ///   - catalog: The catalog to list revenue attributions from.
+    ///   - contextFilters: Filter results by context. Filters are combined with AND; values within a filter are combined with OR.
     ///   - createdAfter: Filter results to only include revenue attributions created after this timestamp.
     ///   - createdBefore: Filter results to only include revenue attributions created before this timestamp.
     ///   - identifiers: Filter results to only include revenue attributions with the specified identifiers.
@@ -1119,6 +1185,7 @@ extension PartnerCentralRevenueMeasurement {
     @inlinable
     public func listRevenueAttributionsPaginator(
         catalog: CatalogName,
+        contextFilters: [ContextFilter]? = nil,
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
         identifiers: [String]? = nil,
@@ -1129,6 +1196,7 @@ extension PartnerCentralRevenueMeasurement {
     ) -> AWSClient.PaginatorSequence<ListRevenueAttributionsInput, ListRevenueAttributionsOutput> {
         let input = ListRevenueAttributionsInput(
             catalog: catalog, 
+            contextFilters: contextFilters, 
             createdAfter: createdAfter, 
             createdBefore: createdBefore, 
             identifiers: identifiers, 
@@ -1145,15 +1213,17 @@ extension PartnerCentralRevenueMeasurement.ListMarketplaceRevenueShareAllocation
     public func usingPaginationToken(_ token: String) -> PartnerCentralRevenueMeasurement.ListMarketplaceRevenueShareAllocationsInput {
         return .init(
             afterEffectiveFrom: self.afterEffectiveFrom,
+            afterEffectiveUntil: self.afterEffectiveUntil,
             beforeEffectiveFrom: self.beforeEffectiveFrom,
+            beforeEffectiveUntil: self.beforeEffectiveUntil,
             catalog: self.catalog,
+            marketplaceRevenueShareIdentifier: self.marketplaceRevenueShareIdentifier,
             marketplaceRevenueShareRevision: self.marketplaceRevenueShareRevision,
             maxResults: self.maxResults,
             nextToken: token,
-            productId: self.productId,
             sortBy: self.sortBy,
             sortOrder: self.sortOrder,
-            status: self.status
+            statusFilter: self.statusFilter
         )
     }
 }
@@ -1165,6 +1235,7 @@ extension PartnerCentralRevenueMeasurement.ListMarketplaceRevenueSharesInput: AW
             catalog: self.catalog,
             createdAfter: self.createdAfter,
             createdBefore: self.createdBefore,
+            identifiers: self.identifiers,
             maxResults: self.maxResults,
             nextToken: token,
             productCodes: self.productCodes,
@@ -1203,6 +1274,7 @@ extension PartnerCentralRevenueMeasurement.ListRevenueAttributionsInput: AWSPagi
     public func usingPaginationToken(_ token: String) -> PartnerCentralRevenueMeasurement.ListRevenueAttributionsInput {
         return .init(
             catalog: self.catalog,
+            contextFilters: self.contextFilters,
             createdAfter: self.createdAfter,
             createdBefore: self.createdBefore,
             identifiers: self.identifiers,

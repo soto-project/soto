@@ -95,6 +95,37 @@ extension ElasticLoadBalancingV2 {
         @inlinable public static var rebalancing: Self { .init(rawValue: "rebalancing") }
     }
 
+    public struct ClientCertificateIdentityFilterAction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var accept: Self { .init(rawValue: "accept") }
+    }
+
+    public struct ClientCertificateIdentityFilterField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var sanDns: Self { .init(rawValue: "san-dns") }
+        @inlinable public static var sanUri: Self { .init(rawValue: "san-uri") }
+        @inlinable public static var subjectCn: Self { .init(rawValue: "subject-cn") }
+        @inlinable public static var subjectOu: Self { .init(rawValue: "subject-ou") }
+    }
+
+    public struct ClientCertificateIdentityFilterMatchType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var exact: Self { .init(rawValue: "exact") }
+        @inlinable public static var prefix: Self { .init(rawValue: "prefix") }
+    }
+
     public struct DescribeTargetHealthInputIncludeEnum: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -205,6 +236,26 @@ extension ElasticLoadBalancingV2 {
         @inlinable public static var tcpUdp: Self { .init(rawValue: "TCP_UDP") }
         @inlinable public static var tls: Self { .init(rawValue: "TLS") }
         @inlinable public static var udp: Self { .init(rawValue: "UDP") }
+    }
+
+    public struct QuicCidEncryptionSecretReasonEnum: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var secretAccessDenied: Self { .init(rawValue: "Secret.AccessDenied") }
+        @inlinable public static var secretDeleted: Self { .init(rawValue: "Secret.Deleted") }
+    }
+
+    public struct QuicCidEncryptionSecretStatusEnum: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "active") }
+        @inlinable public static var impaired: Self { .init(rawValue: "impaired") }
     }
 
     public struct RedirectActionStatusCodeEnum: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -738,6 +789,37 @@ extension ElasticLoadBalancingV2 {
         }
     }
 
+    public struct ClientCertificateIdentityFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The action to take when the client certificate matches the filter. The only supported action is accept.
+        public let action: ClientCertificateIdentityFilterAction?
+        /// The client certificate field to match. The possible values are:    subject-cn – The common name in the certificate subject.    subject-ou – The organizational unit in the certificate subject.    san-dns – A DNS name in the subject alternative name (SAN).    san-uri – A URI in the subject alternative name (SAN).   If the client certificate doesn't contain the field, the filter doesn't match. If the field has multiple values, the filter matches if it matches any one of the values.
+        public let field: ClientCertificateIdentityFilterField?
+        /// The match type. The possible values are exact and prefix. For the subject-cn, subject-ou, and san-dns fields, matching is case-insensitive. For the san-uri field, the scheme and host are matched case-insensitively, and the rest of the URI is matched case-sensitively.
+        public let matchType: ClientCertificateIdentityFilterMatchType?
+        /// The value to match. The value must be 1–256 printable ASCII characters. If the field is san-uri, the value must begin with a letter. Before the first colon, the value can contain only letters, digits, plus signs (+), hyphens (-), or periods (.). If the match type is exact, the value must contain a colon. For example, spiffe://example.com/workload is a valid value.
+        public let value: String?
+
+        @inlinable
+        public init(action: ClientCertificateIdentityFilterAction? = nil, field: ClientCertificateIdentityFilterField? = nil, matchType: ClientCertificateIdentityFilterMatchType? = nil, value: String? = nil) {
+            self.action = action
+            self.field = field
+            self.matchType = matchType
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 256)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case field = "Field"
+            case matchType = "MatchType"
+            case value = "Value"
+        }
+    }
+
     public struct CreateListenerInput: AWSEncodableShape {
         /// [TLS listeners] The name of the Application-Layer Protocol Negotiation (ALPN) policy. You can specify one policy name. The following are the possible values:    HTTP1Only     HTTP2Only     HTTP2Optional     HTTP2Preferred     None    For more information, see ALPN policies in the Network Load Balancers Guide.
         @OptionalCustomCoding<StandardArrayCoder<String>>
@@ -750,13 +832,13 @@ extension ElasticLoadBalancingV2 {
         public var defaultActions: [Action]?
         /// The Amazon Resource Name (ARN) of the load balancer.
         public let loadBalancerArn: String?
-        /// [HTTPS listeners] The mutual authentication configuration information.
+        /// [HTTPS and TLS listeners] The mutual authentication configuration information.
         public let mutualAuthentication: MutualAuthenticationAttributes?
         /// The port on which the load balancer is listening. You can't specify a port for a Gateway Load Balancer.
         public let port: Int?
         /// The protocol for connections from clients to the load balancer. For Application Load Balancers, the supported protocols are HTTP and HTTPS. For Network Load Balancers, the supported protocols are TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC. You can’t specify the UDP, TCP_UDP, QUIC, or TCP_QUIC protocol if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer.
         public let `protocol`: ProtocolEnum?
-        /// [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see Security policies in the Application Load Balancers Guide and Security policies in the Network Load Balancers Guide.
+        /// [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. We recommend ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see Migrating to quantum-resistant cryptography on the Amazon Web Services website.   If you need a FIPS security policy, we recommend ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09.   [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07.   For more information, see Security policies in the Application Load Balancers Guide and Security policies in the Network Load Balancers Guide.
         public let sslPolicy: String?
         /// The tags to assign to the listener.
         @OptionalCustomCoding<StandardArrayCoder<Tag>>
@@ -779,6 +861,7 @@ extension ElasticLoadBalancingV2 {
             try self.defaultActions?.forEach {
                 try $0.validate(name: "\(name).defaultActions[]")
             }
+            try self.mutualAuthentication?.validate(name: "\(name).mutualAuthentication")
             try self.validate(self.port, name: "port", parent: name, max: 65535)
             try self.validate(self.port, name: "port", parent: name, min: 1)
             try self.tags?.forEach {
@@ -993,6 +1076,8 @@ extension ElasticLoadBalancingV2 {
         public let `protocol`: ProtocolEnum?
         /// [HTTP/HTTPS protocol] The protocol version. Specify GRPC to send requests to targets using gRPC. Specify HTTP2 to send requests to targets using HTTP/2. The default is HTTP1, which sends requests to targets using HTTP/1.1.
         public let protocolVersion: String?
+        /// Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is QUIC or TCP_QUIC and the IP address type is ipv4. The default is false. If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see Encrypt QUIC connection IDs for your Network Load Balancer target groups.
+        public let quicCidEncryptionEnabled: Bool?
         /// The tags to assign to the target group.
         @OptionalCustomCoding<StandardArrayCoder<Tag>>
         public var tags: [Tag]?
@@ -1006,7 +1091,7 @@ extension ElasticLoadBalancingV2 {
         public let vpcId: String?
 
         @inlinable
-        public init(healthCheckEnabled: Bool? = nil, healthCheckIntervalSeconds: Int? = nil, healthCheckPath: String? = nil, healthCheckPort: String? = nil, healthCheckProtocol: ProtocolEnum? = nil, healthCheckTimeoutSeconds: Int? = nil, healthyThresholdCount: Int? = nil, ipAddressType: TargetGroupIpAddressTypeEnum? = nil, matcher: Matcher? = nil, name: String? = nil, port: Int? = nil, protocol: ProtocolEnum? = nil, protocolVersion: String? = nil, tags: [Tag]? = nil, targetControlPort: Int? = nil, targetType: TargetTypeEnum? = nil, unhealthyThresholdCount: Int? = nil, vpcId: String? = nil) {
+        public init(healthCheckEnabled: Bool? = nil, healthCheckIntervalSeconds: Int? = nil, healthCheckPath: String? = nil, healthCheckPort: String? = nil, healthCheckProtocol: ProtocolEnum? = nil, healthCheckTimeoutSeconds: Int? = nil, healthyThresholdCount: Int? = nil, ipAddressType: TargetGroupIpAddressTypeEnum? = nil, matcher: Matcher? = nil, name: String? = nil, port: Int? = nil, protocol: ProtocolEnum? = nil, protocolVersion: String? = nil, quicCidEncryptionEnabled: Bool? = nil, tags: [Tag]? = nil, targetControlPort: Int? = nil, targetType: TargetTypeEnum? = nil, unhealthyThresholdCount: Int? = nil, vpcId: String? = nil) {
             self.healthCheckEnabled = healthCheckEnabled
             self.healthCheckIntervalSeconds = healthCheckIntervalSeconds
             self.healthCheckPath = healthCheckPath
@@ -1020,6 +1105,7 @@ extension ElasticLoadBalancingV2 {
             self.port = port
             self.`protocol` = `protocol`
             self.protocolVersion = protocolVersion
+            self.quicCidEncryptionEnabled = quicCidEncryptionEnabled
             self.tags = tags
             self.targetControlPort = targetControlPort
             self.targetType = targetType
@@ -1062,6 +1148,7 @@ extension ElasticLoadBalancingV2 {
             case port = "Port"
             case `protocol` = "Protocol"
             case protocolVersion = "ProtocolVersion"
+            case quicCidEncryptionEnabled = "QuicCidEncryptionEnabled"
             case tags = "Tags"
             case targetControlPort = "TargetControlPort"
             case targetType = "TargetType"
@@ -2481,7 +2568,7 @@ extension ElasticLoadBalancingV2 {
     }
 
     public struct LoadBalancerAttribute: AWSEncodableShape & AWSDecodableShape {
-        /// The name of the attribute. The following attributes are supported by all load balancers:    deletion_protection.enabled - Indicates whether deletion protection is enabled. The value is true or false. The default is false.    load_balancing.cross_zone.enabled - Indicates whether cross-zone load balancing is enabled. The possible values are true and false. The default for Network Load Balancers and Gateway Load Balancers is false.  The default for Application Load Balancers is true, and can't be changed.   The following attributes are supported by both Application Load Balancers and Network Load Balancers:    access_logs.s3.enabled - Indicates whether access logs are enabled. The value is true or false. The default is false.    access_logs.s3.bucket - The name of the S3 bucket for the access logs. This attribute is required if access logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.    access_logs.s3.prefix - The prefix for the location in the S3 bucket for the access logs.    ipv6.deny_all_igw_traffic - Blocks internet gateway (IGW) access to the load balancer. It is set to false for internet-facing load balancers and true for internal load balancers, preventing unintended access to your internal load balancer through an internet gateway.    zonal_shift.config.enabled - Indicates whether zonal shift is  enabled. The possible values are true and false. The  default is false.   The following attributes are supported by only Application Load Balancers:    idle_timeout.timeout_seconds - The idle timeout value, in seconds. The valid range is 1-4000 seconds. The default is 60 seconds.    client_keep_alive.seconds - The client keep alive value, in seconds. The  valid range is 60-604800 seconds. The default is 3600 seconds.    connection_logs.s3.enabled - Indicates whether connection logs are enabled. The value is true or false. The default is false.    connection_logs.s3.bucket - The name of the S3 bucket for the connection logs. This attribute is required if connection logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.    connection_logs.s3.prefix - The prefix for the location in the S3 bucket for the connection logs.    health_check_logs.s3.enabled - Indicates whether health check logs are enabled. The value is true or false. The default is false.    health_check_logs.s3.bucket - The name of the S3 bucket for the health check logs. This attribute is required if health check logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.    health_check_logs.s3.prefix - The prefix for the location in the S3 bucket for the health check logs.    routing.http.desync_mitigation_mode - Determines how the load balancer handles requests that might pose a security risk to your application. The possible values are monitor, defensive, and strictest. The default is defensive.    routing.http.drop_invalid_header_fields.enabled - Indicates whether HTTP headers with invalid header fields are removed by the load balancer (true) or routed to targets (false). The default is false.    routing.http.preserve_host_header.enabled - Indicates whether the Application Load Balancer should preserve the Host header in the HTTP request and send it to the target without any change. The possible values are true and false. The default is false.    routing.http.x_amzn_tls_version_and_cipher_suite.enabled - Indicates whether the two headers (x-amzn-tls-version and x-amzn-tls-cipher-suite), which contain information about the negotiated TLS version and cipher suite, are added to the client request before sending it to the target. The x-amzn-tls-version header has information about the TLS protocol version negotiated with the client, and the x-amzn-tls-cipher-suite header has information about the cipher suite negotiated with the client. Both headers are in OpenSSL format. The possible values for the attribute are true and false. The default is false.    routing.http.xff_client_port.enabled - Indicates whether the X-Forwarded-For header should preserve the source port that the client used to connect to the load balancer. The possible values are true and false. The default is false.    routing.http.xff_header_processing.mode - Enables you to modify, preserve, or remove the X-Forwarded-For header in the HTTP request before the Application Load Balancer sends the request to the target. The possible values are append, preserve, and remove. The default is append.   If the value is append, the Application Load Balancer adds the client IP address (of the last hop) to the X-Forwarded-For header in the HTTP request before it sends it to targets.   If the value is preserve the Application Load Balancer preserves the X-Forwarded-For header in the HTTP request, and sends it to targets without any change.   If the value is remove, the Application Load Balancer removes the X-Forwarded-For header in the HTTP request before it sends it to targets.      routing.http2.enabled - Indicates whether clients can connect to the load balancer using HTTP/2. If true, clients can connect using HTTP/2 or HTTP/1.1. However, all client requests are subject to the stricter HTTP/2 header validation rules. For example, message header names must contain only alphanumeric characters and hyphens. If false, clients must connect using HTTP/1.1. The default is true.    waf.fail_open.enabled - Indicates whether to allow a WAF-enabled load balancer to route requests to targets if it is unable to forward the request to Amazon Web Services WAF. The possible values are true and false. The default is false.   The following attributes are supported by only Network Load Balancers:    dns_record.client_routing_policy - Indicates how traffic is  distributed among the load balancer Availability Zones. The possible values are  availability_zone_affinity with 100 percent zonal affinity,  partial_availability_zone_affinity with 85 percent zonal affinity,  and any_availability_zone with 0 percent zonal affinity.    secondary_ips.auto_assigned.per_subnet - The number of secondary IP addresses to configure for your load balancer nodes. Use to address port  allocation errors if you can't add targets. The valid range is 0 to 7. The  default is 0. After you set this value, you can't decrease it.
+        /// The name of the attribute. The following attributes are supported by all load balancers:    deletion_protection.enabled - Indicates whether deletion protection is enabled. The value is true or false. The default is false.    load_balancing.cross_zone.enabled - Indicates whether cross-zone load balancing is enabled. The possible values are true and false. The default for Network Load Balancers and Gateway Load Balancers is false.  The default for Application Load Balancers is true, and can't be changed.   The following attributes are supported by both Application Load Balancers and Network Load Balancers:    access_logs.s3.enabled - Indicates whether access logs are enabled. The value is true or false. The default is false.    access_logs.s3.bucket - The name of the S3 bucket for the access logs. This attribute is required if access logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.    access_logs.s3.prefix - The prefix for the location in the S3 bucket for the access logs.    ipv6.deny_all_igw_traffic - Blocks internet gateway (IGW) access to the load balancer. It is set to false for internet-facing load balancers and true for internal load balancers, preventing unintended access to your internal load balancer through an internet gateway.    zonal_shift.config.enabled - Indicates whether zonal shift is  enabled. The possible values are true and false. The  default is false.   The following attributes are supported by only Application Load Balancers:    idle_timeout.timeout_seconds - The idle timeout value, in seconds. The valid range is 1-4000 seconds. The default is 60 seconds.    client_keep_alive.seconds - The client keep alive value, in seconds. The  valid range is 60-604800 seconds. The default is 3600 seconds.    connection_logs.s3.enabled - Indicates whether connection logs are enabled. The value is true or false. The default is false.    connection_logs.s3.bucket - The name of the S3 bucket for the connection logs. This attribute is required if connection logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.    connection_logs.s3.prefix - The prefix for the location in the S3 bucket for the connection logs.    health_check_logs.s3.enabled - Indicates whether health check logs are enabled. The value is true or false. The default is false.    health_check_logs.s3.bucket - The name of the S3 bucket for the health check logs. This attribute is required if health check logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.    health_check_logs.s3.prefix - The prefix for the location in the S3 bucket for the health check logs.    routing.http.desync_mitigation_mode - Determines how the load balancer handles requests that might pose a security risk to your application. The possible values are monitor, defensive, and strictest. The default is defensive.    routing.http.drop_invalid_header_fields.enabled - Indicates whether HTTP headers with invalid header fields are removed by the load balancer (true) or routed to targets (false). The default is false.    routing.http.preserve_host_header.enabled - Indicates whether the Application Load Balancer should preserve the Host header in the HTTP request and send it to the target without any change. The possible values are true and false. The default is false.    routing.http.x_amzn_tls_version_and_cipher_suite.enabled - Indicates whether the two headers (x-amzn-tls-version and x-amzn-tls-cipher-suite), which contain information about the negotiated TLS version and cipher suite, are added to the client request before sending it to the target. The x-amzn-tls-version header has information about the TLS protocol version negotiated with the client, and the x-amzn-tls-cipher-suite header has information about the cipher suite negotiated with the client. Both headers are in OpenSSL format. The possible values for the attribute are true and false. The default is false.    routing.http.x_amzn_tls_kx.enabled - Indicates whether the x-amzn-tls-kx header, which contains information about the negotiated key exchange group, is added to the client request before sending it to the target. The x-amzn-tls-kx header uses IANA TLS Supported Groups registry naming. The possible values for the attribute are true and false. The default is false.    routing.http.xff_client_port.enabled - Indicates whether the X-Forwarded-For header should preserve the source port that the client used to connect to the load balancer. The possible values are true and false. The default is false.    routing.http.xff_header_processing.mode - Enables you to modify, preserve, or remove the X-Forwarded-For header in the HTTP request before the Application Load Balancer sends the request to the target. The possible values are append, preserve, and remove. The default is append.   If the value is append, the Application Load Balancer adds the client IP address (of the last hop) to the X-Forwarded-For header in the HTTP request before it sends it to targets.   If the value is preserve the Application Load Balancer preserves the X-Forwarded-For header in the HTTP request, and sends it to targets without any change.   If the value is remove, the Application Load Balancer removes the X-Forwarded-For header in the HTTP request before it sends it to targets.      routing.http2.enabled - Indicates whether clients can connect to the load balancer using HTTP/2. If true, clients can connect using HTTP/2 or HTTP/1.1. However, all client requests are subject to the stricter HTTP/2 header validation rules. For example, message header names must contain only alphanumeric characters and hyphens. If false, clients must connect using HTTP/1.1. The default is true.    waf.fail_open.enabled - Indicates whether to allow a WAF-enabled load balancer to route requests to targets if it is unable to forward the request to Amazon Web Services WAF. The possible values are true and false. The default is false.   The following attributes are supported by only Network Load Balancers:    dns_record.client_routing_policy - Indicates how traffic is  distributed among the load balancer Availability Zones. The possible values are  availability_zone_affinity with 100 percent zonal affinity,  partial_availability_zone_affinity with 85 percent zonal affinity,  and any_availability_zone with 0 percent zonal affinity.    secondary_ips.auto_assigned.per_subnet - The number of secondary IP addresses to configure for your load balancer nodes. Use to address port  allocation errors if you can't add targets. The valid range is 0 to 7. The  default is 0. After you set this value, you can't decrease it.
         public let key: String?
         /// The value of the attribute.
         public let value: String?
@@ -2696,13 +2783,13 @@ extension ElasticLoadBalancingV2 {
         public var defaultActions: [Action]?
         /// The Amazon Resource Name (ARN) of the listener.
         public let listenerArn: String?
-        /// [HTTPS listeners] The mutual authentication configuration information.
+        /// [HTTPS and TLS listeners] The mutual authentication configuration information.
         public let mutualAuthentication: MutualAuthenticationAttributes?
         /// The port for connections from clients to the load balancer. You can't specify a port for a Gateway Load Balancer.
         public let port: Int?
         /// The protocol for connections from clients to the load balancer. Application Load Balancers support the HTTP and HTTPS protocols. Network Load Balancers support the TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC protocols. You can’t change the protocol to UDP, TCP_UDP, QUIC, or TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer.
         public let `protocol`: ProtocolEnum?
-        /// [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see Security policies in the Application Load Balancers Guide or Security policies in the Network Load Balancers Guide.
+        /// [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. We recommend ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see Migrating to quantum-resistant cryptography on the Amazon Web Services website.   If you need a FIPS security policy, we recommend ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09.   [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07.   For more information, see Security policies in the Application Load Balancers Guide or Security policies in the Network Load Balancers Guide.
         public let sslPolicy: String?
 
         @inlinable
@@ -2721,6 +2808,7 @@ extension ElasticLoadBalancingV2 {
             try self.defaultActions?.forEach {
                 try $0.validate(name: "\(name).defaultActions[]")
             }
+            try self.mutualAuthentication?.validate(name: "\(name).mutualAuthentication")
             try self.validate(self.port, name: "port", parent: name, max: 65535)
             try self.validate(self.port, name: "port", parent: name, min: 1)
         }
@@ -3012,9 +3100,12 @@ extension ElasticLoadBalancingV2 {
     public struct MutualAuthenticationAttributes: AWSEncodableShape & AWSDecodableShape {
         /// Indicates whether trust store CA certificate names are advertised.
         public let advertiseTrustStoreCaNames: AdvertiseTrustStoreCaNamesEnum?
+        /// [Network Load Balancers] The client certificate identity filters. The load balancer admits a connection only if the client certificate matches at least one filter. If you don't specify any filters, the load balancer admits every client certificate that passes trust store validation and revocation checks. You can specify filters only when the mode is verify. You can specify up to 100 filters per listener.
+        @OptionalCustomCoding<StandardArrayCoder<ClientCertificateIdentityFilter>>
+        public var clientCertificateIdentityFilters: [ClientCertificateIdentityFilter]?
         /// Indicates whether expired client certificates are ignored.
         public let ignoreClientCertificateExpiry: Bool?
-        /// The client certificate handling method. Options are off,  passthrough or verify. The default value is  off.
+        /// The client certificate handling method. The default value is off. [Application Load Balancers] The possible values are off, passthrough, and verify. [Network Load Balancers] The possible values are off and verify.
         public let mode: String?
         /// The Amazon Resource Name (ARN) of the trust store.
         public let trustStoreArn: String?
@@ -3022,16 +3113,25 @@ extension ElasticLoadBalancingV2 {
         public let trustStoreAssociationStatus: TrustStoreAssociationStatusEnum?
 
         @inlinable
-        public init(advertiseTrustStoreCaNames: AdvertiseTrustStoreCaNamesEnum? = nil, ignoreClientCertificateExpiry: Bool? = nil, mode: String? = nil, trustStoreArn: String? = nil, trustStoreAssociationStatus: TrustStoreAssociationStatusEnum? = nil) {
+        public init(advertiseTrustStoreCaNames: AdvertiseTrustStoreCaNamesEnum? = nil, clientCertificateIdentityFilters: [ClientCertificateIdentityFilter]? = nil, ignoreClientCertificateExpiry: Bool? = nil, mode: String? = nil, trustStoreArn: String? = nil, trustStoreAssociationStatus: TrustStoreAssociationStatusEnum? = nil) {
             self.advertiseTrustStoreCaNames = advertiseTrustStoreCaNames
+            self.clientCertificateIdentityFilters = clientCertificateIdentityFilters
             self.ignoreClientCertificateExpiry = ignoreClientCertificateExpiry
             self.mode = mode
             self.trustStoreArn = trustStoreArn
             self.trustStoreAssociationStatus = trustStoreAssociationStatus
         }
 
+        public func validate(name: String) throws {
+            try self.clientCertificateIdentityFilters?.forEach {
+                try $0.validate(name: "\(name).clientCertificateIdentityFilters[]")
+            }
+            try self.validate(self.clientCertificateIdentityFilters, name: "clientCertificateIdentityFilters", parent: name, max: 100)
+        }
+
         private enum CodingKeys: String, CodingKey {
             case advertiseTrustStoreCaNames = "AdvertiseTrustStoreCaNames"
+            case clientCertificateIdentityFilters = "ClientCertificateIdentityFilters"
             case ignoreClientCertificateExpiry = "IgnoreClientCertificateExpiry"
             case mode = "Mode"
             case trustStoreArn = "TrustStoreArn"
@@ -3089,6 +3189,28 @@ extension ElasticLoadBalancingV2 {
         private enum CodingKeys: String, CodingKey {
             case key = "Key"
             case value = "Value"
+        }
+    }
+
+    public struct QuicCidEncryption: AWSDecodableShape {
+        /// The reason that the secret status is impaired. The possible values are:    Secret.AccessDenied – Your keys are still readable and your connections are unaffected, but the load balancer can't rotate the secret. Restore access to the secret for Elastic Load Balancing.    Secret.Deleted – The secret no longer exists, so your targets can't read keys. If the secret is still in its recovery window, restore it and then set a rotation schedule in Secrets Manager. Otherwise, create a new target group.   After you correct the condition, the status stays impaired until the next rotation.
+        public let reason: QuicCidEncryptionSecretReasonEnum?
+        /// The Amazon Resource Name (ARN) of the secret that Elastic Load Balancing manages for you in Secrets Manager. Your targets read their encryption keys from this secret.
+        public let secretArn: String?
+        /// The status of the secret. The possible values are:    active – The secret is available for normal use and rotation.    impaired – The load balancer can't rotate the secret. For the cause, see Reason.
+        public let secretStatus: QuicCidEncryptionSecretStatusEnum?
+
+        @inlinable
+        public init(reason: QuicCidEncryptionSecretReasonEnum? = nil, secretArn: String? = nil, secretStatus: QuicCidEncryptionSecretStatusEnum? = nil) {
+            self.reason = reason
+            self.secretArn = secretArn
+            self.secretStatus = secretStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reason = "Reason"
+            case secretArn = "SecretArn"
+            case secretStatus = "SecretStatus"
         }
     }
 
@@ -3769,6 +3891,8 @@ extension ElasticLoadBalancingV2 {
         public let `protocol`: ProtocolEnum?
         /// [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
         public let protocolVersion: String?
+        /// The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.
+        public let quicCidEncryption: QuicCidEncryption?
         /// The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature.
         public let targetControlPort: Int?
         /// The Amazon Resource Name (ARN) of the target group.
@@ -3783,7 +3907,7 @@ extension ElasticLoadBalancingV2 {
         public let vpcId: String?
 
         @inlinable
-        public init(healthCheckEnabled: Bool? = nil, healthCheckIntervalSeconds: Int? = nil, healthCheckPath: String? = nil, healthCheckPort: String? = nil, healthCheckProtocol: ProtocolEnum? = nil, healthCheckTimeoutSeconds: Int? = nil, healthyThresholdCount: Int? = nil, ipAddressType: TargetGroupIpAddressTypeEnum? = nil, loadBalancerArns: [String]? = nil, matcher: Matcher? = nil, port: Int? = nil, protocol: ProtocolEnum? = nil, protocolVersion: String? = nil, targetControlPort: Int? = nil, targetGroupArn: String? = nil, targetGroupName: String? = nil, targetType: TargetTypeEnum? = nil, unhealthyThresholdCount: Int? = nil, vpcId: String? = nil) {
+        public init(healthCheckEnabled: Bool? = nil, healthCheckIntervalSeconds: Int? = nil, healthCheckPath: String? = nil, healthCheckPort: String? = nil, healthCheckProtocol: ProtocolEnum? = nil, healthCheckTimeoutSeconds: Int? = nil, healthyThresholdCount: Int? = nil, ipAddressType: TargetGroupIpAddressTypeEnum? = nil, loadBalancerArns: [String]? = nil, matcher: Matcher? = nil, port: Int? = nil, protocol: ProtocolEnum? = nil, protocolVersion: String? = nil, quicCidEncryption: QuicCidEncryption? = nil, targetControlPort: Int? = nil, targetGroupArn: String? = nil, targetGroupName: String? = nil, targetType: TargetTypeEnum? = nil, unhealthyThresholdCount: Int? = nil, vpcId: String? = nil) {
             self.healthCheckEnabled = healthCheckEnabled
             self.healthCheckIntervalSeconds = healthCheckIntervalSeconds
             self.healthCheckPath = healthCheckPath
@@ -3797,6 +3921,7 @@ extension ElasticLoadBalancingV2 {
             self.port = port
             self.`protocol` = `protocol`
             self.protocolVersion = protocolVersion
+            self.quicCidEncryption = quicCidEncryption
             self.targetControlPort = targetControlPort
             self.targetGroupArn = targetGroupArn
             self.targetGroupName = targetGroupName
@@ -3819,6 +3944,7 @@ extension ElasticLoadBalancingV2 {
             case port = "Port"
             case `protocol` = "Protocol"
             case protocolVersion = "ProtocolVersion"
+            case quicCidEncryption = "QuicCidEncryption"
             case targetControlPort = "TargetControlPort"
             case targetGroupArn = "TargetGroupArn"
             case targetGroupName = "TargetGroupName"
@@ -3829,7 +3955,7 @@ extension ElasticLoadBalancingV2 {
     }
 
     public struct TargetGroupAttribute: AWSEncodableShape & AWSDecodableShape {
-        /// The name of the attribute. The following attributes are supported by all load balancers:    deregistration_delay.timeout_seconds - The amount of time, in seconds, for Elastic Load Balancing to wait before changing the state of a deregistering target from draining to unused. The range is 0-3600 seconds. The default value is 300 seconds. If the target is a Lambda function, this attribute is not supported.    stickiness.enabled - Indicates whether target stickiness is enabled. The value is true or false. The default is false.    stickiness.type - Indicates the type of stickiness. The possible values are:    lb_cookie and app_cookie for Application Load Balancers.    source_ip for Network Load Balancers.    source_ip_dest_ip and source_ip_dest_ip_proto for Gateway Load Balancers.     The following attributes are supported by Application Load Balancers and  Network Load Balancers:    load_balancing.cross_zone.enabled - Indicates whether cross zone load  balancing is enabled. The value is true, false or  use_load_balancer_configuration. The default is  use_load_balancer_configuration.    target_group_health.dns_failover.minimum_healthy_targets.count -  The minimum number of targets that must be healthy. If the number of healthy targets is below this value, mark the zone as unhealthy in DNS, so that traffic is routed only to healthy zones. The possible values are off or an integer from 1 to the maximum number of targets. The default is 1.    target_group_health.dns_failover.minimum_healthy_targets.percentage -  The minimum percentage of targets that must be healthy. If the percentage of healthy targets is below this value, mark the zone as unhealthy in DNS, so that traffic is routed only to healthy zones. The possible values are off or an integer from 1 to 100. The default is off.    target_group_health.unhealthy_state_routing.minimum_healthy_targets.count -  The minimum number of targets that must be healthy.   If the number of healthy targets is below this value, send traffic to all targets, including unhealthy targets. The possible values are 1 to the maximum number of targets. The default is 1.    target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage -  The minimum percentage of targets that must be healthy.  If the percentage of healthy targets is below this value, send traffic to all targets, including unhealthy targets. The possible values are off or an integer from 1 to 100. The default is off.   The following attributes are supported only if the load balancer is an Application Load Balancer and the target is an instance or an IP address:    load_balancing.algorithm.type - The load balancing algorithm determines how the load balancer selects targets when routing requests. The value is round_robin, least_outstanding_requests, or weighted_random. The default is round_robin.    load_balancing.algorithm.anomaly_mitigation - Only available when load_balancing.algorithm.type  is weighted_random. Indicates whether anomaly mitigation is enabled. The value is on  or off. The default is off.    slow_start.duration_seconds - The time period, in seconds, during which a newly registered target receives an increasing share of the traffic to the target group. After this time period ends, the target receives its full share of traffic. The range is 30-900 seconds (15 minutes). The default is 0 seconds (disabled).    stickiness.app_cookie.cookie_name - Indicates the name of the application-based cookie. Names that start with the following prefixes are not allowed: AWSALB, AWSALBAPP, and AWSALBTG; they're reserved for use by the load balancer.    stickiness.app_cookie.duration_seconds - The time period, in seconds, during which requests from a client should be routed to the same target. After this time period expires, the application-based cookie is considered stale. The range is 1 second to 1 week (604800 seconds). The default value is 1 day (86400 seconds).    stickiness.lb_cookie.duration_seconds - The time period, in seconds, during which requests from a client should be routed to the same target. After this time period expires, the load balancer-generated cookie is considered stale. The range is 1 second to 1 week (604800 seconds). The default value is 1 day (86400 seconds).    The following attribute is supported only if the load balancer is an Application Load Balancer and the target is a Lambda function:    lambda.multi_value_headers.enabled - Indicates whether the request and response headers that are exchanged between the load balancer and the Lambda function include arrays of values or strings. The value is true or false. The default is false. If the value is false and the request contains a duplicate header field name or query parameter key, the load balancer uses the last value sent by the client.   The following attributes are supported only by Network Load Balancers:    deregistration_delay.connection_termination.enabled - Indicates whether the load balancer terminates connections at the end of the deregistration timeout. The value is true or false. For new UDP/TCP_UDP target groups the  default is true. Otherwise, the default is false.    preserve_client_ip.enabled - Indicates whether client IP preservation is enabled. The value is true or false. The default is disabled if the target group type is IP address and the target group protocol is TCP or TLS. Otherwise, the default is enabled. Client IP preservation can't be disabled for UDP and TCP_UDP target groups.    proxy_protocol_v2.enabled - Indicates whether Proxy Protocol version 2 is enabled. The value is true or false. The default is false.     target_health_state.unhealthy.connection_termination.enabled - Indicates whether  the load balancer terminates connections to unhealthy targets. The value is true  or false. The default is true. This attribute can't be enabled for UDP and TCP_UDP target groups.    target_health_state.unhealthy.draining_interval_seconds - The amount of time  for Elastic Load Balancing to wait before changing the state of an unhealthy target from  unhealthy.draining to unhealthy. The range is 0-360000 seconds.  The default value is 0 seconds. Note: This attribute can only be configured when  target_health_state.unhealthy.connection_termination.enabled is false.   The following attributes are supported only by Gateway Load Balancers:    target_failover.on_deregistration - Indicates how the Gateway Load Balancer handles existing flows when a target is deregistered. The possible values are rebalance and no_rebalance. The default is no_rebalance. The two attributes (target_failover.on_deregistration and target_failover.on_unhealthy) can't be set independently. The value you set for both attributes must be the same.      target_failover.on_unhealthy - Indicates how the Gateway Load Balancer handles existing flows when a target is unhealthy. The possible values are rebalance and no_rebalance. The default is no_rebalance. The two attributes (target_failover.on_deregistration and target_failover.on_unhealthy) can't be set independently. The value you set for both attributes must be the same.      send_tcp_reset.on_unhealthy.enabled – Specifies whether the Gateway Load Balancer sends a TCP Reset to the sender of traffic when a target becomes unhealthy. After sending the reset, the Gateway Load Balancer removes the flow entry from its flow table. The value is true or false. The default is false. This attribute does not apply when target_failover.on_unhealthy is set to rebalance. This feature requires 5-tuple flow stickiness, which the target group uses by default when stickiness.enabled is set to false.    send_tcp_reset.on_deregistration.enabled – Specifies whether the Gateway Load Balancer sends a TCP Reset to the sender of traffic when a target is deregistered. The reset occurs after the connection drain time has elapsed. The value is true or false. The default is false. This attribute does not apply when target_failover.on_deregistration is set to rebalance. This feature requires 5-tuple flow stickiness, which the target group uses by default when stickiness.enabled is set to false.
+        /// The name of the attribute. The following attributes are supported by all load balancers:    deregistration_delay.timeout_seconds - The amount of time, in seconds, for Elastic Load Balancing to wait before changing the state of a deregistering target from draining to unused. The range is 0-3600 seconds. The default value is 300 seconds. If the target is a Lambda function, this attribute is not supported.    stickiness.enabled - Indicates whether target stickiness is enabled. The value is true or false. The default is false.    stickiness.type - Indicates the type of stickiness. The possible values are:    lb_cookie and app_cookie for Application Load Balancers.    source_ip for Network Load Balancers.    source_ip_dest_ip and source_ip_dest_ip_proto for Gateway Load Balancers.     The following attributes are supported by Application Load Balancers and  Network Load Balancers:    load_balancing.cross_zone.enabled - Indicates whether cross zone load  balancing is enabled. The value is true, false or  use_load_balancer_configuration. The default is  use_load_balancer_configuration.    target_group_health.dns_failover.minimum_healthy_targets.count -  The minimum number of targets that must be healthy. If the number of healthy targets is below this value, mark the zone as unhealthy in DNS, so that traffic is routed only to healthy zones. The possible values are off or an integer from 1 to the maximum number of targets. The default is 1.    target_group_health.dns_failover.minimum_healthy_targets.percentage -  The minimum percentage of targets that must be healthy. If the percentage of healthy targets is below this value, mark the zone as unhealthy in DNS, so that traffic is routed only to healthy zones. The possible values are off or an integer from 1 to 100. The default is off.    target_group_health.unhealthy_state_routing.minimum_healthy_targets.count -  The minimum number of targets that must be healthy.   If the number of healthy targets is below this value, send traffic to all targets, including unhealthy targets. The possible values are 1 to the maximum number of targets. The default is 1.    target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage -  The minimum percentage of targets that must be healthy.  If the percentage of healthy targets is below this value, send traffic to all targets, including unhealthy targets. The possible values are off or an integer from 1 to 100. The default is off.   The following attributes are supported only if the load balancer is an Application Load Balancer and the target is an instance or an IP address:    load_balancing.algorithm.type - The load balancing algorithm determines how the load balancer selects targets when routing requests. The value is round_robin, least_outstanding_requests, or weighted_random. The default is round_robin.    load_balancing.algorithm.anomaly_mitigation - Only available when load_balancing.algorithm.type  is weighted_random. Indicates whether anomaly mitigation is enabled. The value is on  or off. The default is off.    slow_start.duration_seconds - The time period, in seconds, during which a newly registered target receives an increasing share of the traffic to the target group. After this time period ends, the target receives its full share of traffic. The range is 30-900 seconds (15 minutes). The default is 0 seconds (disabled).    stickiness.app_cookie.cookie_name - Indicates the name of the application-based cookie. Names that start with the following prefixes are not allowed: AWSALB, AWSALBAPP, and AWSALBTG; they're reserved for use by the load balancer.    stickiness.app_cookie.duration_seconds - The time period, in seconds, during which requests from a client should be routed to the same target. After this time period expires, the application-based cookie is considered stale. The range is 1 second to 1 week (604800 seconds). The default value is 1 day (86400 seconds).    stickiness.lb_cookie.duration_seconds - The time period, in seconds, during which requests from a client should be routed to the same target. After this time period expires, the load balancer-generated cookie is considered stale. The range is 1 second to 1 week (604800 seconds). The default value is 1 day (86400 seconds).     waf.http2.traffic_inspection_behavior – Specifies when Amazon Web Services WAF inspects HTTP/2 requests. This attribute applies only to target groups that use the HTTP2 protocol version. The possible values are:    inspect_immediately – Inspects each request as soon as data is available. This is the default.    inspect_after_sufficient_data – Accumulates HTTP/2 data frames before inspection.      routing.http2.rst_stream_error_forwarding.enabled – Specifies whether the load balancer forwards an HTTP/2 or gRPC target's RST_STREAM error code to the client, instead of returning an HTTP 502 (Bad Gateway) response. This attribute applies only to target groups that use the HTTP2 or GRPC protocol version. The value is true or false. The default is false.   The following attribute is supported only if the load balancer is an Application Load Balancer and the target is a Lambda function:    lambda.multi_value_headers.enabled - Indicates whether the request and response headers that are exchanged between the load balancer and the Lambda function include arrays of values or strings. The value is true or false. The default is false. If the value is false and the request contains a duplicate header field name or query parameter key, the load balancer uses the last value sent by the client.   The following attributes are supported only by Network Load Balancers:    deregistration_delay.connection_termination.enabled - Indicates whether the load balancer terminates connections at the end of the deregistration timeout. The value is true or false. For new UDP/TCP_UDP target groups the  default is true. Otherwise, the default is false.    preserve_client_ip.enabled - Indicates whether client IP preservation is enabled. The value is true or false. The default is disabled if the target group type is IP address and the target group protocol is TCP or TLS. Otherwise, the default is enabled. Client IP preservation can't be disabled for UDP and TCP_UDP target groups.    proxy_protocol_v2.enabled - Indicates whether Proxy Protocol version 2 is enabled. The value is true or false. The default is false.     target_health_state.unhealthy.connection_termination.enabled - Indicates whether  the load balancer terminates connections to unhealthy targets. The value is true  or false. The default is true. This attribute can't be enabled for UDP and TCP_UDP target groups.    target_health_state.unhealthy.draining_interval_seconds - The amount of time  for Elastic Load Balancing to wait before changing the state of an unhealthy target from  unhealthy.draining to unhealthy. The range is 0-360000 seconds.  The default value is 0 seconds. Note: This attribute can only be configured when  target_health_state.unhealthy.connection_termination.enabled is false.   The following attributes are supported only by Gateway Load Balancers:    target_failover.on_deregistration - Indicates how the Gateway Load Balancer handles existing flows when a target is deregistered. The possible values are rebalance and no_rebalance. The default is no_rebalance. The two attributes (target_failover.on_deregistration and target_failover.on_unhealthy) can't be set independently. The value you set for both attributes must be the same.      target_failover.on_unhealthy - Indicates how the Gateway Load Balancer handles existing flows when a target is unhealthy. The possible values are rebalance and no_rebalance. The default is no_rebalance. The two attributes (target_failover.on_deregistration and target_failover.on_unhealthy) can't be set independently. The value you set for both attributes must be the same.      send_tcp_reset.on_unhealthy.enabled – Specifies whether the Gateway Load Balancer sends a TCP Reset to the sender of traffic when a target becomes unhealthy. After sending the reset, the Gateway Load Balancer removes the flow entry from its flow table. The value is true or false. The default is false. This attribute does not apply when target_failover.on_unhealthy is set to rebalance. This feature requires 5-tuple flow stickiness, which the target group uses by default when stickiness.enabled is set to false.    send_tcp_reset.on_deregistration.enabled – Specifies whether the Gateway Load Balancer sends a TCP Reset to the sender of traffic when a target is deregistered. The reset occurs after the connection drain time has elapsed. The value is true or false. The default is false. This attribute does not apply when target_failover.on_deregistration is set to rebalance. This feature requires 5-tuple flow stickiness, which the target group uses by default when stickiness.enabled is set to false.
         public let key: String?
         /// The value of the attribute.
         public let value: String?

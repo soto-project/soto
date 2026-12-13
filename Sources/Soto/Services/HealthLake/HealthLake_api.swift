@@ -183,7 +183,7 @@ public struct HealthLake: AWSService {
     ///
     /// Parameters:
     ///   - analyticsConfiguration: The analytics configuration for the data store.
-    ///   - backupConfiguration: The backup configuration for the data store.
+    ///   - backupConfiguration: The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
     ///   - clientToken: An optional user-provided token to ensure API idempotency.
     ///   - datastoreName: The data store name (user-generated).
     ///   - datastoreTypeVersion: The FHIR release version supported by the data store. Current support is for version R4.
@@ -754,7 +754,7 @@ public struct HealthLake: AWSService {
         return try await self.publishDataTransformationProfile(input, logger: logger)
     }
 
-    /// Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.
+    /// Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.
     @Sendable
     @inlinable
     public func restoreFHIRDatastore(_ input: RestoreFHIRDatastoreRequest, logger: Logger = .current) async throws -> RestoreFHIRDatastoreResponse {
@@ -767,7 +767,7 @@ public struct HealthLake: AWSService {
             logger: logger
         )
     }
-    /// Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.
+    /// Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.
     ///
     /// Parameters:
     ///   - analyticsConfiguration: The analytics configuration for the restored data store.
@@ -1078,7 +1078,7 @@ public struct HealthLake: AWSService {
     ///
     /// Parameters:
     ///   - analyticsConfiguration: The analytics configuration for the data store.
-    ///   - backupConfiguration: The backup configuration for the data store.
+    ///   - backupConfiguration: The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
     ///   - datastoreId: The data store identifier.
     ///   - datastoreName: The data store name.
     ///   - identityProviderConfiguration: The identity provider configuration for the data store.
@@ -1109,6 +1109,7 @@ public struct HealthLake: AWSService {
     }
 
     /// Updates a data transformation profile using chat-based interaction with an agent. Supports multi-turn conversations for iteratively customizing profiles.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func updateProfileWithAgent(_ input: UpdateProfileWithAgentRequest, logger: Logger = .current) async throws -> UpdateProfileWithAgentResponse {
@@ -1128,21 +1129,19 @@ public struct HealthLake: AWSService {
     ///   - conversationId: The conversation identifier for multi-turn interactions. Omit to start a new conversation.
     ///   - inputMessage: The message to send to the agent.
     ///   - profileId: The unique identifier of the profile to update via the agent.
-    ///   - sourceFormat: The source data format for the transformation.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func updateProfileWithAgent(
         conversationId: String? = nil,
         inputMessage: AgentInputMessage,
         profileId: String,
-        sourceFormat: SourceFormat,
         logger: Logger = .current        
     ) async throws -> UpdateProfileWithAgentResponse {
         let input = UpdateProfileWithAgentRequest(
             conversationId: conversationId, 
             inputMessage: inputMessage, 
-            profileId: profileId, 
-            sourceFormat: sourceFormat
+            profileId: profileId
         )
         return try await self.updateProfileWithAgent(input, logger: logger)
     }

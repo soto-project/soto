@@ -145,6 +145,9 @@ extension Evs {
         @inlinable public static var i4iMetal: Self { .init(rawValue: "i4i.metal") }
         @inlinable public static var i7iMetal24Xl: Self { .init(rawValue: "i7i.metal-24xl") }
         @inlinable public static var i7iMetal48Xl: Self { .init(rawValue: "i7i.metal-48xl") }
+        @inlinable public static var i7ieMetal24Xl: Self { .init(rawValue: "i7ie.metal-24xl") }
+        @inlinable public static var r7iMetal24Xl: Self { .init(rawValue: "r7i.metal-24xl") }
+        @inlinable public static var r7iMetal48Xl: Self { .init(rawValue: "r7i.metal-48xl") }
     }
 
     public struct ValidationExceptionReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1294,7 +1297,7 @@ extension Evs {
         public let dedicatedHostId: String?
         /// The DNS hostname of the host. DNS hostnames for hosts must be unique across Amazon EVS environments and within VCF.
         public let hostName: String
-        /// The EC2 instance type that represents the host.
+        /// The EC2 instance type that represents the host.  With VCF 5.2.x, you can use only the i4i.metal, i7i.metal-24xl, and i7i.metal-48xl instance types. All of these instance types are supported with vcfVersion set to SELF_DEPLOYED.
         public let instanceType: InstanceType
         /// The name of the SSH key that is used to access the host.
         public let keyName: String

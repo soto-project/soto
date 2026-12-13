@@ -173,7 +173,7 @@ public struct GroundStation: AWSService {
         return try await self.cancelContact(input, logger: logger)
     }
 
-    /// Creates a Config with the specified configData parameters. Only one type of configData can be specified.
+    /// Creates a Config with the specified configData parameters. If you omit bandwidth from an antennaUplinkConfig, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning. Only one type of configData can be specified.
     @Sendable
     @inlinable
     public func createConfig(_ input: CreateConfigRequest, logger: Logger = .current) async throws -> ConfigIdResponse {
@@ -186,7 +186,7 @@ public struct GroundStation: AWSService {
             logger: logger
         )
     }
-    /// Creates a Config with the specified configData parameters. Only one type of configData can be specified.
+    /// Creates a Config with the specified configData parameters. If you omit bandwidth from an antennaUplinkConfig, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning. Only one type of configData can be specified.
     ///
     /// Parameters:
     ///   - configData: Parameters of a Config.
@@ -1532,7 +1532,7 @@ public struct GroundStation: AWSService {
     ///
     /// Parameters:
     ///   - contactPostPassDurationSeconds: Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.
-    ///   - contactPrePassDurationSeconds: Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.
+    ///   - contactPrePassDurationSeconds: Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.
     ///   - dataflowEdges: A list of lists of ARNs. Each list of ARNs is an edge, with a from  Config and a to Config.
     ///   - minimumViableContactDurationSeconds: Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.
     ///   - missionProfileId: UUID of a mission profile.

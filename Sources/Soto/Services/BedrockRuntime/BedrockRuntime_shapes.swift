@@ -2255,6 +2255,8 @@ extension BedrockRuntime {
         public let outputConfig: OutputConfig?
         /// Model performance settings for the request.
         public let performanceConfig: PerformanceConfiguration?
+        /// The ID or Amazon Resource Name (ARN) of the project to use for this invocation. The project must be active and belong to your AWS account and the AWS Region to which you send the request. Specify default or omit this field to use the default project for your account. For a non-default project, the inference target must resolve to a foundation model or system-defined inference profile. Application inference profiles don't support non-default projects.
+        public let projectIdentifier: String?
         /// Contains a map of variables in a prompt from Prompt management to objects containing the values to fill in for them when running model invocation. This field is ignored if you don't specify a prompt resource in the modelId field.
         public let promptVariables: [String: PromptVariableValues]?
         /// Key-value pairs that you can use to filter invocation logs.
@@ -2267,7 +2269,7 @@ extension BedrockRuntime {
         public let toolConfig: ToolConfiguration?
 
         @inlinable
-        public init(additionalModelRequestFields: AWSDocument? = nil, additionalModelResponseFieldPaths: [String]? = nil, guardrailConfig: GuardrailConfiguration? = nil, inferenceConfig: InferenceConfiguration? = nil, messages: [Message]? = nil, modelId: String, outputConfig: OutputConfig? = nil, performanceConfig: PerformanceConfiguration? = nil, promptVariables: [String: PromptVariableValues]? = nil, requestMetadata: [String: String]? = nil, serviceTier: ServiceTier? = nil, system: [SystemContentBlock]? = nil, toolConfig: ToolConfiguration? = nil) {
+        public init(additionalModelRequestFields: AWSDocument? = nil, additionalModelResponseFieldPaths: [String]? = nil, guardrailConfig: GuardrailConfiguration? = nil, inferenceConfig: InferenceConfiguration? = nil, messages: [Message]? = nil, modelId: String, outputConfig: OutputConfig? = nil, performanceConfig: PerformanceConfiguration? = nil, projectIdentifier: String? = nil, promptVariables: [String: PromptVariableValues]? = nil, requestMetadata: [String: String]? = nil, serviceTier: ServiceTier? = nil, system: [SystemContentBlock]? = nil, toolConfig: ToolConfiguration? = nil) {
             self.additionalModelRequestFields = additionalModelRequestFields
             self.additionalModelResponseFieldPaths = additionalModelResponseFieldPaths
             self.guardrailConfig = guardrailConfig
@@ -2276,6 +2278,7 @@ extension BedrockRuntime {
             self.modelId = modelId
             self.outputConfig = outputConfig
             self.performanceConfig = performanceConfig
+            self.projectIdentifier = projectIdentifier
             self.promptVariables = promptVariables
             self.requestMetadata = requestMetadata
             self.serviceTier = serviceTier
@@ -2294,6 +2297,7 @@ extension BedrockRuntime {
             request.encodePath(self.modelId, key: "modelId")
             try container.encodeIfPresent(self.outputConfig, forKey: .outputConfig)
             try container.encodeIfPresent(self.performanceConfig, forKey: .performanceConfig)
+            try container.encodeIfPresent(self.projectIdentifier, forKey: .projectIdentifier)
             try container.encodeIfPresent(self.promptVariables, forKey: .promptVariables)
             try container.encodeIfPresent(self.requestMetadata, forKey: .requestMetadata)
             try container.encodeIfPresent(self.serviceTier, forKey: .serviceTier)
@@ -2311,6 +2315,9 @@ extension BedrockRuntime {
             try self.validate(self.modelId, name: "modelId", parent: name, max: 2048)
             try self.validate(self.modelId, name: "modelId", parent: name, min: 1)
             try self.validate(self.modelId, name: "modelId", parent: name, pattern: "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}/[a-z0-9]{12})|(:foundation-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|([0-9]{12}:imported-model/[a-z0-9]{12})|([0-9]{12}:provisioned-model/[a-z0-9]{12})|([0-9]{12}:custom-model-deployment/[a-z0-9]{12})|([0-9]{12}:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+)))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|(([0-9a-zA-Z][_-]?)+)|([a-zA-Z0-9-:.]+)|(^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?))$|(^arn:aws:sagemaker:[a-z0-9-]+:[0-9]{12}:endpoint/[a-zA-Z0-9-]+$)|(^arn:aws(-[^:]+)?:bedrock:([0-9a-z-]{1,20}):([0-9]{12}):(default-)?prompt-router/[a-zA-Z0-9-:.]+$)$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(|-us-gov|-cn|-iso|-iso-b|-iso-f|-eusc):bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
             try self.validate(self.requestMetadata, name: "requestMetadata", parent: name, max: 16)
             try self.validate(self.requestMetadata, name: "requestMetadata", parent: name, min: 1)
             try self.system?.forEach {
@@ -2327,6 +2334,7 @@ extension BedrockRuntime {
             case messages = "messages"
             case outputConfig = "outputConfig"
             case performanceConfig = "performanceConfig"
+            case projectIdentifier = "projectIdentifier"
             case promptVariables = "promptVariables"
             case requestMetadata = "requestMetadata"
             case serviceTier = "serviceTier"
@@ -2438,6 +2446,8 @@ extension BedrockRuntime {
         public let outputConfig: OutputConfig?
         /// Model performance settings for the request.
         public let performanceConfig: PerformanceConfiguration?
+        /// The ID or Amazon Resource Name (ARN) of the project to use for this invocation. The project must be active and belong to your AWS account and the AWS Region to which you send the request. Specify default or omit this field to use the default project for your account. For a non-default project, the inference target must resolve to a foundation model or system-defined inference profile. Application inference profiles don't support non-default projects.
+        public let projectIdentifier: String?
         /// Contains a map of variables in a prompt from Prompt management to objects containing the values to fill in for them when running model invocation. This field is ignored if you don't specify a prompt resource in the modelId field.
         public let promptVariables: [String: PromptVariableValues]?
         /// Key-value pairs that you can use to filter invocation logs.
@@ -2450,7 +2460,7 @@ extension BedrockRuntime {
         public let toolConfig: ToolConfiguration?
 
         @inlinable
-        public init(additionalModelRequestFields: AWSDocument? = nil, additionalModelResponseFieldPaths: [String]? = nil, guardrailConfig: GuardrailStreamConfiguration? = nil, inferenceConfig: InferenceConfiguration? = nil, messages: [Message]? = nil, modelId: String, outputConfig: OutputConfig? = nil, performanceConfig: PerformanceConfiguration? = nil, promptVariables: [String: PromptVariableValues]? = nil, requestMetadata: [String: String]? = nil, serviceTier: ServiceTier? = nil, system: [SystemContentBlock]? = nil, toolConfig: ToolConfiguration? = nil) {
+        public init(additionalModelRequestFields: AWSDocument? = nil, additionalModelResponseFieldPaths: [String]? = nil, guardrailConfig: GuardrailStreamConfiguration? = nil, inferenceConfig: InferenceConfiguration? = nil, messages: [Message]? = nil, modelId: String, outputConfig: OutputConfig? = nil, performanceConfig: PerformanceConfiguration? = nil, projectIdentifier: String? = nil, promptVariables: [String: PromptVariableValues]? = nil, requestMetadata: [String: String]? = nil, serviceTier: ServiceTier? = nil, system: [SystemContentBlock]? = nil, toolConfig: ToolConfiguration? = nil) {
             self.additionalModelRequestFields = additionalModelRequestFields
             self.additionalModelResponseFieldPaths = additionalModelResponseFieldPaths
             self.guardrailConfig = guardrailConfig
@@ -2459,6 +2469,7 @@ extension BedrockRuntime {
             self.modelId = modelId
             self.outputConfig = outputConfig
             self.performanceConfig = performanceConfig
+            self.projectIdentifier = projectIdentifier
             self.promptVariables = promptVariables
             self.requestMetadata = requestMetadata
             self.serviceTier = serviceTier
@@ -2477,6 +2488,7 @@ extension BedrockRuntime {
             request.encodePath(self.modelId, key: "modelId")
             try container.encodeIfPresent(self.outputConfig, forKey: .outputConfig)
             try container.encodeIfPresent(self.performanceConfig, forKey: .performanceConfig)
+            try container.encodeIfPresent(self.projectIdentifier, forKey: .projectIdentifier)
             try container.encodeIfPresent(self.promptVariables, forKey: .promptVariables)
             try container.encodeIfPresent(self.requestMetadata, forKey: .requestMetadata)
             try container.encodeIfPresent(self.serviceTier, forKey: .serviceTier)
@@ -2494,6 +2506,9 @@ extension BedrockRuntime {
             try self.validate(self.modelId, name: "modelId", parent: name, max: 2048)
             try self.validate(self.modelId, name: "modelId", parent: name, min: 1)
             try self.validate(self.modelId, name: "modelId", parent: name, pattern: "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}/[a-z0-9]{12})|(:foundation-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|([0-9]{12}:imported-model/[a-z0-9]{12})|([0-9]{12}:provisioned-model/[a-z0-9]{12})|([0-9]{12}:custom-model-deployment/[a-z0-9]{12})|([0-9]{12}:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+)))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|(([0-9a-zA-Z][_-]?)+)|([a-zA-Z0-9-:.]+)|(^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?))$|(^arn:aws:sagemaker:[a-z0-9-]+:[0-9]{12}:endpoint/[a-zA-Z0-9-]+$)|(^arn:aws(-[^:]+)?:bedrock:([0-9a-z-]{1,20}):([0-9]{12}):(default-)?prompt-router/[a-zA-Z0-9-:.]+$)$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(|-us-gov|-cn|-iso|-iso-b|-iso-f|-eusc):bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
             try self.validate(self.requestMetadata, name: "requestMetadata", parent: name, max: 16)
             try self.validate(self.requestMetadata, name: "requestMetadata", parent: name, min: 1)
             try self.system?.forEach {
@@ -2510,6 +2525,7 @@ extension BedrockRuntime {
             case messages = "messages"
             case outputConfig = "outputConfig"
             case performanceConfig = "performanceConfig"
+            case projectIdentifier = "projectIdentifier"
             case promptVariables = "promptVariables"
             case requestMetadata = "requestMetadata"
             case serviceTier = "serviceTier"
@@ -4217,6 +4233,8 @@ extension BedrockRuntime {
         public let modelId: String
         /// Model performance settings for the request.
         public let performanceConfigLatency: PerformanceConfigLatency?
+        /// The ID or Amazon Resource Name (ARN) of the project to use for this invocation. The project must be active and belong to your AWS account and the AWS Region to which you send the request. Specify default or omit this field to use the default project for your account. For a non-default project, the inference target must resolve to a foundation model or system-defined inference profile. Application inference profiles don't support non-default projects.
+        public let projectIdentifier: String?
         /// Key-value pairs that you can use to filter invocation logs.
         public let requestMetadata: String?
         /// Specifies the processing tier type used for serving the request.
@@ -4225,7 +4243,7 @@ extension BedrockRuntime {
         public let trace: Trace?
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, modelId: String, performanceConfigLatency: PerformanceConfigLatency? = nil, requestMetadata: String? = nil, serviceTier: ServiceTierType? = nil, trace: Trace? = nil) {
+        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, modelId: String, performanceConfigLatency: PerformanceConfigLatency? = nil, projectIdentifier: String? = nil, requestMetadata: String? = nil, serviceTier: ServiceTierType? = nil, trace: Trace? = nil) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -4233,6 +4251,7 @@ extension BedrockRuntime {
             self.guardrailVersion = guardrailVersion
             self.modelId = modelId
             self.performanceConfigLatency = performanceConfigLatency
+            self.projectIdentifier = projectIdentifier
             self.requestMetadata = requestMetadata
             self.serviceTier = serviceTier
             self.trace = trace
@@ -4248,6 +4267,7 @@ extension BedrockRuntime {
             request.encodeHeader(self.guardrailVersion, key: "X-Amzn-Bedrock-GuardrailVersion")
             request.encodePath(self.modelId, key: "modelId")
             request.encodeHeader(self.performanceConfigLatency, key: "X-Amzn-Bedrock-PerformanceConfig-Latency")
+            request.encodeHeader(self.projectIdentifier, key: "X-Amzn-Bedrock-ProjectIdentifier")
             request.encodeHeader(self.requestMetadata, key: "X-Amzn-Bedrock-Request-Metadata")
             request.encodeHeader(self.serviceTier, key: "X-Amzn-Bedrock-Service-Tier")
             request.encodeHeader(self.trace, key: "X-Amzn-Bedrock-Trace")
@@ -4261,6 +4281,9 @@ extension BedrockRuntime {
             try self.validate(self.modelId, name: "modelId", parent: name, max: 2048)
             try self.validate(self.modelId, name: "modelId", parent: name, min: 1)
             try self.validate(self.modelId, name: "modelId", parent: name, pattern: "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}/[a-z0-9]{12})|(:foundation-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|([0-9]{12}:imported-model/[a-z0-9]{12})|([0-9]{12}:provisioned-model/[a-z0-9]{12})|([0-9]{12}:custom-model-deployment/[a-z0-9]{12})|([0-9]{12}:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+)))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|(([0-9a-zA-Z][_-]?)+)|([a-zA-Z0-9-:.]+)$|(^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?))$|(^arn:aws:sagemaker:[a-z0-9-]+:[0-9]{12}:endpoint/[a-zA-Z0-9-]+$)|(^arn:aws(-[^:]+)?:bedrock:([0-9a-z-]{1,20}):([0-9]{12}):(default-)?prompt-router/[a-zA-Z0-9-:.]+$)$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(|-us-gov|-cn|-iso|-iso-b|-iso-f|-eusc):bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
             try self.validate(self.requestMetadata, name: "requestMetadata", parent: name, max: 8500)
         }
 
@@ -4379,6 +4402,8 @@ extension BedrockRuntime {
         public let modelId: String
         /// Model performance settings for the request.
         public let performanceConfigLatency: PerformanceConfigLatency?
+        /// The ID or Amazon Resource Name (ARN) of the project to use for this invocation. The project must be active and belong to your AWS account and the AWS Region to which you send the request. Specify default or omit this field to use the default project for your account. For a non-default project, the inference target must resolve to a foundation model or system-defined inference profile. Application inference profiles don't support non-default projects.
+        public let projectIdentifier: String?
         /// Key-value pairs that you can use to filter invocation logs.
         public let requestMetadata: String?
         /// Specifies the processing tier type used for serving the request.
@@ -4387,7 +4412,7 @@ extension BedrockRuntime {
         public let trace: Trace?
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, modelId: String, performanceConfigLatency: PerformanceConfigLatency? = nil, requestMetadata: String? = nil, serviceTier: ServiceTierType? = nil, trace: Trace? = nil) {
+        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, modelId: String, performanceConfigLatency: PerformanceConfigLatency? = nil, projectIdentifier: String? = nil, requestMetadata: String? = nil, serviceTier: ServiceTierType? = nil, trace: Trace? = nil) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -4395,6 +4420,7 @@ extension BedrockRuntime {
             self.guardrailVersion = guardrailVersion
             self.modelId = modelId
             self.performanceConfigLatency = performanceConfigLatency
+            self.projectIdentifier = projectIdentifier
             self.requestMetadata = requestMetadata
             self.serviceTier = serviceTier
             self.trace = trace
@@ -4410,6 +4436,7 @@ extension BedrockRuntime {
             request.encodeHeader(self.guardrailVersion, key: "X-Amzn-Bedrock-GuardrailVersion")
             request.encodePath(self.modelId, key: "modelId")
             request.encodeHeader(self.performanceConfigLatency, key: "X-Amzn-Bedrock-PerformanceConfig-Latency")
+            request.encodeHeader(self.projectIdentifier, key: "X-Amzn-Bedrock-ProjectIdentifier")
             request.encodeHeader(self.requestMetadata, key: "X-Amzn-Bedrock-Request-Metadata")
             request.encodeHeader(self.serviceTier, key: "X-Amzn-Bedrock-Service-Tier")
             request.encodeHeader(self.trace, key: "X-Amzn-Bedrock-Trace")
@@ -4423,6 +4450,9 @@ extension BedrockRuntime {
             try self.validate(self.modelId, name: "modelId", parent: name, max: 2048)
             try self.validate(self.modelId, name: "modelId", parent: name, min: 1)
             try self.validate(self.modelId, name: "modelId", parent: name, pattern: "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}/[a-z0-9]{12})|(:foundation-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|([0-9]{12}:imported-model/[a-z0-9]{12})|([0-9]{12}:provisioned-model/[a-z0-9]{12})|([0-9]{12}:custom-model-deployment/[a-z0-9]{12})|([0-9]{12}:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+)))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|(([0-9a-zA-Z][_-]?)+)|([a-zA-Z0-9-:.]+)$|(^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?))$|(^arn:aws:sagemaker:[a-z0-9-]+:[0-9]{12}:endpoint/[a-zA-Z0-9-]+$)|(^arn:aws(-[^:]+)?:bedrock:([0-9a-z-]{1,20}):([0-9]{12}):(default-)?prompt-router/[a-zA-Z0-9-:.]+$)$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(|-us-gov|-cn|-iso|-iso-b|-iso-f|-eusc):bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
             try self.validate(self.requestMetadata, name: "requestMetadata", parent: name, max: 8500)
         }
 

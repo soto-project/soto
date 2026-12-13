@@ -28,7 +28,7 @@ import Foundation
 
 /// Service object for interacting with AWS CloudFrontKeyValueStore service.
 ///
-/// Amazon CloudFront KeyValueStore Service to View and Update Data in a KVS Resource
+/// You can use Amazon CloudFront KeyValueStore to view and update data in a key value store resource. For more information, see Using CloudFront KeyValueStore in the Amazon CloudFront Developer Guide.
 public struct CloudFrontKeyValueStore: AWSService {
     // MARK: Member variables
 
@@ -117,7 +117,7 @@ public struct CloudFrontKeyValueStore: AWSService {
 
     // MARK: API Calls
 
-    /// Deletes the key value pair specified by the key.
+    /// Deletes the key-value pair specified by the key.
     @Sendable
     @inlinable
     public func deleteKey(_ input: DeleteKeyRequest, logger: Logger = .current) async throws -> DeleteKeyResponse {
@@ -130,12 +130,12 @@ public struct CloudFrontKeyValueStore: AWSService {
             logger: logger
         )
     }
-    /// Deletes the key value pair specified by the key.
+    /// Deletes the key-value pair specified by the key.
     ///
     /// Parameters:
-    ///   - ifMatch: The current version (ETag) of the Key Value Store that you are deleting keys from, which you can get using DescribeKeyValueStore.
+    ///   - ifMatch: The current version (ETag) of the key value store that you are deleting keys from, which you can get by using the DescribeKeyValueStore API operation.
     ///   - key: The key to delete.
-    ///   - kvsARN: The Amazon Resource Name (ARN) of the Key Value Store.
+    ///   - kvsARN: The Amazon Resource Name (ARN) of the key value store.
     ///   - logger: Logger use during operation
     @inlinable
     public func deleteKey(
@@ -152,7 +152,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         return try await self.deleteKey(input, logger: logger)
     }
 
-    /// Returns metadata information about Key Value Store.
+    /// Returns metadata information about the key value store.
     @Sendable
     @inlinable
     public func describeKeyValueStore(_ input: DescribeKeyValueStoreRequest, logger: Logger = .current) async throws -> DescribeKeyValueStoreResponse {
@@ -165,10 +165,10 @@ public struct CloudFrontKeyValueStore: AWSService {
             logger: logger
         )
     }
-    /// Returns metadata information about Key Value Store.
+    /// Returns metadata information about the key value store.
     ///
     /// Parameters:
-    ///   - kvsARN: The Amazon Resource Name (ARN) of the Key Value Store.
+    ///   - kvsARN: The Amazon Resource Name (ARN) of the key value store.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeKeyValueStore(
@@ -181,7 +181,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         return try await self.describeKeyValueStore(input, logger: logger)
     }
 
-    /// Returns a key value pair.
+    /// Returns a key-value pair.
     @Sendable
     @inlinable
     public func getKey(_ input: GetKeyRequest, logger: Logger = .current) async throws -> GetKeyResponse {
@@ -194,11 +194,11 @@ public struct CloudFrontKeyValueStore: AWSService {
             logger: logger
         )
     }
-    /// Returns a key value pair.
+    /// Returns a key-value pair.
     ///
     /// Parameters:
     ///   - key: The key to get.
-    ///   - kvsARN: The Amazon Resource Name (ARN) of the Key Value Store.
+    ///   - kvsARN: The Amazon Resource Name (ARN) of the key value store.
     ///   - logger: Logger use during operation
     @inlinable
     public func getKey(
@@ -213,7 +213,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         return try await self.getKey(input, logger: logger)
     }
 
-    /// Returns a list of key value pairs.
+    /// Returns a list of key-value pairs.
     @Sendable
     @inlinable
     public func listKeys(_ input: ListKeysRequest, logger: Logger = .current) async throws -> ListKeysResponse {
@@ -226,10 +226,10 @@ public struct CloudFrontKeyValueStore: AWSService {
             logger: logger
         )
     }
-    /// Returns a list of key value pairs.
+    /// Returns a list of key-value pairs.
     ///
     /// Parameters:
-    ///   - kvsARN: The Amazon Resource Name (ARN) of the Key Value Store.
+    ///   - kvsARN: The Amazon Resource Name (ARN) of the key value store.
     ///   - maxResults: Maximum number of results that are returned per call. The default is 10 and maximum allowed page is 50.
     ///   - nextToken: If nextToken is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page.
     ///   - logger: Logger use during operation
@@ -248,7 +248,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         return try await self.listKeys(input, logger: logger)
     }
 
-    /// Creates a new key value pair or replaces the value of an existing key.
+    /// Creates a new key-value pair or replaces the value of an existing key.
     @Sendable
     @inlinable
     public func putKey(_ input: PutKeyRequest, logger: Logger = .current) async throws -> PutKeyResponse {
@@ -261,12 +261,12 @@ public struct CloudFrontKeyValueStore: AWSService {
             logger: logger
         )
     }
-    /// Creates a new key value pair or replaces the value of an existing key.
+    /// Creates a new key-value pair or replaces the value of an existing key.
     ///
     /// Parameters:
-    ///   - ifMatch: The current version (ETag) of the Key Value Store that you are putting keys into, which you can get using DescribeKeyValueStore.
+    ///   - ifMatch: The current version (ETag) of the key value store that you are putting keys into, which you can get by using the DescribeKeyValueStore API operation.
     ///   - key: The key to put.
-    ///   - kvsARN: The Amazon Resource Name (ARN) of the Key Value Store.
+    ///   - kvsARN: The Amazon Resource Name (ARN) of the key value store.
     ///   - value: The value to put.
     ///   - logger: Logger use during operation
     @inlinable
@@ -286,7 +286,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         return try await self.putKey(input, logger: logger)
     }
 
-    /// Puts or Deletes multiple key value pairs in a single, all-or-nothing operation.
+    /// Puts or deletes multiple key-value pairs in a single, all-or-nothing operation.
     @Sendable
     @inlinable
     public func updateKeys(_ input: UpdateKeysRequest, logger: Logger = .current) async throws -> UpdateKeysResponse {
@@ -299,13 +299,13 @@ public struct CloudFrontKeyValueStore: AWSService {
             logger: logger
         )
     }
-    /// Puts or Deletes multiple key value pairs in a single, all-or-nothing operation.
+    /// Puts or deletes multiple key-value pairs in a single, all-or-nothing operation.
     ///
     /// Parameters:
     ///   - deletes: List of keys to delete.
-    ///   - ifMatch: The current version (ETag) of the Key Value Store that you are updating keys of, which you can get using DescribeKeyValueStore.
-    ///   - kvsARN: The Amazon Resource Name (ARN) of the Key Value Store.
-    ///   - puts: List of key value pairs to put.
+    ///   - ifMatch: The current version (ETag) of the key value store that you are updating keys of, which you can get by using the DescribeKeyValueStore API operation.
+    ///   - kvsARN: The Amazon Resource Name (ARN) of the key value store.
+    ///   - puts: List of key-value pairs to put.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateKeys(
@@ -359,7 +359,7 @@ extension CloudFrontKeyValueStore {
     /// Return PaginatorSequence for operation ``listKeys(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - kvsARN: The Amazon Resource Name (ARN) of the Key Value Store.
+    ///   - kvsARN: The Amazon Resource Name (ARN) of the key value store.
     ///   - maxResults: Maximum number of results that are returned per call. The default is 10 and maximum allowed page is 50.
     ///   - logger: Logger used for logging
     @inlinable

@@ -71,6 +71,15 @@ extension Glue {
         @inlinable public static var `true`: Self { .init(rawValue: "True") }
     }
 
+    public struct AnalysisType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var autoUpgrade: Self { .init(rawValue: "AUTO_UPGRADE") }
+    }
+
     public struct AuthenticationType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -81,6 +90,20 @@ extension Glue {
         @inlinable public static var custom: Self { .init(rawValue: "CUSTOM") }
         @inlinable public static var iam: Self { .init(rawValue: "IAM") }
         @inlinable public static var oauth2: Self { .init(rawValue: "OAUTH2") }
+    }
+
+    public struct AutoUpgradeStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var observing: Self { .init(rawValue: "OBSERVING") }
+        @inlinable public static var stopped: Self { .init(rawValue: "STOPPED") }
+        @inlinable public static var upgradeFailed: Self { .init(rawValue: "UPGRADE_FAILED") }
+        @inlinable public static var upgradeSucceeded: Self { .init(rawValue: "UPGRADE_SUCCEEDED") }
+        @inlinable public static var upgrading: Self { .init(rawValue: "UPGRADING") }
+        @inlinable public static var waitingForConsent: Self { .init(rawValue: "WAITING_FOR_CONSENT") }
     }
 
     public struct BackfillErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -118,6 +141,16 @@ extension Glue {
         @inlinable public static var creating: Self { .init(rawValue: "CREATING") }
         @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
         @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
+    }
+
+    public struct CatalogDiscoveryMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var optedIn: Self { .init(rawValue: "OPTED_IN") }
+        @inlinable public static var optedOut: Self { .init(rawValue: "OPTED_OUT") }
     }
 
     public struct CatalogEncryptionMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -475,6 +508,17 @@ extension Glue {
         @inlinable public static var enable: Self { .init(rawValue: "ENABLE") }
     }
 
+    public struct CrawlerProvisioningStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var provisioned: Self { .init(rawValue: "PROVISIONED") }
+        @inlinable public static var provisioning: Self { .init(rawValue: "PROVISIONING") }
+    }
+
     public struct CrawlerState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -567,6 +611,58 @@ extension Glue {
 
         @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
         @inlinable public static var ssekms: Self { .init(rawValue: "SSE-KMS") }
+    }
+
+    public struct DataQualityEngine: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var python: Self { .init(rawValue: "PYTHON") }
+        @inlinable public static var spark: Self { .init(rawValue: "SPARK") }
+    }
+
+    public struct DataQualityEvaluationConfigLevel: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var catalog: Self { .init(rawValue: "CATALOG") }
+        @inlinable public static var database: Self { .init(rawValue: "DATABASE") }
+        @inlinable public static var table: Self { .init(rawValue: "TABLE") }
+    }
+
+    public struct DataQualityEvaluationConfigManagedRuleset: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var advanced: Self { .init(rawValue: "ADVANCED") }
+        @inlinable public static var simple: Self { .init(rawValue: "SIMPLE") }
+    }
+
+    public struct DataQualityEvaluationConfigTrigger: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var metadataChange: Self { .init(rawValue: "METADATA_CHANGE") }
+        @inlinable public static var once: Self { .init(rawValue: "ONCE") }
+        @inlinable public static var schedule: Self { .init(rawValue: "SCHEDULE") }
+    }
+
+    public struct DataQualityEvaluationRunMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var evaluationConfig: Self { .init(rawValue: "EVALUATION_CONFIG") }
+        @inlinable public static var onDemand: Self { .init(rawValue: "ON_DEMAND") }
     }
 
     public struct DataQualityModelStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -866,6 +962,16 @@ extension Glue {
 
         @inlinable public static var job: Self { .init(rawValue: "JOB") }
         @inlinable public static var session: Self { .init(rawValue: "SESSION") }
+    }
+
+    public struct GovernanceMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var iamOnly: Self { .init(rawValue: "IAM_ONLY") }
+        @inlinable public static var lakeFormation: Self { .init(rawValue: "LAKE_FORMATION") }
     }
 
     public struct HTTPMethod: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1228,6 +1334,8 @@ extension Glue {
         @inlinable public static var authorizationCode: Self { .init(rawValue: "AUTHORIZATION_CODE") }
         @inlinable public static var clientCredentials: Self { .init(rawValue: "CLIENT_CREDENTIALS") }
         @inlinable public static var jwtBearer: Self { .init(rawValue: "JWT_BEARER") }
+        @inlinable public static var refreshToken: Self { .init(rawValue: "REFRESH_TOKEN") }
+        @inlinable public static var tokenExchange: Self { .init(rawValue: "TOKEN_EXCHANGE") }
     }
 
     public struct ObservationConfiguration: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1545,18 +1653,18 @@ extension Glue {
         @inlinable public static var pending: Self { .init(rawValue: "PENDING") }
     }
 
-    public struct SearchFilterOperator: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+    public struct SearchFilterComparator: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
-        @inlinable public static var equals: Self { .init(rawValue: "equals") }
-        @inlinable public static var greaterThan: Self { .init(rawValue: "greaterThan") }
-        @inlinable public static var greaterThanOrEquals: Self { .init(rawValue: "greaterThanOrEquals") }
-        @inlinable public static var lessThan: Self { .init(rawValue: "lessThan") }
-        @inlinable public static var lessThanOrEquals: Self { .init(rawValue: "lessThanOrEquals") }
-        @inlinable public static var notExists: Self { .init(rawValue: "notExists") }
+        @inlinable public static var equals: Self { .init(rawValue: "EQUALS") }
+        @inlinable public static var greaterThan: Self { .init(rawValue: "GREATER_THAN") }
+        @inlinable public static var greaterThanOrEquals: Self { .init(rawValue: "GREATER_THAN_OR_EQUALS") }
+        @inlinable public static var lessThan: Self { .init(rawValue: "LESS_THAN") }
+        @inlinable public static var lessThanOrEquals: Self { .init(rawValue: "LESS_THAN_OR_EQUALS") }
+        @inlinable public static var notExists: Self { .init(rawValue: "NOT_EXISTS") }
     }
 
     public struct SearchSortOrder: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1695,6 +1803,21 @@ extension Glue {
         @inlinable public static var multicolumn: Self { .init(rawValue: "Multicolumn") }
     }
 
+    public struct Status: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var observing: Self { .init(rawValue: "OBSERVING") }
+        @inlinable public static var stopped: Self { .init(rawValue: "STOPPED") }
+        @inlinable public static var succeeded: Self { .init(rawValue: "SUCCEEDED") }
+        @inlinable public static var timeout: Self { .init(rawValue: "TIMEOUT") }
+        @inlinable public static var upgrading: Self { .init(rawValue: "UPGRADING") }
+        @inlinable public static var waitingForConsent: Self { .init(rawValue: "WAITING_FOR_CONSENT") }
+    }
+
     public struct SubObjectSourceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1707,6 +1830,16 @@ extension Glue {
         @inlinable public static var hiveParquet: Self { .init(rawValue: "HIVE_PARQUET") }
         @inlinable public static var iceberg: Self { .init(rawValue: "ICEBERG") }
         @inlinable public static var plainParquet: Self { .init(rawValue: "PLAIN_PARQUET") }
+    }
+
+    public struct SyncStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
     }
 
     public struct TableAttributes: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1913,6 +2046,16 @@ extension Glue {
         @inlinable public static var updateInDatabase: Self { .init(rawValue: "UPDATE_IN_DATABASE") }
     }
 
+    public struct UpgradeConsent: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var approve: Self { .init(rawValue: "APPROVE") }
+        @inlinable public static var decline: Self { .init(rawValue: "DECLINE") }
+    }
+
     public struct ViewDialect: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1943,10 +2086,26 @@ extension Glue {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var g025X: Self { .init(rawValue: "G.025X") }
+        @inlinable public static var g12X: Self { .init(rawValue: "G.12X") }
+        @inlinable public static var g12XGraviton: Self { .init(rawValue: "G.12X.GRAVITON") }
+        @inlinable public static var g16X: Self { .init(rawValue: "G.16X") }
+        @inlinable public static var g16XGraviton: Self { .init(rawValue: "G.16X.GRAVITON") }
         @inlinable public static var g1X: Self { .init(rawValue: "G.1X") }
+        @inlinable public static var g1XGraviton: Self { .init(rawValue: "G.1X.GRAVITON") }
         @inlinable public static var g2X: Self { .init(rawValue: "G.2X") }
+        @inlinable public static var g2XGraviton: Self { .init(rawValue: "G.2X.GRAVITON") }
         @inlinable public static var g4X: Self { .init(rawValue: "G.4X") }
+        @inlinable public static var g4XGraviton: Self { .init(rawValue: "G.4X.GRAVITON") }
         @inlinable public static var g8X: Self { .init(rawValue: "G.8X") }
+        @inlinable public static var g8XGraviton: Self { .init(rawValue: "G.8X.GRAVITON") }
+        @inlinable public static var r1X: Self { .init(rawValue: "R.1X") }
+        @inlinable public static var r1XGraviton: Self { .init(rawValue: "R.1X.GRAVITON") }
+        @inlinable public static var r2X: Self { .init(rawValue: "R.2X") }
+        @inlinable public static var r2XGraviton: Self { .init(rawValue: "R.2X.GRAVITON") }
+        @inlinable public static var r4X: Self { .init(rawValue: "R.4X") }
+        @inlinable public static var r4XGraviton: Self { .init(rawValue: "R.4X.GRAVITON") }
+        @inlinable public static var r8X: Self { .init(rawValue: "R.8X") }
+        @inlinable public static var r8XGraviton: Self { .init(rawValue: "R.8X.GRAVITON") }
         @inlinable public static var standard: Self { .init(rawValue: "Standard") }
         @inlinable public static var z2X: Self { .init(rawValue: "Z.2X") }
     }
@@ -2445,7 +2604,7 @@ extension Glue {
         }
     }
 
-    public struct AssetFormEntry: AWSEncodableShape & AWSDecodableShape {
+    public struct AssetFormEntry: AWSDecodableShape {
         /// The JSON content of the form, conforming to the schema of the specified form type.
         public let content: String?
         /// The identifier of the form type that defines this form's schema.
@@ -2457,33 +2616,47 @@ extension Glue {
             self.formTypeId = formTypeId
         }
 
-        public func validate(name: String) throws {
-            try self.validate(self.formTypeId, name: "formTypeId", parent: name, max: 256)
-            try self.validate(self.formTypeId, name: "formTypeId", parent: name, min: 1)
-        }
-
         private enum CodingKeys: String, CodingKey {
             case content = "Content"
             case formTypeId = "FormTypeId"
         }
     }
 
-    public struct AssetTypeFormReference: AWSEncodableShape & AWSDecodableShape {
-        /// The identifier of the referenced form type.
-        public let formTypeIdentifier: String
+    public struct AssetFormInput: AWSEncodableShape {
+        /// The JSON content of the form, conforming to the schema of the specified form type.
+        public let content: String?
+        /// The identifier of the form type that defines this form's schema. This field is required.
+        public let formTypeIdentifier: String?
 
         @inlinable
-        public init(formTypeIdentifier: String) {
+        public init(content: String? = nil, formTypeIdentifier: String? = nil) {
+            self.content = content
             self.formTypeIdentifier = formTypeIdentifier
         }
 
         public func validate(name: String) throws {
             try self.validate(self.formTypeIdentifier, name: "formTypeIdentifier", parent: name, max: 256)
             try self.validate(self.formTypeIdentifier, name: "formTypeIdentifier", parent: name, min: 1)
+            try self.validate(self.formTypeIdentifier, name: "formTypeIdentifier", parent: name, pattern: "^(?![\\.:])([\\w.]+(::))?[A-Z]\\w*$")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case content = "Content"
             case formTypeIdentifier = "FormTypeIdentifier"
+        }
+    }
+
+    public struct AssetTypeFormOutput: AWSDecodableShape {
+        /// The identifier of the form type that defines the form's schema.
+        public let formTypeId: String?
+
+        @inlinable
+        public init(formTypeId: String? = nil) {
+            self.formTypeId = formTypeId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case formTypeId = "FormTypeId"
         }
     }
 
@@ -2502,6 +2675,66 @@ extension Glue {
         private enum CodingKeys: String, CodingKey {
             case id = "Id"
             case name = "Name"
+        }
+    }
+
+    public struct AssetsExport: AWSEncodableShape & AWSDecodableShape {
+        /// Whether asset metadata is exported to S3 Tables. Valid values are ENABLED and DISABLED.
+        public let s3TablesExport: ExportSetting?
+
+        @inlinable
+        public init(s3TablesExport: ExportSetting? = nil) {
+            self.s3TablesExport = s3TablesExport
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3TablesExport = "S3TablesExport"
+        }
+    }
+
+    public struct AssetsExportResult: AWSDecodableShape {
+        /// Whether asset metadata is exported to S3 Tables. Valid values are ENABLED and DISABLED.
+        public let s3TablesExport: ExportSetting?
+        /// The current state of the asset metadata export to S3 Tables.
+        public let s3TablesExportState: S3TablesExportState?
+
+        @inlinable
+        public init(s3TablesExport: ExportSetting? = nil, s3TablesExportState: S3TablesExportState? = nil) {
+            self.s3TablesExport = s3TablesExport
+            self.s3TablesExportState = s3TablesExportState
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3TablesExport = "S3TablesExport"
+            case s3TablesExportState = "S3TablesExportState"
+        }
+    }
+
+    public struct AssetsSyncConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Details of the managed crawler that performs assets synchronization.
+        public let managedCrawlerDetails: ManagedCrawlerDetails?
+        /// How often assets are synchronized, in minutes. The minimum is 1440 (one day) and the maximum is 10080 (seven days).
+        public let refreshIntervalMinutes: Int?
+        /// Whether assets synchronization is ENABLED or DISABLED.
+        public let status: SyncStatus
+
+        @inlinable
+        public init(managedCrawlerDetails: ManagedCrawlerDetails? = nil, refreshIntervalMinutes: Int? = nil, status: SyncStatus) {
+            self.managedCrawlerDetails = managedCrawlerDetails
+            self.refreshIntervalMinutes = refreshIntervalMinutes
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.managedCrawlerDetails?.validate(name: "\(name).managedCrawlerDetails")
+            try self.validate(self.refreshIntervalMinutes, name: "refreshIntervalMinutes", parent: name, max: 10080)
+            try self.validate(self.refreshIntervalMinutes, name: "refreshIntervalMinutes", parent: name, min: 1440)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managedCrawlerDetails = "ManagedCrawlerDetails"
+            case refreshIntervalMinutes = "RefreshIntervalMinutes"
+            case status = "Status"
         }
     }
 
@@ -2543,6 +2776,11 @@ extension Glue {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.glossaryTermIdentifiers.forEach {
+                try validate($0, name: "glossaryTermIdentifiers[]", parent: name, max: 36)
+                try validate($0, name: "glossaryTermIdentifiers[]", parent: name, min: 1)
+                try validate($0, name: "glossaryTermIdentifiers[]", parent: name, pattern: "^[a-z0-9]+$")
+            }
             try self.validate(self.glossaryTermIdentifiers, name: "glossaryTermIdentifiers", parent: name, max: 10)
             try self.validate(self.glossaryTermIdentifiers, name: "glossaryTermIdentifiers", parent: name, min: 1)
             try self.validate(self.itemIdentifier, name: "itemIdentifier", parent: name, max: 1087)
@@ -2562,26 +2800,26 @@ extension Glue {
 
     public struct AssociateGlossaryTermsResponse: AWSDecodableShape {
         /// The unique identifier of the asset.
-        public let assetIdentifier: String?
+        public let assetId: String?
         /// The glossary terms now associated with the asset.
         public let glossaryTerms: [String]?
         /// The identifier of the item within the iterable form, if applicable.
-        public let itemIdentifier: String?
+        public let itemId: String?
         /// The name of the iterable form, if the association targets an item.
         public let iterableFormName: String?
 
         @inlinable
-        public init(assetIdentifier: String? = nil, glossaryTerms: [String]? = nil, itemIdentifier: String? = nil, iterableFormName: String? = nil) {
-            self.assetIdentifier = assetIdentifier
+        public init(assetId: String? = nil, glossaryTerms: [String]? = nil, itemId: String? = nil, iterableFormName: String? = nil) {
+            self.assetId = assetId
             self.glossaryTerms = glossaryTerms
-            self.itemIdentifier = itemIdentifier
+            self.itemId = itemId
             self.iterableFormName = iterableFormName
         }
 
         private enum CodingKeys: String, CodingKey {
-            case assetIdentifier = "AssetIdentifier"
+            case assetId = "AssetId"
             case glossaryTerms = "GlossaryTerms"
-            case itemIdentifier = "ItemIdentifier"
+            case itemId = "ItemId"
             case iterableFormName = "IterableFormName"
         }
     }
@@ -2700,6 +2938,8 @@ extension Glue {
     public struct AuthenticationConfiguration: AWSDecodableShape {
         /// A structure containing the authentication configuration.
         public let authenticationType: AuthenticationType?
+        /// Credential broker settings used to obtain OAuth tokens for this connection.
+        public let credentialBrokerProperties: CredentialBrokerProperties?
         /// The Amazon Resource Name (ARN) of the KMS key used to encrypt sensitive authentication information. This key is used to protect credentials  and other sensitive data stored within the authentication configuration.
         public let kmsKeyArn: String?
         /// The properties for OAuth2 authentication.
@@ -2708,8 +2948,9 @@ extension Glue {
         public let secretArn: String?
 
         @inlinable
-        public init(authenticationType: AuthenticationType? = nil, kmsKeyArn: String? = nil, oAuth2Properties: OAuth2Properties? = nil, secretArn: String? = nil) {
+        public init(authenticationType: AuthenticationType? = nil, credentialBrokerProperties: CredentialBrokerProperties? = nil, kmsKeyArn: String? = nil, oAuth2Properties: OAuth2Properties? = nil, secretArn: String? = nil) {
             self.authenticationType = authenticationType
+            self.credentialBrokerProperties = credentialBrokerProperties
             self.kmsKeyArn = kmsKeyArn
             self.oAuth2Properties = oAuth2Properties
             self.secretArn = secretArn
@@ -2717,6 +2958,7 @@ extension Glue {
 
         private enum CodingKeys: String, CodingKey {
             case authenticationType = "AuthenticationType"
+            case credentialBrokerProperties = "CredentialBrokerProperties"
             case kmsKeyArn = "KmsKeyArn"
             case oAuth2Properties = "OAuth2Properties"
             case secretArn = "SecretArn"
@@ -2728,6 +2970,8 @@ extension Glue {
         public let authenticationType: AuthenticationType?
         /// The credentials used when the authentication type is basic authentication.
         public let basicAuthenticationCredentials: BasicAuthenticationCredentials?
+        /// Credential broker settings used to obtain OAuth tokens for this connection.
+        public let credentialBrokerProperties: CredentialBrokerProperties?
         /// The credentials used when the authentication type is custom authentication.
         public let customAuthenticationCredentials: [String: String]?
         /// The ARN of the KMS key used to encrypt the connection. Only taken an as input in the request and stored in the Secret Manager.
@@ -2738,9 +2982,10 @@ extension Glue {
         public let secretArn: String?
 
         @inlinable
-        public init(authenticationType: AuthenticationType? = nil, basicAuthenticationCredentials: BasicAuthenticationCredentials? = nil, customAuthenticationCredentials: [String: String]? = nil, kmsKeyArn: String? = nil, oAuth2Properties: OAuth2PropertiesInput? = nil, secretArn: String? = nil) {
+        public init(authenticationType: AuthenticationType? = nil, basicAuthenticationCredentials: BasicAuthenticationCredentials? = nil, credentialBrokerProperties: CredentialBrokerProperties? = nil, customAuthenticationCredentials: [String: String]? = nil, kmsKeyArn: String? = nil, oAuth2Properties: OAuth2PropertiesInput? = nil, secretArn: String? = nil) {
             self.authenticationType = authenticationType
             self.basicAuthenticationCredentials = basicAuthenticationCredentials
+            self.credentialBrokerProperties = credentialBrokerProperties
             self.customAuthenticationCredentials = customAuthenticationCredentials
             self.kmsKeyArn = kmsKeyArn
             self.oAuth2Properties = oAuth2Properties
@@ -2749,6 +2994,7 @@ extension Glue {
 
         public func validate(name: String) throws {
             try self.basicAuthenticationCredentials?.validate(name: "\(name).basicAuthenticationCredentials")
+            try self.credentialBrokerProperties?.validate(name: "\(name).credentialBrokerProperties")
             try self.customAuthenticationCredentials?.forEach {
                 try validate($0.key, name: "customAuthenticationCredentials.key", parent: name, max: 128)
                 try validate($0.key, name: "customAuthenticationCredentials.key", parent: name, min: 1)
@@ -2763,6 +3009,7 @@ extension Glue {
         private enum CodingKeys: String, CodingKey {
             case authenticationType = "AuthenticationType"
             case basicAuthenticationCredentials = "BasicAuthenticationCredentials"
+            case credentialBrokerProperties = "CredentialBrokerProperties"
             case customAuthenticationCredentials = "CustomAuthenticationCredentials"
             case kmsKeyArn = "KmsKeyArn"
             case oAuth2Properties = "OAuth2Properties"
@@ -2815,6 +3062,32 @@ extension Glue {
         private enum CodingKeys: String, CodingKey {
             case evaluationContext = "EvaluationContext"
             case isEnabled = "IsEnabled"
+        }
+    }
+
+    public struct AutoUpgradeMetadata: AWSDecodableShape {
+        /// The unique identifier of the auto-upgrade assessment analysis.
+        public let analysisId: String?
+        /// The source Glue runtime version the job was running before auto-version was enabled.
+        public let sourceVersion: String?
+        /// The current auto-upgrade lifecycle status (OBSERVING, UPGRADING, UPGRADE_SUCCEEDED, UPGRADE_FAILED, STOPPED, WAITING_FOR_CONSENT).
+        public let status: AutoUpgradeStatus?
+        /// The target Glue runtime version the job is being upgraded to.
+        public let targetVersion: String?
+
+        @inlinable
+        public init(analysisId: String? = nil, sourceVersion: String? = nil, status: AutoUpgradeStatus? = nil, targetVersion: String? = nil) {
+            self.analysisId = analysisId
+            self.sourceVersion = sourceVersion
+            self.status = status
+            self.targetVersion = targetVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisId = "AnalysisId"
+            case sourceVersion = "SourceVersion"
+            case status = "Status"
+            case targetVersion = "TargetVersion"
         }
     }
 
@@ -3366,6 +3639,48 @@ extension Glue {
 
         @inlinable
         public init(results: [DataQualityResult], resultsNotFound: [String]? = nil) {
+            self.results = results
+            self.resultsNotFound = resultsNotFound
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case results = "Results"
+            case resultsNotFound = "ResultsNotFound"
+        }
+    }
+
+    public struct BatchGetDataQualityResultV2Request: AWSEncodableShape {
+        /// A list of unique result IDs for the data quality results.
+        public let resultIds: [String]
+
+        @inlinable
+        public init(resultIds: [String]) {
+            self.resultIds = resultIds
+        }
+
+        public func validate(name: String) throws {
+            try self.resultIds.forEach {
+                try validate($0, name: "resultIds[]", parent: name, max: 255)
+                try validate($0, name: "resultIds[]", parent: name, min: 1)
+                try validate($0, name: "resultIds[]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.resultIds, name: "resultIds", parent: name, max: 100)
+            try self.validate(self.resultIds, name: "resultIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resultIds = "ResultIds"
+        }
+    }
+
+    public struct BatchGetDataQualityResultV2Response: AWSDecodableShape {
+        /// A list of DataQualityResultV2Item objects representing the data quality results.
+        public let results: [DataQualityResultV2Item]
+        /// A list of result IDs for which results were not found.
+        public let resultsNotFound: [String]?
+
+        @inlinable
+        public init(results: [DataQualityResultV2Item], resultsNotFound: [String]? = nil) {
             self.results = results
             self.resultsNotFound = resultsNotFound
         }
@@ -4522,6 +4837,24 @@ extension Glue {
             case name = "Name"
             case outputSchemas = "OutputSchemas"
             case table = "Table"
+        }
+    }
+
+    public struct CatalogDiscoveryError: AWSDecodableShape {
+        /// The code that identifies the problem.
+        public let errorCode: String?
+        /// A description of the problem.
+        public let errorMessage: String?
+
+        @inlinable
+        public init(errorCode: String? = nil, errorMessage: String? = nil) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
         }
     }
 
@@ -6800,6 +7133,8 @@ extension Glue {
     }
 
     public struct Crawler: AWSDecodableShape {
+        /// The ID of the Data Catalog in which the crawler's output is stored.
+        public let catalogId: String?
         /// A list of UTF-8 strings that specify the custom classifiers that are associated  with the crawler.
         public let classifiers: [String]?
         /// Crawler configuration information. This versioned JSON string allows users to specify aspects of a crawler's behavior. For more information, see Setting crawler configuration options.
@@ -6842,7 +7177,8 @@ extension Glue {
         public let version: Int64?
 
         @inlinable
-        public init(classifiers: [String]? = nil, configuration: String? = nil, crawlElapsedTime: Int64? = nil, crawlerSecurityConfiguration: String? = nil, creationTime: Date? = nil, databaseName: String? = nil, description: String? = nil, lakeFormationConfiguration: LakeFormationConfiguration? = nil, lastCrawl: LastCrawlInfo? = nil, lastUpdated: Date? = nil, lineageConfiguration: LineageConfiguration? = nil, name: String? = nil, recrawlPolicy: RecrawlPolicy? = nil, role: String? = nil, schedule: Schedule? = nil, schemaChangePolicy: SchemaChangePolicy? = nil, state: CrawlerState? = nil, tablePrefix: String? = nil, targets: CrawlerTargets? = nil, version: Int64? = nil) {
+        public init(catalogId: String? = nil, classifiers: [String]? = nil, configuration: String? = nil, crawlElapsedTime: Int64? = nil, crawlerSecurityConfiguration: String? = nil, creationTime: Date? = nil, databaseName: String? = nil, description: String? = nil, lakeFormationConfiguration: LakeFormationConfiguration? = nil, lastCrawl: LastCrawlInfo? = nil, lastUpdated: Date? = nil, lineageConfiguration: LineageConfiguration? = nil, name: String? = nil, recrawlPolicy: RecrawlPolicy? = nil, role: String? = nil, schedule: Schedule? = nil, schemaChangePolicy: SchemaChangePolicy? = nil, state: CrawlerState? = nil, tablePrefix: String? = nil, targets: CrawlerTargets? = nil, version: Int64? = nil) {
+            self.catalogId = catalogId
             self.classifiers = classifiers
             self.configuration = configuration
             self.crawlElapsedTime = crawlElapsedTime
@@ -6866,6 +7202,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogId = "CatalogId"
             case classifiers = "Classifiers"
             case configuration = "Configuration"
             case crawlElapsedTime = "CrawlElapsedTime"
@@ -6940,6 +7277,12 @@ extension Glue {
     }
 
     public struct CrawlerMetrics: AWSDecodableShape {
+        /// The number of assets created by this crawler.
+        public let assetsCreated: Int?
+        /// The number of assets deleted by this crawler.
+        public let assetsDeleted: Int?
+        /// The number of assets updated by this crawler.
+        public let assetsUpdated: Int?
         /// The name of the crawler.
         public let crawlerName: String?
         /// The duration of the crawler's most recent run, in seconds.
@@ -6958,7 +7301,10 @@ extension Glue {
         public let timeLeftSeconds: Double?
 
         @inlinable
-        public init(crawlerName: String? = nil, lastRuntimeSeconds: Double? = nil, medianRuntimeSeconds: Double? = nil, stillEstimating: Bool? = nil, tablesCreated: Int? = nil, tablesDeleted: Int? = nil, tablesUpdated: Int? = nil, timeLeftSeconds: Double? = nil) {
+        public init(assetsCreated: Int? = nil, assetsDeleted: Int? = nil, assetsUpdated: Int? = nil, crawlerName: String? = nil, lastRuntimeSeconds: Double? = nil, medianRuntimeSeconds: Double? = nil, stillEstimating: Bool? = nil, tablesCreated: Int? = nil, tablesDeleted: Int? = nil, tablesUpdated: Int? = nil, timeLeftSeconds: Double? = nil) {
+            self.assetsCreated = assetsCreated
+            self.assetsDeleted = assetsDeleted
+            self.assetsUpdated = assetsUpdated
             self.crawlerName = crawlerName
             self.lastRuntimeSeconds = lastRuntimeSeconds
             self.medianRuntimeSeconds = medianRuntimeSeconds
@@ -6970,6 +7316,9 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case assetsCreated = "AssetsCreated"
+            case assetsDeleted = "AssetsDeleted"
+            case assetsUpdated = "AssetsUpdated"
             case crawlerName = "CrawlerName"
             case lastRuntimeSeconds = "LastRuntimeSeconds"
             case medianRuntimeSeconds = "MedianRuntimeSeconds"
@@ -7008,19 +7357,22 @@ extension Glue {
         public let icebergTargets: [IcebergTarget]?
         /// Specifies JDBC targets.
         public let jdbcTargets: [JdbcTarget]?
+        /// Specifies lineage targets.
+        public let lineageTargets: [LineageTarget]?
         /// Specifies Amazon DocumentDB or MongoDB targets.
         public let mongoDBTargets: [MongoDBTarget]?
         /// Specifies Amazon Simple Storage Service (Amazon S3) targets.
         public let s3Targets: [S3Target]?
 
         @inlinable
-        public init(catalogTargets: [CatalogTarget]? = nil, deltaTargets: [DeltaTarget]? = nil, dynamoDBTargets: [DynamoDBTarget]? = nil, hudiTargets: [HudiTarget]? = nil, icebergTargets: [IcebergTarget]? = nil, jdbcTargets: [JdbcTarget]? = nil, mongoDBTargets: [MongoDBTarget]? = nil, s3Targets: [S3Target]? = nil) {
+        public init(catalogTargets: [CatalogTarget]? = nil, deltaTargets: [DeltaTarget]? = nil, dynamoDBTargets: [DynamoDBTarget]? = nil, hudiTargets: [HudiTarget]? = nil, icebergTargets: [IcebergTarget]? = nil, jdbcTargets: [JdbcTarget]? = nil, lineageTargets: [LineageTarget]? = nil, mongoDBTargets: [MongoDBTarget]? = nil, s3Targets: [S3Target]? = nil) {
             self.catalogTargets = catalogTargets
             self.deltaTargets = deltaTargets
             self.dynamoDBTargets = dynamoDBTargets
             self.hudiTargets = hudiTargets
             self.icebergTargets = icebergTargets
             self.jdbcTargets = jdbcTargets
+            self.lineageTargets = lineageTargets
             self.mongoDBTargets = mongoDBTargets
             self.s3Targets = s3Targets
         }
@@ -7038,6 +7390,7 @@ extension Glue {
             case hudiTargets = "HudiTargets"
             case icebergTargets = "IcebergTargets"
             case jdbcTargets = "JdbcTargets"
+            case lineageTargets = "LineageTargets"
             case mongoDBTargets = "MongoDBTargets"
             case s3Targets = "S3Targets"
         }
@@ -7329,6 +7682,8 @@ extension Glue {
     }
 
     public struct CreateCrawlerRequest: AWSEncodableShape {
+        /// The ID of the Data Catalog in which to store the crawler's output. If none is supplied, the Amazon Web Services account ID is used by default.
+        public let catalogId: String?
         /// A list of custom classifiers that the user has registered. By default, all built-in classifiers are included in a crawl, but these custom classifiers always override the default classifiers for a given classification.
         public let classifiers: [String]?
         /// Crawler configuration information. This versioned JSON string allows users to specify aspects of a crawler's behavior. For more information, see Setting crawler configuration options.
@@ -7361,7 +7716,8 @@ extension Glue {
         public let targets: CrawlerTargets
 
         @inlinable
-        public init(classifiers: [String]? = nil, configuration: String? = nil, crawlerSecurityConfiguration: String? = nil, databaseName: String? = nil, description: String? = nil, lakeFormationConfiguration: LakeFormationConfiguration? = nil, lineageConfiguration: LineageConfiguration? = nil, name: String, recrawlPolicy: RecrawlPolicy? = nil, role: String, schedule: String? = nil, schemaChangePolicy: SchemaChangePolicy? = nil, tablePrefix: String? = nil, tags: [String: String]? = nil, targets: CrawlerTargets) {
+        public init(catalogId: String? = nil, classifiers: [String]? = nil, configuration: String? = nil, crawlerSecurityConfiguration: String? = nil, databaseName: String? = nil, description: String? = nil, lakeFormationConfiguration: LakeFormationConfiguration? = nil, lineageConfiguration: LineageConfiguration? = nil, name: String, recrawlPolicy: RecrawlPolicy? = nil, role: String, schedule: String? = nil, schemaChangePolicy: SchemaChangePolicy? = nil, tablePrefix: String? = nil, tags: [String: String]? = nil, targets: CrawlerTargets) {
+            self.catalogId = catalogId
             self.classifiers = classifiers
             self.configuration = configuration
             self.crawlerSecurityConfiguration = crawlerSecurityConfiguration
@@ -7380,6 +7736,9 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.catalogId, name: "catalogId", parent: name, max: 255)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, min: 1)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.classifiers?.forEach {
                 try validate($0, name: "classifiers[]", parent: name, max: 255)
                 try validate($0, name: "classifiers[]", parent: name, min: 1)
@@ -7403,6 +7762,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogId = "CatalogId"
             case classifiers = "Classifiers"
             case configuration = "Configuration"
             case crawlerSecurityConfiguration = "CrawlerSecurityConfiguration"
@@ -7555,6 +7915,129 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+        }
+    }
+
+    public struct CreateDataQualityEvaluationConfigRequest: AWSEncodableShape {
+        /// A map of reference strings to additional data sources you can specify for an evaluation run.
+        public let additionalDataSources: [String: DataSource]?
+        /// Additional run options you can specify for an evaluation run.
+        public let additionalRunOptions: DataQualityEvaluationConfigAdditionalRunOptions?
+        /// A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+        public let clientToken: String?
+        /// The catalog, database, or table that the configuration applies to, as specified by Level.
+        public let dataSource: DataQualityEvaluationConfigDataSource
+        /// The time at which the schedule stops running, exclusive.
+        public let endAt: Date?
+        /// The Glue Data Catalog hierarchical level that the configuration applies to. Valid values are CATALOG, DATABASE, and TABLE.
+        public let level: DataQualityEvaluationConfigLevel
+        /// A built-in ruleset that profiles each table, used when RulesetName is not set. The default is SIMPLE. Choose from the following built-in rulesets:  SIMPLE  Row count and column count, completeness, minimum, and maximum for every column, mean, sum, and standard deviation for numeric columns, and column length for string columns.  ADVANCED  Every statistic in SIMPLE, plus distribution, uniqueness, and distinct values count.
+        public let managedRulesetName: DataQualityEvaluationConfigManagedRuleset?
+        /// A name for the data quality evaluation configuration. The name must be unique within your account.
+        public let name: String
+        /// The number of G.1X workers to be used in the run. The default is 5.
+        public let numberOfWorkers: Int?
+        /// The IAM role that evaluations assume. You can specify the role name or the role Amazon Resource Name (ARN). The role must allow the glue.amazonaws.com service principal to assume it, and needs permissions to read the catalog (glue:GetCatalog, glue:GetDatabase, glue:GetTable, glue:SearchTables, and glue:GetPartitions), read and create rulesets (glue:GetDataQualityRuleset and glue:CreateDataQualityRuleset), start evaluations (glue:StartDataQualityRulesetEvaluationRun, glue:PublishDataQuality, and iam:PassRole on the role itself), read the tables' data in Amazon S3, and write logs to Amazon CloudWatch Logs. If a catalog-level or database-level configuration applies to an Amazon S3 Tables catalog, the role also needs s3tables:ListTableBuckets and s3tables:ListTables. If you use Lake Formation, the role needs the DESCRIBE permission on the tables.
+        public let role: String
+        /// The name of a Data Quality Definition Language (DQDL) ruleset, containing analyzers, rules, or both, to evaluate tables with. You create the ruleset using the CreateDataQualityRuleset API. Specify either RulesetName or ManagedRulesetName, not both.
+        public let rulesetName: String?
+        /// A cron or rate expression, in UTC, for the SCHEDULE trigger, for example cron(0 6 * * ? *). The schedule can run at most once an hour.
+        public let scheduleExpression: String?
+        /// The time from which the schedule runs, inclusive.
+        public let startAt: Date?
+        /// A list of tags applied to the data quality evaluation configuration.
+        public let tags: [String: String]?
+        /// The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters TIMEOUT status. The default is 2,880 minutes (48 hours).
+        public let timeout: Int?
+        /// When the configuration evaluates tables. You can choose one or more triggers, and each table is evaluated at most once an hour. The default is ONCE. Choose from the following triggers:  ONCE  Evaluates each table one time, including when tables are added to a database or catalog.  SCHEDULE  Evaluates each table on the cron or rate expression in ScheduleExpression, between the optional StartAt and EndAt times.  METADATA_CHANGE  Evaluates a table whenever its Glue Data Catalog metadata changes, such as a schema change or an Apache Iceberg commit.
+        public let triggers: [DataQualityEvaluationConfigTrigger]?
+
+        @inlinable
+        public init(additionalDataSources: [String: DataSource]? = nil, additionalRunOptions: DataQualityEvaluationConfigAdditionalRunOptions? = nil, clientToken: String? = CreateDataQualityEvaluationConfigRequest.idempotencyToken(), dataSource: DataQualityEvaluationConfigDataSource, endAt: Date? = nil, level: DataQualityEvaluationConfigLevel, managedRulesetName: DataQualityEvaluationConfigManagedRuleset? = nil, name: String, numberOfWorkers: Int? = nil, role: String, rulesetName: String? = nil, scheduleExpression: String? = nil, startAt: Date? = nil, tags: [String: String]? = nil, timeout: Int? = nil, triggers: [DataQualityEvaluationConfigTrigger]? = nil) {
+            self.additionalDataSources = additionalDataSources
+            self.additionalRunOptions = additionalRunOptions
+            self.clientToken = clientToken
+            self.dataSource = dataSource
+            self.endAt = endAt
+            self.level = level
+            self.managedRulesetName = managedRulesetName
+            self.name = name
+            self.numberOfWorkers = numberOfWorkers
+            self.role = role
+            self.rulesetName = rulesetName
+            self.scheduleExpression = scheduleExpression
+            self.startAt = startAt
+            self.tags = tags
+            self.timeout = timeout
+            self.triggers = triggers
+        }
+
+        public func validate(name: String) throws {
+            try self.additionalDataSources?.forEach {
+                try validate($0.key, name: "additionalDataSources.key", parent: name, max: 255)
+                try validate($0.key, name: "additionalDataSources.key", parent: name, min: 1)
+                try validate($0.key, name: "additionalDataSources.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try $0.value.validate(name: "\(name).additionalDataSources[\"\($0.key)\"]")
+            }
+            try self.additionalRunOptions?.validate(name: "\(name).additionalRunOptions")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.dataSource.validate(name: "\(name).dataSource")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, max: 255)
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, min: 1)
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.scheduleExpression, name: "scheduleExpression", parent: name, max: 256)
+            try self.validate(self.scheduleExpression, name: "scheduleExpression", parent: name, min: 1)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.timeout, name: "timeout", parent: name, min: 1)
+            try self.validate(self.triggers, name: "triggers", parent: name, max: 3)
+            try self.validate(self.triggers, name: "triggers", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalDataSources = "AdditionalDataSources"
+            case additionalRunOptions = "AdditionalRunOptions"
+            case clientToken = "ClientToken"
+            case dataSource = "DataSource"
+            case endAt = "EndAt"
+            case level = "Level"
+            case managedRulesetName = "ManagedRulesetName"
+            case name = "Name"
+            case numberOfWorkers = "NumberOfWorkers"
+            case role = "Role"
+            case rulesetName = "RulesetName"
+            case scheduleExpression = "ScheduleExpression"
+            case startAt = "StartAt"
+            case tags = "Tags"
+            case timeout = "Timeout"
+            case triggers = "Triggers"
+        }
+    }
+
+    public struct CreateDataQualityEvaluationConfigResponse: AWSDecodableShape {
+        /// The evaluation run mode of the configuration's results, which is EVALUATION_CONFIG.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
+        /// The name of the data quality evaluation configuration.
+        public let name: String?
+
+        @inlinable
+        public init(evaluationRunMode: DataQualityEvaluationRunMode? = nil, name: String? = nil) {
+            self.evaluationRunMode = evaluationRunMode
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evaluationRunMode = "EvaluationRunMode"
             case name = "Name"
         }
     }
@@ -7728,7 +8211,7 @@ extension Glue {
             try self.validate(self.arguments, name: "arguments", parent: name, max: 100)
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, max: 255)
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, min: 1)
-            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^(\\w+\\.)+\\w+$")
+            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^((\\w+\\.)+\\w+|auto)$")
             try self.validate(self.publicKeys, name: "publicKeys", parent: name, max: 5)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/")
             try self.validate(self.securityConfiguration, name: "securityConfiguration", parent: name, max: 255)
@@ -7926,6 +8409,9 @@ extension Glue {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.glossaryIdentifier, name: "glossaryIdentifier", parent: name, max: 36)
+            try self.validate(self.glossaryIdentifier, name: "glossaryIdentifier", parent: name, min: 1)
+            try self.validate(self.glossaryIdentifier, name: "glossaryIdentifier", parent: name, pattern: "^[a-z0-9]+$")
             try self.validate(self.longDescription, name: "longDescription", parent: name, max: 4096)
             try self.validate(self.longDescription, name: "longDescription", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, max: 256)
@@ -8338,7 +8824,7 @@ extension Glue {
         public let executionClass: ExecutionClass?
         /// An ExecutionProperty specifying the maximum number of concurrent runs allowed for this job.
         public let executionProperty: ExecutionProperty?
-        /// In Spark jobs, GlueVersion determines the versions of Apache Spark and Python that Glue available in a job. The Python version indicates the version supported for jobs of type Spark.  Ray jobs should set GlueVersion to 4.0 or greater. However, the versions of Ray, Python and additional libraries available in your Ray job are determined by the Runtime parameter of the Job command. For more information about the available Glue versions and corresponding Spark and Python versions, see Glue version in the developer guide. Jobs that are created without specifying a Glue version default to Glue 5.1.
+        /// In Spark jobs, GlueVersion determines the versions of Apache Spark and Python that Glue available in a job. The Python version indicates the version supported for jobs of type Spark.  Ray jobs should set GlueVersion to 4.0 or greater. However, the versions of Ray, Python and additional libraries available in your Ray job are determined by the Runtime parameter of the Job command. For more information about the available Glue versions and corresponding Spark and Python versions, see Glue version in the developer guide. Jobs that are created without specifying a Glue version default to Glue 6.0. Set GlueVersion to auto to turn on automatic version upgrades for the job. For more information, see Automatic version upgrades for Glue jobs in the developer guide. For the job requirements, see Before you start.
         public let glueVersion: String?
         /// A mode that describes how a job was created. Valid values are:    SCRIPT - The job was created using the Glue Studio script editor.    VISUAL - The job was created using the Glue Studio visual editor.    NOTEBOOK - The job was created using an interactive sessions notebook.   When the JobMode field is missing or null, SCRIPT is assigned as the default value.
         public let jobMode: JobMode?
@@ -8370,7 +8856,7 @@ extension Glue {
         public let tags: [String: String]?
         /// The job timeout in minutes.  This is the maximum time that a job run can consume resources before it is terminated and enters TIMEOUT status. Jobs must have timeout values less than 7 days or 10080 minutes. Otherwise, the jobs will throw an exception. When the value is left blank, the timeout is defaulted to 2,880 minutes for Glue version 4.0 and earlier, or 480 minutes for Glue version 5.0 and later. Any existing Glue jobs that had a timeout value greater than 7 days will be defaulted to 7 days. For instance if you have specified a timeout of 20 days for a batch job, it will be stopped on the 7th day. For streaming jobs, if you have set up a maintenance window, it will be restarted during the maintenance window after 7 days.
         public let timeout: Int?
-        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.1X, G.2X, G.4X, G.8X or G.025X for Spark jobs. Accepts the value Z.2X for Ray jobs.   For the G.1X worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.2X worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.4X worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in the following Amazon Web Services Regions: US East (Ohio), US East (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific (Mumbai), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Canada (Central), Europe (Frankfurt), Europe (Ireland), Europe (London), Europe (Spain), Europe (Stockholm), and South America (São Paulo).   For the G.8X worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs, in the same Amazon Web Services Regions as supported for the G.4X worker type.   For the G.025X worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.   For the Z.2X worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.
+        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.025X, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray jobs.   For the G.025X worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.   For the G.1X worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.2X worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.4X worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.8X worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.12X worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.16X worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.1X worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.2X worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.4X worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.8X worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the Z.2X worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.
         public let workerType: WorkerType?
 
         @inlinable
@@ -8443,7 +8929,7 @@ extension Glue {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, max: 255)
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, min: 1)
-            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^(\\w+\\.)+\\w+$")
+            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^((\\w+\\.)+\\w+|auto)$")
             try self.validate(self.maintenanceWindow, name: "maintenanceWindow", parent: name, pattern: "^(Sun|Mon|Tue|Wed|Thu|Fri|Sat):([01]?[0-9]|2[0-3])$")
             try self.validate(self.name, name: "name", parent: name, max: 255)
             try self.validate(self.name, name: "name", parent: name, min: 1)
@@ -8579,7 +9065,7 @@ extension Glue {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, max: 255)
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, min: 1)
-            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^(\\w+\\.)+\\w+$")
+            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^((\\w+\\.)+\\w+|auto)$")
             try self.inputRecordTables.forEach {
                 try $0.validate(name: "\(name).inputRecordTables[]")
             }
@@ -9022,7 +9508,7 @@ extension Glue {
         public let tags: [String: String]?
         ///  The number of minutes before session times out. Default for Spark ETL jobs is 48 hours (2880 minutes). Consult the documentation for other job types.
         public let timeout: Int?
-        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.1X, G.2X, G.4X, or G.8X for Spark jobs. Accepts the value Z.2X for Ray notebooks.   For the G.1X worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.2X worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.4X worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in the following Amazon Web Services Regions: US East (Ohio), US East (N. Virginia), US West (Oregon), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Canada (Central), Europe (Frankfurt), Europe (Ireland), and Europe (Stockholm).   For the G.8X worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs, in the same Amazon Web Services Regions as supported for the G.4X worker type.   For the Z.2X worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.
+        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray notebooks.   For the G.1X worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.2X worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.4X worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.8X worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.12X worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.16X worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.1X worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.2X worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.4X worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.8X worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the Z.2X worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.
         public let workerType: WorkerType?
 
         @inlinable
@@ -9060,7 +9546,7 @@ extension Glue {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, max: 255)
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, min: 1)
-            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^(\\w+\\.)+\\w+$")
+            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^((\\w+\\.)+\\w+|auto)$")
             try self.validate(self.id, name: "id", parent: name, max: 255)
             try self.validate(self.id, name: "id", parent: name, min: 1)
             try self.validate(self.id, name: "id", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -9493,6 +9979,38 @@ extension Glue {
         }
     }
 
+    public struct CredentialBrokerProperties: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the credential broker OAuth credential provider used to obtain credentials for this connection.
+        public let credentialProviderArn: String?
+        /// The OAuth2 grant type the credential broker uses to obtain tokens. Must be one of CLIENT_CREDENTIALS, TOKEN_EXCHANGE, JWT_BEARER, or AUTHORIZATION_CODE.
+        public let oAuth2GrantType: OAuth2GrantType?
+        /// The list of OAuth scopes requested from the credential broker. If omitted, the credential provider's default scopes are used.
+        public let scopes: [String]?
+
+        @inlinable
+        public init(credentialProviderArn: String? = nil, oAuth2GrantType: OAuth2GrantType? = nil, scopes: [String]? = nil) {
+            self.credentialProviderArn = credentialProviderArn
+            self.oAuth2GrantType = oAuth2GrantType
+            self.scopes = scopes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.credentialProviderArn, name: "credentialProviderArn", parent: name, pattern: "^arn:aws[a-z0-9-]*:credentialbroker:[a-z0-9-]{1,64}:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}/credentialprovider/[a-z0-9]{1,64}$")
+            try self.scopes?.forEach {
+                try validate($0, name: "scopes[]", parent: name, max: 256)
+                try validate($0, name: "scopes[]", parent: name, min: 1)
+            }
+            try self.validate(self.scopes, name: "scopes", parent: name, max: 20)
+            try self.validate(self.scopes, name: "scopes", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case credentialProviderArn = "CredentialProviderArn"
+            case oAuth2GrantType = "OAuth2GrantType"
+            case scopes = "Scopes"
+        }
+    }
+
     public struct CsvClassifier: AWSDecodableShape {
         /// Enables the processing of files that contain only one column.
         public let allowSingleColumn: Bool?
@@ -9893,7 +10411,7 @@ extension Glue {
         }
     }
 
-    public struct DataQualityAggregatedMetrics: AWSDecodableShape {
+    public struct DataQualityAggregatedMetrics: AWSEncodableShape & AWSDecodableShape {
         /// The total number of rows that failed one or more data quality rules.
         public let totalRowsFailed: Double?
         /// The total number of rows that passed all applicable data quality rules.
@@ -9927,7 +10445,7 @@ extension Glue {
         }
     }
 
-    public struct DataQualityAnalyzerResult: AWSDecodableShape {
+    public struct DataQualityAnalyzerResult: AWSEncodableShape & AWSDecodableShape {
         /// A description of the data quality analyzer.
         public let description: String?
         /// A map of distribution metrics associated with the evaluation of the analyzer.
@@ -9948,12 +10466,51 @@ extension Glue {
             self.name = name
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 2048)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.evaluatedDistributions?.forEach {
+                try validate($0.key, name: "evaluatedDistributions.key", parent: name, max: 255)
+                try validate($0.key, name: "evaluatedDistributions.key", parent: name, min: 1)
+                try validate($0.key, name: "evaluatedDistributions.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try $0.value.validate(name: "\(name).evaluatedDistributions[\"\($0.key)\"]")
+            }
+            try self.evaluatedMetrics?.forEach {
+                try validate($0.key, name: "evaluatedMetrics.key", parent: name, max: 255)
+                try validate($0.key, name: "evaluatedMetrics.key", parent: name, min: 1)
+                try validate($0.key, name: "evaluatedMetrics.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.evaluationMessage, name: "evaluationMessage", parent: name, max: 2048)
+            try self.validate(self.evaluationMessage, name: "evaluationMessage", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case description = "Description"
             case evaluatedDistributions = "EvaluatedDistributions"
             case evaluatedMetrics = "EvaluatedMetrics"
             case evaluationMessage = "EvaluationMessage"
             case name = "Name"
+        }
+    }
+
+    public struct DataQualityConfigurationV2: AWSEncodableShape {
+        /// The observation mode for the run. Valid values are:    SCHEDULED     FIXED
+        public let observationMode: ObservationMode?
+        /// Whether observations are enabled for the run. Valid values are:    ALL     NONE
+        public let observationsEnabled: ObservationConfiguration?
+
+        @inlinable
+        public init(observationMode: ObservationMode? = nil, observationsEnabled: ObservationConfiguration? = nil) {
+            self.observationMode = observationMode
+            self.observationsEnabled = observationsEnabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case observationMode = "ObservationMode"
+            case observationsEnabled = "ObservationsEnabled"
         }
     }
 
@@ -9976,6 +10533,223 @@ extension Glue {
         private enum CodingKeys: String, CodingKey {
             case dataQualityEncryptionMode = "DataQualityEncryptionMode"
             case kmsKeyArn = "KmsKeyArn"
+        }
+    }
+
+    public struct DataQualityEvaluationConfigAdditionalRunOptions: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether to enable CloudWatch metrics.
+        public let cloudWatchMetricsEnabled: Bool?
+        /// Set the evaluation method for composite rules in the ruleset to ROW/COLUMN
+        public let compositeRuleEvaluationMethod: DQCompositeRuleEvaluationMethod?
+        /// A custom prefix for the CloudWatch log group names. When specified, evaluation run logs are written to /error and /output instead of the default /aws-glue/data-quality/error and /aws-glue/data-quality/output log groups.
+        public let customLogGroupPrefix: String?
+        /// The configuration for writing rule results to a Glue Data Catalog table.
+        public let dataQualityRuleResults: DataQualityRuleResultsOptions?
+        /// The observation mode for the evaluation run. Specifies how anomaly detection bounds are calculated.
+        public let observationMode: ObservationMode?
+        /// The configuration for writing observation results to a Glue Data Catalog table.
+        public let observationResults: ObservationResultsOptions?
+        /// The scope of the observation for the evaluation run. Specifies whether anomaly detection is enabled or disabled.
+        public let observationScope: ObservationConfiguration?
+        /// The configuration for writing profiling results to a Glue Data Catalog table.
+        public let profilingResults: ProfilingResultsOptions?
+        /// Prefix for Amazon S3 to store results.
+        public let resultsS3Prefix: String?
+        /// The configuration for writing row-level evaluation results to a Glue Data Catalog table.
+        public let rowLevelResults: RowLevelResultsOptions?
+
+        @inlinable
+        public init(cloudWatchMetricsEnabled: Bool? = nil, compositeRuleEvaluationMethod: DQCompositeRuleEvaluationMethod? = nil, customLogGroupPrefix: String? = nil, dataQualityRuleResults: DataQualityRuleResultsOptions? = nil, observationMode: ObservationMode? = nil, observationResults: ObservationResultsOptions? = nil, observationScope: ObservationConfiguration? = nil, profilingResults: ProfilingResultsOptions? = nil, resultsS3Prefix: String? = nil, rowLevelResults: RowLevelResultsOptions? = nil) {
+            self.cloudWatchMetricsEnabled = cloudWatchMetricsEnabled
+            self.compositeRuleEvaluationMethod = compositeRuleEvaluationMethod
+            self.customLogGroupPrefix = customLogGroupPrefix
+            self.dataQualityRuleResults = dataQualityRuleResults
+            self.observationMode = observationMode
+            self.observationResults = observationResults
+            self.observationScope = observationScope
+            self.profilingResults = profilingResults
+            self.resultsS3Prefix = resultsS3Prefix
+            self.rowLevelResults = rowLevelResults
+        }
+
+        public func validate(name: String) throws {
+            try self.dataQualityRuleResults?.validate(name: "\(name).dataQualityRuleResults")
+            try self.observationResults?.validate(name: "\(name).observationResults")
+            try self.profilingResults?.validate(name: "\(name).profilingResults")
+            try self.rowLevelResults?.validate(name: "\(name).rowLevelResults")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cloudWatchMetricsEnabled = "CloudWatchMetricsEnabled"
+            case compositeRuleEvaluationMethod = "CompositeRuleEvaluationMethod"
+            case customLogGroupPrefix = "CustomLogGroupPrefix"
+            case dataQualityRuleResults = "DataQualityRuleResults"
+            case observationMode = "ObservationMode"
+            case observationResults = "ObservationResults"
+            case observationScope = "ObservationScope"
+            case profilingResults = "ProfilingResults"
+            case resultsS3Prefix = "ResultsS3Prefix"
+            case rowLevelResults = "RowLevelResults"
+        }
+    }
+
+    public struct DataQualityEvaluationConfigDataSource: AWSEncodableShape & AWSDecodableShape {
+        /// The Glue Data Catalog tables that the configuration applies to.
+        public let glueTables: DataQualityEvaluationConfigGlueTables?
+
+        @inlinable
+        public init(glueTables: DataQualityEvaluationConfigGlueTables? = nil) {
+            self.glueTables = glueTables
+        }
+
+        public func validate(name: String) throws {
+            try self.glueTables?.validate(name: "\(name).glueTables")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case glueTables = "GlueTables"
+        }
+    }
+
+    public struct DataQualityEvaluationConfigGlueTables: AWSEncodableShape & AWSDecodableShape {
+        /// Options for reading the table. The following keys are supported:    pushDownPredicate: to filter on partitions without having to list and read all the files in your dataset.    catalogPartitionPredicate: to use server-side partition pruning using partition indexes in the Glue Data Catalog.
+        public let additionalOptions: [String: String]?
+        /// A unique identifier for the Glue Data Catalog.
+        public let catalogId: String
+        /// The name of the connection to the Glue Data Catalog.
+        public let connectionName: String?
+        /// A database name in the Glue Data Catalog.
+        public let databaseName: String?
+        /// SQL Query of SparkSQL format that can be used to pre-process the data for the table in Glue Data Catalog, before running the Data Quality Operation. For the CATALOG and DATABASE levels, use the {{DATABASE_NAME}} and {{TABLE_NAME}} placeholders, which are filled in for each table.
+        public let preProcessingQuery: String?
+        /// For the CATALOG and DATABASE levels, a glob pattern, such as orders_*, that selects tables. If you don't specify a pattern, every table at the level is in scope. For the TABLE level, the name of the table.
+        public let tableNamePattern: String?
+
+        @inlinable
+        public init(additionalOptions: [String: String]? = nil, catalogId: String, connectionName: String? = nil, databaseName: String? = nil, preProcessingQuery: String? = nil, tableNamePattern: String? = nil) {
+            self.additionalOptions = additionalOptions
+            self.catalogId = catalogId
+            self.connectionName = connectionName
+            self.databaseName = databaseName
+            self.preProcessingQuery = preProcessingQuery
+            self.tableNamePattern = tableNamePattern
+        }
+
+        public func validate(name: String) throws {
+            try self.additionalOptions?.forEach {
+                try validate($0.key, name: "additionalOptions.key", parent: name, max: 255)
+                try validate($0.key, name: "additionalOptions.key", parent: name, min: 1)
+                try validate($0.key, name: "additionalOptions.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try validate($0.value, name: "additionalOptions[\"\($0.key)\"]", parent: name, max: 2048)
+                try validate($0.value, name: "additionalOptions[\"\($0.key)\"]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            }
+            try self.validate(self.additionalOptions, name: "additionalOptions", parent: name, max: 10)
+            try self.validate(self.additionalOptions, name: "additionalOptions", parent: name, min: 1)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, max: 255)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, min: 1)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.connectionName, name: "connectionName", parent: name, max: 255)
+            try self.validate(self.connectionName, name: "connectionName", parent: name, min: 1)
+            try self.validate(self.connectionName, name: "connectionName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.databaseName, name: "databaseName", parent: name, max: 255)
+            try self.validate(self.databaseName, name: "databaseName", parent: name, min: 1)
+            try self.validate(self.databaseName, name: "databaseName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.preProcessingQuery, name: "preProcessingQuery", parent: name, max: 51200)
+            try self.validate(self.preProcessingQuery, name: "preProcessingQuery", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.validate(self.tableNamePattern, name: "tableNamePattern", parent: name, max: 255)
+            try self.validate(self.tableNamePattern, name: "tableNamePattern", parent: name, min: 1)
+            try self.validate(self.tableNamePattern, name: "tableNamePattern", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalOptions = "AdditionalOptions"
+            case catalogId = "CatalogId"
+            case connectionName = "ConnectionName"
+            case databaseName = "DatabaseName"
+            case preProcessingQuery = "PreProcessingQuery"
+            case tableNamePattern = "TableNamePattern"
+        }
+    }
+
+    public struct DataQualityEvaluationConfigListDataSource: AWSDecodableShape {
+        /// The Glue Data Catalog tables that the configuration applies to.
+        public let glueTables: DataQualityEvaluationConfigListGlueTables?
+
+        @inlinable
+        public init(glueTables: DataQualityEvaluationConfigListGlueTables? = nil) {
+            self.glueTables = glueTables
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case glueTables = "GlueTables"
+        }
+    }
+
+    public struct DataQualityEvaluationConfigListDetails: AWSDecodableShape {
+        /// The time when the configuration was created.
+        public let createdOn: Date?
+        /// The catalog, database, or table that the configuration applies to.
+        public let dataSource: DataQualityEvaluationConfigListDataSource?
+        /// The evaluation run mode of the configuration's results, which is EVALUATION_CONFIG.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
+        /// The time when the configuration was last modified.
+        public let lastModifiedOn: Date?
+        /// The Glue Data Catalog hierarchical level that the configuration applies to.
+        public let level: DataQualityEvaluationConfigLevel?
+        /// The built-in ruleset that tables are evaluated with.
+        public let managedRulesetName: DataQualityEvaluationConfigManagedRuleset?
+        /// The name of the data quality evaluation configuration.
+        public let name: String?
+        /// Specifies whether evaluations are paused.
+        public let pauseRuns: Bool?
+        /// The name of the data quality ruleset that tables are evaluated with.
+        public let rulesetName: String?
+
+        @inlinable
+        public init(createdOn: Date? = nil, dataSource: DataQualityEvaluationConfigListDataSource? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, lastModifiedOn: Date? = nil, level: DataQualityEvaluationConfigLevel? = nil, managedRulesetName: DataQualityEvaluationConfigManagedRuleset? = nil, name: String? = nil, pauseRuns: Bool? = nil, rulesetName: String? = nil) {
+            self.createdOn = createdOn
+            self.dataSource = dataSource
+            self.evaluationRunMode = evaluationRunMode
+            self.lastModifiedOn = lastModifiedOn
+            self.level = level
+            self.managedRulesetName = managedRulesetName
+            self.name = name
+            self.pauseRuns = pauseRuns
+            self.rulesetName = rulesetName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdOn = "CreatedOn"
+            case dataSource = "DataSource"
+            case evaluationRunMode = "EvaluationRunMode"
+            case lastModifiedOn = "LastModifiedOn"
+            case level = "Level"
+            case managedRulesetName = "ManagedRulesetName"
+            case name = "Name"
+            case pauseRuns = "PauseRuns"
+            case rulesetName = "RulesetName"
+        }
+    }
+
+    public struct DataQualityEvaluationConfigListGlueTables: AWSDecodableShape {
+        /// A unique identifier for the Glue Data Catalog.
+        public let catalogId: String
+        /// A database name in the Glue Data Catalog.
+        public let databaseName: String?
+        /// For the CATALOG and DATABASE levels, a glob pattern, such as orders_*, that selects tables. If you don't specify a pattern, every table at the level is in scope. For the TABLE level, the name of the table.
+        public let tableNamePattern: String?
+
+        @inlinable
+        public init(catalogId: String, databaseName: String? = nil, tableNamePattern: String? = nil) {
+            self.catalogId = catalogId
+            self.databaseName = databaseName
+            self.tableNamePattern = tableNamePattern
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogId = "CatalogId"
+            case databaseName = "DatabaseName"
+            case tableNamePattern = "TableNamePattern"
         }
     }
 
@@ -10033,6 +10807,38 @@ extension Glue {
             case profilingResults = "ProfilingResults"
             case resultsS3Prefix = "ResultsS3Prefix"
             case rowLevelResults = "RowLevelResults"
+        }
+    }
+
+    public struct DataQualityExport: AWSEncodableShape & AWSDecodableShape {
+        /// Whether data quality results are exported to S3 Tables. Valid values are ENABLED and DISABLED.
+        public let s3TablesExport: ExportSetting?
+
+        @inlinable
+        public init(s3TablesExport: ExportSetting? = nil) {
+            self.s3TablesExport = s3TablesExport
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3TablesExport = "S3TablesExport"
+        }
+    }
+
+    public struct DataQualityExportResult: AWSDecodableShape {
+        /// Whether data quality results are exported to S3 Tables. Valid values are ENABLED and DISABLED.
+        public let s3TablesExport: ExportSetting?
+        /// The current state of the data quality results export to S3 Tables. Data quality results are exported as they are produced, so this export has no ENABLING state.
+        public let s3TablesExportState: S3TablesExportState?
+
+        @inlinable
+        public init(s3TablesExport: ExportSetting? = nil, s3TablesExportState: S3TablesExportState? = nil) {
+            self.s3TablesExport = s3TablesExport
+            self.s3TablesExportState = s3TablesExportState
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3TablesExport = "S3TablesExport"
+            case s3TablesExportState = "S3TablesExportState"
         }
     }
 
@@ -10096,7 +10902,7 @@ extension Glue {
         }
     }
 
-    public struct DataQualityMetricValues: AWSDecodableShape {
+    public struct DataQualityMetricValues: AWSEncodableShape & AWSDecodableShape {
         /// The actual value of the data quality metric.
         public let actualValue: Double?
         /// The expected value of the data quality metric according to the analysis of historical data.
@@ -10122,7 +10928,7 @@ extension Glue {
         }
     }
 
-    public struct DataQualityObservation: AWSDecodableShape {
+    public struct DataQualityObservation: AWSEncodableShape & AWSDecodableShape {
         /// A description of the data quality observation.
         public let description: String?
         /// An object of type MetricBasedObservation representing the observation that is based on evaluated data quality metrics.
@@ -10132,6 +10938,12 @@ extension Glue {
         public init(description: String? = nil, metricBasedObservation: MetricBasedObservation? = nil) {
             self.description = description
             self.metricBasedObservation = metricBasedObservation
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 2048)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.metricBasedObservation?.validate(name: "\(name).metricBasedObservation")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -10147,15 +10959,19 @@ extension Glue {
         public let analyzerResults: [DataQualityAnalyzerResult]?
         /// The date and time when this data quality run completed.
         public let completedOn: Date?
+        /// The name of the data quality evaluation configuration that started the evaluation run, returned when EvaluationRunMode is EVALUATION_CONFIG.
+        public let dataQualityEvaluationConfig: String?
         /// The table associated with the data quality result, if any.
         public let dataSource: DataSource?
         /// In the context of a job in Glue Studio, each node in the canvas is typically assigned some sort of name and data quality nodes will have names. In the case of multiple nodes, the evaluationContext can differentiate the nodes.
         public let evaluationContext: String?
+        /// How the evaluation run that produced the result started: ON_DEMAND for a run started by StartDataQualityRulesetEvaluationRun, or EVALUATION_CONFIG for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
         /// The job name associated with the data quality result, if any.
         public let jobName: String?
         /// The job run ID associated with the data quality result, if any.
         public let jobRunId: String?
-        /// A list of DataQualityObservation objects representing the observations generated after evaluating the rules and analyzers.
+        /// A list of DataQualityObservation objects representing the anomaly detection observations generated after evaluating the rules and analyzers.
         public let observations: [DataQualityObservation]?
         /// The Profile ID for the data quality result.
         public let profileId: String?
@@ -10173,12 +10989,14 @@ extension Glue {
         public let startedOn: Date?
 
         @inlinable
-        public init(aggregatedMetrics: DataQualityAggregatedMetrics? = nil, analyzerResults: [DataQualityAnalyzerResult]? = nil, completedOn: Date? = nil, dataSource: DataSource? = nil, evaluationContext: String? = nil, jobName: String? = nil, jobRunId: String? = nil, observations: [DataQualityObservation]? = nil, profileId: String? = nil, resultId: String? = nil, ruleResults: [DataQualityRuleResult]? = nil, rulesetEvaluationRunId: String? = nil, rulesetName: String? = nil, score: Double? = nil, startedOn: Date? = nil) {
+        public init(aggregatedMetrics: DataQualityAggregatedMetrics? = nil, analyzerResults: [DataQualityAnalyzerResult]? = nil, completedOn: Date? = nil, dataQualityEvaluationConfig: String? = nil, dataSource: DataSource? = nil, evaluationContext: String? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, jobName: String? = nil, jobRunId: String? = nil, observations: [DataQualityObservation]? = nil, profileId: String? = nil, resultId: String? = nil, ruleResults: [DataQualityRuleResult]? = nil, rulesetEvaluationRunId: String? = nil, rulesetName: String? = nil, score: Double? = nil, startedOn: Date? = nil) {
             self.aggregatedMetrics = aggregatedMetrics
             self.analyzerResults = analyzerResults
             self.completedOn = completedOn
+            self.dataQualityEvaluationConfig = dataQualityEvaluationConfig
             self.dataSource = dataSource
             self.evaluationContext = evaluationContext
+            self.evaluationRunMode = evaluationRunMode
             self.jobName = jobName
             self.jobRunId = jobRunId
             self.observations = observations
@@ -10195,8 +11013,10 @@ extension Glue {
             case aggregatedMetrics = "AggregatedMetrics"
             case analyzerResults = "AnalyzerResults"
             case completedOn = "CompletedOn"
+            case dataQualityEvaluationConfig = "DataQualityEvaluationConfig"
             case dataSource = "DataSource"
             case evaluationContext = "EvaluationContext"
+            case evaluationRunMode = "EvaluationRunMode"
             case jobName = "JobName"
             case jobRunId = "JobRunId"
             case observations = "Observations"
@@ -10211,8 +11031,12 @@ extension Glue {
     }
 
     public struct DataQualityResultDescription: AWSDecodableShape {
+        /// The name of the data quality evaluation configuration that started the evaluation run, returned when EvaluationRunMode is EVALUATION_CONFIG.
+        public let dataQualityEvaluationConfig: String?
         /// The table name associated with the data quality result.
         public let dataSource: DataSource?
+        /// How the evaluation run that produced the result started: ON_DEMAND for a run started by StartDataQualityRulesetEvaluationRun, or EVALUATION_CONFIG for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
         /// The job name associated with the data quality result.
         public let jobName: String?
         /// The job run ID associated with the data quality result.
@@ -10223,8 +11047,10 @@ extension Glue {
         public let startedOn: Date?
 
         @inlinable
-        public init(dataSource: DataSource? = nil, jobName: String? = nil, jobRunId: String? = nil, resultId: String? = nil, startedOn: Date? = nil) {
+        public init(dataQualityEvaluationConfig: String? = nil, dataSource: DataSource? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, jobName: String? = nil, jobRunId: String? = nil, resultId: String? = nil, startedOn: Date? = nil) {
+            self.dataQualityEvaluationConfig = dataQualityEvaluationConfig
             self.dataSource = dataSource
+            self.evaluationRunMode = evaluationRunMode
             self.jobName = jobName
             self.jobRunId = jobRunId
             self.resultId = resultId
@@ -10232,7 +11058,9 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case dataQualityEvaluationConfig = "DataQualityEvaluationConfig"
             case dataSource = "DataSource"
+            case evaluationRunMode = "EvaluationRunMode"
             case jobName = "JobName"
             case jobRunId = "JobRunId"
             case resultId = "ResultId"
@@ -10241,8 +11069,12 @@ extension Glue {
     }
 
     public struct DataQualityResultFilterCriteria: AWSEncodableShape {
+        /// Filter results by the evaluation configuration name which started the evaluation run.
+        public let dataQualityEvaluationConfig: String?
         /// Filter results by the specified data source. For example, retrieving all results for an Glue table.
         public let dataSource: DataSource?
+        /// Filter results by how their evaluation run started: ON_DEMAND or EVALUATION_CONFIG. Results that no evaluation run produced match neither value.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
         /// Filter results by the specified job name.
         public let jobName: String?
         /// Filter results by the specified job run ID.
@@ -10253,8 +11085,10 @@ extension Glue {
         public let startedBefore: Date?
 
         @inlinable
-        public init(dataSource: DataSource? = nil, jobName: String? = nil, jobRunId: String? = nil, startedAfter: Date? = nil, startedBefore: Date? = nil) {
+        public init(dataQualityEvaluationConfig: String? = nil, dataSource: DataSource? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, jobName: String? = nil, jobRunId: String? = nil, startedAfter: Date? = nil, startedBefore: Date? = nil) {
+            self.dataQualityEvaluationConfig = dataQualityEvaluationConfig
             self.dataSource = dataSource
+            self.evaluationRunMode = evaluationRunMode
             self.jobName = jobName
             self.jobRunId = jobRunId
             self.startedAfter = startedAfter
@@ -10262,6 +11096,9 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.dataQualityEvaluationConfig, name: "dataQualityEvaluationConfig", parent: name, max: 255)
+            try self.validate(self.dataQualityEvaluationConfig, name: "dataQualityEvaluationConfig", parent: name, min: 1)
+            try self.validate(self.dataQualityEvaluationConfig, name: "dataQualityEvaluationConfig", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.dataSource?.validate(name: "\(name).dataSource")
             try self.validate(self.jobName, name: "jobName", parent: name, max: 255)
             try self.validate(self.jobName, name: "jobName", parent: name, min: 1)
@@ -10272,11 +11109,191 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case dataQualityEvaluationConfig = "DataQualityEvaluationConfig"
             case dataSource = "DataSource"
+            case evaluationRunMode = "EvaluationRunMode"
             case jobName = "JobName"
             case jobRunId = "JobRunId"
             case startedAfter = "StartedAfter"
             case startedBefore = "StartedBefore"
+        }
+    }
+
+    public struct DataQualityResultV2Item: AWSDecodableShape {
+        /// A summary of DataQualityAggregatedMetrics objects showing the total counts of processed rows and rules, including their pass/fail statistics based on row-level results.
+        public let aggregatedMetrics: DataQualityAggregatedMetrics?
+        /// A list of DataQualityAnalyzerResult objects representing the results for each analyzer.
+        public let analyzerResults: [DataQualityAnalyzerResult]?
+        /// The name of the data quality evaluation configuration that started the evaluation run, returned when EvaluationRunMode is EVALUATION_CONFIG.
+        public let dataQualityEvaluationConfig: String?
+        /// The table associated with the data quality result, if any.
+        public let dataSource: DataSource?
+        /// A map of user-provided descriptors that add contextual metadata and configuration to the data quality result, such as database name, table name, team, or environment.
+        public let descriptors: [String: String]?
+        /// A map of platform-specific identifiers, such as cluster, application, workgroup, or project IDs, that identify where the data quality evaluation ran.
+        public let dimensions: [String: String]?
+        /// The evaluation context for the data quality result. This value identifies a specific data quality result, or a series of related results, within a run.
+        public let evaluationContext: String?
+        /// How the evaluation run that produced the result started: ON_DEMAND for a run started by StartDataQualityRulesetEvaluationRun, or EVALUATION_CONFIG for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
+        /// The date and time when this data quality run completed.
+        public let executionCompletedOn: Date?
+        /// The date and time when this data quality run started.
+        public let executionStartedOn: Date?
+        /// A list of DataQualityObservation objects representing the anomaly detection observations generated after evaluating the rules and analyzers.
+        public let observations: [DataQualityObservation]?
+        /// A unique result ID for the data quality result.
+        public let resultId: String
+        /// The date and time when this data quality result was published.
+        public let resultPublishedOn: Date?
+        /// A list of DataQualityRuleResult objects representing the results for each rule.
+        public let ruleResults: [DataQualityRuleResult]?
+        /// The name of the ruleset associated with the data quality result.
+        public let rulesetName: String?
+        /// An aggregate data quality score. Represents the ratio of rules that passed to the total number of rules.
+        public let score: Double?
+        /// A map of tags associated with the data quality result.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(aggregatedMetrics: DataQualityAggregatedMetrics? = nil, analyzerResults: [DataQualityAnalyzerResult]? = nil, dataQualityEvaluationConfig: String? = nil, dataSource: DataSource? = nil, descriptors: [String: String]? = nil, dimensions: [String: String]? = nil, evaluationContext: String? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, executionCompletedOn: Date? = nil, executionStartedOn: Date? = nil, observations: [DataQualityObservation]? = nil, resultId: String, resultPublishedOn: Date? = nil, ruleResults: [DataQualityRuleResult]? = nil, rulesetName: String? = nil, score: Double? = nil, tags: [String: String]? = nil) {
+            self.aggregatedMetrics = aggregatedMetrics
+            self.analyzerResults = analyzerResults
+            self.dataQualityEvaluationConfig = dataQualityEvaluationConfig
+            self.dataSource = dataSource
+            self.descriptors = descriptors
+            self.dimensions = dimensions
+            self.evaluationContext = evaluationContext
+            self.evaluationRunMode = evaluationRunMode
+            self.executionCompletedOn = executionCompletedOn
+            self.executionStartedOn = executionStartedOn
+            self.observations = observations
+            self.resultId = resultId
+            self.resultPublishedOn = resultPublishedOn
+            self.ruleResults = ruleResults
+            self.rulesetName = rulesetName
+            self.score = score
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregatedMetrics = "AggregatedMetrics"
+            case analyzerResults = "AnalyzerResults"
+            case dataQualityEvaluationConfig = "DataQualityEvaluationConfig"
+            case dataSource = "DataSource"
+            case descriptors = "Descriptors"
+            case dimensions = "Dimensions"
+            case evaluationContext = "EvaluationContext"
+            case evaluationRunMode = "EvaluationRunMode"
+            case executionCompletedOn = "ExecutionCompletedOn"
+            case executionStartedOn = "ExecutionStartedOn"
+            case observations = "Observations"
+            case resultId = "ResultId"
+            case resultPublishedOn = "ResultPublishedOn"
+            case ruleResults = "RuleResults"
+            case rulesetName = "RulesetName"
+            case score = "Score"
+            case tags = "Tags"
+        }
+    }
+
+    public struct DataQualityResultsV2Description: AWSDecodableShape {
+        /// The name of the data quality evaluation configuration that started the evaluation run, returned when EvaluationRunMode is EVALUATION_CONFIG.
+        public let dataQualityEvaluationConfig: String?
+        /// The table associated with the data quality result, if any.
+        public let dataSource: DataSource?
+        /// A map of user-provided descriptors that add contextual metadata and configuration to the data quality result, such as database name, table name, team, or environment.
+        public let descriptors: [String: String]?
+        /// A map of platform-specific identifiers, such as cluster, application, workgroup, or project IDs, that identify where the data quality evaluation ran.
+        public let dimensions: [String: String]?
+        /// The evaluation context for the data quality result. This value identifies a specific data quality result, or a series of related results, within a run.
+        public let evaluationContext: String?
+        /// How the evaluation run that produced the result started: ON_DEMAND for a run started by StartDataQualityRulesetEvaluationRun, or EVALUATION_CONFIG for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
+        /// The unique result ID for this data quality result.
+        public let resultId: String?
+        /// The date and time when this data quality result was published.
+        public let resultPublishedOn: Date?
+
+        @inlinable
+        public init(dataQualityEvaluationConfig: String? = nil, dataSource: DataSource? = nil, descriptors: [String: String]? = nil, dimensions: [String: String]? = nil, evaluationContext: String? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, resultId: String? = nil, resultPublishedOn: Date? = nil) {
+            self.dataQualityEvaluationConfig = dataQualityEvaluationConfig
+            self.dataSource = dataSource
+            self.descriptors = descriptors
+            self.dimensions = dimensions
+            self.evaluationContext = evaluationContext
+            self.evaluationRunMode = evaluationRunMode
+            self.resultId = resultId
+            self.resultPublishedOn = resultPublishedOn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataQualityEvaluationConfig = "DataQualityEvaluationConfig"
+            case dataSource = "DataSource"
+            case descriptors = "Descriptors"
+            case dimensions = "Dimensions"
+            case evaluationContext = "EvaluationContext"
+            case evaluationRunMode = "EvaluationRunMode"
+            case resultId = "ResultId"
+            case resultPublishedOn = "ResultPublishedOn"
+        }
+    }
+
+    public struct DataQualityResultsV2FilterCriteria: AWSEncodableShape {
+        /// Filter results by the evaluation configuration name which started the evaluation run.
+        public let dataQualityEvaluationConfig: String?
+        /// The data source used to filter the results. For example, you can retrieve all results for an Glue table. DatabaseName and TableName are required. If you omit CatalogId, the catalog of the calling account is used. When you filter by data source, a page of results can be empty but still include a NextToken. Keep requesting pages until NextToken is absent.
+        public let dataSource: DataSource?
+        /// The platform dimensions to filter results by.
+        public let dimensions: [String: String]?
+        /// The evaluation context to filter results by.
+        public let evaluationContext: String?
+        /// Filter results by how their evaluation run started: ON_DEMAND or EVALUATION_CONFIG. Results that no evaluation run produced match neither value.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
+        /// The time after which to include published results.
+        public let publishedAfter: Date?
+        /// The time before which to include published results.
+        public let publishedBefore: Date?
+
+        @inlinable
+        public init(dataQualityEvaluationConfig: String? = nil, dataSource: DataSource? = nil, dimensions: [String: String]? = nil, evaluationContext: String? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, publishedAfter: Date? = nil, publishedBefore: Date? = nil) {
+            self.dataQualityEvaluationConfig = dataQualityEvaluationConfig
+            self.dataSource = dataSource
+            self.dimensions = dimensions
+            self.evaluationContext = evaluationContext
+            self.evaluationRunMode = evaluationRunMode
+            self.publishedAfter = publishedAfter
+            self.publishedBefore = publishedBefore
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataQualityEvaluationConfig, name: "dataQualityEvaluationConfig", parent: name, max: 255)
+            try self.validate(self.dataQualityEvaluationConfig, name: "dataQualityEvaluationConfig", parent: name, min: 1)
+            try self.validate(self.dataQualityEvaluationConfig, name: "dataQualityEvaluationConfig", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.dataSource?.validate(name: "\(name).dataSource")
+            try self.dimensions?.forEach {
+                try validate($0.key, name: "dimensions.key", parent: name, max: 255)
+                try validate($0.key, name: "dimensions.key", parent: name, min: 1)
+                try validate($0.key, name: "dimensions.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try validate($0.value, name: "dimensions[\"\($0.key)\"]", parent: name, max: 255)
+                try validate($0.value, name: "dimensions[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "dimensions[\"\($0.key)\"]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.dimensions, name: "dimensions", parent: name, max: 10)
+            try self.validate(self.dimensions, name: "dimensions", parent: name, min: 1)
+            try self.validate(self.evaluationContext, name: "evaluationContext", parent: name, max: 255)
+            try self.validate(self.evaluationContext, name: "evaluationContext", parent: name, min: 1)
+            try self.validate(self.evaluationContext, name: "evaluationContext", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataQualityEvaluationConfig = "DataQualityEvaluationConfig"
+            case dataSource = "DataSource"
+            case dimensions = "Dimensions"
+            case evaluationContext = "EvaluationContext"
+            case evaluationRunMode = "EvaluationRunMode"
+            case publishedAfter = "PublishedAfter"
+            case publishedBefore = "PublishedBefore"
         }
     }
 
@@ -10354,7 +11371,7 @@ extension Glue {
         }
     }
 
-    public struct DataQualityRuleResult: AWSDecodableShape {
+    public struct DataQualityRuleResult: AWSEncodableShape & AWSDecodableShape {
         /// A description of the data quality rule.
         public let description: String?
         /// A map of metrics associated with the evaluation of the rule.
@@ -10382,6 +11399,36 @@ extension Glue {
             self.name = name
             self.result = result
             self.ruleMetrics = ruleMetrics
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 2048)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.evaluatedMetrics?.forEach {
+                try validate($0.key, name: "evaluatedMetrics.key", parent: name, max: 255)
+                try validate($0.key, name: "evaluatedMetrics.key", parent: name, min: 1)
+                try validate($0.key, name: "evaluatedMetrics.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.evaluatedRule, name: "evaluatedRule", parent: name, max: 2048)
+            try self.validate(self.evaluatedRule, name: "evaluatedRule", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.validate(self.evaluationMessage, name: "evaluationMessage", parent: name, max: 2048)
+            try self.validate(self.evaluationMessage, name: "evaluationMessage", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.labels?.forEach {
+                try validate($0.key, name: "labels.key", parent: name, max: 255)
+                try validate($0.key, name: "labels.key", parent: name, min: 1)
+                try validate($0.key, name: "labels.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try validate($0.value, name: "labels[\"\($0.key)\"]", parent: name, max: 255)
+                try validate($0.value, name: "labels[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "labels[\"\($0.key)\"]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.ruleMetrics?.forEach {
+                try validate($0.key, name: "ruleMetrics.key", parent: name, max: 255)
+                try validate($0.key, name: "ruleMetrics.key", parent: name, min: 1)
+                try validate($0.key, name: "ruleMetrics.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -10661,6 +11708,55 @@ extension Glue {
             case catalogId = "CatalogId"
             case databaseName = "DatabaseName"
             case tableName = "TableName"
+        }
+    }
+
+    public struct DataQualityTelemetry: AWSEncodableShape {
+        public let engine: DataQualityEngine?
+        public let flagsEnabled: [String: String]?
+        public let hostRuntimeVersion: String?
+        public let libraryVersion: String?
+        public let sparkVersion: String?
+        public let vcpuHours: Double?
+
+        @inlinable
+        public init(engine: DataQualityEngine? = nil, flagsEnabled: [String: String]? = nil, hostRuntimeVersion: String? = nil, libraryVersion: String? = nil, sparkVersion: String? = nil, vcpuHours: Double? = nil) {
+            self.engine = engine
+            self.flagsEnabled = flagsEnabled
+            self.hostRuntimeVersion = hostRuntimeVersion
+            self.libraryVersion = libraryVersion
+            self.sparkVersion = sparkVersion
+            self.vcpuHours = vcpuHours
+        }
+
+        public func validate(name: String) throws {
+            try self.flagsEnabled?.forEach {
+                try validate($0.key, name: "flagsEnabled.key", parent: name, max: 255)
+                try validate($0.key, name: "flagsEnabled.key", parent: name, min: 1)
+                try validate($0.key, name: "flagsEnabled.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try validate($0.value, name: "flagsEnabled[\"\($0.key)\"]", parent: name, max: 255)
+                try validate($0.value, name: "flagsEnabled[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "flagsEnabled[\"\($0.key)\"]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.flagsEnabled, name: "flagsEnabled", parent: name, max: 30)
+            try self.validate(self.hostRuntimeVersion, name: "hostRuntimeVersion", parent: name, max: 255)
+            try self.validate(self.hostRuntimeVersion, name: "hostRuntimeVersion", parent: name, min: 1)
+            try self.validate(self.hostRuntimeVersion, name: "hostRuntimeVersion", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.libraryVersion, name: "libraryVersion", parent: name, max: 255)
+            try self.validate(self.libraryVersion, name: "libraryVersion", parent: name, min: 1)
+            try self.validate(self.libraryVersion, name: "libraryVersion", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.sparkVersion, name: "sparkVersion", parent: name, max: 255)
+            try self.validate(self.sparkVersion, name: "sparkVersion", parent: name, min: 1)
+            try self.validate(self.sparkVersion, name: "sparkVersion", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case engine = "Engine"
+            case flagsEnabled = "FlagsEnabled"
+            case hostRuntimeVersion = "HostRuntimeVersion"
+            case libraryVersion = "LibraryVersion"
+            case sparkVersion = "SparkVersion"
+            case vcpuHours = "VcpuHours"
         }
     }
 
@@ -10989,33 +12085,6 @@ extension Glue {
         public init() {}
     }
 
-    public struct DeleteAssetTypeRequest: AWSEncodableShape {
-        /// The identifier of the asset type to delete.
-        public let identifier: String
-
-        @inlinable
-        public init(identifier: String) {
-            self.identifier = identifier
-        }
-
-        public func encode(to encoder: Encoder) throws {
-            let request = encoder.awsRequestContainer
-            _ = encoder.container(keyedBy: CodingKeys.self)
-            request.encodePath(self.identifier, key: "Identifier")
-        }
-
-        public func validate(name: String) throws {
-            try self.validate(self.identifier, name: "identifier", parent: name, max: 256)
-            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
-        }
-
-        private enum CodingKeys: CodingKey {}
-    }
-
-    public struct DeleteAssetTypeResponse: AWSDecodableShape {
-        public init() {}
-    }
-
     public struct DeleteAttachmentRequest: AWSEncodableShape {
         /// The unique identifier of the asset from which to delete the attachment.
         public let assetIdentifier: String
@@ -11062,22 +12131,26 @@ extension Glue {
 
     public struct DeleteAttachmentResponse: AWSDecodableShape {
         /// The unique identifier of the asset.
-        public let assetIdentifier: String?
+        public let assetId: String?
+        /// The name of the attachment that was deleted.
+        public let attachmentName: String?
         /// The identifier of the item within the iterable form, if applicable.
-        public let itemIdentifier: String?
+        public let itemId: String?
         /// The name of the iterable form, if the deletion targets an item.
         public let iterableFormName: String?
 
         @inlinable
-        public init(assetIdentifier: String? = nil, itemIdentifier: String? = nil, iterableFormName: String? = nil) {
-            self.assetIdentifier = assetIdentifier
-            self.itemIdentifier = itemIdentifier
+        public init(assetId: String? = nil, attachmentName: String? = nil, itemId: String? = nil, iterableFormName: String? = nil) {
+            self.assetId = assetId
+            self.attachmentName = attachmentName
+            self.itemId = itemId
             self.iterableFormName = iterableFormName
         }
 
         private enum CodingKeys: String, CodingKey {
-            case assetIdentifier = "AssetIdentifier"
-            case itemIdentifier = "ItemIdentifier"
+            case assetId = "AssetId"
+            case attachmentName = "AttachmentName"
+            case itemId = "ItemId"
             case iterableFormName = "IterableFormName"
         }
     }
@@ -11263,18 +12336,24 @@ extension Glue {
     }
 
     public struct DeleteColumnStatisticsTaskSettingsRequest: AWSEncodableShape {
+        /// The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.
+        public let catalogID: String?
         /// The name of the database where the table resides.
         public let databaseName: String
         /// The name of the table for which to delete column statistics.
         public let tableName: String
 
         @inlinable
-        public init(databaseName: String, tableName: String) {
+        public init(catalogID: String? = nil, databaseName: String, tableName: String) {
+            self.catalogID = catalogID
             self.databaseName = databaseName
             self.tableName = tableName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.catalogID, name: "catalogID", parent: name, max: 255)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, min: 1)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.validate(self.databaseName, name: "databaseName", parent: name, max: 255)
             try self.validate(self.databaseName, name: "databaseName", parent: name, min: 1)
             try self.validate(self.databaseName, name: "databaseName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -11284,6 +12363,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogID = "CatalogID"
             case databaseName = "DatabaseName"
             case tableName = "TableName"
         }
@@ -11406,6 +12486,30 @@ extension Glue {
         }
     }
 
+    public struct DeleteDataQualityEvaluationConfigRequest: AWSEncodableShape {
+        /// The name of the data quality evaluation configuration to delete.
+        public let name: String
+
+        @inlinable
+        public init(name: String) {
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+        }
+    }
+
+    public struct DeleteDataQualityEvaluationConfigResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteDataQualityRulesetRequest: AWSEncodableShape {
         /// A name for the data quality ruleset.
         public let name: String
@@ -11497,6 +12601,7 @@ extension Glue {
         public func validate(name: String) throws {
             try self.validate(self.identifier, name: "identifier", parent: name, max: 256)
             try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(?![\\.:])([\\w.]+(::))?[A-Z]\\w*$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -11521,6 +12626,12 @@ extension Glue {
             request.encodePath(self.identifier, key: "Identifier")
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 36)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
         private enum CodingKeys: CodingKey {}
     }
 
@@ -11541,6 +12652,12 @@ extension Glue {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 36)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-z0-9]+$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -12913,6 +14030,11 @@ extension Glue {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.glossaryTermIdentifiers.forEach {
+                try validate($0, name: "glossaryTermIdentifiers[]", parent: name, max: 36)
+                try validate($0, name: "glossaryTermIdentifiers[]", parent: name, min: 1)
+                try validate($0, name: "glossaryTermIdentifiers[]", parent: name, pattern: "^[a-z0-9]+$")
+            }
             try self.validate(self.glossaryTermIdentifiers, name: "glossaryTermIdentifiers", parent: name, max: 10)
             try self.validate(self.glossaryTermIdentifiers, name: "glossaryTermIdentifiers", parent: name, min: 1)
             try self.validate(self.itemIdentifier, name: "itemIdentifier", parent: name, max: 1087)
@@ -12932,31 +14054,31 @@ extension Glue {
 
     public struct DisassociateGlossaryTermsResponse: AWSDecodableShape {
         /// The unique identifier of the asset.
-        public let assetIdentifier: String?
+        public let assetId: String?
         /// The remaining glossary terms associated with the asset.
         public let glossaryTerms: [String]?
         /// The identifier of the item within the iterable form, if applicable.
-        public let itemIdentifier: String?
+        public let itemId: String?
         /// The name of the iterable form, if the disassociation targets an item.
         public let iterableFormName: String?
 
         @inlinable
-        public init(assetIdentifier: String? = nil, glossaryTerms: [String]? = nil, itemIdentifier: String? = nil, iterableFormName: String? = nil) {
-            self.assetIdentifier = assetIdentifier
+        public init(assetId: String? = nil, glossaryTerms: [String]? = nil, itemId: String? = nil, iterableFormName: String? = nil) {
+            self.assetId = assetId
             self.glossaryTerms = glossaryTerms
-            self.itemIdentifier = itemIdentifier
+            self.itemId = itemId
             self.iterableFormName = iterableFormName
         }
 
         private enum CodingKeys: String, CodingKey {
-            case assetIdentifier = "AssetIdentifier"
+            case assetId = "AssetId"
             case glossaryTerms = "GlossaryTerms"
-            case itemIdentifier = "ItemIdentifier"
+            case itemId = "ItemId"
             case iterableFormName = "IterableFormName"
         }
     }
 
-    public struct DistributionData: AWSDecodableShape {
+    public struct DistributionData: AWSEncodableShape & AWSDecodableShape {
         /// The bin edge values for the distribution.
         public let binEdges: [String]?
         /// The frequency count for each bin in the distribution.
@@ -12969,6 +14091,12 @@ extension Glue {
             self.binEdges = binEdges
             self.count = count
             self.dataType = dataType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataType, name: "dataType", parent: name, max: 255)
+            try self.validate(self.dataType, name: "dataType", parent: name, min: 1)
+            try self.validate(self.dataType, name: "dataType", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -13437,7 +14565,7 @@ extension Glue {
         }
     }
 
-    public struct ErrorDetail: AWSDecodableShape {
+    public struct ErrorDetail: AWSEncodableShape & AWSDecodableShape {
         /// The code associated with this error.
         public let errorCode: String?
         /// A message describing the error.
@@ -13447,6 +14575,14 @@ extension Glue {
         public init(errorCode: String? = nil, errorMessage: String? = nil) {
             self.errorCode = errorCode
             self.errorMessage = errorMessage
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.errorCode, name: "errorCode", parent: name, max: 255)
+            try self.validate(self.errorCode, name: "errorCode", parent: name, min: 1)
+            try self.validate(self.errorCode, name: "errorCode", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.errorMessage, name: "errorMessage", parent: name, max: 2048)
+            try self.validate(self.errorMessage, name: "errorMessage", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -13736,12 +14872,15 @@ extension Glue {
         public let connectionType: String?
         /// A unique identifier for the federated catalog.
         public let identifier: String?
+        /// Configuration for synchronizing assets and lineage from the external data source into the federated catalog.
+        public let syncConfiguration: SyncConfiguration?
 
         @inlinable
-        public init(connectionName: String? = nil, connectionType: String? = nil, identifier: String? = nil) {
+        public init(connectionName: String? = nil, connectionType: String? = nil, identifier: String? = nil, syncConfiguration: SyncConfiguration? = nil) {
             self.connectionName = connectionName
             self.connectionType = connectionType
             self.identifier = identifier
+            self.syncConfiguration = syncConfiguration
         }
 
         public func validate(name: String) throws {
@@ -13754,12 +14893,14 @@ extension Glue {
             try self.validate(self.identifier, name: "identifier", parent: name, max: 512)
             try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
             try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.syncConfiguration?.validate(name: "\(name).syncConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
             case connectionName = "ConnectionName"
             case connectionType = "ConnectionType"
             case identifier = "Identifier"
+            case syncConfiguration = "SyncConfiguration"
         }
     }
 
@@ -14296,16 +15437,20 @@ extension Glue {
         public let id: String?
         /// The name of the form type.
         public let name: String?
+        /// The timestamp at which the form type was last updated. This value is not returned for built-in form types.
+        public let updatedAt: Date?
 
         @inlinable
-        public init(id: String? = nil, name: String? = nil) {
+        public init(id: String? = nil, name: String? = nil, updatedAt: Date? = nil) {
             self.id = id
             self.name = name
+            self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
             case id = "Id"
             case name = "Name"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -14408,14 +15553,14 @@ extension Glue {
 
     public struct GetAssetTypeResponse: AWSDecodableShape {
         /// The forms that make up the asset type, keyed by form name.
-        public let forms: [String: AssetTypeFormReference]?
+        public let forms: [String: AssetTypeFormOutput]?
         /// The identifier of the asset type.
         public let id: String?
         /// The name of the asset type.
         public let name: String?
 
         @inlinable
-        public init(forms: [String: AssetTypeFormReference]? = nil, id: String? = nil, name: String? = nil) {
+        public init(forms: [String: AssetTypeFormOutput]? = nil, id: String? = nil, name: String? = nil) {
             self.forms = forms
             self.id = id
             self.name = name
@@ -14556,6 +15701,24 @@ extension Glue {
         private enum CodingKeys: String, CodingKey {
             case blueprintRuns = "BlueprintRuns"
             case nextToken = "NextToken"
+        }
+    }
+
+    public struct GetCatalogDiscoveryOutput: AWSDecodableShape {
+        /// The problems with the last change to the catalog discovery mode. This includes the work that Glue runs in the background after the change. The list is empty when nothing failed.
+        public let errors: [CatalogDiscoveryError]?
+        /// Whether business context and search is turned on for the Data Catalog. Valid values are OPTED_IN and OPTED_OUT.
+        public let mode: CatalogDiscoveryMode?
+
+        @inlinable
+        public init(errors: [CatalogDiscoveryError]? = nil, mode: CatalogDiscoveryMode? = nil) {
+            self.errors = errors
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case mode = "Mode"
         }
     }
 
@@ -14929,6 +16092,8 @@ extension Glue {
     }
 
     public struct GetColumnStatisticsTaskRunsRequest: AWSEncodableShape {
+        /// The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.
+        public let catalogID: String?
         /// The name of the database where the table resides.
         public let databaseName: String
         /// The maximum size of the response.
@@ -14939,7 +16104,8 @@ extension Glue {
         public let tableName: String
 
         @inlinable
-        public init(databaseName: String, maxResults: Int? = nil, nextToken: String? = nil, tableName: String) {
+        public init(catalogID: String? = nil, databaseName: String, maxResults: Int? = nil, nextToken: String? = nil, tableName: String) {
+            self.catalogID = catalogID
             self.databaseName = databaseName
             self.maxResults = maxResults
             self.nextToken = nextToken
@@ -14947,6 +16113,9 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.catalogID, name: "catalogID", parent: name, max: 255)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, min: 1)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
             try self.validate(self.tableName, name: "tableName", parent: name, max: 255)
@@ -14955,6 +16124,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogID = "CatalogID"
             case databaseName = "DatabaseName"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
@@ -14981,18 +16151,24 @@ extension Glue {
     }
 
     public struct GetColumnStatisticsTaskSettingsRequest: AWSEncodableShape {
+        /// The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.
+        public let catalogID: String?
         /// The name of the database where the table resides.
         public let databaseName: String
         /// The name of the table for which to retrieve column statistics.
         public let tableName: String
 
         @inlinable
-        public init(databaseName: String, tableName: String) {
+        public init(catalogID: String? = nil, databaseName: String, tableName: String) {
+            self.catalogID = catalogID
             self.databaseName = databaseName
             self.tableName = tableName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.catalogID, name: "catalogID", parent: name, max: 255)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, min: 1)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.validate(self.databaseName, name: "databaseName", parent: name, max: 255)
             try self.validate(self.databaseName, name: "databaseName", parent: name, min: 1)
             try self.validate(self.databaseName, name: "databaseName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -15002,6 +16178,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogID = "CatalogID"
             case databaseName = "DatabaseName"
             case tableName = "TableName"
         }
@@ -15408,36 +16585,138 @@ extension Glue {
     }
 
     public struct GetDataCatalogExportConfigurationOutput: AWSDecodableShape {
+        /// The export setting and current export state for asset metadata.
+        public let assets: AssetsExportResult?
         /// The timestamp at which the export configuration was created.
         public let createdAt: Date?
-        /// The encryption configuration for the exported data.
-        public let encryptionConfiguration: ExportEncryptionConfiguration?
-        /// The export setting for the data catalog. Valid values are ENABLED and DISABLED.
-        public let exportSetting: ExportSetting?
-        /// The ARN of the S3 Tables bucket where catalog metadata is exported.
-        public let s3TableBucketArn: String?
-        /// The current status of the export. Valid values are ENABLING, ENABLED, DISABLING, DISABLED, and FAILED.
-        public let status: ExportStatus?
+        /// The export setting and current export state for data quality results.
+        public let dataQuality: DataQualityExportResult?
+        /// The export setting and current export state for lineage events.
+        public let lineage: LineageExportResult?
+        /// The S3 Tables configuration for the export, including the table bucket that holds the exported catalog metadata and its encryption configuration.
+        public let s3TablesConfiguration: S3TablesConfigurationResult?
         /// The timestamp at which the export configuration was last updated.
         public let updatedAt: Date?
 
         @inlinable
-        public init(createdAt: Date? = nil, encryptionConfiguration: ExportEncryptionConfiguration? = nil, exportSetting: ExportSetting? = nil, s3TableBucketArn: String? = nil, status: ExportStatus? = nil, updatedAt: Date? = nil) {
+        public init(assets: AssetsExportResult? = nil, createdAt: Date? = nil, dataQuality: DataQualityExportResult? = nil, lineage: LineageExportResult? = nil, s3TablesConfiguration: S3TablesConfigurationResult? = nil, updatedAt: Date? = nil) {
+            self.assets = assets
             self.createdAt = createdAt
-            self.encryptionConfiguration = encryptionConfiguration
-            self.exportSetting = exportSetting
-            self.s3TableBucketArn = s3TableBucketArn
-            self.status = status
+            self.dataQuality = dataQuality
+            self.lineage = lineage
+            self.s3TablesConfiguration = s3TablesConfiguration
             self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
+            case assets = "Assets"
             case createdAt = "CreatedAt"
-            case encryptionConfiguration = "EncryptionConfiguration"
-            case exportSetting = "ExportSetting"
-            case s3TableBucketArn = "S3TableBucketArn"
-            case status = "Status"
+            case dataQuality = "DataQuality"
+            case lineage = "Lineage"
+            case s3TablesConfiguration = "S3TablesConfiguration"
             case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct GetDataQualityEvaluationConfigRequest: AWSEncodableShape {
+        /// The name of the data quality evaluation configuration.
+        public let name: String
+
+        @inlinable
+        public init(name: String) {
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+        }
+    }
+
+    public struct GetDataQualityEvaluationConfigResponse: AWSDecodableShape {
+        /// A map of reference strings to additional data sources you can specify for an evaluation run.
+        public let additionalDataSources: [String: DataSource]?
+        /// Additional run options you can specify for an evaluation run.
+        public let additionalRunOptions: DataQualityEvaluationConfigAdditionalRunOptions?
+        /// The time when the configuration was created.
+        public let createdOn: Date?
+        /// The catalog, database, or table that the configuration applies to.
+        public let dataSource: DataQualityEvaluationConfigDataSource?
+        /// The time at which the schedule stops running, exclusive.
+        public let endAt: Date?
+        /// The evaluation run mode of the configuration's results, which is EVALUATION_CONFIG.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
+        /// The time when the configuration was last modified.
+        public let lastModifiedOn: Date?
+        /// The Glue Data Catalog hierarchical level that the configuration applies to.
+        public let level: DataQualityEvaluationConfigLevel?
+        /// The built-in ruleset that tables are evaluated with.
+        public let managedRulesetName: DataQualityEvaluationConfigManagedRuleset?
+        /// The name of the data quality evaluation configuration.
+        public let name: String?
+        /// The number of G.1X workers to be used in the run. The default is 5.
+        public let numberOfWorkers: Int?
+        /// Specifies whether evaluations are paused.
+        public let pauseRuns: Bool?
+        /// The Amazon Resource Name (ARN) of the IAM role that evaluation runs assume.
+        public let role: String?
+        /// The name of the data quality ruleset that tables are evaluated with.
+        public let rulesetName: String?
+        /// The cron or rate expression, in UTC, for the SCHEDULE trigger.
+        public let scheduleExpression: String?
+        /// The time from which the schedule runs, inclusive.
+        public let startAt: Date?
+        /// The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters TIMEOUT status. The default is 2,880 minutes (48 hours).
+        public let timeout: Int?
+        /// When the configuration evaluates tables:  ONCE  Each table is evaluated one time, including when tables are added to a database or catalog.  SCHEDULE  Each table is evaluated on the cron or rate expression in ScheduleExpression.  METADATA_CHANGE  A table is evaluated whenever its Glue Data Catalog metadata changes.
+        public let triggers: [DataQualityEvaluationConfigTrigger]?
+
+        @inlinable
+        public init(additionalDataSources: [String: DataSource]? = nil, additionalRunOptions: DataQualityEvaluationConfigAdditionalRunOptions? = nil, createdOn: Date? = nil, dataSource: DataQualityEvaluationConfigDataSource? = nil, endAt: Date? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, lastModifiedOn: Date? = nil, level: DataQualityEvaluationConfigLevel? = nil, managedRulesetName: DataQualityEvaluationConfigManagedRuleset? = nil, name: String? = nil, numberOfWorkers: Int? = nil, pauseRuns: Bool? = nil, role: String? = nil, rulesetName: String? = nil, scheduleExpression: String? = nil, startAt: Date? = nil, timeout: Int? = nil, triggers: [DataQualityEvaluationConfigTrigger]? = nil) {
+            self.additionalDataSources = additionalDataSources
+            self.additionalRunOptions = additionalRunOptions
+            self.createdOn = createdOn
+            self.dataSource = dataSource
+            self.endAt = endAt
+            self.evaluationRunMode = evaluationRunMode
+            self.lastModifiedOn = lastModifiedOn
+            self.level = level
+            self.managedRulesetName = managedRulesetName
+            self.name = name
+            self.numberOfWorkers = numberOfWorkers
+            self.pauseRuns = pauseRuns
+            self.role = role
+            self.rulesetName = rulesetName
+            self.scheduleExpression = scheduleExpression
+            self.startAt = startAt
+            self.timeout = timeout
+            self.triggers = triggers
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalDataSources = "AdditionalDataSources"
+            case additionalRunOptions = "AdditionalRunOptions"
+            case createdOn = "CreatedOn"
+            case dataSource = "DataSource"
+            case endAt = "EndAt"
+            case evaluationRunMode = "EvaluationRunMode"
+            case lastModifiedOn = "LastModifiedOn"
+            case level = "Level"
+            case managedRulesetName = "ManagedRulesetName"
+            case name = "Name"
+            case numberOfWorkers = "NumberOfWorkers"
+            case pauseRuns = "PauseRuns"
+            case role = "Role"
+            case rulesetName = "RulesetName"
+            case scheduleExpression = "ScheduleExpression"
+            case startAt = "StartAt"
+            case timeout = "Timeout"
+            case triggers = "Triggers"
         }
     }
 
@@ -15566,15 +16845,19 @@ extension Glue {
         public let analyzerResults: [DataQualityAnalyzerResult]?
         /// The date and time when the run for this data quality result was completed.
         public let completedOn: Date?
+        /// The name of the data quality evaluation configuration that started the evaluation run, returned when EvaluationRunMode is EVALUATION_CONFIG.
+        public let dataQualityEvaluationConfig: String?
         /// The table associated with the data quality result, if any.
         public let dataSource: DataSource?
         /// In the context of a job in Glue Studio, each node in the canvas is typically assigned some sort of name and data quality nodes will have names. In the case of multiple nodes, the evaluationContext can differentiate the nodes.
         public let evaluationContext: String?
+        /// How the evaluation run that produced the result started: ON_DEMAND for a run started by StartDataQualityRulesetEvaluationRun, or EVALUATION_CONFIG for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
         /// The job name associated with the data quality result, if any.
         public let jobName: String?
         /// The job run ID associated with the data quality result, if any.
         public let jobRunId: String?
-        /// A list of DataQualityObservation objects representing the observations generated after evaluating the rules and analyzers.
+        /// A list of DataQualityObservation objects representing the anomaly detection observations generated after evaluating the rules and analyzers.
         public let observations: [DataQualityObservation]?
         /// The Profile ID for the data quality result.
         public let profileId: String?
@@ -15592,12 +16875,14 @@ extension Glue {
         public let startedOn: Date?
 
         @inlinable
-        public init(aggregatedMetrics: DataQualityAggregatedMetrics? = nil, analyzerResults: [DataQualityAnalyzerResult]? = nil, completedOn: Date? = nil, dataSource: DataSource? = nil, evaluationContext: String? = nil, jobName: String? = nil, jobRunId: String? = nil, observations: [DataQualityObservation]? = nil, profileId: String? = nil, resultId: String? = nil, ruleResults: [DataQualityRuleResult]? = nil, rulesetEvaluationRunId: String? = nil, rulesetName: String? = nil, score: Double? = nil, startedOn: Date? = nil) {
+        public init(aggregatedMetrics: DataQualityAggregatedMetrics? = nil, analyzerResults: [DataQualityAnalyzerResult]? = nil, completedOn: Date? = nil, dataQualityEvaluationConfig: String? = nil, dataSource: DataSource? = nil, evaluationContext: String? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, jobName: String? = nil, jobRunId: String? = nil, observations: [DataQualityObservation]? = nil, profileId: String? = nil, resultId: String? = nil, ruleResults: [DataQualityRuleResult]? = nil, rulesetEvaluationRunId: String? = nil, rulesetName: String? = nil, score: Double? = nil, startedOn: Date? = nil) {
             self.aggregatedMetrics = aggregatedMetrics
             self.analyzerResults = analyzerResults
             self.completedOn = completedOn
+            self.dataQualityEvaluationConfig = dataQualityEvaluationConfig
             self.dataSource = dataSource
             self.evaluationContext = evaluationContext
+            self.evaluationRunMode = evaluationRunMode
             self.jobName = jobName
             self.jobRunId = jobRunId
             self.observations = observations
@@ -15614,8 +16899,10 @@ extension Glue {
             case aggregatedMetrics = "AggregatedMetrics"
             case analyzerResults = "AnalyzerResults"
             case completedOn = "CompletedOn"
+            case dataQualityEvaluationConfig = "DataQualityEvaluationConfig"
             case dataSource = "DataSource"
             case evaluationContext = "EvaluationContext"
+            case evaluationRunMode = "EvaluationRunMode"
             case jobName = "JobName"
             case jobRunId = "JobRunId"
             case observations = "Observations"
@@ -15626,6 +16913,108 @@ extension Glue {
             case rulesetName = "RulesetName"
             case score = "Score"
             case startedOn = "StartedOn"
+        }
+    }
+
+    public struct GetDataQualityResultV2Request: AWSEncodableShape {
+        /// A unique result ID for the data quality result.
+        public let resultId: String
+
+        @inlinable
+        public init(resultId: String) {
+            self.resultId = resultId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resultId, name: "resultId", parent: name, max: 255)
+            try self.validate(self.resultId, name: "resultId", parent: name, min: 1)
+            try self.validate(self.resultId, name: "resultId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resultId = "ResultId"
+        }
+    }
+
+    public struct GetDataQualityResultV2Response: AWSDecodableShape {
+        /// A summary of DataQualityAggregatedMetrics objects showing the total counts of processed rows and rules, including their pass/fail statistics based on row-level results.
+        public let aggregatedMetrics: DataQualityAggregatedMetrics?
+        /// A list of DataQualityAnalyzerResult objects representing the results for each analyzer.
+        public let analyzerResults: [DataQualityAnalyzerResult]?
+        /// The name of the data quality evaluation configuration that started the evaluation run, returned when EvaluationRunMode is EVALUATION_CONFIG.
+        public let dataQualityEvaluationConfig: String?
+        /// The table associated with the data quality result, if any.
+        public let dataSource: DataSource?
+        /// A map of user-provided descriptors that add contextual metadata and configuration to the data quality result, such as database name, table name, team, or environment.
+        public let descriptors: [String: String]?
+        /// A map of platform-specific identifiers, such as cluster, application, workgroup, or project IDs, that identify where the data quality evaluation ran.
+        public let dimensions: [String: String]?
+        /// The evaluation context for the data quality result. This value identifies a specific data quality result, or a series of related results, within a run.
+        public let evaluationContext: String?
+        /// How the evaluation run that produced the result started: ON_DEMAND for a run started by StartDataQualityRulesetEvaluationRun, or EVALUATION_CONFIG for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
+        /// The date and time when this data quality run completed.
+        public let executionCompletedOn: Date?
+        /// The date and time when this data quality run started.
+        public let executionStartedOn: Date?
+        /// A list of DataQualityObservation objects representing the anomaly detection observations generated after evaluating the rules and analyzers.
+        public let observations: [DataQualityObservation]?
+        /// The Profile ID for the data quality result.
+        public let profileId: String?
+        /// A unique result ID for the data quality result.
+        public let resultId: String?
+        /// The date and time when this data quality result was published.
+        public let resultPublishedOn: Date?
+        /// A list of DataQualityRuleResult objects representing the results for each rule.
+        public let ruleResults: [DataQualityRuleResult]?
+        /// The name of the ruleset associated with the data quality result.
+        public let rulesetName: String?
+        /// An aggregate data quality score. Represents the ratio of rules that passed to the total number of rules.
+        public let score: Double?
+        /// A map of tags associated with the data quality result.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(aggregatedMetrics: DataQualityAggregatedMetrics? = nil, analyzerResults: [DataQualityAnalyzerResult]? = nil, dataQualityEvaluationConfig: String? = nil, dataSource: DataSource? = nil, descriptors: [String: String]? = nil, dimensions: [String: String]? = nil, evaluationContext: String? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, executionCompletedOn: Date? = nil, executionStartedOn: Date? = nil, observations: [DataQualityObservation]? = nil, profileId: String? = nil, resultId: String? = nil, resultPublishedOn: Date? = nil, ruleResults: [DataQualityRuleResult]? = nil, rulesetName: String? = nil, score: Double? = nil, tags: [String: String]? = nil) {
+            self.aggregatedMetrics = aggregatedMetrics
+            self.analyzerResults = analyzerResults
+            self.dataQualityEvaluationConfig = dataQualityEvaluationConfig
+            self.dataSource = dataSource
+            self.descriptors = descriptors
+            self.dimensions = dimensions
+            self.evaluationContext = evaluationContext
+            self.evaluationRunMode = evaluationRunMode
+            self.executionCompletedOn = executionCompletedOn
+            self.executionStartedOn = executionStartedOn
+            self.observations = observations
+            self.profileId = profileId
+            self.resultId = resultId
+            self.resultPublishedOn = resultPublishedOn
+            self.ruleResults = ruleResults
+            self.rulesetName = rulesetName
+            self.score = score
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregatedMetrics = "AggregatedMetrics"
+            case analyzerResults = "AnalyzerResults"
+            case dataQualityEvaluationConfig = "DataQualityEvaluationConfig"
+            case dataSource = "DataSource"
+            case descriptors = "Descriptors"
+            case dimensions = "Dimensions"
+            case evaluationContext = "EvaluationContext"
+            case evaluationRunMode = "EvaluationRunMode"
+            case executionCompletedOn = "ExecutionCompletedOn"
+            case executionStartedOn = "ExecutionStartedOn"
+            case observations = "Observations"
+            case profileId = "ProfileId"
+            case resultId = "ResultId"
+            case resultPublishedOn = "ResultPublishedOn"
+            case ruleResults = "RuleResults"
+            case rulesetName = "RulesetName"
+            case score = "Score"
+            case tags = "Tags"
         }
     }
 
@@ -16189,6 +17578,7 @@ extension Glue {
         public func validate(name: String) throws {
             try self.validate(self.identifier, name: "identifier", parent: name, max: 256)
             try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(?![\\.:])([\\w.]+(::))?[A-Z]\\w*$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -16201,18 +17591,22 @@ extension Glue {
         public let name: String?
         /// The Smithy IDL schema of the form type.
         public let schema: String?
+        /// The timestamp at which the form type was last updated. This value is not returned for built-in form types.
+        public let updatedAt: Date?
 
         @inlinable
-        public init(id: String? = nil, name: String? = nil, schema: String? = nil) {
+        public init(id: String? = nil, name: String? = nil, schema: String? = nil, updatedAt: Date? = nil) {
             self.id = id
             self.name = name
             self.schema = schema
+            self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
             case id = "Id"
             case name = "Name"
             case schema = "Schema"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -16231,28 +17625,42 @@ extension Glue {
             request.encodePath(self.identifier, key: "Identifier")
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 36)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
         private enum CodingKeys: CodingKey {}
     }
 
     public struct GetGlossaryResponse: AWSDecodableShape {
+        /// The timestamp at which the glossary was created.
+        public let createdAt: Date?
         /// The description of the glossary.
         public let description: String?
         /// The unique identifier of the glossary.
         public let id: String?
         /// The name of the glossary.
         public let name: String?
+        /// The timestamp at which the glossary was last updated.
+        public let updatedAt: Date?
 
         @inlinable
-        public init(description: String? = nil, id: String? = nil, name: String? = nil) {
+        public init(createdAt: Date? = nil, description: String? = nil, id: String? = nil, name: String? = nil, updatedAt: Date? = nil) {
+            self.createdAt = createdAt
             self.description = description
             self.id = id
             self.name = name
+            self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
             case description = "Description"
             case id = "Id"
             case name = "Name"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -16271,10 +17679,18 @@ extension Glue {
             request.encodePath(self.identifier, key: "Identifier")
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 36)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
         private enum CodingKeys: CodingKey {}
     }
 
     public struct GetGlossaryTermResponse: AWSDecodableShape {
+        /// The timestamp at which the glossary term was created.
+        public let createdAt: Date?
         /// The unique identifier of the glossary containing this term.
         public let glossaryId: String?
         /// The unique identifier of the glossary term.
@@ -16285,22 +17701,28 @@ extension Glue {
         public let name: String?
         /// The short description of the glossary term.
         public let shortDescription: String?
+        /// The timestamp at which the glossary term was last updated.
+        public let updatedAt: Date?
 
         @inlinable
-        public init(glossaryId: String? = nil, id: String? = nil, longDescription: String? = nil, name: String? = nil, shortDescription: String? = nil) {
+        public init(createdAt: Date? = nil, glossaryId: String? = nil, id: String? = nil, longDescription: String? = nil, name: String? = nil, shortDescription: String? = nil, updatedAt: Date? = nil) {
+            self.createdAt = createdAt
             self.glossaryId = glossaryId
             self.id = id
             self.longDescription = longDescription
             self.name = name
             self.shortDescription = shortDescription
+            self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
             case glossaryId = "GlossaryId"
             case id = "Id"
             case longDescription = "LongDescription"
             case name = "Name"
             case shortDescription = "ShortDescription"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -16585,6 +18007,79 @@ extension Glue {
         }
     }
 
+    public struct GetJobUpgradeAnalysisRequest: AWSEncodableShape {
+        /// The unique identifier of the upgrade analysis to retrieve.
+        public let analysisId: String
+        /// The name of the job associated with the analysis.
+        public let jobName: String
+
+        @inlinable
+        public init(analysisId: String, jobName: String) {
+            self.analysisId = analysisId
+            self.jobName = jobName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.analysisId, name: "analysisId", parent: name, max: 39)
+            try self.validate(self.analysisId, name: "analysisId", parent: name, min: 39)
+            try self.validate(self.analysisId, name: "analysisId", parent: name, pattern: "^ja-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.jobName, name: "jobName", parent: name, max: 255)
+            try self.validate(self.jobName, name: "jobName", parent: name, min: 1)
+            try self.validate(self.jobName, name: "jobName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisId = "analysisId"
+            case jobName = "jobName"
+        }
+    }
+
+    public struct GetJobUpgradeAnalysisResponse: AWSDecodableShape {
+        /// The unique identifier of the upgrade analysis.
+        public let analysisId: String
+        /// The type of upgrade analysis. For auto-upgrade jobs, this value is AUTO_UPGRADE.
+        public let analysisType: AnalysisType?
+        /// A presigned URL for downloading the auto upgrade eligibility summary, which lists the compatibility results for the job. Available once the analysis reaches WAITING_FOR_CONSENT and in all subsequent states. The URL expires after 1 hour. Calling GetJobUpgradeAnalysis again returns a new URL.
+        public let autoUpgradeEligibilitySummary: String?
+        /// A presigned URL for downloading the auto upgrade evaluation summary for the analysis. Available once the analysis reaches a terminal status (SUCCEEDED or FAILED). The URL expires after 1 hour. Calling GetJobUpgradeAnalysis again returns a new URL.
+        public let autoUpgradeEvaluationSummary: String?
+        /// The reason the analysis did not complete.
+        public let errorMessage: String?
+        /// The name of the job associated with this analysis.
+        public let jobName: String
+        /// The Glue version the job was running before the upgrade, for example 4.0.
+        public let sourceVersion: String?
+        /// The current status of the analysis.
+        public let status: Status
+        /// The Glue version the job will be upgraded to, for example 6.0.
+        public let targetVersion: String
+
+        @inlinable
+        public init(analysisId: String, analysisType: AnalysisType? = nil, autoUpgradeEligibilitySummary: String? = nil, autoUpgradeEvaluationSummary: String? = nil, errorMessage: String? = nil, jobName: String, sourceVersion: String? = nil, status: Status, targetVersion: String) {
+            self.analysisId = analysisId
+            self.analysisType = analysisType
+            self.autoUpgradeEligibilitySummary = autoUpgradeEligibilitySummary
+            self.autoUpgradeEvaluationSummary = autoUpgradeEvaluationSummary
+            self.errorMessage = errorMessage
+            self.jobName = jobName
+            self.sourceVersion = sourceVersion
+            self.status = status
+            self.targetVersion = targetVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisId = "analysisId"
+            case analysisType = "analysisType"
+            case autoUpgradeEligibilitySummary = "autoUpgradeEligibilitySummary"
+            case autoUpgradeEvaluationSummary = "autoUpgradeEvaluationSummary"
+            case errorMessage = "errorMessage"
+            case jobName = "jobName"
+            case sourceVersion = "sourceVersion"
+            case status = "status"
+            case targetVersion = "targetVersion"
+        }
+    }
+
     public struct GetJobsRequest: AWSEncodableShape {
         /// The maximum size of the response.
         public let maxResults: Int?
@@ -16623,6 +18118,75 @@ extension Glue {
         private enum CodingKeys: String, CodingKey {
             case jobs = "Jobs"
             case nextToken = "NextToken"
+        }
+    }
+
+    public struct GetLineageNodeRequest: AWSEncodableShape {
+        /// The identifier of the lineage node that you want to get. Both a lineage node identifier and the SourceIdentifier of the lineage node are supported.
+        public let identifier: String
+
+        @inlinable
+        public init(identifier: String) {
+            self.identifier = identifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.identifier, key: "Identifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 2150)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetLineageNodeResponse: AWSDecodableShape {
+        /// The description of the lineage node.
+        public let description: String?
+        /// The downstream nodes of the specified lineage node.
+        public let downstreamNodes: [LineageNodeReference]?
+        /// The timestamp of the event described in the lineage node.
+        public let eventTimestamp: Date?
+        /// The metadata of the specified lineage node, as a list of forms.
+        public let formsOutput: [LineageForm]?
+        /// The ID of the lineage node.
+        public let id: String
+        /// The name of the lineage node.
+        public let name: String?
+        /// The source identifier of the lineage node, such as the ARN of a Data Catalog table.
+        public let sourceIdentifier: String?
+        /// The name of the type of the specified lineage node.
+        public let typeName: String
+        /// The upstream nodes of the specified lineage node.
+        public let upstreamNodes: [LineageNodeReference]?
+
+        @inlinable
+        public init(description: String? = nil, downstreamNodes: [LineageNodeReference]? = nil, eventTimestamp: Date? = nil, formsOutput: [LineageForm]? = nil, id: String, name: String? = nil, sourceIdentifier: String? = nil, typeName: String, upstreamNodes: [LineageNodeReference]? = nil) {
+            self.description = description
+            self.downstreamNodes = downstreamNodes
+            self.eventTimestamp = eventTimestamp
+            self.formsOutput = formsOutput
+            self.id = id
+            self.name = name
+            self.sourceIdentifier = sourceIdentifier
+            self.typeName = typeName
+            self.upstreamNodes = upstreamNodes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case downstreamNodes = "DownstreamNodes"
+            case eventTimestamp = "EventTimestamp"
+            case formsOutput = "FormsOutput"
+            case id = "Id"
+            case name = "Name"
+            case sourceIdentifier = "SourceIdentifier"
+            case typeName = "TypeName"
+            case upstreamNodes = "UpstreamNodes"
         }
     }
 
@@ -17849,6 +19413,134 @@ extension Glue {
         }
     }
 
+    public struct GetSystemLogsForJobRunRequest: AWSEncodableShape {
+        /// The name of the job.
+        public let jobName: String
+        /// The ID of the job run.
+        public let runId: String
+
+        @inlinable
+        public init(jobName: String, runId: String) {
+            self.jobName = jobName
+            self.runId = runId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.jobName, name: "jobName", parent: name, max: 255)
+            try self.validate(self.jobName, name: "jobName", parent: name, min: 1)
+            try self.validate(self.jobName, name: "jobName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.runId, name: "runId", parent: name, max: 255)
+            try self.validate(self.runId, name: "runId", parent: name, min: 1)
+            try self.validate(self.runId, name: "runId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jobName = "JobName"
+            case runId = "RunId"
+        }
+    }
+
+    public struct GetSystemLogsForJobRunResponse: AWSDecodableShape {
+        /// The URL to download the system logs for the job run.
+        public let systemLogsUrl: String?
+
+        @inlinable
+        public init(systemLogsUrl: String? = nil) {
+            self.systemLogsUrl = systemLogsUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case systemLogsUrl = "SystemLogsUrl"
+        }
+    }
+
+    public struct GetSystemLogsForSessionRequest: AWSEncodableShape {
+        /// The ID of the session.
+        public let id: String
+
+        @inlinable
+        public init(id: String) {
+            self.id = id
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, max: 255)
+            try self.validate(self.id, name: "id", parent: name, min: 1)
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+        }
+    }
+
+    public struct GetSystemLogsForSessionResponse: AWSDecodableShape {
+        /// The URL to download the system logs for the session.
+        public let systemLogsUrl: String?
+
+        @inlinable
+        public init(systemLogsUrl: String? = nil) {
+            self.systemLogsUrl = systemLogsUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case systemLogsUrl = "SystemLogsUrl"
+        }
+    }
+
+    public struct GetSystemTableRequest: AWSEncodableShape {
+        /// The type of the system table to retrieve. Valid values are GLUE_JOB_RUNS and GLUE_SESSIONS.
+        public let systemTableType: String
+
+        @inlinable
+        public init(systemTableType: String) {
+            self.systemTableType = systemTableType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.systemTableType, name: "systemTableType", parent: name, max: 1024)
+            try self.validate(self.systemTableType, name: "systemTableType", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case systemTableType = "SystemTableType"
+        }
+    }
+
+    public struct GetSystemTableResponse: AWSDecodableShape {
+        /// A map of additional configuration properties for the system table.
+        public let additionalConfiguration: [String: String]?
+        /// The encryption configuration of the system table.
+        public let encryptionConfiguration: SystemTableEncryptionConfiguration?
+        /// The current status of the system table. Valid values are:    ENABLED – The table has been enabled, but provisioning has not yet started.    IN_PROGRESS – The table is being provisioned.    ACTIVE – The table is provisioned and data is being published to it.    FAILED – Provisioning failed. See StatusDetails for the reason.    INACTIVE – The table is no longer receiving data.
+        public let status: String?
+        /// Additional details about the status of the system table, such as the reason for a FAILED status.
+        public let statusDetails: String?
+        /// The type of the system table.
+        public let systemTableType: String?
+        /// The Amazon Resource Name (ARN) of the system table. This field is not returned until the table has been provisioned.
+        public let tableArn: String?
+
+        @inlinable
+        public init(additionalConfiguration: [String: String]? = nil, encryptionConfiguration: SystemTableEncryptionConfiguration? = nil, status: String? = nil, statusDetails: String? = nil, systemTableType: String? = nil, tableArn: String? = nil) {
+            self.additionalConfiguration = additionalConfiguration
+            self.encryptionConfiguration = encryptionConfiguration
+            self.status = status
+            self.statusDetails = statusDetails
+            self.systemTableType = systemTableType
+            self.tableArn = tableArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalConfiguration = "AdditionalConfiguration"
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case status = "Status"
+            case statusDetails = "StatusDetails"
+            case systemTableType = "SystemTableType"
+            case tableArn = "TableArn"
+        }
+    }
+
     public struct GetTableOptimizerRequest: AWSEncodableShape {
         /// The Catalog ID of the table.
         public let catalogId: String
@@ -18968,46 +20660,62 @@ extension Glue {
     }
 
     public struct GlossaryItem: AWSDecodableShape {
+        /// The timestamp at which the glossary was created.
+        public let createdAt: Date?
         /// The description of the glossary.
         public let description: String?
         /// The unique identifier of the glossary.
         public let id: String?
         /// The name of the glossary.
         public let name: String?
+        /// The timestamp at which the glossary was last updated.
+        public let updatedAt: Date?
 
         @inlinable
-        public init(description: String? = nil, id: String? = nil, name: String? = nil) {
+        public init(createdAt: Date? = nil, description: String? = nil, id: String? = nil, name: String? = nil, updatedAt: Date? = nil) {
+            self.createdAt = createdAt
             self.description = description
             self.id = id
             self.name = name
+            self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
             case description = "Description"
             case id = "Id"
             case name = "Name"
+            case updatedAt = "UpdatedAt"
         }
     }
 
     public struct GlossaryTermItem: AWSDecodableShape {
+        /// The timestamp at which the glossary term was created.
+        public let createdAt: Date?
         /// The unique identifier of the glossary term.
         public let id: String?
         /// The name of the glossary term.
         public let name: String?
         /// The short description of the glossary term.
         public let shortDescription: String?
+        /// The timestamp at which the glossary term was last updated.
+        public let updatedAt: Date?
 
         @inlinable
-        public init(id: String? = nil, name: String? = nil, shortDescription: String? = nil) {
+        public init(createdAt: Date? = nil, id: String? = nil, name: String? = nil, shortDescription: String? = nil, updatedAt: Date? = nil) {
+            self.createdAt = createdAt
             self.id = id
             self.name = name
             self.shortDescription = shortDescription
+            self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
             case id = "Id"
             case name = "Name"
             case shortDescription = "ShortDescription"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -20082,23 +21790,30 @@ extension Glue {
         public let refreshInterval: String?
         ///  A collection of key-value pairs that specify additional properties for the integration source. These properties provide configuration options that  can be used to customize the behavior of the ODB source during data integration operations.
         public let sourceProperties: [String: String]?
+        /// An optional custom namespace for the integration's target. Supply this parameter only when the target is an Amazon S3 Tables table bucket; it is not accepted for other target types. The integration replicates data into the namespace you specify, reusing it if it already exists. If you omit this parameter, the target namespace defaults to zetl_ followed by the integration ID, with hyphens converted to underscores. The value is immutable after the integration is created; ModifyIntegration rejects changes to it. It must be a valid Amazon S3 Tables namespace name: 1 to 255 characters using lowercase letters, numbers, and underscores, with no leading or trailing underscore and no reserved aws prefix.
+        public let targetNamespace: String?
 
         @inlinable
-        public init(continuousSync: Bool? = nil, refreshInterval: String? = nil, sourceProperties: [String: String]? = nil) {
+        public init(continuousSync: Bool? = nil, refreshInterval: String? = nil, sourceProperties: [String: String]? = nil, targetNamespace: String? = nil) {
             self.continuousSync = continuousSync
             self.refreshInterval = refreshInterval
             self.sourceProperties = sourceProperties
+            self.targetNamespace = targetNamespace
         }
 
         public func validate(name: String) throws {
             try self.validate(self.refreshInterval, name: "refreshInterval", parent: name, max: 128)
             try self.validate(self.refreshInterval, name: "refreshInterval", parent: name, min: 1)
+            try self.validate(self.targetNamespace, name: "targetNamespace", parent: name, max: 255)
+            try self.validate(self.targetNamespace, name: "targetNamespace", parent: name, min: 1)
+            try self.validate(self.targetNamespace, name: "targetNamespace", parent: name, pattern: "^[a-z0-9]([a-z0-9_]*[a-z0-9])?$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case continuousSync = "ContinuousSync"
             case refreshInterval = "RefreshInterval"
             case sourceProperties = "SourceProperties"
+            case targetNamespace = "TargetNamespace"
         }
     }
 
@@ -20628,6 +22343,8 @@ extension Glue {
     public struct Job: AWSDecodableShape {
         /// This field is deprecated. Use MaxCapacity instead. The number of Glue data processing units (DPUs) allocated to runs of this job. You can allocate a minimum of 2 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the Glue pricing page.
         public let allocatedCapacity: Int?
+        /// The auto-upgrade assessment information for a job configured with glueVersion=auto. This field is null when the job is not configured to auto.
+        public let autoUpgradeMetadata: AutoUpgradeMetadata?
         /// The representation of a directed acyclic graph on which both the Glue Studio visual component and Glue Studio code generation is based.
         public let codeGenConfigurationNodes: [String: CodeGenConfigurationNode]?
         /// The JobCommand that runs this job.
@@ -20644,7 +22361,7 @@ extension Glue {
         public let executionClass: ExecutionClass?
         /// An ExecutionProperty specifying the maximum number of concurrent runs allowed for this job.
         public let executionProperty: ExecutionProperty?
-        /// In Spark jobs, GlueVersion determines the versions of Apache Spark and Python that Glue available in a job. The Python version indicates the version supported for jobs of type Spark.  Ray jobs should set GlueVersion to 4.0 or greater. However, the versions of Ray, Python and additional libraries available in your Ray job are determined by the Runtime parameter of the Job command. For more information about the available Glue versions and corresponding Spark and Python versions, see Glue version in the developer guide. Jobs that are created without specifying a Glue version default to Glue 5.1.
+        /// In Spark jobs, GlueVersion determines the versions of Apache Spark and Python that Glue available in a job. The Python version indicates the version supported for jobs of type Spark.  Ray jobs should set GlueVersion to 4.0 or greater. However, the versions of Ray, Python and additional libraries available in your Ray job are determined by the Runtime parameter of the Job command. For more information about the available Glue versions and corresponding Spark and Python versions, see Glue version in the developer guide. Jobs that are created without specifying a Glue version default to Glue 6.0. Set GlueVersion to auto to turn on automatic version upgrades for the job. For more information, see Automatic version upgrades for Glue jobs in the developer guide. For the job requirements, see Before you start.
         public let glueVersion: String?
         /// A mode that describes how a job was created. Valid values are:    SCRIPT - The job was created using the Glue Studio script editor.    VISUAL - The job was created using the Glue Studio visual editor.    NOTEBOOK - The job was created using an interactive sessions notebook.   When the JobMode field is missing or null, SCRIPT is assigned as the default value.
         public let jobMode: JobMode?
@@ -20678,12 +22395,13 @@ extension Glue {
         public let sourceControlDetails: SourceControlDetails?
         /// The job timeout in minutes.  This is the maximum time that a job run can consume resources before it is terminated and enters TIMEOUT status. Jobs must have timeout values less than 7 days or 10080 minutes. Otherwise, the jobs will throw an exception. When the value is left blank, the timeout is defaulted to 2,880 minutes for Glue version 4.0 and earlier, or 480 minutes for Glue version 5.0 and later. Any existing Glue jobs that had a timeout value greater than 7 days will be defaulted to 7 days. For instance if you have specified a timeout of 20 days for a batch job, it will be stopped on the 7th day. For streaming jobs, if you have set up a maintenance window, it will be restarted during the maintenance window after 7 days.
         public let timeout: Int?
-        /// The type of predefined worker that is allocated when a job runs. Glue provides multiple worker types to accommodate different workload requirements: G Worker Types (General-purpose compute workers):   G.1X: 1 DPU (4 vCPUs, 16 GB memory, 94GB disk)   G.2X: 2 DPU (8 vCPUs, 32 GB memory, 138GB disk)   G.4X: 4 DPU (16 vCPUs, 64 GB memory, 256GB disk)   G.8X: 8 DPU (32 vCPUs, 128 GB memory, 512GB disk)   G.12X: 12 DPU (48 vCPUs, 192 GB memory, 768GB disk)   G.16X: 16 DPU (64 vCPUs, 256 GB memory, 1024GB disk)   R Worker Types (Memory-optimized workers):   R.1X: 1 M-DPU (4 vCPUs, 32 GB memory)   R.2X: 2 M-DPU (8 vCPUs, 64 GB memory)   R.4X: 4 M-DPU (16 vCPUs, 128 GB memory)   R.8X: 8 M-DPU (32 vCPUs, 256 GB memory)
+        /// The type of predefined worker that is allocated when a job runs. Glue provides multiple worker types to accommodate different workload requirements: G Worker Types (General-purpose compute workers):   G.1X: 1 DPU (4 vCPUs, 16 GB memory, 94GB disk)   G.2X: 2 DPU (8 vCPUs, 32 GB memory, 138GB disk)   G.4X: 4 DPU (16 vCPUs, 64 GB memory, 256GB disk)   G.8X: 8 DPU (32 vCPUs, 128 GB memory, 512GB disk)   G.12X: 12 DPU (48 vCPUs, 192 GB memory, 768GB disk)   G.16X: 16 DPU (64 vCPUs, 256 GB memory, 1024GB disk)   R Worker Types (Memory-optimized workers):   R.1X: 1 M-DPU (4 vCPUs, 32 GB memory, 94GB disk)   R.2X: 2 M-DPU (8 vCPUs, 64 GB memory, 138GB disk)   R.4X: 4 M-DPU (16 vCPUs, 128 GB memory, 256GB disk)   R.8X: 8 M-DPU (32 vCPUs, 256 GB memory, 512GB disk)   The G.12X, G.16X, and R.1X through R.8X worker types are available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.
         public let workerType: WorkerType?
 
         @inlinable
-        public init(codeGenConfigurationNodes: [String: CodeGenConfigurationNode]? = nil, command: JobCommand? = nil, connections: ConnectionsList? = nil, createdOn: Date? = nil, defaultArguments: [String: String]? = nil, description: String? = nil, executionClass: ExecutionClass? = nil, executionProperty: ExecutionProperty? = nil, glueVersion: String? = nil, jobMode: JobMode? = nil, jobRunQueuingEnabled: Bool? = nil, lastModifiedOn: Date? = nil, logUri: String? = nil, maintenanceWindow: String? = nil, maxCapacity: Double? = nil, maxRetries: Int? = nil, name: String? = nil, nonOverridableArguments: [String: String]? = nil, notificationProperty: NotificationProperty? = nil, numberOfWorkers: Int? = nil, profileName: String? = nil, role: String? = nil, securityConfiguration: String? = nil, sourceControlDetails: SourceControlDetails? = nil, timeout: Int? = nil, workerType: WorkerType? = nil) {
+        public init(autoUpgradeMetadata: AutoUpgradeMetadata? = nil, codeGenConfigurationNodes: [String: CodeGenConfigurationNode]? = nil, command: JobCommand? = nil, connections: ConnectionsList? = nil, createdOn: Date? = nil, defaultArguments: [String: String]? = nil, description: String? = nil, executionClass: ExecutionClass? = nil, executionProperty: ExecutionProperty? = nil, glueVersion: String? = nil, jobMode: JobMode? = nil, jobRunQueuingEnabled: Bool? = nil, lastModifiedOn: Date? = nil, logUri: String? = nil, maintenanceWindow: String? = nil, maxCapacity: Double? = nil, maxRetries: Int? = nil, name: String? = nil, nonOverridableArguments: [String: String]? = nil, notificationProperty: NotificationProperty? = nil, numberOfWorkers: Int? = nil, profileName: String? = nil, role: String? = nil, securityConfiguration: String? = nil, sourceControlDetails: SourceControlDetails? = nil, timeout: Int? = nil, workerType: WorkerType? = nil) {
             self.allocatedCapacity = nil
+            self.autoUpgradeMetadata = autoUpgradeMetadata
             self.codeGenConfigurationNodes = codeGenConfigurationNodes
             self.command = command
             self.connections = connections
@@ -20714,8 +22432,9 @@ extension Glue {
 
         @available(*, deprecated, message: "Members allocatedCapacity have been deprecated")
         @inlinable
-        public init(allocatedCapacity: Int? = nil, codeGenConfigurationNodes: [String: CodeGenConfigurationNode]? = nil, command: JobCommand? = nil, connections: ConnectionsList? = nil, createdOn: Date? = nil, defaultArguments: [String: String]? = nil, description: String? = nil, executionClass: ExecutionClass? = nil, executionProperty: ExecutionProperty? = nil, glueVersion: String? = nil, jobMode: JobMode? = nil, jobRunQueuingEnabled: Bool? = nil, lastModifiedOn: Date? = nil, logUri: String? = nil, maintenanceWindow: String? = nil, maxCapacity: Double? = nil, maxRetries: Int? = nil, name: String? = nil, nonOverridableArguments: [String: String]? = nil, notificationProperty: NotificationProperty? = nil, numberOfWorkers: Int? = nil, profileName: String? = nil, role: String? = nil, securityConfiguration: String? = nil, sourceControlDetails: SourceControlDetails? = nil, timeout: Int? = nil, workerType: WorkerType? = nil) {
+        public init(allocatedCapacity: Int? = nil, autoUpgradeMetadata: AutoUpgradeMetadata? = nil, codeGenConfigurationNodes: [String: CodeGenConfigurationNode]? = nil, command: JobCommand? = nil, connections: ConnectionsList? = nil, createdOn: Date? = nil, defaultArguments: [String: String]? = nil, description: String? = nil, executionClass: ExecutionClass? = nil, executionProperty: ExecutionProperty? = nil, glueVersion: String? = nil, jobMode: JobMode? = nil, jobRunQueuingEnabled: Bool? = nil, lastModifiedOn: Date? = nil, logUri: String? = nil, maintenanceWindow: String? = nil, maxCapacity: Double? = nil, maxRetries: Int? = nil, name: String? = nil, nonOverridableArguments: [String: String]? = nil, notificationProperty: NotificationProperty? = nil, numberOfWorkers: Int? = nil, profileName: String? = nil, role: String? = nil, securityConfiguration: String? = nil, sourceControlDetails: SourceControlDetails? = nil, timeout: Int? = nil, workerType: WorkerType? = nil) {
             self.allocatedCapacity = allocatedCapacity
+            self.autoUpgradeMetadata = autoUpgradeMetadata
             self.codeGenConfigurationNodes = codeGenConfigurationNodes
             self.command = command
             self.connections = connections
@@ -20746,6 +22465,7 @@ extension Glue {
 
         private enum CodingKeys: String, CodingKey {
             case allocatedCapacity = "AllocatedCapacity"
+            case autoUpgradeMetadata = "AutoUpgradeMetadata"
             case codeGenConfigurationNodes = "CodeGenConfigurationNodes"
             case command = "Command"
             case connections = "Connections"
@@ -20941,7 +22661,7 @@ extension Glue {
         public let timeout: Int?
         /// The name of the trigger that started this job run.
         public let triggerName: String?
-        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.1X, G.2X, G.4X, G.8X or G.025X for Spark jobs. Accepts the value Z.2X for Ray jobs.   For the G.1X worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.2X worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.4X worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in the following Amazon Web Services Regions: US East (Ohio), US East (N. Virginia), US West (Oregon), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Canada (Central), Europe (Frankfurt), Europe (Ireland), and Europe (Stockholm).   For the G.8X worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs, in the same Amazon Web Services Regions as supported for the G.4X worker type.   For the G.025X worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.   For the Z.2X worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.
+        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.025X, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray jobs.   For the G.025X worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.   For the G.1X worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.2X worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.4X worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.8X worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.12X worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.16X worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.1X worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.2X worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.4X worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.8X worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the Z.2X worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.
         public let workerType: WorkerType?
 
         @inlinable
@@ -21064,7 +22784,7 @@ extension Glue {
         public let executionClass: ExecutionClass?
         /// An ExecutionProperty specifying the maximum number of concurrent runs allowed for this job.
         public let executionProperty: ExecutionProperty?
-        /// In Spark jobs, GlueVersion determines the versions of Apache Spark and Python that Glue available in a job. The Python version indicates the version supported for jobs of type Spark.  Ray jobs should set GlueVersion to 4.0 or greater. However, the versions of Ray, Python and additional libraries available in your Ray job are determined by the Runtime parameter of the Job command. For more information about the available Glue versions and corresponding Spark and Python versions, see Glue version in the developer guide. If not provided in the update request, the Glue version retains the value from the existing job definition.
+        /// In Spark jobs, GlueVersion determines the versions of Apache Spark and Python that Glue available in a job. The Python version indicates the version supported for jobs of type Spark.  Ray jobs should set GlueVersion to 4.0 or greater. However, the versions of Ray, Python and additional libraries available in your Ray job are determined by the Runtime parameter of the Job command. For more information about the available Glue versions and corresponding Spark and Python versions, see Glue version in the developer guide. If not provided in the update request, the Glue version retains the value from the existing job definition. Set GlueVersion to auto to turn on automatic version upgrades for the job. For more information, see Automatic version upgrades for Glue jobs in the developer guide. For the job requirements, see Before you start.
         public let glueVersion: String?
         /// A mode that describes how a job was created. Valid values are:    SCRIPT - The job was created using the Glue Studio script editor.    VISUAL - The job was created using the Glue Studio visual editor.    NOTEBOOK - The job was created using an interactive sessions notebook.   When the JobMode field is missing or null, SCRIPT is assigned as the default value.
         public let jobMode: JobMode?
@@ -21092,7 +22812,7 @@ extension Glue {
         public let sourceControlDetails: SourceControlDetails?
         /// The job timeout in minutes.  This is the maximum time that a job run can consume resources before it is terminated and enters TIMEOUT status. Jobs must have timeout values less than 7 days or 10080 minutes. Otherwise, the jobs will throw an exception. When the value is left blank, the timeout is defaulted to 2,880 minutes for Glue version 4.0 and earlier, or 480 minutes for Glue version 5.0 and later. Any existing Glue jobs that had a timeout value greater than 7 days will be defaulted to 7 days. For instance if you have specified a timeout of 20 days for a batch job, it will be stopped on the 7th day. For streaming jobs, if you have set up a maintenance window, it will be restarted during the maintenance window after 7 days.
         public let timeout: Int?
-        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.1X, G.2X, G.4X, G.8X or G.025X for Spark jobs. Accepts the value Z.2X for Ray jobs. For more information, see  Defining job properties for Spark jobs
+        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.025X, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray jobs. For more information, see  Defining job properties for Spark jobs      The G.12X, G.16X, and R.1X through R.8X worker types are available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.
         public let workerType: WorkerType?
 
         @inlinable
@@ -21161,7 +22881,7 @@ extension Glue {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, max: 255)
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, min: 1)
-            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^(\\w+\\.)+\\w+$")
+            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^((\\w+\\.)+\\w+|auto)$")
             try self.validate(self.maintenanceWindow, name: "maintenanceWindow", parent: name, pattern: "^(Sun|Mon|Tue|Wed|Thu|Fri|Sat):([01]?[0-9]|2[0-3])$")
             try self.notificationProperty?.validate(name: "\(name).notificationProperty")
             try self.validate(self.securityConfiguration, name: "securityConfiguration", parent: name, max: 255)
@@ -21649,6 +23369,112 @@ extension Glue {
         }
     }
 
+    public struct LineageExport: AWSEncodableShape & AWSDecodableShape {
+        /// Whether lineage events are exported to S3 Tables. Valid values are ENABLED and DISABLED.
+        public let s3TablesExport: ExportSetting?
+
+        @inlinable
+        public init(s3TablesExport: ExportSetting? = nil) {
+            self.s3TablesExport = s3TablesExport
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3TablesExport = "S3TablesExport"
+        }
+    }
+
+    public struct LineageExportResult: AWSDecodableShape {
+        /// Whether lineage events are exported to S3 Tables. Valid values are ENABLED and DISABLED.
+        public let s3TablesExport: ExportSetting?
+        /// The current state of the lineage events export to S3 Tables.
+        public let s3TablesExportState: S3TablesExportState?
+
+        @inlinable
+        public init(s3TablesExport: ExportSetting? = nil, s3TablesExportState: S3TablesExportState? = nil) {
+            self.s3TablesExport = s3TablesExport
+            self.s3TablesExportState = s3TablesExportState
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3TablesExport = "S3TablesExport"
+            case s3TablesExportState = "S3TablesExportState"
+        }
+    }
+
+    public struct LineageForm: AWSDecodableShape {
+        /// The content of the metadata form, as a JSON string.
+        public let content: String?
+        /// The name of the metadata form type.
+        public let typeName: String?
+
+        @inlinable
+        public init(content: String? = nil, typeName: String? = nil) {
+            self.content = content
+            self.typeName = typeName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case content = "Content"
+            case typeName = "TypeName"
+        }
+    }
+
+    public struct LineageNodeReference: AWSDecodableShape {
+        /// The ID of the referenced lineage node.
+        public let id: String?
+
+        @inlinable
+        public init(id: String? = nil) {
+            self.id = id
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+        }
+    }
+
+    public struct LineageSyncConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Details of the managed crawler that performs lineage synchronization.
+        public let managedCrawlerDetails: ManagedCrawlerDetails?
+        /// How often lineage is synchronized, in minutes. The minimum is 1440 (one day) and the maximum is 10080 (seven days).
+        public let refreshIntervalMinutes: Int?
+        /// Whether lineage synchronization is ENABLED or DISABLED.
+        public let status: SyncStatus
+
+        @inlinable
+        public init(managedCrawlerDetails: ManagedCrawlerDetails? = nil, refreshIntervalMinutes: Int? = nil, status: SyncStatus) {
+            self.managedCrawlerDetails = managedCrawlerDetails
+            self.refreshIntervalMinutes = refreshIntervalMinutes
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.managedCrawlerDetails?.validate(name: "\(name).managedCrawlerDetails")
+            try self.validate(self.refreshIntervalMinutes, name: "refreshIntervalMinutes", parent: name, max: 10080)
+            try self.validate(self.refreshIntervalMinutes, name: "refreshIntervalMinutes", parent: name, min: 1440)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managedCrawlerDetails = "ManagedCrawlerDetails"
+            case refreshIntervalMinutes = "RefreshIntervalMinutes"
+            case status = "Status"
+        }
+    }
+
+    public struct LineageTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the connection to use to connect to the lineage source.
+        public let connectionName: String
+
+        @inlinable
+        public init(connectionName: String) {
+            self.connectionName = connectionName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectionName = "ConnectionName"
+        }
+    }
+
     public struct ListAssetTypesRequest: AWSEncodableShape {
         /// The maximum number of results to return in the response.
         public let maxResults: Int?
@@ -21669,7 +23495,7 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
@@ -21984,6 +23810,51 @@ extension Glue {
         }
     }
 
+    public struct ListDataQualityEvaluationConfigsRequest: AWSEncodableShape {
+        /// Lists only the configurations that apply to this level.
+        public let level: DataQualityEvaluationConfigLevel?
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// A paginated token to offset the results. If you don't specify a token, the operation returns results starting from the beginning of the list.
+        public let nextToken: String?
+
+        @inlinable
+        public init(level: DataQualityEvaluationConfigLevel? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.level = level
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case level = "Level"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListDataQualityEvaluationConfigsResponse: AWSDecodableShape {
+        /// A list of DataQualityEvaluationConfigListDetails objects.
+        public let dataQualityEvaluationConfigs: [DataQualityEvaluationConfigListDetails]?
+        /// A pagination token, if more results are available.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dataQualityEvaluationConfigs: [DataQualityEvaluationConfigListDetails]? = nil, nextToken: String? = nil) {
+            self.dataQualityEvaluationConfigs = dataQualityEvaluationConfigs
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataQualityEvaluationConfigs = "DataQualityEvaluationConfigs"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListDataQualityResultsRequest: AWSEncodableShape {
         /// The filter criteria.
         public let filter: DataQualityResultFilterCriteria?
@@ -22020,6 +23891,52 @@ extension Glue {
 
         @inlinable
         public init(nextToken: String? = nil, results: [DataQualityResultDescription]) {
+            self.nextToken = nextToken
+            self.results = results
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case results = "Results"
+        }
+    }
+
+    public struct ListDataQualityResultsV2Request: AWSEncodableShape {
+        /// The filter criteria.
+        public let filter: DataQualityResultsV2FilterCriteria?
+        /// The maximum number of results to return. If you don't specify a value, the operation uses the default number of results.
+        public let maxResults: Int?
+        /// A pagination token to retrieve the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(filter: DataQualityResultsV2FilterCriteria? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.filter = filter
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.filter?.validate(name: "\(name).filter")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListDataQualityResultsV2Response: AWSDecodableShape {
+        /// A pagination token, if more results are available.
+        public let nextToken: String?
+        /// A list of DataQualityResultsV2Description objects.
+        public let results: [DataQualityResultsV2Description]
+
+        @inlinable
+        public init(nextToken: String? = nil, results: [DataQualityResultsV2Description]) {
             self.nextToken = nextToken
             self.results = results
         }
@@ -22440,7 +24357,7 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
@@ -22485,7 +24402,7 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
@@ -22534,7 +24451,10 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.glossaryIdentifier, name: "glossaryIdentifier", parent: name, max: 36)
+            try self.validate(self.glossaryIdentifier, name: "glossaryIdentifier", parent: name, min: 1)
+            try self.validate(self.glossaryIdentifier, name: "glossaryIdentifier", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
@@ -23519,6 +25439,32 @@ extension Glue {
         }
     }
 
+    public struct ManagedCrawlerDetails: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of the managed crawler.
+        public let crawlerArn: String?
+        /// The error that occurred when provisioning the managed crawler failed.
+        public let error: ErrorDetail?
+        /// The provisioning status of the managed crawler: PROVISIONING, PROVISIONED, or FAILED.
+        public let status: CrawlerProvisioningStatus
+
+        @inlinable
+        public init(crawlerArn: String? = nil, error: ErrorDetail? = nil, status: CrawlerProvisioningStatus) {
+            self.crawlerArn = crawlerArn
+            self.error = error
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.error?.validate(name: "\(name).error")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case crawlerArn = "CrawlerArn"
+            case error = "Error"
+            case status = "Status"
+        }
+    }
+
     public struct Mapping: AWSEncodableShape & AWSDecodableShape {
         /// Only applicable to nested data structures. If you want to change the parent structure, but also one of its children, you can fill out this data strucutre. It is also Mapping, but its FromPath will be the parent's FromPath plus the FromPath from this structure. For the children part, suppose you have the structure:  { "FromPath": "OuterStructure", "ToKey": "OuterStructure", "ToType": "Struct", "Dropped": false, "Chidlren": [{ "FromPath": "inner", "ToKey": "inner", "ToType": "Double", "Dropped": false, }]
         /// }  You can specify a Mapping that looks like:  { "FromPath": "OuterStructure", "ToKey": "OuterStructure", "ToType": "Struct", "Dropped": false, "Chidlren": [{ "FromPath": "inner", "ToKey": "inner", "ToType": "Double", "Dropped": false, }]
@@ -23756,7 +25702,7 @@ extension Glue {
         }
     }
 
-    public struct MetricBasedObservation: AWSDecodableShape {
+    public struct MetricBasedObservation: AWSEncodableShape & AWSDecodableShape {
         /// The name of the data quality metric used for generating the observation.
         public let metricName: String?
         /// An object of type DataQualityMetricValues representing the analysis of the data quality metric value.
@@ -23772,6 +25718,20 @@ extension Glue {
             self.metricValues = metricValues
             self.newRules = newRules
             self.statisticId = statisticId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.metricName, name: "metricName", parent: name, max: 255)
+            try self.validate(self.metricName, name: "metricName", parent: name, min: 1)
+            try self.validate(self.metricName, name: "metricName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.newRules?.forEach {
+                try validate($0, name: "newRules[]", parent: name, max: 255)
+                try validate($0, name: "newRules[]", parent: name, min: 1)
+                try validate($0, name: "newRules[]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.statisticId, name: "statisticId", parent: name, max: 255)
+            try self.validate(self.statisticId, name: "statisticId", parent: name, min: 1)
+            try self.validate(self.statisticId, name: "statisticId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -24200,7 +26160,7 @@ extension Glue {
     public struct OAuth2Properties: AWSDecodableShape {
         /// The client application type. For example, AWS_MANAGED or USER_MANAGED.
         public let oAuth2ClientApplication: OAuth2ClientApplication?
-        /// The OAuth2 grant type. For example, AUTHORIZATION_CODE, JWT_BEARER, or CLIENT_CREDENTIALS.
+        /// The OAuth2 grant type. For example, AUTHORIZATION_CODE, JWT_BEARER, REFRESH_TOKEN, or CLIENT_CREDENTIALS.
         public let oAuth2GrantType: OAuth2GrantType?
         /// The URL of the provider's authentication server, to exchange an authorization code for an access token.
         public let tokenUrl: String?
@@ -24230,7 +26190,7 @@ extension Glue {
         public let oAuth2ClientApplication: OAuth2ClientApplication?
         /// The credentials used when the authentication type is OAuth2 authentication.
         public let oAuth2Credentials: OAuth2Credentials?
-        /// The OAuth2 grant type in the CreateConnection request. For example, AUTHORIZATION_CODE, JWT_BEARER, or CLIENT_CREDENTIALS.
+        /// The OAuth2 grant type in the CreateConnection request. For example, AUTHORIZATION_CODE, JWT_BEARER, REFRESH_TOKEN, or CLIENT_CREDENTIALS.
         public let oAuth2GrantType: OAuth2GrantType?
         /// The URL of the provider's authentication server, to exchange an authorization code for an access token.
         public let tokenUrl: String?
@@ -24840,6 +26800,28 @@ extension Glue {
         }
     }
 
+    public struct PostLineageEventRequest: AWSEncodableShape {
+        /// The lineage event that you want to post, in OpenLineage format. Supported event types are run events and dataset events.
+        public let event: String
+
+        @inlinable
+        public init(event: String) {
+            self.event = event
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.event, name: "event", parent: name, max: 300000)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case event = "Event"
+        }
+    }
+
+    public struct PostLineageEventResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct PostgreSQLCatalogSource: AWSEncodableShape & AWSDecodableShape {
         /// The name of the database to read from.
         public let database: String
@@ -25105,23 +27087,176 @@ extension Glue {
         }
     }
 
+    public struct PublishDataQualityResultV2Request: AWSEncodableShape {
+        /// The aggregated metrics for the result.
+        public let aggregatedMetrics: DataQualityAggregatedMetrics?
+        /// The analyzer level results.
+        public let analyzerResults: [DataQualityAnalyzerResult]?
+        /// The client token for the request.
+        public let clientToken: String?
+        /// The security configuration for the result.
+        public let dataQualitySecurityConfiguration: String?
+        /// The descriptors for the result.
+        public let descriptors: [String: String]?
+        /// The dimensions for the result.
+        public let dimensions: [String: String]
+        /// The evaluation context for the result.
+        public let evaluationContext: String
+        /// The time execution completed for the result.
+        public let executionCompletedOn: Date?
+        /// The time execution started for the result.
+        public let executionStartedOn: Date?
+        /// The observations for the result.
+        public let observations: [DataQualityObservation]?
+        /// The rule level results.
+        public let ruleResults: [DataQualityRuleResult]
+        /// The ruleset name for the result.
+        public let rulesetName: String?
+        /// The run configuration for the result.
+        public let runConfiguration: DataQualityConfigurationV2?
+        /// The score for the result.
+        public let score: Double
+        /// The statistics for the result.
+        public let statistics: [StatisticSummary]?
+        /// The tags for the result.
+        public let tags: [String: String]?
+        public let telemetry: DataQualityTelemetry?
+
+        @inlinable
+        public init(aggregatedMetrics: DataQualityAggregatedMetrics? = nil, analyzerResults: [DataQualityAnalyzerResult]? = nil, clientToken: String? = PublishDataQualityResultV2Request.idempotencyToken(), dataQualitySecurityConfiguration: String? = nil, descriptors: [String: String]? = nil, dimensions: [String: String], evaluationContext: String, executionCompletedOn: Date? = nil, executionStartedOn: Date? = nil, observations: [DataQualityObservation]? = nil, ruleResults: [DataQualityRuleResult], rulesetName: String? = nil, runConfiguration: DataQualityConfigurationV2? = nil, score: Double, statistics: [StatisticSummary]? = nil, tags: [String: String]? = nil, telemetry: DataQualityTelemetry? = nil) {
+            self.aggregatedMetrics = aggregatedMetrics
+            self.analyzerResults = analyzerResults
+            self.clientToken = clientToken
+            self.dataQualitySecurityConfiguration = dataQualitySecurityConfiguration
+            self.descriptors = descriptors
+            self.dimensions = dimensions
+            self.evaluationContext = evaluationContext
+            self.executionCompletedOn = executionCompletedOn
+            self.executionStartedOn = executionStartedOn
+            self.observations = observations
+            self.ruleResults = ruleResults
+            self.rulesetName = rulesetName
+            self.runConfiguration = runConfiguration
+            self.score = score
+            self.statistics = statistics
+            self.tags = tags
+            self.telemetry = telemetry
+        }
+
+        public func validate(name: String) throws {
+            try self.analyzerResults?.forEach {
+                try $0.validate(name: "\(name).analyzerResults[]")
+            }
+            try self.validate(self.analyzerResults, name: "analyzerResults", parent: name, max: 2000)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.dataQualitySecurityConfiguration, name: "dataQualitySecurityConfiguration", parent: name, max: 255)
+            try self.validate(self.dataQualitySecurityConfiguration, name: "dataQualitySecurityConfiguration", parent: name, min: 1)
+            try self.validate(self.dataQualitySecurityConfiguration, name: "dataQualitySecurityConfiguration", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.descriptors?.forEach {
+                try validate($0.key, name: "descriptors.key", parent: name, max: 255)
+                try validate($0.key, name: "descriptors.key", parent: name, min: 1)
+                try validate($0.key, name: "descriptors.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try validate($0.value, name: "descriptors[\"\($0.key)\"]", parent: name, max: 255)
+                try validate($0.value, name: "descriptors[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "descriptors[\"\($0.key)\"]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.descriptors, name: "descriptors", parent: name, max: 10)
+            try self.dimensions.forEach {
+                try validate($0.key, name: "dimensions.key", parent: name, max: 255)
+                try validate($0.key, name: "dimensions.key", parent: name, min: 1)
+                try validate($0.key, name: "dimensions.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try validate($0.value, name: "dimensions[\"\($0.key)\"]", parent: name, max: 255)
+                try validate($0.value, name: "dimensions[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "dimensions[\"\($0.key)\"]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.dimensions, name: "dimensions", parent: name, max: 10)
+            try self.validate(self.dimensions, name: "dimensions", parent: name, min: 1)
+            try self.validate(self.evaluationContext, name: "evaluationContext", parent: name, max: 255)
+            try self.validate(self.evaluationContext, name: "evaluationContext", parent: name, min: 1)
+            try self.validate(self.evaluationContext, name: "evaluationContext", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.observations?.forEach {
+                try $0.validate(name: "\(name).observations[]")
+            }
+            try self.validate(self.observations, name: "observations", parent: name, max: 50)
+            try self.ruleResults.forEach {
+                try $0.validate(name: "\(name).ruleResults[]")
+            }
+            try self.validate(self.ruleResults, name: "ruleResults", parent: name, max: 2000)
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, max: 255)
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, min: 1)
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.score, name: "score", parent: name, max: 1.0)
+            try self.validate(self.score, name: "score", parent: name, min: 0.0)
+            try self.statistics?.forEach {
+                try $0.validate(name: "\(name).statistics[]")
+            }
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 255)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 255)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 5)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+            try self.telemetry?.validate(name: "\(name).telemetry")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregatedMetrics = "AggregatedMetrics"
+            case analyzerResults = "AnalyzerResults"
+            case clientToken = "ClientToken"
+            case dataQualitySecurityConfiguration = "DataQualitySecurityConfiguration"
+            case descriptors = "Descriptors"
+            case dimensions = "Dimensions"
+            case evaluationContext = "EvaluationContext"
+            case executionCompletedOn = "ExecutionCompletedOn"
+            case executionStartedOn = "ExecutionStartedOn"
+            case observations = "Observations"
+            case ruleResults = "RuleResults"
+            case rulesetName = "RulesetName"
+            case runConfiguration = "RunConfiguration"
+            case score = "Score"
+            case statistics = "Statistics"
+            case tags = "Tags"
+            case telemetry = "Telemetry"
+        }
+    }
+
+    public struct PublishDataQualityResultV2Response: AWSDecodableShape {
+        /// The ID of the result.
+        public let resultId: String
+
+        @inlinable
+        public init(resultId: String) {
+            self.resultId = resultId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resultId = "ResultId"
+        }
+    }
+
     public struct PutAssetRequest: AWSEncodableShape {
-        /// The identifier of the asset type for the asset.
-        public let assetTypeId: String
+        /// The identifier of the asset type for the asset. This field is required.
+        public let assetTypeIdentifier: String?
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
         public let clientToken: String?
         /// The description of the asset.
         public let description: String?
         /// The forms to set on the asset, keyed by form name. Each entry specifies the form type and its JSON content.
-        public let forms: [String: AssetFormEntry]
+        public let forms: [String: AssetFormInput]
         /// The unique identifier of the asset. If an asset with this identifier already exists, it is updated.
         public let identifier: String
         /// The name of the asset.
         public let name: String
 
         @inlinable
-        public init(assetTypeId: String, clientToken: String? = PutAssetRequest.idempotencyToken(), description: String? = nil, forms: [String: AssetFormEntry], identifier: String, name: String) {
-            self.assetTypeId = assetTypeId
+        public init(assetTypeIdentifier: String? = nil, clientToken: String? = PutAssetRequest.idempotencyToken(), description: String? = nil, forms: [String: AssetFormInput], identifier: String, name: String) {
+            self.assetTypeIdentifier = assetTypeIdentifier
             self.clientToken = clientToken
             self.description = description
             self.forms = forms
@@ -25130,21 +27265,26 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.assetTypeId, name: "assetTypeId", parent: name, max: 256)
-            try self.validate(self.assetTypeId, name: "assetTypeId", parent: name, min: 1)
+            try self.validate(self.assetTypeIdentifier, name: "assetTypeIdentifier", parent: name, max: 256)
+            try self.validate(self.assetTypeIdentifier, name: "assetTypeIdentifier", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.description, name: "description", parent: name, max: 2048)
             try self.forms.forEach {
+                try validate($0.key, name: "forms.key", parent: name, max: 128)
+                try validate($0.key, name: "forms.key", parent: name, min: 1)
                 try $0.value.validate(name: "\(name).forms[\"\($0.key)\"]")
             }
             try self.validate(self.identifier, name: "identifier", parent: name, max: 1087)
             try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
             try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-zA-Z0-9\\-\\:\\/\\.\\_\\*]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
-            case assetTypeId = "AssetTypeId"
+            case assetTypeIdentifier = "AssetTypeIdentifier"
             case clientToken = "ClientToken"
             case description = "Description"
             case forms = "Forms"
@@ -25154,6 +27294,8 @@ extension Glue {
     }
 
     public struct PutAssetResponse: AWSDecodableShape {
+        /// The identifier of the asset type for this asset.
+        public let assetTypeId: String
         /// The timestamp at which the asset was created.
         public let createdAt: Date?
         /// The description of the asset.
@@ -25166,7 +27308,8 @@ extension Glue {
         public let name: String
 
         @inlinable
-        public init(createdAt: Date? = nil, description: String? = nil, forms: [String: AssetFormEntry]? = nil, id: String, name: String) {
+        public init(assetTypeId: String, createdAt: Date? = nil, description: String? = nil, forms: [String: AssetFormEntry]? = nil, id: String, name: String) {
+            self.assetTypeId = assetTypeId
             self.createdAt = createdAt
             self.description = description
             self.forms = forms
@@ -25175,69 +27318,9 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case assetTypeId = "AssetTypeId"
             case createdAt = "CreatedAt"
             case description = "Description"
-            case forms = "Forms"
-            case id = "Id"
-            case name = "Name"
-        }
-    }
-
-    public struct PutAssetTypeRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
-        public let clientToken: String?
-        /// The forms that make up the asset type, keyed by form name. Each entry references the form type that defines the form's schema.
-        public let forms: [String: AssetTypeFormReference]
-        /// The name of the asset type.
-        public let name: String
-
-        @inlinable
-        public init(clientToken: String? = PutAssetTypeRequest.idempotencyToken(), forms: [String: AssetTypeFormReference], name: String) {
-            self.clientToken = clientToken
-            self.forms = forms
-            self.name = name
-        }
-
-        public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
-            try self.forms.forEach {
-                try validate($0.key, name: "forms.key", parent: name, max: 128)
-                try validate($0.key, name: "forms.key", parent: name, min: 1)
-                try validate($0.key, name: "forms.key", parent: name, pattern: "^(?![0-9_])\\w+$|^_\\w*[a-zA-Z0-9]\\w*$")
-                try $0.value.validate(name: "\(name).forms[\"\($0.key)\"]")
-            }
-            try self.validate(self.forms, name: "forms", parent: name, max: 100)
-            try self.validate(self.forms, name: "forms", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, max: 128)
-            try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^(?![0-9_])\\w+$|^_\\w*[a-zA-Z0-9]\\w*$")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case clientToken = "ClientToken"
-            case forms = "Forms"
-            case name = "Name"
-        }
-    }
-
-    public struct PutAssetTypeResponse: AWSDecodableShape {
-        /// The forms that make up the asset type, keyed by form name.
-        public let forms: [String: AssetTypeFormReference]?
-        /// The identifier of the asset type.
-        public let id: String?
-        /// The name of the asset type.
-        public let name: String?
-
-        @inlinable
-        public init(forms: [String: AssetTypeFormReference]? = nil, id: String? = nil, name: String? = nil) {
-            self.forms = forms
-            self.id = id
-            self.name = name
-        }
-
-        private enum CodingKeys: String, CodingKey {
             case forms = "Forms"
             case id = "Id"
             case name = "Name"
@@ -25253,20 +27336,20 @@ extension Glue {
         public let clientToken: String?
         /// The JSON content of the form, conforming to the schema of the specified form type.
         public let content: String
-        /// The identifier of the form type for this attachment.
-        public let formTypeId: String
+        /// The identifier of the form type for this attachment. This field is required.
+        public let formTypeIdentifier: String?
         /// The identifier of the item within the iterable form. Required when iterableFormName is specified.
         public let itemIdentifier: String?
         /// The name of the iterable form. When specified along with itemIdentifier, the attachment targets an item within the iterable form rather than the asset itself.
         public let iterableFormName: String?
 
         @inlinable
-        public init(assetIdentifier: String, attachmentName: String, clientToken: String? = PutAttachmentRequest.idempotencyToken(), content: String, formTypeId: String, itemIdentifier: String? = nil, iterableFormName: String? = nil) {
+        public init(assetIdentifier: String, attachmentName: String, clientToken: String? = PutAttachmentRequest.idempotencyToken(), content: String, formTypeIdentifier: String? = nil, itemIdentifier: String? = nil, iterableFormName: String? = nil) {
             self.assetIdentifier = assetIdentifier
             self.attachmentName = attachmentName
             self.clientToken = clientToken
             self.content = content
-            self.formTypeId = formTypeId
+            self.formTypeIdentifier = formTypeIdentifier
             self.itemIdentifier = itemIdentifier
             self.iterableFormName = iterableFormName
         }
@@ -25278,7 +27361,7 @@ extension Glue {
             try container.encode(self.attachmentName, forKey: .attachmentName)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.content, forKey: .content)
-            try container.encode(self.formTypeId, forKey: .formTypeId)
+            try container.encodeIfPresent(self.formTypeIdentifier, forKey: .formTypeIdentifier)
             try container.encodeIfPresent(self.itemIdentifier, forKey: .itemIdentifier)
             try container.encodeIfPresent(self.iterableFormName, forKey: .iterableFormName)
         }
@@ -25293,8 +27376,9 @@ extension Glue {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
-            try self.validate(self.formTypeId, name: "formTypeId", parent: name, max: 256)
-            try self.validate(self.formTypeId, name: "formTypeId", parent: name, min: 1)
+            try self.validate(self.formTypeIdentifier, name: "formTypeIdentifier", parent: name, max: 256)
+            try self.validate(self.formTypeIdentifier, name: "formTypeIdentifier", parent: name, min: 1)
+            try self.validate(self.formTypeIdentifier, name: "formTypeIdentifier", parent: name, pattern: "^(?![\\.:])([\\w.]+(::))?[A-Z]\\w*$")
             try self.validate(self.itemIdentifier, name: "itemIdentifier", parent: name, max: 1087)
             try self.validate(self.itemIdentifier, name: "itemIdentifier", parent: name, min: 1)
             try self.validate(self.iterableFormName, name: "iterableFormName", parent: name, max: 256)
@@ -25306,7 +27390,7 @@ extension Glue {
             case attachmentName = "AttachmentName"
             case clientToken = "ClientToken"
             case content = "Content"
-            case formTypeId = "FormTypeId"
+            case formTypeIdentifier = "FormTypeIdentifier"
             case itemIdentifier = "ItemIdentifier"
             case iterableFormName = "IterableFormName"
         }
@@ -25314,31 +27398,67 @@ extension Glue {
 
     public struct PutAttachmentResponse: AWSDecodableShape {
         /// The unique identifier of the asset.
-        public let assetIdentifier: String?
+        public let assetId: String?
         /// The name of the attachment.
         public let attachmentName: String?
+        /// The JSON content of the form that was attached.
+        public let content: String?
         /// The identifier of the form type for this attachment.
         public let formTypeId: String?
         /// The identifier of the item within the iterable form, if applicable.
-        public let itemIdentifier: String?
+        public let itemId: String?
         /// The name of the iterable form, if the attachment targets an item.
         public let iterableFormName: String?
 
         @inlinable
-        public init(assetIdentifier: String? = nil, attachmentName: String? = nil, formTypeId: String? = nil, itemIdentifier: String? = nil, iterableFormName: String? = nil) {
-            self.assetIdentifier = assetIdentifier
+        public init(assetId: String? = nil, attachmentName: String? = nil, content: String? = nil, formTypeId: String? = nil, itemId: String? = nil, iterableFormName: String? = nil) {
+            self.assetId = assetId
             self.attachmentName = attachmentName
+            self.content = content
             self.formTypeId = formTypeId
-            self.itemIdentifier = itemIdentifier
+            self.itemId = itemId
             self.iterableFormName = iterableFormName
         }
 
         private enum CodingKeys: String, CodingKey {
-            case assetIdentifier = "AssetIdentifier"
+            case assetId = "AssetId"
             case attachmentName = "AttachmentName"
+            case content = "Content"
             case formTypeId = "FormTypeId"
-            case itemIdentifier = "ItemIdentifier"
+            case itemId = "ItemId"
             case iterableFormName = "IterableFormName"
+        }
+    }
+
+    public struct PutCatalogDiscoveryInput: AWSEncodableShape {
+        /// The catalog discovery mode to set. Valid values are OPTED_IN and OPTED_OUT. This field is required.
+        public let mode: CatalogDiscoveryMode?
+
+        @inlinable
+        public init(mode: CatalogDiscoveryMode? = nil) {
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mode = "Mode"
+        }
+    }
+
+    public struct PutCatalogDiscoveryOutput: AWSDecodableShape {
+        /// The problems that occurred while Glue set up the change and that you can fix, such as a missing permission. The mode is still set. After you fix a problem, call PutCatalogDiscovery again with the same mode to run the setup again. The list is empty when nothing failed.
+        public let errors: [CatalogDiscoveryError]?
+        /// The catalog discovery mode that is set.
+        public let mode: CatalogDiscoveryMode?
+
+        @inlinable
+        public init(errors: [CatalogDiscoveryError]? = nil, mode: CatalogDiscoveryMode? = nil) {
+            self.errors = errors
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case mode = "Mode"
         }
     }
 
@@ -25372,49 +27492,65 @@ extension Glue {
     }
 
     public struct PutDataCatalogExportConfigurationInput: AWSEncodableShape {
+        /// The export setting for asset metadata. Set S3TablesExport to ENABLED to start exporting asset metadata to S3 Tables, or to DISABLED to stop exporting.
+        public let assets: AssetsExport?
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
         public let clientToken: String?
-        /// The encryption configuration for the exported data. If not specified, the default encryption settings are used.
-        public let encryptionConfiguration: ExportEncryptionConfiguration?
-        /// The export setting for the data catalog. Specify ENABLED to start exporting catalog metadata to S3 Tables, or DISABLED to stop exporting. This field is required.
-        public let exportSetting: ExportSetting
+        /// The export setting for data quality results. Set S3TablesExport to ENABLED to start exporting Glue Data Quality results to tables in the same aws-catalog table bucket and with the same encryption configuration as the catalog metadata export, or to DISABLED to stop exporting. Results produced before the export is enabled are not exported.
+        public let dataQuality: DataQualityExport?
+        /// The export setting for lineage events. Set S3TablesExport to ENABLED to start exporting lineage events to the lineage.events table in the same aws-catalog table bucket and with the same encryption configuration as the catalog metadata export, or to DISABLED to stop exporting.
+        public let lineage: LineageExport?
+        /// The S3 Tables configuration for the export. The encryption configuration applies only when Glue creates the table bucket that holds the exported catalog metadata. If not specified, the default encryption settings are used.
+        public let s3TablesConfiguration: S3TablesConfiguration?
 
         @inlinable
-        public init(clientToken: String? = PutDataCatalogExportConfigurationInput.idempotencyToken(), encryptionConfiguration: ExportEncryptionConfiguration? = nil, exportSetting: ExportSetting) {
+        public init(assets: AssetsExport? = nil, clientToken: String? = PutDataCatalogExportConfigurationInput.idempotencyToken(), dataQuality: DataQualityExport? = nil, lineage: LineageExport? = nil, s3TablesConfiguration: S3TablesConfiguration? = nil) {
+            self.assets = assets
             self.clientToken = clientToken
-            self.encryptionConfiguration = encryptionConfiguration
-            self.exportSetting = exportSetting
+            self.dataQuality = dataQuality
+            self.lineage = lineage
+            self.s3TablesConfiguration = s3TablesConfiguration
         }
 
         public func validate(name: String) throws {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
-            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.s3TablesConfiguration?.validate(name: "\(name).s3TablesConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case assets = "Assets"
             case clientToken = "ClientToken"
-            case encryptionConfiguration = "EncryptionConfiguration"
-            case exportSetting = "ExportSetting"
+            case dataQuality = "DataQuality"
+            case lineage = "Lineage"
+            case s3TablesConfiguration = "S3TablesConfiguration"
         }
     }
 
     public struct PutDataCatalogExportConfigurationOutput: AWSDecodableShape {
-        /// The encryption configuration for the exported data.
-        public let encryptionConfiguration: ExportEncryptionConfiguration?
-        /// The export setting for the data catalog.
-        public let exportSetting: ExportSetting?
+        /// The export setting for asset metadata.
+        public let assets: AssetsExport?
+        /// The export setting for data quality results.
+        public let dataQuality: DataQualityExport?
+        /// The export setting for lineage events.
+        public let lineage: LineageExport?
+        /// The S3 Tables configuration for the export.
+        public let s3TablesConfiguration: S3TablesConfiguration?
 
         @inlinable
-        public init(encryptionConfiguration: ExportEncryptionConfiguration? = nil, exportSetting: ExportSetting? = nil) {
-            self.encryptionConfiguration = encryptionConfiguration
-            self.exportSetting = exportSetting
+        public init(assets: AssetsExport? = nil, dataQuality: DataQualityExport? = nil, lineage: LineageExport? = nil, s3TablesConfiguration: S3TablesConfiguration? = nil) {
+            self.assets = assets
+            self.dataQuality = dataQuality
+            self.lineage = lineage
+            self.s3TablesConfiguration = s3TablesConfiguration
         }
 
         private enum CodingKeys: String, CodingKey {
-            case encryptionConfiguration = "EncryptionConfiguration"
-            case exportSetting = "ExportSetting"
+            case assets = "Assets"
+            case dataQuality = "DataQuality"
+            case lineage = "Lineage"
+            case s3TablesConfiguration = "S3TablesConfiguration"
         }
     }
 
@@ -25782,6 +27918,20 @@ extension Glue {
             case queryAuthorizationId = "QueryAuthorizationId"
             case queryId = "QueryId"
             case queryStartTime = "QueryStartTime"
+        }
+    }
+
+    public struct RLSProperties: AWSDecodableShape {
+        /// The name of the default row-level security policy applied to the table.
+        public let defaultRLSPolicy: String?
+
+        @inlinable
+        public init(defaultRLSPolicy: String? = nil) {
+            self.defaultRLSPolicy = defaultRLSPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case defaultRLSPolicy = "DefaultRLSPolicy"
         }
     }
 
@@ -26363,13 +28513,16 @@ extension Glue {
     }
 
     public struct ResourceUri: AWSEncodableShape & AWSDecodableShape {
+        /// The time at which the resource was last modified in Amazon S3. Glue records this value when you create or update a function whose GovernanceMode is LAKE_FORMATION. Analytics engines use it to verify that the resource hasn't changed. This is an output-only field.
+        public let lastModified: Date?
         /// The type of the resource.
         public let resourceType: ResourceType?
         /// The URI for accessing the resource.
         public let uri: String?
 
         @inlinable
-        public init(resourceType: ResourceType? = nil, uri: String? = nil) {
+        public init(lastModified: Date? = nil, resourceType: ResourceType? = nil, uri: String? = nil) {
+            self.lastModified = lastModified
             self.resourceType = resourceType
             self.uri = uri
         }
@@ -26381,6 +28534,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case lastModified = "LastModified"
             case resourceType = "ResourceType"
             case uri = "Uri"
         }
@@ -26615,7 +28769,7 @@ extension Glue {
         }
     }
 
-    public struct RunIdentifier: AWSDecodableShape {
+    public struct RunIdentifier: AWSEncodableShape & AWSDecodableShape {
         /// The Job Run ID.
         public let jobRunId: String?
         /// The Run ID.
@@ -26625,6 +28779,15 @@ extension Glue {
         public init(jobRunId: String? = nil, runId: String? = nil) {
             self.jobRunId = jobRunId
             self.runId = runId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.jobRunId, name: "jobRunId", parent: name, max: 255)
+            try self.validate(self.jobRunId, name: "jobRunId", parent: name, min: 1)
+            try self.validate(self.jobRunId, name: "jobRunId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.runId, name: "runId", parent: name, max: 255)
+            try self.validate(self.runId, name: "runId", parent: name, min: 1)
+            try self.validate(self.runId, name: "runId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -27993,6 +30156,56 @@ extension Glue {
         }
     }
 
+    public struct S3TablesConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The encryption configuration for the table bucket that holds the exported catalog metadata. It applies only when Glue creates the table bucket.
+        public let encryptionConfiguration: ExportEncryptionConfiguration?
+
+        @inlinable
+        public init(encryptionConfiguration: ExportEncryptionConfiguration? = nil) {
+            self.encryptionConfiguration = encryptionConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptionConfiguration = "EncryptionConfiguration"
+        }
+    }
+
+    public struct S3TablesConfigurationResult: AWSDecodableShape {
+        /// The encryption configuration for the table bucket that holds the exported catalog metadata.
+        public let encryptionConfiguration: ExportEncryptionConfiguration?
+        /// The ARN of the S3 table bucket that holds the exported catalog metadata.
+        public let tableBucketArn: String?
+
+        @inlinable
+        public init(encryptionConfiguration: ExportEncryptionConfiguration? = nil, tableBucketArn: String? = nil) {
+            self.encryptionConfiguration = encryptionConfiguration
+            self.tableBucketArn = tableBucketArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case tableBucketArn = "TableBucketArn"
+        }
+    }
+
+    public struct S3TablesExportState: AWSDecodableShape {
+        /// The current status of the export. Valid values are ENABLING, ENABLED, DISABLING, DISABLED, and FAILED.
+        public let status: ExportStatus?
+
+        @inlinable
+        public init(status: ExportStatus? = nil) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+        }
+    }
+
     public struct S3Target: AWSEncodableShape & AWSDecodableShape {
         /// The name of a connection which allows a job or crawler to access data in Amazon S3 within an Amazon Virtual Private Cloud environment (Amazon VPC).
         public let connectionName: String?
@@ -28323,15 +30536,15 @@ extension Glue {
     public struct SearchAttributeFilter: AWSEncodableShape {
         /// The attribute name to filter on.
         public let attribute: String
-        /// The comparison operator. Valid values are equals, greaterThan, greaterThanOrEquals, lessThan, lessThanOrEquals, and notExists.
-        public let `operator`: SearchFilterOperator
+        /// The comparison operator. Valid values are EQUALS, GREATER_THAN, GREATER_THAN_OR_EQUALS, LESS_THAN, LESS_THAN_OR_EQUALS, and NOT_EXISTS. This field is required.
+        public let comparator: SearchFilterComparator?
         /// The value to compare against.
         public let value: SearchFilterValue?
 
         @inlinable
-        public init(attribute: String, operator: SearchFilterOperator, value: SearchFilterValue? = nil) {
+        public init(attribute: String, comparator: SearchFilterComparator? = nil, value: SearchFilterValue? = nil) {
             self.attribute = attribute
-            self.`operator` = `operator`
+            self.comparator = comparator
             self.value = value
         }
 
@@ -28343,7 +30556,7 @@ extension Glue {
 
         private enum CodingKeys: String, CodingKey {
             case attribute = "Attribute"
-            case `operator` = "Operator"
+            case comparator = "Comparator"
             case value = "Value"
         }
     }
@@ -28379,31 +30592,35 @@ extension Glue {
     }
 
     public struct SearchResultItem: AWSDecodableShape {
-        /// The description of the matched asset.
-        public let assetDescription: String?
-        /// The name of the matched asset.
-        public let assetName: String?
         /// The identifier of the asset type for the matched asset.
         public let assetTypeId: String?
+        /// The timestamp at which the matched asset was created.
+        public let createdAt: Date?
+        /// The description of the matched asset.
+        public let description: String?
         /// The unique identifier of the matched asset.
         public let id: String?
+        /// The name of the matched asset.
+        public let name: String?
         /// The timestamp at which the matched asset was last updated.
         public let updatedAt: Date?
 
         @inlinable
-        public init(assetDescription: String? = nil, assetName: String? = nil, assetTypeId: String? = nil, id: String? = nil, updatedAt: Date? = nil) {
-            self.assetDescription = assetDescription
-            self.assetName = assetName
+        public init(assetTypeId: String? = nil, createdAt: Date? = nil, description: String? = nil, id: String? = nil, name: String? = nil, updatedAt: Date? = nil) {
             self.assetTypeId = assetTypeId
+            self.createdAt = createdAt
+            self.description = description
             self.id = id
+            self.name = name
             self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
-            case assetDescription = "AssetDescription"
-            case assetName = "AssetName"
             case assetTypeId = "AssetTypeId"
+            case createdAt = "CreatedAt"
+            case description = "Description"
             case id = "Id"
+            case name = "Name"
             case updatedAt = "UpdatedAt"
         }
     }
@@ -28695,7 +30912,7 @@ extension Glue {
         public let sessionType: SessionType?
         /// The session status.
         public let status: SessionStatus?
-        /// The type of predefined worker that is allocated when a session runs. Accepts a value of G.1X, G.2X, G.4X, or G.8X for Spark sessions. Accepts the value Z.2X for Ray sessions.
+        /// The type of predefined worker that is allocated when a session runs. Accepts a value of G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark sessions. Accepts the value Z.2X for Ray sessions. The G.12X, G.16X, and R.1X through R.8X worker types are available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.
         public let workerType: WorkerType?
 
         @inlinable
@@ -29560,18 +31777,24 @@ extension Glue {
     }
 
     public struct StartColumnStatisticsTaskRunScheduleRequest: AWSEncodableShape {
+        /// The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.
+        public let catalogID: String?
         /// The name of the database where the table resides.
         public let databaseName: String
         /// The name of the table for which to start a column statistic task run schedule.
         public let tableName: String
 
         @inlinable
-        public init(databaseName: String, tableName: String) {
+        public init(catalogID: String? = nil, databaseName: String, tableName: String) {
+            self.catalogID = catalogID
             self.databaseName = databaseName
             self.tableName = tableName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.catalogID, name: "catalogID", parent: name, max: 255)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, min: 1)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.validate(self.databaseName, name: "databaseName", parent: name, max: 255)
             try self.validate(self.databaseName, name: "databaseName", parent: name, min: 1)
             try self.validate(self.databaseName, name: "databaseName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -29581,6 +31804,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogID = "CatalogID"
             case databaseName = "DatabaseName"
             case tableName = "TableName"
         }
@@ -29895,7 +32119,7 @@ extension Glue {
         public let securityConfiguration: String?
         /// The JobRun timeout in minutes. This is the maximum time that a job run can consume resources before it is terminated and enters TIMEOUT status. This value overrides the timeout value set in the parent job.  Jobs must have timeout values less than 7 days or 10080 minutes. Otherwise, the jobs will throw an exception. When the value is left blank, the timeout is defaulted to 2,880 minutes for Glue version 4.0 and earlier, or 480 minutes for Glue version 5.0 and later. Any existing Glue jobs that had a timeout value greater than 7 days will be defaulted to 7 days. For instance if you have specified a timeout of 20 days for a batch job, it will be stopped on the 7th day. For streaming jobs, if you have set up a maintenance window, it will be restarted during the maintenance window after 7 days.
         public let timeout: Int?
-        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.1X, G.2X, G.4X, G.8X or G.025X for Spark jobs. Accepts the value Z.2X for Ray jobs.   For the G.1X worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.2X worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.4X worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in the following Amazon Web Services Regions: US East (Ohio), US East (N. Virginia), US West (Oregon), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Canada (Central), Europe (Frankfurt), Europe (Ireland), and Europe (Stockholm).   For the G.8X worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs, in the same Amazon Web Services Regions as supported for the G.4X worker type.   For the G.025X worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.   For the Z.2X worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.
+        /// The type of predefined worker that is allocated when a job runs. Accepts a value of G.025X, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray jobs.   For the G.025X worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.   For the G.1X worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.2X worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.   For the G.4X worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.8X worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.12X worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the G.16X worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.1X worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.2X worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.4X worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the R.8X worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see Configuring job properties for Spark jobs in the developer guide.   For the Z.2X worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.
         public let workerType: WorkerType?
 
         @inlinable
@@ -29977,6 +32201,55 @@ extension Glue {
 
         private enum CodingKeys: String, CodingKey {
             case jobRunId = "JobRunId"
+        }
+    }
+
+    public struct StartJobUpgradeAnalysisRequest: AWSEncodableShape {
+        /// The unique identifier of the upgrade analysis. The analysis must be in WAITING_FOR_CONSENT status.
+        public let analysisId: String?
+        /// The name of the job associated with the analysis to resume.
+        public let jobName: String
+        /// The customer's decision on whether to proceed with the upgrade.
+        public let upgradeConsent: UpgradeConsent?
+
+        @inlinable
+        public init(analysisId: String? = nil, jobName: String, upgradeConsent: UpgradeConsent? = nil) {
+            self.analysisId = analysisId
+            self.jobName = jobName
+            self.upgradeConsent = upgradeConsent
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.analysisId, name: "analysisId", parent: name, max: 39)
+            try self.validate(self.analysisId, name: "analysisId", parent: name, min: 39)
+            try self.validate(self.analysisId, name: "analysisId", parent: name, pattern: "^ja-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.jobName, name: "jobName", parent: name, max: 255)
+            try self.validate(self.jobName, name: "jobName", parent: name, min: 1)
+            try self.validate(self.jobName, name: "jobName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisId = "analysisId"
+            case jobName = "jobName"
+            case upgradeConsent = "upgradeConsent"
+        }
+    }
+
+    public struct StartJobUpgradeAnalysisResponse: AWSDecodableShape {
+        /// The unique identifier of the upgrade analysis.
+        public let analysisId: String?
+        /// The name of the job associated with this analysis.
+        public let jobName: String?
+
+        @inlinable
+        public init(analysisId: String? = nil, jobName: String? = nil) {
+            self.analysisId = analysisId
+            self.jobName = jobName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisId = "analysisId"
+            case jobName = "jobName"
         }
     }
 
@@ -30345,7 +32618,7 @@ extension Glue {
         }
     }
 
-    public struct StatisticSummary: AWSDecodableShape {
+    public struct StatisticSummary: AWSEncodableShape & AWSDecodableShape {
         /// The list of columns referenced by the statistic.
         public let columnsReferenced: [String]?
         /// The distribution value for the statistic.
@@ -30387,6 +32660,37 @@ extension Glue {
             self.statisticProperties = statisticProperties
         }
 
+        public func validate(name: String) throws {
+            try self.columnsReferenced?.forEach {
+                try validate($0, name: "columnsReferenced[]", parent: name, max: 255)
+                try validate($0, name: "columnsReferenced[]", parent: name, min: 1)
+                try validate($0, name: "columnsReferenced[]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.distributionValue?.validate(name: "\(name).distributionValue")
+            try self.validate(self.profileId, name: "profileId", parent: name, max: 255)
+            try self.validate(self.profileId, name: "profileId", parent: name, min: 1)
+            try self.validate(self.profileId, name: "profileId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.referencedDatasets?.forEach {
+                try validate($0, name: "referencedDatasets[]", parent: name, max: 255)
+                try validate($0, name: "referencedDatasets[]", parent: name, min: 1)
+                try validate($0, name: "referencedDatasets[]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            }
+            try self.runIdentifier?.validate(name: "\(name).runIdentifier")
+            try self.validate(self.statisticId, name: "statisticId", parent: name, max: 255)
+            try self.validate(self.statisticId, name: "statisticId", parent: name, min: 1)
+            try self.validate(self.statisticId, name: "statisticId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.statisticName, name: "statisticName", parent: name, max: 255)
+            try self.validate(self.statisticName, name: "statisticName", parent: name, min: 1)
+            try self.validate(self.statisticName, name: "statisticName", parent: name, pattern: "^[A-Z][A-Za-z\\.]+$")
+            try self.statisticProperties?.forEach {
+                try validate($0.key, name: "statisticProperties.key", parent: name, max: 255)
+                try validate($0.key, name: "statisticProperties.key", parent: name, min: 1)
+                try validate($0.key, name: "statisticProperties.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try validate($0.value, name: "statisticProperties[\"\($0.key)\"]", parent: name, max: 2048)
+                try validate($0.value, name: "statisticProperties[\"\($0.key)\"]", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
             case columnsReferenced = "ColumnsReferenced"
             case distributionValue = "DistributionValue"
@@ -30422,24 +32726,31 @@ extension Glue {
     }
 
     public struct StopColumnStatisticsTaskRunRequest: AWSEncodableShape {
+        /// The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.
+        public let catalogID: String?
         /// The name of the database where the table resides.
         public let databaseName: String
         /// The name of the table.
         public let tableName: String
 
         @inlinable
-        public init(databaseName: String, tableName: String) {
+        public init(catalogID: String? = nil, databaseName: String, tableName: String) {
+            self.catalogID = catalogID
             self.databaseName = databaseName
             self.tableName = tableName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.catalogID, name: "catalogID", parent: name, max: 255)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, min: 1)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.validate(self.tableName, name: "tableName", parent: name, max: 255)
             try self.validate(self.tableName, name: "tableName", parent: name, min: 1)
             try self.validate(self.tableName, name: "tableName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogID = "CatalogID"
             case databaseName = "DatabaseName"
             case tableName = "TableName"
         }
@@ -30450,18 +32761,24 @@ extension Glue {
     }
 
     public struct StopColumnStatisticsTaskRunScheduleRequest: AWSEncodableShape {
+        /// The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.
+        public let catalogID: String?
         /// The name of the database where the table resides.
         public let databaseName: String
         /// The name of the table for which to stop a column statistic task run schedule.
         public let tableName: String
 
         @inlinable
-        public init(databaseName: String, tableName: String) {
+        public init(catalogID: String? = nil, databaseName: String, tableName: String) {
+            self.catalogID = catalogID
             self.databaseName = databaseName
             self.tableName = tableName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.catalogID, name: "catalogID", parent: name, max: 255)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, min: 1)
+            try self.validate(self.catalogID, name: "catalogID", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.validate(self.databaseName, name: "databaseName", parent: name, max: 255)
             try self.validate(self.databaseName, name: "databaseName", parent: name, min: 1)
             try self.validate(self.databaseName, name: "databaseName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -30471,6 +32788,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogID = "CatalogID"
             case databaseName = "DatabaseName"
             case tableName = "TableName"
         }
@@ -30525,6 +32843,37 @@ extension Glue {
     }
 
     public struct StopCrawlerScheduleResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct StopJobUpgradeAnalysisRequest: AWSEncodableShape {
+        /// The unique identifier of the analysis to stop.
+        public let analysisId: String
+        /// The name of the job associated with the analysis.
+        public let jobName: String
+
+        @inlinable
+        public init(analysisId: String, jobName: String) {
+            self.analysisId = analysisId
+            self.jobName = jobName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.analysisId, name: "analysisId", parent: name, max: 39)
+            try self.validate(self.analysisId, name: "analysisId", parent: name, min: 39)
+            try self.validate(self.analysisId, name: "analysisId", parent: name, pattern: "^ja-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.jobName, name: "jobName", parent: name, max: 255)
+            try self.validate(self.jobName, name: "jobName", parent: name, min: 1)
+            try self.validate(self.jobName, name: "jobName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisId = "analysisId"
+            case jobName = "jobName"
+        }
+    }
+
+    public struct StopJobUpgradeAnalysisResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -30880,6 +33229,57 @@ extension Glue {
         }
     }
 
+    public struct SyncConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Configuration for synchronizing assets, such as databases and tables.
+        public let assetsSyncConfiguration: AssetsSyncConfiguration?
+        /// Configuration for synchronizing lineage.
+        public let lineageSyncConfiguration: LineageSyncConfiguration?
+        /// The ARN of the IAM role that Glue assumes to synchronize the federated catalog.
+        public let roleArn: String
+
+        @inlinable
+        public init(assetsSyncConfiguration: AssetsSyncConfiguration? = nil, lineageSyncConfiguration: LineageSyncConfiguration? = nil, roleArn: String) {
+            self.assetsSyncConfiguration = assetsSyncConfiguration
+            self.lineageSyncConfiguration = lineageSyncConfiguration
+            self.roleArn = roleArn
+        }
+
+        public func validate(name: String) throws {
+            try self.assetsSyncConfiguration?.validate(name: "\(name).assetsSyncConfiguration")
+            try self.lineageSyncConfiguration?.validate(name: "\(name).lineageSyncConfiguration")
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws(-(cn|us-gov|iso(-[bef])?))?:iam::[0-9]{12}:role/.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assetsSyncConfiguration = "AssetsSyncConfiguration"
+            case lineageSyncConfiguration = "LineageSyncConfiguration"
+            case roleArn = "RoleArn"
+        }
+    }
+
+    public struct SystemTableEncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The type of encryption to use for the system table. Valid values are SSE_S3 and SSE_KMS.
+        public let encryptionType: String
+        /// The Amazon Resource Name (ARN) of the KMS key used to encrypt the system table. This field is required when EncryptionType is SSE_KMS, and must not be specified when EncryptionType is SSE_S3.
+        public let kmsKeyArn: String?
+
+        @inlinable
+        public init(encryptionType: String, kmsKeyArn: String? = nil) {
+            self.encryptionType = encryptionType
+            self.kmsKeyArn = kmsKeyArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptionType = "EncryptionType"
+            case kmsKeyArn = "KmsKeyArn"
+        }
+    }
+
     public final class Table: AWSDecodableShape {
         /// The ID of the Data Catalog in which the table resides.
         public let catalogId: String?
@@ -30915,6 +33315,8 @@ extension Glue {
         public let partitionKeys: [Column]?
         /// The retention time for this table.
         public let retention: Int?
+        /// A RLSProperties structure that describes the default row-level security policy of the table.
+        public let rlsProperties: RLSProperties?
         /// Indicates the the state of an asynchronous change to a table.
         public let status: TableStatus?
         /// A storage descriptor containing information about the physical storage of this table.
@@ -30935,7 +33337,7 @@ extension Glue {
         public let viewOriginalText: String?
 
         @inlinable
-        public init(catalogId: String? = nil, createdBy: String? = nil, createTime: Date? = nil, databaseName: String? = nil, description: String? = nil, federatedTable: FederatedTable? = nil, icebergTableMetadata: IcebergTableMetadata? = nil, isMaterializedView: Bool? = nil, isMultiDialectView: Bool? = nil, isRegisteredWithLakeFormation: Bool? = nil, lastAccessTime: Date? = nil, lastAnalyzedTime: Date? = nil, name: String, owner: String? = nil, parameters: [String: String]? = nil, partitionKeys: [Column]? = nil, retention: Int? = nil, status: TableStatus? = nil, storageDescriptor: StorageDescriptor? = nil, tableType: String? = nil, targetTable: TableIdentifier? = nil, updateTime: Date? = nil, versionId: String? = nil, viewDefinition: ViewDefinition? = nil, viewExpandedText: String? = nil, viewOriginalText: String? = nil) {
+        public init(catalogId: String? = nil, createdBy: String? = nil, createTime: Date? = nil, databaseName: String? = nil, description: String? = nil, federatedTable: FederatedTable? = nil, icebergTableMetadata: IcebergTableMetadata? = nil, isMaterializedView: Bool? = nil, isMultiDialectView: Bool? = nil, isRegisteredWithLakeFormation: Bool? = nil, lastAccessTime: Date? = nil, lastAnalyzedTime: Date? = nil, name: String, owner: String? = nil, parameters: [String: String]? = nil, partitionKeys: [Column]? = nil, retention: Int? = nil, rlsProperties: RLSProperties? = nil, status: TableStatus? = nil, storageDescriptor: StorageDescriptor? = nil, tableType: String? = nil, targetTable: TableIdentifier? = nil, updateTime: Date? = nil, versionId: String? = nil, viewDefinition: ViewDefinition? = nil, viewExpandedText: String? = nil, viewOriginalText: String? = nil) {
             self.catalogId = catalogId
             self.createdBy = createdBy
             self.createTime = createTime
@@ -30953,6 +33355,7 @@ extension Glue {
             self.parameters = parameters
             self.partitionKeys = partitionKeys
             self.retention = retention
+            self.rlsProperties = rlsProperties
             self.status = status
             self.storageDescriptor = storageDescriptor
             self.tableType = tableType
@@ -30982,6 +33385,7 @@ extension Glue {
             case parameters = "Parameters"
             case partitionKeys = "PartitionKeys"
             case retention = "Retention"
+            case rlsProperties = "RLSProperties"
             case status = "Status"
             case storageDescriptor = "StorageDescriptor"
             case tableType = "TableType"
@@ -31713,7 +34117,7 @@ extension Glue {
         }
     }
 
-    public struct TimestampedInclusionAnnotation: AWSDecodableShape {
+    public struct TimestampedInclusionAnnotation: AWSEncodableShape & AWSDecodableShape {
         /// The timestamp when the inclusion annotation was last modified.
         public let lastModifiedOn: Date?
         /// The inclusion annotation value.
@@ -31839,7 +34243,7 @@ extension Glue {
         public func validate(name: String) throws {
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, max: 255)
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, min: 1)
-            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^(\\w+\\.)+\\w+$")
+            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^((\\w+\\.)+\\w+|auto)$")
             try self.validate(self.name, name: "name", parent: name, max: 255)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -32130,9 +34534,12 @@ extension Glue {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.description, name: "description", parent: name, max: 2048)
             try self.validate(self.identifier, name: "identifier", parent: name, max: 1087)
             try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
             try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-zA-Z0-9\\-\\:\\/\\.\\_\\*]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -32509,6 +34916,8 @@ extension Glue {
     }
 
     public struct UpdateCrawlerRequest: AWSEncodableShape {
+        /// The ID of the Data Catalog in which to store the crawler's output. If you omit this value, the existing value on the crawler is preserved.
+        public let catalogId: String?
         /// A list of custom classifiers that the user has registered. By default, all built-in classifiers are included in a crawl, but these custom classifiers always override the default classifiers for a given classification.
         public let classifiers: [String]?
         /// Crawler configuration information. This versioned JSON string allows users to specify aspects of a crawler's behavior. For more information, see Setting crawler configuration options.
@@ -32539,7 +34948,8 @@ extension Glue {
         public let targets: CrawlerTargets?
 
         @inlinable
-        public init(classifiers: [String]? = nil, configuration: String? = nil, crawlerSecurityConfiguration: String? = nil, databaseName: String? = nil, description: String? = nil, lakeFormationConfiguration: LakeFormationConfiguration? = nil, lineageConfiguration: LineageConfiguration? = nil, name: String, recrawlPolicy: RecrawlPolicy? = nil, role: String? = nil, schedule: String? = nil, schemaChangePolicy: SchemaChangePolicy? = nil, tablePrefix: String? = nil, targets: CrawlerTargets? = nil) {
+        public init(catalogId: String? = nil, classifiers: [String]? = nil, configuration: String? = nil, crawlerSecurityConfiguration: String? = nil, databaseName: String? = nil, description: String? = nil, lakeFormationConfiguration: LakeFormationConfiguration? = nil, lineageConfiguration: LineageConfiguration? = nil, name: String, recrawlPolicy: RecrawlPolicy? = nil, role: String? = nil, schedule: String? = nil, schemaChangePolicy: SchemaChangePolicy? = nil, tablePrefix: String? = nil, targets: CrawlerTargets? = nil) {
+            self.catalogId = catalogId
             self.classifiers = classifiers
             self.configuration = configuration
             self.crawlerSecurityConfiguration = crawlerSecurityConfiguration
@@ -32557,6 +34967,9 @@ extension Glue {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.catalogId, name: "catalogId", parent: name, max: 255)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, min: 1)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.classifiers?.forEach {
                 try validate($0, name: "classifiers[]", parent: name, max: 255)
                 try validate($0, name: "classifiers[]", parent: name, min: 1)
@@ -32574,6 +34987,7 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogId = "CatalogId"
             case classifiers = "Classifiers"
             case configuration = "Configuration"
             case crawlerSecurityConfiguration = "CrawlerSecurityConfiguration"
@@ -32692,6 +35106,176 @@ extension Glue {
             case name = "Name"
             case quoteSymbol = "QuoteSymbol"
             case serde = "Serde"
+        }
+    }
+
+    public struct UpdateDataQualityEvaluationConfigRequest: AWSEncodableShape {
+        /// A map of reference strings to additional data sources you can specify for an evaluation run.
+        public let additionalDataSources: [String: DataSource]?
+        /// Additional run options you can specify for an evaluation run.
+        public let additionalRunOptions: DataQualityEvaluationConfigAdditionalRunOptions?
+        /// The database or table that the configuration applies to. Replaces the current data source.
+        public let dataSource: DataQualityEvaluationConfigDataSource?
+        /// The time at which the schedule stops running, exclusive.
+        public let endAt: Date?
+        /// A built-in ruleset, SIMPLE or ADVANCED, that profiles each table.
+        public let managedRulesetName: DataQualityEvaluationConfigManagedRuleset?
+        /// The name of the data quality evaluation configuration to update.
+        public let name: String
+        /// The number of G.1X workers to be used in the run. The default is 5.
+        public let numberOfWorkers: Int?
+        /// Specifies whether to pause the configuration. While paused, the configuration evaluates nothing, including tables added to the catalog or database.
+        public let pauseRuns: Bool?
+        /// The IAM role that evaluations assume. You can specify the role name or the role Amazon Resource Name (ARN). The role needs the trust policy and permissions described for CreateDataQualityEvaluationConfig.
+        public let role: String?
+        /// The name of a Data Quality Definition Language (DQDL) ruleset, containing analyzers, rules, or both, to evaluate tables with. You create the ruleset using the CreateDataQualityRuleset API. Specify either RulesetName or ManagedRulesetName, not both.
+        public let rulesetName: String?
+        /// A cron or rate expression, in UTC, for the SCHEDULE trigger, for example cron(0 6 * * ? *). The schedule can run at most once an hour.
+        public let scheduleExpression: String?
+        /// The time from which the schedule runs, inclusive.
+        public let startAt: Date?
+        /// The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters TIMEOUT status. The default is 2,880 minutes (48 hours).
+        public let timeout: Int?
+        /// When the configuration evaluates tables. Replaces the current triggers. Choose from the following triggers:  ONCE  Evaluates each table one time, including when tables are added to a database or catalog.  SCHEDULE  Evaluates each table on the cron or rate expression in ScheduleExpression, between the optional StartAt and EndAt times.  METADATA_CHANGE  Evaluates a table whenever its Glue Data Catalog metadata changes, such as a schema change or an Apache Iceberg commit.
+        public let triggers: [DataQualityEvaluationConfigTrigger]?
+
+        @inlinable
+        public init(additionalDataSources: [String: DataSource]? = nil, additionalRunOptions: DataQualityEvaluationConfigAdditionalRunOptions? = nil, dataSource: DataQualityEvaluationConfigDataSource? = nil, endAt: Date? = nil, managedRulesetName: DataQualityEvaluationConfigManagedRuleset? = nil, name: String, numberOfWorkers: Int? = nil, pauseRuns: Bool? = nil, role: String? = nil, rulesetName: String? = nil, scheduleExpression: String? = nil, startAt: Date? = nil, timeout: Int? = nil, triggers: [DataQualityEvaluationConfigTrigger]? = nil) {
+            self.additionalDataSources = additionalDataSources
+            self.additionalRunOptions = additionalRunOptions
+            self.dataSource = dataSource
+            self.endAt = endAt
+            self.managedRulesetName = managedRulesetName
+            self.name = name
+            self.numberOfWorkers = numberOfWorkers
+            self.pauseRuns = pauseRuns
+            self.role = role
+            self.rulesetName = rulesetName
+            self.scheduleExpression = scheduleExpression
+            self.startAt = startAt
+            self.timeout = timeout
+            self.triggers = triggers
+        }
+
+        public func validate(name: String) throws {
+            try self.additionalDataSources?.forEach {
+                try validate($0.key, name: "additionalDataSources.key", parent: name, max: 255)
+                try validate($0.key, name: "additionalDataSources.key", parent: name, min: 1)
+                try validate($0.key, name: "additionalDataSources.key", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+                try $0.value.validate(name: "\(name).additionalDataSources[\"\($0.key)\"]")
+            }
+            try self.additionalRunOptions?.validate(name: "\(name).additionalRunOptions")
+            try self.dataSource?.validate(name: "\(name).dataSource")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, max: 255)
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, min: 1)
+            try self.validate(self.rulesetName, name: "rulesetName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.scheduleExpression, name: "scheduleExpression", parent: name, max: 256)
+            try self.validate(self.scheduleExpression, name: "scheduleExpression", parent: name, min: 1)
+            try self.validate(self.timeout, name: "timeout", parent: name, min: 1)
+            try self.validate(self.triggers, name: "triggers", parent: name, max: 3)
+            try self.validate(self.triggers, name: "triggers", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalDataSources = "AdditionalDataSources"
+            case additionalRunOptions = "AdditionalRunOptions"
+            case dataSource = "DataSource"
+            case endAt = "EndAt"
+            case managedRulesetName = "ManagedRulesetName"
+            case name = "Name"
+            case numberOfWorkers = "NumberOfWorkers"
+            case pauseRuns = "PauseRuns"
+            case role = "Role"
+            case rulesetName = "RulesetName"
+            case scheduleExpression = "ScheduleExpression"
+            case startAt = "StartAt"
+            case timeout = "Timeout"
+            case triggers = "Triggers"
+        }
+    }
+
+    public struct UpdateDataQualityEvaluationConfigResponse: AWSDecodableShape {
+        /// A map of reference strings to additional data sources you can specify for an evaluation run.
+        public let additionalDataSources: [String: DataSource]?
+        /// Additional run options you can specify for an evaluation run.
+        public let additionalRunOptions: DataQualityEvaluationConfigAdditionalRunOptions?
+        /// The time when the configuration was created.
+        public let createdOn: Date?
+        /// The catalog, database, or table that the configuration applies to.
+        public let dataSource: DataQualityEvaluationConfigDataSource?
+        /// The time at which the schedule stops running, exclusive.
+        public let endAt: Date?
+        /// The evaluation run mode of the configuration's results, which is EVALUATION_CONFIG.
+        public let evaluationRunMode: DataQualityEvaluationRunMode?
+        /// The time when the configuration was last modified.
+        public let lastModifiedOn: Date?
+        /// The Glue Data Catalog hierarchical level that the configuration applies to.
+        public let level: DataQualityEvaluationConfigLevel?
+        /// The built-in ruleset that tables are evaluated with.
+        public let managedRulesetName: DataQualityEvaluationConfigManagedRuleset?
+        /// The name of the data quality evaluation configuration.
+        public let name: String?
+        /// The number of G.1X workers to be used in the run. The default is 5.
+        public let numberOfWorkers: Int?
+        /// Specifies whether evaluations are paused.
+        public let pauseRuns: Bool?
+        /// The Amazon Resource Name (ARN) of the IAM role that evaluation runs assume.
+        public let role: String?
+        /// The name of the data quality ruleset that tables are evaluated with.
+        public let rulesetName: String?
+        /// The cron or rate expression, in UTC, for the SCHEDULE trigger.
+        public let scheduleExpression: String?
+        /// The time from which the schedule runs, inclusive.
+        public let startAt: Date?
+        /// The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters TIMEOUT status. The default is 2,880 minutes (48 hours).
+        public let timeout: Int?
+        /// When the configuration evaluates tables:  ONCE  Each table is evaluated one time, including when tables are added to a database or catalog.  SCHEDULE  Each table is evaluated on the cron or rate expression in ScheduleExpression.  METADATA_CHANGE  A table is evaluated whenever its Glue Data Catalog metadata changes.
+        public let triggers: [DataQualityEvaluationConfigTrigger]?
+
+        @inlinable
+        public init(additionalDataSources: [String: DataSource]? = nil, additionalRunOptions: DataQualityEvaluationConfigAdditionalRunOptions? = nil, createdOn: Date? = nil, dataSource: DataQualityEvaluationConfigDataSource? = nil, endAt: Date? = nil, evaluationRunMode: DataQualityEvaluationRunMode? = nil, lastModifiedOn: Date? = nil, level: DataQualityEvaluationConfigLevel? = nil, managedRulesetName: DataQualityEvaluationConfigManagedRuleset? = nil, name: String? = nil, numberOfWorkers: Int? = nil, pauseRuns: Bool? = nil, role: String? = nil, rulesetName: String? = nil, scheduleExpression: String? = nil, startAt: Date? = nil, timeout: Int? = nil, triggers: [DataQualityEvaluationConfigTrigger]? = nil) {
+            self.additionalDataSources = additionalDataSources
+            self.additionalRunOptions = additionalRunOptions
+            self.createdOn = createdOn
+            self.dataSource = dataSource
+            self.endAt = endAt
+            self.evaluationRunMode = evaluationRunMode
+            self.lastModifiedOn = lastModifiedOn
+            self.level = level
+            self.managedRulesetName = managedRulesetName
+            self.name = name
+            self.numberOfWorkers = numberOfWorkers
+            self.pauseRuns = pauseRuns
+            self.role = role
+            self.rulesetName = rulesetName
+            self.scheduleExpression = scheduleExpression
+            self.startAt = startAt
+            self.timeout = timeout
+            self.triggers = triggers
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalDataSources = "AdditionalDataSources"
+            case additionalRunOptions = "AdditionalRunOptions"
+            case createdOn = "CreatedOn"
+            case dataSource = "DataSource"
+            case endAt = "EndAt"
+            case evaluationRunMode = "EvaluationRunMode"
+            case lastModifiedOn = "LastModifiedOn"
+            case level = "Level"
+            case managedRulesetName = "ManagedRulesetName"
+            case name = "Name"
+            case numberOfWorkers = "NumberOfWorkers"
+            case pauseRuns = "PauseRuns"
+            case role = "Role"
+            case rulesetName = "RulesetName"
+            case scheduleExpression = "ScheduleExpression"
+            case startAt = "StartAt"
+            case timeout = "Timeout"
+            case triggers = "Triggers"
         }
     }
 
@@ -32840,7 +35424,7 @@ extension Glue {
     public struct UpdateGlossaryRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
         public let clientToken: String?
-        /// The updated description of the glossary.
+        /// The new description. Omit it to keep the current description; set it to an empty string to clear it.
         public let description: String?
         /// The unique identifier of the glossary to update.
         public let identifier: String
@@ -32869,7 +35453,9 @@ extension Glue {
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
             try self.validate(self.description, name: "description", parent: name, max: 2048)
-            try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 36)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-z0-9]+$")
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 1)
         }
@@ -32908,11 +35494,11 @@ extension Glue {
         public let clientToken: String?
         /// The unique identifier of the glossary term to update.
         public let identifier: String
-        /// The updated long description of the glossary term.
+        /// The new long description. Omit it to keep the current one; set it to an empty string to clear it.
         public let longDescription: String?
         /// The updated name of the glossary term.
         public let name: String?
-        /// The updated short description of the glossary term.
+        /// The new short description. Omit it to keep the current one; set it to an empty string to clear it.
         public let shortDescription: String?
 
         @inlinable
@@ -32938,12 +35524,13 @@ extension Glue {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 255)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 36)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-z0-9]+$")
             try self.validate(self.longDescription, name: "longDescription", parent: name, max: 4096)
-            try self.validate(self.longDescription, name: "longDescription", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.shortDescription, name: "shortDescription", parent: name, max: 1024)
-            try self.validate(self.shortDescription, name: "shortDescription", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -33374,7 +35961,7 @@ extension Glue {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, max: 255)
             try self.validate(self.glueVersion, name: "glueVersion", parent: name, min: 1)
-            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^(\\w+\\.)+\\w+$")
+            try self.validate(self.glueVersion, name: "glueVersion", parent: name, pattern: "^((\\w+\\.)+\\w+|auto)$")
             try self.validate(self.name, name: "name", parent: name, max: 255)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -33663,6 +36250,51 @@ extension Glue {
         private enum CodingKeys: String, CodingKey {
             case jobName = "JobName"
         }
+    }
+
+    public struct UpdateSystemTableRequest: AWSEncodableShape {
+        /// The action to perform on the system table. Valid values are ENABLE and DISABLE.
+        public let action: String
+        /// A map of additional configuration properties to apply to the system table.
+        public let additionalConfiguration: [String: String]?
+        /// The encryption configuration to apply to the system table. This field is valid only when Action is ENABLE. If you don't specify it, the table is encrypted using SSE_S3.
+        public let encryptionConfiguration: SystemTableEncryptionConfiguration?
+        /// The type of the system table to update. Valid values are GLUE_JOB_RUNS and GLUE_SESSIONS.
+        public let systemTableType: String
+
+        @inlinable
+        public init(action: String, additionalConfiguration: [String: String]? = nil, encryptionConfiguration: SystemTableEncryptionConfiguration? = nil, systemTableType: String) {
+            self.action = action
+            self.additionalConfiguration = additionalConfiguration
+            self.encryptionConfiguration = encryptionConfiguration
+            self.systemTableType = systemTableType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.action, name: "action", parent: name, max: 1024)
+            try self.validate(self.action, name: "action", parent: name, min: 1)
+            try self.additionalConfiguration?.forEach {
+                try validate($0.key, name: "additionalConfiguration.key", parent: name, max: 1024)
+                try validate($0.key, name: "additionalConfiguration.key", parent: name, min: 1)
+                try validate($0.value, name: "additionalConfiguration[\"\($0.key)\"]", parent: name, max: 16384)
+                try validate($0.value, name: "additionalConfiguration[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.additionalConfiguration, name: "additionalConfiguration", parent: name, max: 100)
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.validate(self.systemTableType, name: "systemTableType", parent: name, max: 1024)
+            try self.validate(self.systemTableType, name: "systemTableType", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case additionalConfiguration = "AdditionalConfiguration"
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case systemTableType = "SystemTableType"
+        }
+    }
+
+    public struct UpdateSystemTableResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct UpdateTableOptimizerRequest: AWSEncodableShape {
@@ -34050,6 +36682,8 @@ extension Glue {
     }
 
     public struct UserDefinedFunction: AWSDecodableShape {
+        /// The Amazon S3 location that contains the function's artifacts. This location must be registered with Lake Formation. Glue returns this field only for functions whose GovernanceMode is LAKE_FORMATION.
+        public let artifactLocation: String?
         /// The ID of the Data Catalog in which the function resides.
         public let catalogId: String?
         /// The Java class that contains the function code.
@@ -34062,6 +36696,8 @@ extension Glue {
         public let functionName: String?
         /// The type of the function.
         public let functionType: FunctionType?
+        /// How access to the function is governed. IAM_ONLY means access is controlled by IAM permissions only. LAKE_FORMATION means Lake Formation permissions (EXECUTE, DESCRIBE, ALTER, and DROP) also control who can run, describe, update, and delete the function.
+        public let governanceMode: GovernanceMode?
         /// The owner of the function.
         public let ownerName: String?
         /// The owner type.
@@ -34070,25 +36706,29 @@ extension Glue {
         public let resourceUris: [ResourceUri]?
 
         @inlinable
-        public init(catalogId: String? = nil, className: String? = nil, createTime: Date? = nil, databaseName: String? = nil, functionName: String? = nil, functionType: FunctionType? = nil, ownerName: String? = nil, ownerType: PrincipalType? = nil, resourceUris: [ResourceUri]? = nil) {
+        public init(artifactLocation: String? = nil, catalogId: String? = nil, className: String? = nil, createTime: Date? = nil, databaseName: String? = nil, functionName: String? = nil, functionType: FunctionType? = nil, governanceMode: GovernanceMode? = nil, ownerName: String? = nil, ownerType: PrincipalType? = nil, resourceUris: [ResourceUri]? = nil) {
+            self.artifactLocation = artifactLocation
             self.catalogId = catalogId
             self.className = className
             self.createTime = createTime
             self.databaseName = databaseName
             self.functionName = functionName
             self.functionType = functionType
+            self.governanceMode = governanceMode
             self.ownerName = ownerName
             self.ownerType = ownerType
             self.resourceUris = resourceUris
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifactLocation = "ArtifactLocation"
             case catalogId = "CatalogId"
             case className = "ClassName"
             case createTime = "CreateTime"
             case databaseName = "DatabaseName"
             case functionName = "FunctionName"
             case functionType = "FunctionType"
+            case governanceMode = "GovernanceMode"
             case ownerName = "OwnerName"
             case ownerType = "OwnerType"
             case resourceUris = "ResourceUris"
@@ -34096,12 +36736,16 @@ extension Glue {
     }
 
     public struct UserDefinedFunctionInput: AWSEncodableShape {
+        /// The Amazon S3 location that contains the function's artifacts. Required when GovernanceMode is LAKE_FORMATION. You must register the location with Lake Formation, and every resource URI must be under this location.
+        public let artifactLocation: String?
         /// The Java class that contains the function code.
         public let className: String?
         /// The name of the function.
         public let functionName: String?
         /// The type of the function.
         public let functionType: FunctionType?
+        /// How access to the function is governed. Specify LAKE_FORMATION to manage access to the function with Lake Formation permissions. If you don't specify a value, the default is IAM_ONLY. You can't change the governance mode after the function is created. When GovernanceMode is LAKE_FORMATION:   You must be a data lake administrator or have all permissions on the Data Catalog with the grant option.   You must have the DATA_LOCATION_ACCESS permission on the ArtifactLocation, unless you're a data lake administrator.   You must specify from 1 to 10 resource URIs, each under the ArtifactLocation.   You can't rename the function.
+        public let governanceMode: GovernanceMode?
         /// The owner of the function.
         public let ownerName: String?
         /// The owner type.
@@ -34110,16 +36754,21 @@ extension Glue {
         public let resourceUris: [ResourceUri]?
 
         @inlinable
-        public init(className: String? = nil, functionName: String? = nil, functionType: FunctionType? = nil, ownerName: String? = nil, ownerType: PrincipalType? = nil, resourceUris: [ResourceUri]? = nil) {
+        public init(artifactLocation: String? = nil, className: String? = nil, functionName: String? = nil, functionType: FunctionType? = nil, governanceMode: GovernanceMode? = nil, ownerName: String? = nil, ownerType: PrincipalType? = nil, resourceUris: [ResourceUri]? = nil) {
+            self.artifactLocation = artifactLocation
             self.className = className
             self.functionName = functionName
             self.functionType = functionType
+            self.governanceMode = governanceMode
             self.ownerName = ownerName
             self.ownerType = ownerType
             self.resourceUris = resourceUris
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.artifactLocation, name: "artifactLocation", parent: name, max: 1024)
+            try self.validate(self.artifactLocation, name: "artifactLocation", parent: name, min: 1)
+            try self.validate(self.artifactLocation, name: "artifactLocation", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
             try self.validate(self.className, name: "className", parent: name, max: 255)
             try self.validate(self.className, name: "className", parent: name, min: 1)
             try self.validate(self.className, name: "className", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -34136,9 +36785,11 @@ extension Glue {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifactLocation = "ArtifactLocation"
             case className = "ClassName"
             case functionName = "FunctionName"
             case functionType = "FunctionType"
+            case governanceMode = "GovernanceMode"
             case ownerName = "OwnerName"
             case ownerType = "OwnerType"
             case resourceUris = "ResourceUris"
@@ -34148,6 +36799,8 @@ extension Glue {
     public struct ViewDefinition: AWSDecodableShape {
         /// The definer of a view in SQL.
         public let definer: String?
+        /// Specifies whether the materialized view is managed by Glue.
+        public let isManaged: Bool?
         /// You can set this flag as true to instruct the engine not to push user-provided operations into the logical plan of the view during query planning. However, setting this flag does not guarantee that the engine will comply. Refer to the engine's documentation to understand the guarantees provided, if any.
         public let isProtected: Bool?
         /// Sets the method used for the most recent refresh.
@@ -34170,8 +36823,9 @@ extension Glue {
         public let viewVersionToken: String?
 
         @inlinable
-        public init(definer: String? = nil, isProtected: Bool? = nil, lastRefreshType: LastRefreshType? = nil, refreshSeconds: Int64? = nil, representations: [ViewRepresentation]? = nil, sparkPipelineInfo: [String: String]? = nil, subObjects: [String]? = nil, subObjectsStatistics: [SubObjectStatistics]? = nil, subObjectVersionIds: [Int64]? = nil, viewVersionId: Int64? = nil, viewVersionToken: String? = nil) {
+        public init(definer: String? = nil, isManaged: Bool? = nil, isProtected: Bool? = nil, lastRefreshType: LastRefreshType? = nil, refreshSeconds: Int64? = nil, representations: [ViewRepresentation]? = nil, sparkPipelineInfo: [String: String]? = nil, subObjects: [String]? = nil, subObjectsStatistics: [SubObjectStatistics]? = nil, subObjectVersionIds: [Int64]? = nil, viewVersionId: Int64? = nil, viewVersionToken: String? = nil) {
             self.definer = definer
+            self.isManaged = isManaged
             self.isProtected = isProtected
             self.lastRefreshType = lastRefreshType
             self.refreshSeconds = refreshSeconds
@@ -34186,6 +36840,7 @@ extension Glue {
 
         private enum CodingKeys: String, CodingKey {
             case definer = "Definer"
+            case isManaged = "IsManaged"
             case isProtected = "IsProtected"
             case lastRefreshType = "LastRefreshType"
             case refreshSeconds = "RefreshSeconds"
@@ -34202,6 +36857,8 @@ extension Glue {
     public struct ViewDefinitionInput: AWSEncodableShape {
         /// The definer of a view in SQL.
         public let definer: String?
+        /// Specifies whether the materialized view is managed by Glue.
+        public let isManaged: Bool?
         /// You can set this flag as true to instruct the engine not to push user-provided operations into the logical plan of the view during query planning. However, setting this flag does not guarantee that the engine will comply. Refer to the engine's documentation to understand the guarantees provided, if any.
         public let isProtected: Bool?
         /// The type of the materialized view's last refresh. Valid values: Full,  Incremental.
@@ -34224,8 +36881,9 @@ extension Glue {
         public let viewVersionToken: String?
 
         @inlinable
-        public init(definer: String? = nil, isProtected: Bool? = nil, lastRefreshType: LastRefreshType? = nil, refreshSeconds: Int64? = nil, representations: [ViewRepresentationInput]? = nil, sparkPipelineInfo: [String: String]? = nil, subObjects: [String]? = nil, subObjectsStatistics: [SubObjectStatistics]? = nil, subObjectVersionIds: [Int64]? = nil, viewVersionId: Int64? = nil, viewVersionToken: String? = nil) {
+        public init(definer: String? = nil, isManaged: Bool? = nil, isProtected: Bool? = nil, lastRefreshType: LastRefreshType? = nil, refreshSeconds: Int64? = nil, representations: [ViewRepresentationInput]? = nil, sparkPipelineInfo: [String: String]? = nil, subObjects: [String]? = nil, subObjectsStatistics: [SubObjectStatistics]? = nil, subObjectVersionIds: [Int64]? = nil, viewVersionId: Int64? = nil, viewVersionToken: String? = nil) {
             self.definer = definer
+            self.isManaged = isManaged
             self.isProtected = isProtected
             self.lastRefreshType = lastRefreshType
             self.refreshSeconds = refreshSeconds
@@ -34270,6 +36928,7 @@ extension Glue {
 
         private enum CodingKeys: String, CodingKey {
             case definer = "Definer"
+            case isManaged = "IsManaged"
             case isProtected = "IsProtected"
             case lastRefreshType = "LastRefreshType"
             case refreshSeconds = "RefreshSeconds"

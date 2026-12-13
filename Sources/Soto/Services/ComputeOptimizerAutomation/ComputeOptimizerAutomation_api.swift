@@ -118,7 +118,7 @@ public struct ComputeOptimizerAutomation: AWSService {
 
     // MARK: API Calls
 
-    /// Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it.  Only the management account or a delegated administrator can perform this action.
+    /// Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it. Requests that include an account to which an organization enrollment configuration applies are rejected.  Only the management account or a delegated administrator can perform this action.
     @Sendable
     @inlinable
     public func associateAccounts(_ input: AssociateAccountsRequest, logger: Logger = .current) async throws -> AssociateAccountsResponse {
@@ -131,11 +131,11 @@ public struct ComputeOptimizerAutomation: AWSService {
             logger: logger
         )
     }
-    /// Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it.  Only the management account or a delegated administrator can perform this action.
+    /// Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it. Requests that include an account to which an organization enrollment configuration applies are rejected.  Only the management account or a delegated administrator can perform this action.
     ///
     /// Parameters:
     ///   - accountIds:  The IDs of the member accounts to associate. You can specify up to 50 account IDs.
-    ///   - clientToken:  A unique identifier to ensure idempotency of the request. Valid for 24 hours after creation.
+    ///   - clientToken:  A unique identifier to ensure idempotency of the request. Valid for 30 minutes after creation.
     ///   - logger: Logger use during operation
     @inlinable
     public func associateAccounts(
@@ -244,7 +244,42 @@ public struct ComputeOptimizerAutomation: AWSService {
         return try await self.deleteAutomationRule(input, logger: logger)
     }
 
-    ///  Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) cannot create Automation rules for that account.   Only the management account or a delegated administrator can perform this action.
+    ///  Deletes the specified configuration types from an organization enrollment configuration. After deletion, Automation stays enabled for affected accounts and earlier account associations aren't restored. Affected accounts inherit the organization rule mode from the closest parent that has an organization enrollment configuration, or get None allowed if no parent has one.   Only the management account or a delegated administrator can perform this action.
+    @Sendable
+    @inlinable
+    public func deleteOrganizationEnrollmentConfiguration(_ input: DeleteOrganizationEnrollmentConfigurationRequest, logger: Logger = .current) async throws -> DeleteOrganizationEnrollmentConfigurationResponse {
+        try await self.client.execute(
+            operation: "DeleteOrganizationEnrollmentConfiguration", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    ///  Deletes the specified configuration types from an organization enrollment configuration. After deletion, Automation stays enabled for affected accounts and earlier account associations aren't restored. Affected accounts inherit the organization rule mode from the closest parent that has an organization enrollment configuration, or get None allowed if no parent has one.   Only the management account or a delegated administrator can perform this action.
+    ///
+    /// Parameters:
+    ///   - clientToken:  A unique identifier to ensure idempotency of the request.
+    ///   - configurationTypes:  The organization enrollment configuration types to delete from the target.
+    ///   - target:  The account, organizational unit (OU), or organization root whose organization enrollment configuration you want to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteOrganizationEnrollmentConfiguration(
+        clientToken: String? = DeleteOrganizationEnrollmentConfigurationRequest.idempotencyToken(),
+        configurationTypes: [OrganizationEnrollmentConfigurationType],
+        target: OrganizationTarget,
+        logger: Logger = .current        
+    ) async throws -> DeleteOrganizationEnrollmentConfigurationResponse {
+        let input = DeleteOrganizationEnrollmentConfigurationRequest(
+            clientToken: clientToken, 
+            configurationTypes: configurationTypes, 
+            target: target
+        )
+        return try await self.deleteOrganizationEnrollmentConfiguration(input, logger: logger)
+    }
+
+    ///  Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) can't create automation rules for that account.  Requests that include an account to which an organization enrollment configuration applies are rejected.  Only the management account or a delegated administrator can perform this action.
     @Sendable
     @inlinable
     public func disassociateAccounts(_ input: DisassociateAccountsRequest, logger: Logger = .current) async throws -> DisassociateAccountsResponse {
@@ -257,7 +292,7 @@ public struct ComputeOptimizerAutomation: AWSService {
             logger: logger
         )
     }
-    ///  Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) cannot create Automation rules for that account.   Only the management account or a delegated administrator can perform this action.
+    ///  Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) can't create automation rules for that account.  Requests that include an account to which an organization enrollment configuration applies are rejected.  Only the management account or a delegated administrator can perform this action.
     ///
     /// Parameters:
     ///   - accountIds:  The IDs of the member accounts to disassociate.
@@ -396,7 +431,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///
     /// Parameters:
     ///   - eventId:  The ID of the automation event.
-    ///   - maxResults: The maximum number of automation event steps to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of automation event steps to return in a single response. If you don't specify a value, the default is 100.
     ///   - nextToken: A token used for pagination to retrieve the next set of results when the response is truncated.
     ///   - logger: Logger use during operation
     @inlinable
@@ -432,8 +467,9 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Parameters:
     ///   - endDateExclusive: The end date for filtering automation event summaries, exclusive. Events created before this date will be included.
     ///   - filters:  The filters to apply to the list of automation event summaries.
-    ///   - maxResults: The maximum number of automation event summaries to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of automation event summaries to return in a single response. If you don't specify a value, the default is 100.
     ///   - nextToken: A token used for pagination to retrieve the next set of results when the response is truncated.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes event summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
     ///   - startDateInclusive: The start date for filtering automation event summaries, inclusive. Events created on or after this date will be included.
     ///   - logger: Logger use during operation
     @inlinable
@@ -442,6 +478,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         filters: [AutomationEventFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
+        organizationalUnitIds: [String]? = nil,
         startDateInclusive: String? = nil,
         logger: Logger = .current        
     ) async throws -> ListAutomationEventSummariesResponse {
@@ -450,6 +487,7 @@ public struct ComputeOptimizerAutomation: AWSService {
             filters: filters, 
             maxResults: maxResults, 
             nextToken: nextToken, 
+            organizationalUnitIds: organizationalUnitIds, 
             startDateInclusive: startDateInclusive
         )
         return try await self.listAutomationEventSummaries(input, logger: logger)
@@ -473,8 +511,9 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Parameters:
     ///   - endTimeExclusive:  The end of the time range to query for events.
     ///   - filters:  The filters to apply to the list of automation events.
-    ///   - maxResults:  The maximum number of results to return in a single call.
+    ///   - maxResults:  The maximum number of automation events to return in a single response. If you don't specify a value, the default is 100.
     ///   - nextToken:  The token for the next page of results.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes events for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
     ///   - startTimeInclusive:  The start of the time range to query for events.
     ///   - logger: Logger use during operation
     @inlinable
@@ -483,6 +522,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         filters: [AutomationEventFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
+        organizationalUnitIds: [String]? = nil,
         startTimeInclusive: Date? = nil,
         logger: Logger = .current        
     ) async throws -> ListAutomationEventsResponse {
@@ -491,6 +531,7 @@ public struct ComputeOptimizerAutomation: AWSService {
             filters: filters, 
             maxResults: maxResults, 
             nextToken: nextToken, 
+            organizationalUnitIds: organizationalUnitIds, 
             startTimeInclusive: startTimeInclusive
         )
         return try await self.listAutomationEvents(input, logger: logger)
@@ -513,9 +554,9 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///
     /// Parameters:
     ///   - criteria: A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time.
-    ///   - maxResults: The maximum number of automation rule preview results to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of automation rule preview results to return in a single response. If you don't specify a value, the default is 100.
     ///   - nextToken: A token used for pagination to retrieve the next set of results when the response is truncated.
-    ///   - organizationScope:  The organizational scope for the rule preview.
+    ///   - organizationScope:  The organizational scope for the rule preview. This parameter is required when ruleType is OrganizationRule. Don't specify it when ruleType is AccountRule.
     ///   - recommendedActionTypes:  The types of recommended actions to include in the preview.
     ///   - ruleType:  The type of rule.   Only the management account or a delegated administrator can set the ruleType to be OrganizationRule.
     ///   - logger: Logger use during operation
@@ -557,9 +598,9 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///
     /// Parameters:
     ///   - criteria: 
-    ///   - maxResults: The maximum number of automation rule preview summaries to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of automation rule preview summaries to return in a single response. If you don't specify a value, the default is 100.
     ///   - nextToken: A token used for pagination to retrieve the next set of results when the response is truncated.
-    ///   - organizationScope: The organizational scope for the rule preview.
+    ///   - organizationScope: The organizational scope for the rule preview. This parameter is required when ruleType is OrganizationRule. Don't specify it when ruleType is AccountRule.
     ///   - recommendedActionTypes: The types of recommended actions to include in the preview.
     ///   - ruleType: The type of rule.
     ///   - logger: Logger use during operation
@@ -601,7 +642,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///
     /// Parameters:
     ///   - filters:  The filters to apply to the list of automation rules.
-    ///   - maxResults: The maximum number of automation rules to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of automation rules to return in a single response. If you don't specify a value, the default is 100.
     ///   - nextToken: A token used for pagination to retrieve the next set of results when the response is truncated.
     ///   - logger: Logger use during operation
     @inlinable
@@ -619,7 +660,77 @@ public struct ComputeOptimizerAutomation: AWSService {
         return try await self.listAutomationRules(input, logger: logger)
     }
 
-    ///  Provides a summary of recommended actions based on specified filters.   Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using AssociateAccounts.
+    ///  Lists the organization enrollment configurations that are stored directly on accounts, organizational units (OUs), and the organization root.   Only the management account or a delegated administrator can perform this action.
+    @Sendable
+    @inlinable
+    public func listOrganizationEnrollmentConfigurations(_ input: ListOrganizationEnrollmentConfigurationsRequest, logger: Logger = .current) async throws -> ListOrganizationEnrollmentConfigurationsResponse {
+        try await self.client.execute(
+            operation: "ListOrganizationEnrollmentConfigurations", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    ///  Lists the organization enrollment configurations that are stored directly on accounts, organizational units (OUs), and the organization root.   Only the management account or a delegated administrator can perform this action.
+    ///
+    /// Parameters:
+    ///   - maxResults:  The maximum number of organization enrollment configurations to return in a single response. If you don't specify a value, the default is 1,000.
+    ///   - nextToken:  The token to use to retrieve the next page of results.
+    ///   - targetType:  The target type to use to filter the results. If you specify OrganizationalUnit, the results also include configurations stored on the organization root. If you don't specify a target type, the operation returns configurations for every target type.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listOrganizationEnrollmentConfigurations(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        targetType: OrganizationTargetType? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListOrganizationEnrollmentConfigurationsResponse {
+        let input = ListOrganizationEnrollmentConfigurationsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            targetType: targetType
+        )
+        return try await self.listOrganizationEnrollmentConfigurations(input, logger: logger)
+    }
+
+    ///  Lists the organization root and organizational units (OUs), including whether an applicable organization enrollment configuration enables Automation for member accounts and the effective organization rule mode for each root or OU.   Only the management account or a delegated administrator can perform this action.
+    @Sendable
+    @inlinable
+    public func listOrganizationalUnits(_ input: ListOrganizationalUnitsRequest, logger: Logger = .current) async throws -> ListOrganizationalUnitsResponse {
+        try await self.client.execute(
+            operation: "ListOrganizationalUnits", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    ///  Lists the organization root and organizational units (OUs), including whether an applicable organization enrollment configuration enables Automation for member accounts and the effective organization rule mode for each root or OU.   Only the management account or a delegated administrator can perform this action.
+    ///
+    /// Parameters:
+    ///   - maxResults:  The maximum number of organizational units to return in a single response. If you don't specify a value, the default is 1,000.
+    ///   - nextToken:  The token to use to retrieve the next page of results.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to return. If you don't specify this parameter, the operation returns the organization root and every OU.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listOrganizationalUnits(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        organizationalUnitIds: [String]? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListOrganizationalUnitsResponse {
+        let input = ListOrganizationalUnitsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            organizationalUnitIds: organizationalUnitIds
+        )
+        return try await self.listOrganizationalUnits(input, logger: logger)
+    }
+
+    ///  Provides a summary of recommended actions based on specified filters.   Management accounts and delegated administrators can retrieve recommended action summaries for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed.
     @Sendable
     @inlinable
     public func listRecommendedActionSummaries(_ input: ListRecommendedActionSummariesRequest, logger: Logger = .current) async throws -> ListRecommendedActionSummariesResponse {
@@ -632,29 +743,32 @@ public struct ComputeOptimizerAutomation: AWSService {
             logger: logger
         )
     }
-    ///  Provides a summary of recommended actions based on specified filters.   Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using AssociateAccounts.
+    ///  Provides a summary of recommended actions based on specified filters.   Management accounts and delegated administrators can retrieve recommended action summaries for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed.
     ///
     /// Parameters:
     ///   - filters: A list of filters to apply when retrieving recommended action summaries. Filters can be based on resource type, action type, account ID, and other criteria.
-    ///   - maxResults: The maximum number of recommended action summaries to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of recommended action summaries to return in a single response. If you don't specify a value, the default is 100.
     ///   - nextToken: A token used for pagination to retrieve the next set of results when the response is truncated.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended action summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
     ///   - logger: Logger use during operation
     @inlinable
     public func listRecommendedActionSummaries(
         filters: [RecommendedActionFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
+        organizationalUnitIds: [String]? = nil,
         logger: Logger = .current        
     ) async throws -> ListRecommendedActionSummariesResponse {
         let input = ListRecommendedActionSummariesRequest(
             filters: filters, 
             maxResults: maxResults, 
-            nextToken: nextToken
+            nextToken: nextToken, 
+            organizationalUnitIds: organizationalUnitIds
         )
         return try await self.listRecommendedActionSummaries(input, logger: logger)
     }
 
-    ///  Lists the recommended actions based that match specified filters.   Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using AssociateAccounts.
+    ///  Lists the recommended actions that match the specified filters.   Management accounts and delegated administrators can retrieve recommended actions for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed.
     @Sendable
     @inlinable
     public func listRecommendedActions(_ input: ListRecommendedActionsRequest, logger: Logger = .current) async throws -> ListRecommendedActionsResponse {
@@ -667,24 +781,27 @@ public struct ComputeOptimizerAutomation: AWSService {
             logger: logger
         )
     }
-    ///  Lists the recommended actions based that match specified filters.   Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using AssociateAccounts.
+    ///  Lists the recommended actions that match the specified filters.   Management accounts and delegated administrators can retrieve recommended actions for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed.
     ///
     /// Parameters:
     ///   - filters:  The filters to apply to the list of recommended actions.
-    ///   - maxResults: The maximum number of recommended actions to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of recommended actions to return in a single response. If you don't specify a value, the default is 100.
     ///   - nextToken: A token used for pagination to retrieve the next set of results when the response is truncated.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended actions for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
     ///   - logger: Logger use during operation
     @inlinable
     public func listRecommendedActions(
         filters: [RecommendedActionFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
+        organizationalUnitIds: [String]? = nil,
         logger: Logger = .current        
     ) async throws -> ListRecommendedActionsResponse {
         let input = ListRecommendedActionsRequest(
             filters: filters, 
             maxResults: maxResults, 
-            nextToken: nextToken
+            nextToken: nextToken, 
+            organizationalUnitIds: organizationalUnitIds
         )
         return try await self.listRecommendedActions(input, logger: logger)
     }
@@ -718,7 +835,42 @@ public struct ComputeOptimizerAutomation: AWSService {
         return try await self.listTagsForResource(input, logger: logger)
     }
 
-    ///  Initiates a rollback for a completed automation event.   Management accounts and delegated administrators can only initiate a rollback for events belonging to associated member accounts. You can associate a member account using AssociateAccounts.
+    ///  Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes. Organization enrollment configurations take precedence over settings made by AssociateAccounts and DisassociateAccounts. You must specify at least one configuration in the request.   Only the management account or a delegated administrator can perform this action. Organization enrollment configurations can't be created for the management account.
+    @Sendable
+    @inlinable
+    public func putOrganizationEnrollmentConfiguration(_ input: PutOrganizationEnrollmentConfigurationRequest, logger: Logger = .current) async throws -> PutOrganizationEnrollmentConfigurationResponse {
+        try await self.client.execute(
+            operation: "PutOrganizationEnrollmentConfiguration", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    ///  Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes. Organization enrollment configurations take precedence over settings made by AssociateAccounts and DisassociateAccounts. You must specify at least one configuration in the request.   Only the management account or a delegated administrator can perform this action. Organization enrollment configurations can't be created for the management account.
+    ///
+    /// Parameters:
+    ///   - clientToken:  A unique identifier to ensure idempotency of the request.
+    ///   - organizationRuleMode:  The organization rule mode to set on the target. An organization enrollment configuration with either AnyAllowed or NoneAllowed enables Automation for affected member accounts. AnyAllowed permits organization rules to apply to those accounts, while NoneAllowed doesn't.
+    ///   - target:  The account, organizational unit (OU), or organization root on which to create or update the organization enrollment configuration. You can't specify the management account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putOrganizationEnrollmentConfiguration(
+        clientToken: String? = PutOrganizationEnrollmentConfigurationRequest.idempotencyToken(),
+        organizationRuleMode: OrganizationRuleMode? = nil,
+        target: OrganizationTarget,
+        logger: Logger = .current        
+    ) async throws -> PutOrganizationEnrollmentConfigurationResponse {
+        let input = PutOrganizationEnrollmentConfigurationRequest(
+            clientToken: clientToken, 
+            organizationRuleMode: organizationRuleMode, 
+            target: target
+        )
+        return try await self.putOrganizationEnrollmentConfiguration(input, logger: logger)
+    }
+
+    ///  Initiates a rollback for a completed automation event.   Management accounts and delegated administrators can initiate a rollback for events belonging to member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed.
     @Sendable
     @inlinable
     public func rollbackAutomationEvent(_ input: RollbackAutomationEventRequest, logger: Logger = .current) async throws -> RollbackAutomationEventResponse {
@@ -731,7 +883,7 @@ public struct ComputeOptimizerAutomation: AWSService {
             logger: logger
         )
     }
-    ///  Initiates a rollback for a completed automation event.   Management accounts and delegated administrators can only initiate a rollback for events belonging to associated member accounts. You can associate a member account using AssociateAccounts.
+    ///  Initiates a rollback for a completed automation event.   Management accounts and delegated administrators can initiate a rollback for events belonging to member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed.
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.
@@ -750,7 +902,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         return try await self.rollbackAutomationEvent(input, logger: logger)
     }
 
-    ///  Initiates a one-time, on-demand automation for the specified recommended action.   Management accounts and delegated administrators can only initiate recommended actions for associated member accounts. You can associate a member account using AssociateAccounts.
+    ///  Initiates a one-time, on-demand automation for the specified recommended action.   Management accounts and delegated administrators can initiate recommended actions for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed.
     @Sendable
     @inlinable
     public func startAutomationEvent(_ input: StartAutomationEventRequest, logger: Logger = .current) async throws -> StartAutomationEventResponse {
@@ -763,7 +915,7 @@ public struct ComputeOptimizerAutomation: AWSService {
             logger: logger
         )
     }
-    ///  Initiates a one-time, on-demand automation for the specified recommended action.   Management accounts and delegated administrators can only initiate recommended actions for associated member accounts. You can associate a member account using AssociateAccounts.
+    ///  Initiates a one-time, on-demand automation for the specified recommended action.   Management accounts and delegated administrators can initiate recommended actions for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed.
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.
@@ -937,7 +1089,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.
-    ///   - status: The desired enrollment status.    Active - Enables the Automation feature for your account.   Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.    The Pending and Failed options cannot be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account. If you are a member account, your account must be disassociated from your organization’s management account before you can disable Automation. Contact your administrator to make this change.
+    ///   - status: The desired enrollment status.    Active - Enables the Automation feature for your account.   Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.    The Pending and Failed options can't be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account. If you are a member account, you can't disable Automation while an organization enrollment configuration applies. If no organization enrollment configuration applies, you also can't disable Automation while your organization rule mode is AnyAllowed. Ask your administrator to delete the organization enrollment configuration or disassociate your account, as applicable.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateEnrollmentConfiguration(
@@ -1022,7 +1174,7 @@ extension ComputeOptimizerAutomation {
     ///
     /// - Parameters:
     ///   - eventId:  The ID of the automation event.
-    ///   - maxResults: The maximum number of automation event steps to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of automation event steps to return in a single response. If you don't specify a value, the default is 100.
     ///   - logger: Logger used for logging
     @inlinable
     public func listAutomationEventStepsPaginator(
@@ -1060,7 +1212,8 @@ extension ComputeOptimizerAutomation {
     /// - Parameters:
     ///   - endDateExclusive: The end date for filtering automation event summaries, exclusive. Events created before this date will be included.
     ///   - filters:  The filters to apply to the list of automation event summaries.
-    ///   - maxResults: The maximum number of automation event summaries to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of automation event summaries to return in a single response. If you don't specify a value, the default is 100.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes event summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
     ///   - startDateInclusive: The start date for filtering automation event summaries, inclusive. Events created on or after this date will be included.
     ///   - logger: Logger used for logging
     @inlinable
@@ -1068,6 +1221,7 @@ extension ComputeOptimizerAutomation {
         endDateExclusive: String? = nil,
         filters: [AutomationEventFilter]? = nil,
         maxResults: Int? = nil,
+        organizationalUnitIds: [String]? = nil,
         startDateInclusive: String? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomationEventSummariesRequest, ListAutomationEventSummariesResponse> {
@@ -1075,6 +1229,7 @@ extension ComputeOptimizerAutomation {
             endDateExclusive: endDateExclusive, 
             filters: filters, 
             maxResults: maxResults, 
+            organizationalUnitIds: organizationalUnitIds, 
             startDateInclusive: startDateInclusive
         )
         return self.listAutomationEventSummariesPaginator(input, logger: logger)
@@ -1103,7 +1258,8 @@ extension ComputeOptimizerAutomation {
     /// - Parameters:
     ///   - endTimeExclusive:  The end of the time range to query for events.
     ///   - filters:  The filters to apply to the list of automation events.
-    ///   - maxResults:  The maximum number of results to return in a single call.
+    ///   - maxResults:  The maximum number of automation events to return in a single response. If you don't specify a value, the default is 100.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes events for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
     ///   - startTimeInclusive:  The start of the time range to query for events.
     ///   - logger: Logger used for logging
     @inlinable
@@ -1111,6 +1267,7 @@ extension ComputeOptimizerAutomation {
         endTimeExclusive: Date? = nil,
         filters: [AutomationEventFilter]? = nil,
         maxResults: Int? = nil,
+        organizationalUnitIds: [String]? = nil,
         startTimeInclusive: Date? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomationEventsRequest, ListAutomationEventsResponse> {
@@ -1118,6 +1275,7 @@ extension ComputeOptimizerAutomation {
             endTimeExclusive: endTimeExclusive, 
             filters: filters, 
             maxResults: maxResults, 
+            organizationalUnitIds: organizationalUnitIds, 
             startTimeInclusive: startTimeInclusive
         )
         return self.listAutomationEventsPaginator(input, logger: logger)
@@ -1145,8 +1303,8 @@ extension ComputeOptimizerAutomation {
     ///
     /// - Parameters:
     ///   - criteria: A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time.
-    ///   - maxResults: The maximum number of automation rule preview results to return in a single response. Valid range is 1-1000.
-    ///   - organizationScope:  The organizational scope for the rule preview.
+    ///   - maxResults: The maximum number of automation rule preview results to return in a single response. If you don't specify a value, the default is 100.
+    ///   - organizationScope:  The organizational scope for the rule preview. This parameter is required when ruleType is OrganizationRule. Don't specify it when ruleType is AccountRule.
     ///   - recommendedActionTypes:  The types of recommended actions to include in the preview.
     ///   - ruleType:  The type of rule.   Only the management account or a delegated administrator can set the ruleType to be OrganizationRule.
     ///   - logger: Logger used for logging
@@ -1191,8 +1349,8 @@ extension ComputeOptimizerAutomation {
     ///
     /// - Parameters:
     ///   - criteria: 
-    ///   - maxResults: The maximum number of automation rule preview summaries to return in a single response. Valid range is 1-1000.
-    ///   - organizationScope: The organizational scope for the rule preview.
+    ///   - maxResults: The maximum number of automation rule preview summaries to return in a single response. If you don't specify a value, the default is 100.
+    ///   - organizationScope: The organizational scope for the rule preview. This parameter is required when ruleType is OrganizationRule. Don't specify it when ruleType is AccountRule.
     ///   - recommendedActionTypes: The types of recommended actions to include in the preview.
     ///   - ruleType: The type of rule.
     ///   - logger: Logger used for logging
@@ -1237,7 +1395,7 @@ extension ComputeOptimizerAutomation {
     ///
     /// - Parameters:
     ///   - filters:  The filters to apply to the list of automation rules.
-    ///   - maxResults: The maximum number of automation rules to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of automation rules to return in a single response. If you don't specify a value, the default is 100.
     ///   - logger: Logger used for logging
     @inlinable
     public func listAutomationRulesPaginator(
@@ -1250,6 +1408,80 @@ extension ComputeOptimizerAutomation {
             maxResults: maxResults
         )
         return self.listAutomationRulesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listOrganizationEnrollmentConfigurations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOrganizationEnrollmentConfigurationsPaginator(
+        _ input: ListOrganizationEnrollmentConfigurationsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListOrganizationEnrollmentConfigurationsRequest, ListOrganizationEnrollmentConfigurationsResponse> {
+        return .init(
+            input: input,
+            command: self.listOrganizationEnrollmentConfigurations,
+            inputKey: \ListOrganizationEnrollmentConfigurationsRequest.nextToken,
+            outputKey: \ListOrganizationEnrollmentConfigurationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listOrganizationEnrollmentConfigurations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults:  The maximum number of organization enrollment configurations to return in a single response. If you don't specify a value, the default is 1,000.
+    ///   - targetType:  The target type to use to filter the results. If you specify OrganizationalUnit, the results also include configurations stored on the organization root. If you don't specify a target type, the operation returns configurations for every target type.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOrganizationEnrollmentConfigurationsPaginator(
+        maxResults: Int? = nil,
+        targetType: OrganizationTargetType? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListOrganizationEnrollmentConfigurationsRequest, ListOrganizationEnrollmentConfigurationsResponse> {
+        let input = ListOrganizationEnrollmentConfigurationsRequest(
+            maxResults: maxResults, 
+            targetType: targetType
+        )
+        return self.listOrganizationEnrollmentConfigurationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listOrganizationalUnits(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOrganizationalUnitsPaginator(
+        _ input: ListOrganizationalUnitsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListOrganizationalUnitsRequest, ListOrganizationalUnitsResponse> {
+        return .init(
+            input: input,
+            command: self.listOrganizationalUnits,
+            inputKey: \ListOrganizationalUnitsRequest.nextToken,
+            outputKey: \ListOrganizationalUnitsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listOrganizationalUnits(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults:  The maximum number of organizational units to return in a single response. If you don't specify a value, the default is 1,000.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to return. If you don't specify this parameter, the operation returns the organization root and every OU.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOrganizationalUnitsPaginator(
+        maxResults: Int? = nil,
+        organizationalUnitIds: [String]? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListOrganizationalUnitsRequest, ListOrganizationalUnitsResponse> {
+        let input = ListOrganizationalUnitsRequest(
+            maxResults: maxResults, 
+            organizationalUnitIds: organizationalUnitIds
+        )
+        return self.listOrganizationalUnitsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listRecommendedActionSummaries(_:logger:)``.
@@ -1274,17 +1506,20 @@ extension ComputeOptimizerAutomation {
     ///
     /// - Parameters:
     ///   - filters: A list of filters to apply when retrieving recommended action summaries. Filters can be based on resource type, action type, account ID, and other criteria.
-    ///   - maxResults: The maximum number of recommended action summaries to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of recommended action summaries to return in a single response. If you don't specify a value, the default is 100.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended action summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
     ///   - logger: Logger used for logging
     @inlinable
     public func listRecommendedActionSummariesPaginator(
         filters: [RecommendedActionFilter]? = nil,
         maxResults: Int? = nil,
+        organizationalUnitIds: [String]? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendedActionSummariesRequest, ListRecommendedActionSummariesResponse> {
         let input = ListRecommendedActionSummariesRequest(
             filters: filters, 
-            maxResults: maxResults
+            maxResults: maxResults, 
+            organizationalUnitIds: organizationalUnitIds
         )
         return self.listRecommendedActionSummariesPaginator(input, logger: logger)
     }
@@ -1311,17 +1546,20 @@ extension ComputeOptimizerAutomation {
     ///
     /// - Parameters:
     ///   - filters:  The filters to apply to the list of recommended actions.
-    ///   - maxResults: The maximum number of recommended actions to return in a single response. Valid range is 1-1000.
+    ///   - maxResults: The maximum number of recommended actions to return in a single response. If you don't specify a value, the default is 100.
+    ///   - organizationalUnitIds:  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended actions for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
     ///   - logger: Logger used for logging
     @inlinable
     public func listRecommendedActionsPaginator(
         filters: [RecommendedActionFilter]? = nil,
         maxResults: Int? = nil,
+        organizationalUnitIds: [String]? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendedActionsRequest, ListRecommendedActionsResponse> {
         let input = ListRecommendedActionsRequest(
             filters: filters, 
-            maxResults: maxResults
+            maxResults: maxResults, 
+            organizationalUnitIds: organizationalUnitIds
         )
         return self.listRecommendedActionsPaginator(input, logger: logger)
     }
@@ -1356,6 +1594,7 @@ extension ComputeOptimizerAutomation.ListAutomationEventSummariesRequest: AWSPag
             filters: self.filters,
             maxResults: self.maxResults,
             nextToken: token,
+            organizationalUnitIds: self.organizationalUnitIds,
             startDateInclusive: self.startDateInclusive
         )
     }
@@ -1369,6 +1608,7 @@ extension ComputeOptimizerAutomation.ListAutomationEventsRequest: AWSPaginateTok
             filters: self.filters,
             maxResults: self.maxResults,
             nextToken: token,
+            organizationalUnitIds: self.organizationalUnitIds,
             startTimeInclusive: self.startTimeInclusive
         )
     }
@@ -1413,13 +1653,36 @@ extension ComputeOptimizerAutomation.ListAutomationRulesRequest: AWSPaginateToke
     }
 }
 
+extension ComputeOptimizerAutomation.ListOrganizationEnrollmentConfigurationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListOrganizationEnrollmentConfigurationsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            targetType: self.targetType
+        )
+    }
+}
+
+extension ComputeOptimizerAutomation.ListOrganizationalUnitsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListOrganizationalUnitsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            organizationalUnitIds: self.organizationalUnitIds
+        )
+    }
+}
+
 extension ComputeOptimizerAutomation.ListRecommendedActionSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListRecommendedActionSummariesRequest {
         return .init(
             filters: self.filters,
             maxResults: self.maxResults,
-            nextToken: token
+            nextToken: token,
+            organizationalUnitIds: self.organizationalUnitIds
         )
     }
 }
@@ -1430,7 +1693,8 @@ extension ComputeOptimizerAutomation.ListRecommendedActionsRequest: AWSPaginateT
         return .init(
             filters: self.filters,
             maxResults: self.maxResults,
-            nextToken: token
+            nextToken: token,
+            organizationalUnitIds: self.organizationalUnitIds
         )
     }
 }

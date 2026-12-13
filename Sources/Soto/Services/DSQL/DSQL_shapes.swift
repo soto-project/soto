@@ -45,6 +45,34 @@ extension DSQL {
         @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
     }
 
+    public struct ClusterStatusReasonCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Aurora DSQL can't access the AWS KMS key that you specified for the new cluster.
+        @inlinable public static var clusterCmkInaccessible: Self { .init(rawValue: "CLUSTER_CMK_INACCESSIBLE") }
+        /// An internal error occurred.
+        @inlinable public static var internalError: Self { .init(rawValue: "INTERNAL_ERROR") }
+        /// In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster.
+        @inlinable public static var remoteClusterCmkInaccessible: Self { .init(rawValue: "REMOTE_CLUSTER_CMK_INACCESSIBLE") }
+        /// In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster's source cluster.
+        @inlinable public static var remoteClusterSourceCmkInaccessible: Self { .init(rawValue: "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE") }
+        /// In a multi-Region cluster, the point in time is outside the recovery window of a peer cluster's source cluster.
+        @inlinable public static var remoteClusterSourceTimeOutOfRange: Self { .init(rawValue: "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE") }
+        /// In a multi-Region cluster, the peer clusters were created from source clusters that aren't peers of each other.
+        @inlinable public static var remoteSourceClusterIdMismatch: Self { .init(rawValue: "REMOTE_SOURCE_CLUSTER_ID_MISMATCH") }
+        /// In a multi-Region cluster, some peer clusters were created from a source and others weren't.
+        @inlinable public static var remoteSourcePresenceMismatch: Self { .init(rawValue: "REMOTE_SOURCE_PRESENCE_MISMATCH") }
+        /// In a multi-Region cluster, the peer clusters were created from different points in time.
+        @inlinable public static var remoteSourceTimeMismatch: Self { .init(rawValue: "REMOTE_SOURCE_TIME_MISMATCH") }
+        /// Aurora DSQL can't access the AWS KMS key that encrypts the source cluster.
+        @inlinable public static var sourceCmkInaccessible: Self { .init(rawValue: "SOURCE_CMK_INACCESSIBLE") }
+        /// The point in time is outside the source cluster's recovery window.
+        @inlinable public static var sourceTimeOutOfRange: Self { .init(rawValue: "SOURCE_TIME_OUT_OF_RANGE") }
+    }
+
     public struct EncryptionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -65,6 +93,16 @@ extension DSQL {
 
         @inlinable public static var awsOwnedKmsKey: Self { .init(rawValue: "AWS_OWNED_KMS_KEY") }
         @inlinable public static var customerManagedKmsKey: Self { .init(rawValue: "CUSTOMER_MANAGED_KMS_KEY") }
+    }
+
+    public struct MetricGroup: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Shows which SQL statements run most often or take the most time. Collects execution count, execution time, and rows for each statement.
+        @inlinable public static var statementStatistics: Self { .init(rawValue: "STATEMENT_STATISTICS") }
     }
 
     public struct StreamFailureErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -128,7 +166,43 @@ extension DSQL {
         @inlinable public static var unknownOperation: Self { .init(rawValue: "unknownOperation") }
     }
 
+    public enum PointInTimeTarget: AWSEncodableShape, Sendable {
+        /// The point in time, to nanosecond precision.
+        case timespec(Timespec)
+        /// The point in time, to millisecond precision.
+        case timestamp(Date)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .timespec(let value):
+                try container.encode(value, forKey: .timespec)
+            case .timestamp(let value):
+                try container.encode(value, forKey: .timestamp)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case timespec = "timespec"
+            case timestamp = "timestamp"
+        }
+    }
+
     // MARK: Shapes
+
+    public struct ClusterStatusReason: AWSDecodableShape {
+        /// The reason code.
+        public let error: ClusterStatusReasonCode
+
+        @inlinable
+        public init(error: ClusterStatusReasonCode) {
+            self.error = error
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case error = "error"
+        }
+    }
 
     public struct ClusterSummary: AWSDecodableShape {
         /// The ARN of the cluster.
@@ -175,21 +249,30 @@ extension DSQL {
         public let deletionProtectionEnabled: Bool?
         /// The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.
         public let kmsEncryptionKey: String?
+        /// The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.
+        public let metricGroups: [MetricGroupRequest]?
         /// The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.
         public let multiRegionProperties: MultiRegionProperties?
         /// An optional resource-based policy document in JSON format that defines access permissions for the cluster.
         public let policy: String?
+        /// The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you don't specify recoveryPeriodInDays and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.
+        public let recoveryPeriodInDays: Int?
+        /// The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify pointInTime. If you omit this parameter, the cluster is created empty. Creating a cluster from a source doesn't change the source cluster. The new cluster is CREATING until its data is restored. While it is, GetCluster returns its progress in creationProgressPercent. To create a multi-Region cluster from a multi-Region source, call CreateCluster in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and GetCluster returns the reason in statusReason.
+        public let source: ClusterSource?
         /// A map of key and value pairs to use to tag your cluster.
         public let tags: [String: String]?
 
         @inlinable
-        public init(bypassPolicyLockoutSafetyCheck: Bool? = nil, clientToken: String? = CreateClusterInput.idempotencyToken(), deletionProtectionEnabled: Bool? = nil, kmsEncryptionKey: String? = nil, multiRegionProperties: MultiRegionProperties? = nil, policy: String? = nil, tags: [String: String]? = nil) {
+        public init(bypassPolicyLockoutSafetyCheck: Bool? = nil, clientToken: String? = CreateClusterInput.idempotencyToken(), deletionProtectionEnabled: Bool? = nil, kmsEncryptionKey: String? = nil, metricGroups: [MetricGroupRequest]? = nil, multiRegionProperties: MultiRegionProperties? = nil, policy: String? = nil, recoveryPeriodInDays: Int? = nil, source: ClusterSource? = nil, tags: [String: String]? = nil) {
             self.bypassPolicyLockoutSafetyCheck = bypassPolicyLockoutSafetyCheck
             self.clientToken = clientToken
             self.deletionProtectionEnabled = deletionProtectionEnabled
             self.kmsEncryptionKey = kmsEncryptionKey
+            self.metricGroups = metricGroups
             self.multiRegionProperties = multiRegionProperties
             self.policy = policy
+            self.recoveryPeriodInDays = recoveryPeriodInDays
+            self.source = source
             self.tags = tags
         }
 
@@ -200,9 +283,13 @@ extension DSQL {
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, max: 2048)
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, min: 1)
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, pattern: "^[a-zA-Z0-9:/_-]+$")
+            try self.validate(self.metricGroups, name: "metricGroups", parent: name, max: 20)
             try self.multiRegionProperties?.validate(name: "\(name).multiRegionProperties")
             try self.validate(self.policy, name: "policy", parent: name, max: 20480)
             try self.validate(self.policy, name: "policy", parent: name, min: 1)
+            try self.validate(self.recoveryPeriodInDays, name: "recoveryPeriodInDays", parent: name, max: 35)
+            try self.validate(self.recoveryPeriodInDays, name: "recoveryPeriodInDays", parent: name, min: 0)
+            try self.source?.validate(name: "\(name).source")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -218,8 +305,11 @@ extension DSQL {
             case clientToken = "clientToken"
             case deletionProtectionEnabled = "deletionProtectionEnabled"
             case kmsEncryptionKey = "kmsEncryptionKey"
+            case metricGroups = "metricGroups"
             case multiRegionProperties = "multiRegionProperties"
             case policy = "policy"
+            case recoveryPeriodInDays = "recoveryPeriodInDays"
+            case source = "source"
             case tags = "tags"
         }
     }
@@ -227,7 +317,7 @@ extension DSQL {
     public struct CreateClusterOutput: AWSDecodableShape {
         /// The ARN of the created cluster.
         public let arn: String
-        /// The time of when created the cluster.
+        /// The time when Aurora DSQL created the cluster.
         public let creationTime: Date
         /// Whether deletion protection is enabled on this cluster.
         public let deletionProtectionEnabled: Bool
@@ -237,20 +327,29 @@ extension DSQL {
         public let endpoint: String?
         /// The ID of the created cluster.
         public let identifier: String
+        /// The metric groups that you enabled for advanced monitoring on the created cluster.
+        public let metricGroups: [MetricGroupResponse]?
         /// The multi-Region cluster configuration details that were set during cluster creation
         public let multiRegionProperties: MultiRegionProperties?
+        /// The point-in-time recovery settings of the created cluster.
+        public let recoveryDetails: RecoveryDetails?
+        /// The source cluster that you created the cluster from. Absent if you created an empty cluster.
+        public let source: ClusterSourceDetails?
         /// The status of the created cluster.
         public let status: ClusterStatus
 
         @inlinable
-        public init(arn: String, creationTime: Date, deletionProtectionEnabled: Bool, encryptionDetails: EncryptionDetails? = nil, endpoint: String? = nil, identifier: String, multiRegionProperties: MultiRegionProperties? = nil, status: ClusterStatus) {
+        public init(arn: String, creationTime: Date, deletionProtectionEnabled: Bool, encryptionDetails: EncryptionDetails? = nil, endpoint: String? = nil, identifier: String, metricGroups: [MetricGroupResponse]? = nil, multiRegionProperties: MultiRegionProperties? = nil, recoveryDetails: RecoveryDetails? = nil, source: ClusterSourceDetails? = nil, status: ClusterStatus) {
             self.arn = arn
             self.creationTime = creationTime
             self.deletionProtectionEnabled = deletionProtectionEnabled
             self.encryptionDetails = encryptionDetails
             self.endpoint = endpoint
             self.identifier = identifier
+            self.metricGroups = metricGroups
             self.multiRegionProperties = multiRegionProperties
+            self.recoveryDetails = recoveryDetails
+            self.source = source
             self.status = status
         }
 
@@ -261,7 +360,10 @@ extension DSQL {
             case encryptionDetails = "encryptionDetails"
             case endpoint = "endpoint"
             case identifier = "identifier"
+            case metricGroups = "metricGroups"
             case multiRegionProperties = "multiRegionProperties"
+            case recoveryDetails = "recoveryDetails"
+            case source = "source"
             case status = "status"
         }
     }
@@ -331,7 +433,7 @@ extension DSQL {
         public let arn: String
         /// The ID of the cluster for the created stream.
         public let clusterIdentifier: String
-        /// The time when created the stream.
+        /// The time when Aurora DSQL created the stream.
         public let creationTime: Date
         /// The format of the created stream records.
         public let format: StreamFormat
@@ -553,16 +655,20 @@ extension DSQL {
     public struct GetClusterInput: AWSEncodableShape {
         /// The ID of the cluster to retrieve.
         public let identifier: String
+        /// Specifies whether to return a deleted cluster that you can still recover. If true, a deleted cluster is returned with the status DELETED until its recovery window closes. If you omit this parameter or specify false, a deleted cluster isn't found.
+        public let includeDeleted: Bool?
 
         @inlinable
-        public init(identifier: String) {
+        public init(identifier: String, includeDeleted: Bool? = nil) {
             self.identifier = identifier
+            self.includeDeleted = includeDeleted
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "identifier")
+            request.encodeQuery(self.includeDeleted, key: "include-deleted")
         }
 
         public func validate(name: String) throws {
@@ -575,44 +681,68 @@ extension DSQL {
     public struct GetClusterOutput: AWSDecodableShape {
         /// The ARN of the retrieved cluster.
         public let arn: String
+        /// The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is CREATING.
+        public let creationProgressPercent: Int?
         /// The time of when the cluster was created.
         public let creationTime: Date
         /// Whether deletion protection is enabled in this cluster.
         public let deletionProtectionEnabled: Bool
+        /// The time when you deleted the cluster. Present only when the status is DELETED.
+        public let deletionTime: Date?
         /// The current encryption configuration details for the cluster.
         public let encryptionDetails: EncryptionDetails?
         /// The connection endpoint for the cluster.
         public let endpoint: String?
         /// The ID of the retrieved cluster.
         public let identifier: String
+        /// The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.
+        public let metricGroups: [MetricGroupResponse]?
         /// Returns the current multi-Region cluster configuration, including witness region and linked cluster information.
         public let multiRegionProperties: MultiRegionProperties?
+        /// The point-in-time recovery settings and recovery window of the cluster.
+        public let recoveryDetails: RecoveryDetails?
+        /// The source cluster that you created the cluster from. Absent if you created an empty cluster.
+        public let source: ClusterSourceDetails?
         /// The status of the retrieved cluster.
         public let status: ClusterStatus
+        /// The reason that the cluster is in its current status. Present only when the status is FAILED.
+        public let statusReason: ClusterStatusReason?
         public let tags: [String: String]?
 
         @inlinable
-        public init(arn: String, creationTime: Date, deletionProtectionEnabled: Bool, encryptionDetails: EncryptionDetails? = nil, endpoint: String? = nil, identifier: String, multiRegionProperties: MultiRegionProperties? = nil, status: ClusterStatus, tags: [String: String]? = nil) {
+        public init(arn: String, creationProgressPercent: Int? = nil, creationTime: Date, deletionProtectionEnabled: Bool, deletionTime: Date? = nil, encryptionDetails: EncryptionDetails? = nil, endpoint: String? = nil, identifier: String, metricGroups: [MetricGroupResponse]? = nil, multiRegionProperties: MultiRegionProperties? = nil, recoveryDetails: RecoveryDetails? = nil, source: ClusterSourceDetails? = nil, status: ClusterStatus, statusReason: ClusterStatusReason? = nil, tags: [String: String]? = nil) {
             self.arn = arn
+            self.creationProgressPercent = creationProgressPercent
             self.creationTime = creationTime
             self.deletionProtectionEnabled = deletionProtectionEnabled
+            self.deletionTime = deletionTime
             self.encryptionDetails = encryptionDetails
             self.endpoint = endpoint
             self.identifier = identifier
+            self.metricGroups = metricGroups
             self.multiRegionProperties = multiRegionProperties
+            self.recoveryDetails = recoveryDetails
+            self.source = source
             self.status = status
+            self.statusReason = statusReason
             self.tags = tags
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
+            case creationProgressPercent = "creationProgressPercent"
             case creationTime = "creationTime"
             case deletionProtectionEnabled = "deletionProtectionEnabled"
+            case deletionTime = "deletionTime"
             case encryptionDetails = "encryptionDetails"
             case endpoint = "endpoint"
             case identifier = "identifier"
+            case metricGroups = "metricGroups"
             case multiRegionProperties = "multiRegionProperties"
+            case recoveryDetails = "recoveryDetails"
+            case source = "source"
             case status = "status"
+            case statusReason = "statusReason"
             case tags = "tags"
         }
     }
@@ -819,13 +949,16 @@ extension DSQL {
     }
 
     public struct ListClustersInput: AWSEncodableShape {
+        /// Specifies whether to include deleted clusters that you can still recover. If true, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify false, deleted clusters aren't listed.
+        public let includeDeleted: Bool?
         /// An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.
         public let maxResults: Int?
         /// If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page.
         public let nextToken: String?
 
         @inlinable
-        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(includeDeleted: Bool? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.includeDeleted = includeDeleted
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
@@ -833,6 +966,7 @@ extension DSQL {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.includeDeleted, key: "include-deleted")
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
         }
@@ -951,10 +1085,38 @@ extension DSQL {
         }
     }
 
+    public struct MetricGroupRequest: AWSEncodableShape {
+        /// The name of the metric group to enable.
+        public let metricGroup: MetricGroup
+
+        @inlinable
+        public init(metricGroup: MetricGroup) {
+            self.metricGroup = metricGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricGroup = "metricGroup"
+        }
+    }
+
+    public struct MetricGroupResponse: AWSDecodableShape {
+        /// The name of the metric group that you enabled.
+        public let metricGroup: MetricGroup
+
+        @inlinable
+        public init(metricGroup: MetricGroup) {
+            self.metricGroup = metricGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricGroup = "metricGroup"
+        }
+    }
+
     public struct MultiRegionProperties: AWSEncodableShape & AWSDecodableShape {
-        /// The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.
+        /// The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Amazon Web Services Region.
         public let clusters: [String]?
-        /// The Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.
+        /// The Amazon Web Services Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.
         public let witnessRegion: String?
 
         @inlinable
@@ -973,6 +1135,43 @@ extension DSQL {
         private enum CodingKeys: String, CodingKey {
             case clusters = "clusters"
             case witnessRegion = "witnessRegion"
+        }
+    }
+
+    public struct PointInTimeSource: AWSEncodableShape {
+        /// The source cluster's ID or ARN. You can specify the source cluster as either of the following:   The source cluster ID.   The source cluster ARN.   The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.
+        public let sourceClusterIdentifier: String
+        /// The point in the source cluster's history to create the cluster from.
+        public let target: PointInTimeTarget
+
+        @inlinable
+        public init(sourceClusterIdentifier: String, target: PointInTimeTarget) {
+            self.sourceClusterIdentifier = sourceClusterIdentifier
+            self.target = target
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sourceClusterIdentifier, name: "sourceClusterIdentifier", parent: name, max: 2048)
+            try self.validate(self.sourceClusterIdentifier, name: "sourceClusterIdentifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceClusterIdentifier = "sourceClusterIdentifier"
+            case target = "target"
+        }
+    }
+
+    public struct PointInTimeSourceDetails: AWSDecodableShape {
+        /// The ARN of the source cluster.
+        public let sourceClusterArn: String
+
+        @inlinable
+        public init(sourceClusterArn: String) {
+            self.sourceClusterArn = sourceClusterArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceClusterArn = "sourceClusterArn"
         }
     }
 
@@ -1033,6 +1232,28 @@ extension DSQL {
 
         private enum CodingKeys: String, CodingKey {
             case policyVersion = "policyVersion"
+        }
+    }
+
+    public struct RecoveryDetails: AWSDecodableShape {
+        /// The earliest point in time that you can recover the cluster to. Absent when recoveryPeriodInDays is 0.
+        public let earliestRecoverableTime: Date?
+        /// The time when the recovery window of a deleted cluster closes: its deletion time plus its recovery period. After this time, you can no longer recover the cluster. Present only when the status is DELETED.
+        public let recoverableUntil: Date?
+        /// The number of days that you can recover the cluster to an earlier point in time. A value of 0 means that the cluster is opted out of point-in-time recovery.
+        public let recoveryPeriodInDays: Int
+
+        @inlinable
+        public init(earliestRecoverableTime: Date? = nil, recoverableUntil: Date? = nil, recoveryPeriodInDays: Int) {
+            self.earliestRecoverableTime = earliestRecoverableTime
+            self.recoverableUntil = recoverableUntil
+            self.recoveryPeriodInDays = recoveryPeriodInDays
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case earliestRecoverableTime = "earliestRecoverableTime"
+            case recoverableUntil = "recoverableUntil"
+            case recoveryPeriodInDays = "recoveryPeriodInDays"
         }
     }
 
@@ -1195,6 +1416,24 @@ extension DSQL {
         }
     }
 
+    public struct Timespec: AWSEncodableShape {
+        /// The number of nanoseconds after seconds. The default is 0.
+        public let nanoseconds: Int?
+        /// The number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z). The maximum value is 9999-12-31T23:59:59Z.
+        public let seconds: Int64
+
+        @inlinable
+        public init(nanoseconds: Int? = nil, seconds: Int64) {
+            self.nanoseconds = nanoseconds
+            self.seconds = seconds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nanoseconds = "nanoseconds"
+            case seconds = "seconds"
+        }
+    }
+
     public struct UntagResourceInput: AWSEncodableShape {
         /// The ARN of the resource from which to remove tags.
         public let resourceArn: String
@@ -1238,16 +1477,22 @@ extension DSQL {
         public let identifier: String
         /// The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you. To switch to the key owned by Amazon Web Services, specify the reserved value AWS_OWNED_KMS_KEY.
         public let kmsEncryptionKey: String?
+        /// The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list ([]). If you omit this parameter, the current setting doesn't change. To view the metric groups enabled on a cluster, use GetCluster.
+        public let metricGroups: [MetricGroupRequest]?
         /// The new multi-Region cluster configuration settings to be applied during an update operation.
         public let multiRegionProperties: MultiRegionProperties?
+        /// The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.
+        public let recoveryPeriodInDays: Int?
 
         @inlinable
-        public init(clientToken: String? = UpdateClusterInput.idempotencyToken(), deletionProtectionEnabled: Bool? = nil, identifier: String, kmsEncryptionKey: String? = nil, multiRegionProperties: MultiRegionProperties? = nil) {
+        public init(clientToken: String? = UpdateClusterInput.idempotencyToken(), deletionProtectionEnabled: Bool? = nil, identifier: String, kmsEncryptionKey: String? = nil, metricGroups: [MetricGroupRequest]? = nil, multiRegionProperties: MultiRegionProperties? = nil, recoveryPeriodInDays: Int? = nil) {
             self.clientToken = clientToken
             self.deletionProtectionEnabled = deletionProtectionEnabled
             self.identifier = identifier
             self.kmsEncryptionKey = kmsEncryptionKey
+            self.metricGroups = metricGroups
             self.multiRegionProperties = multiRegionProperties
+            self.recoveryPeriodInDays = recoveryPeriodInDays
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -1257,7 +1502,9 @@ extension DSQL {
             try container.encodeIfPresent(self.deletionProtectionEnabled, forKey: .deletionProtectionEnabled)
             request.encodePath(self.identifier, key: "identifier")
             try container.encodeIfPresent(self.kmsEncryptionKey, forKey: .kmsEncryptionKey)
+            try container.encodeIfPresent(self.metricGroups, forKey: .metricGroups)
             try container.encodeIfPresent(self.multiRegionProperties, forKey: .multiRegionProperties)
+            try container.encodeIfPresent(self.recoveryPeriodInDays, forKey: .recoveryPeriodInDays)
         }
 
         public func validate(name: String) throws {
@@ -1268,14 +1515,19 @@ extension DSQL {
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, max: 2048)
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, min: 1)
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, pattern: "^[a-zA-Z0-9:/_-]+$")
+            try self.validate(self.metricGroups, name: "metricGroups", parent: name, max: 20)
             try self.multiRegionProperties?.validate(name: "\(name).multiRegionProperties")
+            try self.validate(self.recoveryPeriodInDays, name: "recoveryPeriodInDays", parent: name, max: 35)
+            try self.validate(self.recoveryPeriodInDays, name: "recoveryPeriodInDays", parent: name, min: 0)
         }
 
         private enum CodingKeys: String, CodingKey {
             case clientToken = "clientToken"
             case deletionProtectionEnabled = "deletionProtectionEnabled"
             case kmsEncryptionKey = "kmsEncryptionKey"
+            case metricGroups = "metricGroups"
             case multiRegionProperties = "multiRegionProperties"
+            case recoveryPeriodInDays = "recoveryPeriodInDays"
         }
     }
 
@@ -1338,6 +1590,38 @@ extension DSQL {
         private enum CodingKeys: String, CodingKey {
             case message = "message"
             case name = "name"
+        }
+    }
+
+    public struct ClusterSource: AWSEncodableShape {
+        /// Creates the cluster from a source cluster's data at a point in time.
+        public let pointInTime: PointInTimeSource?
+
+        @inlinable
+        public init(pointInTime: PointInTimeSource? = nil) {
+            self.pointInTime = pointInTime
+        }
+
+        public func validate(name: String) throws {
+            try self.pointInTime?.validate(name: "\(name).pointInTime")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case pointInTime = "pointInTime"
+        }
+    }
+
+    public struct ClusterSourceDetails: AWSDecodableShape {
+        /// The source cluster that the cluster was created from.
+        public let pointInTime: PointInTimeSourceDetails?
+
+        @inlinable
+        public init(pointInTime: PointInTimeSourceDetails? = nil) {
+            self.pointInTime = pointInTime
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case pointInTime = "pointInTime"
         }
     }
 

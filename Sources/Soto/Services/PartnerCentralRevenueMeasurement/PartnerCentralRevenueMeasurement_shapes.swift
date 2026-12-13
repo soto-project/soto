@@ -176,6 +176,16 @@ extension PartnerCentralRevenueMeasurement {
         @inlinable public static var inProgress: Self { .init(rawValue: "IN_PROGRESS") }
     }
 
+    public struct RevenueShareProductAccountType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var deployment: Self { .init(rawValue: "DEPLOYMENT") }
+        @inlinable public static var organization: Self { .init(rawValue: "ORGANIZATION") }
+    }
+
     public struct ServiceQuotaExceededExceptionReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -237,6 +247,8 @@ extension PartnerCentralRevenueMeasurement {
         public let arn: String?
         /// The catalog that the revenue attribution belongs to.
         public let catalog: CatalogName?
+        /// Program-defined key-value attributes for the revenue attribution.
+        public let context: [String: String]?
         /// The date when the revenue attribution was created.
         public let createdDate: Date?
         /// The date from which this revenue attribution is effective, derived from the earliest allocation start date (YYYY-MM-DD).
@@ -261,9 +273,10 @@ extension PartnerCentralRevenueMeasurement {
         public let totalRevenueAttributionAllocationCount: Int?
 
         @inlinable
-        public init(arn: String? = nil, catalog: CatalogName? = nil, createdDate: Date? = nil, effectiveFrom: String? = nil, effectiveUntil: String? = nil, id: String? = nil, lastModifiedDate: Date? = nil, latestRevision: String? = nil, marketplaceProduct: MarketplaceProductSummary? = nil, name: String? = nil, tenancyModel: TenancyModel, totalActiveRevenueAttributionAllocationCount: Int? = nil, totalRevenueAttributionAllocationCount: Int? = nil) {
+        public init(arn: String? = nil, catalog: CatalogName? = nil, context: [String: String]? = nil, createdDate: Date? = nil, effectiveFrom: String? = nil, effectiveUntil: String? = nil, id: String? = nil, lastModifiedDate: Date? = nil, latestRevision: String? = nil, marketplaceProduct: MarketplaceProductSummary? = nil, name: String? = nil, tenancyModel: TenancyModel, totalActiveRevenueAttributionAllocationCount: Int? = nil, totalRevenueAttributionAllocationCount: Int? = nil) {
             self.arn = arn
             self.catalog = catalog
+            self.context = context
             self.createdDate = createdDate
             self.effectiveFrom = effectiveFrom
             self.effectiveUntil = effectiveUntil
@@ -280,6 +293,7 @@ extension PartnerCentralRevenueMeasurement {
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
             case catalog = "Catalog"
+            case context = "Context"
             case createdDate = "CreatedDate"
             case effectiveFrom = "EffectiveFrom"
             case effectiveUntil = "EffectiveUntil"
@@ -308,6 +322,37 @@ extension PartnerCentralRevenueMeasurement {
         }
     }
 
+    public struct ContextFilter: AWSEncodableShape {
+        /// The context key to filter on.
+        public let key: String
+        /// Matches when the stored value equals any of these values. When omitted, matches when the key is present.
+        public let values: [String]?
+
+        @inlinable
+        public init(key: String, values: [String]? = nil) {
+            self.key = key
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 128)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+            try self.validate(self.key, name: "key", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 1024)
+                try validate($0, name: "values[]", parent: name, min: 1)
+                try validate($0, name: "values[]", parent: name, pattern: "^[\\x20-\\x7E]+$")
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 20)
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case values = "Values"
+        }
+    }
+
     public struct CreateMarketplaceRevenueShareAllocationInput: AWSEncodableShape {
         /// The catalog in which to create the allocation.
         public let catalog: CatalogName
@@ -315,20 +360,23 @@ extension PartnerCentralRevenueMeasurement {
         public let clientToken: String?
         /// The effective start date for the allocation. Must be the first day of a month.
         public let effectiveFrom: String
-        /// The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD). Omit for open-ended allocations.
-        public let effectiveUntil: String?
-        /// The AWS Marketplace product identifier for the parent revenue share.
-        public let productId: String
+        /// The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD).
+        public let effectiveUntil: String
+        /// The parent marketplace revenue share, by ID (mrs-...) or ARN.
+        public let marketplaceRevenueShareIdentifier: String?
+        /// The revision of the parent marketplace revenue share that the caller last read, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.
+        public let marketplaceRevenueShareRevision: String?
         /// The revenue share percentage for this allocation.
         public let revenueSharePercent: String
 
         @inlinable
-        public init(catalog: CatalogName, clientToken: String? = CreateMarketplaceRevenueShareAllocationInput.idempotencyToken(), effectiveFrom: String, effectiveUntil: String? = nil, productId: String, revenueSharePercent: String) {
+        public init(catalog: CatalogName, clientToken: String? = CreateMarketplaceRevenueShareAllocationInput.idempotencyToken(), effectiveFrom: String, effectiveUntil: String, marketplaceRevenueShareIdentifier: String? = nil, marketplaceRevenueShareRevision: String? = nil, revenueSharePercent: String) {
             self.catalog = catalog
             self.clientToken = clientToken
             self.effectiveFrom = effectiveFrom
             self.effectiveUntil = effectiveUntil
-            self.productId = productId
+            self.marketplaceRevenueShareIdentifier = marketplaceRevenueShareIdentifier
+            self.marketplaceRevenueShareRevision = marketplaceRevenueShareRevision
             self.revenueSharePercent = revenueSharePercent
         }
 
@@ -342,9 +390,12 @@ extension PartnerCentralRevenueMeasurement {
             try self.validate(self.effectiveUntil, name: "effectiveUntil", parent: name, max: 10)
             try self.validate(self.effectiveUntil, name: "effectiveUntil", parent: name, min: 10)
             try self.validate(self.effectiveUntil, name: "effectiveUntil", parent: name, pattern: "^\\d{4}-\\d{2}-\\d{2}$")
-            try self.validate(self.productId, name: "productId", parent: name, max: 18)
-            try self.validate(self.productId, name: "productId", parent: name, min: 18)
-            try self.validate(self.productId, name: "productId", parent: name, pattern: "^prod-[a-z0-9]{13}$")
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, max: 1011)
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, min: 17)
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/marketplace-revenue-share/mrs-[a-z0-9]{13}|mrs-[a-z0-9]{13})$")
+            try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, max: 19)
+            try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, min: 1)
+            try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, pattern: "^[1-9][0-9]*$")
             try self.validate(self.revenueSharePercent, name: "revenueSharePercent", parent: name, max: 6)
             try self.validate(self.revenueSharePercent, name: "revenueSharePercent", parent: name, min: 1)
             try self.validate(self.revenueSharePercent, name: "revenueSharePercent", parent: name, pattern: "^\\d{1,3}(\\.\\d{1,2})?$")
@@ -355,60 +406,57 @@ extension PartnerCentralRevenueMeasurement {
             case clientToken = "ClientToken"
             case effectiveFrom = "EffectiveFrom"
             case effectiveUntil = "EffectiveUntil"
-            case productId = "ProductId"
+            case marketplaceRevenueShareIdentifier = "MarketplaceRevenueShareIdentifier"
+            case marketplaceRevenueShareRevision = "MarketplaceRevenueShareRevision"
             case revenueSharePercent = "RevenueSharePercent"
         }
     }
 
     public struct CreateMarketplaceRevenueShareAllocationOutput: AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of the allocation.
-        public let arn: String
         /// The date when the allocation was created.
         public let createdDate: Date?
         /// The effective start date of the allocation.
         public let effectiveFrom: String
-        /// The effective end date of the allocation, or null if open-ended.
+        /// The effective end date of the allocation.
         public let effectiveUntil: String?
         /// The date when the allocation was last modified.
         public let lastModifiedDate: Date?
-        /// The latest revision of the parent marketplace revenue share.
-        public let latestMarketplaceRevenueShareRevision: String?
         /// The unique identifier of the newly created allocation.
         public let marketplaceRevenueShareAllocationId: String
-        /// The AWS Marketplace product identifier.
-        public let productId: String
-        /// The display name of the AWS Marketplace product.
-        public let productName: String?
+        /// The parent marketplace revenue share, short ID form (mrs-...).
+        public let marketplaceRevenueShareIdentifier: String?
+        /// The latest revision of the parent marketplace revenue share.
+        public let marketplaceRevenueShareLatestRevision: String?
+        /// The revision of the parent marketplace revenue share at which the allocation was created.
+        public let marketplaceRevenueShareRevision: String?
         /// The revenue share percentage.
         public let revenueSharePercent: String
         /// The status of the allocation.
         public let status: AllocationStatus
 
         @inlinable
-        public init(arn: String, createdDate: Date? = nil, effectiveFrom: String, effectiveUntil: String? = nil, lastModifiedDate: Date? = nil, latestMarketplaceRevenueShareRevision: String? = nil, marketplaceRevenueShareAllocationId: String, productId: String, productName: String? = nil, revenueSharePercent: String, status: AllocationStatus) {
-            self.arn = arn
+        public init(createdDate: Date? = nil, effectiveFrom: String, effectiveUntil: String? = nil, lastModifiedDate: Date? = nil, marketplaceRevenueShareAllocationId: String, marketplaceRevenueShareIdentifier: String? = nil, marketplaceRevenueShareLatestRevision: String? = nil, marketplaceRevenueShareRevision: String? = nil, revenueSharePercent: String, status: AllocationStatus) {
             self.createdDate = createdDate
             self.effectiveFrom = effectiveFrom
             self.effectiveUntil = effectiveUntil
             self.lastModifiedDate = lastModifiedDate
-            self.latestMarketplaceRevenueShareRevision = latestMarketplaceRevenueShareRevision
             self.marketplaceRevenueShareAllocationId = marketplaceRevenueShareAllocationId
-            self.productId = productId
-            self.productName = productName
+            self.marketplaceRevenueShareIdentifier = marketplaceRevenueShareIdentifier
+            self.marketplaceRevenueShareLatestRevision = marketplaceRevenueShareLatestRevision
+            self.marketplaceRevenueShareRevision = marketplaceRevenueShareRevision
             self.revenueSharePercent = revenueSharePercent
             self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
-            case arn = "Arn"
             case createdDate = "CreatedDate"
             case effectiveFrom = "EffectiveFrom"
             case effectiveUntil = "EffectiveUntil"
             case lastModifiedDate = "LastModifiedDate"
-            case latestMarketplaceRevenueShareRevision = "LatestMarketplaceRevenueShareRevision"
             case marketplaceRevenueShareAllocationId = "MarketplaceRevenueShareAllocationId"
-            case productId = "ProductId"
-            case productName = "ProductName"
+            case marketplaceRevenueShareIdentifier = "MarketplaceRevenueShareIdentifier"
+            case marketplaceRevenueShareLatestRevision = "MarketplaceRevenueShareLatestRevision"
+            case marketplaceRevenueShareRevision = "MarketplaceRevenueShareRevision"
             case revenueSharePercent = "RevenueSharePercent"
             case status = "Status"
         }
@@ -419,16 +467,16 @@ extension PartnerCentralRevenueMeasurement {
         public let catalog: CatalogName
         /// A unique token to ensure idempotency of the create request.
         public let clientToken: String?
-        /// The AWS Marketplace product identifier for this revenue share.
-        public let productId: String
+        /// The products in the marketplace revenue share, each with its typed account lists. 1 to 25 products.
+        public let products: [MarketplaceRevenueShareProductEntry]?
         /// Tags to associate with the marketplace revenue share upon creation.
         public let tags: [Tag]?
 
         @inlinable
-        public init(catalog: CatalogName, clientToken: String? = CreateMarketplaceRevenueShareInput.idempotencyToken(), productId: String, tags: [Tag]? = nil) {
+        public init(catalog: CatalogName, clientToken: String? = CreateMarketplaceRevenueShareInput.idempotencyToken(), products: [MarketplaceRevenueShareProductEntry]? = nil, tags: [Tag]? = nil) {
             self.catalog = catalog
             self.clientToken = clientToken
-            self.productId = productId
+            self.products = products
             self.tags = tags
         }
 
@@ -436,19 +484,21 @@ extension PartnerCentralRevenueMeasurement {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]{1,64}$")
-            try self.validate(self.productId, name: "productId", parent: name, max: 18)
-            try self.validate(self.productId, name: "productId", parent: name, min: 18)
-            try self.validate(self.productId, name: "productId", parent: name, pattern: "^prod-[a-z0-9]{13}$")
+            try self.products?.forEach {
+                try $0.validate(name: "\(name).products[]")
+            }
+            try self.validate(self.products, name: "products", parent: name, max: 25)
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
-            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case catalog = "Catalog"
             case clientToken = "ClientToken"
-            case productId = "ProductId"
+            case products = "Products"
             case tags = "Tags"
         }
     }
@@ -460,26 +510,23 @@ extension PartnerCentralRevenueMeasurement {
         public let catalog: CatalogName?
         /// The date when the marketplace revenue share was created.
         public let createdDate: Date?
+        /// The unique identifier of the newly created marketplace revenue share, short ID form (mrs-...).
+        public let id: String?
         /// The date when the marketplace revenue share was last modified.
         public let lastModifiedDate: Date?
-        /// The AWS Marketplace product code.
-        public let productCode: String?
-        /// The AWS Marketplace product identifier of the newly created revenue share.
-        public let productId: String
-        /// The display name of the AWS Marketplace product.
-        public let productName: String?
-        /// The revision number of the newly created marketplace revenue share.
-        public let revision: Int?
+        /// The products in the newly created marketplace revenue share, each with per-type account counts.
+        public let products: [MarketplaceRevenueShareProductSummary]?
+        /// The revision of the newly created marketplace revenue share.
+        public let revision: String?
 
         @inlinable
-        public init(arn: String, catalog: CatalogName? = nil, createdDate: Date? = nil, lastModifiedDate: Date? = nil, productCode: String? = nil, productId: String, productName: String? = nil, revision: Int? = nil) {
+        public init(arn: String, catalog: CatalogName? = nil, createdDate: Date? = nil, id: String? = nil, lastModifiedDate: Date? = nil, products: [MarketplaceRevenueShareProductSummary]? = nil, revision: String? = nil) {
             self.arn = arn
             self.catalog = catalog
             self.createdDate = createdDate
+            self.id = id
             self.lastModifiedDate = lastModifiedDate
-            self.productCode = productCode
-            self.productId = productId
-            self.productName = productName
+            self.products = products
             self.revision = revision
         }
 
@@ -487,10 +534,9 @@ extension PartnerCentralRevenueMeasurement {
             case arn = "Arn"
             case catalog = "Catalog"
             case createdDate = "CreatedDate"
+            case id = "Id"
             case lastModifiedDate = "LastModifiedDate"
-            case productCode = "ProductCode"
-            case productId = "ProductId"
-            case productName = "ProductName"
+            case products = "Products"
             case revision = "Revision"
         }
     }
@@ -500,6 +546,8 @@ extension PartnerCentralRevenueMeasurement {
         public let catalog: CatalogName
         /// A unique token to ensure idempotency of the create request.
         public let clientToken: String?
+        /// Program-defined key-value attributes for the revenue attribution.
+        public let context: [String: String]?
         /// A description of the revenue attribution.
         public let description: String?
         /// The name of the revenue attribution. Must be unique within the catalog and the partner's account.
@@ -512,9 +560,10 @@ extension PartnerCentralRevenueMeasurement {
         public let tenancyModel: TenancyModel
 
         @inlinable
-        public init(catalog: CatalogName, clientToken: String? = CreateRevenueAttributionInput.idempotencyToken(), description: String? = nil, name: String, productIdentifier: String? = nil, tags: [Tag]? = nil, tenancyModel: TenancyModel) {
+        public init(catalog: CatalogName, clientToken: String? = CreateRevenueAttributionInput.idempotencyToken(), context: [String: String]? = nil, description: String? = nil, name: String, productIdentifier: String? = nil, tags: [Tag]? = nil, tenancyModel: TenancyModel) {
             self.catalog = catalog
             self.clientToken = clientToken
+            self.context = context
             self.description = description
             self.name = name
             self.productIdentifier = productIdentifier
@@ -526,6 +575,15 @@ extension PartnerCentralRevenueMeasurement {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]{1,64}$")
+            try self.context?.forEach {
+                try validate($0.key, name: "context.key", parent: name, max: 128)
+                try validate($0.key, name: "context.key", parent: name, min: 1)
+                try validate($0.key, name: "context.key", parent: name, pattern: "^[\\x21-\\x7E]+$")
+                try validate($0.value, name: "context[\"\($0.key)\"]", parent: name, max: 1024)
+                try validate($0.value, name: "context[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "context[\"\($0.key)\"]", parent: name, pattern: "^[\\x20-\\x7E]+$")
+            }
+            try self.validate(self.context, name: "context", parent: name, max: 10)
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -536,6 +594,7 @@ extension PartnerCentralRevenueMeasurement {
         private enum CodingKeys: String, CodingKey {
             case catalog = "Catalog"
             case clientToken = "ClientToken"
+            case context = "Context"
             case description = "Description"
             case name = "Name"
             case productIdentifier = "ProductIdentifier"
@@ -547,6 +606,8 @@ extension PartnerCentralRevenueMeasurement {
     public struct CreateRevenueAttributionOutput: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the newly created revenue attribution.
         public let arn: String
+        /// Program-defined key-value attributes for the revenue attribution.
+        public let context: [String: String]?
         /// The description of the revenue attribution.
         public let description: String?
         /// The unique identifier of the newly created revenue attribution.
@@ -561,8 +622,9 @@ extension PartnerCentralRevenueMeasurement {
         public let tenancyModel: TenancyModel
 
         @inlinable
-        public init(arn: String, description: String? = nil, id: String, marketplaceProduct: MarketplaceProductSummary? = nil, name: String? = nil, revision: String? = nil, tenancyModel: TenancyModel) {
+        public init(arn: String, context: [String: String]? = nil, description: String? = nil, id: String, marketplaceProduct: MarketplaceProductSummary? = nil, name: String? = nil, revision: String? = nil, tenancyModel: TenancyModel) {
             self.arn = arn
+            self.context = context
             self.description = description
             self.id = id
             self.marketplaceProduct = marketplaceProduct
@@ -573,6 +635,7 @@ extension PartnerCentralRevenueMeasurement {
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
+            case context = "Context"
             case description = "Description"
             case id = "Id"
             case marketplaceProduct = "MarketplaceProduct"
@@ -587,88 +650,84 @@ extension PartnerCentralRevenueMeasurement {
         public let catalog: CatalogName
         /// The unique identifier of the allocation to retrieve.
         public let marketplaceRevenueShareAllocationId: String
+        /// The parent marketplace revenue share, by ID (mrs-...) or ARN.
+        public let marketplaceRevenueShareIdentifier: String?
         /// The revision of the parent marketplace revenue share at which to retrieve the allocation. Omit to return the latest.
         public let marketplaceRevenueShareRevision: String?
-        /// The AWS Marketplace product identifier of the parent revenue share.
-        public let productId: String
 
         @inlinable
-        public init(catalog: CatalogName, marketplaceRevenueShareAllocationId: String, marketplaceRevenueShareRevision: String? = nil, productId: String) {
+        public init(catalog: CatalogName, marketplaceRevenueShareAllocationId: String, marketplaceRevenueShareIdentifier: String? = nil, marketplaceRevenueShareRevision: String? = nil) {
             self.catalog = catalog
             self.marketplaceRevenueShareAllocationId = marketplaceRevenueShareAllocationId
+            self.marketplaceRevenueShareIdentifier = marketplaceRevenueShareIdentifier
             self.marketplaceRevenueShareRevision = marketplaceRevenueShareRevision
-            self.productId = productId
         }
 
         public func validate(name: String) throws {
             try self.validate(self.marketplaceRevenueShareAllocationId, name: "marketplaceRevenueShareAllocationId", parent: name, max: 18)
             try self.validate(self.marketplaceRevenueShareAllocationId, name: "marketplaceRevenueShareAllocationId", parent: name, min: 18)
-            try self.validate(self.marketplaceRevenueShareAllocationId, name: "marketplaceRevenueShareAllocationId", parent: name, pattern: "^mrsa-[A-Za-z0-9]{13}$")
+            try self.validate(self.marketplaceRevenueShareAllocationId, name: "marketplaceRevenueShareAllocationId", parent: name, pattern: "^mrsa-[a-z0-9]{13}$")
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, max: 1011)
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, min: 17)
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/marketplace-revenue-share/mrs-[a-z0-9]{13}|mrs-[a-z0-9]{13})$")
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, max: 19)
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, min: 1)
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, pattern: "^[1-9][0-9]*$")
-            try self.validate(self.productId, name: "productId", parent: name, max: 18)
-            try self.validate(self.productId, name: "productId", parent: name, min: 18)
-            try self.validate(self.productId, name: "productId", parent: name, pattern: "^prod-[a-z0-9]{13}$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case catalog = "Catalog"
             case marketplaceRevenueShareAllocationId = "MarketplaceRevenueShareAllocationId"
+            case marketplaceRevenueShareIdentifier = "MarketplaceRevenueShareIdentifier"
             case marketplaceRevenueShareRevision = "MarketplaceRevenueShareRevision"
-            case productId = "ProductId"
         }
     }
 
     public struct GetMarketplaceRevenueShareAllocationOutput: AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of the allocation.
-        public let arn: String
         /// The date when the allocation was created.
         public let createdDate: Date?
         /// The effective start date of the allocation.
         public let effectiveFrom: String
-        /// The effective end date of the allocation, or null if open-ended.
+        /// The effective end date of the allocation.
         public let effectiveUntil: String?
         /// The date when the allocation was last modified.
         public let lastModifiedDate: Date?
-        /// The latest revision of the parent marketplace revenue share.
-        public let latestMarketplaceRevenueShareRevision: String?
         /// The unique identifier of the allocation.
         public let marketplaceRevenueShareAllocationId: String
-        /// The AWS Marketplace product identifier.
-        public let productId: String
-        /// The display name of the AWS Marketplace product.
-        public let productName: String?
+        /// The parent marketplace revenue share, short ID form (mrs-...).
+        public let marketplaceRevenueShareIdentifier: String?
+        /// The latest revision of the parent marketplace revenue share.
+        public let marketplaceRevenueShareLatestRevision: String?
+        /// The revision of the parent marketplace revenue share at which the allocation was read.
+        public let marketplaceRevenueShareRevision: String?
         /// The revenue share percentage.
         public let revenueSharePercent: String
         /// The status of the allocation.
         public let status: AllocationStatus
 
         @inlinable
-        public init(arn: String, createdDate: Date? = nil, effectiveFrom: String, effectiveUntil: String? = nil, lastModifiedDate: Date? = nil, latestMarketplaceRevenueShareRevision: String? = nil, marketplaceRevenueShareAllocationId: String, productId: String, productName: String? = nil, revenueSharePercent: String, status: AllocationStatus) {
-            self.arn = arn
+        public init(createdDate: Date? = nil, effectiveFrom: String, effectiveUntil: String? = nil, lastModifiedDate: Date? = nil, marketplaceRevenueShareAllocationId: String, marketplaceRevenueShareIdentifier: String? = nil, marketplaceRevenueShareLatestRevision: String? = nil, marketplaceRevenueShareRevision: String? = nil, revenueSharePercent: String, status: AllocationStatus) {
             self.createdDate = createdDate
             self.effectiveFrom = effectiveFrom
             self.effectiveUntil = effectiveUntil
             self.lastModifiedDate = lastModifiedDate
-            self.latestMarketplaceRevenueShareRevision = latestMarketplaceRevenueShareRevision
             self.marketplaceRevenueShareAllocationId = marketplaceRevenueShareAllocationId
-            self.productId = productId
-            self.productName = productName
+            self.marketplaceRevenueShareIdentifier = marketplaceRevenueShareIdentifier
+            self.marketplaceRevenueShareLatestRevision = marketplaceRevenueShareLatestRevision
+            self.marketplaceRevenueShareRevision = marketplaceRevenueShareRevision
             self.revenueSharePercent = revenueSharePercent
             self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
-            case arn = "Arn"
             case createdDate = "CreatedDate"
             case effectiveFrom = "EffectiveFrom"
             case effectiveUntil = "EffectiveUntil"
             case lastModifiedDate = "LastModifiedDate"
-            case latestMarketplaceRevenueShareRevision = "LatestMarketplaceRevenueShareRevision"
             case marketplaceRevenueShareAllocationId = "MarketplaceRevenueShareAllocationId"
-            case productId = "ProductId"
-            case productName = "ProductName"
+            case marketplaceRevenueShareIdentifier = "MarketplaceRevenueShareIdentifier"
+            case marketplaceRevenueShareLatestRevision = "MarketplaceRevenueShareLatestRevision"
+            case marketplaceRevenueShareRevision = "MarketplaceRevenueShareRevision"
             case revenueSharePercent = "RevenueSharePercent"
             case status = "Status"
         }
@@ -677,27 +736,30 @@ extension PartnerCentralRevenueMeasurement {
     public struct GetMarketplaceRevenueShareInput: AWSEncodableShape {
         /// The catalog that the marketplace revenue share belongs to.
         public let catalog: CatalogName
-        /// The AWS Marketplace product identifier of the revenue share to retrieve.
-        public let productId: String
+        /// The marketplace revenue share to retrieve, by ID (mrs-...) or ARN.
+        public let identifier: String?
         /// The revision of the marketplace revenue share to retrieve. Omit to return the latest revision.
-        public let revision: Int?
+        public let revision: String?
 
         @inlinable
-        public init(catalog: CatalogName, productId: String, revision: Int? = nil) {
+        public init(catalog: CatalogName, identifier: String? = nil, revision: String? = nil) {
             self.catalog = catalog
-            self.productId = productId
+            self.identifier = identifier
             self.revision = revision
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.productId, name: "productId", parent: name, max: 18)
-            try self.validate(self.productId, name: "productId", parent: name, min: 18)
-            try self.validate(self.productId, name: "productId", parent: name, pattern: "^prod-[a-z0-9]{13}$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 1011)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 17)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/marketplace-revenue-share/mrs-[a-z0-9]{13}|mrs-[a-z0-9]{13})$")
+            try self.validate(self.revision, name: "revision", parent: name, max: 19)
+            try self.validate(self.revision, name: "revision", parent: name, min: 1)
+            try self.validate(self.revision, name: "revision", parent: name, pattern: "^[1-9][0-9]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case catalog = "Catalog"
-            case productId = "ProductId"
+            case identifier = "Identifier"
             case revision = "Revision"
         }
     }
@@ -709,33 +771,36 @@ extension PartnerCentralRevenueMeasurement {
         public let catalog: CatalogName
         /// The date when the marketplace revenue share was created.
         public let createdDate: Date?
+        /// The date from which this share is effective, derived from the earliest ACTIVE allocation start date (YYYY-MM-DD). Absent when no ACTIVE allocation remains.
+        public let effectiveFrom: String?
+        /// The date until which this share is effective, derived from the latest ACTIVE allocation end date (YYYY-MM-DD). Absent when no ACTIVE allocation remains.
+        public let effectiveUntil: String?
+        /// The unique identifier of the marketplace revenue share, short ID form (mrs-...).
+        public let id: String?
         /// The date when the marketplace revenue share was last modified.
         public let lastModifiedDate: Date?
-        /// The latest revision number of the marketplace revenue share.
-        public let latestRevision: Int?
-        /// The AWS Marketplace product code.
-        public let productCode: String?
-        /// The AWS Marketplace product identifier of the revenue share.
-        public let productId: String
-        /// The display name of the AWS Marketplace product.
-        public let productName: String?
-        /// The revision number of the retrieved marketplace revenue share.
-        public let revision: Int?
+        /// The latest revision of the marketplace revenue share.
+        public let latestRevision: String?
+        /// The products in the marketplace revenue share, each with its typed account lists and full account IDs. Empty when the share is closed.
+        public let products: [MarketplaceRevenueShareProductDetail]?
+        /// The revision of the retrieved marketplace revenue share.
+        public let revision: String?
         /// The number of active allocations under this marketplace revenue share.
         public let totalActiveMarketplaceRevenueShareAllocationCount: Int?
         /// The total number of allocations under this marketplace revenue share.
         public let totalMarketplaceRevenueShareAllocationCount: Int?
 
         @inlinable
-        public init(arn: String, catalog: CatalogName, createdDate: Date? = nil, lastModifiedDate: Date? = nil, latestRevision: Int? = nil, productCode: String? = nil, productId: String, productName: String? = nil, revision: Int? = nil, totalActiveMarketplaceRevenueShareAllocationCount: Int? = nil, totalMarketplaceRevenueShareAllocationCount: Int? = nil) {
+        public init(arn: String, catalog: CatalogName, createdDate: Date? = nil, effectiveFrom: String? = nil, effectiveUntil: String? = nil, id: String? = nil, lastModifiedDate: Date? = nil, latestRevision: String? = nil, products: [MarketplaceRevenueShareProductDetail]? = nil, revision: String? = nil, totalActiveMarketplaceRevenueShareAllocationCount: Int? = nil, totalMarketplaceRevenueShareAllocationCount: Int? = nil) {
             self.arn = arn
             self.catalog = catalog
             self.createdDate = createdDate
+            self.effectiveFrom = effectiveFrom
+            self.effectiveUntil = effectiveUntil
+            self.id = id
             self.lastModifiedDate = lastModifiedDate
             self.latestRevision = latestRevision
-            self.productCode = productCode
-            self.productId = productId
-            self.productName = productName
+            self.products = products
             self.revision = revision
             self.totalActiveMarketplaceRevenueShareAllocationCount = totalActiveMarketplaceRevenueShareAllocationCount
             self.totalMarketplaceRevenueShareAllocationCount = totalMarketplaceRevenueShareAllocationCount
@@ -745,11 +810,12 @@ extension PartnerCentralRevenueMeasurement {
             case arn = "Arn"
             case catalog = "Catalog"
             case createdDate = "CreatedDate"
+            case effectiveFrom = "EffectiveFrom"
+            case effectiveUntil = "EffectiveUntil"
+            case id = "Id"
             case lastModifiedDate = "LastModifiedDate"
             case latestRevision = "LatestRevision"
-            case productCode = "ProductCode"
-            case productId = "ProductId"
-            case productName = "ProductName"
+            case products = "Products"
             case revision = "Revision"
             case totalActiveMarketplaceRevenueShareAllocationCount = "TotalActiveMarketplaceRevenueShareAllocationCount"
             case totalMarketplaceRevenueShareAllocationCount = "TotalMarketplaceRevenueShareAllocationCount"
@@ -970,6 +1036,8 @@ extension PartnerCentralRevenueMeasurement {
         public let arn: String
         /// The catalog that the revenue attribution belongs to.
         public let catalog: CatalogName
+        /// Program-defined key-value attributes for the revenue attribution.
+        public let context: [String: String]?
         /// The date when the revenue attribution was created.
         public let createdDate: Date?
         /// A description of the revenue attribution.
@@ -998,9 +1066,10 @@ extension PartnerCentralRevenueMeasurement {
         public let totalRevenueAttributionAllocationCount: Int?
 
         @inlinable
-        public init(arn: String, catalog: CatalogName, createdDate: Date? = nil, description: String? = nil, effectiveFrom: String? = nil, effectiveUntil: String? = nil, id: String, lastModifiedDate: Date? = nil, latestRevision: String? = nil, marketplaceProduct: MarketplaceProductSummary? = nil, name: String? = nil, revision: String? = nil, tenancyModel: TenancyModel, totalActiveRevenueAttributionAllocationCount: Int? = nil, totalRevenueAttributionAllocationCount: Int? = nil) {
+        public init(arn: String, catalog: CatalogName, context: [String: String]? = nil, createdDate: Date? = nil, description: String? = nil, effectiveFrom: String? = nil, effectiveUntil: String? = nil, id: String, lastModifiedDate: Date? = nil, latestRevision: String? = nil, marketplaceProduct: MarketplaceProductSummary? = nil, name: String? = nil, revision: String? = nil, tenancyModel: TenancyModel, totalActiveRevenueAttributionAllocationCount: Int? = nil, totalRevenueAttributionAllocationCount: Int? = nil) {
             self.arn = arn
             self.catalog = catalog
+            self.context = context
             self.createdDate = createdDate
             self.description = description
             self.effectiveFrom = effectiveFrom
@@ -1019,6 +1088,7 @@ extension PartnerCentralRevenueMeasurement {
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
             case catalog = "Catalog"
+            case context = "Context"
             case createdDate = "CreatedDate"
             case description = "Description"
             case effectiveFrom = "EffectiveFrom"
@@ -1038,68 +1108,82 @@ extension PartnerCentralRevenueMeasurement {
     public struct ListMarketplaceRevenueShareAllocationsInput: AWSEncodableShape {
         /// Inclusive lower bound for EffectiveFrom date filter.
         public let afterEffectiveFrom: String?
+        /// Inclusive lower bound for EffectiveUntil date filter.
+        public let afterEffectiveUntil: String?
         /// Exclusive upper bound for EffectiveFrom date filter (half-open range).
         public let beforeEffectiveFrom: String?
+        /// Exclusive upper bound for EffectiveUntil date filter (half-open range).
+        public let beforeEffectiveUntil: String?
         /// The catalog containing the allocations.
         public let catalog: CatalogName
+        /// The parent marketplace revenue share, by ID (mrs-...) or ARN.
+        public let marketplaceRevenueShareIdentifier: String?
         /// Optional share revision for historical list. Returns allocations as they existed at this revision.
         public let marketplaceRevenueShareRevision: String?
         /// Maximum number of results per page.
         public let maxResults: Int?
         /// Pagination token from a previous response.
         public let nextToken: String?
-        /// The AWS Marketplace product identifier for the parent revenue share.
-        public let productId: String
         /// The field to sort marketplace revenue share allocations by.
         public let sortBy: MarketplaceRevenueShareAllocationSortField?
-        /// The direction to sort results. Defaults to DESCENDING.
+        /// The direction to sort results. Defaults to ASCENDING.
         public let sortOrder: SortOrder?
         /// Filter by allocation status.
-        public let status: AllocationStatus?
+        public let statusFilter: AllocationStatus?
 
         @inlinable
-        public init(afterEffectiveFrom: String? = nil, beforeEffectiveFrom: String? = nil, catalog: CatalogName, marketplaceRevenueShareRevision: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, productId: String, sortBy: MarketplaceRevenueShareAllocationSortField? = nil, sortOrder: SortOrder? = nil, status: AllocationStatus? = nil) {
+        public init(afterEffectiveFrom: String? = nil, afterEffectiveUntil: String? = nil, beforeEffectiveFrom: String? = nil, beforeEffectiveUntil: String? = nil, catalog: CatalogName, marketplaceRevenueShareIdentifier: String? = nil, marketplaceRevenueShareRevision: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, sortBy: MarketplaceRevenueShareAllocationSortField? = nil, sortOrder: SortOrder? = nil, statusFilter: AllocationStatus? = nil) {
             self.afterEffectiveFrom = afterEffectiveFrom
+            self.afterEffectiveUntil = afterEffectiveUntil
             self.beforeEffectiveFrom = beforeEffectiveFrom
+            self.beforeEffectiveUntil = beforeEffectiveUntil
             self.catalog = catalog
+            self.marketplaceRevenueShareIdentifier = marketplaceRevenueShareIdentifier
             self.marketplaceRevenueShareRevision = marketplaceRevenueShareRevision
             self.maxResults = maxResults
             self.nextToken = nextToken
-            self.productId = productId
             self.sortBy = sortBy
             self.sortOrder = sortOrder
-            self.status = status
+            self.statusFilter = statusFilter
         }
 
         public func validate(name: String) throws {
             try self.validate(self.afterEffectiveFrom, name: "afterEffectiveFrom", parent: name, max: 10)
             try self.validate(self.afterEffectiveFrom, name: "afterEffectiveFrom", parent: name, min: 10)
             try self.validate(self.afterEffectiveFrom, name: "afterEffectiveFrom", parent: name, pattern: "^\\d{4}-\\d{2}-\\d{2}$")
+            try self.validate(self.afterEffectiveUntil, name: "afterEffectiveUntil", parent: name, max: 10)
+            try self.validate(self.afterEffectiveUntil, name: "afterEffectiveUntil", parent: name, min: 10)
+            try self.validate(self.afterEffectiveUntil, name: "afterEffectiveUntil", parent: name, pattern: "^\\d{4}-\\d{2}-\\d{2}$")
             try self.validate(self.beforeEffectiveFrom, name: "beforeEffectiveFrom", parent: name, max: 10)
             try self.validate(self.beforeEffectiveFrom, name: "beforeEffectiveFrom", parent: name, min: 10)
             try self.validate(self.beforeEffectiveFrom, name: "beforeEffectiveFrom", parent: name, pattern: "^\\d{4}-\\d{2}-\\d{2}$")
+            try self.validate(self.beforeEffectiveUntil, name: "beforeEffectiveUntil", parent: name, max: 10)
+            try self.validate(self.beforeEffectiveUntil, name: "beforeEffectiveUntil", parent: name, min: 10)
+            try self.validate(self.beforeEffectiveUntil, name: "beforeEffectiveUntil", parent: name, pattern: "^\\d{4}-\\d{2}-\\d{2}$")
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, max: 1011)
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, min: 17)
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/marketplace-revenue-share/mrs-[a-z0-9]{13}|mrs-[a-z0-9]{13})$")
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, max: 19)
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, min: 1)
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, pattern: "^[1-9][0-9]*$")
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
-            try self.validate(self.productId, name: "productId", parent: name, max: 18)
-            try self.validate(self.productId, name: "productId", parent: name, min: 18)
-            try self.validate(self.productId, name: "productId", parent: name, pattern: "^prod-[a-z0-9]{13}$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case afterEffectiveFrom = "AfterEffectiveFrom"
+            case afterEffectiveUntil = "AfterEffectiveUntil"
             case beforeEffectiveFrom = "BeforeEffectiveFrom"
+            case beforeEffectiveUntil = "BeforeEffectiveUntil"
             case catalog = "Catalog"
+            case marketplaceRevenueShareIdentifier = "MarketplaceRevenueShareIdentifier"
             case marketplaceRevenueShareRevision = "MarketplaceRevenueShareRevision"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
-            case productId = "ProductId"
             case sortBy = "SortBy"
             case sortOrder = "SortOrder"
-            case status = "Status"
+            case statusFilter = "StatusFilter"
         }
     }
 
@@ -1124,17 +1208,19 @@ extension PartnerCentralRevenueMeasurement {
     public struct ListMarketplaceRevenueSharesInput: AWSEncodableShape {
         /// The catalog to list marketplace revenue shares from.
         public let catalog: CatalogName
-        /// Filter results to only include marketplace revenue shares created after this timestamp.
+        /// Filter results to marketplace revenue shares created at or after this timestamp (inclusive).
         public let createdAfter: Date?
-        /// Filter results to only include marketplace revenue shares created before this timestamp.
+        /// Filter results to marketplace revenue shares created before this timestamp (exclusive).
         public let createdBefore: Date?
+        /// Filter results to only include these marketplace revenue shares, by ID or ARN. 1 to 100 identifiers. When several filters are sent, a share must match all of them.
+        public let identifiers: [String]?
         /// The maximum number of results to return in a single call.
         public let maxResults: Int?
         /// Token for pagination. Use the value returned in the previous response to retrieve the next page.
         public let nextToken: String?
-        /// Filter results to only include shares with these product codes.
+        /// Filter results to the marketplace revenue shares that contain a product with any of these product codes. 1 to 10 product codes.
         public let productCodes: [String]?
-        /// Filter results to only include shares with these product identifiers.
+        /// Filter results to the marketplace revenue shares that contain any of these products. 1 to 10 product IDs or product ARNs. Shares the caller does not own are never returned.
         public let productIds: [String]?
         /// The field to sort marketplace revenue shares by.
         public let sortBy: MarketplaceRevenueShareSortBy?
@@ -1142,10 +1228,11 @@ extension PartnerCentralRevenueMeasurement {
         public let sortOrder: SortOrder?
 
         @inlinable
-        public init(catalog: CatalogName, createdAfter: Date? = nil, createdBefore: Date? = nil, maxResults: Int? = nil, nextToken: String? = nil, productCodes: [String]? = nil, productIds: [String]? = nil, sortBy: MarketplaceRevenueShareSortBy? = nil, sortOrder: SortOrder? = nil) {
+        public init(catalog: CatalogName, createdAfter: Date? = nil, createdBefore: Date? = nil, identifiers: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, productCodes: [String]? = nil, productIds: [String]? = nil, sortBy: MarketplaceRevenueShareSortBy? = nil, sortOrder: SortOrder? = nil) {
             self.catalog = catalog
             self.createdAfter = createdAfter
             self.createdBefore = createdBefore
+            self.identifiers = identifiers
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.productCodes = productCodes
@@ -1155,15 +1242,27 @@ extension PartnerCentralRevenueMeasurement {
         }
 
         public func validate(name: String) throws {
+            try self.identifiers?.forEach {
+                try validate($0, name: "identifiers[]", parent: name, max: 1011)
+                try validate($0, name: "identifiers[]", parent: name, min: 17)
+                try validate($0, name: "identifiers[]", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/marketplace-revenue-share/mrs-[a-z0-9]{13}|mrs-[a-z0-9]{13})$")
+            }
+            try self.validate(self.identifiers, name: "identifiers", parent: name, max: 100)
+            try self.validate(self.identifiers, name: "identifiers", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.productCodes?.forEach {
+                try validate($0, name: "productCodes[]", parent: name, max: 64)
+                try validate($0, name: "productCodes[]", parent: name, min: 1)
+                try validate($0, name: "productCodes[]", parent: name, pattern: "^[A-Za-z0-9]+$")
+            }
             try self.validate(self.productCodes, name: "productCodes", parent: name, max: 10)
             try self.validate(self.productCodes, name: "productCodes", parent: name, min: 1)
             try self.productIds?.forEach {
-                try validate($0, name: "productIds[]", parent: name, max: 18)
-                try validate($0, name: "productIds[]", parent: name, min: 18)
-                try validate($0, name: "productIds[]", parent: name, pattern: "^prod-[a-z0-9]{13}$")
+                try validate($0, name: "productIds[]", parent: name, max: 255)
+                try validate($0, name: "productIds[]", parent: name, min: 1)
+                try validate($0, name: "productIds[]", parent: name, pattern: "^[\\w\\-:/.]+$")
             }
             try self.validate(self.productIds, name: "productIds", parent: name, max: 10)
             try self.validate(self.productIds, name: "productIds", parent: name, min: 1)
@@ -1173,6 +1272,7 @@ extension PartnerCentralRevenueMeasurement {
             case catalog = "Catalog"
             case createdAfter = "CreatedAfter"
             case createdBefore = "CreatedBefore"
+            case identifiers = "Identifiers"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
             case productCodes = "ProductCodes"
@@ -1331,6 +1431,8 @@ extension PartnerCentralRevenueMeasurement {
     public struct ListRevenueAttributionsInput: AWSEncodableShape {
         /// The catalog to list revenue attributions from.
         public let catalog: CatalogName
+        /// Filter results by context. Filters are combined with AND; values within a filter are combined with OR.
+        public let contextFilters: [ContextFilter]?
         /// Filter results to only include revenue attributions created after this timestamp.
         public let createdAfter: Date?
         /// Filter results to only include revenue attributions created before this timestamp.
@@ -1347,8 +1449,9 @@ extension PartnerCentralRevenueMeasurement {
         public let sortOrder: SortOrder?
 
         @inlinable
-        public init(catalog: CatalogName, createdAfter: Date? = nil, createdBefore: Date? = nil, identifiers: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, sortBy: AttributionSortBy? = nil, sortOrder: SortOrder? = nil) {
+        public init(catalog: CatalogName, contextFilters: [ContextFilter]? = nil, createdAfter: Date? = nil, createdBefore: Date? = nil, identifiers: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, sortBy: AttributionSortBy? = nil, sortOrder: SortOrder? = nil) {
             self.catalog = catalog
+            self.contextFilters = contextFilters
             self.createdAfter = createdAfter
             self.createdBefore = createdBefore
             self.identifiers = identifiers
@@ -1359,6 +1462,11 @@ extension PartnerCentralRevenueMeasurement {
         }
 
         public func validate(name: String) throws {
+            try self.contextFilters?.forEach {
+                try $0.validate(name: "\(name).contextFilters[]")
+            }
+            try self.validate(self.contextFilters, name: "contextFilters", parent: name, max: 5)
+            try self.validate(self.contextFilters, name: "contextFilters", parent: name, min: 1)
             try self.identifiers?.forEach {
                 try validate($0, name: "identifiers[]", parent: name, max: 1011)
                 try validate($0, name: "identifiers[]", parent: name, min: 16)
@@ -1373,6 +1481,7 @@ extension PartnerCentralRevenueMeasurement {
 
         private enum CodingKeys: String, CodingKey {
             case catalog = "Catalog"
+            case contextFilters = "ContextFilters"
             case createdAfter = "CreatedAfter"
             case createdBefore = "CreatedBefore"
             case identifiers = "Identifiers"
@@ -1413,7 +1522,7 @@ extension PartnerCentralRevenueMeasurement {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(revenue-attribution/[a-zA-Z0-9-]+|marketplace-revenue-share/prod-[a-z0-9]{13})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(revenue-attribution/[a-zA-Z0-9-]+|marketplace-revenue-share/mrs-[a-z0-9]{13})$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1458,52 +1567,124 @@ extension PartnerCentralRevenueMeasurement {
     }
 
     public struct MarketplaceRevenueShareAllocationSummary: AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of the parent marketplace revenue share.
-        public let arn: String
         /// The date when the allocation was created.
         public let createdDate: Date?
         /// The effective start date of the allocation.
         public let effectiveFrom: String
-        /// The effective end date of the allocation, or null if open-ended.
+        /// The effective end date of the allocation.
         public let effectiveUntil: String?
         /// The date when the allocation was last modified.
         public let lastModifiedDate: Date?
         /// The unique identifier of the allocation.
         public let marketplaceRevenueShareAllocationId: String
-        /// The AWS Marketplace product identifier.
-        public let productId: String
-        /// The display name of the AWS Marketplace product.
-        public let productName: String?
+        /// The parent marketplace revenue share, short ID form (mrs-...).
+        public let marketplaceRevenueShareIdentifier: String?
         /// The revenue share percentage.
         public let revenueSharePercent: String
         /// The status of the allocation.
         public let status: AllocationStatus
 
         @inlinable
-        public init(arn: String, createdDate: Date? = nil, effectiveFrom: String, effectiveUntil: String? = nil, lastModifiedDate: Date? = nil, marketplaceRevenueShareAllocationId: String, productId: String, productName: String? = nil, revenueSharePercent: String, status: AllocationStatus) {
-            self.arn = arn
+        public init(createdDate: Date? = nil, effectiveFrom: String, effectiveUntil: String? = nil, lastModifiedDate: Date? = nil, marketplaceRevenueShareAllocationId: String, marketplaceRevenueShareIdentifier: String? = nil, revenueSharePercent: String, status: AllocationStatus) {
             self.createdDate = createdDate
             self.effectiveFrom = effectiveFrom
             self.effectiveUntil = effectiveUntil
             self.lastModifiedDate = lastModifiedDate
             self.marketplaceRevenueShareAllocationId = marketplaceRevenueShareAllocationId
-            self.productId = productId
-            self.productName = productName
+            self.marketplaceRevenueShareIdentifier = marketplaceRevenueShareIdentifier
             self.revenueSharePercent = revenueSharePercent
             self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
-            case arn = "Arn"
             case createdDate = "CreatedDate"
             case effectiveFrom = "EffectiveFrom"
             case effectiveUntil = "EffectiveUntil"
             case lastModifiedDate = "LastModifiedDate"
             case marketplaceRevenueShareAllocationId = "MarketplaceRevenueShareAllocationId"
-            case productId = "ProductId"
-            case productName = "ProductName"
+            case marketplaceRevenueShareIdentifier = "MarketplaceRevenueShareIdentifier"
             case revenueSharePercent = "RevenueSharePercent"
             case status = "Status"
+        }
+    }
+
+    public struct MarketplaceRevenueShareProductDetail: AWSDecodableShape {
+        /// The typed account lists for this product, each with its count and full list of IDs.
+        public let accounts: [RevenueShareProductAccountDetail]?
+        /// The AWS Marketplace product code, resolved by the service.
+        public let productCode: String?
+        /// The AWS Marketplace product identifier.
+        public let productId: String
+        /// The display name of the AWS Marketplace product, resolved by the service.
+        public let productName: String?
+
+        @inlinable
+        public init(accounts: [RevenueShareProductAccountDetail]? = nil, productCode: String? = nil, productId: String, productName: String? = nil) {
+            self.accounts = accounts
+            self.productCode = productCode
+            self.productId = productId
+            self.productName = productName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accounts = "Accounts"
+            case productCode = "ProductCode"
+            case productId = "ProductId"
+            case productName = "ProductName"
+        }
+    }
+
+    public struct MarketplaceRevenueShareProductEntry: AWSEncodableShape {
+        /// The typed account lists for this product. Omit to have the service determine the accounts. At most one entry per type; each entry must carry at least one account. An empty list is the same as omitting the field.
+        public let accounts: [RevenueShareProductAccountEntry]?
+        /// The AWS Marketplace product ID or product ARN. The share stores and returns the product ID.
+        public let productId: String
+
+        @inlinable
+        public init(accounts: [RevenueShareProductAccountEntry]? = nil, productId: String) {
+            self.accounts = accounts
+            self.productId = productId
+        }
+
+        public func validate(name: String) throws {
+            try self.accounts?.forEach {
+                try $0.validate(name: "\(name).accounts[]")
+            }
+            try self.validate(self.accounts, name: "accounts", parent: name, max: 2)
+            try self.validate(self.productId, name: "productId", parent: name, max: 255)
+            try self.validate(self.productId, name: "productId", parent: name, min: 1)
+            try self.validate(self.productId, name: "productId", parent: name, pattern: "^[\\w\\-:/.]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accounts = "Accounts"
+            case productId = "ProductId"
+        }
+    }
+
+    public struct MarketplaceRevenueShareProductSummary: AWSDecodableShape {
+        /// Per-type counts of the accounts associated with this product.
+        public let accounts: [RevenueShareProductAccountSummary]?
+        /// The AWS Marketplace product code, resolved by the service.
+        public let productCode: String?
+        /// The AWS Marketplace product identifier.
+        public let productId: String
+        /// The display name of the AWS Marketplace product, resolved by the service.
+        public let productName: String?
+
+        @inlinable
+        public init(accounts: [RevenueShareProductAccountSummary]? = nil, productCode: String? = nil, productId: String, productName: String? = nil) {
+            self.accounts = accounts
+            self.productCode = productCode
+            self.productId = productId
+            self.productName = productName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accounts = "Accounts"
+            case productCode = "ProductCode"
+            case productId = "ProductId"
+            case productName = "ProductName"
         }
     }
 
@@ -1514,31 +1695,34 @@ extension PartnerCentralRevenueMeasurement {
         public let catalog: CatalogName?
         /// The date when the marketplace revenue share was created.
         public let createdDate: Date?
+        /// The date from which this share is effective, derived from the earliest ACTIVE allocation start date (YYYY-MM-DD). Absent when no ACTIVE allocation remains.
+        public let effectiveFrom: String?
+        /// The date until which this share is effective, derived from the latest ACTIVE allocation end date (YYYY-MM-DD). Absent when no ACTIVE allocation remains.
+        public let effectiveUntil: String?
+        /// The unique identifier of the marketplace revenue share, short ID form (mrs-...).
+        public let id: String?
         /// The date when the marketplace revenue share was last modified.
         public let lastModifiedDate: Date?
-        /// The latest revision number of the marketplace revenue share.
-        public let latestRevision: Int?
-        /// The AWS Marketplace product code.
-        public let productCode: String?
-        /// The AWS Marketplace product identifier.
-        public let productId: String
-        /// The display name of the AWS Marketplace product.
-        public let productName: String?
+        /// The latest revision of the marketplace revenue share.
+        public let latestRevision: String?
+        /// The products in the marketplace revenue share, each with per-type account counts. Empty when the share is closed.
+        public let products: [MarketplaceRevenueShareProductSummary]?
         /// The number of active allocations under this share.
         public let totalActiveMarketplaceRevenueShareAllocationCount: Int?
         /// The total number of allocations under this share.
         public let totalMarketplaceRevenueShareAllocationCount: Int?
 
         @inlinable
-        public init(arn: String, catalog: CatalogName? = nil, createdDate: Date? = nil, lastModifiedDate: Date? = nil, latestRevision: Int? = nil, productCode: String? = nil, productId: String, productName: String? = nil, totalActiveMarketplaceRevenueShareAllocationCount: Int? = nil, totalMarketplaceRevenueShareAllocationCount: Int? = nil) {
+        public init(arn: String, catalog: CatalogName? = nil, createdDate: Date? = nil, effectiveFrom: String? = nil, effectiveUntil: String? = nil, id: String? = nil, lastModifiedDate: Date? = nil, latestRevision: String? = nil, products: [MarketplaceRevenueShareProductSummary]? = nil, totalActiveMarketplaceRevenueShareAllocationCount: Int? = nil, totalMarketplaceRevenueShareAllocationCount: Int? = nil) {
             self.arn = arn
             self.catalog = catalog
             self.createdDate = createdDate
+            self.effectiveFrom = effectiveFrom
+            self.effectiveUntil = effectiveUntil
+            self.id = id
             self.lastModifiedDate = lastModifiedDate
             self.latestRevision = latestRevision
-            self.productCode = productCode
-            self.productId = productId
-            self.productName = productName
+            self.products = products
             self.totalActiveMarketplaceRevenueShareAllocationCount = totalActiveMarketplaceRevenueShareAllocationCount
             self.totalMarketplaceRevenueShareAllocationCount = totalMarketplaceRevenueShareAllocationCount
         }
@@ -1547,11 +1731,12 @@ extension PartnerCentralRevenueMeasurement {
             case arn = "Arn"
             case catalog = "Catalog"
             case createdDate = "CreatedDate"
+            case effectiveFrom = "EffectiveFrom"
+            case effectiveUntil = "EffectiveUntil"
+            case id = "Id"
             case lastModifiedDate = "LastModifiedDate"
             case latestRevision = "LatestRevision"
-            case productCode = "ProductCode"
-            case productId = "ProductId"
-            case productName = "ProductName"
+            case products = "Products"
             case totalActiveMarketplaceRevenueShareAllocationCount = "TotalActiveMarketplaceRevenueShareAllocationCount"
             case totalMarketplaceRevenueShareAllocationCount = "TotalMarketplaceRevenueShareAllocationCount"
         }
@@ -1734,6 +1919,74 @@ extension PartnerCentralRevenueMeasurement {
         }
     }
 
+    public struct RevenueShareProductAccountDetail: AWSDecodableShape {
+        /// The full list of AWS account identifiers of this type.
+        public let accountIds: [String]
+        /// The type of account list.
+        public let accountType: RevenueShareProductAccountType
+        /// The number of accounts of this type.
+        public let count: Int
+
+        @inlinable
+        public init(accountIds: [String], accountType: RevenueShareProductAccountType, count: Int) {
+            self.accountIds = accountIds
+            self.accountType = accountType
+            self.count = count
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountIds = "AccountIds"
+            case accountType = "AccountType"
+            case count = "Count"
+        }
+    }
+
+    public struct RevenueShareProductAccountEntry: AWSEncodableShape {
+        /// The AWS account identifiers for this type. Each ID must be a 12-digit AWS account ID. Account ownership is verified after the request is accepted.
+        public let accountIds: [String]
+        /// The type of account list.
+        public let accountType: RevenueShareProductAccountType
+
+        @inlinable
+        public init(accountIds: [String], accountType: RevenueShareProductAccountType) {
+            self.accountIds = accountIds
+            self.accountType = accountType
+        }
+
+        public func validate(name: String) throws {
+            try self.accountIds.forEach {
+                try validate($0, name: "accountIds[]", parent: name, max: 12)
+                try validate($0, name: "accountIds[]", parent: name, min: 12)
+                try validate($0, name: "accountIds[]", parent: name, pattern: "^[0-9]{12}$")
+            }
+            try self.validate(self.accountIds, name: "accountIds", parent: name, max: 1000)
+            try self.validate(self.accountIds, name: "accountIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountIds = "AccountIds"
+            case accountType = "AccountType"
+        }
+    }
+
+    public struct RevenueShareProductAccountSummary: AWSDecodableShape {
+        /// The type of account list.
+        public let accountType: RevenueShareProductAccountType
+        /// The number of accounts of this type.
+        public let count: Int
+
+        @inlinable
+        public init(accountType: RevenueShareProductAccountType, count: Int) {
+            self.accountType = accountType
+            self.count = count
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountType = "AccountType"
+            case count = "Count"
+        }
+    }
+
     public struct ServiceQuotaExceededException: AWSErrorShape {
         /// The reason the service quota was exceeded.
         public let reason: ServiceQuotaExceededExceptionReason
@@ -1874,7 +2127,7 @@ extension PartnerCentralRevenueMeasurement {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(revenue-attribution/[a-zA-Z0-9-]+|marketplace-revenue-share/prod-[a-z0-9]{13})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(revenue-attribution/[a-zA-Z0-9-]+|marketplace-revenue-share/mrs-[a-z0-9]{13})$")
             try self.tags.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -1921,7 +2174,7 @@ extension PartnerCentralRevenueMeasurement {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(revenue-attribution/[a-zA-Z0-9-]+|marketplace-revenue-share/prod-[a-z0-9]{13})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(revenue-attribution/[a-zA-Z0-9-]+|marketplace-revenue-share/mrs-[a-z0-9]{13})$")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -1940,30 +2193,24 @@ extension PartnerCentralRevenueMeasurement {
         public let catalog: CatalogName
         /// A unique token to ensure idempotency of the update request.
         public let clientToken: String?
-        /// The new effective start date. Must be the first day of a month. Only modifiable on future-dated allocations.
-        public let effectiveFrom: String?
-        /// The new effective end date. Must be the last day of a month and on or after today.
-        public let effectiveUntil: String?
         /// The identifier of the allocation to update.
         public let marketplaceRevenueShareAllocationId: String
+        /// The parent marketplace revenue share, by ID (mrs-...) or ARN.
+        public let marketplaceRevenueShareIdentifier: String?
         /// The current revision of the parent share. Must match for optimistic concurrency control.
         public let marketplaceRevenueShareRevision: String
-        /// The AWS Marketplace product identifier for the parent revenue share.
-        public let productId: String
         /// The new revenue share percentage. Only modifiable on future-dated allocations.
         public let revenueSharePercent: String?
         /// The new status. Set to INACTIVE for soft-delete. Only modifiable on future-dated allocations.
         public let status: AllocationStatus?
 
         @inlinable
-        public init(catalog: CatalogName, clientToken: String? = UpdateMarketplaceRevenueShareAllocationInput.idempotencyToken(), effectiveFrom: String? = nil, effectiveUntil: String? = nil, marketplaceRevenueShareAllocationId: String, marketplaceRevenueShareRevision: String, productId: String, revenueSharePercent: String? = nil, status: AllocationStatus? = nil) {
+        public init(catalog: CatalogName, clientToken: String? = UpdateMarketplaceRevenueShareAllocationInput.idempotencyToken(), marketplaceRevenueShareAllocationId: String, marketplaceRevenueShareIdentifier: String? = nil, marketplaceRevenueShareRevision: String, revenueSharePercent: String? = nil, status: AllocationStatus? = nil) {
             self.catalog = catalog
             self.clientToken = clientToken
-            self.effectiveFrom = effectiveFrom
-            self.effectiveUntil = effectiveUntil
             self.marketplaceRevenueShareAllocationId = marketplaceRevenueShareAllocationId
+            self.marketplaceRevenueShareIdentifier = marketplaceRevenueShareIdentifier
             self.marketplaceRevenueShareRevision = marketplaceRevenueShareRevision
-            self.productId = productId
             self.revenueSharePercent = revenueSharePercent
             self.status = status
         }
@@ -1972,21 +2219,15 @@ extension PartnerCentralRevenueMeasurement {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]{1,64}$")
-            try self.validate(self.effectiveFrom, name: "effectiveFrom", parent: name, max: 10)
-            try self.validate(self.effectiveFrom, name: "effectiveFrom", parent: name, min: 10)
-            try self.validate(self.effectiveFrom, name: "effectiveFrom", parent: name, pattern: "^\\d{4}-\\d{2}-\\d{2}$")
-            try self.validate(self.effectiveUntil, name: "effectiveUntil", parent: name, max: 10)
-            try self.validate(self.effectiveUntil, name: "effectiveUntil", parent: name, min: 10)
-            try self.validate(self.effectiveUntil, name: "effectiveUntil", parent: name, pattern: "^\\d{4}-\\d{2}-\\d{2}$")
             try self.validate(self.marketplaceRevenueShareAllocationId, name: "marketplaceRevenueShareAllocationId", parent: name, max: 18)
             try self.validate(self.marketplaceRevenueShareAllocationId, name: "marketplaceRevenueShareAllocationId", parent: name, min: 18)
-            try self.validate(self.marketplaceRevenueShareAllocationId, name: "marketplaceRevenueShareAllocationId", parent: name, pattern: "^mrsa-[A-Za-z0-9]{13}$")
+            try self.validate(self.marketplaceRevenueShareAllocationId, name: "marketplaceRevenueShareAllocationId", parent: name, pattern: "^mrsa-[a-z0-9]{13}$")
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, max: 1011)
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, min: 17)
+            try self.validate(self.marketplaceRevenueShareIdentifier, name: "marketplaceRevenueShareIdentifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/marketplace-revenue-share/mrs-[a-z0-9]{13}|mrs-[a-z0-9]{13})$")
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, max: 19)
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, min: 1)
             try self.validate(self.marketplaceRevenueShareRevision, name: "marketplaceRevenueShareRevision", parent: name, pattern: "^[1-9][0-9]*$")
-            try self.validate(self.productId, name: "productId", parent: name, max: 18)
-            try self.validate(self.productId, name: "productId", parent: name, min: 18)
-            try self.validate(self.productId, name: "productId", parent: name, pattern: "^prod-[a-z0-9]{13}$")
             try self.validate(self.revenueSharePercent, name: "revenueSharePercent", parent: name, max: 6)
             try self.validate(self.revenueSharePercent, name: "revenueSharePercent", parent: name, min: 1)
             try self.validate(self.revenueSharePercent, name: "revenueSharePercent", parent: name, pattern: "^\\d{1,3}(\\.\\d{1,2})?$")
@@ -1995,67 +2236,137 @@ extension PartnerCentralRevenueMeasurement {
         private enum CodingKeys: String, CodingKey {
             case catalog = "Catalog"
             case clientToken = "ClientToken"
-            case effectiveFrom = "EffectiveFrom"
-            case effectiveUntil = "EffectiveUntil"
             case marketplaceRevenueShareAllocationId = "MarketplaceRevenueShareAllocationId"
+            case marketplaceRevenueShareIdentifier = "MarketplaceRevenueShareIdentifier"
             case marketplaceRevenueShareRevision = "MarketplaceRevenueShareRevision"
-            case productId = "ProductId"
             case revenueSharePercent = "RevenueSharePercent"
             case status = "Status"
         }
     }
 
     public struct UpdateMarketplaceRevenueShareAllocationOutput: AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of the parent marketplace revenue share.
-        public let arn: String
         /// The date when the allocation was created.
         public let createdDate: Date?
         /// The effective start date of the allocation.
         public let effectiveFrom: String
-        /// The effective end date of the allocation, or null if open-ended.
+        /// The effective end date of the allocation.
         public let effectiveUntil: String?
         /// The date when the allocation was last modified.
         public let lastModifiedDate: Date?
-        /// The latest revision of the parent marketplace revenue share after the update.
-        public let latestMarketplaceRevenueShareRevision: String?
         /// The unique identifier of the updated allocation.
         public let marketplaceRevenueShareAllocationId: String
-        /// The AWS Marketplace product identifier.
-        public let productId: String
-        /// The display name of the AWS Marketplace product.
-        public let productName: String?
+        /// The parent marketplace revenue share, short ID form (mrs-...).
+        public let marketplaceRevenueShareIdentifier: String?
+        /// The latest revision of the parent marketplace revenue share after the update.
+        public let marketplaceRevenueShareLatestRevision: String?
+        /// The revision of the parent marketplace revenue share at which the update was committed.
+        public let marketplaceRevenueShareRevision: String?
         /// The revenue share percentage.
         public let revenueSharePercent: String
         /// The status of the allocation.
         public let status: AllocationStatus
 
         @inlinable
-        public init(arn: String, createdDate: Date? = nil, effectiveFrom: String, effectiveUntil: String? = nil, lastModifiedDate: Date? = nil, latestMarketplaceRevenueShareRevision: String? = nil, marketplaceRevenueShareAllocationId: String, productId: String, productName: String? = nil, revenueSharePercent: String, status: AllocationStatus) {
-            self.arn = arn
+        public init(createdDate: Date? = nil, effectiveFrom: String, effectiveUntil: String? = nil, lastModifiedDate: Date? = nil, marketplaceRevenueShareAllocationId: String, marketplaceRevenueShareIdentifier: String? = nil, marketplaceRevenueShareLatestRevision: String? = nil, marketplaceRevenueShareRevision: String? = nil, revenueSharePercent: String, status: AllocationStatus) {
             self.createdDate = createdDate
             self.effectiveFrom = effectiveFrom
             self.effectiveUntil = effectiveUntil
             self.lastModifiedDate = lastModifiedDate
-            self.latestMarketplaceRevenueShareRevision = latestMarketplaceRevenueShareRevision
             self.marketplaceRevenueShareAllocationId = marketplaceRevenueShareAllocationId
-            self.productId = productId
-            self.productName = productName
+            self.marketplaceRevenueShareIdentifier = marketplaceRevenueShareIdentifier
+            self.marketplaceRevenueShareLatestRevision = marketplaceRevenueShareLatestRevision
+            self.marketplaceRevenueShareRevision = marketplaceRevenueShareRevision
             self.revenueSharePercent = revenueSharePercent
             self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
-            case arn = "Arn"
             case createdDate = "CreatedDate"
             case effectiveFrom = "EffectiveFrom"
             case effectiveUntil = "EffectiveUntil"
             case lastModifiedDate = "LastModifiedDate"
-            case latestMarketplaceRevenueShareRevision = "LatestMarketplaceRevenueShareRevision"
             case marketplaceRevenueShareAllocationId = "MarketplaceRevenueShareAllocationId"
-            case productId = "ProductId"
-            case productName = "ProductName"
+            case marketplaceRevenueShareIdentifier = "MarketplaceRevenueShareIdentifier"
+            case marketplaceRevenueShareLatestRevision = "MarketplaceRevenueShareLatestRevision"
+            case marketplaceRevenueShareRevision = "MarketplaceRevenueShareRevision"
             case revenueSharePercent = "RevenueSharePercent"
             case status = "Status"
+        }
+    }
+
+    public struct UpdateMarketplaceRevenueShareInput: AWSEncodableShape {
+        /// The catalog that the marketplace revenue share belongs to.
+        public let catalog: CatalogName
+        /// A unique token to ensure idempotency of the update request.
+        public let clientToken: String?
+        /// The marketplace revenue share to update, by ID (mrs-...) or ARN.
+        public let identifier: String
+        /// The complete desired set of products in the marketplace revenue share, each with its typed account lists. 0 to 25 products; an empty list closes the marketplace revenue share.
+        public let products: [MarketplaceRevenueShareProductEntry]
+        /// The current revision of the marketplace revenue share, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.
+        public let revision: String
+
+        @inlinable
+        public init(catalog: CatalogName, clientToken: String? = UpdateMarketplaceRevenueShareInput.idempotencyToken(), identifier: String, products: [MarketplaceRevenueShareProductEntry], revision: String) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.identifier = identifier
+            self.products = products
+            self.revision = revision
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]{1,64}$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 1011)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 17)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/marketplace-revenue-share/mrs-[a-z0-9]{13}|mrs-[a-z0-9]{13})$")
+            try self.products.forEach {
+                try $0.validate(name: "\(name).products[]")
+            }
+            try self.validate(self.products, name: "products", parent: name, max: 25)
+            try self.validate(self.revision, name: "revision", parent: name, max: 19)
+            try self.validate(self.revision, name: "revision", parent: name, min: 1)
+            try self.validate(self.revision, name: "revision", parent: name, pattern: "^[1-9][0-9]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case identifier = "Identifier"
+            case products = "Products"
+            case revision = "Revision"
+        }
+    }
+
+    public struct UpdateMarketplaceRevenueShareOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the updated marketplace revenue share.
+        public let arn: String
+        /// The unique identifier of the updated marketplace revenue share, short ID form (mrs-...).
+        public let id: String
+        /// The date when the marketplace revenue share was last modified.
+        public let lastModifiedDate: Date
+        /// The latest revision of the marketplace revenue share after the update.
+        public let latestRevision: String
+        /// The products in the marketplace revenue share after the update, each with per-type account counts. Empty when the marketplace revenue share is closed.
+        public let products: [MarketplaceRevenueShareProductSummary]
+
+        @inlinable
+        public init(arn: String, id: String, lastModifiedDate: Date, latestRevision: String, products: [MarketplaceRevenueShareProductSummary]) {
+            self.arn = arn
+            self.id = id
+            self.lastModifiedDate = lastModifiedDate
+            self.latestRevision = latestRevision
+            self.products = products
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case id = "Id"
+            case lastModifiedDate = "LastModifiedDate"
+            case latestRevision = "LatestRevision"
+            case products = "Products"
         }
     }
 
@@ -2064,6 +2375,8 @@ extension PartnerCentralRevenueMeasurement {
         public let catalog: CatalogName
         /// A unique token to ensure idempotency of the update request.
         public let clientToken: String?
+        /// Full-replacement context map. Omit to leave the stored context unchanged; pass an empty map to clear it.
+        public let context: [String: String]?
         /// The updated description of the revenue attribution.
         public let description: String?
         /// The unique identifier of the revenue attribution to update. Accepts a direct ID or ARN.
@@ -2072,9 +2385,10 @@ extension PartnerCentralRevenueMeasurement {
         public let revision: String
 
         @inlinable
-        public init(catalog: CatalogName, clientToken: String? = UpdateRevenueAttributionInput.idempotencyToken(), description: String? = nil, identifier: String, revision: String) {
+        public init(catalog: CatalogName, clientToken: String? = UpdateRevenueAttributionInput.idempotencyToken(), context: [String: String]? = nil, description: String? = nil, identifier: String, revision: String) {
             self.catalog = catalog
             self.clientToken = clientToken
+            self.context = context
             self.description = description
             self.identifier = identifier
             self.revision = revision
@@ -2084,6 +2398,15 @@ extension PartnerCentralRevenueMeasurement {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]{1,64}$")
+            try self.context?.forEach {
+                try validate($0.key, name: "context.key", parent: name, max: 128)
+                try validate($0.key, name: "context.key", parent: name, min: 1)
+                try validate($0.key, name: "context.key", parent: name, pattern: "^[\\x21-\\x7E]+$")
+                try validate($0.value, name: "context[\"\($0.key)\"]", parent: name, max: 1024)
+                try validate($0.value, name: "context[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "context[\"\($0.key)\"]", parent: name, pattern: "^[\\x20-\\x7E]+$")
+            }
+            try self.validate(self.context, name: "context", parent: name, max: 10)
             try self.validate(self.identifier, name: "identifier", parent: name, max: 1011)
             try self.validate(self.identifier, name: "identifier", parent: name, min: 16)
             try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/revenue-attribution/ra-[a-z0-9]{13}|ra-[a-z0-9]{13})$")
@@ -2095,6 +2418,7 @@ extension PartnerCentralRevenueMeasurement {
         private enum CodingKeys: String, CodingKey {
             case catalog = "Catalog"
             case clientToken = "ClientToken"
+            case context = "Context"
             case description = "Description"
             case identifier = "Identifier"
             case revision = "Revision"
@@ -2104,6 +2428,8 @@ extension PartnerCentralRevenueMeasurement {
     public struct UpdateRevenueAttributionOutput: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the updated revenue attribution.
         public let arn: String
+        /// The context stored on the revenue attribution after the update.
+        public let context: [String: String]?
         /// The updated description of the revenue attribution.
         public let description: String?
         /// The unique identifier of the updated revenue attribution.
@@ -2114,8 +2440,9 @@ extension PartnerCentralRevenueMeasurement {
         public let latestRevision: String?
 
         @inlinable
-        public init(arn: String, description: String? = nil, id: String, lastModifiedDate: Date, latestRevision: String? = nil) {
+        public init(arn: String, context: [String: String]? = nil, description: String? = nil, id: String, lastModifiedDate: Date, latestRevision: String? = nil) {
             self.arn = arn
+            self.context = context
             self.description = description
             self.id = id
             self.lastModifiedDate = lastModifiedDate
@@ -2124,6 +2451,7 @@ extension PartnerCentralRevenueMeasurement {
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
+            case context = "Context"
             case description = "Description"
             case id = "Id"
             case lastModifiedDate = "LastModifiedDate"

@@ -161,6 +161,47 @@ public struct NetworkFlowMonitor: AWSService {
         return try await self.createMonitor(input, logger: logger)
     }
 
+    /// Create a performance monitor to monitor the traffic of the Amazon Virtual Private Clouds (VPCs) that you specify as targets, to determine whether the Amazon Web Services network is causing issues for your workloads. With a performance monitor, you can identify network degradation across paths between Availability Zones and across Amazon Web Services Regions.
+    @Sendable
+    @inlinable
+    public func createPerformanceMonitor(_ input: CreatePerformanceMonitorInput, logger: Logger = .current) async throws -> CreatePerformanceMonitorOutput {
+        try await self.client.execute(
+            operation: "CreatePerformanceMonitor", 
+            path: "/performance-monitors", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Create a performance monitor to monitor the traffic of the Amazon Virtual Private Clouds (VPCs) that you specify as targets, to determine whether the Amazon Web Services network is causing issues for your workloads. With a performance monitor, you can identify network degradation across paths between Availability Zones and across Amazon Web Services Regions.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.
+    ///   - monitorName: The name of the performance monitor.
+    ///   - scopeArn: The Amazon Resource Name (ARN) of the scope for the performance monitor.
+    ///   - tags: The tags for a performance monitor. You can add a maximum of 200 tags.
+    ///   - targets: The resources to monitor. Each target identifies a resource, currently a VPC, for which you can track network performance. For a VPC, specify the VPC ARN.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createPerformanceMonitor(
+        clientToken: String? = CreatePerformanceMonitorInput.idempotencyToken(),
+        monitorName: String,
+        scopeArn: String? = nil,
+        tags: [String: String]? = nil,
+        targets: [PerformanceMonitorTarget],
+        logger: Logger = .current        
+    ) async throws -> CreatePerformanceMonitorOutput {
+        let input = CreatePerformanceMonitorInput(
+            clientToken: clientToken, 
+            monitorName: monitorName, 
+            scopeArn: scopeArn, 
+            tags: tags, 
+            targets: targets
+        )
+        return try await self.createPerformanceMonitor(input, logger: logger)
+    }
+
     /// In Network Flow Monitor, you specify a scope for the service to generate metrics for. By using the scope, Network Flow Monitor can generate a topology of all the resources to measure performance metrics for. When you create a scope, you enable permissions for Network Flow Monitor. A scope is a Region-account pair or multiple Region-account pairs. Network Flow Monitor uses your scope to determine all the resources (the topology) where Network Flow Monitor will gather network flow performance metrics for you. To provide performance metrics, Network Flow Monitor uses the data that is sent by the Network Flow Monitor agents you install on the resources. To define the Region-account pairs for your scope, the Network Flow Monitor API uses the following constucts, which allow for future flexibility in defining scopes:    Targets, which are arrays of targetResources.    Target resources, which are Region-targetIdentifier pairs.    Target identifiers, made up of a targetID (currently always an account ID) and a targetType (currently always an account).
     @Sendable
     @inlinable
@@ -225,6 +266,35 @@ public struct NetworkFlowMonitor: AWSService {
         return try await self.deleteMonitor(input, logger: logger)
     }
 
+    /// Delete a performance monitor. Network Flow Monitor stops tracking network performance for the resources that the monitor included.
+    @Sendable
+    @inlinable
+    public func deletePerformanceMonitor(_ input: DeletePerformanceMonitorInput, logger: Logger = .current) async throws -> DeletePerformanceMonitorOutput {
+        try await self.client.execute(
+            operation: "DeletePerformanceMonitor", 
+            path: "/performance-monitors/{monitorName}", 
+            httpMethod: .delete, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Delete a performance monitor. Network Flow Monitor stops tracking network performance for the resources that the monitor included.
+    ///
+    /// Parameters:
+    ///   - monitorName: The name of the performance monitor.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deletePerformanceMonitor(
+        monitorName: String,
+        logger: Logger = .current        
+    ) async throws -> DeletePerformanceMonitorOutput {
+        let input = DeletePerformanceMonitorInput(
+            monitorName: monitorName
+        )
+        return try await self.deletePerformanceMonitor(input, logger: logger)
+    }
+
     /// Deletes a scope that has been defined.
     @Sendable
     @inlinable
@@ -283,6 +353,70 @@ public struct NetworkFlowMonitor: AWSService {
         return try await self.getMonitor(input, logger: logger)
     }
 
+    /// Returns the accounts that are sending traffic to, or receiving traffic from, resources in a monitor, but that aren't included in the monitoring scope for the monitor. By adding the suggested accounts to your scope, you enable Network Flow Monitor to resolve the network paths for that traffic.
+    @Sendable
+    @inlinable
+    public func getMonitorScopeSuggestions(_ input: GetMonitorScopeSuggestionsInput, logger: Logger = .current) async throws -> GetMonitorScopeSuggestionsOutput {
+        try await self.client.execute(
+            operation: "GetMonitorScopeSuggestions", 
+            path: "/monitor-scope-suggestions", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the accounts that are sending traffic to, or receiving traffic from, resources in a monitor, but that aren't included in the monitoring scope for the monitor. By adding the suggested accounts to your scope, you enable Network Flow Monitor to resolve the network paths for that traffic.
+    ///
+    /// Parameters:
+    ///   - maxResults: The number of query results that you want to return with this call.
+    ///   - monitorArn: The Amazon Resource Name (ARN) of the monitor that you want to return scope suggestions for.
+    ///   - nextToken: The token for the next set of results. You receive this token from a previous call.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getMonitorScopeSuggestions(
+        maxResults: Int? = nil,
+        monitorArn: String,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> GetMonitorScopeSuggestionsOutput {
+        let input = GetMonitorScopeSuggestionsInput(
+            maxResults: maxResults, 
+            monitorArn: monitorArn, 
+            nextToken: nextToken
+        )
+        return try await self.getMonitorScopeSuggestions(input, logger: logger)
+    }
+
+    /// Returns information about a performance monitor, including the resources that it monitors, its status, and the tags for the monitor.
+    @Sendable
+    @inlinable
+    public func getPerformanceMonitor(_ input: GetPerformanceMonitorInput, logger: Logger = .current) async throws -> GetPerformanceMonitorOutput {
+        try await self.client.execute(
+            operation: "GetPerformanceMonitor", 
+            path: "/performance-monitors/{monitorName}", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about a performance monitor, including the resources that it monitors, its status, and the tags for the monitor.
+    ///
+    /// Parameters:
+    ///   - monitorName: The name of the performance monitor.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPerformanceMonitor(
+        monitorName: String,
+        logger: Logger = .current        
+    ) async throws -> GetPerformanceMonitorOutput {
+        let input = GetPerformanceMonitorInput(
+            monitorName: monitorName
+        )
+        return try await self.getPerformanceMonitor(input, logger: logger)
+    }
+
     /// Return the data for a query with the Network Flow Monitor query interface. You specify the query that you want to return results for by providing a query ID and a monitor name. This query returns the top contributors for a specific monitor. Create a query ID for this call by calling the corresponding API call to start the query, StartQueryMonitorTopContributors. Use the scope ID that was returned for your account by CreateScope. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
     @Sendable
     @inlinable
@@ -319,6 +453,44 @@ public struct NetworkFlowMonitor: AWSService {
             queryId: queryId
         )
         return try await self.getQueryResultsMonitorTopContributors(input, logger: logger)
+    }
+
+    /// Returns the results of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the top paths for a performance monitor. Create a query with  StartQueryPerformanceMonitor, and then use the query ID with this call to return the results.
+    @Sendable
+    @inlinable
+    public func getQueryResultsPerformanceMonitor(_ input: GetQueryResultsPerformanceMonitorInput, logger: Logger = .current) async throws -> GetQueryResultsPerformanceMonitorOutput {
+        try await self.client.execute(
+            operation: "GetQueryResultsPerformanceMonitor", 
+            path: "/performance-monitors/{monitorName}/queries/{queryId}/results", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the results of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the top paths for a performance monitor. Create a query with  StartQueryPerformanceMonitor, and then use the query ID with this call to return the results.
+    ///
+    /// Parameters:
+    ///   - maxResults: The number of query results that you want to return with this call.
+    ///   - monitorName: The name of the performance monitor.
+    ///   - nextToken: The token for the next set of results. You receive this token from a previous call.
+    ///   - queryId: The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getQueryResultsPerformanceMonitor(
+        maxResults: Int? = nil,
+        monitorName: String,
+        nextToken: String? = nil,
+        queryId: String,
+        logger: Logger = .current        
+    ) async throws -> GetQueryResultsPerformanceMonitorOutput {
+        let input = GetQueryResultsPerformanceMonitorInput(
+            maxResults: maxResults, 
+            monitorName: monitorName, 
+            nextToken: nextToken, 
+            queryId: queryId
+        )
+        return try await self.getQueryResultsPerformanceMonitor(input, logger: logger)
     }
 
     /// Return the data for a query with the Network Flow Monitor query interface. You specify the query that you want to return results for by providing a query ID and a monitor name. This query returns the top contributors for a scope for workload insights. Workload insights provide a high level view of network flow performance data collected by agents. To return the data for the top contributors, see GetQueryResultsWorkloadInsightsTopContributorsData. Create a query ID for this call by calling the corresponding API call to start the query, StartQueryWorkloadInsightsTopContributors. Use the scope ID that was returned for your account by CreateScope. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
@@ -427,6 +599,38 @@ public struct NetworkFlowMonitor: AWSService {
             queryId: queryId
         )
         return try await self.getQueryStatusMonitorTopContributors(input, logger: logger)
+    }
+
+    /// Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the query status for the top paths for a performance monitor. When you run a query, use this call to check the status of the query to make sure that the query has SUCCEEDED before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, StartQueryPerformanceMonitor.
+    @Sendable
+    @inlinable
+    public func getQueryStatusPerformanceMonitor(_ input: GetQueryStatusPerformanceMonitorInput, logger: Logger = .current) async throws -> GetQueryStatusPerformanceMonitorOutput {
+        try await self.client.execute(
+            operation: "GetQueryStatusPerformanceMonitor", 
+            path: "/performance-monitors/{monitorName}/queries/{queryId}/status", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the query status for the top paths for a performance monitor. When you run a query, use this call to check the status of the query to make sure that the query has SUCCEEDED before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, StartQueryPerformanceMonitor.
+    ///
+    /// Parameters:
+    ///   - monitorName: The name of the performance monitor.
+    ///   - queryId: The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getQueryStatusPerformanceMonitor(
+        monitorName: String,
+        queryId: String,
+        logger: Logger = .current        
+    ) async throws -> GetQueryStatusPerformanceMonitorOutput {
+        let input = GetQueryStatusPerformanceMonitorInput(
+            monitorName: monitorName, 
+            queryId: queryId
+        )
+        return try await self.getQueryStatusPerformanceMonitor(input, logger: logger)
     }
 
     /// Return the data for a query with the Network Flow Monitor query interface. Specify the query that you want to return results for by providing a query ID and a monitor name. This query returns the top contributors for workload insights. When you start a query, use this call to check the status of the query to make sure that it has has SUCCEEDED before you review the results. Use the same query ID that you used for the corresponding API call to start the query, StartQueryWorkloadInsightsTopContributors. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
@@ -557,6 +761,44 @@ public struct NetworkFlowMonitor: AWSService {
         return try await self.listMonitors(input, logger: logger)
     }
 
+    /// Returns a list of the performance monitors in an account. You can optionally return only the monitors that have a specific status or type. Results are paginated. Use the nextToken parameter to return additional results.
+    @Sendable
+    @inlinable
+    public func listPerformanceMonitors(_ input: ListPerformanceMonitorsInput, logger: Logger = .current) async throws -> ListPerformanceMonitorsOutput {
+        try await self.client.execute(
+            operation: "ListPerformanceMonitors", 
+            path: "/performance-monitors", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a list of the performance monitors in an account. You can optionally return only the monitors that have a specific status or type. Results are paginated. Use the nextToken parameter to return additional results.
+    ///
+    /// Parameters:
+    ///   - maxResults: The number of performance monitors that you want to return with this call. If you don't specify a value, the default is 25.
+    ///   - monitorStatus: The status of the performance monitors that you want to return. If you don't specify a status, Network Flow Monitor returns performance monitors with any status.
+    ///   - monitorType: The type of the performance monitors that you want to return. If you don't specify a type, Network Flow Monitor returns performance monitors of any type.
+    ///   - nextToken: The token for the next set of results. You receive this token from a previous call.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listPerformanceMonitors(
+        maxResults: Int? = nil,
+        monitorStatus: MonitorStatus? = nil,
+        monitorType: PerformanceMonitorType? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListPerformanceMonitorsOutput {
+        let input = ListPerformanceMonitorsInput(
+            maxResults: maxResults, 
+            monitorStatus: monitorStatus, 
+            monitorType: monitorType, 
+            nextToken: nextToken
+        )
+        return try await self.listPerformanceMonitors(input, logger: logger)
+    }
+
     /// List all the scopes for an account.
     @Sendable
     @inlinable
@@ -660,6 +902,50 @@ public struct NetworkFlowMonitor: AWSService {
             startTime: startTime
         )
         return try await self.startQueryMonitorTopContributors(input, logger: logger)
+    }
+
+    /// Create a query that you can use with the Network Flow Monitor query interface to return the top paths for a performance monitor. Specify the performance monitor that you want to create the query for. The call returns a query ID that you can use with  GetQueryResultsPerformanceMonitor to return the results of the query. Top paths in Network Flow Monitor are the network paths used by the traffic for the resources that a performance monitor tracks, ranked by impact score and then by traffic volume. Each path includes the traffic and round-trip time for the path, together with a breakdown of the subnet pairs that the path includes.
+    @Sendable
+    @inlinable
+    public func startQueryPerformanceMonitor(_ input: StartQueryPerformanceMonitorInput, logger: Logger = .current) async throws -> StartQueryPerformanceMonitorOutput {
+        try await self.client.execute(
+            operation: "StartQueryPerformanceMonitor", 
+            path: "/performance-monitors/{monitorName}/queries", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Create a query that you can use with the Network Flow Monitor query interface to return the top paths for a performance monitor. Specify the performance monitor that you want to create the query for. The call returns a query ID that you can use with  GetQueryResultsPerformanceMonitor to return the results of the query. Top paths in Network Flow Monitor are the network paths used by the traffic for the resources that a performance monitor tracks, ranked by impact score and then by traffic volume. Each path includes the traffic and round-trip time for the path, together with a breakdown of the subnet pairs that the path includes.
+    ///
+    /// Parameters:
+    ///   - endTime: The timestamp that is the date and time end of the period that you want to retrieve results for with your query.
+    ///   - filterParameters: The filters for the query, to return a subset of the top paths. For a TOP_PATHS query, you can filter on the following fields:    local_az_id: The Availability Zone ID of the local end of a path    remote_az_id: The Availability Zone ID of the remote end of a path    impact_level: The impact level of a path   When you filter on impact_level, Network Flow Monitor compares the filter with the most severe impact level for the path over the time period of the query, and the traffic and round-trip time that Network Flow Monitor returns for each path still cover the full time period. Paths that have no impact data don't match an impact_level filter, including a NOT_EQUALS filter. Network Flow Monitor doesn't filter the subnet pairs within a path by impact level.
+    ///   - limit: The maximum number of top paths that you want the query to return.
+    ///   - monitorName: The name of the performance monitor.
+    ///   - queryType: The type of query that you want to create. Specify TOP_PATHS to return the top paths for the performance monitor.
+    ///   - startTime: The timestamp that is the date and time that is the beginning of the period that you want to retrieve results for with your query.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startQueryPerformanceMonitor(
+        endTime: Date,
+        filterParameters: [FilterParameter]? = nil,
+        limit: Int? = nil,
+        monitorName: String,
+        queryType: PerformanceMonitorQueryType,
+        startTime: Date,
+        logger: Logger = .current        
+    ) async throws -> StartQueryPerformanceMonitorOutput {
+        let input = StartQueryPerformanceMonitorInput(
+            endTime: endTime, 
+            filterParameters: filterParameters, 
+            limit: limit, 
+            monitorName: monitorName, 
+            queryType: queryType, 
+            startTime: startTime
+        )
+        return try await self.startQueryPerformanceMonitor(input, logger: logger)
     }
 
     /// Create a query with the Network Flow Monitor query interface that you can run to return workload insights top contributors. Specify the scope that you want to create a query for. The call returns a query ID that you can use with  GetQueryResultsWorkloadInsightsTopContributors to run the query and return the top contributors for the workload insights for a scope. Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable APIs for the top contributors that you want to be returned.
@@ -777,6 +1063,38 @@ public struct NetworkFlowMonitor: AWSService {
             queryId: queryId
         )
         return try await self.stopQueryMonitorTopContributors(input, logger: logger)
+    }
+
+    /// Stop a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. Use the same query ID that you used for the corresponding API call to start the query, StartQueryPerformanceMonitor.
+    @Sendable
+    @inlinable
+    public func stopQueryPerformanceMonitor(_ input: StopQueryPerformanceMonitorInput, logger: Logger = .current) async throws -> StopQueryPerformanceMonitorOutput {
+        try await self.client.execute(
+            operation: "StopQueryPerformanceMonitor", 
+            path: "/performance-monitors/{monitorName}/queries/{queryId}", 
+            httpMethod: .delete, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Stop a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. Use the same query ID that you used for the corresponding API call to start the query, StartQueryPerformanceMonitor.
+    ///
+    /// Parameters:
+    ///   - monitorName: The name of the performance monitor.
+    ///   - queryId: The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func stopQueryPerformanceMonitor(
+        monitorName: String,
+        queryId: String,
+        logger: Logger = .current        
+    ) async throws -> StopQueryPerformanceMonitorOutput {
+        let input = StopQueryPerformanceMonitorInput(
+            monitorName: monitorName, 
+            queryId: queryId
+        )
+        return try await self.stopQueryPerformanceMonitor(input, logger: logger)
     }
 
     /// Stop a top contributors query for workload insights. Specify the query that you want to stop by providing a query ID and a scope ID.  Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.
@@ -951,6 +1269,44 @@ public struct NetworkFlowMonitor: AWSService {
         return try await self.updateMonitor(input, logger: logger)
     }
 
+    /// Update a performance monitor, to add or remove the resources that the monitor tracks network performance for.
+    @Sendable
+    @inlinable
+    public func updatePerformanceMonitor(_ input: UpdatePerformanceMonitorInput, logger: Logger = .current) async throws -> UpdatePerformanceMonitorOutput {
+        try await self.client.execute(
+            operation: "UpdatePerformanceMonitor", 
+            path: "/performance-monitors/{monitorName}", 
+            httpMethod: .patch, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Update a performance monitor, to add or remove the resources that the monitor tracks network performance for.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.
+    ///   - monitorName: The name of the performance monitor.
+    ///   - targetsToAdd: The resources to add to the performance monitor.
+    ///   - targetsToRemove: The resources to remove from the performance monitor.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updatePerformanceMonitor(
+        clientToken: String? = UpdatePerformanceMonitorInput.idempotencyToken(),
+        monitorName: String,
+        targetsToAdd: [PerformanceMonitorTarget]? = nil,
+        targetsToRemove: [PerformanceMonitorTarget]? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdatePerformanceMonitorOutput {
+        let input = UpdatePerformanceMonitorInput(
+            clientToken: clientToken, 
+            monitorName: monitorName, 
+            targetsToAdd: targetsToAdd, 
+            targetsToRemove: targetsToRemove
+        )
+        return try await self.updatePerformanceMonitor(input, logger: logger)
+    }
+
     /// Update a scope to add or remove resources that you want to be available for Network Flow Monitor to generate metrics for, when you have active agents on those resources sending metrics reports to the Network Flow Monitor backend.
     @Sendable
     @inlinable
@@ -1000,6 +1356,43 @@ extension NetworkFlowMonitor {
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension NetworkFlowMonitor {
+    /// Return PaginatorSequence for operation ``getMonitorScopeSuggestions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getMonitorScopeSuggestionsPaginator(
+        _ input: GetMonitorScopeSuggestionsInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<GetMonitorScopeSuggestionsInput, GetMonitorScopeSuggestionsOutput> {
+        return .init(
+            input: input,
+            command: self.getMonitorScopeSuggestions,
+            inputKey: \GetMonitorScopeSuggestionsInput.nextToken,
+            outputKey: \GetMonitorScopeSuggestionsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getMonitorScopeSuggestions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The number of query results that you want to return with this call.
+    ///   - monitorArn: The Amazon Resource Name (ARN) of the monitor that you want to return scope suggestions for.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getMonitorScopeSuggestionsPaginator(
+        maxResults: Int? = nil,
+        monitorArn: String,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<GetMonitorScopeSuggestionsInput, GetMonitorScopeSuggestionsOutput> {
+        let input = GetMonitorScopeSuggestionsInput(
+            maxResults: maxResults, 
+            monitorArn: monitorArn
+        )
+        return self.getMonitorScopeSuggestionsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``getQueryResultsMonitorTopContributors(_:logger:)``.
     ///
     /// - Parameters:
@@ -1038,6 +1431,46 @@ extension NetworkFlowMonitor {
             queryId: queryId
         )
         return self.getQueryResultsMonitorTopContributorsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``getQueryResultsPerformanceMonitor(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getQueryResultsPerformanceMonitorPaginator(
+        _ input: GetQueryResultsPerformanceMonitorInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<GetQueryResultsPerformanceMonitorInput, GetQueryResultsPerformanceMonitorOutput> {
+        return .init(
+            input: input,
+            command: self.getQueryResultsPerformanceMonitor,
+            inputKey: \GetQueryResultsPerformanceMonitorInput.nextToken,
+            outputKey: \GetQueryResultsPerformanceMonitorOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getQueryResultsPerformanceMonitor(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The number of query results that you want to return with this call.
+    ///   - monitorName: The name of the performance monitor.
+    ///   - queryId: The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getQueryResultsPerformanceMonitorPaginator(
+        maxResults: Int? = nil,
+        monitorName: String,
+        queryId: String,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<GetQueryResultsPerformanceMonitorInput, GetQueryResultsPerformanceMonitorOutput> {
+        let input = GetQueryResultsPerformanceMonitorInput(
+            maxResults: maxResults, 
+            monitorName: monitorName, 
+            queryId: queryId
+        )
+        return self.getQueryResultsPerformanceMonitorPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``getQueryResultsWorkloadInsightsTopContributors(_:logger:)``.
@@ -1157,6 +1590,46 @@ extension NetworkFlowMonitor {
         return self.listMonitorsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listPerformanceMonitors(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPerformanceMonitorsPaginator(
+        _ input: ListPerformanceMonitorsInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListPerformanceMonitorsInput, ListPerformanceMonitorsOutput> {
+        return .init(
+            input: input,
+            command: self.listPerformanceMonitors,
+            inputKey: \ListPerformanceMonitorsInput.nextToken,
+            outputKey: \ListPerformanceMonitorsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listPerformanceMonitors(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The number of performance monitors that you want to return with this call. If you don't specify a value, the default is 25.
+    ///   - monitorStatus: The status of the performance monitors that you want to return. If you don't specify a status, Network Flow Monitor returns performance monitors with any status.
+    ///   - monitorType: The type of the performance monitors that you want to return. If you don't specify a type, Network Flow Monitor returns performance monitors of any type.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPerformanceMonitorsPaginator(
+        maxResults: Int? = nil,
+        monitorStatus: MonitorStatus? = nil,
+        monitorType: PerformanceMonitorType? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListPerformanceMonitorsInput, ListPerformanceMonitorsOutput> {
+        let input = ListPerformanceMonitorsInput(
+            maxResults: maxResults, 
+            monitorStatus: monitorStatus, 
+            monitorType: monitorType
+        )
+        return self.listPerformanceMonitorsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listScopes(_:logger:)``.
     ///
     /// - Parameters:
@@ -1192,9 +1665,32 @@ extension NetworkFlowMonitor {
     }
 }
 
+extension NetworkFlowMonitor.GetMonitorScopeSuggestionsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.GetMonitorScopeSuggestionsInput {
+        return .init(
+            maxResults: self.maxResults,
+            monitorArn: self.monitorArn,
+            nextToken: token
+        )
+    }
+}
+
 extension NetworkFlowMonitor.GetQueryResultsMonitorTopContributorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.GetQueryResultsMonitorTopContributorsInput {
+        return .init(
+            maxResults: self.maxResults,
+            monitorName: self.monitorName,
+            nextToken: token,
+            queryId: self.queryId
+        )
+    }
+}
+
+extension NetworkFlowMonitor.GetQueryResultsPerformanceMonitorInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.GetQueryResultsPerformanceMonitorInput {
         return .init(
             maxResults: self.maxResults,
             monitorName: self.monitorName,
@@ -1234,6 +1730,18 @@ extension NetworkFlowMonitor.ListMonitorsInput: AWSPaginateToken {
         return .init(
             maxResults: self.maxResults,
             monitorStatus: self.monitorStatus,
+            nextToken: token
+        )
+    }
+}
+
+extension NetworkFlowMonitor.ListPerformanceMonitorsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.ListPerformanceMonitorsInput {
+        return .init(
+            maxResults: self.maxResults,
+            monitorStatus: self.monitorStatus,
+            monitorType: self.monitorType,
             nextToken: token
         )
     }

@@ -122,6 +122,97 @@ public struct CloudWatchOmni: AWSService {
 
     // MARK: API Calls
 
+    /// Returns the current measurements of up to 50 SLOs in one space: state,
+    /// attainment, error budget consumed, burn rate over one recent window, and the
+    /// estimated time the budget runs out.
+    /// GetOmniSlo and ListOmniSlos report the measurement taken when the state last
+    /// changed; this operation reports it as of now. Each requested SLO appears exactly
+    /// once, in reports or in errors. An SLO that does not exist in the space is a
+    /// NOT_FOUND entry in errors, not a failure of the call.
+    @Sendable
+    @inlinable
+    public func batchGetOmniSloReport(_ input: BatchGetOmniSloReportInput, logger: Logger = .current) async throws -> BatchGetOmniSloReportOutput {
+        try await self.client.execute(
+            operation: "BatchGetOmniSloReport", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the current measurements of up to 50 SLOs in one space: state,
+    /// attainment, error budget consumed, burn rate over one recent window, and the
+    /// estimated time the budget runs out.
+    /// GetOmniSlo and ListOmniSlos report the measurement taken when the state last
+    /// changed; this operation reports it as of now. Each requested SLO appears exactly
+    /// once, in reports or in errors. An SLO that does not exist in the space is a
+    /// NOT_FOUND entry in errors, not a failure of the call.
+    ///
+    /// Parameters:
+    ///   - burnRate: The burn-rate window. Omitted means a 60-minute window.
+    ///   - sloIds: The SLOs to report on: 1 to 50 identifiers, each at most once.
+    ///   - spaceId: The unique ID of the space that owns the SLOs.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetOmniSloReport(
+        burnRate: SloReportBurnRateInput? = nil,
+        sloIds: [String],
+        spaceId: String,
+        logger: Logger = .current        
+    ) async throws -> BatchGetOmniSloReportOutput {
+        let input = BatchGetOmniSloReportInput(
+            burnRate: burnRate, 
+            sloIds: sloIds, 
+            spaceId: spaceId
+        )
+        return try await self.batchGetOmniSloReport(input, logger: logger)
+    }
+
+    /// Completes a run that is reported from the caller's code.
+    /// Call this after reporting the run's cases with PutExperimentRunResults. The run's status
+    /// becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict.
+    /// Cases that were never reported count as not run. The run record is written to the run's log
+    /// stream in the experiment's results log group.
+    /// After the run ends, PutExperimentRunResults calls for it fail with a ConflictException
+    /// (RUN_TERMINAL).
+    @Sendable
+    @inlinable
+    public func completeExperimentRun(_ input: CompleteExperimentRunInput, logger: Logger = .current) async throws -> CompleteExperimentRunOutput {
+        try await self.client.execute(
+            operation: "CompleteExperimentRun", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Completes a run that is reported from the caller's code.
+    /// Call this after reporting the run's cases with PutExperimentRunResults. The run's status
+    /// becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict.
+    /// Cases that were never reported count as not run. The run record is written to the run's log
+    /// stream in the experiment's results log group.
+    /// After the run ends, PutExperimentRunResults calls for it fail with a ConflictException
+    /// (RUN_TERMINAL).
+    ///
+    /// Parameters:
+    ///   - experimentId: The ID of the experiment the run belongs to.
+    ///   - runId: The ID of the run to complete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func completeExperimentRun(
+        experimentId: String,
+        runId: String,
+        logger: Logger = .current        
+    ) async throws -> CompleteExperimentRunOutput {
+        let input = CompleteExperimentRunInput(
+            experimentId: experimentId, 
+            runId: runId
+        )
+        return try await self.completeExperimentRun(input, logger: logger)
+    }
+
     /// Creates an AccessGrant that authorizes a principal to perform a set of
     /// actions on resources in a space.
     /// Optionally narrow the grant with scoped actions that limit it to specific
@@ -419,6 +510,63 @@ public struct CloudWatchOmni: AWSService {
         return try await self.createDomainForOrganization(input, logger: logger)
     }
 
+    /// Creates an experiment.
+    /// An experiment defines the target its runs are tested against and the configuration for its type; each run
+    /// specifies the dataset it tests and the evaluators it is scored with. The name, description, and configuration
+    /// can be changed later, but the target and type cannot.
+    /// Use GetExperiment to retrieve the experiment, ListExperiments to enumerate experiments, UpdateExperiment to
+    /// modify it, and DeleteExperiment to remove it.
+    @Sendable
+    @inlinable
+    public func createExperiment(_ input: CreateExperimentInput, logger: Logger = .current) async throws -> CreateExperimentOutput {
+        try await self.client.execute(
+            operation: "CreateExperiment", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an experiment.
+    /// An experiment defines the target its runs are tested against and the configuration for its type; each run
+    /// specifies the dataset it tests and the evaluators it is scored with. The name, description, and configuration
+    /// can be changed later, but the target and type cannot.
+    /// Use GetExperiment to retrieve the experiment, ListExperiments to enumerate experiments, UpdateExperiment to
+    /// modify it, and DeleteExperiment to remove it.
+    ///
+    /// Parameters:
+    ///   - clientToken: Idempotency token for safe retries. Repeated requests with the same token return the original result
+    ///   - description: An optional description of the experiment. Up to 1,024 characters, with no control characters.
+    ///   - experimentConfig: The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment
+    ///   - experimentType: The type of the experiment. Cannot be changed after the experiment is created.
+    ///   - name: The name of the experiment.
+    ///   - tags: The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are
+    ///   - target: The target that the experiment tests, including its service name, environment, and definition. Cannot
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createExperiment(
+        clientToken: String? = CreateExperimentInput.idempotencyToken(),
+        description: String? = nil,
+        experimentConfig: ExperimentConfig,
+        experimentType: ExperimentType,
+        name: String? = nil,
+        tags: [String: String]? = nil,
+        target: ExperimentTarget,
+        logger: Logger = .current        
+    ) async throws -> CreateExperimentOutput {
+        let input = CreateExperimentInput(
+            clientToken: clientToken, 
+            description: description, 
+            experimentConfig: experimentConfig, 
+            experimentType: experimentType, 
+            name: name, 
+            tags: tags, 
+            target: target
+        )
+        return try await self.createExperiment(input, logger: logger)
+    }
+
     /// Creates an integration with a third-party provider. Returns the integration
     /// identifier and its initial status; when the provider requires interactive
     /// consent, an authorization URL is returned for the user to complete setup.
@@ -470,6 +618,59 @@ public struct CloudWatchOmni: AWSService {
         return try await self.createIntegration(input, logger: logger)
     }
 
+    /// Creates a lookup table from CSV content.
+    /// A lookup table is a named set of rows that telemetry queries can join
+    /// against. Every column is stored as a string. Lookup table names must be
+    /// unique within the account and Region.
+    @Sendable
+    @inlinable
+    public func createLookup(_ input: CreateLookupRequest, logger: Logger = .current) async throws -> CreateLookupResponse {
+        try await self.client.execute(
+            operation: "CreateLookup", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a lookup table from CSV content.
+    /// A lookup table is a named set of rows that telemetry queries can join
+    /// against. Every column is stored as a string. Lookup table names must be
+    /// unique within the account and Region.
+    ///
+    /// Parameters:
+    ///   - body: The CSV content of the lookup table. Exactly one of body and queryId
+    ///   - clientToken: Idempotency token for safe retries. Retrying with the same token
+    ///   - description: A description of the lookup table. An empty string is equivalent to
+    ///   - kmsKeyArn: The ARN of a customer managed KMS key used to encrypt the lookup
+    ///   - name: The name of the lookup table. Lookup table names must be unique within
+    ///   - queryId: The identifier of a query whose results become the lookup table's
+    ///   - tags: Resource tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createLookup(
+        body: String? = nil,
+        clientToken: String? = CreateLookupRequest.idempotencyToken(),
+        description: String? = nil,
+        kmsKeyArn: String? = nil,
+        name: String,
+        queryId: String? = nil,
+        tags: [String: String]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateLookupResponse {
+        let input = CreateLookupRequest(
+            body: body, 
+            clientToken: clientToken, 
+            description: description, 
+            kmsKeyArn: kmsKeyArn, 
+            name: name, 
+            queryId: queryId, 
+            tags: tags
+        )
+        return try await self.createLookup(input, logger: logger)
+    }
+
     /// Creates a new dashboard within a space.
     /// Use GetOmniDashboard and ListOmniDashboards to retrieve dashboards,
     /// UpdateOmniDashboard to modify one, and DeleteOmniDashboard to remove it.
@@ -518,6 +719,58 @@ public struct CloudWatchOmni: AWSService {
         return try await self.createOmniDashboard(input, logger: logger)
     }
 
+    /// Creates a service level objective (SLO) within a space.
+    /// The SLO measures a service against a reliability target over a time window.
+    @Sendable
+    @inlinable
+    public func createOmniSlo(_ input: CreateOmniSloInput, logger: Logger = .current) async throws -> CreateOmniSloOutput {
+        try await self.client.execute(
+            operation: "CreateOmniSlo", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a service level objective (SLO) within a space.
+    /// The SLO measures a service against a reliability target over a time window.
+    ///
+    /// Parameters:
+    ///   - clientToken: Idempotency token for safe retries. Retrying with the same token returns
+    ///   - description: An optional description of the SLO.
+    ///   - name: The display name of the SLO. Not unique within a space; the sloId
+    ///   - objective: The reliability target, the warning threshold and the window the target
+    ///   - serviceAttributes: The service the SLO is about. Descriptive only: it is not checked
+    ///   - sli: What the SLO measures.
+    ///   - spaceId: The unique ID of the space to create the SLO in.
+    ///   - tags: The tags to associate with the SLO.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createOmniSlo(
+        clientToken: String? = CreateOmniSloInput.idempotencyToken(),
+        description: String? = nil,
+        name: String,
+        objective: SloObjective,
+        serviceAttributes: SloServiceAttributes,
+        sli: Sli,
+        spaceId: String,
+        tags: [String: String]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateOmniSloOutput {
+        let input = CreateOmniSloInput(
+            clientToken: clientToken, 
+            description: description, 
+            name: name, 
+            objective: objective, 
+            serviceAttributes: serviceAttributes, 
+            sli: sli, 
+            spaceId: spaceId, 
+            tags: tags
+        )
+        return try await self.createOmniSlo(input, logger: logger)
+    }
+
     /// Generates a one-time code for deep-link authentication.
     /// Direct the user's browser to the returned deepLinkUrl before it expires. The code is
     /// exchanged for an authenticated, domain-scoped session and can be used only once.
@@ -557,6 +810,73 @@ public struct CloudWatchOmni: AWSService {
         return try await self.createOneTimeDeepLinkCode(input, logger: logger)
     }
 
+    /// Creates the IAM roles that an organization member account needs before a
+    /// space can be set up in it: the provisioning role, the space data access role,
+    /// and the dataset integration role. It also creates an AgentCore evaluation role
+    /// when `agentCoreEvaluationRoleConfiguration` is set.
+    /// The provisioning role is reused when it already exists in the target account.
+    /// The other roles are created once per `clientToken`: retrying with the same
+    /// token and input returns the same roles.
+    /// The caller must be the organization's management account or a delegated
+    /// administrator with an access grant on the organization domain. The target
+    /// account must be an active member of the same organization as the domain, and
+    /// must not be the management account.
+    /// Fails with ServiceQuotaExceededException when the target member account
+    /// already has the maximum number of roles of a type the call creates, or has
+    /// reached an IAM quota.
+    @Sendable
+    @inlinable
+    public func createProvisioningRolesForOrganization(_ input: CreateProvisioningRolesForOrganizationInput, logger: Logger = .current) async throws -> CreateProvisioningRolesForOrganizationOutput {
+        try await self.client.execute(
+            operation: "CreateProvisioningRolesForOrganization", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates the IAM roles that an organization member account needs before a
+    /// space can be set up in it: the provisioning role, the space data access role,
+    /// and the dataset integration role. It also creates an AgentCore evaluation role
+    /// when `agentCoreEvaluationRoleConfiguration` is set.
+    /// The provisioning role is reused when it already exists in the target account.
+    /// The other roles are created once per `clientToken`: retrying with the same
+    /// token and input returns the same roles.
+    /// The caller must be the organization's management account or a delegated
+    /// administrator with an access grant on the organization domain. The target
+    /// account must be an active member of the same organization as the domain, and
+    /// must not be the management account.
+    /// Fails with ServiceQuotaExceededException when the target member account
+    /// already has the maximum number of roles of a type the call creates, or has
+    /// reached an IAM quota.
+    ///
+    /// Parameters:
+    ///   - agentCoreEvaluationRoleConfiguration: Settings for the AgentCore evaluation role. Omit this to create none.
+    ///   - clientToken: A unique token that makes retries create a single set of roles. Reusing
+    ///   - domainId: The ID of the organization domain.
+    ///   - spaceDataAccessRoleConfiguration: Settings for the space data access role, which is always created. Omit
+    ///   - targetAccountId: The ID of the member account to create the roles in.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createProvisioningRolesForOrganization(
+        agentCoreEvaluationRoleConfiguration: AgentCoreEvaluationRoleConfiguration? = nil,
+        clientToken: String? = CreateProvisioningRolesForOrganizationInput.idempotencyToken(),
+        domainId: String,
+        spaceDataAccessRoleConfiguration: SpaceDataAccessRoleConfiguration? = nil,
+        targetAccountId: String,
+        logger: Logger = .current        
+    ) async throws -> CreateProvisioningRolesForOrganizationOutput {
+        let input = CreateProvisioningRolesForOrganizationInput(
+            agentCoreEvaluationRoleConfiguration: agentCoreEvaluationRoleConfiguration, 
+            clientToken: clientToken, 
+            domainId: domainId, 
+            spaceDataAccessRoleConfiguration: spaceDataAccessRoleConfiguration, 
+            targetAccountId: targetAccountId
+        )
+        return try await self.createProvisioningRolesForOrganization(input, logger: logger)
+    }
+
     /// Creates a space in a domain.
     /// Use GetSpace to retrieve the space, ListSpaces to enumerate spaces,
     /// UpdateSpace to modify it, and DeleteSpace to remove it.
@@ -582,6 +902,7 @@ public struct CloudWatchOmni: AWSService {
     ///   - dataAccessRoleArn: The ARN of the IAM role used for data access. The role must be in the caller's
     ///   - domainId: The ID of the domain to create the space in.
     ///   - encryptionConfiguration: How to encrypt the space's data at rest. Omit for service owned encryption,
+    ///   - identityCenterConfiguration: Identity Center settings for this space. Omit to use the space's Region.
     ///   - name: A name that identifies the space. Must be 3-64 characters: lowercase letters,
     ///   - tags: The tags to associate with the space.
     ///   - logger: Logger use during operation
@@ -592,6 +913,7 @@ public struct CloudWatchOmni: AWSService {
         dataAccessRoleArn: String,
         domainId: String,
         encryptionConfiguration: EncryptionConfiguration? = nil,
+        identityCenterConfiguration: SpaceIdentityCenterConfiguration? = nil,
         name: String,
         tags: [String: String]? = nil,
         logger: Logger = .current        
@@ -602,6 +924,7 @@ public struct CloudWatchOmni: AWSService {
             dataAccessRoleArn: dataAccessRoleArn, 
             domainId: domainId, 
             encryptionConfiguration: encryptionConfiguration, 
+            identityCenterConfiguration: identityCenterConfiguration, 
             name: name, 
             tags: tags
         )
@@ -855,6 +1178,97 @@ public struct CloudWatchOmni: AWSService {
         return try await self.deleteDomainForOrganization(input, logger: logger)
     }
 
+    /// Deletes an experiment and its runs.
+    /// The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a
+    /// ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not
+    /// exist or was already deleted succeeds.
+    /// A large experiment can take more than one call: while the delete is still in progress, the call fails with a
+    /// ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
+    @Sendable
+    @inlinable
+    public func deleteExperiment(_ input: DeleteExperimentInput, logger: Logger = .current) async throws -> DeleteExperimentOutput {
+        try await self.client.execute(
+            operation: "DeleteExperiment", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an experiment and its runs.
+    /// The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a
+    /// ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not
+    /// exist or was already deleted succeeds.
+    /// A large experiment can take more than one call: while the delete is still in progress, the call fails with a
+    /// ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
+    ///
+    /// Parameters:
+    ///   - experimentId: The ID of the experiment to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteExperiment(
+        experimentId: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteExperimentOutput {
+        let input = DeleteExperimentInput(
+            experimentId: experimentId
+        )
+        return try await self.deleteExperiment(input, logger: logger)
+    }
+
+    /// Deletes a run that has ended.
+    /// Also deletes the run's stored results and cases, and the live control run of a target run.
+    /// Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are
+    /// kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a
+    /// ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted
+    /// succeeds, but the experiment must exist.
+    /// Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or
+    /// complete it first. Also fails with RUN_REFERENCED for a live control run while its target run
+    /// exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more
+    /// than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call
+    /// continues it.
+    @Sendable
+    @inlinable
+    public func deleteExperimentRun(_ input: DeleteExperimentRunInput, logger: Logger = .current) async throws -> DeleteExperimentRunOutput {
+        try await self.client.execute(
+            operation: "DeleteExperimentRun", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a run that has ended.
+    /// Also deletes the run's stored results and cases, and the live control run of a target run.
+    /// Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are
+    /// kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a
+    /// ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted
+    /// succeeds, but the experiment must exist.
+    /// Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or
+    /// complete it first. Also fails with RUN_REFERENCED for a live control run while its target run
+    /// exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more
+    /// than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call
+    /// continues it.
+    ///
+    /// Parameters:
+    ///   - experimentId: The ID of the experiment the run belongs to. The experiment must exist.
+    ///   - runId: The ID of the run to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteExperimentRun(
+        experimentId: String,
+        runId: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteExperimentRunOutput {
+        let input = DeleteExperimentRunInput(
+            experimentId: experimentId, 
+            runId: runId
+        )
+        return try await self.deleteExperimentRun(input, logger: logger)
+    }
+
     /// Deletes an integration. Returns the resulting status.
     @Sendable
     @inlinable
@@ -882,6 +1296,37 @@ public struct CloudWatchOmni: AWSService {
             identifier: identifier
         )
         return try await self.deleteIntegration(input, logger: logger)
+    }
+
+    /// Deletes the specified lookup table.
+    /// Queries that join against the lookup table fail after it is deleted.
+    @Sendable
+    @inlinable
+    public func deleteLookup(_ input: DeleteLookupRequest, logger: Logger = .current) async throws -> DeleteLookupResponse {
+        try await self.client.execute(
+            operation: "DeleteLookup", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the specified lookup table.
+    /// Queries that join against the lookup table fail after it is deleted.
+    ///
+    /// Parameters:
+    ///   - identifier: The id of the lookup table to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteLookup(
+        identifier: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteLookupResponse {
+        let input = DeleteLookupRequest(
+            identifier: identifier
+        )
+        return try await self.deleteLookup(input, logger: logger)
     }
 
     /// Removes a dashboard from a space.
@@ -914,6 +1359,57 @@ public struct CloudWatchOmni: AWSService {
             spaceId: spaceId
         )
         return try await self.deleteOmniDashboard(input, logger: logger)
+    }
+
+    /// Deletes an SLO by its identifier and stops its evaluation.
+    /// Idempotent: deleting an SLO that has already been removed succeeds without
+    /// error.
+    /// An SLO that alerts reference is refused with a ConflictException
+    /// (conflictType RESOURCE_IN_USE) unless force is true. The error does not name
+    /// the alerts; ListAlerts with filterCriteria.sloIds lists them. With force, the
+    /// alerts are not changed: the SLO's metrics stop being published, so they
+    /// report their noData state (NODATA by default) until they are deleted or
+    /// pointed at another SLO.
+    @Sendable
+    @inlinable
+    public func deleteOmniSlo(_ input: DeleteOmniSloInput, logger: Logger = .current) async throws -> DeleteOmniSloOutput {
+        try await self.client.execute(
+            operation: "DeleteOmniSlo", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an SLO by its identifier and stops its evaluation.
+    /// Idempotent: deleting an SLO that has already been removed succeeds without
+    /// error.
+    /// An SLO that alerts reference is refused with a ConflictException
+    /// (conflictType RESOURCE_IN_USE) unless force is true. The error does not name
+    /// the alerts; ListAlerts with filterCriteria.sloIds lists them. With force, the
+    /// alerts are not changed: the SLO's metrics stop being published, so they
+    /// report their noData state (NODATA by default) until they are deleted or
+    /// pointed at another SLO.
+    ///
+    /// Parameters:
+    ///   - force: Delete the SLO even when alerts reference it. Those alerts go to their
+    ///   - sloId: The SLO to delete.
+    ///   - spaceId: The unique ID of the space that owns the SLO.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteOmniSlo(
+        force: Bool? = nil,
+        sloId: String,
+        spaceId: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteOmniSloOutput {
+        let input = DeleteOmniSloInput(
+            force: force, 
+            sloId: sloId, 
+            spaceId: spaceId
+        )
+        return try await self.deleteOmniSlo(input, logger: logger)
     }
 
     /// Removes a space and all of its resources.
@@ -1227,6 +1723,79 @@ public struct CloudWatchOmni: AWSService {
         return try await self.getDomainForOrganization(input, logger: logger)
     }
 
+    /// Retrieves the details of an experiment by ID.
+    /// The response includes the experiment's target, type, configuration, run count, latest run, and baseline run.
+    /// To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate
+    /// experiments.
+    @Sendable
+    @inlinable
+    public func getExperiment(_ input: GetExperimentInput, logger: Logger = .current) async throws -> GetExperimentOutput {
+        try await self.client.execute(
+            operation: "GetExperiment", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the details of an experiment by ID.
+    /// The response includes the experiment's target, type, configuration, run count, latest run, and baseline run.
+    /// To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate
+    /// experiments.
+    ///
+    /// Parameters:
+    ///   - experimentId: The ID of the experiment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getExperiment(
+        experimentId: String,
+        logger: Logger = .current        
+    ) async throws -> GetExperimentOutput {
+        let input = GetExperimentInput(
+            experimentId: experimentId
+        )
+        return try await self.getExperiment(input, logger: logger)
+    }
+
+    /// Retrieves the details of a run.
+    /// The response includes the run's status, progress, case summary, evaluator metrics and, when it
+    /// has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch
+    /// evaluation's progress.
+    @Sendable
+    @inlinable
+    public func getExperimentRun(_ input: GetExperimentRunInput, logger: Logger = .current) async throws -> GetExperimentRunOutput {
+        try await self.client.execute(
+            operation: "GetExperimentRun", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the details of a run.
+    /// The response includes the run's status, progress, case summary, evaluator metrics and, when it
+    /// has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch
+    /// evaluation's progress.
+    ///
+    /// Parameters:
+    ///   - experimentId: The ID of the experiment the run belongs to.
+    ///   - runId: The ID of the run to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getExperimentRun(
+        experimentId: String,
+        runId: String,
+        logger: Logger = .current        
+    ) async throws -> GetExperimentRunOutput {
+        let input = GetExperimentRunInput(
+            experimentId: experimentId, 
+            runId: runId
+        )
+        return try await self.getExperimentRun(input, logger: logger)
+    }
+
     /// Returns the details of a single integration, identified by its identifier,
     /// Amazon Resource Name, or name.
     @Sendable
@@ -1258,9 +1827,10 @@ public struct CloudWatchOmni: AWSService {
         return try await self.getIntegration(input, logger: logger)
     }
 
-    /// Retrieves the intelligence configuration for the calling account.
-    /// Account is identified via FAS (caller identity).
-    /// Returns the default configuration if none exists yet.
+    /// Retrieves the intelligence configuration for the calling account in the current Region. The
+    /// account is the account of the caller's credentials; the request does not name it. If the
+    /// account has no configuration yet, the response is the default configuration, with
+    /// intelligenceEnabled set to false.
     @Sendable
     @inlinable
     public func getIntelligenceConfiguration(logger: Logger = .current) async throws -> GetIntelligenceConfigurationOutput {
@@ -1271,6 +1841,64 @@ public struct CloudWatchOmni: AWSService {
             serviceConfig: self.config, 
             logger: logger
         )
+    }
+
+    /// Returns the metadata of the specified lookup table.
+    @Sendable
+    @inlinable
+    public func getLookup(_ input: GetLookupRequest, logger: Logger = .current) async throws -> GetLookupResponse {
+        try await self.client.execute(
+            operation: "GetLookup", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the metadata of the specified lookup table.
+    ///
+    /// Parameters:
+    ///   - identifier: The id of the lookup table to return.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getLookup(
+        identifier: String,
+        logger: Logger = .current        
+    ) async throws -> GetLookupResponse {
+        let input = GetLookupRequest(
+            identifier: identifier
+        )
+        return try await self.getLookup(input, logger: logger)
+    }
+
+    /// Returns the content of the specified lookup table as CSV.
+    @Sendable
+    @inlinable
+    public func getLookupData(_ input: GetLookupDataRequest, logger: Logger = .current) async throws -> GetLookupDataResponse {
+        try await self.client.execute(
+            operation: "GetLookupData", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the content of the specified lookup table as CSV.
+    ///
+    /// Parameters:
+    ///   - identifier: The id of the lookup table whose content to return.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getLookupData(
+        identifier: String,
+        logger: Logger = .current        
+    ) async throws -> GetLookupDataResponse {
+        let input = GetLookupDataRequest(
+            identifier: identifier
+        )
+        return try await self.getLookupData(input, logger: logger)
     }
 
     /// Retrieves a dashboard by ID within a space.
@@ -1303,6 +1931,44 @@ public struct CloudWatchOmni: AWSService {
             spaceId: spaceId
         )
         return try await self.getOmniDashboard(input, logger: logger)
+    }
+
+    /// Retrieves a single service level objective (SLO) by its identifier, including
+    /// its definition and its current state.
+    /// The state reports the measurement taken when the state last changed, not a
+    /// live figure. Use ListOmniSlos to enumerate the SLOs in a space.
+    @Sendable
+    @inlinable
+    public func getOmniSlo(_ input: GetOmniSloInput, logger: Logger = .current) async throws -> GetOmniSloOutput {
+        try await self.client.execute(
+            operation: "GetOmniSlo", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a single service level objective (SLO) by its identifier, including
+    /// its definition and its current state.
+    /// The state reports the measurement taken when the state last changed, not a
+    /// live figure. Use ListOmniSlos to enumerate the SLOs in a space.
+    ///
+    /// Parameters:
+    ///   - sloId: The identifier of the SLO to retrieve.
+    ///   - spaceId: The unique ID of the space that owns the SLO.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getOmniSlo(
+        sloId: String,
+        spaceId: String,
+        logger: Logger = .current        
+    ) async throws -> GetOmniSloOutput {
+        let input = GetOmniSloInput(
+            sloId: sloId, 
+            spaceId: spaceId
+        )
+        return try await self.getOmniSlo(input, logger: logger)
     }
 
     /// Retrieves the details of a space by ID.
@@ -1361,7 +2027,7 @@ public struct CloudWatchOmni: AWSService {
     ///
     /// Parameters:
     ///   - context: Context for credential resolution.
-    ///   - credentialType: Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    ///   - credentialType: Selects which member-account credential to return.
     ///   - logger: Logger use during operation
     @inlinable
     public func getSpaceCredentialsForOrganization(
@@ -1374,6 +2040,52 @@ public struct CloudWatchOmni: AWSService {
             credentialType: credentialType
         )
         return try await self.getSpaceCredentialsForOrganization(input, logger: logger)
+    }
+
+    /// Returns temporary credentials for working with data in a space, limited to the actions
+    /// you request.
+    /// The credentials allow only the requested actions that can be granted in the space and
+    /// that your access grants allow. Requested actions that cannot be conferred are ignored
+    /// rather than rejected.
+    @Sendable
+    @inlinable
+    public func getSpaceDataAccess(_ input: GetSpaceDataAccessInput, logger: Logger = .current) async throws -> GetSpaceDataAccessOutput {
+        try await self.client.execute(
+            operation: "GetSpaceDataAccess", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns temporary credentials for working with data in a space, limited to the actions
+    /// you request.
+    /// The credentials allow only the requested actions that can be granted in the space and
+    /// that your access grants allow. Requested actions that cannot be conferred are ignored
+    /// rather than rejected.
+    ///
+    /// Parameters:
+    ///   - auditContext: Caller-supplied key-value pairs that are recorded for auditing. They do not
+    ///   - durationSeconds: The lifetime of the credentials, in seconds. Defaults to 3600.
+    ///   - spaceId: The unique ID of the space to return credentials for.
+    ///   - targetScopes: The actions to include in the credentials, grouped by service.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSpaceDataAccess(
+        auditContext: [String: String]? = nil,
+        durationSeconds: Int? = nil,
+        spaceId: String,
+        targetScopes: [DataAccessTarget],
+        logger: Logger = .current        
+    ) async throws -> GetSpaceDataAccessOutput {
+        let input = GetSpaceDataAccessInput(
+            auditContext: auditContext, 
+            durationSeconds: durationSeconds, 
+            spaceId: spaceId, 
+            targetScopes: targetScopes
+        )
+        return try await self.getSpaceDataAccess(input, logger: logger)
     }
 
     /// Returns the results for the specified query.
@@ -1574,6 +2286,60 @@ public struct CloudWatchOmni: AWSService {
         return try await self.listAlerts(input, logger: logger)
     }
 
+    /// This operation is part of Observations, which is in preview release for Amazon CloudWatch
+    /// Omni and is subject to change.
+    /// Retrieves the anomalies matching the given filters.
+    @Sendable
+    @inlinable
+    public func listAnomalies(_ input: ListAnomaliesInput, logger: Logger = .current) async throws -> ListAnomaliesOutput {
+        try await self.client.execute(
+            operation: "ListAnomalies", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// This operation is part of Observations, which is in preview release for Amazon CloudWatch
+    /// Omni and is subject to change.
+    /// Retrieves the anomalies matching the given filters.
+    ///
+    /// Parameters:
+    ///   - anomalyIds: Optional batch-get filter. When set, anomalies are fetched by ID
+    ///   - maxResults: Maximum number of anomalies to return per page.
+    ///   - nextToken: Pagination token from a previous response.
+    ///   - services: Filter by service names.
+    ///   - severity: Filter by severity level. Anomaly severities are lowercase, so send "high", not
+    ///   - signalTypes: Filter by signal types (e.g. logs, metrics, traces).
+    ///   - sourceAccountId: Filter by the accounts that produced the signal.
+    ///   - timeRange: Time window to scope the anomaly search.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAnomalies(
+        anomalyIds: [String]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        services: [String]? = nil,
+        severity: Severity? = nil,
+        signalTypes: [AnomalySignalType]? = nil,
+        sourceAccountId: [String]? = nil,
+        timeRange: IntelligenceTimeRange? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListAnomaliesOutput {
+        let input = ListAnomaliesInput(
+            anomalyIds: anomalyIds, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            services: services, 
+            severity: severity, 
+            signalTypes: signalTypes, 
+            sourceAccountId: sourceAccountId, 
+            timeRange: timeRange
+        )
+        return try await self.listAnomalies(input, logger: logger)
+    }
+
     /// Returns organization-level domain access grants, with optional filtering by
     /// domain, principal, or permission. A grant is returned only when it matches
     /// every filter supplied. With no filters, returns the grants for the caller's
@@ -1658,6 +2424,95 @@ public struct CloudWatchOmni: AWSService {
         return try await self.listDomains(input, logger: logger)
     }
 
+    /// Lists the runs of an experiment.
+    /// Returns a summary for each run, newest first. Use GetExperimentRun to retrieve a single run's
+    /// full details.
+    @Sendable
+    @inlinable
+    public func listExperimentRuns(_ input: ListExperimentRunsInput, logger: Logger = .current) async throws -> ListExperimentRunsOutput {
+        try await self.client.execute(
+            operation: "ListExperimentRuns", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the runs of an experiment.
+    /// Returns a summary for each run, newest first. Use GetExperimentRun to retrieve a single run's
+    /// full details.
+    ///
+    /// Parameters:
+    ///   - experimentId: The ID of the experiment to list runs for.
+    ///   - maxResults: The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
+    ///   - nextToken: A token to retrieve the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listExperimentRuns(
+        experimentId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListExperimentRunsOutput {
+        let input = ListExperimentRunsInput(
+            experimentId: experimentId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listExperimentRuns(input, logger: logger)
+    }
+
+    /// Lists the experiments in the caller's account.
+    /// Returns a summary for each experiment, newest first. Results can be filtered by experiment type, target service
+    /// name, and creation time. An experiment is returned only when it matches every specified filter. Use GetExperiment
+    /// to retrieve a single experiment's full detail. To find experiments by tag, use the Resource Groups Tagging API.
+    @Sendable
+    @inlinable
+    public func listExperiments(_ input: ListExperimentsInput, logger: Logger = .current) async throws -> ListExperimentsOutput {
+        try await self.client.execute(
+            operation: "ListExperiments", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the experiments in the caller's account.
+    /// Returns a summary for each experiment, newest first. Results can be filtered by experiment type, target service
+    /// name, and creation time. An experiment is returned only when it matches every specified filter. Use GetExperiment
+    /// to retrieve a single experiment's full detail. To find experiments by tag, use the Resource Groups Tagging API.
+    ///
+    /// Parameters:
+    ///   - createdAfter: Returns only experiments created after this time.
+    ///   - createdBefore: Returns only experiments created before this time.
+    ///   - experimentType: Filter by experiment type.
+    ///   - maxResults: The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
+    ///   - nextToken: A token to retrieve the next page of results.
+    ///   - targetServiceName: Filter by target service name.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listExperiments(
+        createdAfter: Date? = nil,
+        createdBefore: Date? = nil,
+        experimentType: ExperimentType? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        targetServiceName: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListExperimentsOutput {
+        let input = ListExperimentsInput(
+            createdAfter: createdAfter, 
+            createdBefore: createdBefore, 
+            experimentType: experimentType, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            targetServiceName: targetServiceName
+        )
+        return try await self.listExperiments(input, logger: logger)
+    }
+
     /// Lists the integrations in the account, optionally filtered by type, status,
     /// or name. Results are paginated.
     @Sendable
@@ -1701,6 +2556,82 @@ public struct CloudWatchOmni: AWSService {
         return try await self.listIntegrations(input, logger: logger)
     }
 
+    /// Lists the lookup tables in the caller's account and Region.
+    /// Returns a summary for each table. Content is not included.
+    @Sendable
+    @inlinable
+    public func listLookups(_ input: ListLookupsRequest, logger: Logger = .current) async throws -> ListLookupsResponse {
+        try await self.client.execute(
+            operation: "ListLookups", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the lookup tables in the caller's account and Region.
+    /// Returns a summary for each table. Content is not included.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of lookup tables to return per page.
+    ///   - nextToken: A token to retrieve the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listLookups(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListLookupsResponse {
+        let input = ListLookupsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listLookups(input, logger: logger)
+    }
+
+    /// This operation is part of Observations, which is in preview release for Amazon CloudWatch
+    /// Omni and is subject to change.
+    /// Lists observations matching the given filters.
+    @Sendable
+    @inlinable
+    public func listObservations(_ input: ListObservationsInput, logger: Logger = .current) async throws -> ListObservationsOutput {
+        try await self.client.execute(
+            operation: "ListObservations", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// This operation is part of Observations, which is in preview release for Amazon CloudWatch
+    /// Omni and is subject to change.
+    /// Lists observations matching the given filters.
+    ///
+    /// Parameters:
+    ///   - filters: Criteria restricting which observations are returned.
+    ///   - maxResults: The maximum number of observations to return in a single page. Valid range is 1 to
+    ///   - nextToken: Pagination token from a previous response, to retrieve the next page.
+    ///   - observationIds: Optional batch-get filter. When set, observations are fetched by ID
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listObservations(
+        filters: ObservationFilters? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        observationIds: [String]? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListObservationsOutput {
+        let input = ListObservationsInput(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            observationIds: observationIds
+        )
+        return try await self.listObservations(input, logger: logger)
+    }
+
     /// Returns the dashboards in a space, optionally filtered by name prefix.
     @Sendable
     @inlinable
@@ -1737,6 +2668,54 @@ public struct CloudWatchOmni: AWSService {
             spaceId: spaceId
         )
         return try await self.listOmniDashboards(input, logger: logger)
+    }
+
+    /// Lists the SLOs in a space, with their current state, optionally filtered and
+    /// sorted, with pagination.
+    /// Each item reports the measurement taken when its state last changed.
+    @Sendable
+    @inlinable
+    public func listOmniSlos(_ input: ListOmniSlosInput, logger: Logger = .current) async throws -> ListOmniSlosOutput {
+        try await self.client.execute(
+            operation: "ListOmniSlos", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the SLOs in a space, with their current state, optionally filtered and
+    /// sorted, with pagination.
+    /// Each item reports the measurement taken when its state last changed.
+    ///
+    /// Parameters:
+    ///   - filterCriteria: Filters that narrow which SLOs are returned. All members are optional;
+    ///   - maxResults: The maximum number of SLOs to return per page. Defaults to 50.
+    ///   - nextToken: A token to retrieve the next page of results.
+    ///   - sortBy: The field to sort results by. Defaults to NAME.
+    ///   - sortOrder: The order in which to sort results.
+    ///   - spaceId: The unique ID of the space.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listOmniSlos(
+        filterCriteria: SloFilterCriteria? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sortBy: SloSortField? = nil,
+        sortOrder: SloSortOrder? = nil,
+        spaceId: String,
+        logger: Logger = .current        
+    ) async throws -> ListOmniSlosOutput {
+        let input = ListOmniSlosInput(
+            filterCriteria: filterCriteria, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sortBy: sortBy, 
+            sortOrder: sortOrder, 
+            spaceId: spaceId
+        )
+        return try await self.listOmniSlos(input, logger: logger)
     }
 
     /// Returns the spaces in the account, optionally filtered by domain.
@@ -1928,8 +2907,90 @@ public struct CloudWatchOmni: AWSService {
         return try await self.listViews(input, logger: logger)
     }
 
-    /// Creates or updates the intelligence configuration for the calling account.
-    /// Account is identified via FAS (caller identity).
+    /// Reports a batch of scored cases for a run.
+    /// Applies to runs reported from the caller's code (REPORTED runs). Each call reports up to 25
+    /// cases. The first call with a new runId creates the run and must include the run block. Repeat
+    /// the call to report more cases, then call CompleteExperimentRun to end the run. Fails with a
+    /// ConflictException (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId
+    /// of a deleted run.
+    /// The batch is atomic: an invalid item fails the whole request with a ValidationException that
+    /// names the item and field (for example, results[3].caseId), and nothing is written. A request is
+    /// at most 1 MB, and each results item at most 256 KB as canonical JSON. A larger item fails with
+    /// a ValidationException, and a larger request is rejected before it reaches the API.
+    @Sendable
+    @inlinable
+    public func putExperimentRunResults(_ input: PutExperimentRunResultsInput, logger: Logger = .current) async throws -> PutExperimentRunResultsOutput {
+        try await self.client.execute(
+            operation: "PutExperimentRunResults", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Reports a batch of scored cases for a run.
+    /// Applies to runs reported from the caller's code (REPORTED runs). Each call reports up to 25
+    /// cases. The first call with a new runId creates the run and must include the run block. Repeat
+    /// the call to report more cases, then call CompleteExperimentRun to end the run. Fails with a
+    /// ConflictException (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId
+    /// of a deleted run.
+    /// The batch is atomic: an invalid item fails the whole request with a ValidationException that
+    /// names the item and field (for example, results[3].caseId), and nothing is written. A request is
+    /// at most 1 MB, and each results item at most 256 KB as canonical JSON. A larger item fails with
+    /// a ValidationException, and a larger request is rejected before it reaches the API.
+    ///
+    /// Parameters:
+    ///   - clientToken: Idempotency token for safe retries. Repeated requests with the same token and identical
+    ///   - experimentId: The ID of the experiment the run belongs to.
+    ///   - results: The cases to report: up to 25 distinct cases, written atomically so that all are accepted
+    ///   - run: The details of the run. Required on the call that creates the run; optional afterwards,
+    ///   - runId: The ID of the run, chosen by the caller. A runId that is new to the experiment creates a
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putExperimentRunResults(
+        clientToken: String? = PutExperimentRunResultsInput.idempotencyToken(),
+        experimentId: String,
+        results: [ExperimentCaseResult],
+        run: ReportedRunInfo? = nil,
+        runId: String,
+        logger: Logger = .current        
+    ) async throws -> PutExperimentRunResultsOutput {
+        let input = PutExperimentRunResultsInput(
+            clientToken: clientToken, 
+            experimentId: experimentId, 
+            results: results, 
+            run: run, 
+            runId: runId
+        )
+        return try await self.putExperimentRunResults(input, logger: logger)
+    }
+
+    /// Creates or updates the intelligence configuration for the calling account in the current
+    /// Region. The account is the account of the caller's credentials; the request does not name it.
+    /// Set intelligenceEnabled to true to enable Observations, or to false to disable
+    /// it. A request that sets no setting fails with ValidationException. Each setting that the
+    /// request sends replaces the stored value, and each setting that it omits stays unchanged.
+    /// An automatic-investigation entry for the stored integration sent without minimumSeverity
+    /// keeps the stored minimumSeverity.
+    /// The service does not check whether the configuration changed after the caller last read it.
+    /// The request carries no version, so a request based on an earlier
+    /// GetIntelligenceConfiguration response replaces any change saved after that read, and no
+    /// error is returned. One exception is a notification target sent with a targetId that is
+    /// no longer stored, for example because another save removed it, which fails with
+    /// ValidationException. ConflictException means only that another update was saved while this
+    /// request was being processed, after the service read the configuration for this request and
+    /// before it saved the result. The service checks for such a change to the notification targets
+    /// when the request carries notificationTargets, to the automatic-investigation entries when it
+    /// carries autoInvestigations, and to the KMS key when it sets a new key or removes the key. A
+    /// request that adds a notification target or changes its filter also fails with
+    /// ConflictException if Observations is turned off while the request is being processed. Other
+    /// updates saved while the request is being processed can also cause ConflictException. When
+    /// the request fails with ConflictException, nothing is saved. To lower the chance of
+    /// replacing another caller's change, call GetIntelligenceConfiguration right before saving,
+    /// and omit each setting that you do not mean to change.
+    /// The service does not use clientToken to recognize a retry, so a retried request is processed
+    /// again like a new one (see clientToken).
     @Sendable
     @inlinable
     public func putIntelligenceConfiguration(_ input: PutIntelligenceConfigurationInput, logger: Logger = .current) async throws -> PutIntelligenceConfigurationOutput {
@@ -1942,24 +3003,56 @@ public struct CloudWatchOmni: AWSService {
             logger: logger
         )
     }
-    /// Creates or updates the intelligence configuration for the calling account.
-    /// Account is identified via FAS (caller identity).
+    /// Creates or updates the intelligence configuration for the calling account in the current
+    /// Region. The account is the account of the caller's credentials; the request does not name it.
+    /// Set intelligenceEnabled to true to enable Observations, or to false to disable
+    /// it. A request that sets no setting fails with ValidationException. Each setting that the
+    /// request sends replaces the stored value, and each setting that it omits stays unchanged.
+    /// An automatic-investigation entry for the stored integration sent without minimumSeverity
+    /// keeps the stored minimumSeverity.
+    /// The service does not check whether the configuration changed after the caller last read it.
+    /// The request carries no version, so a request based on an earlier
+    /// GetIntelligenceConfiguration response replaces any change saved after that read, and no
+    /// error is returned. One exception is a notification target sent with a targetId that is
+    /// no longer stored, for example because another save removed it, which fails with
+    /// ValidationException. ConflictException means only that another update was saved while this
+    /// request was being processed, after the service read the configuration for this request and
+    /// before it saved the result. The service checks for such a change to the notification targets
+    /// when the request carries notificationTargets, to the automatic-investigation entries when it
+    /// carries autoInvestigations, and to the KMS key when it sets a new key or removes the key. A
+    /// request that adds a notification target or changes its filter also fails with
+    /// ConflictException if Observations is turned off while the request is being processed. Other
+    /// updates saved while the request is being processed can also cause ConflictException. When
+    /// the request fails with ConflictException, nothing is saved. To lower the chance of
+    /// replacing another caller's change, call GetIntelligenceConfiguration right before saving,
+    /// and omit each setting that you do not mean to change.
+    /// The service does not use clientToken to recognize a retry, so a retried request is processed
+    /// again like a new one (see clientToken).
     ///
     /// Parameters:
-    ///   - clientToken: Idempotency token for safe retries. Repeating a request with the same token
-    ///   - kmsKeyArn: Optional KMS key ARN to configure customer-managed encryption for anomaly data.
+    ///   - autoInvestigations: The automatic-investigation entries for the account in this Region. Omit it to
+    ///   - clientToken: A token that identifies the request: 1 to 64 printable ASCII characters, with no spaces.
+    ///   - intelligenceEnabled: Whether to enable Observations, which detects anomalies and correlates them into
+    ///   - kmsKeyArn: Optional KMS key ARN to configure customer-managed encryption for anomaly data. The key
+    ///   - notificationTargets: The destinations Intelligence notifications are sent to. Omit it to leave the
     ///   - removeKmsKey: Set to true to disassociate the configured KMS key. Mutually exclusive with
     ///   - logger: Logger use during operation
     @inlinable
     public func putIntelligenceConfiguration(
+        autoInvestigations: [AutoInvestigationEntry]? = nil,
         clientToken: String? = PutIntelligenceConfigurationInput.idempotencyToken(),
+        intelligenceEnabled: Bool? = nil,
         kmsKeyArn: String? = nil,
+        notificationTargets: [IntelligenceNotificationTargetEntry]? = nil,
         removeKmsKey: Bool? = nil,
         logger: Logger = .current        
     ) async throws -> PutIntelligenceConfigurationOutput {
         let input = PutIntelligenceConfigurationInput(
+            autoInvestigations: autoInvestigations, 
             clientToken: clientToken, 
+            intelligenceEnabled: intelligenceEnabled, 
             kmsKeyArn: kmsKeyArn, 
+            notificationTargets: notificationTargets, 
             removeKmsKey: removeKmsKey
         )
         return try await self.putIntelligenceConfiguration(input, logger: logger)
@@ -1988,8 +3081,8 @@ public struct CloudWatchOmni: AWSService {
     ///
     /// Parameters:
     ///   - domainId: The ID of the domain to search within.
-    ///   - maxResults: The maximum number of results to return. Defaults to 10. Valid only when searchQuery
-    ///   - nextToken: A token to retrieve the next page of results. Valid only when searchQuery is *;
+    ///   - maxResults: The maximum number of results to return. Defaults to 100.
+    ///   - nextToken: A token to retrieve the next page of results. Supply the same searchQuery used
     ///   - searchQuery: A search term to match against user names, display names, and IDs. Pass * to list
     ///   - logger: Logger use during operation
     @inlinable
@@ -2007,6 +3100,71 @@ public struct CloudWatchOmni: AWSService {
             searchQuery: searchQuery
         )
         return try await self.searchPrincipals(input, logger: logger)
+    }
+
+    /// Starts a hosted run of an experiment.
+    /// The service runs the dataset's cases against the given version of the experiment's target with
+    /// an Amazon Bedrock AgentCore batch evaluation and scores them with the given evaluators. The run
+    /// starts as RUNNING and ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use
+    /// GetExperimentRun to check the run's progress.
+    /// When the run has a rule, it gets a verdict when it ends. A target control starts a second, live
+    /// control run alongside this one.
+    @Sendable
+    @inlinable
+    public func startExperimentRun(_ input: StartExperimentRunInput, logger: Logger = .current) async throws -> StartExperimentRunOutput {
+        try await self.client.execute(
+            operation: "StartExperimentRun", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a hosted run of an experiment.
+    /// The service runs the dataset's cases against the given version of the experiment's target with
+    /// an Amazon Bedrock AgentCore batch evaluation and scores them with the given evaluators. The run
+    /// starts as RUNNING and ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use
+    /// GetExperimentRun to check the run's progress.
+    /// When the run has a rule, it gets a verdict when it ends. A target control starts a second, live
+    /// control run alongside this one.
+    ///
+    /// Parameters:
+    ///   - clientToken: Idempotency token for safe retries. Repeated requests with the same token return the
+    ///   - control: An optional control to compare the run with. A target control starts a second run on the
+    ///   - dataset: The dataset to run, with source AGENTCORE, an id and a published version. Fails with
+    ///   - description: An optional description of the run, up to 1024 characters with no control characters.
+    ///   - evaluators: The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can
+    ///   - experimentId: The ID of the experiment to start the run in.
+    ///   - metadata: Additional details about what the run tested, beyond the target and dataset versions.
+    ///   - rule: An optional rule. When present, the run gets a verdict when it ends.
+    ///   - target: The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startExperimentRun(
+        clientToken: String? = StartExperimentRunInput.idempotencyToken(),
+        control: ControlSource? = nil,
+        dataset: ExperimentRunDataset,
+        description: String? = nil,
+        evaluators: [ExperimentEvaluator],
+        experimentId: String,
+        metadata: [String: String]? = nil,
+        rule: ExperimentRule? = nil,
+        target: TargetConfig,
+        logger: Logger = .current        
+    ) async throws -> StartExperimentRunOutput {
+        let input = StartExperimentRunInput(
+            clientToken: clientToken, 
+            control: control, 
+            dataset: dataset, 
+            description: description, 
+            evaluators: evaluators, 
+            experimentId: experimentId, 
+            metadata: metadata, 
+            rule: rule, 
+            target: target
+        )
+        return try await self.startExperimentRun(input, logger: logger)
     }
 
     /// Starts a telemetry query within a session.
@@ -2082,6 +3240,51 @@ public struct CloudWatchOmni: AWSService {
         return try await self.startTelemetryQuerySession(input, logger: logger)
     }
 
+    /// Stops a run.
+    /// Applies to runs reported from the caller's code and to hosted runs. The run ends as
+    /// DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until its batch evaluation
+    /// has stopped. Stopping a run that is STOPPING or has ended returns its current state.
+    /// Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun call is finishing
+    /// the run; retry CompleteExperimentRun instead.
+    @Sendable
+    @inlinable
+    public func stopExperimentRun(_ input: StopExperimentRunInput, logger: Logger = .current) async throws -> StopExperimentRunOutput {
+        try await self.client.execute(
+            operation: "StopExperimentRun", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Stops a run.
+    /// Applies to runs reported from the caller's code and to hosted runs. The run ends as
+    /// DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until its batch evaluation
+    /// has stopped. Stopping a run that is STOPPING or has ended returns its current state.
+    /// Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun call is finishing
+    /// the run; retry CompleteExperimentRun instead.
+    ///
+    /// Parameters:
+    ///   - detail: An optional reason for stopping the run, stored as the run's statusDetail. For example,
+    ///   - experimentId: The ID of the experiment the run belongs to.
+    ///   - runId: The ID of the run to stop.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func stopExperimentRun(
+        detail: String? = nil,
+        experimentId: String,
+        runId: String,
+        logger: Logger = .current        
+    ) async throws -> StopExperimentRunOutput {
+        let input = StopExperimentRunInput(
+            detail: detail, 
+            experimentId: experimentId, 
+            runId: runId
+        )
+        return try await self.stopExperimentRun(input, logger: logger)
+    }
+
     /// Stops a running telemetry query.
     @Sendable
     @inlinable
@@ -2142,6 +3345,41 @@ public struct CloudWatchOmni: AWSService {
             sessionId: sessionId
         )
         return try await self.stopTelemetryQuerySession(input, logger: logger)
+    }
+
+    /// This operation is in preview release for Amazon CloudWatch Omni and is subject to change.
+    /// Sends feedback about the CloudWatch Omni observability experience. Describe what was
+    /// helpful, wrong, or missing in the `text` member. The feedback is recorded against the
+    /// calling account, which is taken from the caller's identity rather than from the request.
+    @Sendable
+    @inlinable
+    public func submitFeedback(_ input: SubmitFeedbackInput, logger: Logger = .current) async throws -> SubmitFeedbackOutput {
+        try await self.client.execute(
+            operation: "SubmitFeedback", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// This operation is in preview release for Amazon CloudWatch Omni and is subject to change.
+    /// Sends feedback about the CloudWatch Omni observability experience. Describe what was
+    /// helpful, wrong, or missing in the `text` member. The feedback is recorded against the
+    /// calling account, which is taken from the caller's identity rather than from the request.
+    ///
+    /// Parameters:
+    ///   - text: The feedback to record, as free text — what was helpful, wrong, or missing. A request
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func submitFeedback(
+        text: String,
+        logger: Logger = .current        
+    ) async throws -> SubmitFeedbackOutput {
+        let input = SubmitFeedbackInput(
+            text: text
+        )
+        return try await self.submitFeedback(input, logger: logger)
     }
 
     /// Updates the name or description of an access profile.
@@ -2322,6 +3560,55 @@ public struct CloudWatchOmni: AWSService {
         return try await self.updateDomainForOrganization(input, logger: logger)
     }
 
+    /// Updates an experiment.
+    /// Only the provided fields are changed; omitted fields are left unchanged. A request must set at least one of
+    /// name, description, experimentConfig, or baselineRunId, and the target and type cannot be changed.
+    /// Fails with a ConflictException if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to
+    /// the name, description, or baseline run are always allowed.
+    @Sendable
+    @inlinable
+    public func updateExperiment(_ input: UpdateExperimentInput, logger: Logger = .current) async throws -> UpdateExperimentOutput {
+        try await self.client.execute(
+            operation: "UpdateExperiment", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an experiment.
+    /// Only the provided fields are changed; omitted fields are left unchanged. A request must set at least one of
+    /// name, description, experimentConfig, or baselineRunId, and the target and type cannot be changed.
+    /// Fails with a ConflictException if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to
+    /// the name, description, or baseline run are always allowed.
+    ///
+    /// Parameters:
+    ///   - baselineRunId: The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it.
+    ///   - description: A new description of the experiment. Omit to leave unchanged; an empty string clears it.
+    ///   - experimentConfig: A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and
+    ///   - experimentId: The ID of the experiment to update.
+    ///   - name: A new name for the experiment. Omit to leave unchanged.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateExperiment(
+        baselineRunId: String? = nil,
+        description: String? = nil,
+        experimentConfig: ExperimentConfig? = nil,
+        experimentId: String,
+        name: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateExperimentOutput {
+        let input = UpdateExperimentInput(
+            baselineRunId: baselineRunId, 
+            description: description, 
+            experimentConfig: experimentConfig, 
+            experimentId: experimentId, 
+            name: name
+        )
+        return try await self.updateExperiment(input, logger: logger)
+    }
+
     /// Updates an existing integration, identified by its id, ARN, or name. Only the
     /// fields you provide are changed.
     @Sendable
@@ -2360,6 +3647,51 @@ public struct CloudWatchOmni: AWSService {
             roleArn: roleArn
         )
         return try await self.updateIntegration(input, logger: logger)
+    }
+
+    /// Replaces a lookup table's content, its description, or both.
+    /// Only the fields you provide are changed. Replacing the content replaces
+    /// every row: there is no partial row update.
+    @Sendable
+    @inlinable
+    public func updateLookup(_ input: UpdateLookupRequest, logger: Logger = .current) async throws -> UpdateLookupResponse {
+        try await self.client.execute(
+            operation: "UpdateLookup", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Replaces a lookup table's content, its description, or both.
+    /// Only the fields you provide are changed. Replacing the content replaces
+    /// every row: there is no partial row update.
+    ///
+    /// Parameters:
+    ///   - body: The replacement CSV content of the lookup table. Omit to leave the
+    ///   - description: The new description of the lookup table. Omit to leave the description
+    ///   - identifier: The id of the lookup table to update.
+    ///   - kmsKeyArn: The ARN of a customer managed KMS key used to encrypt the lookup
+    ///   - queryId: The identifier of a query whose results become the lookup table's
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateLookup(
+        body: String? = nil,
+        description: String? = nil,
+        identifier: String,
+        kmsKeyArn: String? = nil,
+        queryId: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateLookupResponse {
+        let input = UpdateLookupRequest(
+            body: body, 
+            description: description, 
+            identifier: identifier, 
+            kmsKeyArn: kmsKeyArn, 
+            queryId: queryId
+        )
+        return try await self.updateLookup(input, logger: logger)
     }
 
     /// Updates an existing dashboard within a space.
@@ -2405,6 +3737,59 @@ public struct CloudWatchOmni: AWSService {
         return try await self.updateOmniDashboard(input, logger: logger)
     }
 
+    /// Updates an existing SLO.
+    /// Omitted members are left unchanged, and a member that is present replaces that
+    /// block whole, so read the SLO, change it, and write it back. Changing the SLI
+    /// starts a new revision, which restarts the window totals.
+    @Sendable
+    @inlinable
+    public func updateOmniSlo(_ input: UpdateOmniSloInput, logger: Logger = .current) async throws -> UpdateOmniSloOutput {
+        try await self.client.execute(
+            operation: "UpdateOmniSlo", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an existing SLO.
+    /// Omitted members are left unchanged, and a member that is present replaces that
+    /// block whole, so read the SLO, change it, and write it back. Changing the SLI
+    /// starts a new revision, which restarts the window totals.
+    ///
+    /// Parameters:
+    ///   - description: A new description.
+    ///   - name: A new display name. Renaming never changes the sloId or the ARN.
+    ///   - objective: Replaces the whole objective, including the time window, so resend every
+    ///   - serviceAttributes: Replaces the whole service attributes block, so resend every member to
+    ///   - sli: Replaces the whole SLI. Starts a new revision.
+    ///   - sloId: The SLO to update.
+    ///   - spaceId: The unique ID of the space that owns the SLO.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateOmniSlo(
+        description: String? = nil,
+        name: String? = nil,
+        objective: SloObjective? = nil,
+        serviceAttributes: SloServiceAttributes? = nil,
+        sli: Sli? = nil,
+        sloId: String,
+        spaceId: String,
+        logger: Logger = .current        
+    ) async throws -> UpdateOmniSloOutput {
+        let input = UpdateOmniSloInput(
+            description: description, 
+            name: name, 
+            objective: objective, 
+            serviceAttributes: serviceAttributes, 
+            sli: sli, 
+            sloId: sloId, 
+            spaceId: spaceId
+        )
+        return try await self.updateOmniSlo(input, logger: logger)
+    }
+
     /// Updates a space.
     /// Only the provided fields are changed; omitted fields are left unchanged.
     @Sendable
@@ -2423,19 +3808,25 @@ public struct CloudWatchOmni: AWSService {
     /// Only the provided fields are changed; omitted fields are left unchanged.
     ///
     /// Parameters:
+    ///   - agentCoreEvaluationRoleArn: The ARN of the IAM role used by AgentCore online evaluation. Must be in the
     ///   - encryptionConfiguration: How to encrypt the space's data at rest. Omit to leave encryption unchanged.
+    ///   - identityCenterConfiguration: Identity Center settings for this space. Omit to leave the configuration unchanged.
     ///   - name: A new name for the space. Omit to leave unchanged. Must be 3-64 characters:
     ///   - spaceId: The unique ID of the space to update.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateSpace(
+        agentCoreEvaluationRoleArn: String? = nil,
         encryptionConfiguration: EncryptionConfiguration? = nil,
+        identityCenterConfiguration: SpaceIdentityCenterConfiguration? = nil,
         name: String? = nil,
         spaceId: String,
         logger: Logger = .current        
     ) async throws -> UpdateSpaceOutput {
         let input = UpdateSpaceInput(
+            agentCoreEvaluationRoleArn: agentCoreEvaluationRoleArn, 
             encryptionConfiguration: encryptionConfiguration, 
+            identityCenterConfiguration: identityCenterConfiguration, 
             name: name, 
             spaceId: spaceId
         )
@@ -2719,6 +4110,58 @@ extension CloudWatchOmni {
         return self.listAlertsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listAnomalies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAnomaliesPaginator(
+        _ input: ListAnomaliesInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListAnomaliesInput, ListAnomaliesOutput> {
+        return .init(
+            input: input,
+            command: self.listAnomalies,
+            inputKey: \ListAnomaliesInput.nextToken,
+            outputKey: \ListAnomaliesOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAnomalies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - anomalyIds: Optional batch-get filter. When set, anomalies are fetched by ID
+    ///   - maxResults: Maximum number of anomalies to return per page.
+    ///   - services: Filter by service names.
+    ///   - severity: Filter by severity level. Anomaly severities are lowercase, so send "high", not
+    ///   - signalTypes: Filter by signal types (e.g. logs, metrics, traces).
+    ///   - sourceAccountId: Filter by the accounts that produced the signal.
+    ///   - timeRange: Time window to scope the anomaly search.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAnomaliesPaginator(
+        anomalyIds: [String]? = nil,
+        maxResults: Int? = nil,
+        services: [String]? = nil,
+        severity: Severity? = nil,
+        signalTypes: [AnomalySignalType]? = nil,
+        sourceAccountId: [String]? = nil,
+        timeRange: IntelligenceTimeRange? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListAnomaliesInput, ListAnomaliesOutput> {
+        let input = ListAnomaliesInput(
+            anomalyIds: anomalyIds, 
+            maxResults: maxResults, 
+            services: services, 
+            severity: severity, 
+            signalTypes: signalTypes, 
+            sourceAccountId: sourceAccountId, 
+            timeRange: timeRange
+        )
+        return self.listAnomaliesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listDomainAccessGrantsForOrganization(_:logger:)``.
     ///
     /// - Parameters:
@@ -2799,6 +4242,89 @@ extension CloudWatchOmni {
         return self.listDomainsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listExperimentRuns(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listExperimentRunsPaginator(
+        _ input: ListExperimentRunsInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListExperimentRunsInput, ListExperimentRunsOutput> {
+        return .init(
+            input: input,
+            command: self.listExperimentRuns,
+            inputKey: \ListExperimentRunsInput.nextToken,
+            outputKey: \ListExperimentRunsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listExperimentRuns(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - experimentId: The ID of the experiment to list runs for.
+    ///   - maxResults: The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listExperimentRunsPaginator(
+        experimentId: String,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListExperimentRunsInput, ListExperimentRunsOutput> {
+        let input = ListExperimentRunsInput(
+            experimentId: experimentId, 
+            maxResults: maxResults
+        )
+        return self.listExperimentRunsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listExperiments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listExperimentsPaginator(
+        _ input: ListExperimentsInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListExperimentsInput, ListExperimentsOutput> {
+        return .init(
+            input: input,
+            command: self.listExperiments,
+            inputKey: \ListExperimentsInput.nextToken,
+            outputKey: \ListExperimentsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listExperiments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - createdAfter: Returns only experiments created after this time.
+    ///   - createdBefore: Returns only experiments created before this time.
+    ///   - experimentType: Filter by experiment type.
+    ///   - maxResults: The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
+    ///   - targetServiceName: Filter by target service name.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listExperimentsPaginator(
+        createdAfter: Date? = nil,
+        createdBefore: Date? = nil,
+        experimentType: ExperimentType? = nil,
+        maxResults: Int? = nil,
+        targetServiceName: String? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListExperimentsInput, ListExperimentsOutput> {
+        let input = ListExperimentsInput(
+            createdAfter: createdAfter, 
+            createdBefore: createdBefore, 
+            experimentType: experimentType, 
+            maxResults: maxResults, 
+            targetServiceName: targetServiceName
+        )
+        return self.listExperimentsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listIntegrations(_:logger:)``.
     ///
     /// - Parameters:
@@ -2842,6 +4368,80 @@ extension CloudWatchOmni {
         return self.listIntegrationsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listLookups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listLookupsPaginator(
+        _ input: ListLookupsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListLookupsRequest, ListLookupsResponse> {
+        return .init(
+            input: input,
+            command: self.listLookups,
+            inputKey: \ListLookupsRequest.nextToken,
+            outputKey: \ListLookupsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listLookups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of lookup tables to return per page.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listLookupsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListLookupsRequest, ListLookupsResponse> {
+        let input = ListLookupsRequest(
+            maxResults: maxResults
+        )
+        return self.listLookupsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listObservations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listObservationsPaginator(
+        _ input: ListObservationsInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListObservationsInput, ListObservationsOutput> {
+        return .init(
+            input: input,
+            command: self.listObservations,
+            inputKey: \ListObservationsInput.nextToken,
+            outputKey: \ListObservationsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listObservations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: Criteria restricting which observations are returned.
+    ///   - maxResults: The maximum number of observations to return in a single page. Valid range is 1 to
+    ///   - observationIds: Optional batch-get filter. When set, observations are fetched by ID
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listObservationsPaginator(
+        filters: ObservationFilters? = nil,
+        maxResults: Int? = nil,
+        observationIds: [String]? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListObservationsInput, ListObservationsOutput> {
+        let input = ListObservationsInput(
+            filters: filters, 
+            maxResults: maxResults, 
+            observationIds: observationIds
+        )
+        return self.listObservationsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listOmniDashboards(_:logger:)``.
     ///
     /// - Parameters:
@@ -2880,6 +4480,52 @@ extension CloudWatchOmni {
             spaceId: spaceId
         )
         return self.listOmniDashboardsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listOmniSlos(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOmniSlosPaginator(
+        _ input: ListOmniSlosInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListOmniSlosInput, ListOmniSlosOutput> {
+        return .init(
+            input: input,
+            command: self.listOmniSlos,
+            inputKey: \ListOmniSlosInput.nextToken,
+            outputKey: \ListOmniSlosOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listOmniSlos(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filterCriteria: Filters that narrow which SLOs are returned. All members are optional;
+    ///   - maxResults: The maximum number of SLOs to return per page. Defaults to 50.
+    ///   - sortBy: The field to sort results by. Defaults to NAME.
+    ///   - sortOrder: The order in which to sort results.
+    ///   - spaceId: The unique ID of the space.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOmniSlosPaginator(
+        filterCriteria: SloFilterCriteria? = nil,
+        maxResults: Int? = nil,
+        sortBy: SloSortField? = nil,
+        sortOrder: SloSortOrder? = nil,
+        spaceId: String,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListOmniSlosInput, ListOmniSlosOutput> {
+        let input = ListOmniSlosInput(
+            filterCriteria: filterCriteria, 
+            maxResults: maxResults, 
+            sortBy: sortBy, 
+            sortOrder: sortOrder, 
+            spaceId: spaceId
+        )
+        return self.listOmniSlosPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listSpaces(_:logger:)``.
@@ -3089,7 +4735,7 @@ extension CloudWatchOmni {
     ///
     /// - Parameters:
     ///   - domainId: The ID of the domain to search within.
-    ///   - maxResults: The maximum number of results to return. Defaults to 10. Valid only when searchQuery
+    ///   - maxResults: The maximum number of results to return. Defaults to 100.
     ///   - searchQuery: A search term to match against user names, display names, and IDs. Pass * to list
     ///   - logger: Logger used for logging
     @inlinable
@@ -3176,6 +4822,22 @@ extension CloudWatchOmni.ListAlertsInput: AWSPaginateToken {
     }
 }
 
+extension CloudWatchOmni.ListAnomaliesInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListAnomaliesInput {
+        return .init(
+            anomalyIds: self.anomalyIds,
+            maxResults: self.maxResults,
+            nextToken: token,
+            services: self.services,
+            severity: self.severity,
+            signalTypes: self.signalTypes,
+            sourceAccountId: self.sourceAccountId,
+            timeRange: self.timeRange
+        )
+    }
+}
+
 extension CloudWatchOmni.ListDomainAccessGrantsForOrganizationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListDomainAccessGrantsForOrganizationInput {
@@ -3200,6 +4862,31 @@ extension CloudWatchOmni.ListDomainsInput: AWSPaginateToken {
     }
 }
 
+extension CloudWatchOmni.ListExperimentRunsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListExperimentRunsInput {
+        return .init(
+            experimentId: self.experimentId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension CloudWatchOmni.ListExperimentsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListExperimentsInput {
+        return .init(
+            createdAfter: self.createdAfter,
+            createdBefore: self.createdBefore,
+            experimentType: self.experimentType,
+            maxResults: self.maxResults,
+            nextToken: token,
+            targetServiceName: self.targetServiceName
+        )
+    }
+}
+
 extension CloudWatchOmni.ListIntegrationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListIntegrationsInput {
@@ -3213,6 +4900,28 @@ extension CloudWatchOmni.ListIntegrationsInput: AWSPaginateToken {
     }
 }
 
+extension CloudWatchOmni.ListLookupsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListLookupsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension CloudWatchOmni.ListObservationsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListObservationsInput {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            observationIds: self.observationIds
+        )
+    }
+}
+
 extension CloudWatchOmni.ListOmniDashboardsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListOmniDashboardsInput {
@@ -3220,6 +4929,20 @@ extension CloudWatchOmni.ListOmniDashboardsInput: AWSPaginateToken {
             maxResults: self.maxResults,
             namePrefix: self.namePrefix,
             nextToken: token,
+            spaceId: self.spaceId
+        )
+    }
+}
+
+extension CloudWatchOmni.ListOmniSlosInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListOmniSlosInput {
+        return .init(
+            filterCriteria: self.filterCriteria,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sortBy: self.sortBy,
+            sortOrder: self.sortOrder,
             spaceId: self.spaceId
         )
     }

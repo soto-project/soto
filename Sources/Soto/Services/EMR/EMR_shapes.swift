@@ -599,6 +599,51 @@ extension EMR {
         @inlinable public static var none: Self { .init(rawValue: "NONE") }
     }
 
+    public struct SystemTableStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var provisioning: Self { .init(rawValue: "PROVISIONING") }
+    }
+
+    public struct SystemTableType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var jobLifecycle: Self { .init(rawValue: "JOB_LIFECYCLE") }
+        @inlinable public static var jobRuns: Self { .init(rawValue: "JOB_RUNS") }
+        @inlinable public static var sessionLifecycle: Self { .init(rawValue: "SESSION_LIFECYCLE") }
+        @inlinable public static var sessions: Self { .init(rawValue: "SESSIONS") }
+    }
+
+    public struct SystemTablesMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var all: Self { .init(rawValue: "ALL") }
+        @inlinable public static var none: Self { .init(rawValue: "NONE") }
+    }
+
+    public struct SystemTablesPlatform: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var emrEc2: Self { .init(rawValue: "EMR_EC2") }
+        @inlinable public static var emrEks: Self { .init(rawValue: "EMR_EKS") }
+        @inlinable public static var emrServerless: Self { .init(rawValue: "EMR_SERVERLESS") }
+    }
+
     public struct Unit: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -2762,6 +2807,34 @@ extension EMR {
 
         private enum CodingKeys: String, CodingKey {
             case sessionMapping = "SessionMapping"
+        }
+    }
+
+    public struct GetSystemTablesConfigurationInput: AWSEncodableShape {
+        /// The platform to return. If you omit it, the response includes every platform.
+        public let platform: SystemTablesPlatform?
+
+        @inlinable
+        public init(platform: SystemTablesPlatform? = nil) {
+            self.platform = platform
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case platform = "Platform"
+        }
+    }
+
+    public struct GetSystemTablesConfigurationOutput: AWSDecodableShape {
+        /// The system tables configuration of every platform, or of the platform that you requested. A platform that has never been configured has a Mode of NONE, and each of its tables is DISABLED.
+        public let configurations: [SystemTablesConfigurationSummary]?
+
+        @inlinable
+        public init(configurations: [SystemTablesConfigurationSummary]? = nil) {
+            self.configurations = configurations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configurations = "Configurations"
         }
     }
 
@@ -5290,6 +5363,42 @@ extension EMR {
         public init() {}
     }
 
+    public struct PutSystemTablesConfigurationInput: AWSEncodableShape {
+        /// The system tables configuration to apply to each platform. Specify each platform at most once.
+        public let platforms: [SystemTablesConfiguration]?
+
+        @inlinable
+        public init(platforms: [SystemTablesConfiguration]? = nil) {
+            self.platforms = platforms
+        }
+
+        public func validate(name: String) throws {
+            try self.platforms?.forEach {
+                try $0.validate(name: "\(name).platforms[]")
+            }
+            try self.validate(self.platforms, name: "platforms", parent: name, max: 4)
+            try self.validate(self.platforms, name: "platforms", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case platforms = "Platforms"
+        }
+    }
+
+    public struct PutSystemTablesConfigurationOutput: AWSDecodableShape {
+        /// The resulting system tables configuration of every platform, including platforms that the request didn't change.
+        public let configurations: [SystemTablesConfigurationSummary]?
+
+        @inlinable
+        public init(configurations: [SystemTablesConfigurationSummary]? = nil) {
+            self.configurations = configurations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configurations = "Configurations"
+        }
+    }
+
     public struct ReleaseLabelFilter: AWSEncodableShape {
         /// Optional release label application filter. For example, spark@2.1.0.
         public let application: String?
@@ -6473,6 +6582,8 @@ extension EMR {
     public struct Step: AWSDecodableShape {
         /// The action to take when the cluster step fails. Possible values are TERMINATE_CLUSTER, CANCEL_AND_WAIT, and CONTINUE. TERMINATE_JOB_FLOW is provided for backward compatibility. We recommend using TERMINATE_CLUSTER instead. If a cluster's StepConcurrencyLevel is greater than 1, do not use AddJobFlowSteps to submit a step with this parameter set to CANCEL_AND_WAIT or TERMINATE_CLUSTER. The step is not submitted and the action fails with a message that the ActionOnFailure setting is not valid. If you change a cluster's StepConcurrencyLevel to be greater than 1 while a step is running, the ActionOnFailure parameter may not behave as you expect. In this case, for a step that fails with this parameter set to CANCEL_AND_WAIT, pending steps and the running step are not canceled; for a step that fails with this parameter set to TERMINATE_CLUSTER, the cluster does not terminate.
         public let actionOnFailure: ActionOnFailure?
+        /// Additional information about the step, including the YARN application IDs associated with the step and the resource manager that processed it.
+        public let additionalInfo: StepAdditionalInfo?
         /// The Hadoop job configuration of the cluster step.
         public let config: HadoopStepConfig?
         /// The KMS key ARN to encrypt the logs published to the given Amazon S3 destination.
@@ -6489,8 +6600,9 @@ extension EMR {
         public let status: StepStatus?
 
         @inlinable
-        public init(actionOnFailure: ActionOnFailure? = nil, config: HadoopStepConfig? = nil, encryptionKeyArn: String? = nil, executionRoleArn: String? = nil, id: String? = nil, logUri: String? = nil, name: String? = nil, status: StepStatus? = nil) {
+        public init(actionOnFailure: ActionOnFailure? = nil, additionalInfo: StepAdditionalInfo? = nil, config: HadoopStepConfig? = nil, encryptionKeyArn: String? = nil, executionRoleArn: String? = nil, id: String? = nil, logUri: String? = nil, name: String? = nil, status: StepStatus? = nil) {
             self.actionOnFailure = actionOnFailure
+            self.additionalInfo = additionalInfo
             self.config = config
             self.encryptionKeyArn = encryptionKeyArn
             self.executionRoleArn = executionRoleArn
@@ -6502,6 +6614,7 @@ extension EMR {
 
         private enum CodingKeys: String, CodingKey {
             case actionOnFailure = "ActionOnFailure"
+            case additionalInfo = "AdditionalInfo"
             case config = "Config"
             case encryptionKeyArn = "EncryptionKeyArn"
             case executionRoleArn = "ExecutionRoleArn"
@@ -6509,6 +6622,24 @@ extension EMR {
             case logUri = "LogUri"
             case name = "Name"
             case status = "Status"
+        }
+    }
+
+    public struct StepAdditionalInfo: AWSDecodableShape {
+        /// The address of the YARN resource manager that processed the step.
+        public let resourceManager: String?
+        /// The YARN application IDs associated with the step.
+        public let resourceManagerApplicationIds: [String]?
+
+        @inlinable
+        public init(resourceManager: String? = nil, resourceManagerApplicationIds: [String]? = nil) {
+            self.resourceManager = resourceManager
+            self.resourceManagerApplicationIds = resourceManagerApplicationIds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceManager = "ResourceManager"
+            case resourceManagerApplicationIds = "ResourceManagerApplicationIds"
         }
     }
 
@@ -6658,6 +6789,8 @@ extension EMR {
     public struct StepSummary: AWSDecodableShape {
         /// The action to take when the cluster step fails. Possible values are TERMINATE_CLUSTER, CANCEL_AND_WAIT, and CONTINUE. TERMINATE_JOB_FLOW is available for backward compatibility.
         public let actionOnFailure: ActionOnFailure?
+        /// Additional information about the step, including the YARN application IDs associated with the step and the resource manager that processed it.
+        public let additionalInfo: StepAdditionalInfo?
         /// The Hadoop job configuration of the cluster step.
         public let config: HadoopStepConfig?
         /// The KMS key ARN to encrypt the logs published to the given Amazon S3  destination.
@@ -6672,8 +6805,9 @@ extension EMR {
         public let status: StepStatus?
 
         @inlinable
-        public init(actionOnFailure: ActionOnFailure? = nil, config: HadoopStepConfig? = nil, encryptionKeyArn: String? = nil, id: String? = nil, logUri: String? = nil, name: String? = nil, status: StepStatus? = nil) {
+        public init(actionOnFailure: ActionOnFailure? = nil, additionalInfo: StepAdditionalInfo? = nil, config: HadoopStepConfig? = nil, encryptionKeyArn: String? = nil, id: String? = nil, logUri: String? = nil, name: String? = nil, status: StepStatus? = nil) {
             self.actionOnFailure = actionOnFailure
+            self.additionalInfo = additionalInfo
             self.config = config
             self.encryptionKeyArn = encryptionKeyArn
             self.id = id
@@ -6684,6 +6818,7 @@ extension EMR {
 
         private enum CodingKeys: String, CodingKey {
             case actionOnFailure = "ActionOnFailure"
+            case additionalInfo = "AdditionalInfo"
             case config = "Config"
             case encryptionKeyArn = "EncryptionKeyArn"
             case id = "Id"
@@ -6947,6 +7082,113 @@ extension EMR {
         }
     }
 
+    public struct SystemTable: AWSDecodableShape {
+        /// The status of the system table for the platform.
+        public let status: SystemTableStatus?
+        /// Why the table is FAILED. Present only when Status is FAILED.
+        public let statusReason: String?
+        /// The type of the system table.
+        public let tableType: SystemTableType?
+
+        @inlinable
+        public init(status: SystemTableStatus? = nil, statusReason: String? = nil, tableType: SystemTableType? = nil) {
+            self.status = status
+            self.statusReason = statusReason
+            self.tableType = tableType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+            case statusReason = "StatusReason"
+            case tableType = "TableType"
+        }
+    }
+
+    public struct SystemTablesConfiguration: AWSEncodableShape {
+        /// The encryption of the system tables. Valid only when Mode is ALL. System tables are shared across platforms, so a KmsKeyArn that you specify for any platform applies to every platform that the request enables, and all platforms that specify a key must use the same KmsKeyArn.
+        public let encryptionConfiguration: SystemTablesEncryptionConfiguration?
+        /// The platform that the configuration applies to.
+        public let platform: SystemTablesPlatform?
+        /// The system tables to enable for the platform.
+        public let systemTables: SystemTablesSelection?
+
+        @inlinable
+        public init(encryptionConfiguration: SystemTablesEncryptionConfiguration? = nil, platform: SystemTablesPlatform? = nil, systemTables: SystemTablesSelection? = nil) {
+            self.encryptionConfiguration = encryptionConfiguration
+            self.platform = platform
+            self.systemTables = systemTables
+        }
+
+        public func validate(name: String) throws {
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case platform = "Platform"
+            case systemTables = "SystemTables"
+        }
+    }
+
+    public struct SystemTablesConfigurationSummary: AWSDecodableShape {
+        /// The encryption of the system tables. Present only when the tables are encrypted with a customer managed KMS key.
+        public let encryptionConfiguration: SystemTablesEncryptionConfiguration?
+        /// The platform that the configuration applies to.
+        public let platform: SystemTablesPlatform?
+        /// The system tables that are enabled for the platform. Mode is ALL when the platform's tables are enabled and NONE otherwise.
+        public let systemTables: SystemTablesSelection?
+        /// The status of each system table type for the platform, including table types that the platform doesn't enable.
+        public let tables: [SystemTable]?
+
+        @inlinable
+        public init(encryptionConfiguration: SystemTablesEncryptionConfiguration? = nil, platform: SystemTablesPlatform? = nil, systemTables: SystemTablesSelection? = nil, tables: [SystemTable]? = nil) {
+            self.encryptionConfiguration = encryptionConfiguration
+            self.platform = platform
+            self.systemTables = systemTables
+            self.tables = tables
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case platform = "Platform"
+            case systemTables = "SystemTables"
+            case tables = "Tables"
+        }
+    }
+
+    public struct SystemTablesEncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the customer managed KMS key that encrypts the system tables. Specify the full key ARN; key aliases and key IDs are not accepted.
+        public let kmsKeyArn: String?
+
+        @inlinable
+        public init(kmsKeyArn: String? = nil) {
+            self.kmsKeyArn = kmsKeyArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "KmsKeyArn"
+        }
+    }
+
+    public struct SystemTablesSelection: AWSEncodableShape & AWSDecodableShape {
+        ///  ALL enables every system table type and NONE disables every system table type.
+        public let mode: SystemTablesMode?
+
+        @inlinable
+        public init(mode: SystemTablesMode? = nil) {
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mode = "Mode"
+        }
+    }
+
     public struct Tag: AWSEncodableShape & AWSDecodableShape {
         /// A user-defined key, which is the minimum required information for a valid tag. For more information, see Tag.
         public let key: String?
@@ -7188,12 +7430,20 @@ extension EMR {
 public struct EMRErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {
+        /// You do not have sufficient permissions to perform this operation.
+        case accessDeniedException = "AccessDeniedException"
+        /// The request conflicts with the current state of the resource.
+        case conflictException = "ConflictException"
         /// Indicates that an error occurred while processing the request and that the request was not completed.
         case internalServerError = "InternalServerError"
         /// This exception occurs when there is an internal failure in the Amazon EMR service.
         case internalServerException = "InternalServerException"
         /// This exception occurs when there is something wrong with user input.
         case invalidRequestException = "InvalidRequestException"
+        /// The request was denied because of request throttling. Retry the request after a delay.
+        case throttlingException = "ThrottlingException"
+        /// The request failed because an input parameter is not valid.
+        case validationException = "ValidationException"
     }
 
     public let error: Code

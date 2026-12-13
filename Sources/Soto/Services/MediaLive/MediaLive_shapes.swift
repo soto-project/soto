@@ -113,6 +113,18 @@ extension MediaLive {
         @inlinable public static var id512: Self { .init(rawValue: "ID_512") }
     }
 
+    public struct AbWatermarkingFrequencyMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var frames: Self { .init(rawValue: "FRAMES") }
+        @inlinable public static var milliseconds: Self { .init(rawValue: "MILLISECONDS") }
+        @inlinable public static var none: Self { .init(rawValue: "NONE") }
+        @inlinable public static var periodical: Self { .init(rawValue: "PERIODICAL") }
+    }
+
     public struct AbWatermarkingProfile: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -125,6 +137,19 @@ extension MediaLive {
         @inlinable public static var hq: Self { .init(rawValue: "HQ") }
         @inlinable public static var mezzanine: Self { .init(rawValue: "MEZZANINE") }
         @inlinable public static var robust: Self { .init(rawValue: "ROBUST") }
+        @inlinable public static var vmask: Self { .init(rawValue: "VMASK") }
+    }
+
+    public struct AbWatermarkingVmaskPreset: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var custom: Self { .init(rawValue: "CUSTOM") }
+        @inlinable public static var light: Self { .init(rawValue: "LIGHT") }
+        @inlinable public static var medium: Self { .init(rawValue: "MEDIUM") }
+        @inlinable public static var strong: Self { .init(rawValue: "STRONG") }
     }
 
     public struct Ac3AttenuationControl: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -700,6 +725,7 @@ extension MediaLive {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var cloudfrontDistribution: Self { .init(rawValue: "CLOUDFRONT_DISTRIBUTION") }
+        @inlinable public static var elementalInferenceFeed: Self { .init(rawValue: "ELEMENTAL_INFERENCE_FEED") }
         @inlinable public static var mediaconnectFlow: Self { .init(rawValue: "MEDIACONNECT_FLOW") }
         @inlinable public static var medialiveChannel: Self { .init(rawValue: "MEDIALIVE_CHANNEL") }
         @inlinable public static var medialiveInputDevice: Self { .init(rawValue: "MEDIALIVE_INPUT_DEVICE") }
@@ -1281,6 +1307,17 @@ extension MediaLive {
         @inlinable public static var passthrough: Self { .init(rawValue: "PASSTHROUGH") }
     }
 
+    public struct EmbeddedModeType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var embedded608And708: Self { .init(rawValue: "EMBEDDED_608_AND_708") }
+        @inlinable public static var embedded608Only: Self { .init(rawValue: "EMBEDDED_608_ONLY") }
+        @inlinable public static var embedded708Only: Self { .init(rawValue: "EMBEDDED_708_ONLY") }
+    }
+
     public struct EmbeddedScte20Detection: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1464,6 +1501,16 @@ extension MediaLive {
         @inlinable public static var max: Self { .init(rawValue: "MAX") }
         @inlinable public static var medium: Self { .init(rawValue: "MEDIUM") }
         @inlinable public static var off: Self { .init(rawValue: "OFF") }
+    }
+
+    public struct H264AllowExplicitWeightedPrediction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
     }
 
     public struct H264ColorMetadata: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2241,6 +2288,7 @@ extension MediaLive {
 
         @inlinable public static var avc: Self { .init(rawValue: "AVC") }
         @inlinable public static var hevc: Self { .init(rawValue: "HEVC") }
+        @inlinable public static var jpegxs: Self { .init(rawValue: "JPEGXS") }
         @inlinable public static var mpeg2: Self { .init(rawValue: "MPEG2") }
     }
 
@@ -2581,6 +2629,24 @@ extension MediaLive {
         @inlinable public static var urlPull: Self { .init(rawValue: "URL_PULL") }
     }
 
+    public struct JpegXsInputMaximumBitrate: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var max500Mbps: Self { .init(rawValue: "MAX_500_MBPS") }
+    }
+
+    public struct JpegXsInputResolution: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var hd: Self { .init(rawValue: "HD") }
+    }
+
     public struct LastFrameClippingBehavior: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -2884,6 +2950,16 @@ extension MediaLive {
         @inlinable public static var secretsManager: Self { .init(rawValue: "SECRETS_MANAGER") }
     }
 
+    public struct MediaPackageV2CaptionLanguageSetting: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var auto: Self { .init(rawValue: "AUTO") }
+        @inlinable public static var none: Self { .init(rawValue: "NONE") }
+    }
+
     public struct MotionGraphicsInsertion: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -3178,6 +3254,16 @@ extension MediaLive {
         @inlinable public static var multiviewSecondaryView: Self { .init(rawValue: "MULTIVIEW_SECONDARY_VIEW") }
     }
 
+    public struct PerceptualFilterStrength: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var strength1: Self { .init(rawValue: "STRENGTH_1") }
+        @inlinable public static var strength2: Self { .init(rawValue: "STRENGTH_2") }
+    }
+
     public struct PipelineId: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -3240,6 +3326,7 @@ extension MediaLive {
         @inlinable public static var av1: Self { .init(rawValue: "AV1") }
         @inlinable public static var avc: Self { .init(rawValue: "AVC") }
         @inlinable public static var hevc: Self { .init(rawValue: "HEVC") }
+        @inlinable public static var jpegxs: Self { .init(rawValue: "JPEGXS") }
         @inlinable public static var link: Self { .init(rawValue: "LINK") }
         @inlinable public static var mpeg2: Self { .init(rawValue: "MPEG2") }
     }
@@ -3252,6 +3339,7 @@ extension MediaLive {
 
         @inlinable public static var max10Mbps: Self { .init(rawValue: "MAX_10_MBPS") }
         @inlinable public static var max20Mbps: Self { .init(rawValue: "MAX_20_MBPS") }
+        @inlinable public static var max500Mbps: Self { .init(rawValue: "MAX_500_MBPS") }
         @inlinable public static var max50Mbps: Self { .init(rawValue: "MAX_50_MBPS") }
     }
 
@@ -3948,24 +4036,107 @@ extension MediaLive {
     }
 
     public struct AbWatermarkingCustomProfile: AWSEncodableShape & AWSDecodableShape {
-        /// The frequency with which watermarks will be embedded, in milliseconds.
+        /// The frequency at which watermarks will be embedded
+        /// When frequencyMode is milliseconds, this field represents milliseconds
+        /// When frequencyMode is frames or periodical, this field represents a frame count
+        /// When frequencyMode is none, watermarking is disabled and this field will have no effect
+        /// See the documentation for frequencyMode for more detail about how these values are used.
+        /// It is recommended that this setting results in at least one watermarked frame per GOP.
         public let embeddingFrequency: Double?
+        /// The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.
+        /// 'none' - Periodic watermarking is disabled
+        /// 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked
+        /// 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.
+        /// 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.
+        public let frequencyMode: AbWatermarkingFrequencyMode?
+        /// The initial offset for the first embedded watermark (in frames).
+        /// This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames".
+        /// The offset value cannot exceed the value of the embeddingFrequency parameter.
+        /// Set this parameter to -1 if there are no particular preferences.
+        public let initialOffset: Int?
         /// The number of frames after scene-cut to embed the watermark.
+        /// Set to -1 to disable watermarking by scene-cut detection.
         public let sceneCut: Double?
         /// The target PSNR of the watermarked frame
         public let targetPsnr: Double?
 
         @inlinable
-        public init(embeddingFrequency: Double? = nil, sceneCut: Double? = nil, targetPsnr: Double? = nil) {
+        public init(embeddingFrequency: Double? = nil, frequencyMode: AbWatermarkingFrequencyMode? = nil, initialOffset: Int? = nil, sceneCut: Double? = nil, targetPsnr: Double? = nil) {
             self.embeddingFrequency = embeddingFrequency
+            self.frequencyMode = frequencyMode
+            self.initialOffset = initialOffset
             self.sceneCut = sceneCut
             self.targetPsnr = targetPsnr
         }
 
         private enum CodingKeys: String, CodingKey {
             case embeddingFrequency = "embeddingFrequency"
+            case frequencyMode = "frequencyMode"
+            case initialOffset = "initialOffset"
             case sceneCut = "sceneCut"
             case targetPsnr = "targetPsnr"
+        }
+    }
+
+    public struct AbWatermarkingVmaskProfile: AWSEncodableShape & AWSDecodableShape {
+        /// The frequency at which watermarks will be embedded
+        /// When frequencyMode is milliseconds, this field represents milliseconds
+        /// When frequencyMode is frames or periodical, this field represents a frame count
+        /// When frequencyMode is none, watermarking is disabled and this field will have no effect
+        /// See the documentation for frequencyMode for more detail about how these values are used.
+        /// It is recommended that this setting results in at least one watermarked frame per GOP.
+        public let embeddingFrequency: Double?
+        /// The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.
+        /// 'none' - Periodic watermarking is disabled
+        /// 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked
+        /// 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.
+        /// 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.
+        public let frequencyMode: AbWatermarkingFrequencyMode?
+        /// The initial offset for the first embedded watermark (in frames).
+        /// This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames".
+        /// The offset value cannot exceed the value of the embeddingFrequency parameter.
+        /// Set this parameter to -1 if there are no particular preferences.
+        public let initialOffset: Int?
+        /// The visibility mask preset. When set to "custom", the psnrLf, psnrHf, and strength
+        /// values are used directly. Other presets use predefined PSNR and strength values.
+        public let preset: AbWatermarkingVmaskPreset?
+        /// The base PSNR value for high-frequency embedding.
+        /// Controls watermark strength in textured/detailed areas of the frame.
+        /// This value is required when preset is set to "custom"
+        public let psnrHf: Double?
+        /// The base PSNR value for low-frequency embedding.
+        /// Controls watermark strength in smooth/flat areas of the frame.
+        /// This value is required when preset is set to "custom"
+        public let psnrLf: Double?
+        /// The number of frames after scene-cut to embed the watermark.
+        /// Set to -1 to disable watermarking by scene-cut detection.
+        public let sceneCut: Double?
+        /// The visibility mask strength.
+        /// Higher values provide stronger masking of the watermark in visually sensitive regions.
+        /// This value is required when preset is set to "custom"
+        public let strength: Double?
+
+        @inlinable
+        public init(embeddingFrequency: Double? = nil, frequencyMode: AbWatermarkingFrequencyMode? = nil, initialOffset: Int? = nil, preset: AbWatermarkingVmaskPreset? = nil, psnrHf: Double? = nil, psnrLf: Double? = nil, sceneCut: Double? = nil, strength: Double? = nil) {
+            self.embeddingFrequency = embeddingFrequency
+            self.frequencyMode = frequencyMode
+            self.initialOffset = initialOffset
+            self.preset = preset
+            self.psnrHf = psnrHf
+            self.psnrLf = psnrLf
+            self.sceneCut = sceneCut
+            self.strength = strength
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case embeddingFrequency = "embeddingFrequency"
+            case frequencyMode = "frequencyMode"
+            case initialOffset = "initialOffset"
+            case preset = "preset"
+            case psnrHf = "psnrHf"
+            case psnrLf = "psnrLf"
+            case sceneCut = "sceneCut"
+            case strength = "strength"
         }
     }
 
@@ -4632,6 +4803,10 @@ extension MediaLive {
         }
     }
 
+    public struct AutoFilterSettings: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
     public struct AutomaticInputFailoverSettings: AWSEncodableShape & AWSDecodableShape {
         /// This clear time defines the requirement a recovered input must meet to be considered healthy. The input must have no failover conditions for this length of time. Enter a time in milliseconds. This value is particularly important if the input_preference for the failover pair is set to PRIMARY_INPUT_PREFERRED, because after this time, MediaLive will switch back to the primary input.
         public let errorClearTimeMsec: Int?
@@ -4683,6 +4858,25 @@ extension MediaLive {
         }
     }
 
+    public struct Av1FilterSettings: AWSEncodableShape & AWSDecodableShape {
+        public let autoFilterSettings: AutoFilterSettings?
+        public let noneFilterSettings: NoneFilterSettings?
+        public let perceptualFilterSettings: PerceptualFilterSettings?
+
+        @inlinable
+        public init(autoFilterSettings: AutoFilterSettings? = nil, noneFilterSettings: NoneFilterSettings? = nil, perceptualFilterSettings: PerceptualFilterSettings? = nil) {
+            self.autoFilterSettings = autoFilterSettings
+            self.noneFilterSettings = noneFilterSettings
+            self.perceptualFilterSettings = perceptualFilterSettings
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case autoFilterSettings = "autoFilterSettings"
+            case noneFilterSettings = "noneFilterSettings"
+            case perceptualFilterSettings = "perceptualFilterSettings"
+        }
+    }
+
     public struct Av1Settings: AWSEncodableShape & AWSDecodableShape {
         /// Configures whether MediaLive will write AFD values into the video.
         /// AUTO: MediaLive will try to preserve the input AFD value (in cases where multiple AFD values are valid).
@@ -4697,6 +4891,8 @@ extension MediaLive {
         public let bufSize: Int?
         /// Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the source.
         public let colorSpaceSettings: Av1ColorSpaceSettings?
+        /// Optional filters that you can apply to an encode.
+        public let filterSettings: Av1FilterSettings?
         /// Complete this property only if you set the afdSignaling property to FIXED. Choose the AFD value (4 bits) to write on all frames of the video encode.
         public let fixedAfd: FixedAfd?
         /// The denominator for the framerate. Framerate is a fraction, for example, 24000 / 1001.
@@ -4758,12 +4954,13 @@ extension MediaLive {
         public let timecodeInsertion: Av1TimecodeInsertionBehavior?
 
         @inlinable
-        public init(afdSignaling: AfdSignaling? = nil, bitDepth: Av1BitDepth? = nil, bitrate: Int? = nil, bufSize: Int? = nil, colorSpaceSettings: Av1ColorSpaceSettings? = nil, fixedAfd: FixedAfd? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopSize: Double? = nil, gopSizeUnits: Av1GopSizeUnits? = nil, level: Av1Level? = nil, lookAheadRateControl: Av1LookAheadRateControl? = nil, maxBitrate: Int? = nil, minBitrate: Int? = nil, minIInterval: Int? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, qvbrQualityLevel: Int? = nil, rateControlMode: Av1RateControlMode? = nil, sceneChangeDetect: Av1SceneChangeDetect? = nil, spatialAq: Av1SpatialAq? = nil, temporalAq: Av1TemporalAq? = nil, timecodeBurninSettings: TimecodeBurninSettings? = nil, timecodeInsertion: Av1TimecodeInsertionBehavior? = nil) {
+        public init(afdSignaling: AfdSignaling? = nil, bitDepth: Av1BitDepth? = nil, bitrate: Int? = nil, bufSize: Int? = nil, colorSpaceSettings: Av1ColorSpaceSettings? = nil, filterSettings: Av1FilterSettings? = nil, fixedAfd: FixedAfd? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopSize: Double? = nil, gopSizeUnits: Av1GopSizeUnits? = nil, level: Av1Level? = nil, lookAheadRateControl: Av1LookAheadRateControl? = nil, maxBitrate: Int? = nil, minBitrate: Int? = nil, minIInterval: Int? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, qvbrQualityLevel: Int? = nil, rateControlMode: Av1RateControlMode? = nil, sceneChangeDetect: Av1SceneChangeDetect? = nil, spatialAq: Av1SpatialAq? = nil, temporalAq: Av1TemporalAq? = nil, timecodeBurninSettings: TimecodeBurninSettings? = nil, timecodeInsertion: Av1TimecodeInsertionBehavior? = nil) {
             self.afdSignaling = afdSignaling
             self.bitDepth = bitDepth
             self.bitrate = bitrate
             self.bufSize = bufSize
             self.colorSpaceSettings = colorSpaceSettings
+            self.filterSettings = filterSettings
             self.fixedAfd = fixedAfd
             self.framerateDenominator = framerateDenominator
             self.framerateNumerator = framerateNumerator
@@ -4791,6 +4988,7 @@ extension MediaLive {
             case bitrate = "bitrate"
             case bufSize = "bufSize"
             case colorSpaceSettings = "colorSpaceSettings"
+            case filterSettings = "filterSettings"
             case fixedAfd = "fixedAfd"
             case framerateDenominator = "framerateDenominator"
             case framerateNumerator = "framerateNumerator"
@@ -5472,9 +5670,10 @@ extension MediaLive {
         public let scte27SourceSettings: Scte27SourceSettings?
         public let smartSubtitleSourceSettings: SmartSubtitleSourceSettings?
         public let teletextSourceSettings: TeletextSourceSettings?
+        public let webvttSourceSettings: WebvttSourceSettings?
 
         @inlinable
-        public init(ancillarySourceSettings: AncillarySourceSettings? = nil, aribSourceSettings: AribSourceSettings? = nil, dvbSubSourceSettings: DvbSubSourceSettings? = nil, embeddedSourceSettings: EmbeddedSourceSettings? = nil, scte20SourceSettings: Scte20SourceSettings? = nil, scte27SourceSettings: Scte27SourceSettings? = nil, smartSubtitleSourceSettings: SmartSubtitleSourceSettings? = nil, teletextSourceSettings: TeletextSourceSettings? = nil) {
+        public init(ancillarySourceSettings: AncillarySourceSettings? = nil, aribSourceSettings: AribSourceSettings? = nil, dvbSubSourceSettings: DvbSubSourceSettings? = nil, embeddedSourceSettings: EmbeddedSourceSettings? = nil, scte20SourceSettings: Scte20SourceSettings? = nil, scte27SourceSettings: Scte27SourceSettings? = nil, smartSubtitleSourceSettings: SmartSubtitleSourceSettings? = nil, teletextSourceSettings: TeletextSourceSettings? = nil, webvttSourceSettings: WebvttSourceSettings? = nil) {
             self.ancillarySourceSettings = ancillarySourceSettings
             self.aribSourceSettings = aribSourceSettings
             self.dvbSubSourceSettings = dvbSubSourceSettings
@@ -5483,6 +5682,7 @@ extension MediaLive {
             self.scte27SourceSettings = scte27SourceSettings
             self.smartSubtitleSourceSettings = smartSubtitleSourceSettings
             self.teletextSourceSettings = teletextSourceSettings
+            self.webvttSourceSettings = webvttSourceSettings
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5494,6 +5694,7 @@ extension MediaLive {
             case scte27SourceSettings = "scte27SourceSettings"
             case smartSubtitleSourceSettings = "smartSubtitleSourceSettings"
             case teletextSourceSettings = "teletextSourceSettings"
+            case webvttSourceSettings = "webvttSourceSettings"
         }
     }
 
@@ -5539,6 +5740,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// Linked Channel Settings for this channel.
         public let linkedChannelSettings: DescribeLinkedChannelSettings?
         /// The log level being written to CloudWatch Logs.
@@ -5560,7 +5763,7 @@ extension MediaLive {
         public let vpc: VpcOutputSettingsDescription?
 
         @inlinable
-        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
+        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
             self.anywhereSettings = anywhereSettings
             self.arn = arn
             self.cdiInputSpecification = cdiInputSpecification
@@ -5574,6 +5777,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -5600,6 +5804,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -5727,6 +5932,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video. Such a channel uses this specification instead of inputSpecification.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// Linked Channel Settings for this channel.
         public let linkedChannelSettings: DescribeLinkedChannelSettings?
         /// The log level being written to CloudWatch Logs.
@@ -5748,7 +5955,7 @@ extension MediaLive {
         public let vpc: VpcOutputSettingsDescription?
 
         @inlinable
-        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, usedChannelEngineVersions: [ChannelEngineVersionResponse]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
+        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, usedChannelEngineVersions: [ChannelEngineVersionResponse]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
             self.anywhereSettings = anywhereSettings
             self.arn = arn
             self.cdiInputSpecification = cdiInputSpecification
@@ -5761,6 +5968,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -5786,6 +5994,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -6045,11 +6254,15 @@ extension MediaLive {
         public let polyPeriod: Int?
         /// The vendor-provided profile choice.
         public let profile: AbWatermarkingProfile?
+        /// The vendor-provided visibility mask profile values. Used when profile is set to "vmask".
+        /// Vmask provides content-adaptive embedding that masks out frame areas where the watermark
+        /// may become visible.
+        public let vmaskProfile: AbWatermarkingVmaskProfile?
         /// The number of bits that compose the watermarking identifier to be embedded.
         public let watermarkIdLength: AbWatermarkerIdLength?
 
         @inlinable
-        public init(additionalDestinationsAlternateDestinations: [OutputLocationRef]? = nil, alternateDestination: OutputLocationRef? = nil, customProfile: AbWatermarkingCustomProfile? = nil, license: String? = nil, operatorId: Int? = nil, polyPeriod: Int? = nil, profile: AbWatermarkingProfile? = nil, watermarkIdLength: AbWatermarkerIdLength? = nil) {
+        public init(additionalDestinationsAlternateDestinations: [OutputLocationRef]? = nil, alternateDestination: OutputLocationRef? = nil, customProfile: AbWatermarkingCustomProfile? = nil, license: String? = nil, operatorId: Int? = nil, polyPeriod: Int? = nil, profile: AbWatermarkingProfile? = nil, vmaskProfile: AbWatermarkingVmaskProfile? = nil, watermarkIdLength: AbWatermarkerIdLength? = nil) {
             self.additionalDestinationsAlternateDestinations = additionalDestinationsAlternateDestinations
             self.alternateDestination = alternateDestination
             self.customProfile = customProfile
@@ -6057,6 +6270,7 @@ extension MediaLive {
             self.operatorId = operatorId
             self.polyPeriod = polyPeriod
             self.profile = profile
+            self.vmaskProfile = vmaskProfile
             self.watermarkIdLength = watermarkIdLength
         }
 
@@ -6068,6 +6282,7 @@ extension MediaLive {
             case operatorId = "operatorId"
             case polyPeriod = "polyPeriod"
             case profile = "profile"
+            case vmaskProfile = "vmaskProfile"
             case watermarkIdLength = "watermarkIdLength"
         }
     }
@@ -6336,6 +6551,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// The linked channel settings for the channel.
         public let linkedChannelSettings: LinkedChannelSettings?
         /// The log level to write to CloudWatch Logs.
@@ -6357,7 +6574,7 @@ extension MediaLive {
         public let vpc: VpcOutputSettings?
 
         @inlinable
-        public init(anywhereSettings: AnywhereSettings? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionRequest? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, dryRun: Bool? = nil, encoderSettings: EncoderSettings? = nil, inferenceSettings: InferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: LinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceCreateSettings? = nil, name: String? = nil, requestId: String? = CreateChannelRequest.idempotencyToken(), roleArn: String? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettings? = nil) {
+        public init(anywhereSettings: AnywhereSettings? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionRequest? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, dryRun: Bool? = nil, encoderSettings: EncoderSettings? = nil, inferenceSettings: InferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: LinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceCreateSettings? = nil, name: String? = nil, requestId: String? = CreateChannelRequest.idempotencyToken(), roleArn: String? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettings? = nil) {
             self.anywhereSettings = anywhereSettings
             self.cdiInputSpecification = cdiInputSpecification
             self.channelClass = channelClass
@@ -6369,6 +6586,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -6382,7 +6600,7 @@ extension MediaLive {
 
         @available(*, deprecated, message: "Members reserved have been deprecated")
         @inlinable
-        public init(anywhereSettings: AnywhereSettings? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionRequest? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, dryRun: Bool? = nil, encoderSettings: EncoderSettings? = nil, inferenceSettings: InferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: LinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceCreateSettings? = nil, name: String? = nil, requestId: String? = CreateChannelRequest.idempotencyToken(), reserved: String? = nil, roleArn: String? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettings? = nil) {
+        public init(anywhereSettings: AnywhereSettings? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionRequest? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, dryRun: Bool? = nil, encoderSettings: EncoderSettings? = nil, inferenceSettings: InferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: LinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceCreateSettings? = nil, name: String? = nil, requestId: String? = CreateChannelRequest.idempotencyToken(), reserved: String? = nil, roleArn: String? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettings? = nil) {
             self.anywhereSettings = anywhereSettings
             self.cdiInputSpecification = cdiInputSpecification
             self.channelClass = channelClass
@@ -6394,6 +6612,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -6417,6 +6636,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -7622,6 +7842,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// Linked Channel Settings for this channel.
         public let linkedChannelSettings: DescribeLinkedChannelSettings?
         /// The log level being written to CloudWatch Logs.
@@ -7643,7 +7865,7 @@ extension MediaLive {
         public let vpc: VpcOutputSettingsDescription?
 
         @inlinable
-        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
+        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
             self.anywhereSettings = anywhereSettings
             self.arn = arn
             self.cdiInputSpecification = cdiInputSpecification
@@ -7657,6 +7879,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -7683,6 +7906,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -8494,6 +8718,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// Linked Channel Settings for this channel.
         public let linkedChannelSettings: DescribeLinkedChannelSettings?
         /// The log level being written to CloudWatch Logs.
@@ -8515,7 +8741,7 @@ extension MediaLive {
         public let vpc: VpcOutputSettingsDescription?
 
         @inlinable
-        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
+        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
             self.anywhereSettings = anywhereSettings
             self.arn = arn
             self.cdiInputSpecification = cdiInputSpecification
@@ -8529,6 +8755,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -8555,6 +8782,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -9718,6 +9946,10 @@ extension MediaLive {
         public init() {}
     }
 
+    public struct DolbyVision84Settings: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DvbNitSettings: AWSEncodableShape & AWSDecodableShape {
         /// The numeric value placed in the Network Information Table (NIT).
         public let networkId: Int?
@@ -10058,6 +10290,18 @@ extension MediaLive {
     }
 
     public struct EmbeddedDestinationSettings: AWSEncodableShape & AWSDecodableShape {
+        /// CC Channel / Service number for 608/708 encode mode. Serves as both the 608 CC channel
+        /// and the 708 service number (e.g., 1 = CC1 + Service 1). Only takes effect when the source
+        /// is non-embedded (teletext, smart captions, etc.) — ignored in passthrough mode.
+        /// Range 1-4: valid for embedded608Only, embedded708Only, or embedded608And708.
+        /// Range 5-63: valid for embedded708Only.
+        public let captionServiceChannel: Int?
+        /// Controls what the encoder generates when in encode mode (non-embedded source → embedded destination).
+        /// Ignored in passthrough mode (embedded source → embedded destination).
+        /// - "embedded608Only": Generate CEA-608 CC pairs only (channel must be 1-4)
+        /// - "embedded708Only": Generate CEA-708 service blocks only (channel 1-63)
+        /// - "embedded608And708": Generate both 608 CC pairs and 708 service blocks (channel 1-4 gets both, 5-63 gets 708 only)
+        public let embeddedMode: EmbeddedModeType?
         /// Specifies the position of the output captions. Applies only when styleControl is set to manual.
         public let position: EmbeddedCaptionPositionSettings?
         /// Controls the source of position and style information for the output captions.
@@ -10066,12 +10310,16 @@ extension MediaLive {
         public let styleControl: EmbeddedDestinationStyleControl?
 
         @inlinable
-        public init(position: EmbeddedCaptionPositionSettings? = nil, styleControl: EmbeddedDestinationStyleControl? = nil) {
+        public init(captionServiceChannel: Int? = nil, embeddedMode: EmbeddedModeType? = nil, position: EmbeddedCaptionPositionSettings? = nil, styleControl: EmbeddedDestinationStyleControl? = nil) {
+            self.captionServiceChannel = captionServiceChannel
+            self.embeddedMode = embeddedMode
             self.position = position
             self.styleControl = styleControl
         }
 
         private enum CodingKeys: String, CodingKey {
+            case captionServiceChannel = "captionServiceChannel"
+            case embeddedMode = "embeddedMode"
             case position = "position"
             case styleControl = "styleControl"
         }
@@ -10979,17 +11227,26 @@ extension MediaLive {
     }
 
     public struct H264FilterSettings: AWSEncodableShape & AWSDecodableShape {
+        public let autoFilterSettings: AutoFilterSettings?
         public let bandwidthReductionFilterSettings: BandwidthReductionFilterSettings?
+        public let noneFilterSettings: NoneFilterSettings?
+        public let perceptualFilterSettings: PerceptualFilterSettings?
         public let temporalFilterSettings: TemporalFilterSettings?
 
         @inlinable
-        public init(bandwidthReductionFilterSettings: BandwidthReductionFilterSettings? = nil, temporalFilterSettings: TemporalFilterSettings? = nil) {
+        public init(autoFilterSettings: AutoFilterSettings? = nil, bandwidthReductionFilterSettings: BandwidthReductionFilterSettings? = nil, noneFilterSettings: NoneFilterSettings? = nil, perceptualFilterSettings: PerceptualFilterSettings? = nil, temporalFilterSettings: TemporalFilterSettings? = nil) {
+            self.autoFilterSettings = autoFilterSettings
             self.bandwidthReductionFilterSettings = bandwidthReductionFilterSettings
+            self.noneFilterSettings = noneFilterSettings
+            self.perceptualFilterSettings = perceptualFilterSettings
             self.temporalFilterSettings = temporalFilterSettings
         }
 
         private enum CodingKeys: String, CodingKey {
+            case autoFilterSettings = "autoFilterSettings"
             case bandwidthReductionFilterSettings = "bandwidthReductionFilterSettings"
+            case noneFilterSettings = "noneFilterSettings"
+            case perceptualFilterSettings = "perceptualFilterSettings"
             case temporalFilterSettings = "temporalFilterSettings"
         }
     }
@@ -10999,6 +11256,8 @@ extension MediaLive {
         public let adaptiveQuantization: H264AdaptiveQuantization?
         /// Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
         public let afdSignaling: AfdSignaling?
+        /// Specifies whether the encoder may apply explicit weighted prediction (EWP), an H.264 coding tool that can improve compression. EWP applies a scaling factor and offset to reference frames, which helps when brightness changes between frames, such as during a fade. When this setting is enabled, the encoder decides whether to apply EWP based on the output's other codec settings, such as profile and quality level. We recommend that you keep the default, enabled. When disabled, the encoder never applies EWP.
+        public let allowExplicitWeightedPrediction: H264AllowExplicitWeightedPrediction?
         /// Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
         public let bitrate: Int?
         /// Percentage of the buffer that should initially be filled (HRD buffer model).
@@ -11118,9 +11377,10 @@ extension MediaLive {
         public let timecodeInsertion: H264TimecodeInsertionBehavior?
 
         @inlinable
-        public init(adaptiveQuantization: H264AdaptiveQuantization? = nil, afdSignaling: AfdSignaling? = nil, bitrate: Int? = nil, bufFillPct: Int? = nil, bufSize: Int? = nil, colorMetadata: H264ColorMetadata? = nil, colorSpaceSettings: H264ColorSpaceSettings? = nil, entropyEncoding: H264EntropyEncoding? = nil, filterSettings: H264FilterSettings? = nil, fixedAfd: FixedAfd? = nil, flickerAq: H264FlickerAq? = nil, forceFieldPictures: H264ForceFieldPictures? = nil, framerateControl: H264FramerateControl? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopBReference: H264GopBReference? = nil, gopClosedCadence: Int? = nil, gopNumBFrames: Int? = nil, gopSize: Double? = nil, gopSizeUnits: H264GopSizeUnits? = nil, level: H264Level? = nil, lookAheadRateControl: H264LookAheadRateControl? = nil, maxBitrate: Int? = nil, minBitrate: Int? = nil, minIInterval: Int? = nil, minQp: Int? = nil, numRefFrames: Int? = nil, parControl: H264ParControl? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, profile: H264Profile? = nil, qualityLevel: H264QualityLevel? = nil, qvbrQualityLevel: Int? = nil, rateControlMode: H264RateControlMode? = nil, scanType: H264ScanType? = nil, sceneChangeDetect: H264SceneChangeDetect? = nil, slices: Int? = nil, softness: Int? = nil, spatialAq: H264SpatialAq? = nil, subgopLength: H264SubGopLength? = nil, syntax: H264Syntax? = nil, temporalAq: H264TemporalAq? = nil, timecodeBurninSettings: TimecodeBurninSettings? = nil, timecodeInsertion: H264TimecodeInsertionBehavior? = nil) {
+        public init(adaptiveQuantization: H264AdaptiveQuantization? = nil, afdSignaling: AfdSignaling? = nil, allowExplicitWeightedPrediction: H264AllowExplicitWeightedPrediction? = nil, bitrate: Int? = nil, bufFillPct: Int? = nil, bufSize: Int? = nil, colorMetadata: H264ColorMetadata? = nil, colorSpaceSettings: H264ColorSpaceSettings? = nil, entropyEncoding: H264EntropyEncoding? = nil, filterSettings: H264FilterSettings? = nil, fixedAfd: FixedAfd? = nil, flickerAq: H264FlickerAq? = nil, forceFieldPictures: H264ForceFieldPictures? = nil, framerateControl: H264FramerateControl? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopBReference: H264GopBReference? = nil, gopClosedCadence: Int? = nil, gopNumBFrames: Int? = nil, gopSize: Double? = nil, gopSizeUnits: H264GopSizeUnits? = nil, level: H264Level? = nil, lookAheadRateControl: H264LookAheadRateControl? = nil, maxBitrate: Int? = nil, minBitrate: Int? = nil, minIInterval: Int? = nil, minQp: Int? = nil, numRefFrames: Int? = nil, parControl: H264ParControl? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, profile: H264Profile? = nil, qualityLevel: H264QualityLevel? = nil, qvbrQualityLevel: Int? = nil, rateControlMode: H264RateControlMode? = nil, scanType: H264ScanType? = nil, sceneChangeDetect: H264SceneChangeDetect? = nil, slices: Int? = nil, softness: Int? = nil, spatialAq: H264SpatialAq? = nil, subgopLength: H264SubGopLength? = nil, syntax: H264Syntax? = nil, temporalAq: H264TemporalAq? = nil, timecodeBurninSettings: TimecodeBurninSettings? = nil, timecodeInsertion: H264TimecodeInsertionBehavior? = nil) {
             self.adaptiveQuantization = adaptiveQuantization
             self.afdSignaling = afdSignaling
+            self.allowExplicitWeightedPrediction = allowExplicitWeightedPrediction
             self.bitrate = bitrate
             self.bufFillPct = bufFillPct
             self.bufSize = bufSize
@@ -11168,6 +11428,7 @@ extension MediaLive {
         private enum CodingKeys: String, CodingKey {
             case adaptiveQuantization = "adaptiveQuantization"
             case afdSignaling = "afdSignaling"
+            case allowExplicitWeightedPrediction = "allowExplicitWeightedPrediction"
             case bitrate = "bitrate"
             case bufFillPct = "bufFillPct"
             case bufSize = "bufSize"
@@ -11216,15 +11477,17 @@ extension MediaLive {
     public struct H265ColorSpaceSettings: AWSEncodableShape & AWSDecodableShape {
         public let colorSpacePassthroughSettings: ColorSpacePassthroughSettings?
         public let dolbyVision81Settings: DolbyVision81Settings?
+        public let dolbyVision84Settings: DolbyVision84Settings?
         public let hdr10Settings: Hdr10Settings?
         public let hlg2020Settings: Hlg2020Settings?
         public let rec601Settings: Rec601Settings?
         public let rec709Settings: Rec709Settings?
 
         @inlinable
-        public init(colorSpacePassthroughSettings: ColorSpacePassthroughSettings? = nil, dolbyVision81Settings: DolbyVision81Settings? = nil, hdr10Settings: Hdr10Settings? = nil, hlg2020Settings: Hlg2020Settings? = nil, rec601Settings: Rec601Settings? = nil, rec709Settings: Rec709Settings? = nil) {
+        public init(colorSpacePassthroughSettings: ColorSpacePassthroughSettings? = nil, dolbyVision81Settings: DolbyVision81Settings? = nil, dolbyVision84Settings: DolbyVision84Settings? = nil, hdr10Settings: Hdr10Settings? = nil, hlg2020Settings: Hlg2020Settings? = nil, rec601Settings: Rec601Settings? = nil, rec709Settings: Rec709Settings? = nil) {
             self.colorSpacePassthroughSettings = colorSpacePassthroughSettings
             self.dolbyVision81Settings = dolbyVision81Settings
+            self.dolbyVision84Settings = dolbyVision84Settings
             self.hdr10Settings = hdr10Settings
             self.hlg2020Settings = hlg2020Settings
             self.rec601Settings = rec601Settings
@@ -11234,6 +11497,7 @@ extension MediaLive {
         private enum CodingKeys: String, CodingKey {
             case colorSpacePassthroughSettings = "colorSpacePassthroughSettings"
             case dolbyVision81Settings = "dolbyVision81Settings"
+            case dolbyVision84Settings = "dolbyVision84Settings"
             case hdr10Settings = "hdr10Settings"
             case hlg2020Settings = "hlg2020Settings"
             case rec601Settings = "rec601Settings"
@@ -11242,17 +11506,26 @@ extension MediaLive {
     }
 
     public struct H265FilterSettings: AWSEncodableShape & AWSDecodableShape {
+        public let autoFilterSettings: AutoFilterSettings?
         public let bandwidthReductionFilterSettings: BandwidthReductionFilterSettings?
+        public let noneFilterSettings: NoneFilterSettings?
+        public let perceptualFilterSettings: PerceptualFilterSettings?
         public let temporalFilterSettings: TemporalFilterSettings?
 
         @inlinable
-        public init(bandwidthReductionFilterSettings: BandwidthReductionFilterSettings? = nil, temporalFilterSettings: TemporalFilterSettings? = nil) {
+        public init(autoFilterSettings: AutoFilterSettings? = nil, bandwidthReductionFilterSettings: BandwidthReductionFilterSettings? = nil, noneFilterSettings: NoneFilterSettings? = nil, perceptualFilterSettings: PerceptualFilterSettings? = nil, temporalFilterSettings: TemporalFilterSettings? = nil) {
+            self.autoFilterSettings = autoFilterSettings
             self.bandwidthReductionFilterSettings = bandwidthReductionFilterSettings
+            self.noneFilterSettings = noneFilterSettings
+            self.perceptualFilterSettings = perceptualFilterSettings
             self.temporalFilterSettings = temporalFilterSettings
         }
 
         private enum CodingKeys: String, CodingKey {
+            case autoFilterSettings = "autoFilterSettings"
             case bandwidthReductionFilterSettings = "bandwidthReductionFilterSettings"
+            case noneFilterSettings = "noneFilterSettings"
+            case perceptualFilterSettings = "perceptualFilterSettings"
             case temporalFilterSettings = "temporalFilterSettings"
         }
     }
@@ -11262,7 +11535,10 @@ extension MediaLive {
         public let adaptiveQuantization: H265AdaptiveQuantization?
         /// Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
         public let afdSignaling: AfdSignaling?
-        /// Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+        /// When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays.
+        /// - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18.
+        /// - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI.
+        /// For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
         public let alternativeTransferFunction: H265AlternativeTransferFunction?
         /// Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
         public let bitrate: Int?
@@ -13115,6 +13391,28 @@ extension MediaLive {
         }
     }
 
+    public struct JpegXsInputSpecification: AWSEncodableShape & AWSDecodableShape {
+        /// The input codec. The only valid value is JPEGXS.
+        public let codec: InputCodec?
+        /// The maximum input bitrate. The only valid value is MAX_500_MBPS.
+        public let maximumBitrate: JpegXsInputMaximumBitrate?
+        /// The maximum input resolution. The only valid value is HD.
+        public let resolution: JpegXsInputResolution?
+
+        @inlinable
+        public init(codec: InputCodec? = nil, maximumBitrate: JpegXsInputMaximumBitrate? = nil, resolution: JpegXsInputResolution? = nil) {
+            self.codec = codec
+            self.maximumBitrate = maximumBitrate
+            self.resolution = resolution
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case codec = "codec"
+            case maximumBitrate = "maximumBitrate"
+            case resolution = "resolution"
+        }
+    }
+
     public struct KeyProviderSettings: AWSEncodableShape & AWSDecodableShape {
         public let staticKeySettings: StaticKeySettings?
 
@@ -14762,11 +15060,15 @@ extension MediaLive {
         public let polyPeriod: Int?
         /// The vendor-provided profile choice.
         public let profile: AbWatermarkingProfile?
+        /// The vendor-provided visibility mask profile values. Used when profile is set to "vmask".
+        /// Vmask provides content-adaptive embedding that masks out frame areas where the watermark
+        /// may become visible.
+        public let vmaskProfile: AbWatermarkingVmaskProfile?
         /// The number of bits that compose the watermarking identifier to be embedded.
         public let watermarkIdLength: AbWatermarkerIdLength?
 
         @inlinable
-        public init(additionalDestinationsAlternateDestinations: [OutputLocationRef]? = nil, alternateDestination: OutputLocationRef? = nil, customProfile: AbWatermarkingCustomProfile? = nil, license: String? = nil, operatorId: Int? = nil, polyPeriod: Int? = nil, profile: AbWatermarkingProfile? = nil, watermarkIdLength: AbWatermarkerIdLength? = nil) {
+        public init(additionalDestinationsAlternateDestinations: [OutputLocationRef]? = nil, alternateDestination: OutputLocationRef? = nil, customProfile: AbWatermarkingCustomProfile? = nil, license: String? = nil, operatorId: Int? = nil, polyPeriod: Int? = nil, profile: AbWatermarkingProfile? = nil, vmaskProfile: AbWatermarkingVmaskProfile? = nil, watermarkIdLength: AbWatermarkerIdLength? = nil) {
             self.additionalDestinationsAlternateDestinations = additionalDestinationsAlternateDestinations
             self.alternateDestination = alternateDestination
             self.customProfile = customProfile
@@ -14774,6 +15076,7 @@ extension MediaLive {
             self.operatorId = operatorId
             self.polyPeriod = polyPeriod
             self.profile = profile
+            self.vmaskProfile = vmaskProfile
             self.watermarkIdLength = watermarkIdLength
         }
 
@@ -14785,6 +15088,7 @@ extension MediaLive {
             case operatorId = "operatorId"
             case polyPeriod = "polyPeriod"
             case profile = "profile"
+            case vmaskProfile = "vmaskProfile"
             case watermarkIdLength = "watermarkIdLength"
         }
     }
@@ -14826,6 +15130,10 @@ extension MediaLive {
         public let additionalDestinations: [MediaPackageAdditionalDestinations]?
         /// Mapping of up to 4 caption channels to caption languages.
         public let captionLanguageMappings: [CaptionLanguageMapping]?
+        /// Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that MediaPackage v2 writes into the HLS manifest it delivers.
+        /// auto: The default. If captionLanguageMappings is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption channel. If captionLanguageMappings is empty, the HLS manifest omits any CLOSED-CAPTIONS line.
+        /// none: The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag, which signals to players that the stream has no closed captions, so they stop offering a CC track. The API rejects none combined with a non-empty captionLanguageMappings.
+        public let captionLanguageSetting: MediaPackageV2CaptionLanguageSetting?
         /// Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
         public let id3Behavior: CmafId3Behavior?
         /// If set to passthrough, passes any KLV data from the input source to this output.
@@ -14848,9 +15156,10 @@ extension MediaLive {
         public let watermarkingSettings: MediaPackageV2WatermarkingSettings?
 
         @inlinable
-        public init(additionalDestinations: [MediaPackageAdditionalDestinations]? = nil, captionLanguageMappings: [CaptionLanguageMapping]? = nil, id3Behavior: CmafId3Behavior? = nil, klvBehavior: CmafKLVBehavior? = nil, nielsenId3Behavior: CmafNielsenId3Behavior? = nil, scte35Type: Scte35Type? = nil, segmentLength: Int? = nil, segmentLengthUnits: CmafIngestSegmentLengthUnits? = nil, timedMetadataId3Frame: CmafTimedMetadataId3Frame? = nil, timedMetadataId3Period: Int? = nil, timedMetadataPassthrough: CmafTimedMetadataPassthrough? = nil, watermarkingSettings: MediaPackageV2WatermarkingSettings? = nil) {
+        public init(additionalDestinations: [MediaPackageAdditionalDestinations]? = nil, captionLanguageMappings: [CaptionLanguageMapping]? = nil, captionLanguageSetting: MediaPackageV2CaptionLanguageSetting? = nil, id3Behavior: CmafId3Behavior? = nil, klvBehavior: CmafKLVBehavior? = nil, nielsenId3Behavior: CmafNielsenId3Behavior? = nil, scte35Type: Scte35Type? = nil, segmentLength: Int? = nil, segmentLengthUnits: CmafIngestSegmentLengthUnits? = nil, timedMetadataId3Frame: CmafTimedMetadataId3Frame? = nil, timedMetadataId3Period: Int? = nil, timedMetadataPassthrough: CmafTimedMetadataPassthrough? = nil, watermarkingSettings: MediaPackageV2WatermarkingSettings? = nil) {
             self.additionalDestinations = additionalDestinations
             self.captionLanguageMappings = captionLanguageMappings
+            self.captionLanguageSetting = captionLanguageSetting
             self.id3Behavior = id3Behavior
             self.klvBehavior = klvBehavior
             self.nielsenId3Behavior = nielsenId3Behavior
@@ -14866,6 +15175,7 @@ extension MediaLive {
         private enum CodingKeys: String, CodingKey {
             case additionalDestinations = "additionalDestinations"
             case captionLanguageMappings = "captionLanguageMappings"
+            case captionLanguageSetting = "captionLanguageSetting"
             case id3Behavior = "id3Behavior"
             case klvBehavior = "klvBehavior"
             case nielsenId3Behavior = "nielsenId3Behavior"
@@ -14954,6 +15264,8 @@ extension MediaLive {
     public struct MotionGraphicsActivateScheduleActionSettings: AWSEncodableShape & AWSDecodableShape {
         /// Duration (in milliseconds) that motion graphics should render on to the video stream. Leaving out this property or setting to 0 will result in rendering continuing until a deactivate action is processed.
         public let duration: Int64?
+        /// Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.
+        public let overlays: [MotionGraphicsOverlayActivateSettings]?
         /// Key used to extract the password from EC2 Parameter store
         public let passwordParam: String?
         /// URI of the HTML5 content to be rendered into the live stream.
@@ -14962,8 +15274,9 @@ extension MediaLive {
         public let username: String?
 
         @inlinable
-        public init(duration: Int64? = nil, passwordParam: String? = nil, url: String? = nil, username: String? = nil) {
+        public init(duration: Int64? = nil, overlays: [MotionGraphicsOverlayActivateSettings]? = nil, passwordParam: String? = nil, url: String? = nil, username: String? = nil) {
             self.duration = duration
+            self.overlays = overlays
             self.passwordParam = passwordParam
             self.url = url
             self.username = username
@@ -14971,6 +15284,7 @@ extension MediaLive {
 
         private enum CodingKeys: String, CodingKey {
             case duration = "duration"
+            case overlays = "overlays"
             case passwordParam = "passwordParam"
             case url = "url"
             case username = "username"
@@ -14979,23 +15293,73 @@ extension MediaLive {
 
     public struct MotionGraphicsConfiguration: AWSEncodableShape & AWSDecodableShape {
         public let motionGraphicsInsertion: MotionGraphicsInsertion?
+        /// Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each
+        /// overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame
+        /// overlay.
+        public let motionGraphicsOverlays: [MotionGraphicsOverlay]?
         /// Motion Graphics Settings
         public let motionGraphicsSettings: MotionGraphicsSettings?
 
         @inlinable
-        public init(motionGraphicsInsertion: MotionGraphicsInsertion? = nil, motionGraphicsSettings: MotionGraphicsSettings? = nil) {
+        public init(motionGraphicsInsertion: MotionGraphicsInsertion? = nil, motionGraphicsOverlays: [MotionGraphicsOverlay]? = nil, motionGraphicsSettings: MotionGraphicsSettings? = nil) {
             self.motionGraphicsInsertion = motionGraphicsInsertion
+            self.motionGraphicsOverlays = motionGraphicsOverlays
             self.motionGraphicsSettings = motionGraphicsSettings
         }
 
         private enum CodingKeys: String, CodingKey {
             case motionGraphicsInsertion = "motionGraphicsInsertion"
+            case motionGraphicsOverlays = "motionGraphicsOverlays"
             case motionGraphicsSettings = "motionGraphicsSettings"
         }
     }
 
     public struct MotionGraphicsDeactivateScheduleActionSettings: AWSEncodableShape & AWSDecodableShape {
         public init() {}
+    }
+
+    public struct MotionGraphicsOverlay: AWSEncodableShape & AWSDecodableShape {
+        /// A name for this overlay, unique within motionGraphicsOverlays. Schedule action overlays reference it by name.
+        public let name: String?
+        /// The names of the video descriptions this overlay is composited onto.
+        public let videoDescriptionNames: [String]?
+
+        @inlinable
+        public init(name: String? = nil, videoDescriptionNames: [String]? = nil) {
+            self.name = name
+            self.videoDescriptionNames = videoDescriptionNames
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case videoDescriptionNames = "videoDescriptionNames"
+        }
+    }
+
+    public struct MotionGraphicsOverlayActivateSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The name of a motion graphics overlay configured in encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays[].name on the channel.
+        public let name: String?
+        /// Key used to extract the password from EC2 Parameter store
+        public let passwordParam: String?
+        /// URI of the HTML5 content to be rendered into this overlay.
+        public let url: String?
+        /// Documentation update needed
+        public let username: String?
+
+        @inlinable
+        public init(name: String? = nil, passwordParam: String? = nil, url: String? = nil, username: String? = nil) {
+            self.name = name
+            self.passwordParam = passwordParam
+            self.url = url
+            self.username = username
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case passwordParam = "passwordParam"
+            case url = "url"
+            case username = "username"
+        }
     }
 
     public struct MotionGraphicsSettings: AWSEncodableShape & AWSDecodableShape {
@@ -15306,54 +15670,78 @@ extension MediaLive {
     }
 
     public struct MulticastSource: AWSDecodableShape {
+        /// This represents the ip address of the device sending the secondary multicast stream.
+        public let secondarySourceIp: String?
+        /// This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+        public let secondaryUrl: String?
         /// This represents the ip address of the device sending the multicast stream.
         public let sourceIp: String?
         /// This represents the customer's source URL where multicast stream is pulled from.
         public let url: String?
 
         @inlinable
-        public init(sourceIp: String? = nil, url: String? = nil) {
+        public init(secondarySourceIp: String? = nil, secondaryUrl: String? = nil, sourceIp: String? = nil, url: String? = nil) {
+            self.secondarySourceIp = secondarySourceIp
+            self.secondaryUrl = secondaryUrl
             self.sourceIp = sourceIp
             self.url = url
         }
 
         private enum CodingKeys: String, CodingKey {
+            case secondarySourceIp = "secondarySourceIp"
+            case secondaryUrl = "secondaryUrl"
             case sourceIp = "sourceIp"
             case url = "url"
         }
     }
 
     public struct MulticastSourceCreateRequest: AWSEncodableShape {
+        /// This represents the ip address of the device sending the secondary multicast stream.
+        public let secondarySourceIp: String?
+        /// This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+        public let secondaryUrl: String?
         /// This represents the ip address of the device sending the multicast stream.
         public let sourceIp: String?
         /// This represents the customer's source URL where multicast stream is pulled from.
         public let url: String?
 
         @inlinable
-        public init(sourceIp: String? = nil, url: String? = nil) {
+        public init(secondarySourceIp: String? = nil, secondaryUrl: String? = nil, sourceIp: String? = nil, url: String? = nil) {
+            self.secondarySourceIp = secondarySourceIp
+            self.secondaryUrl = secondaryUrl
             self.sourceIp = sourceIp
             self.url = url
         }
 
         private enum CodingKeys: String, CodingKey {
+            case secondarySourceIp = "secondarySourceIp"
+            case secondaryUrl = "secondaryUrl"
             case sourceIp = "sourceIp"
             case url = "url"
         }
     }
 
     public struct MulticastSourceUpdateRequest: AWSEncodableShape {
+        /// This represents the ip address of the device sending the secondary multicast stream.
+        public let secondarySourceIp: String?
+        /// This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+        public let secondaryUrl: String?
         /// This represents the ip address of the device sending the multicast stream.
         public let sourceIp: String?
         /// This represents the customer's source URL where multicast stream is pulled from.
         public let url: String?
 
         @inlinable
-        public init(sourceIp: String? = nil, url: String? = nil) {
+        public init(secondarySourceIp: String? = nil, secondaryUrl: String? = nil, sourceIp: String? = nil, url: String? = nil) {
+            self.secondarySourceIp = secondarySourceIp
+            self.secondaryUrl = secondaryUrl
             self.sourceIp = sourceIp
             self.url = url
         }
 
         private enum CodingKeys: String, CodingKey {
+            case secondarySourceIp = "secondarySourceIp"
+            case secondaryUrl = "secondaryUrl"
             case sourceIp = "sourceIp"
             case url = "url"
         }
@@ -16079,6 +16467,10 @@ extension MediaLive {
         }
     }
 
+    public struct NoneFilterSettings: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
     public struct Offering: AWSDecodableShape {
         /// Unique offering ARN, e.g. 'arn:aws:medialive:us-west-2:123456789012:offering:87654321'
         public let arn: String?
@@ -16384,6 +16776,22 @@ extension MediaLive {
 
         private enum CodingKeys: String, CodingKey {
             case pipelines = "pipelines"
+        }
+    }
+
+    public struct PerceptualFilterSettings: AWSEncodableShape & AWSDecodableShape {
+        /// Selects the perceptual noise filter strength. Strength 1 (perceptual lite) is the recommended default and adds
+        /// approximately 30% of an AVC encode of compute on the highest rendition. Strength 2 adds approximately 60% of an
+        /// AVC encode of compute and can introduce slight softening on noisy content.
+        public let strength: PerceptualFilterStrength?
+
+        @inlinable
+        public init(strength: PerceptualFilterStrength? = nil) {
+            self.strength = strength
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case strength = "strength"
         }
     }
 
@@ -16816,6 +17224,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// Linked Channel Settings for this channel.
         public let linkedChannelSettings: DescribeLinkedChannelSettings?
         /// The log level being written to CloudWatch Logs.
@@ -16839,7 +17249,7 @@ extension MediaLive {
         public let vpc: VpcOutputSettingsDescription?
 
         @inlinable
-        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, maintenanceStatus: String? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
+        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, maintenanceStatus: String? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
             self.anywhereSettings = anywhereSettings
             self.arn = arn
             self.cdiInputSpecification = cdiInputSpecification
@@ -16853,6 +17263,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -16880,6 +17291,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -18065,6 +18477,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// Linked Channel Settings for this channel.
         public let linkedChannelSettings: DescribeLinkedChannelSettings?
         /// The log level being written to CloudWatch Logs.
@@ -18086,7 +18500,7 @@ extension MediaLive {
         public let vpc: VpcOutputSettingsDescription?
 
         @inlinable
-        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
+        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
             self.anywhereSettings = anywhereSettings
             self.arn = arn
             self.cdiInputSpecification = cdiInputSpecification
@@ -18100,6 +18514,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -18126,6 +18541,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -18783,6 +19199,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// Linked Channel Settings for this channel.
         public let linkedChannelSettings: DescribeLinkedChannelSettings?
         /// The log level being written to CloudWatch Logs.
@@ -18804,7 +19222,7 @@ extension MediaLive {
         public let vpc: VpcOutputSettingsDescription?
 
         @inlinable
-        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
+        public init(anywhereSettings: DescribeAnywhereSettings? = nil, arn: String? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelClass: ChannelClass? = nil, channelEngineVersion: ChannelEngineVersionResponse? = nil, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, egressEndpoints: [ChannelEgressEndpoint]? = nil, encoderSettings: EncoderSettings? = nil, id: String? = nil, inferenceSettings: DescribeInferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: DescribeLinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceStatus? = nil, name: String? = nil, pipelineDetails: [PipelineDetail]? = nil, pipelinesRunningCount: Int? = nil, roleArn: String? = nil, state: ChannelState? = nil, tags: [String: String]? = nil, vpc: VpcOutputSettingsDescription? = nil) {
             self.anywhereSettings = anywhereSettings
             self.arn = arn
             self.cdiInputSpecification = cdiInputSpecification
@@ -18818,6 +19236,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -18844,6 +19263,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -19470,6 +19890,8 @@ extension MediaLive {
         public let inputAttachments: [InputAttachment]?
         /// Specification of network and file inputs for this channel
         public let inputSpecification: InputSpecification?
+        /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
+        public let jpegXsInputSpecification: JpegXsInputSpecification?
         /// The linked channel settings for the channel.
         public let linkedChannelSettings: LinkedChannelSettings?
         /// The log level to write to CloudWatch Logs.
@@ -19486,7 +19908,7 @@ extension MediaLive {
         public let specialRouterSettings: SpecialRouterSettings?
 
         @inlinable
-        public init(anywhereSettings: AnywhereSettings? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelEngineVersion: ChannelEngineVersionRequest? = nil, channelId: String, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, dryRun: Bool? = nil, encoderSettings: EncoderSettings? = nil, inferenceSettings: InferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, linkedChannelSettings: LinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceUpdateSettings? = nil, name: String? = nil, roleArn: String? = nil, specialRouterSettings: SpecialRouterSettings? = nil) {
+        public init(anywhereSettings: AnywhereSettings? = nil, cdiInputSpecification: CdiInputSpecification? = nil, channelEngineVersion: ChannelEngineVersionRequest? = nil, channelId: String, channelSecurityGroups: [String]? = nil, destinations: [OutputDestination]? = nil, dryRun: Bool? = nil, encoderSettings: EncoderSettings? = nil, inferenceSettings: InferenceSettings? = nil, inputAttachments: [InputAttachment]? = nil, inputSpecification: InputSpecification? = nil, jpegXsInputSpecification: JpegXsInputSpecification? = nil, linkedChannelSettings: LinkedChannelSettings? = nil, logLevel: LogLevel? = nil, maintenance: MaintenanceUpdateSettings? = nil, name: String? = nil, roleArn: String? = nil, specialRouterSettings: SpecialRouterSettings? = nil) {
             self.anywhereSettings = anywhereSettings
             self.cdiInputSpecification = cdiInputSpecification
             self.channelEngineVersion = channelEngineVersion
@@ -19498,6 +19920,7 @@ extension MediaLive {
             self.inferenceSettings = inferenceSettings
             self.inputAttachments = inputAttachments
             self.inputSpecification = inputSpecification
+            self.jpegXsInputSpecification = jpegXsInputSpecification
             self.linkedChannelSettings = linkedChannelSettings
             self.logLevel = logLevel
             self.maintenance = maintenance
@@ -19520,6 +19943,7 @@ extension MediaLive {
             try container.encodeIfPresent(self.inferenceSettings, forKey: .inferenceSettings)
             try container.encodeIfPresent(self.inputAttachments, forKey: .inputAttachments)
             try container.encodeIfPresent(self.inputSpecification, forKey: .inputSpecification)
+            try container.encodeIfPresent(self.jpegXsInputSpecification, forKey: .jpegXsInputSpecification)
             try container.encodeIfPresent(self.linkedChannelSettings, forKey: .linkedChannelSettings)
             try container.encodeIfPresent(self.logLevel, forKey: .logLevel)
             try container.encodeIfPresent(self.maintenance, forKey: .maintenance)
@@ -19539,6 +19963,7 @@ extension MediaLive {
             case inferenceSettings = "inferenceSettings"
             case inputAttachments = "inputAttachments"
             case inputSpecification = "inputSpecification"
+            case jpegXsInputSpecification = "jpegXsInputSpecification"
             case linkedChannelSettings = "linkedChannelSettings"
             case logLevel = "logLevel"
             case maintenance = "maintenance"
@@ -20988,7 +21413,7 @@ extension MediaLive {
     public struct WebvttDestinationSettings: AWSEncodableShape & AWSDecodableShape {
         /// Specifies the position of the output captions. Applies only when styleControl is set to manual.
         public let position: TextCaptionPositionSettings?
-        /// Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid only if the source captions are EMBEDDED, TELETEXT, or SMART SUBTITLES.  NO_STYLE_DATA - Don't pass through the style. The output captions will not contain any font styling information. MANUAL - Applies the specified styling and positioning. All other styling and positioning is given default values.
+        /// Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid only if the source captions are EMBEDDED, TELETEXT, SMART SUBTITLES, or WEBVTT.  NO_STYLE_DATA - Don't pass through the style. The output captions will not contain any font styling information. MANUAL - Applies the specified styling and positioning. All other styling and positioning is given default values.
         public let styleControl: WebvttDestinationStyleControl?
 
         @inlinable
@@ -21000,6 +21425,32 @@ extension MediaLive {
         private enum CodingKeys: String, CodingKey {
             case position = "position"
             case styleControl = "styleControl"
+        }
+    }
+
+    public struct WebvttSourceSettings: AWSEncodableShape & AWSDecodableShape {
+        /// Optional. The "GROUP-ID" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it
+        /// together with name; the pair must exactly match one rendition, otherwise this caption selector produces no
+        /// captions. If neither groupId nor name is specified, MediaLive selects the rendition whose LANGUAGE matches the
+        /// caption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle
+        /// rendition listed in the master playlist.
+        public let groupId: String?
+        /// Optional. The "NAME" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it
+        /// together with groupId; the pair must exactly match one rendition, otherwise this caption selector produces no
+        /// captions. If neither groupId nor name is specified, MediaLive selects the rendition whose LANGUAGE matches the
+        /// caption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle
+        /// rendition listed in the master playlist.
+        public let name: String?
+
+        @inlinable
+        public init(groupId: String? = nil, name: String? = nil) {
+            self.groupId = groupId
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groupId = "groupId"
+            case name = "name"
         }
     }
 }

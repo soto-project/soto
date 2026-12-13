@@ -278,6 +278,41 @@ public struct OpenSearch: AWSService {
         return try await self.addDirectQueryDataSource(input, logger: logger)
     }
 
+    /// Starts replicating a domain to a peer domain in another AWS Region. A domain can have one peer. The domain you call becomes the primary and the peer becomes the secondary, which receives a copy of the primary's indexes and serves read requests. Replication is established asynchronously. Use the DescribeDomainReplication operation to check whether the relationship has reached the ACTIVE state.
+    @Sendable
+    @inlinable
+    public func addReplicationPeer(_ input: AddReplicationPeerRequest, logger: Logger = .current) async throws -> AddReplicationPeerResponse {
+        try await self.client.execute(
+            operation: "AddReplicationPeer", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/replication/addPeer", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts replicating a domain to a peer domain in another AWS Region. A domain can have one peer. The domain you call becomes the primary and the peer becomes the secondary, which receives a copy of the primary's indexes and serves read requests. Replication is established asynchronously. Use the DescribeDomainReplication operation to check whether the relationship has reached the ACTIVE state.
+    ///
+    /// Parameters:
+    ///   - domainName: 
+    ///   - dryRun: When true, validates the request and reports whether replication could be established, without changing either domain.
+    ///   - peerDomainArn: The Amazon Resource Name (ARN) of the domain to replicate to. The peer must be in a different Region from the domain you are calling, and in the same AWS account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func addReplicationPeer(
+        domainName: String,
+        dryRun: Bool? = nil,
+        peerDomainArn: String,
+        logger: Logger = .current        
+    ) async throws -> AddReplicationPeerResponse {
+        let input = AddReplicationPeerRequest(
+            domainName: domainName, 
+            dryRun: dryRun, 
+            peerDomainArn: peerDomainArn
+        )
+        return try await self.addReplicationPeer(input, logger: logger)
+    }
+
     /// Attaches tags to an existing Amazon OpenSearch Service domain, data source, or application.  Tags are a set of case-sensitive key-value pairs. A domain, data source, or application can have up to 10 tags. For more information, see Tagging Amazon OpenSearch Service resources.
     @Sendable
     @inlinable
@@ -491,6 +526,38 @@ public struct OpenSearch: AWSService {
         return try await self.cancelDomainConfigChange(input, logger: logger)
     }
 
+    /// Cancels an in-progress ingestion job. Documents that were already indexed before the cancellation remain in the index.
+    @Sendable
+    @inlinable
+    public func cancelIngestionJob(_ input: CancelIngestionJobRequest, logger: Logger = .current) async throws -> CancelIngestionJobResponse {
+        try await self.client.execute(
+            operation: "CancelIngestionJob", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Cancels an in-progress ingestion job. Documents that were already indexed before the cancellation remain in the index.
+    ///
+    /// Parameters:
+    ///   - domainName: The name of the domain that the ingestion job belongs to.
+    ///   - ingestionJobId: The unique identifier of the ingestion job to cancel.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelIngestionJob(
+        domainName: String,
+        ingestionJobId: String,
+        logger: Logger = .current        
+    ) async throws -> CancelIngestionJobResponse {
+        let input = CancelIngestionJobRequest(
+            domainName: domainName, 
+            ingestionJobId: ingestionJobId
+        )
+        return try await self.cancelIngestionJob(input, logger: logger)
+    }
+
     /// Cancels a scheduled service software update for an Amazon OpenSearch Service domain. You can only perform this operation before the AutomatedUpdateDate and when the domain's UpdateStatus is PENDING_UPDATE. For more information, see Service software updates in Amazon OpenSearch Service.
     @Sendable
     @inlinable
@@ -518,6 +585,41 @@ public struct OpenSearch: AWSService {
             domainName: domainName
         )
         return try await self.cancelServiceSoftwareUpdate(input, logger: logger)
+    }
+
+    /// Compares the metadata of two domains and reports where they differ. Use this operation to check that a secondary domain is configured consistently with its primary before you rely on it, because replication copies index data but does not copy domain metadata such as index templates, ingest pipelines, or security roles. You choose which categories to compare. The response reports, for each category, how many items match, how many exist on only one domain, and which fields diverge.
+    @Sendable
+    @inlinable
+    public func compareDomainConfiguration(_ input: CompareDomainConfigurationRequest, logger: Logger = .current) async throws -> CompareDomainConfigurationResponse {
+        try await self.client.execute(
+            operation: "CompareDomainConfiguration", 
+            path: "/2021-01-01/opensearch/compareDomainConfiguration", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Compares the metadata of two domains and reports where they differ. Use this operation to check that a secondary domain is configured consistently with its primary before you rely on it, because replication copies index data but does not copy domain metadata such as index templates, ingest pipelines, or security roles. You choose which categories to compare. The response reports, for each category, how many items match, how many exist on only one domain, and which fields diverge.
+    ///
+    /// Parameters:
+    ///   - categories: The metadata categories to compare. At least one is required, and only the categories you name are read and returned.    aliases     alerting_monitors     cluster_settings     component_templates     ingest_pipelines     ism_policies — index state management policies    security_action_groups     security_internal_users     security_role_mappings     security_roles     templates — index templates   The set of categories grows over time, so this list is not fixed. A category the service does not recognise is rejected with the supported categories named in the error message.
+    ///   - sourceDomainArn: The Amazon Resource Name (ARN) of the domain to compare from.
+    ///   - targetDomainArn: The Amazon Resource Name (ARN) of the domain to compare against.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func compareDomainConfiguration(
+        categories: [String],
+        sourceDomainArn: String,
+        targetDomainArn: String,
+        logger: Logger = .current        
+    ) async throws -> CompareDomainConfigurationResponse {
+        let input = CompareDomainConfigurationRequest(
+            categories: categories, 
+            sourceDomainArn: sourceDomainArn, 
+            targetDomainArn: targetDomainArn
+        )
+        return try await self.compareDomainConfiguration(input, logger: logger)
     }
 
     /// Creates an OpenSearch UI application. For more information, see Using the OpenSearch user interface in Amazon OpenSearch Service.
@@ -589,6 +691,7 @@ public struct OpenSearch: AWSService {
     ///   - aimlOptions: Options for all machine learning features for the specified domain.
     ///   - automatedSnapshotPauseOptions: Specifies the automated snapshot pause options for the domain.  Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.  Maximum suspension duration: 3 days.
     ///   - autoTuneOptions: Options for Auto-Tune.
+    ///   - catalogOptions: Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.
     ///   - clusterConfig: Container for the cluster configuration of a domain.
     ///   - cognitoOptions: Key-value pairs to configure Amazon Cognito authentication. For more information, see Configuring Amazon Cognito authentication for OpenSearch Dashboards.
     ///   - deploymentStrategyOptions: Specifies the deployment strategy options for the domain.
@@ -617,6 +720,7 @@ public struct OpenSearch: AWSService {
         aimlOptions: AIMLOptionsInput? = nil,
         automatedSnapshotPauseOptions: AutomatedSnapshotPauseRequestOptions? = nil,
         autoTuneOptions: AutoTuneOptionsInput? = nil,
+        catalogOptions: CatalogOptions? = nil,
         clusterConfig: ClusterConfig? = nil,
         cognitoOptions: CognitoOptions? = nil,
         deploymentStrategyOptions: DeploymentStrategyOptions? = nil,
@@ -645,6 +749,7 @@ public struct OpenSearch: AWSService {
             aimlOptions: aimlOptions, 
             automatedSnapshotPauseOptions: automatedSnapshotPauseOptions, 
             autoTuneOptions: autoTuneOptions, 
+            catalogOptions: catalogOptions, 
             clusterConfig: clusterConfig, 
             cognitoOptions: cognitoOptions, 
             deploymentStrategyOptions: deploymentStrategyOptions, 
@@ -701,6 +806,97 @@ public struct OpenSearch: AWSService {
             indexSchema: indexSchema
         )
         return try await self.createIndex(input, logger: logger)
+    }
+
+    /// Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Service domain. An ingestion job scans the source bucket, indexes the documents it finds, and then completes. To continuously ingest new data as it arrives, use CreateIngestionStream instead.
+    @Sendable
+    @inlinable
+    public func createIngestionJob(_ input: CreateIngestionJobRequest, logger: Logger = .current) async throws -> CreateIngestionJobResponse {
+        try await self.client.execute(
+            operation: "CreateIngestionJob", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Service domain. An ingestion job scans the source bucket, indexes the documents it finds, and then completes. To continuously ingest new data as it arrives, use CreateIngestionStream instead.
+    ///
+    /// Parameters:
+    ///   - domainName: The name of the domain to ingest data into.
+    ///   - failureIndexName: The name of the index where documents that fail to be ingested are recorded.
+    ///   - indexName: The name of the index to ingest documents into.
+    ///   - ingestionJobName: The name of the ingestion job. The name must be unique within the domain.
+    ///   - source: The Amazon S3 source to ingest data from.
+    ///   - tagList: A list of tags to add to the ingestion job upon creation. You can specify up to 50 tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createIngestionJob(
+        domainName: String,
+        failureIndexName: String? = nil,
+        indexName: String,
+        ingestionJobName: String,
+        source: IngestionJobSource,
+        tagList: [Tag]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateIngestionJobResponse {
+        let input = CreateIngestionJobRequest(
+            domainName: domainName, 
+            failureIndexName: failureIndexName, 
+            indexName: indexName, 
+            ingestionJobName: ingestionJobName, 
+            source: source, 
+            tagList: tagList
+        )
+        return try await self.createIngestionJob(input, logger: logger)
+    }
+
+    /// Creates an ingestion stream that continuously ingests data from Amazon S3 buckets into an index in an OpenSearch Service domain. An ingestion stream processes Amazon S3 event notifications delivered to an Amazon SQS queue and ingests new objects as they arrive. The stream continues to ingest data until you delete it. To perform a one-time bulk ingestion instead, use CreateIngestionJob.
+    @Sendable
+    @inlinable
+    public func createIngestionStream(_ input: CreateIngestionStreamRequest, logger: Logger = .current) async throws -> CreateIngestionStreamResponse {
+        try await self.client.execute(
+            operation: "CreateIngestionStream", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an ingestion stream that continuously ingests data from Amazon S3 buckets into an index in an OpenSearch Service domain. An ingestion stream processes Amazon S3 event notifications delivered to an Amazon SQS queue and ingests new objects as they arrive. The stream continues to ingest data until you delete it. To perform a one-time bulk ingestion instead, use CreateIngestionJob.
+    ///
+    /// Parameters:
+    ///   - domainName: The name of the domain to ingest data into.
+    ///   - failureIndexName: The name of the index where documents that fail to be ingested are recorded.
+    ///   - indexName: The name of the index to ingest documents into.
+    ///   - ingestionStreamName: The name of the ingestion stream. The name must be unique within the domain.
+    ///   - roleArn: The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source. You must use a role that is in the same account as the domain.
+    ///   - source: The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives Amazon S3 event notifications.
+    ///   - tagList: A list of tags to add to the ingestion stream upon creation. You can specify up to 50 tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createIngestionStream(
+        domainName: String,
+        failureIndexName: String? = nil,
+        indexName: String,
+        ingestionStreamName: String,
+        roleArn: String,
+        source: IngestionStreamSource,
+        tagList: [Tag]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateIngestionStreamResponse {
+        let input = CreateIngestionStreamRequest(
+            domainName: domainName, 
+            failureIndexName: failureIndexName, 
+            indexName: indexName, 
+            ingestionStreamName: ingestionStreamName, 
+            roleArn: roleArn, 
+            source: source, 
+            tagList: tagList
+        )
+        return try await self.createIngestionStream(input, logger: logger)
     }
 
     /// Creates a new cross-cluster search connection from a source Amazon OpenSearch Service domain to a destination domain. For more information, see Cross-cluster search for Amazon OpenSearch Service.
@@ -1007,6 +1203,38 @@ public struct OpenSearch: AWSService {
             indexName: indexName
         )
         return try await self.deleteIndex(input, logger: logger)
+    }
+
+    /// Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.
+    @Sendable
+    @inlinable
+    public func deleteIngestionStream(_ input: DeleteIngestionStreamRequest, logger: Logger = .current) async throws -> DeleteIngestionStreamResponse {
+        try await self.client.execute(
+            operation: "DeleteIngestionStream", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}", 
+            httpMethod: .delete, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.
+    ///
+    /// Parameters:
+    ///   - domainName: The name of the domain that the ingestion stream belongs to.
+    ///   - ingestionStreamId: The unique identifier of the ingestion stream to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteIngestionStream(
+        domainName: String,
+        ingestionStreamId: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteIngestionStreamResponse {
+        let input = DeleteIngestionStreamRequest(
+            domainName: domainName, 
+            ingestionStreamId: ingestionStreamId
+        )
+        return try await self.deleteIngestionStream(input, logger: logger)
     }
 
     /// Allows the source Amazon OpenSearch Service domain owner to delete an existing outbound cross-cluster search connection. For more information, see Cross-cluster search for Amazon OpenSearch Service.
@@ -1341,6 +1569,35 @@ public struct OpenSearch: AWSService {
             domainName: domainName
         )
         return try await self.describeDomainNodes(input, logger: logger)
+    }
+
+    /// Describes the replication arrangement that a domain participates in, including the domain's role and the state of its relationship with each peer. A domain that is not replicating is returned with an empty Peers list and no Role. Returns ResourceNotFoundException if the domain does not exist.
+    @Sendable
+    @inlinable
+    public func describeDomainReplication(_ input: DescribeDomainReplicationRequest, logger: Logger = .current) async throws -> DescribeDomainReplicationResponse {
+        try await self.client.execute(
+            operation: "DescribeDomainReplication", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/replication", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the replication arrangement that a domain participates in, including the domain's role and the state of its relationship with each peer. A domain that is not replicating is returned with an empty Peers list and no Role. Returns ResourceNotFoundException if the domain does not exist.
+    ///
+    /// Parameters:
+    ///   - domainName: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDomainReplication(
+        domainName: String,
+        logger: Logger = .current        
+    ) async throws -> DescribeDomainReplicationResponse {
+        let input = DescribeDomainReplicationRequest(
+            domainName: domainName
+        )
+        return try await self.describeDomainReplication(input, logger: logger)
     }
 
     /// Returns domain configuration information about the specified Amazon OpenSearch Service domains.
@@ -1777,6 +2034,41 @@ public struct OpenSearch: AWSService {
         return try await self.dissociatePackages(input, logger: logger)
     }
 
+    /// Promotes a secondary domain to primary without coordinating with the current primary. Use this operation when the primary is unreachable and you cannot wait for it to recover. Writes that had not yet replicated when the primary became unreachable are lost. You must set AllowDataLoss to acknowledge this. To promote a domain without losing writes, use the SwitchoverReplication operation instead. Call this operation in the Region of the domain you want to promote.
+    @Sendable
+    @inlinable
+    public func failoverReplication(_ input: FailoverReplicationRequest, logger: Logger = .current) async throws -> FailoverReplicationResponse {
+        try await self.client.execute(
+            operation: "FailoverReplication", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/replication/failover", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Promotes a secondary domain to primary without coordinating with the current primary. Use this operation when the primary is unreachable and you cannot wait for it to recover. Writes that had not yet replicated when the primary became unreachable are lost. You must set AllowDataLoss to acknowledge this. To promote a domain without losing writes, use the SwitchoverReplication operation instead. Call this operation in the Region of the domain you want to promote.
+    ///
+    /// Parameters:
+    ///   - allowDataLoss: Acknowledges that writes which had not yet replicated are lost. You must set this to true; the request is rejected otherwise.
+    ///   - domainName: 
+    ///   - peerDomainArn: The Amazon Resource Name (ARN) of the relationship's current primary. The request is rejected if this domain is no longer the peer of the domain you are calling.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func failoverReplication(
+        allowDataLoss: Bool,
+        domainName: String,
+        peerDomainArn: String,
+        logger: Logger = .current        
+    ) async throws -> FailoverReplicationResponse {
+        let input = FailoverReplicationRequest(
+            allowDataLoss: allowDataLoss, 
+            domainName: domainName, 
+            peerDomainArn: peerDomainArn
+        )
+        return try await self.failoverReplication(input, logger: logger)
+    }
+
     /// Retrieves the configuration and status of an existing OpenSearch application.
     @Sendable
     @inlinable
@@ -2003,6 +2295,70 @@ public struct OpenSearch: AWSService {
             indexName: indexName
         )
         return try await self.getIndex(input, logger: logger)
+    }
+
+    /// Returns information about an ingestion job, including its configuration, status, and processing state.
+    @Sendable
+    @inlinable
+    public func getIngestionJob(_ input: GetIngestionJobRequest, logger: Logger = .current) async throws -> GetIngestionJobResponse {
+        try await self.client.execute(
+            operation: "GetIngestionJob", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about an ingestion job, including its configuration, status, and processing state.
+    ///
+    /// Parameters:
+    ///   - domainName: The name of the domain that the ingestion job belongs to.
+    ///   - ingestionJobId: The unique identifier of the ingestion job to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getIngestionJob(
+        domainName: String,
+        ingestionJobId: String,
+        logger: Logger = .current        
+    ) async throws -> GetIngestionJobResponse {
+        let input = GetIngestionJobRequest(
+            domainName: domainName, 
+            ingestionJobId: ingestionJobId
+        )
+        return try await self.getIngestionJob(input, logger: logger)
+    }
+
+    /// Returns information about an ingestion stream, including its configuration, status, and processing state.
+    @Sendable
+    @inlinable
+    public func getIngestionStream(_ input: GetIngestionStreamRequest, logger: Logger = .current) async throws -> GetIngestionStreamResponse {
+        try await self.client.execute(
+            operation: "GetIngestionStream", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about an ingestion stream, including its configuration, status, and processing state.
+    ///
+    /// Parameters:
+    ///   - domainName: The name of the domain that the ingestion stream belongs to.
+    ///   - ingestionStreamId: The unique identifier of the ingestion stream to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getIngestionStream(
+        domainName: String,
+        ingestionStreamId: String,
+        logger: Logger = .current        
+    ) async throws -> GetIngestionStreamResponse {
+        let input = GetIngestionStreamRequest(
+            domainName: domainName, 
+            ingestionStreamId: ingestionStreamId
+        )
+        return try await self.getIngestionStream(input, logger: logger)
     }
 
     /// Retrieves the current status and progress of a migration job, including the number of exported and imported objects and error details if the migration failed.
@@ -2402,6 +2758,76 @@ public struct OpenSearch: AWSService {
             packageID: packageID
         )
         return try await self.listDomainsForPackage(input, logger: logger)
+    }
+
+    /// Returns a list of ingestion jobs in a domain.
+    @Sendable
+    @inlinable
+    public func listIngestionJobs(_ input: ListIngestionJobsRequest, logger: Logger = .current) async throws -> ListIngestionJobsResponse {
+        try await self.client.execute(
+            operation: "ListIngestionJobs", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionJobs", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a list of ingestion jobs in a domain.
+    ///
+    /// Parameters:
+    ///   - domainName: The name of the domain to list ingestion jobs for.
+    ///   - maxResults: The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use nextToken to get the next page of results.
+    ///   - nextToken: If your initial ListIngestionJobs operation returns a nextToken, you can include the returned nextToken in subsequent ListIngestionJobs operations, which returns results in the next page.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listIngestionJobs(
+        domainName: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListIngestionJobsResponse {
+        let input = ListIngestionJobsRequest(
+            domainName: domainName, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listIngestionJobs(input, logger: logger)
+    }
+
+    /// Returns a list of ingestion streams in a domain.
+    @Sendable
+    @inlinable
+    public func listIngestionStreams(_ input: ListIngestionStreamsRequest, logger: Logger = .current) async throws -> ListIngestionStreamsResponse {
+        try await self.client.execute(
+            operation: "ListIngestionStreams", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionStreams", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a list of ingestion streams in a domain.
+    ///
+    /// Parameters:
+    ///   - domainName: The name of the domain to list ingestion streams for.
+    ///   - maxResults: The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use nextToken to get the next page of results.
+    ///   - nextToken: If your initial ListIngestionStreams operation returns a nextToken, you can include the returned nextToken in subsequent ListIngestionStreams operations, which returns results in the next page.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listIngestionStreams(
+        domainName: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListIngestionStreamsResponse {
+        let input = ListIngestionStreamsRequest(
+            domainName: domainName, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listIngestionStreams(input, logger: logger)
     }
 
     /// Lists insights for an Amazon OpenSearch Service domain or Amazon Web Services account. Returns a paginated list of insights based on the specified entity, filters, time range, and sort order.
@@ -2882,6 +3308,38 @@ public struct OpenSearch: AWSService {
         return try await self.rejectInboundConnection(input, logger: logger)
     }
 
+    /// Stops replicating a domain to its peer. Replication ends for both domains, and each domain keeps the data it holds at that point. Neither domain is deleted.
+    @Sendable
+    @inlinable
+    public func removeReplicationPeer(_ input: RemoveReplicationPeerRequest, logger: Logger = .current) async throws -> RemoveReplicationPeerResponse {
+        try await self.client.execute(
+            operation: "RemoveReplicationPeer", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/replication/removePeer", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Stops replicating a domain to its peer. Replication ends for both domains, and each domain keeps the data it holds at that point. Neither domain is deleted.
+    ///
+    /// Parameters:
+    ///   - domainName: 
+    ///   - peerDomainArn: The Amazon Resource Name (ARN) of the peer to stop replicating with. Both domains are named so that the request identifies exactly one replication relationship.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func removeReplicationPeer(
+        domainName: String,
+        peerDomainArn: String,
+        logger: Logger = .current        
+    ) async throws -> RemoveReplicationPeerResponse {
+        let input = RemoveReplicationPeerRequest(
+            domainName: domainName, 
+            peerDomainArn: peerDomainArn
+        )
+        return try await self.removeReplicationPeer(input, logger: logger)
+    }
+
     /// Removes the specified set of tags from an Amazon OpenSearch Service domain, data source, or application. For more information, see  Tagging Amazon OpenSearch Service resources.
     @Sendable
     @inlinable
@@ -3086,6 +3544,38 @@ public struct OpenSearch: AWSService {
         return try await self.startServiceSoftwareUpdate(input, logger: logger)
     }
 
+    /// Promotes a secondary domain to primary, coordinating with the current primary so that no writes are lost. Use this operation for planned role changes, such as testing your recovery procedure or moving write traffic to another Region. Call this operation in the Region of the domain you want to promote. If the current primary is unreachable, use the FailoverReplication operation instead.
+    @Sendable
+    @inlinable
+    public func switchoverReplication(_ input: SwitchoverReplicationRequest, logger: Logger = .current) async throws -> SwitchoverReplicationResponse {
+        try await self.client.execute(
+            operation: "SwitchoverReplication", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/replication/switchover", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Promotes a secondary domain to primary, coordinating with the current primary so that no writes are lost. Use this operation for planned role changes, such as testing your recovery procedure or moving write traffic to another Region. Call this operation in the Region of the domain you want to promote. If the current primary is unreachable, use the FailoverReplication operation instead.
+    ///
+    /// Parameters:
+    ///   - domainName: 
+    ///   - peerDomainArn: The Amazon Resource Name (ARN) of the relationship's current primary. The request is rejected if this domain is no longer the peer of the domain you are calling.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func switchoverReplication(
+        domainName: String,
+        peerDomainArn: String,
+        logger: Logger = .current        
+    ) async throws -> SwitchoverReplicationResponse {
+        let input = SwitchoverReplicationRequest(
+            domainName: domainName, 
+            peerDomainArn: peerDomainArn
+        )
+        return try await self.switchoverReplication(input, logger: logger)
+    }
+
     /// Updates the configuration and settings of an existing OpenSearch application.
     @Sendable
     @inlinable
@@ -3122,6 +3612,44 @@ public struct OpenSearch: AWSService {
             id: id
         )
         return try await self.updateApplication(input, logger: logger)
+    }
+
+    /// Manages a cloned blue/green upgrade that is in progress on a domain. Use it to shift a percentage of search traffic to the cloned cluster, to cut over to the cloned cluster or back to the primary cluster, or to change the retention period. Specify exactly one of TrafficSplitOptions, CutoverOptions, or RetentionOptions in each request.
+    @Sendable
+    @inlinable
+    public func updateClone(_ input: UpdateCloneRequest, logger: Logger = .current) async throws -> UpdateCloneResponse {
+        try await self.client.execute(
+            operation: "UpdateClone", 
+            path: "/2021-01-01/opensearch/domain/{DomainName}/clone", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Manages a cloned blue/green upgrade that is in progress on a domain. Use it to shift a percentage of search traffic to the cloned cluster, to cut over to the cloned cluster or back to the primary cluster, or to change the retention period. Specify exactly one of TrafficSplitOptions, CutoverOptions, or RetentionOptions in each request.
+    ///
+    /// Parameters:
+    ///   - cutoverOptions: Cuts the domain over to the cloned cluster or back to the primary cluster.
+    ///   - domainName: The name of the domain that has a cloned blue/green upgrade in progress.
+    ///   - retentionOptions: Changes the retention period, or ends it after cutover completes.
+    ///   - trafficSplitOptions: Shifts a percentage of search traffic from the primary cluster to the cloned cluster.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateClone(
+        cutoverOptions: CutoverRequestOptions? = nil,
+        domainName: String,
+        retentionOptions: RetentionOptions? = nil,
+        trafficSplitOptions: TrafficSplitRequestOptions? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateCloneResponse {
+        let input = UpdateCloneRequest(
+            cutoverOptions: cutoverOptions, 
+            domainName: domainName, 
+            retentionOptions: retentionOptions, 
+            trafficSplitOptions: trafficSplitOptions
+        )
+        return try await self.updateClone(input, logger: logger)
     }
 
     /// Updates a direct-query data source. For more information, see Working with Amazon OpenSearch Service data source integrations with Amazon S3.
@@ -3222,12 +3750,14 @@ public struct OpenSearch: AWSService {
     /// Modifies the cluster configuration of the specified Amazon OpenSearch Service domain.
     ///
     /// Parameters:
+    ///   - acceptedWarnings: A list of advisory warning codes to accept for this configuration change. By default, any advisory warning blocks the change. Include the code of each warning you want to accept so the change can proceed. You can find warning codes in the ValidationFailures list returned by DescribeDomainChangeProgress and DescribeDryRunProgress. Critical validation failures cannot be accepted and always block the change. If you omit this parameter or pass an empty list, all warnings block the change. For more information, see Validating a domain update.
     ///   - accessPolicies: Identity and Access Management (IAM) access policy as a JSON-formatted string.
     ///   - advancedOptions: Key-value pairs to specify advanced configuration options. The following key-value pairs are supported:    "rest.action.multi.allow_explicit_index": "true" | "false" - Note the use of a string rather than a boolean. Specifies whether explicit references to indexes are allowed inside the body of HTTP requests. If you want to configure access policies for domain sub-resources, such as specific indexes and domain APIs, you must disable this property. Default is true.    "indices.fielddata.cache.size": "80"  - Note the use of a string rather than a boolean. Specifies the percentage of heap space allocated to field data. Default is unbounded.    "indices.query.bool.max_clause_count": "1024" - Note the use of a string rather than a boolean. Specifies the maximum number of clauses allowed in a Lucene boolean query. Default is 1,024. Queries with more than the permitted number of clauses result in a TooManyClauses error.   For more information, see Advanced cluster parameters.
     ///   - advancedSecurityOptions: Options for fine-grained access control.
     ///   - aimlOptions: Options for all machine learning features for the specified domain.
     ///   - automatedSnapshotPauseOptions: Specifies the automated snapshot pause options for the domain.  Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.  Maximum suspension duration: 3 days.
     ///   - autoTuneOptions: Options for Auto-Tune.
+    ///   - catalogOptions: Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.
     ///   - clusterConfig: Changes that you want to make to the cluster configuration, such as the instance type and number of EC2 instances.
     ///   - cognitoOptions: Key-value pairs to configure Amazon Cognito authentication for OpenSearch Dashboards.
     ///   - deploymentStrategyOptions: Specifies the deployment strategy options for the domain.
@@ -3250,12 +3780,14 @@ public struct OpenSearch: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func updateDomainConfig(
+        acceptedWarnings: [String]? = nil,
         accessPolicies: String? = nil,
         advancedOptions: [String: String]? = nil,
         advancedSecurityOptions: AdvancedSecurityOptionsInput? = nil,
         aimlOptions: AIMLOptionsInput? = nil,
         automatedSnapshotPauseOptions: AutomatedSnapshotPauseRequestOptions? = nil,
         autoTuneOptions: AutoTuneOptions? = nil,
+        catalogOptions: CatalogOptions? = nil,
         clusterConfig: ClusterConfig? = nil,
         cognitoOptions: CognitoOptions? = nil,
         deploymentStrategyOptions: DeploymentStrategyOptions? = nil,
@@ -3278,12 +3810,14 @@ public struct OpenSearch: AWSService {
         logger: Logger = .current        
     ) async throws -> UpdateDomainConfigResponse {
         let input = UpdateDomainConfigRequest(
+            acceptedWarnings: acceptedWarnings, 
             accessPolicies: accessPolicies, 
             advancedOptions: advancedOptions, 
             advancedSecurityOptions: advancedSecurityOptions, 
             aimlOptions: aimlOptions, 
             automatedSnapshotPauseOptions: automatedSnapshotPauseOptions, 
             autoTuneOptions: autoTuneOptions, 
+            catalogOptions: catalogOptions, 
             clusterConfig: clusterConfig, 
             cognitoOptions: cognitoOptions, 
             deploymentStrategyOptions: deploymentStrategyOptions, 
@@ -3511,6 +4045,7 @@ public struct OpenSearch: AWSService {
     ///
     /// Parameters:
     ///   - advancedOptions: Only supports the override_main_response_version parameter and not other advanced options. You can only include this option when upgrading to an OpenSearch version. Specifies whether the domain reports its version as 7.10 so that it continues to work with Elasticsearch OSS clients and plugins.
+    ///   - deploymentStrategyOptions: Overrides the deployment strategy for this upgrade. To run a cloned blue/green upgrade, set DeploymentStrategy to ClonedBlueGreen.
     ///   - domainName: Name of the OpenSearch Service domain that you want to upgrade.
     ///   - performCheckOnly: When true, indicates that an upgrade eligibility check needs to be performed. Does not actually perform the upgrade.
     ///   - targetVersion: OpenSearch or Elasticsearch version to which you want to upgrade, in the format Opensearch_X.Y or Elasticsearch_X.Y.
@@ -3518,6 +4053,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func upgradeDomain(
         advancedOptions: [String: String]? = nil,
+        deploymentStrategyOptions: DeploymentStrategyOverrideOptions? = nil,
         domainName: String,
         performCheckOnly: Bool? = nil,
         targetVersion: String,
@@ -3525,6 +4061,7 @@ public struct OpenSearch: AWSService {
     ) async throws -> UpgradeDomainResponse {
         let input = UpgradeDomainRequest(
             advancedOptions: advancedOptions, 
+            deploymentStrategyOptions: deploymentStrategyOptions, 
             domainName: domainName, 
             performCheckOnly: performCheckOnly, 
             targetVersion: targetVersion
@@ -3959,6 +4496,80 @@ extension OpenSearch {
         return self.listDomainsForPackagePaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listIngestionJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listIngestionJobsPaginator(
+        _ input: ListIngestionJobsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListIngestionJobsRequest, ListIngestionJobsResponse> {
+        return .init(
+            input: input,
+            command: self.listIngestionJobs,
+            inputKey: \ListIngestionJobsRequest.nextToken,
+            outputKey: \ListIngestionJobsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listIngestionJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - domainName: The name of the domain to list ingestion jobs for.
+    ///   - maxResults: The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use nextToken to get the next page of results.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listIngestionJobsPaginator(
+        domainName: String,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListIngestionJobsRequest, ListIngestionJobsResponse> {
+        let input = ListIngestionJobsRequest(
+            domainName: domainName, 
+            maxResults: maxResults
+        )
+        return self.listIngestionJobsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listIngestionStreams(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listIngestionStreamsPaginator(
+        _ input: ListIngestionStreamsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListIngestionStreamsRequest, ListIngestionStreamsResponse> {
+        return .init(
+            input: input,
+            command: self.listIngestionStreams,
+            inputKey: \ListIngestionStreamsRequest.nextToken,
+            outputKey: \ListIngestionStreamsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listIngestionStreams(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - domainName: The name of the domain to list ingestion streams for.
+    ///   - maxResults: The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use nextToken to get the next page of results.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listIngestionStreamsPaginator(
+        domainName: String,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListIngestionStreamsRequest, ListIngestionStreamsResponse> {
+        let input = ListIngestionStreamsRequest(
+            domainName: domainName, 
+            maxResults: maxResults
+        )
+        return self.listIngestionStreamsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listInstanceTypeDetails(_:logger:)``.
     ///
     /// - Parameters:
@@ -4233,6 +4844,28 @@ extension OpenSearch.ListDomainsForPackageRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             packageID: self.packageID
+        )
+    }
+}
+
+extension OpenSearch.ListIngestionJobsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> OpenSearch.ListIngestionJobsRequest {
+        return .init(
+            domainName: self.domainName,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension OpenSearch.ListIngestionStreamsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> OpenSearch.ListIngestionStreamsRequest {
+        return .init(
+            domainName: self.domainName,
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }

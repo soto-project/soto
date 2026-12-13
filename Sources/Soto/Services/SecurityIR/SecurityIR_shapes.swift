@@ -331,7 +331,7 @@ extension SecurityIR {
     }
 
     public struct CancelMembershipRequest: AWSEncodableShape {
-        /// Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.
+        /// The unique identifier of the membership to cancel.
         public let membershipId: String
 
         @inlinable
@@ -355,7 +355,7 @@ extension SecurityIR {
     }
 
     public struct CancelMembershipResponse: AWSDecodableShape {
-        /// The response element providing responses for requests to CancelMembershipRequest.
+        /// The unique identifier of the membership that was canceled.
         public let membershipId: String
 
         @inlinable
@@ -659,7 +659,7 @@ extension SecurityIR {
         public let incidentResponseTeam: [IncidentResponder]
         /// Required element used in combination with CreateMembership to create a name for the membership.
         public let membershipName: String
-        /// Optional element to enable the monitoring and investigation opt-in features for the service.
+        /// A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.
         public let optInFeatures: [OptInFeature]?
         /// Optional element for customer configured tags.
         public let tags: [String: String]?
@@ -932,6 +932,113 @@ extension SecurityIR {
         }
     }
 
+    public struct GetFindingMetricsRequest: AWSEncodableShape {
+        /// The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.
+        public let endDate: Date
+        /// The unique identifier of the membership to retrieve finding-lifecycle metrics for.
+        public let membershipId: String
+        /// The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.
+        public let startDate: Date
+
+        @inlinable
+        public init(endDate: Date, membershipId: String, startDate: Date) {
+            self.endDate = endDate
+            self.membershipId = membershipId
+            self.startDate = startDate
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.endDate, key: "endDate")
+            request.encodePath(self.membershipId, key: "membershipId")
+            request.encodeQuery(self.startDate, key: "startDate")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.membershipId, name: "membershipId", parent: name, max: 34)
+            try self.validate(self.membershipId, name: "membershipId", parent: name, min: 12)
+            try self.validate(self.membershipId, name: "membershipId", parent: name, pattern: "^m-[a-z0-9]{10,32}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetFindingMetricsResponse: AWSDecodableShape {
+        /// The number of findings escalated during the requested date range.
+        public let findingsEscalated: Int64
+        /// The number of escalated findings that were closed as false positives during the requested date range.
+        public let findingsEscalatedFalsePositive: Int64
+        /// The number of findings whose escalation was in progress during the requested date range.
+        public let findingsEscalatedInProgress: Int64
+        /// The number of findings ingested from Amazon GuardDuty during the requested date range.
+        public let findingsIngestedGuardDuty: Int64
+        /// The number of findings ingested from AWS Security Hub during the requested date range.
+        public let findingsIngestedSecurityHub: Int64
+        /// The number of findings investigated during the requested date range.
+        public let findingsInvestigated: Int64
+        /// The number of investigated findings that were closed as false positives during the requested date range.
+        public let findingsInvestigatedFalsePositive: Int64
+        /// The number of findings whose investigation was in progress during the requested date range.
+        public let findingsInvestigatedInProgress: Int64
+        /// The number of findings triaged during the requested date range.
+        public let findingsTriaged: Int64
+        /// The number of triaged findings that were closed as false positives during the requested date range.
+        public let findingsTriagedFalsePositive: Int64
+        /// The number of findings whose triage was in progress during the requested date range.
+        /// These are findings that have been triaged but do not yet have a triage outcome: they have
+        /// not been sent to investigation, classified as posture, or closed as a triage false positive.
+        /// Optional (additive): older producers deployed before the Clio service change will omit it.
+        public let findingsTriagedInProgress: Int64?
+        /// The number of findings confirmed as true positives during the requested date range.
+        public let findingsTruePositive: Int64
+        /// The number of findings triaged as posture or low-fidelity during the requested date range.
+        /// These are findings that were triaged out as posture/low-fidelity (triage result "Other")
+        /// rather than progressing to an investigation.
+        /// Optional (additive): older producers deployed before the Clio service change will omit it.
+        public let postureFindings: Int64?
+        /// The total number of findings attached to an investigation during the requested date range,
+        /// before deduplicating to origin findings. This is the wide end of the investigation flow;
+        /// `findingsInvestigated` is the deduplicated (origin-finding) subset.
+        /// Optional (additive): older producers deployed before the Clio service change will omit it.
+        public let totalFindingsInvestigated: Int64?
+
+        @inlinable
+        public init(findingsEscalated: Int64, findingsEscalatedFalsePositive: Int64, findingsEscalatedInProgress: Int64, findingsIngestedGuardDuty: Int64, findingsIngestedSecurityHub: Int64, findingsInvestigated: Int64, findingsInvestigatedFalsePositive: Int64, findingsInvestigatedInProgress: Int64, findingsTriaged: Int64, findingsTriagedFalsePositive: Int64, findingsTriagedInProgress: Int64? = nil, findingsTruePositive: Int64, postureFindings: Int64? = nil, totalFindingsInvestigated: Int64? = nil) {
+            self.findingsEscalated = findingsEscalated
+            self.findingsEscalatedFalsePositive = findingsEscalatedFalsePositive
+            self.findingsEscalatedInProgress = findingsEscalatedInProgress
+            self.findingsIngestedGuardDuty = findingsIngestedGuardDuty
+            self.findingsIngestedSecurityHub = findingsIngestedSecurityHub
+            self.findingsInvestigated = findingsInvestigated
+            self.findingsInvestigatedFalsePositive = findingsInvestigatedFalsePositive
+            self.findingsInvestigatedInProgress = findingsInvestigatedInProgress
+            self.findingsTriaged = findingsTriaged
+            self.findingsTriagedFalsePositive = findingsTriagedFalsePositive
+            self.findingsTriagedInProgress = findingsTriagedInProgress
+            self.findingsTruePositive = findingsTruePositive
+            self.postureFindings = postureFindings
+            self.totalFindingsInvestigated = totalFindingsInvestigated
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case findingsEscalated = "findingsEscalated"
+            case findingsEscalatedFalsePositive = "findingsEscalatedFalsePositive"
+            case findingsEscalatedInProgress = "findingsEscalatedInProgress"
+            case findingsIngestedGuardDuty = "findingsIngestedGuardDuty"
+            case findingsIngestedSecurityHub = "findingsIngestedSecurityHub"
+            case findingsInvestigated = "findingsInvestigated"
+            case findingsInvestigatedFalsePositive = "findingsInvestigatedFalsePositive"
+            case findingsInvestigatedInProgress = "findingsInvestigatedInProgress"
+            case findingsTriaged = "findingsTriaged"
+            case findingsTriagedFalsePositive = "findingsTriagedFalsePositive"
+            case findingsTriagedInProgress = "findingsTriagedInProgress"
+            case findingsTruePositive = "findingsTruePositive"
+            case postureFindings = "postureFindings"
+            case totalFindingsInvestigated = "totalFindingsInvestigated"
+        }
+    }
+
     public struct GetMembershipAccountDetailError: AWSDecodableShape {
         public let accountId: String
         public let error: String
@@ -1119,19 +1226,19 @@ extension SecurityIR {
     }
 
     public struct InvestigationAction: AWSDecodableShape {
-        /// The type of investigation action being performed. This categorizes the investigation method or approach used in the case.
+        /// The type or category of the investigation action, indicating the nature of the recommended step (e.g., containment, remediation, analysis).
         public let actionType: ActionType
-        /// Detailed investigation results in rich markdown format. This field contains the comprehensive findings, analysis, and conclusions from the investigation.
+        /// Detailed information about the investigation action, including specific steps, context, and guidance for implementation.
         public let content: String
-        /// User feedback for this investigation result. This contains the user's assessment and comments about the quality and usefulness of the investigation findings.
+        /// User feedback associated with this investigation action, including usefulness ratings and comments.
         public let feedback: InvestigationFeedback?
-        /// The unique identifier for this investigation action. This ID is used to track and reference the specific investigation throughout its lifecycle.
+        /// The unique identifier of the investigation to which this action belongs.
         public let investigationId: String
-        /// ISO 8601 timestamp of the most recent status update. This indicates when the investigation was last modified or when its status last changed.
+        /// The timestamp when the investigation action was last modified or updated.
         public let lastUpdated: Date
-        /// The current execution status of the investigation. This indicates whether the investigation is pending, in progress, completed, or failed.
+        /// The current status of the investigation action (e.g., pending, in progress, completed, dismissed).
         public let status: ExecutionStatus
-        /// Human-readable summary of the investigation focus. This provides a brief description of what the investigation is examining or analyzing.
+        /// A brief, descriptive title summarizing the investigation action.
         public let title: String
 
         @inlinable
@@ -1157,11 +1264,11 @@ extension SecurityIR {
     }
 
     public struct InvestigationFeedback: AWSDecodableShape {
-        /// Optional user comments providing additional context about the investigation feedback. This allows users to explain their rating or provide suggestions for improvement.
+        /// Optional text feedback providing additional details about the usefulness rating or suggestions for improvement.
         public let comment: String?
-        /// ISO 8601 timestamp when the feedback was submitted. This records when the user provided their assessment of the investigation results.
+        /// The timestamp when the feedback was submitted.
         public let submittedAt: Date?
-        /// User assessment of the investigation result's quality and helpfulness. This rating indicates how valuable the investigation findings were in addressing the case.
+        /// A rating indicating how useful the investigation action was to the user.
         public let usefulness: UsefulnessRating?
 
         @inlinable
@@ -1401,11 +1508,11 @@ extension SecurityIR {
     }
 
     public struct ListInvestigationsRequest: AWSEncodableShape {
-        /// Investigation performed by an agent for a security incident per caseID
+        /// Required element that specifies the unique identifier of the case for which to list investigations.
         public let caseId: String
-        /// Investigation performed by an agent for a security incident request, returning max results
+        /// Optional element for ListInvestigations to limit the number of responses.
         public let maxResults: Int?
-        /// Investigation performed by an agent for a security incident request
+        /// An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.
         public let nextToken: String?
 
         @inlinable
@@ -1433,9 +1540,9 @@ extension SecurityIR {
     }
 
     public struct ListInvestigationsResponse: AWSDecodableShape {
-        /// Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;
+        /// A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.
         public let investigationActions: [InvestigationAction]
-        /// Investigation performed by an agent for a security incident for next Token
+        /// An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.
         public let nextToken: String?
 
         @inlinable
@@ -1615,13 +1722,13 @@ extension SecurityIR {
     }
 
     public struct SendFeedbackRequest: AWSEncodableShape {
-        /// Send feedback based on request caseID
+        /// Required element that specifies the unique identifier of the case for which to submit feedback.
         public let caseId: String
-        /// Send feedback based on request comments
+        /// Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.
         public let comment: String?
-        /// Send feedback based on request result ID
+        /// The unique identifier of the investigation result or action for which feedback is being provided.
         public let resultId: String
-        /// Required enum value indicating user assessment of result q.....
+        /// A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.
         public let usefulness: UsefulnessRating
 
         @inlinable
@@ -1875,7 +1982,7 @@ extension SecurityIR {
         public let actualIncidentStartDate: Date?
         /// Required element for UpdateCase to identify the case ID for updates.
         public let caseId: String
-        /// Update the case request with case metadata
+        /// Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.
         public let caseMetadata: [CaseMetadataEntry]?
         /// Optional element for UpdateCase to provide content for the description field.
         public let description: String?
@@ -2082,7 +2189,7 @@ extension SecurityIR {
         public let membershipName: String?
         /// Optional element for UpdateMembership to enable or disable opt-in features for the service.
         public let optInFeatures: [OptInFeature]?
-        /// The undoMembershipCancellation parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status.  This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet.    If set to true, the cancellation request will be revoked    If set to false the service will throw a ValidationException.
+        /// When set to true, reverses a previous membership cancellation and restores the membership to active status.
         public let undoMembershipCancellation: Bool?
 
         @inlinable
@@ -2138,7 +2245,7 @@ extension SecurityIR {
     public struct UpdateResolverTypeRequest: AWSEncodableShape {
         /// Required element for UpdateResolverType to identify the case to update.
         public let caseId: String
-        /// Required element for UpdateResolverType to identify the new resolver.
+        /// Required element for UpdateResolverType to identify the new resolver. Valid values are AWS (for AWS-supported) or Self (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.
         public let resolverType: ResolverType
 
         @inlinable
@@ -2170,7 +2277,7 @@ extension SecurityIR {
         public let caseId: String
         /// Response element for UpdateResolver identifying the current status of the case.
         public let caseStatus: CaseStatus?
-        /// Response element for UpdateResolver identifying the current resolver of the case.
+        /// Response element for UpdateResolver identifying the current resolver of the case. This value will be AWS after a successful transition from Self-managed to AWS-supported.
         public let resolverType: ResolverType?
 
         @inlinable
@@ -2258,6 +2365,7 @@ public struct SecurityIRErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {
         case accessDeniedException
+        /// Returned when there is a conflict with the current state of the resource. For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.
         case conflictException(SecurityIR.ConflictException)
         case internalServerException(SecurityIR.InternalServerException)
         case invalidTokenException
@@ -2266,6 +2374,7 @@ public struct SecurityIRErrorType: AWSErrorType, Decodable {
         case securityIncidentResponseNotActiveException
         case serviceQuotaExceededException(SecurityIR.ServiceQuotaExceededException)
         case throttlingException(SecurityIR.ThrottlingException)
+        /// Returned when the request contains invalid parameters. For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.
         case validationException(SecurityIR.ValidationException)
     }
 

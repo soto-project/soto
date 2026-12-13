@@ -36,6 +36,18 @@ extension DevOpsAgent {
         @inlinable public static var elevatedActionsEnabled: Self { .init(rawValue: "elevatedActionsEnabled") }
     }
 
+    public struct AgentSpaceRelationshipType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var consumer: Self { .init(rawValue: "consumer") }
+        @inlinable public static var dependency: Self { .init(rawValue: "dependency") }
+        @inlinable public static var lead: Self { .init(rawValue: "lead") }
+        @inlinable public static var member: Self { .init(rawValue: "member") }
+    }
+
     public struct ApprovalActionType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -80,16 +92,62 @@ extension DevOpsAgent {
         @inlinable public static var idp: Self { .init(rawValue: "idp") }
     }
 
+    public struct AwsSourceMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var organization: Self { .init(rawValue: "organization") }
+        @inlinable public static var standalone: Self { .init(rawValue: "standalone") }
+    }
+
     public struct CapabilityType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var codeChangeRiskAnalysis: Self { .init(rawValue: "CODE_CHANGE_RISK_ANALYSIS") }
+        @inlinable public static var codeChangeRiskAnalysisAutomatedTesting: Self { .init(rawValue: "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING") }
         /// Release readiness review auto-trigger capability.
         @inlinable public static var releaseReadinessReview: Self { .init(rawValue: "RELEASE_READINESS_REVIEW") }
         /// Release readiness review automated testing capability.
         @inlinable public static var releaseReadinessReviewAutomatedTesting: Self { .init(rawValue: "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING") }
+    }
+
+    public struct ChatArchiveStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var archived: Self { .init(rawValue: "ARCHIVED") }
+    }
+
+    public struct ConflictExceptionReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var chatArchived: Self { .init(rawValue: "CHAT_ARCHIVED") }
+    }
+
+    public struct DayOfWeek: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var friday: Self { .init(rawValue: "FRIDAY") }
+        @inlinable public static var monday: Self { .init(rawValue: "MONDAY") }
+        @inlinable public static var saturday: Self { .init(rawValue: "SATURDAY") }
+        @inlinable public static var sunday: Self { .init(rawValue: "SUNDAY") }
+        @inlinable public static var thursday: Self { .init(rawValue: "THURSDAY") }
+        @inlinable public static var tuesday: Self { .init(rawValue: "TUESDAY") }
+        @inlinable public static var wednesday: Self { .init(rawValue: "WEDNESDAY") }
     }
 
     public struct EventChannelType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -171,6 +229,16 @@ extension DevOpsAgent {
         @inlinable public static var oncallReport: Self { .init(rawValue: "ONCALL_REPORT") }
     }
 
+    public struct IncludedData: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var allData: Self { .init(rawValue: "ALL_DATA") }
+        @inlinable public static var metadataOnly: Self { .init(rawValue: "METADATA_ONLY") }
+    }
+
     public struct IpAddressType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -192,6 +260,7 @@ extension DevOpsAgent {
         @inlinable public static var apiKey: Self { .init(rawValue: "api-key") }
         /// Bearer token authentication (RFC 6750).
         @inlinable public static var bearerToken: Self { .init(rawValue: "bearer-token") }
+        @inlinable public static var customHeaders: Self { .init(rawValue: "custom-headers") }
         /// OAuth 2.0 three-legged authorization flow.
         @inlinable public static var oauth3Lo: Self { .init(rawValue: "oauth-3lo") }
         /// OAuth 2.0 client credentials flow.
@@ -232,12 +301,28 @@ extension DevOpsAgent {
         @inlinable public static var desc: Self { .init(rawValue: "DESC") }
     }
 
+    public struct OrgSourceAccountReasonCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var accessDenied: Self { .init(rawValue: "accessDenied") }
+        @inlinable public static var accountNotInScope: Self { .init(rawValue: "accountNotInScope") }
+        @inlinable public static var accountSuspended: Self { .init(rawValue: "accountSuspended") }
+        @inlinable public static var deploymentFailed: Self { .init(rawValue: "deploymentFailed") }
+        @inlinable public static var managementAccountNotSupported: Self { .init(rawValue: "managementAccountNotSupported") }
+        @inlinable public static var secondaryAccountLimitExceeded: Self { .init(rawValue: "secondaryAccountLimitExceeded") }
+        @inlinable public static var stackInstanceInoperable: Self { .init(rawValue: "stackInstanceInoperable") }
+    }
+
     public struct PostRegisterServiceSupportedService: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var agentspace: Self { .init(rawValue: "agentspace") }
         /// Azure Service with AWS Outbound Identity Federation.
         @inlinable public static var azureIdentity: Self { .init(rawValue: "azureidentity") }
         @inlinable public static var dynatrace: Self { .init(rawValue: "dynatrace") }
@@ -382,6 +467,7 @@ extension DevOpsAgent {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var agentspace: Self { .init(rawValue: "agentspace") }
         @inlinable public static var azure: Self { .init(rawValue: "azure") }
         @inlinable public static var azureDevops: Self { .init(rawValue: "azuredevops") }
         /// Azure Service with AWS Outbound Identity Federation.
@@ -402,6 +488,7 @@ extension DevOpsAgent {
         @inlinable public static var mcpServerSigv4: Self { .init(rawValue: "mcpserversigv4") }
         /// Splunk MCP server.
         @inlinable public static var mcpServerSplunk: Self { .init(rawValue: "mcpserversplunk") }
+        @inlinable public static var msTeams: Self { .init(rawValue: "msteams") }
         @inlinable public static var pagerduty: Self { .init(rawValue: "pagerduty") }
         /// Remote A2A agent with token-based authentication (API key or OAuth).
         @inlinable public static var remoteAgent: Self { .init(rawValue: "remoteagent") }
@@ -479,6 +566,7 @@ extension DevOpsAgent {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var codeChangeRiskAnalysis: Self { .init(rawValue: "CODE_CHANGE_RISK_ANALYSIS") }
         /// Task for evaluating options or solutions (not in use)
         @inlinable public static var evaluation: Self { .init(rawValue: "EVALUATION") }
         /// Task for investigating issues or requirements
@@ -557,6 +645,8 @@ extension DevOpsAgent {
     }
 
     public enum AdditionalServiceDetails: AWSDecodableShape, Sendable {
+        /// The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace.
+        case agentspace(RegisteredAgentSpaceServiceDetails)
         /// Azure DevOps specific service details.
         case azuredevops(RegisteredAzureDevOpsServiceDetails)
         /// Azure identity details for services using Azure authentication.
@@ -598,6 +688,9 @@ extension DevOpsAgent {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .agentspace:
+                let value = try container.decode(RegisteredAgentSpaceServiceDetails.self, forKey: .agentspace)
+                self = .agentspace(value)
             case .azuredevops:
                 let value = try container.decode(RegisteredAzureDevOpsServiceDetails.self, forKey: .azuredevops)
                 self = .azuredevops(value)
@@ -647,6 +740,7 @@ extension DevOpsAgent {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case agentspace = "agentspace"
             case azuredevops = "azuredevops"
             case azureidentity = "azureidentity"
             case github = "github"
@@ -789,6 +883,8 @@ extension DevOpsAgent {
         case authorizationDiscovery(MCPServerAuthorizationDiscoveryConfig)
         /// MCP server configuration with Bearer token (RFC 6750).
         case bearerToken(MCPServerBearerTokenConfig)
+        /// MCP server configuration with one or more custom authentication headers.
+        case customHeaders(MCPServerCustomHeadersConfig)
         /// MCP server configuration with OAuth 3LO.
         case oAuth3LO(MCPServerOAuth3LOConfig)
         /// MCP server configuration with OAuth client credentials.
@@ -803,6 +899,8 @@ extension DevOpsAgent {
                 try container.encode(value, forKey: .authorizationDiscovery)
             case .bearerToken(let value):
                 try container.encode(value, forKey: .bearerToken)
+            case .customHeaders(let value):
+                try container.encode(value, forKey: .customHeaders)
             case .oAuth3LO(let value):
                 try container.encode(value, forKey: .oAuth3LO)
             case .oAuthClientCredentials(let value):
@@ -814,6 +912,8 @@ extension DevOpsAgent {
             switch self {
             case .apiKey(let value):
                 try value.validate(name: "\(name).apiKey")
+            case .customHeaders(let value):
+                try value.validate(name: "\(name).customHeaders")
             case .oAuth3LO(let value):
                 try value.validate(name: "\(name).oAuth3LO")
             case .oAuthClientCredentials(let value):
@@ -827,6 +927,7 @@ extension DevOpsAgent {
             case apiKey = "apiKey"
             case authorizationDiscovery = "authorizationDiscovery"
             case bearerToken = "bearerToken"
+            case customHeaders = "customHeaders"
             case oAuth3LO = "oAuth3LO"
             case oAuthClientCredentials = "oAuthClientCredentials"
         }
@@ -894,6 +995,55 @@ extension DevOpsAgent {
         }
     }
 
+    public enum Recurrence: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The window recurs every day
+        case daily(DailyRecurrence)
+        /// The window recurs once per month
+        case monthly(MonthlyRecurrence)
+        /// The window recurs once per week
+        case weekly(WeeklyRecurrence)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .daily:
+                let value = try container.decode(DailyRecurrence.self, forKey: .daily)
+                self = .daily(value)
+            case .monthly:
+                let value = try container.decode(MonthlyRecurrence.self, forKey: .monthly)
+                self = .monthly(value)
+            case .weekly:
+                let value = try container.decode(WeeklyRecurrence.self, forKey: .weekly)
+                self = .weekly(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .daily(let value):
+                try container.encode(value, forKey: .daily)
+            case .monthly(let value):
+                try container.encode(value, forKey: .monthly)
+            case .weekly(let value):
+                try container.encode(value, forKey: .weekly)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case daily = "daily"
+            case monthly = "monthly"
+            case weekly = "weekly"
+        }
+    }
+
     public enum RemoteAgentAuthorizationConfig: AWSEncodableShape, Sendable {
         /// Remote agent configuration with API key authentication.
         case apiKey(RemoteAgentAPIKeyConfig)
@@ -929,6 +1079,56 @@ extension DevOpsAgent {
             case apiKey = "apiKey"
             case bearerToken = "bearerToken"
             case oAuthClientCredentials = "oAuthClientCredentials"
+        }
+    }
+
+    public enum ScheduleSpec: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Runs on an EventBridge cron or rate cadence
+        case cron(CronSchedule)
+        /// Runs within a recurring time-of-day window
+        case timeRange(TimeRangeSchedule)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .cron:
+                let value = try container.decode(CronSchedule.self, forKey: .cron)
+                self = .cron(value)
+            case .timeRange:
+                let value = try container.decode(TimeRangeSchedule.self, forKey: .timeRange)
+                self = .timeRange(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .cron(let value):
+                try container.encode(value, forKey: .cron)
+            case .timeRange(let value):
+                try container.encode(value, forKey: .timeRange)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .cron(let value):
+                try value.validate(name: "\(name).cron")
+            case .timeRange(let value):
+                try value.validate(name: "\(name).timeRange")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cron = "cron"
+            case timeRange = "timeRange"
         }
     }
 
@@ -1037,6 +1237,8 @@ extension DevOpsAgent {
     }
 
     public enum ServiceConfiguration: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service.
+        case agentspace(AgentSpaceConfiguration)
         /// AWS monitor account configuration.
         case aws(AWSConfiguration)
         /// Azure subscription integration configuration.
@@ -1063,8 +1265,12 @@ extension DevOpsAgent {
         case mcpserversigv4(MCPServerSigV4Configuration)
         /// Splunk MCP server integration configuration.
         case mcpserversplunk(MCPServerSplunkConfiguration)
+        /// The configuration for connecting a Microsoft Teams team to the DevOps Agent service.
+        case msteams(MSTeamsConfiguration)
         /// PagerDuty integration configuration
         case pagerduty(PagerDutyConfiguration)
+        /// Release management network environment configuration
+        case releaseManagement(ReleaseManagementConfiguration)
         /// Remote A2A agent integration configuration (token-based auth).
         case remoteagent(RemoteAgentConfiguration)
         /// Remote A2A agent integration configuration (SigV4 auth).
@@ -1075,6 +1281,8 @@ extension DevOpsAgent {
         case slack(SlackConfiguration)
         /// AWS source account configuration for monitoring resources.
         case sourceAws(SourceAwsConfiguration)
+        /// The Amazon Web Services Organization source configuration used to monitor resources across an entire Amazon Web Services Organization or specified organizational units.
+        case sourceAwsOrg(SourceAwsOrgConfiguration)
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -1086,6 +1294,9 @@ extension DevOpsAgent {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .agentspace:
+                let value = try container.decode(AgentSpaceConfiguration.self, forKey: .agentspace)
+                self = .agentspace(value)
             case .aws:
                 let value = try container.decode(AWSConfiguration.self, forKey: .aws)
                 self = .aws(value)
@@ -1125,9 +1336,15 @@ extension DevOpsAgent {
             case .mcpserversplunk:
                 let value = try container.decode(MCPServerSplunkConfiguration.self, forKey: .mcpserversplunk)
                 self = .mcpserversplunk(value)
+            case .msteams:
+                let value = try container.decode(MSTeamsConfiguration.self, forKey: .msteams)
+                self = .msteams(value)
             case .pagerduty:
                 let value = try container.decode(PagerDutyConfiguration.self, forKey: .pagerduty)
                 self = .pagerduty(value)
+            case .releaseManagement:
+                let value = try container.decode(ReleaseManagementConfiguration.self, forKey: .releaseManagement)
+                self = .releaseManagement(value)
             case .remoteagent:
                 let value = try container.decode(RemoteAgentConfiguration.self, forKey: .remoteagent)
                 self = .remoteagent(value)
@@ -1143,12 +1360,17 @@ extension DevOpsAgent {
             case .sourceAws:
                 let value = try container.decode(SourceAwsConfiguration.self, forKey: .sourceAws)
                 self = .sourceAws(value)
+            case .sourceAwsOrg:
+                let value = try container.decode(SourceAwsOrgConfiguration.self, forKey: .sourceAwsOrg)
+                self = .sourceAwsOrg(value)
             }
         }
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .agentspace(let value):
+                try container.encode(value, forKey: .agentspace)
             case .aws(let value):
                 try container.encode(value, forKey: .aws)
             case .azure(let value):
@@ -1175,8 +1397,12 @@ extension DevOpsAgent {
                 try container.encode(value, forKey: .mcpserversigv4)
             case .mcpserversplunk(let value):
                 try container.encode(value, forKey: .mcpserversplunk)
+            case .msteams(let value):
+                try container.encode(value, forKey: .msteams)
             case .pagerduty(let value):
                 try container.encode(value, forKey: .pagerduty)
+            case .releaseManagement(let value):
+                try container.encode(value, forKey: .releaseManagement)
             case .remoteagent(let value):
                 try container.encode(value, forKey: .remoteagent)
             case .remoteagentsigv4(let value):
@@ -1187,11 +1413,15 @@ extension DevOpsAgent {
                 try container.encode(value, forKey: .slack)
             case .sourceAws(let value):
                 try container.encode(value, forKey: .sourceAws)
+            case .sourceAwsOrg(let value):
+                try container.encode(value, forKey: .sourceAwsOrg)
             }
         }
 
         public func validate(name: String) throws {
             switch self {
+            case .agentspace(let value):
+                try value.validate(name: "\(name).agentspace")
             case .aws(let value):
                 try value.validate(name: "\(name).aws")
             case .github(let value):
@@ -1206,18 +1436,25 @@ extension DevOpsAgent {
                 try value.validate(name: "\(name).mcpservergrafana")
             case .mcpserversigv4(let value):
                 try value.validate(name: "\(name).mcpserversigv4")
+            case .msteams(let value):
+                try value.validate(name: "\(name).msteams")
             case .pagerduty(let value):
                 try value.validate(name: "\(name).pagerduty")
+            case .releaseManagement(let value):
+                try value.validate(name: "\(name).releaseManagement")
             case .slack(let value):
                 try value.validate(name: "\(name).slack")
             case .sourceAws(let value):
                 try value.validate(name: "\(name).sourceAws")
+            case .sourceAwsOrg(let value):
+                try value.validate(name: "\(name).sourceAwsOrg")
             default:
                 break
             }
         }
 
         private enum CodingKeys: String, CodingKey {
+            case agentspace = "agentspace"
             case aws = "aws"
             case azure = "azure"
             case azuredevops = "azuredevops"
@@ -1231,16 +1468,21 @@ extension DevOpsAgent {
             case mcpservernewrelic = "mcpservernewrelic"
             case mcpserversigv4 = "mcpserversigv4"
             case mcpserversplunk = "mcpserversplunk"
+            case msteams = "msteams"
             case pagerduty = "pagerduty"
+            case releaseManagement = "releaseManagement"
             case remoteagent = "remoteagent"
             case remoteagentsigv4 = "remoteagentsigv4"
             case servicenow = "servicenow"
             case slack = "slack"
             case sourceAws = "sourceAws"
+            case sourceAwsOrg = "sourceAwsOrg"
         }
     }
 
     public enum ServiceDetails: AWSEncodableShape, Sendable {
+        /// The service-specific configuration details to use when registering a service of type AgentSpace.
+        case agentspace(AgentSpaceServiceDetails)
         /// Azure integration with AWS Outbound Identity Federation specific service details.
         case azureidentity(RegisteredAzureIdentityDetails)
         /// Dynatrace-specific service details.
@@ -1273,6 +1515,8 @@ extension DevOpsAgent {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .agentspace(let value):
+                try container.encode(value, forKey: .agentspace)
             case .azureidentity(let value):
                 try container.encode(value, forKey: .azureidentity)
             case .dynatrace(let value):
@@ -1306,6 +1550,8 @@ extension DevOpsAgent {
 
         public func validate(name: String) throws {
             switch self {
+            case .agentspace(let value):
+                try value.validate(name: "\(name).agentspace")
             case .azureidentity(let value):
                 try value.validate(name: "\(name).azureidentity")
             case .dynatrace(let value):
@@ -1338,6 +1584,7 @@ extension DevOpsAgent {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case agentspace = "agentspace"
             case azureidentity = "azureidentity"
             case dynatrace = "dynatrace"
             case eventChannel = "eventChannel"
@@ -1399,23 +1646,29 @@ extension DevOpsAgent {
         public let agentElevatedRoleArnStatus: ValidationStatus?
         /// Role ARN to be assumed by AIDevOps to operate on behalf of customer.
         public let assumableRoleArn: String
+        /// The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization.
+        public let serviceManagementRoleArn: String?
 
         @inlinable
-        public init(accountId: String, accountType: MonitorAccountType, agentElevatedRoleArn: String? = nil, agentElevatedRoleArnStatus: ValidationStatus? = nil, assumableRoleArn: String) {
+        public init(accountId: String, accountType: MonitorAccountType, agentElevatedRoleArn: String? = nil, agentElevatedRoleArnStatus: ValidationStatus? = nil, assumableRoleArn: String, serviceManagementRoleArn: String? = nil) {
             self.accountId = accountId
             self.accountType = accountType
             self.agentElevatedRoleArn = agentElevatedRoleArn
             self.agentElevatedRoleArnStatus = agentElevatedRoleArnStatus
             self.assumableRoleArn = assumableRoleArn
+            self.serviceManagementRoleArn = serviceManagementRoleArn
         }
 
         public func validate(name: String) throws {
             try self.validate(self.agentElevatedRoleArn, name: "agentElevatedRoleArn", parent: name, max: 255)
             try self.validate(self.agentElevatedRoleArn, name: "agentElevatedRoleArn", parent: name, min: 1)
-            try self.validate(self.agentElevatedRoleArn, name: "agentElevatedRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.agentElevatedRoleArn, name: "agentElevatedRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
             try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, max: 255)
             try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, min: 1)
-            try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.serviceManagementRoleArn, name: "serviceManagementRoleArn", parent: name, max: 255)
+            try self.validate(self.serviceManagementRoleArn, name: "serviceManagementRoleArn", parent: name, min: 1)
+            try self.validate(self.serviceManagementRoleArn, name: "serviceManagementRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1424,12 +1677,15 @@ extension DevOpsAgent {
             case agentElevatedRoleArn = "agentElevatedRoleArn"
             case agentElevatedRoleArnStatus = "agentElevatedRoleArnStatus"
             case assumableRoleArn = "assumableRoleArn"
+            case serviceManagementRoleArn = "serviceManagementRoleArn"
         }
     }
 
     public struct AgentSpace: AWSDecodableShape {
         /// The unique identifier of the AgentSpace
         public let agentSpaceId: String
+        /// The Amazon Web Services source mode for the AgentSpace, indicating whether its Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.
+        public let awsSourceMode: AwsSourceMode?
         /// The timestamp when the resource was created.
         public let createdAt: Date
         /// The description of the AgentSpace.
@@ -1446,8 +1702,9 @@ extension DevOpsAgent {
         public let updatedAt: Date
 
         @inlinable
-        public init(agentSpaceId: String, createdAt: Date, description: String? = nil, kmsKeyArn: String? = nil, locale: String? = nil, name: String, preferences: [AgentSpacePreferenceKey: Bool]? = nil, updatedAt: Date) {
+        public init(agentSpaceId: String, awsSourceMode: AwsSourceMode? = nil, createdAt: Date, description: String? = nil, kmsKeyArn: String? = nil, locale: String? = nil, name: String, preferences: [AgentSpacePreferenceKey: Bool]? = nil, updatedAt: Date) {
             self.agentSpaceId = agentSpaceId
+            self.awsSourceMode = awsSourceMode
             self.createdAt = createdAt
             self.description = description
             self.kmsKeyArn = kmsKeyArn
@@ -1459,6 +1716,7 @@ extension DevOpsAgent {
 
         private enum CodingKeys: String, CodingKey {
             case agentSpaceId = "agentSpaceId"
+            case awsSourceMode = "awsSourceMode"
             case createdAt = "createdAt"
             case description = "description"
             case kmsKeyArn = "kmsKeyArn"
@@ -1466,6 +1724,64 @@ extension DevOpsAgent {
             case name = "name"
             case preferences = "preferences"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct AgentSpaceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The type of relationship to establish with the target AgentSpace.
+        public let relationshipType: AgentSpaceRelationshipType
+        /// The Amazon Resource Name (ARN) of the target AgentSpace resource to associate.
+        public let targetAgentSpaceArn: String
+        /// The description of the target AgentSpace resource.
+        public let targetAgentSpaceDescription: String?
+        /// The name of the target AgentSpace resource.
+        public let targetAgentSpaceName: String?
+
+        @inlinable
+        public init(relationshipType: AgentSpaceRelationshipType, targetAgentSpaceArn: String, targetAgentSpaceDescription: String? = nil, targetAgentSpaceName: String? = nil) {
+            self.relationshipType = relationshipType
+            self.targetAgentSpaceArn = targetAgentSpaceArn
+            self.targetAgentSpaceDescription = targetAgentSpaceDescription
+            self.targetAgentSpaceName = targetAgentSpaceName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.targetAgentSpaceArn, name: "targetAgentSpaceArn", parent: name, max: 255)
+            try self.validate(self.targetAgentSpaceArn, name: "targetAgentSpaceArn", parent: name, min: 1)
+            try self.validate(self.targetAgentSpaceArn, name: "targetAgentSpaceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):aidevops:[a-z0-9-]+:\\d{12}:agentspace/[a-z0-9-]+$")
+            try self.validate(self.targetAgentSpaceDescription, name: "targetAgentSpaceDescription", parent: name, max: 1000)
+            try self.validate(self.targetAgentSpaceDescription, name: "targetAgentSpaceDescription", parent: name, min: 1)
+            try self.validate(self.targetAgentSpaceDescription, name: "targetAgentSpaceDescription", parent: name, pattern: "^[\\p{L}\\p{N}\\p{P}\\p{S}\\p{Z}]+$")
+            try self.validate(self.targetAgentSpaceName, name: "targetAgentSpaceName", parent: name, max: 255)
+            try self.validate(self.targetAgentSpaceName, name: "targetAgentSpaceName", parent: name, min: 1)
+            try self.validate(self.targetAgentSpaceName, name: "targetAgentSpaceName", parent: name, pattern: "^[\\p{L}\\p{N}\\p{P}\\p{S}\\p{Z}]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case relationshipType = "relationshipType"
+            case targetAgentSpaceArn = "targetAgentSpaceArn"
+            case targetAgentSpaceDescription = "targetAgentSpaceDescription"
+            case targetAgentSpaceName = "targetAgentSpaceName"
+        }
+    }
+
+    public struct AgentSpaceServiceDetails: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
+        public let assumableRoleArn: String
+
+        @inlinable
+        public init(assumableRoleArn: String) {
+            self.assumableRoleArn = assumableRoleArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, max: 255)
+            try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, min: 1)
+            try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assumableRoleArn = "assumableRoleArn"
         }
     }
 
@@ -1911,6 +2227,8 @@ extension DevOpsAgent {
     }
 
     public struct ChatExecution: AWSDecodableShape {
+        /// Indicates whether the chat execution is archived or active.
+        public let archiveStatus: ChatArchiveStatus?
         /// Timestamp when the chat was created
         public let createdAt: Date
         /// The unique identifier for the execution
@@ -1921,7 +2239,8 @@ extension DevOpsAgent {
         public let updatedAt: Date?
 
         @inlinable
-        public init(createdAt: Date, executionId: String, summary: String? = nil, updatedAt: Date? = nil) {
+        public init(archiveStatus: ChatArchiveStatus? = nil, createdAt: Date, executionId: String, summary: String? = nil, updatedAt: Date? = nil) {
+            self.archiveStatus = archiveStatus
             self.createdAt = createdAt
             self.executionId = executionId
             self.summary = summary
@@ -1929,6 +2248,7 @@ extension DevOpsAgent {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case archiveStatus = "archiveStatus"
             case createdAt = "createdAt"
             case executionId = "executionId"
             case summary = "summary"
@@ -1936,7 +2256,23 @@ extension DevOpsAgent {
         }
     }
 
+    public struct ConflictException: AWSErrorShape {
+        /// A machine-readable reason code that explains why the request conflicted with the current state of the resource. For example, CHAT_ARCHIVED indicates that the request acted on a chat that is archived. This field is absent when no specific reason applies.
+        public let reason: ConflictExceptionReason?
+
+        @inlinable
+        public init(reason: ConflictExceptionReason? = nil) {
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reason = "reason"
+        }
+    }
+
     public struct CreateAgentSpaceInput: AWSEncodableShape {
+        /// Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.
+        public let awsSourceMode: AwsSourceMode?
         /// Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.
         public let clientToken: String?
         /// The description of the AgentSpace.
@@ -1953,7 +2289,8 @@ extension DevOpsAgent {
         public let tags: [String: String]?
 
         @inlinable
-        public init(clientToken: String? = CreateAgentSpaceInput.idempotencyToken(), description: String? = nil, kmsKeyArn: String? = nil, locale: String? = nil, name: String, preferences: [AgentSpacePreferenceKey: Bool]? = nil, tags: [String: String]? = nil) {
+        public init(awsSourceMode: AwsSourceMode? = nil, clientToken: String? = CreateAgentSpaceInput.idempotencyToken(), description: String? = nil, kmsKeyArn: String? = nil, locale: String? = nil, name: String, preferences: [AgentSpacePreferenceKey: Bool]? = nil, tags: [String: String]? = nil) {
+            self.awsSourceMode = awsSourceMode
             self.clientToken = clientToken
             self.description = description
             self.kmsKeyArn = kmsKeyArn
@@ -1986,6 +2323,7 @@ extension DevOpsAgent {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case awsSourceMode = "awsSourceMode"
             case clientToken = "clientToken"
             case description = "description"
             case kmsKeyArn = "kmsKeyArn"
@@ -2430,6 +2768,29 @@ extension DevOpsAgent {
         private enum CodingKeys: String, CodingKey {
             case trigger = "trigger"
         }
+    }
+
+    public struct CronSchedule: AWSEncodableShape & AWSDecodableShape {
+        /// EventBridge cron or rate expression that anchors the flexible window
+        public let expression: String
+
+        @inlinable
+        public init(expression: String) {
+            self.expression = expression
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.expression, name: "expression", parent: name, max: 256)
+            try self.validate(self.expression, name: "expression", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expression = "expression"
+        }
+    }
+
+    public struct DailyRecurrence: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
     }
 
     public struct DatadogServiceDetails: AWSEncodableShape {
@@ -2938,7 +3299,7 @@ extension DevOpsAgent {
             try self.validate(self.idpClientSecret, name: "idpClientSecret", parent: name, min: 1)
             try self.validate(self.operatorAppRoleArn, name: "operatorAppRoleArn", parent: name, max: 255)
             try self.validate(self.operatorAppRoleArn, name: "operatorAppRoleArn", parent: name, min: 1)
-            try self.validate(self.operatorAppRoleArn, name: "operatorAppRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.operatorAppRoleArn, name: "operatorAppRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3076,6 +3437,7 @@ extension DevOpsAgent {
     public struct GetAccountUsageOutput: AWSDecodableShape {
         /// Monthly evaluation hours usage and limit for an account
         public let monthlyAccountEvaluationHours: UsageMetric?
+        public let monthlyAccountGraderHours: UsageMetric?
         /// Monthly investigation hours usage and limit for an account
         public let monthlyAccountInvestigationHours: UsageMetric?
         /// Monthly on-demand hours usage and limit for an account
@@ -3090,8 +3452,9 @@ extension DevOpsAgent {
         public var usagePeriodStartTime: Date
 
         @inlinable
-        public init(monthlyAccountEvaluationHours: UsageMetric? = nil, monthlyAccountInvestigationHours: UsageMetric? = nil, monthlyAccountOnDemandHours: UsageMetric? = nil, monthlyAccountSystemLearningHours: UsageMetric? = nil, usagePeriodEndTime: Date, usagePeriodStartTime: Date) {
+        public init(monthlyAccountEvaluationHours: UsageMetric? = nil, monthlyAccountGraderHours: UsageMetric? = nil, monthlyAccountInvestigationHours: UsageMetric? = nil, monthlyAccountOnDemandHours: UsageMetric? = nil, monthlyAccountSystemLearningHours: UsageMetric? = nil, usagePeriodEndTime: Date, usagePeriodStartTime: Date) {
             self.monthlyAccountEvaluationHours = monthlyAccountEvaluationHours
+            self.monthlyAccountGraderHours = monthlyAccountGraderHours
             self.monthlyAccountInvestigationHours = monthlyAccountInvestigationHours
             self.monthlyAccountOnDemandHours = monthlyAccountOnDemandHours
             self.monthlyAccountSystemLearningHours = monthlyAccountSystemLearningHours
@@ -3101,6 +3464,7 @@ extension DevOpsAgent {
 
         private enum CodingKeys: String, CodingKey {
             case monthlyAccountEvaluationHours = "monthlyAccountEvaluationHours"
+            case monthlyAccountGraderHours = "monthlyAccountGraderHours"
             case monthlyAccountInvestigationHours = "monthlyAccountInvestigationHours"
             case monthlyAccountOnDemandHours = "monthlyAccountOnDemandHours"
             case monthlyAccountSystemLearningHours = "monthlyAccountSystemLearningHours"
@@ -3112,16 +3476,20 @@ extension DevOpsAgent {
     public struct GetAgentSpaceInput: AWSEncodableShape {
         /// The unique identifier of the AgentSpace
         public let agentSpaceId: String
+        /// How much data to include in the response.
+        public let includedData: IncludedData?
 
         @inlinable
-        public init(agentSpaceId: String) {
+        public init(agentSpaceId: String, includedData: IncludedData? = nil) {
             self.agentSpaceId = agentSpaceId
+            self.includedData = includedData
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
+            request.encodeQuery(self.includedData, key: "includedData")
         }
 
         public func validate(name: String) throws {
@@ -3389,6 +3757,66 @@ extension DevOpsAgent {
         }
     }
 
+    public struct GetChatRequest: AWSEncodableShape {
+        /// The unique identifier of the agent space that contains the chat execution.
+        public let agentSpaceId: String
+        /// The unique identifier of the chat execution to retrieve.
+        public let executionId: String
+
+        @inlinable
+        public init(agentSpaceId: String, executionId: String) {
+            self.agentSpaceId = agentSpaceId
+            self.executionId = executionId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.agentSpaceId, key: "agentSpaceId")
+            request.encodePath(self.executionId, key: "executionId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentSpaceId, name: "agentSpaceId", parent: name, max: 2048)
+            try self.validate(self.agentSpaceId, name: "agentSpaceId", parent: name, min: 1)
+            try self.validate(self.executionId, name: "executionId", parent: name, max: 128)
+            try self.validate(self.executionId, name: "executionId", parent: name, min: 1)
+            try self.validate(self.executionId, name: "executionId", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetChatResponse: AWSDecodableShape {
+        /// Indicates whether the chat execution is archived or active.
+        public let archiveStatus: ChatArchiveStatus
+        /// The date and time at which the chat execution was created.
+        public let createdAt: Date
+        /// The unique identifier of the chat execution.
+        public let executionId: String
+        /// The summary of the chat execution.
+        public let summary: String?
+        /// The date and time at which the chat execution was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(archiveStatus: ChatArchiveStatus, createdAt: Date, executionId: String, summary: String? = nil, updatedAt: Date) {
+            self.archiveStatus = archiveStatus
+            self.createdAt = createdAt
+            self.executionId = executionId
+            self.summary = summary
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archiveStatus = "archiveStatus"
+            case createdAt = "createdAt"
+            case executionId = "executionId"
+            case summary = "summary"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct GetOperatorAppInput: AWSEncodableShape {
         /// The unique identifier of the AgentSpace
         public let agentSpaceId: String
@@ -3573,6 +4001,8 @@ extension DevOpsAgent {
         /// The GitHub repository owner name.
         public let owner: String
         public let ownerType: GithubRepoOwnerType
+        /// The identifier of the release management association that this repository maps to for automatic verification testing.
+        public let releaseManagementAssociationId: String?
         /// Associated Github repo ID
         public let repoId: String
         /// Associated Github repo name
@@ -3581,10 +4011,11 @@ extension DevOpsAgent {
         public let runtimeRoleArn: String?
 
         @inlinable
-        public init(instanceIdentifier: String? = nil, owner: String, ownerType: GithubRepoOwnerType, repoId: String, repoName: String) {
+        public init(instanceIdentifier: String? = nil, owner: String, ownerType: GithubRepoOwnerType, releaseManagementAssociationId: String? = nil, repoId: String, repoName: String) {
             self.instanceIdentifier = instanceIdentifier
             self.owner = owner
             self.ownerType = ownerType
+            self.releaseManagementAssociationId = releaseManagementAssociationId
             self.repoId = repoId
             self.repoName = repoName
             self.runtimeRoleArn = nil
@@ -3592,25 +4023,30 @@ extension DevOpsAgent {
 
         @available(*, deprecated, message: "Members runtimeRoleArn have been deprecated")
         @inlinable
-        public init(instanceIdentifier: String? = nil, owner: String, ownerType: GithubRepoOwnerType, repoId: String, repoName: String, runtimeRoleArn: String? = nil) {
+        public init(instanceIdentifier: String? = nil, owner: String, ownerType: GithubRepoOwnerType, releaseManagementAssociationId: String? = nil, repoId: String, repoName: String, runtimeRoleArn: String? = nil) {
             self.instanceIdentifier = instanceIdentifier
             self.owner = owner
             self.ownerType = ownerType
+            self.releaseManagementAssociationId = releaseManagementAssociationId
             self.repoId = repoId
             self.repoName = repoName
             self.runtimeRoleArn = runtimeRoleArn
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.releaseManagementAssociationId, name: "releaseManagementAssociationId", parent: name, max: 255)
+            try self.validate(self.releaseManagementAssociationId, name: "releaseManagementAssociationId", parent: name, min: 1)
+            try self.validate(self.releaseManagementAssociationId, name: "releaseManagementAssociationId", parent: name, pattern: "^[a-zA-Z0-9-]+$")
             try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, max: 255)
             try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, min: 1)
-            try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case instanceIdentifier = "instanceIdentifier"
             case owner = "owner"
             case ownerType = "ownerType"
+            case releaseManagementAssociationId = "releaseManagementAssociationId"
             case repoId = "repoId"
             case repoName = "repoName"
             case runtimeRoleArn = "runtimeRoleArn"
@@ -3624,36 +4060,44 @@ extension DevOpsAgent {
         public let projectId: String
         /// Full GitLab project path (e.g., namespace/project-name).
         public let projectPath: String
+        /// The identifier of the release management association that this project maps to for automatic verification testing.
+        public let releaseManagementAssociationId: String?
         /// Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.
         public let runtimeRoleArn: String?
 
         @inlinable
-        public init(instanceIdentifier: String? = nil, projectId: String, projectPath: String) {
+        public init(instanceIdentifier: String? = nil, projectId: String, projectPath: String, releaseManagementAssociationId: String? = nil) {
             self.instanceIdentifier = instanceIdentifier
             self.projectId = projectId
             self.projectPath = projectPath
+            self.releaseManagementAssociationId = releaseManagementAssociationId
             self.runtimeRoleArn = nil
         }
 
         @available(*, deprecated, message: "Members runtimeRoleArn have been deprecated")
         @inlinable
-        public init(instanceIdentifier: String? = nil, projectId: String, projectPath: String, runtimeRoleArn: String? = nil) {
+        public init(instanceIdentifier: String? = nil, projectId: String, projectPath: String, releaseManagementAssociationId: String? = nil, runtimeRoleArn: String? = nil) {
             self.instanceIdentifier = instanceIdentifier
             self.projectId = projectId
             self.projectPath = projectPath
+            self.releaseManagementAssociationId = releaseManagementAssociationId
             self.runtimeRoleArn = runtimeRoleArn
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.releaseManagementAssociationId, name: "releaseManagementAssociationId", parent: name, max: 255)
+            try self.validate(self.releaseManagementAssociationId, name: "releaseManagementAssociationId", parent: name, min: 1)
+            try self.validate(self.releaseManagementAssociationId, name: "releaseManagementAssociationId", parent: name, pattern: "^[a-zA-Z0-9-]+$")
             try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, max: 255)
             try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, min: 1)
-            try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case instanceIdentifier = "instanceIdentifier"
             case projectId = "projectId"
             case projectPath = "projectPath"
+            case releaseManagementAssociationId = "releaseManagementAssociationId"
             case runtimeRoleArn = "runtimeRoleArn"
         }
     }
@@ -3981,13 +4425,16 @@ extension DevOpsAgent {
     }
 
     public struct ListAgentSpacesInput: AWSEncodableShape {
+        /// How much data to include in the response.
+        public let includedData: IncludedData?
         /// Maximum number of results to return in a single call.
         public let maxResults: Int?
         /// Token for the next page of results.
         public let nextToken: String?
 
         @inlinable
-        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(includedData: IncludedData? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.includedData = includedData
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
@@ -3995,6 +4442,7 @@ extension DevOpsAgent {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.includedData, key: "includedData")
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
         }
@@ -4382,6 +4830,8 @@ extension DevOpsAgent {
     public struct ListChatsRequest: AWSEncodableShape {
         /// The unique identifier for the agent space to list chats from.
         public let agentSpaceId: String
+        /// The archive status to filter by. Use this parameter to list only archived chat executions or only active ones.
+        public let archiveStatus: ChatArchiveStatus?
         /// Maximum number of results to return
         public let maxResults: Int?
         /// Token for pagination
@@ -4390,8 +4840,9 @@ extension DevOpsAgent {
         public let userId: String?
 
         @inlinable
-        public init(agentSpaceId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(agentSpaceId: String, archiveStatus: ChatArchiveStatus? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
             self.agentSpaceId = agentSpaceId
+            self.archiveStatus = archiveStatus
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.userId = nil
@@ -4399,8 +4850,9 @@ extension DevOpsAgent {
 
         @available(*, deprecated, message: "Members userId have been deprecated")
         @inlinable
-        public init(agentSpaceId: String, maxResults: Int? = nil, nextToken: String? = nil, userId: String? = nil) {
+        public init(agentSpaceId: String, archiveStatus: ChatArchiveStatus? = nil, maxResults: Int? = nil, nextToken: String? = nil, userId: String? = nil) {
             self.agentSpaceId = agentSpaceId
+            self.archiveStatus = archiveStatus
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.userId = userId
@@ -4410,6 +4862,7 @@ extension DevOpsAgent {
             let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
+            request.encodeQuery(self.archiveStatus, key: "archiveStatus")
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
             request.encodeQuery(self.userId, key: "userId")
@@ -5055,6 +5508,31 @@ extension DevOpsAgent {
         }
     }
 
+    public struct MCPServerCustomHeadersConfig: AWSEncodableShape {
+        public let headers: [String: String]
+
+        @inlinable
+        public init(headers: [String: String]) {
+            self.headers = headers
+        }
+
+        public func validate(name: String) throws {
+            try self.headers.forEach {
+                try validate($0.key, name: "headers.key", parent: name, max: 256)
+                try validate($0.key, name: "headers.key", parent: name, min: 1)
+                try validate($0.key, name: "headers.key", parent: name, pattern: "^[a-zA-Z0-9-_]+$")
+                try validate($0.value, name: "headers[\"\($0.key)\"]", parent: name, max: 4096)
+                try validate($0.value, name: "headers[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "headers[\"\($0.key)\"]", parent: name, pattern: "^[!-~]([ \\t]*[!-~])*$")
+            }
+            try self.validate(self.headers, name: "headers", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case headers = "headers"
+        }
+    }
+
     public struct MCPServerDatadogConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The subset of elevated-access tools enabled for this integration.
         public let enabledElevatedTools: [MCPToolDetail]?
@@ -5201,7 +5679,7 @@ extension DevOpsAgent {
             try self.validate(self.clientSecret, name: "clientSecret", parent: name, min: 1)
             try self.validate(self.clientSecret, name: "clientSecret", parent: name, pattern: "^[\\S]+$")
             try self.scopes?.forEach {
-                try validate($0, name: "scopes[]", parent: name, max: 128)
+                try validate($0, name: "scopes[]", parent: name, max: 256)
                 try validate($0, name: "scopes[]", parent: name, min: 1)
                 try validate($0, name: "scopes[]", parent: name, pattern: "^[!#-\\[\\]-~]+$")
             }
@@ -5253,7 +5731,7 @@ extension DevOpsAgent {
             try self.validate(self.clientSecret, name: "clientSecret", parent: name, min: 1)
             try self.validate(self.clientSecret, name: "clientSecret", parent: name, pattern: "^[\\S]+$")
             try self.scopes?.forEach {
-                try validate($0, name: "scopes[]", parent: name, max: 128)
+                try validate($0, name: "scopes[]", parent: name, max: 256)
                 try validate($0, name: "scopes[]", parent: name, min: 1)
                 try validate($0, name: "scopes[]", parent: name, pattern: "^[!#-\\[\\]-~]+$")
             }
@@ -5313,7 +5791,7 @@ extension DevOpsAgent {
             try self.validate(self.customHeaders, name: "customHeaders", parent: name, max: 10)
             try self.validate(self.mcpRoleArn, name: "mcpRoleArn", parent: name, max: 255)
             try self.validate(self.mcpRoleArn, name: "mcpRoleArn", parent: name, min: 1)
-            try self.validate(self.mcpRoleArn, name: "mcpRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.mcpRoleArn, name: "mcpRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
             try self.validate(self.region, name: "region", parent: name, max: 50)
             try self.validate(self.region, name: "region", parent: name, min: 1)
             try self.validate(self.region, name: "region", parent: name, pattern: "^(\\*|[a-z]{2,4}(-[a-z]+)+-\\d+)$")
@@ -5411,6 +5889,123 @@ extension DevOpsAgent {
         }
     }
 
+    public struct MSTeamsBidirectionalConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether bidirectional communication is enabled for this association. If you set this value to true, you can mention the agent in the configured Microsoft Teams channel and it responds in that channel. If you omit this parameter or set it to false, the agent only sends one-way notifications.
+        public let enabled: Bool?
+        /// The Amazon Resource Name (ARN) of the IAM role that the agent assumes to exchange messages with the Microsoft Teams team for this association.
+        public let roleArn: String
+
+        @inlinable
+        public init(enabled: Bool? = nil, roleArn: String) {
+            self.enabled = enabled
+            self.roleArn = roleArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 255)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
+            case roleArn = "roleArn"
+        }
+    }
+
+    public struct MSTeamsChannel: AWSEncodableShape & AWSDecodableShape {
+        /// The unique identifier of the Microsoft Teams channel, for example 19:abc123def456@thread.tacv2.
+        public let channelId: String
+        /// The name of the Microsoft Teams channel.
+        public let channelName: String
+
+        @inlinable
+        public init(channelId: String, channelName: String) {
+            self.channelId = channelId
+            self.channelName = channelName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.channelId, name: "channelId", parent: name, max: 256)
+            try self.validate(self.channelId, name: "channelId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case channelId = "channelId"
+            case channelName = "channelName"
+        }
+    }
+
+    public struct MSTeamsConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The bidirectional communication configuration for the Microsoft Teams integration. Provide this configuration with enabled set to true to allow users to interact with the agent directly from Microsoft Teams.
+        public let bidirectional: MSTeamsBidirectionalConfiguration?
+        /// The identifier of the Microsoft Teams team to connect to the DevOps Agent service.
+        public let teamId: String
+        /// The name of the Microsoft Teams team to connect to the DevOps Agent service.
+        public let teamName: String
+        /// The Microsoft Teams channels that receive agent notifications.
+        public let transmissionTarget: MSTeamsTransmissionTarget
+
+        @inlinable
+        public init(bidirectional: MSTeamsBidirectionalConfiguration? = nil, teamId: String, teamName: String, transmissionTarget: MSTeamsTransmissionTarget) {
+            self.bidirectional = bidirectional
+            self.teamId = teamId
+            self.teamName = teamName
+            self.transmissionTarget = transmissionTarget
+        }
+
+        public func validate(name: String) throws {
+            try self.bidirectional?.validate(name: "\(name).bidirectional")
+            try self.validate(self.teamId, name: "teamId", parent: name, max: 36)
+            try self.validate(self.teamId, name: "teamId", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+            try self.transmissionTarget.validate(name: "\(name).transmissionTarget")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bidirectional = "bidirectional"
+            case teamId = "teamId"
+            case teamName = "teamName"
+            case transmissionTarget = "transmissionTarget"
+        }
+    }
+
+    public struct MSTeamsTransmissionTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The Microsoft Teams channel that receives notifications from the On-call Agent.
+        public let opsOncallTarget: MSTeamsChannel?
+        /// The Microsoft Teams channel that receives notifications from the SRE Agent.
+        public let opsSRETarget: MSTeamsChannel?
+
+        @inlinable
+        public init(opsOncallTarget: MSTeamsChannel? = nil, opsSRETarget: MSTeamsChannel? = nil) {
+            self.opsOncallTarget = opsOncallTarget
+            self.opsSRETarget = opsSRETarget
+        }
+
+        public func validate(name: String) throws {
+            try self.opsOncallTarget?.validate(name: "\(name).opsOncallTarget")
+            try self.opsSRETarget?.validate(name: "\(name).opsSRETarget")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case opsOncallTarget = "opsOncallTarget"
+            case opsSRETarget = "opsSRETarget"
+        }
+    }
+
+    public struct MonthlyRecurrence: AWSEncodableShape & AWSDecodableShape {
+        /// Day of month the window recurs on
+        public let dayOfMonth: Int
+
+        @inlinable
+        public init(dayOfMonth: Int) {
+            self.dayOfMonth = dayOfMonth
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dayOfMonth = "dayOfMonth"
+        }
+    }
+
     public struct NewRelicApiKeyConfig: AWSEncodableShape {
         /// New Relic Account ID
         public let accountId: String
@@ -5478,6 +6073,71 @@ extension DevOpsAgent {
 
         private enum CodingKeys: String, CodingKey {
             case authorizationUrl = "authorizationUrl"
+        }
+    }
+
+    public struct OrgSourceDeploymentState: AWSEncodableShape & AWSDecodableShape {
+        /// The number of accounts in the targeted Amazon Web Services Organization or organizational unit that have successfully been deployed to.
+        public let deployedAccountCount: Int?
+        /// The issues encountered while deploying the source configuration across the accounts in the Amazon Web Services Organization.
+        public let issues: [OrgSourceIssue]?
+        /// The timestamp of the most recent evaluation of the organization-wide deployment state.
+        public let lastEvaluatedAt: Date?
+
+        @inlinable
+        public init(deployedAccountCount: Int? = nil, issues: [OrgSourceIssue]? = nil, lastEvaluatedAt: Date? = nil) {
+            self.deployedAccountCount = deployedAccountCount
+            self.issues = issues
+            self.lastEvaluatedAt = lastEvaluatedAt
+        }
+
+        public func validate(name: String) throws {
+            try self.issues?.forEach {
+                try $0.validate(name: "\(name).issues[]")
+            }
+            try self.validate(self.issues, name: "issues", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deployedAccountCount = "deployedAccountCount"
+            case issues = "issues"
+            case lastEvaluatedAt = "lastEvaluatedAt"
+        }
+    }
+
+    public struct OrgSourceIssue: AWSEncodableShape & AWSDecodableShape {
+        /// The number of accounts affected by this issue.
+        public let accountCount: Int
+        /// The Amazon Web Services account IDs affected by this issue.
+        public let accountIds: [String]
+        /// A description of the issue.
+        public let message: String?
+        /// A code that identifies the reason for the issue.
+        public let reasonCode: OrgSourceAccountReasonCode
+
+        @inlinable
+        public init(accountCount: Int, accountIds: [String], message: String? = nil, reasonCode: OrgSourceAccountReasonCode) {
+            self.accountCount = accountCount
+            self.accountIds = accountIds
+            self.message = message
+            self.reasonCode = reasonCode
+        }
+
+        public func validate(name: String) throws {
+            try self.accountIds.forEach {
+                try validate($0, name: "accountIds[]", parent: name, pattern: "^\\d{12}$")
+            }
+            try self.validate(self.accountIds, name: "accountIds", parent: name, max: 1000)
+            try self.validate(self.accountIds, name: "accountIds", parent: name, min: 1)
+            try self.validate(self.message, name: "message", parent: name, max: 1024)
+            try self.validate(self.message, name: "message", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountCount = "accountCount"
+            case accountIds = "accountIds"
+            case message = "message"
+            case reasonCode = "reasonCode"
         }
     }
 
@@ -5649,6 +6309,33 @@ extension DevOpsAgent {
             case status = "status"
             case type = "type"
             case vpcId = "vpcId"
+        }
+    }
+
+    public struct PrivateNetworkAccess: AWSEncodableShape & AWSDecodableShape {
+        /// Name of the private connection that supplies the VPC configuration for this release management environment.
+        public let privateConnectionName: String
+        /// Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.
+        public let runtimeRoleArn: String
+
+        @inlinable
+        public init(privateConnectionName: String, runtimeRoleArn: String) {
+            self.privateConnectionName = privateConnectionName
+            self.runtimeRoleArn = runtimeRoleArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.privateConnectionName, name: "privateConnectionName", parent: name, max: 30)
+            try self.validate(self.privateConnectionName, name: "privateConnectionName", parent: name, min: 3)
+            try self.validate(self.privateConnectionName, name: "privateConnectionName", parent: name, pattern: "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$")
+            try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, max: 255)
+            try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, min: 1)
+            try self.validate(self.runtimeRoleArn, name: "runtimeRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case privateConnectionName = "privateConnectionName"
+            case runtimeRoleArn = "runtimeRoleArn"
         }
     }
 
@@ -5862,7 +6549,7 @@ extension DevOpsAgent {
             try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
             try self.validate(self.name, name: "name", parent: name, max: 255)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\p{L}\\p{N}\\p{P}\\p{S}\\p{Z}]+$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\p{L}\\p{N} _-]+$")
             try self.validate(self.privateConnectionName, name: "privateConnectionName", parent: name, max: 30)
             try self.validate(self.privateConnectionName, name: "privateConnectionName", parent: name, min: 3)
             try self.validate(self.privateConnectionName, name: "privateConnectionName", parent: name, pattern: "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$")
@@ -5916,6 +6603,20 @@ extension DevOpsAgent {
         }
     }
 
+    public struct RegisteredAgentSpaceServiceDetails: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
+        public let assumableRoleArn: String
+
+        @inlinable
+        public init(assumableRoleArn: String) {
+            self.assumableRoleArn = assumableRoleArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assumableRoleArn = "assumableRoleArn"
+        }
+    }
+
     public struct RegisteredAzureDevOpsServiceDetails: AWSDecodableShape {
         /// The Azure DevOps Organization name associated with the service.
         public let organizationName: String
@@ -5955,7 +6656,7 @@ extension DevOpsAgent {
             try self.validate(self.tenantId, name: "tenantId", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
             try self.validate(self.webIdentityRoleArn, name: "webIdentityRoleArn", parent: name, max: 255)
             try self.validate(self.webIdentityRoleArn, name: "webIdentityRoleArn", parent: name, min: 1)
-            try self.validate(self.webIdentityRoleArn, name: "webIdentityRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.webIdentityRoleArn, name: "webIdentityRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -6033,6 +6734,8 @@ extension DevOpsAgent {
         public let apiKeyHeader: String?
         /// The MCP server uses this authorization method.
         public let authorizationMethod: MCPServerAuthorizationMethod
+        /// The configured custom authentication header names when the MCP server uses custom-header authentication. Secret values are not returned.
+        public let customHeaderNames: [String]?
         /// Optional description for the MCP server.
         public let description: String?
         /// The MCP server endpoint URL.
@@ -6041,9 +6744,10 @@ extension DevOpsAgent {
         public let name: String
 
         @inlinable
-        public init(apiKeyHeader: String? = nil, authorizationMethod: MCPServerAuthorizationMethod, description: String? = nil, endpoint: String, name: String) {
+        public init(apiKeyHeader: String? = nil, authorizationMethod: MCPServerAuthorizationMethod, customHeaderNames: [String]? = nil, description: String? = nil, endpoint: String, name: String) {
             self.apiKeyHeader = apiKeyHeader
             self.authorizationMethod = authorizationMethod
+            self.customHeaderNames = customHeaderNames
             self.description = description
             self.endpoint = endpoint
             self.name = name
@@ -6052,6 +6756,7 @@ extension DevOpsAgent {
         private enum CodingKeys: String, CodingKey {
             case apiKeyHeader = "apiKeyHeader"
             case authorizationMethod = "authorizationMethod"
+            case customHeaderNames = "customHeaderNames"
             case description = "description"
             case endpoint = "endpoint"
             case name = "name"
@@ -6282,6 +6987,31 @@ extension DevOpsAgent {
         }
     }
 
+    public struct ReleaseManagementConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The name for this release management environment.
+        public let name: String
+        /// Specifies how AWS DevOps Agent reaches your application using a Release Management Environment
+        public let networkAccess: NetworkAccessConfiguration
+
+        @inlinable
+        public init(name: String, networkAccess: NetworkAccessConfiguration) {
+            self.name = name
+            self.networkAccess = networkAccess
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\p{L}\\p{N}\\p{P}\\p{S}\\p{Z}]+$")
+            try self.networkAccess.validate(name: "\(name).networkAccess")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case networkAccess = "networkAccess"
+        }
+    }
+
     public struct RemoteAgentAPIKeyConfig: AWSEncodableShape {
         /// HTTP header name to send the API key in requests to the service.
         public let apiKeyHeader: String
@@ -6366,7 +7096,7 @@ extension DevOpsAgent {
             try self.validate(self.clientSecret, name: "clientSecret", parent: name, min: 1)
             try self.validate(self.clientSecret, name: "clientSecret", parent: name, pattern: "^[\\S]+$")
             try self.scopes?.forEach {
-                try validate($0, name: "scopes[]", parent: name, max: 128)
+                try validate($0, name: "scopes[]", parent: name, max: 256)
                 try validate($0, name: "scopes[]", parent: name, min: 1)
                 try validate($0, name: "scopes[]", parent: name, pattern: "^[!#-\\[\\]-~]+$")
             }
@@ -6438,7 +7168,7 @@ extension DevOpsAgent {
             try self.validate(self.region, name: "region", parent: name, pattern: "^(\\*|[a-z]{2,4}(-[a-z]+)+-\\d+)$")
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 255)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
-            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -6489,21 +7219,26 @@ extension DevOpsAgent {
     }
 
     public struct ScheduleCondition: AWSEncodableShape & AWSDecodableShape {
-        /// The schedule expression
-        public let expression: String
+        /// EventBridge cron or rate expression. Required for existing request and response compatibility. For a structured schedule response, this is the expression derived by Backlog.
+        public let expression: String?
+        /// Structured schedule source of truth (cron | timeRange). On CreateTrigger supply exactly one of spec or expression. Present in responses together with the derived expression for structured triggers.
+        public let spec: ScheduleSpec?
 
         @inlinable
-        public init(expression: String) {
+        public init(expression: String? = nil, spec: ScheduleSpec? = nil) {
             self.expression = expression
+            self.spec = spec
         }
 
         public func validate(name: String) throws {
             try self.validate(self.expression, name: "expression", parent: name, max: 256)
             try self.validate(self.expression, name: "expression", parent: name, min: 1)
+            try self.spec?.validate(name: "\(name).spec")
         }
 
         private enum CodingKeys: String, CodingKey {
             case expression = "expression"
+            case spec = "spec"
         }
     }
 
@@ -7067,7 +7802,7 @@ extension DevOpsAgent {
         public func validate(name: String) throws {
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 255)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
-            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -7169,10 +7904,10 @@ extension DevOpsAgent {
         public func validate(name: String) throws {
             try self.validate(self.agentElevatedRoleArn, name: "agentElevatedRoleArn", parent: name, max: 255)
             try self.validate(self.agentElevatedRoleArn, name: "agentElevatedRoleArn", parent: name, min: 1)
-            try self.validate(self.agentElevatedRoleArn, name: "agentElevatedRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.agentElevatedRoleArn, name: "agentElevatedRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
             try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, max: 255)
             try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, min: 1)
-            try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, pattern: "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
+            try self.validate(self.assumableRoleArn, name: "assumableRoleArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -7182,6 +7917,60 @@ extension DevOpsAgent {
             case agentElevatedRoleArnStatus = "agentElevatedRoleArnStatus"
             case assumableRoleArn = "assumableRoleArn"
             case externalId = "externalId"
+        }
+    }
+
+    public struct SourceAwsOrgConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The account type for this configuration. For Amazon Web Services Organization-level configurations, this value is source.
+        public let accountType: SourceAccountType
+        /// The current deployment state of the Amazon Web Services Organization-wide source configuration.
+        public let deploymentState: OrgSourceDeploymentState?
+        /// The organizational units within the Amazon Web Services Organization that are targeted for source monitoring.
+        public let organizationalUnit: SourceAwsOrgUnit
+
+        @inlinable
+        public init(accountType: SourceAccountType, deploymentState: OrgSourceDeploymentState? = nil, organizationalUnit: SourceAwsOrgUnit) {
+            self.accountType = accountType
+            self.deploymentState = deploymentState
+            self.organizationalUnit = organizationalUnit
+        }
+
+        public func validate(name: String) throws {
+            try self.deploymentState?.validate(name: "\(name).deploymentState")
+            try self.organizationalUnit.validate(name: "\(name).organizationalUnit")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountType = "accountType"
+            case deploymentState = "deploymentState"
+            case organizationalUnit = "organizationalUnit"
+        }
+    }
+
+    public struct SourceAwsOrgUnit: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Web Services account IDs that belong to this organizational unit and are targeted for source monitoring.
+        public let accountIds: [String]?
+        /// The identifier of the Organizations organizational unit.
+        public let organizationalUnitId: String
+
+        @inlinable
+        public init(accountIds: [String]? = nil, organizationalUnitId: String) {
+            self.accountIds = accountIds
+            self.organizationalUnitId = organizationalUnitId
+        }
+
+        public func validate(name: String) throws {
+            try self.accountIds?.forEach {
+                try validate($0, name: "accountIds[]", parent: name, pattern: "^\\d{12}$")
+            }
+            try self.validate(self.accountIds, name: "accountIds", parent: name, max: 1000)
+            try self.validate(self.accountIds, name: "accountIds", parent: name, min: 1)
+            try self.validate(self.organizationalUnitId, name: "organizationalUnitId", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountIds = "accountIds"
+            case organizationalUnitId = "organizationalUnitId"
         }
     }
 
@@ -7345,6 +8134,37 @@ extension DevOpsAgent {
         }
     }
 
+    public struct TimeRangeSchedule: AWSEncodableShape & AWSDecodableShape {
+        /// How the window recurs
+        public let recurrence: Recurrence
+        /// Earliest time of day the trigger may fire
+        public let startAfter: String
+        /// Latest time of day the trigger may fire
+        public let startBefore: String
+
+        @inlinable
+        public init(recurrence: Recurrence, startAfter: String, startBefore: String) {
+            self.recurrence = recurrence
+            self.startAfter = startAfter
+            self.startBefore = startBefore
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.startAfter, name: "startAfter", parent: name, max: 5)
+            try self.validate(self.startAfter, name: "startAfter", parent: name, min: 5)
+            try self.validate(self.startAfter, name: "startAfter", parent: name, pattern: "^([01]\\d|2[0-3]):[0-5]\\d$")
+            try self.validate(self.startBefore, name: "startBefore", parent: name, max: 5)
+            try self.validate(self.startBefore, name: "startBefore", parent: name, min: 5)
+            try self.validate(self.startBefore, name: "startBefore", parent: name, pattern: "^([01]\\d|2[0-3]):[0-5]\\d$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case recurrence = "recurrence"
+            case startAfter = "startAfter"
+            case startBefore = "startBefore"
+        }
+    }
+
     public struct Trigger: AWSDecodableShape {
         /// The action this Trigger performs when it fires
         public let action: AWSDocument
@@ -7448,6 +8268,8 @@ extension DevOpsAgent {
     public struct UpdateAgentSpaceInput: AWSEncodableShape {
         /// The unique identifier of the AgentSpace
         public let agentSpaceId: String
+        /// Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.
+        public let awsSourceMode: AwsSourceMode?
         /// The updated description of the AgentSpace.
         public let description: String?
         /// The updated locale for the AgentSpace, which determines the language used in agent responses.
@@ -7458,8 +8280,9 @@ extension DevOpsAgent {
         public let preferences: [AgentSpacePreferenceKey: Bool]?
 
         @inlinable
-        public init(agentSpaceId: String, description: String? = nil, locale: String? = nil, name: String? = nil, preferences: [AgentSpacePreferenceKey: Bool]? = nil) {
+        public init(agentSpaceId: String, awsSourceMode: AwsSourceMode? = nil, description: String? = nil, locale: String? = nil, name: String? = nil, preferences: [AgentSpacePreferenceKey: Bool]? = nil) {
             self.agentSpaceId = agentSpaceId
+            self.awsSourceMode = awsSourceMode
             self.description = description
             self.locale = locale
             self.name = name
@@ -7470,6 +8293,7 @@ extension DevOpsAgent {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentSpaceId, key: "agentSpaceId")
+            try container.encodeIfPresent(self.awsSourceMode, forKey: .awsSourceMode)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.locale, forKey: .locale)
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -7491,6 +8315,7 @@ extension DevOpsAgent {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case awsSourceMode = "awsSourceMode"
             case description = "description"
             case locale = "locale"
             case name = "name"
@@ -7831,6 +8656,78 @@ extension DevOpsAgent {
 
         private enum CodingKeys: String, CodingKey {
             case task = "task"
+        }
+    }
+
+    public struct UpdateChatRequest: AWSEncodableShape {
+        /// The unique identifier of the agent space that contains the chat execution to update.
+        public let agentSpaceId: String
+        /// The archive status to set for the chat execution. Use this parameter to archive the chat execution, hiding it from the default chat list, or to unarchive it, restoring it to the default chat list.
+        public let archiveStatus: ChatArchiveStatus?
+        /// A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+        public let clientToken: String?
+        /// The unique identifier of the chat execution to update.
+        public let executionId: String
+        /// The new summary to set for the chat execution.
+        public let summary: String?
+
+        @inlinable
+        public init(agentSpaceId: String, archiveStatus: ChatArchiveStatus? = nil, clientToken: String? = UpdateChatRequest.idempotencyToken(), executionId: String, summary: String? = nil) {
+            self.agentSpaceId = agentSpaceId
+            self.archiveStatus = archiveStatus
+            self.clientToken = clientToken
+            self.executionId = executionId
+            self.summary = summary
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.agentSpaceId, key: "agentSpaceId")
+            try container.encodeIfPresent(self.archiveStatus, forKey: .archiveStatus)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            request.encodePath(self.executionId, key: "executionId")
+            try container.encodeIfPresent(self.summary, forKey: .summary)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentSpaceId, name: "agentSpaceId", parent: name, max: 2048)
+            try self.validate(self.agentSpaceId, name: "agentSpaceId", parent: name, min: 1)
+            try self.validate(self.executionId, name: "executionId", parent: name, max: 128)
+            try self.validate(self.executionId, name: "executionId", parent: name, min: 1)
+            try self.validate(self.executionId, name: "executionId", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archiveStatus = "archiveStatus"
+            case clientToken = "clientToken"
+            case summary = "summary"
+        }
+    }
+
+    public struct UpdateChatResponse: AWSDecodableShape {
+        /// The archive status of the chat execution after the update.
+        public let archiveStatus: ChatArchiveStatus
+        /// The unique identifier of the updated chat execution.
+        public let executionId: String
+        /// The summary of the chat execution after the update.
+        public let summary: String?
+        /// The date and time at which the chat execution was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(archiveStatus: ChatArchiveStatus, executionId: String, summary: String? = nil, updatedAt: Date) {
+            self.archiveStatus = archiveStatus
+            self.executionId = executionId
+            self.summary = summary
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archiveStatus = "archiveStatus"
+            case executionId = "executionId"
+            case summary = "summary"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -8248,6 +9145,20 @@ extension DevOpsAgent {
         }
     }
 
+    public struct WeeklyRecurrence: AWSEncodableShape & AWSDecodableShape {
+        /// Day of week the window recurs on
+        public let dayOfWeek: DayOfWeek
+
+        @inlinable
+        public init(dayOfWeek: DayOfWeek) {
+            self.dayOfWeek = dayOfWeek
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dayOfWeek = "dayOfWeek"
+        }
+    }
+
     public struct AdditionalServiceRegistrationStep: AWSDecodableShape {
         /// OAuth authorization step required.
         public let oauth: OAuthAdditionalStepDetails?
@@ -8291,6 +9202,24 @@ extension DevOpsAgent {
 
         private enum CodingKeys: String, CodingKey {
             case oAuthClientCredentials = "oAuthClientCredentials"
+        }
+    }
+
+    public struct NetworkAccessConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Private network access to the resource inside a VPC, using a private connection.
+        public let privateAccess: PrivateNetworkAccess?
+
+        @inlinable
+        public init(privateAccess: PrivateNetworkAccess? = nil) {
+            self.privateAccess = privateAccess
+        }
+
+        public func validate(name: String) throws {
+            try self.privateAccess?.validate(name: "\(name).privateAccess")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case privateAccess = "privateAccess"
         }
     }
 
@@ -8349,7 +9278,7 @@ extension DevOpsAgent {
     }
 
     public struct TriggerCondition: AWSEncodableShape & AWSDecodableShape {
-        /// Time-based firing condition
+        /// Schedule-based firing condition. On CreateTrigger supply exactly one of the schedule condition's expression or spec.
         public let schedule: ScheduleCondition?
 
         @inlinable
@@ -8376,7 +9305,7 @@ public struct DevOpsAgentErrorType: AWSErrorType, Decodable {
         /// Access to the requested resource is denied due to insufficient permissions.
         case accessDeniedException
         /// The request conflicts with the current state of the resource.
-        case conflictException
+        case conflictException(DevOpsAgent.ConflictException)
         /// This exception is thrown when the content size exceeds the allowed limit.
         case contentSizeExceededException
         /// Calls to the customer Identity Center have failed
@@ -8404,7 +9333,9 @@ public struct DevOpsAgentErrorType: AWSErrorType, Decodable {
         let responseError = try singleValueContainer.decode(AWSResponseError.self)
         switch responseError.errorCode {
         case "AccessDeniedException": self.error = .accessDeniedException
-        case "ConflictException": self.error = .conflictException
+        case "ConflictException":
+            let context = try singleValueContainer.decode(DevOpsAgent.ConflictException.self)
+            self.error = .conflictException(context)
         case "ContentSizeExceededException": self.error = .contentSizeExceededException
         case "IdentityCenterServiceException":
             let context = try singleValueContainer.decode(DevOpsAgent.IdentityCenterServiceException.self)

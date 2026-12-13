@@ -147,6 +147,16 @@ extension SageMaker {
         @inlinable public static var speculativeDecoding: Self { .init(rawValue: "SpeculativeDecoding") }
     }
 
+    public struct AccessControlStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
+    }
+
     public struct AccountDefaultStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -918,6 +928,46 @@ extension SageMaker {
         @inlinable public static var transform: Self { .init(rawValue: "AWS::SageMaker::TransformJob") }
     }
 
+    public struct CapacityReservationEndpointSharing: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var multipleEndpoints: Self { .init(rawValue: "MultipleEndpoints") }
+        @inlinable public static var singleEndpoint: Self { .init(rawValue: "SingleEndpoint") }
+    }
+
+    public struct CapacityReservationFilterName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var status: Self { .init(rawValue: "Status") }
+    }
+
+    public struct CapacityReservationMatchCriteria: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var open: Self { .init(rawValue: "Open") }
+        @inlinable public static var targeted: Self { .init(rawValue: "Targeted") }
+    }
+
+    public struct CapacityReservationOptInStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "Active") }
+        @inlinable public static var inactive: Self { .init(rawValue: "Inactive") }
+        @inlinable public static var pending: Self { .init(rawValue: "Pending") }
+    }
+
     public struct CapacityReservationPreference: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -925,6 +975,27 @@ extension SageMaker {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var capacityReservationsOnly: Self { .init(rawValue: "capacity-reservations-only") }
+    }
+
+    public struct CapacityReservationResourceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var endpoints: Self { .init(rawValue: "Endpoints") }
+        @inlinable public static var hyperpodClusters: Self { .init(rawValue: "HyperPodClusters") }
+    }
+
+    public struct CapacityReservationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "Active") }
+        @inlinable public static var expired: Self { .init(rawValue: "Expired") }
+        @inlinable public static var scheduled: Self { .init(rawValue: "Scheduled") }
     }
 
     public struct CapacityReservationType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1058,6 +1129,16 @@ extension SageMaker {
         @inlinable public static var yoruba: Self { .init(rawValue: "yo") }
     }
 
+    public struct CleanupFailureErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var clientError: Self { .init(rawValue: "ClientError") }
+        @inlinable public static var internalFailure: Self { .init(rawValue: "InternalFailure") }
+    }
+
     public struct ClusterAutoScalerType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1159,7 +1240,9 @@ extension SageMaker {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var attachInProgress: Self { .init(rawValue: "AttachInProgress") }
         @inlinable public static var deepHealthCheckInProgress: Self { .init(rawValue: "DeepHealthCheckInProgress") }
+        @inlinable public static var detachInProgress: Self { .init(rawValue: "DetachInProgress") }
         @inlinable public static var failure: Self { .init(rawValue: "Failure") }
         @inlinable public static var notFound: Self { .init(rawValue: "NotFound") }
         @inlinable public static var pending: Self { .init(rawValue: "Pending") }
@@ -1222,6 +1305,7 @@ extension SageMaker {
         @inlinable public static var mlC7GLarge: Self { .init(rawValue: "ml.c7g.large") }
         @inlinable public static var mlC7GMedium: Self { .init(rawValue: "ml.c7g.medium") }
         @inlinable public static var mlC7GXlarge: Self { .init(rawValue: "ml.c7g.xlarge") }
+        @inlinable public static var mlC8A16Xlarge: Self { .init(rawValue: "ml.c8a.16xlarge") }
         @inlinable public static var mlC8G12Xlarge: Self { .init(rawValue: "ml.c8g.12xlarge") }
         @inlinable public static var mlC8G16Xlarge: Self { .init(rawValue: "ml.c8g.16xlarge") }
         @inlinable public static var mlC8G24Xlarge: Self { .init(rawValue: "ml.c8g.24xlarge") }
@@ -1335,6 +1419,7 @@ extension SageMaker {
         @inlinable public static var mlM7I8Xlarge: Self { .init(rawValue: "ml.m7i.8xlarge") }
         @inlinable public static var mlM7ILarge: Self { .init(rawValue: "ml.m7i.large") }
         @inlinable public static var mlM7IXlarge: Self { .init(rawValue: "ml.m7i.xlarge") }
+        @inlinable public static var mlM8A16Xlarge: Self { .init(rawValue: "ml.m8a.16xlarge") }
         @inlinable public static var mlM8G12Xlarge: Self { .init(rawValue: "ml.m8g.12xlarge") }
         @inlinable public static var mlM8G16Xlarge: Self { .init(rawValue: "ml.m8g.16xlarge") }
         @inlinable public static var mlM8G24Xlarge: Self { .init(rawValue: "ml.m8g.24xlarge") }
@@ -1423,12 +1508,53 @@ extension SageMaker {
         @inlinable public static var none: Self { .init(rawValue: "None") }
     }
 
+    public struct ClusterOnDrainTimeout: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var force: Self { .init(rawValue: "Force") }
+        @inlinable public static var skip: Self { .init(rawValue: "Skip") }
+    }
+
+    public struct ClusterOperationSortBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var creationTime: Self { .init(rawValue: "CreationTime") }
+    }
+
+    public struct ClusterOperationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var done: Self { .init(rawValue: "Done") }
+        @inlinable public static var inProgress: Self { .init(rawValue: "InProgress") }
+        @inlinable public static var superseded: Self { .init(rawValue: "Superseded") }
+    }
+
+    public struct ClusterOperationType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var dhc: Self { .init(rawValue: "DeepHealthCheck") }
+        @inlinable public static var scaling: Self { .init(rawValue: "Scaling") }
+    }
+
     public struct ClusterPatchingStrategy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var drainFirst: Self { .init(rawValue: "DrainFirst") }
         @inlinable public static var whenAllIdle: Self { .init(rawValue: "WhenAllIdle") }
         @inlinable public static var whenIdle: Self { .init(rawValue: "WhenIdle") }
     }
@@ -1618,6 +1744,17 @@ extension SageMaker {
         @inlinable public static var snowflake: Self { .init(rawValue: "Snowflake") }
     }
 
+    public struct DatabaseConfigurationRollbackStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var notApplicable: Self { .init(rawValue: "NotApplicable") }
+        @inlinable public static var revertFailed: Self { .init(rawValue: "RevertFailed") }
+        @inlinable public static var reverted: Self { .init(rawValue: "Reverted") }
+    }
+
     public struct DeepHealthCheckType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1626,6 +1763,7 @@ extension SageMaker {
 
         @inlinable public static var instanceConnectivity: Self { .init(rawValue: "InstanceConnectivity") }
         @inlinable public static var instanceStress: Self { .init(rawValue: "InstanceStress") }
+        @inlinable public static var multiNodeTrainingValidation: Self { .init(rawValue: "MultiNodeTrainingValidation") }
     }
 
     public struct DetailedAlgorithmStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1849,6 +1987,38 @@ extension SageMaker {
         @inlinable public static var stopping: Self { .init(rawValue: "Stopping") }
     }
 
+    public struct ExtensionHealthIssueCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var accessDenied: Self { .init(rawValue: "AccessDenied") }
+        @inlinable public static var configurationConflict: Self { .init(rawValue: "ConfigurationConflict") }
+        @inlinable public static var dependencyUnreachable: Self { .init(rawValue: "DependencyUnreachable") }
+        @inlinable public static var extensionUnhealthy: Self { .init(rawValue: "ExtensionUnhealthy") }
+        @inlinable public static var internalFailure: Self { .init(rawValue: "InternalFailure") }
+        @inlinable public static var invalidConfiguration: Self { .init(rawValue: "InvalidConfiguration") }
+        @inlinable public static var other: Self { .init(rawValue: "Other") }
+        @inlinable public static var resourceNotFound: Self { .init(rawValue: "ResourceNotFound") }
+    }
+
+    public struct ExtensionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "Active") }
+        @inlinable public static var createFailed: Self { .init(rawValue: "CreateFailed") }
+        @inlinable public static var creating: Self { .init(rawValue: "Creating") }
+        @inlinable public static var degraded: Self { .init(rawValue: "Degraded") }
+        @inlinable public static var deleteFailed: Self { .init(rawValue: "DeleteFailed") }
+        @inlinable public static var deleting: Self { .init(rawValue: "Deleting") }
+        @inlinable public static var updateFailed: Self { .init(rawValue: "UpdateFailed") }
+        @inlinable public static var updating: Self { .init(rawValue: "Updating") }
+    }
+
     public struct FailureHandlingPolicy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1983,6 +2153,17 @@ extension SageMaker {
         @inlinable public static var initializing: Self { .init(rawValue: "Initializing") }
     }
 
+    public struct ForEachStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        @inlinable public static var stopped: Self { .init(rawValue: "Stopped") }
+        @inlinable public static var succeeded: Self { .init(rawValue: "Succeeded") }
+    }
+
     public struct Framework: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1998,6 +2179,62 @@ extension SageMaker {
         @inlinable public static var tensorflow: Self { .init(rawValue: "TENSORFLOW") }
         @inlinable public static var tflite: Self { .init(rawValue: "TFLITE") }
         @inlinable public static var xgboost: Self { .init(rawValue: "XGBOOST") }
+    }
+
+    public struct GlobalInferenceGatewayFilterName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Filter by the status of the global inference gateway.
+        @inlinable public static var status: Self { .init(rawValue: "Status") }
+    }
+
+    public struct GlobalInferenceGatewayMemberFilterName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Filter by the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster.
+        @inlinable public static var clusterArn: Self { .init(rawValue: "ClusterArn") }
+        /// Filter by the status of the in-cluster inference gateway.
+        @inlinable public static var status: Self { .init(rawValue: "Status") }
+    }
+
+    public struct GlobalInferenceGatewayMemberStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The in-cluster inference gateway is added and receives requests.
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        /// The in-cluster inference gateway is being added and doesn't receive requests yet.
+        @inlinable public static var adding: Self { .init(rawValue: "ADDING") }
+        /// Adding or removing the in-cluster inference gateway failed. For details, see FailureReason. After you fix the cause, remove the in-cluster inference gateway and add it again.
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        /// The in-cluster inference gateway is being removed.
+        @inlinable public static var removing: Self { .init(rawValue: "REMOVING") }
+    }
+
+    public struct GlobalInferenceGatewayStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The global inference gateway is serving requests, and no operation is in progress.
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        /// The global inference gateway is being created. Don't send inference requests to it yet.
+        @inlinable public static var creating: Self { .init(rawValue: "CREATING") }
+        /// The global inference gateway is being deleted.
+        @inlinable public static var deleting: Self { .init(rawValue: "DELETING") }
+        /// The global inference gateway failed. For details, see FailureReason.
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        /// An update, add, or remove operation is in progress. The global inference gateway continues to serve requests.
+        @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
     }
 
     public struct HomeEfsFileSystemCreation: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2365,6 +2602,36 @@ extension SageMaker {
         @inlinable public static var shadowMode: Self { .init(rawValue: "ShadowMode") }
     }
 
+    public struct InferenceRouterRoutingPreference: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Prefer destinations by instance type first and by Region second. Supported only for asynchronous routing targets.
+        @inlinable public static var instancePoolOrder: Self { .init(rawValue: "InstancePoolOrder") }
+        /// Use destinations in the inference router's own Region first. When the request leaves the Region, the router spreads it across healthy destinations in other Regions.
+        @inlinable public static var localRegionFirst: Self { .init(rawValue: "LocalRegionFirst") }
+    }
+
+    public struct InferenceRouterStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The inference router is being created.
+        @inlinable public static var creating: Self { .init(rawValue: "Creating") }
+        /// The inference router is being deleted.
+        @inlinable public static var deleting: Self { .init(rawValue: "Deleting") }
+        /// The inference router's latest change couldn't be applied. For the reason, see StatusReason.
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        /// The inference router's latest change has been applied, and the router is ready.
+        @inlinable public static var inService: Self { .init(rawValue: "InService") }
+        /// An update to the inference router is being applied.
+        @inlinable public static var updating: Self { .init(rawValue: "Updating") }
+    }
+
     public struct InputMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -2605,6 +2872,11 @@ extension SageMaker {
 
         @inlinable public static var agentRft: Self { .init(rawValue: "AgentRFT") }
         @inlinable public static var agentRftEvaluation: Self { .init(rawValue: "AgentRFTEvaluation") }
+        @inlinable public static var dataQualityEvaluation: Self { .init(rawValue: "DataQualityEvaluation") }
+        @inlinable public static var dataTransformation: Self { .init(rawValue: "DataTransformation") }
+        @inlinable public static var gapAnalysis: Self { .init(rawValue: "GapAnalysis") }
+        @inlinable public static var genAiEvaluation: Self { .init(rawValue: "GenAIEvaluation") }
+        @inlinable public static var syntheticDataGeneration: Self { .init(rawValue: "SyntheticDataGeneration") }
     }
 
     public struct JobSecondaryStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2618,16 +2890,24 @@ extension SageMaker {
         @inlinable public static var deleting: Self { .init(rawValue: "Deleting") }
         @inlinable public static var downloading: Self { .init(rawValue: "Downloading") }
         @inlinable public static var evaluating: Self { .init(rawValue: "Evaluating") }
+        @inlinable public static var executing: Self { .init(rawValue: "Executing") }
         @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        @inlinable public static var finalizing: Self { .init(rawValue: "Finalizing") }
+        @inlinable public static var generating: Self { .init(rawValue: "Generating") }
         @inlinable public static var interrupted: Self { .init(rawValue: "Interrupted") }
         @inlinable public static var maxRuntimeExceeded: Self { .init(rawValue: "MaxRuntimeExceeded") }
+        @inlinable public static var partialGeneration: Self { .init(rawValue: "PartialGeneration") }
         @inlinable public static var pending: Self { .init(rawValue: "Pending") }
+        @inlinable public static var preparing: Self { .init(rawValue: "Preparing") }
+        @inlinable public static var publishing: Self { .init(rawValue: "Publishing") }
         @inlinable public static var restarting: Self { .init(rawValue: "Restarting") }
         @inlinable public static var starting: Self { .init(rawValue: "Starting") }
         @inlinable public static var stopped: Self { .init(rawValue: "Stopped") }
         @inlinable public static var stopping: Self { .init(rawValue: "Stopping") }
         @inlinable public static var training: Self { .init(rawValue: "Training") }
+        @inlinable public static var transforming: Self { .init(rawValue: "Transforming") }
         @inlinable public static var uploading: Self { .init(rawValue: "Uploading") }
+        @inlinable public static var validating: Self { .init(rawValue: "Validating") }
     }
 
     public struct JobStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2689,6 +2969,52 @@ extension SageMaker {
         @inlinable public static var failed: Self { .init(rawValue: "Failed") }
         @inlinable public static var inProgress: Self { .init(rawValue: "InProgress") }
         @inlinable public static var successful: Self { .init(rawValue: "Successful") }
+    }
+
+    public struct LeaderboardCandidateProducer: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The result was produced by a source other than MLflow.
+        @inlinable public static var external: Self { .init(rawValue: "EXTERNAL") }
+        /// The result was produced by MLflow.
+        @inlinable public static var mlflow: Self { .init(rawValue: "MLFLOW") }
+    }
+
+    public struct LeaderboardSortBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Sort by when the candidate was added to the leaderboard.
+        @inlinable public static var creationTime: Self { .init(rawValue: "CREATION_TIME") }
+        /// Sort by the value of the metric in SortMetric from each candidate's most recent evaluation run.
+        @inlinable public static var metric: Self { .init(rawValue: "METRIC") }
+    }
+
+    public struct LeaderboardSortOrder: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Ascending order.
+        @inlinable public static var ascending: Self { .init(rawValue: "ASCENDING") }
+        /// Descending order.
+        @inlinable public static var descending: Self { .init(rawValue: "DESCENDING") }
+    }
+
+    public struct LeaderboardType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// A leaderboard that ranks your own models. Each candidate has a CustomerModelConfig.
+        @inlinable public static var customerModel: Self { .init(rawValue: "CUSTOMER_MODEL") }
     }
 
     public struct LifecycleManagement: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2962,6 +3288,7 @@ extension SageMaker {
         @inlinable public static var lakeraGuard: Self { .init(rawValue: "LakeraGuard") }
         @inlinable public static var modelEvaluation: Self { .init(rawValue: "ModelEvaluation") }
         @inlinable public static var models: Self { .init(rawValue: "Models") }
+        @inlinable public static var optimizer: Self { .init(rawValue: "Optimizer") }
         @inlinable public static var performanceEvaluation: Self { .init(rawValue: "PerformanceEvaluation") }
         @inlinable public static var pipelines: Self { .init(rawValue: "Pipelines") }
         @inlinable public static var projects: Self { .init(rawValue: "Projects") }
@@ -3123,6 +3450,84 @@ extension SageMaker {
         @inlinable public static var framework: Self { .init(rawValue: "Framework") }
         @inlinable public static var frameworkversion: Self { .init(rawValue: "FrameworkVersion") }
         @inlinable public static var task: Self { .init(rawValue: "Task") }
+    }
+
+    public struct ModelMonitorConfigStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The configuration is enabled and runs on its schedule.
+        @inlinable public static var active: Self { .init(rawValue: "Active") }
+        /// The configuration is being created.
+        @inlinable public static var creating: Self { .init(rawValue: "Creating") }
+        /// The configuration couldn't be deleted. For details, see StatusReason.
+        @inlinable public static var deleteFailed: Self { .init(rawValue: "DeleteFailed") }
+        /// The configuration is being deleted.
+        @inlinable public static var deleting: Self { .init(rawValue: "Deleting") }
+        /// The configuration failed. For details, see StatusReason.
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        /// The configuration is paused. Its schedule is kept, but the configuration doesn't run.
+        @inlinable public static var inactive: Self { .init(rawValue: "Inactive") }
+        /// The configuration is being updated.
+        @inlinable public static var updating: Self { .init(rawValue: "Updating") }
+    }
+
+    public struct ModelMonitorExecutionReasonCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Every sampled trace reached a scorer, but every scorer abstained, so there's no gradeable score.
+        @inlinable public static var allUnevaluable: Self { .init(rawValue: "AllUnevaluable") }
+        /// Most of the records in the window couldn't be parsed, so too few usable spans remained to score.
+        @inlinable public static var mostlyUnparsable: Self { .init(rawValue: "MostlyUnparsable") }
+        /// No traces were found in the window.
+        @inlinable public static var noTraffic: Self { .init(rawValue: "NoTraffic") }
+        /// The records were parsed, but they produced no usable span content for the window.
+        @inlinable public static var noUsableSpans: Self { .init(rawValue: "NoUsableSpans") }
+        /// Complete traces were available, but sampling excluded all of them for the window.
+        @inlinable public static var samplingExcludedAll: Self { .init(rawValue: "SamplingExcludedAll") }
+        /// Spans were received, but none had a trace ID, so none could be grouped into a trace.
+        @inlinable public static var spansMissingTraceId: Self { .init(rawValue: "SpansMissingTraceId") }
+        /// None of the records in the window could be parsed in the configured trace format.
+        @inlinable public static var traceFormatNotSupported: Self { .init(rawValue: "TraceFormatNotSupported") }
+        /// Traces were assembled, but none had a captured response, so none could be sampled.
+        @inlinable public static var tracesIncomplete: Self { .init(rawValue: "TracesIncomplete") }
+    }
+
+    public struct ModelMonitorExecutionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The execution completed.
+        @inlinable public static var completed: Self { .init(rawValue: "Completed") }
+        /// The execution failed.
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        /// The execution is in progress.
+        @inlinable public static var inProgress: Self { .init(rawValue: "InProgress") }
+        /// The execution is pending.
+        @inlinable public static var pending: Self { .init(rawValue: "Pending") }
+        /// The execution stopped.
+        @inlinable public static var stopped: Self { .init(rawValue: "Stopped") }
+        /// The execution is stopping.
+        @inlinable public static var stopping: Self { .init(rawValue: "Stopping") }
+    }
+
+    public struct ModelMonitorTargetType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// An Amazon Bedrock model.
+        @inlinable public static var bedrockModel: Self { .init(rawValue: "BedrockModel") }
+        /// A SageMaker AI endpoint.
+        @inlinable public static var sagemakerEndpoint: Self { .init(rawValue: "SageMakerEndpoint") }
     }
 
     public struct ModelPackageGroupSortBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -3329,6 +3734,18 @@ extension SageMaker {
         @inlinable public static var modelBias: Self { .init(rawValue: "ModelBias") }
         @inlinable public static var modelExplainability: Self { .init(rawValue: "ModelExplainability") }
         @inlinable public static var modelQuality: Self { .init(rawValue: "ModelQuality") }
+    }
+
+    public struct MoveClusterNodesErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var invalidNodeStatus: Self { .init(rawValue: "InvalidNodeStatus") }
+        @inlinable public static var nodeIdInUse: Self { .init(rawValue: "NodeIdInUse") }
+        @inlinable public static var nodeIdNotFound: Self { .init(rawValue: "NodeIdNotFound") }
+        @inlinable public static var nodeInstanceTypeMismatch: Self { .init(rawValue: "NodeInstanceTypeMismatch") }
     }
 
     public struct NodeUnavailabilityType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -3625,11 +4042,23 @@ extension SageMaker {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        /// The pipeline completed all reachable work after one or more steps failed. Every failed step was handled by a scheduled downstream step whose trigger is Failed or Any.
+        @inlinable public static var completedWithFailures: Self { .init(rawValue: "CompletedWithFailures") }
         @inlinable public static var executing: Self { .init(rawValue: "Executing") }
         @inlinable public static var failed: Self { .init(rawValue: "Failed") }
         @inlinable public static var stopped: Self { .init(rawValue: "Stopped") }
         @inlinable public static var stopping: Self { .init(rawValue: "Stopping") }
         @inlinable public static var succeeded: Self { .init(rawValue: "Succeeded") }
+    }
+
+    public struct PipelineManagedBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var aws: Self { .init(rawValue: "AWS") }
+        @inlinable public static var customer: Self { .init(rawValue: "CUSTOMER") }
     }
 
     public struct PipelineStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -3693,6 +4122,12 @@ extension SageMaker {
         @inlinable public static var mlC7I48Xlarge: Self { .init(rawValue: "ml.c7i.48xlarge") }
         @inlinable public static var mlC7I4Xlarge: Self { .init(rawValue: "ml.c7i.4xlarge") }
         @inlinable public static var mlC7I8Xlarge: Self { .init(rawValue: "ml.c7i.8xlarge") }
+        @inlinable public static var mlC7IFlex12Xlarge: Self { .init(rawValue: "ml.c7i-flex.12xlarge") }
+        @inlinable public static var mlC7IFlex16Xlarge: Self { .init(rawValue: "ml.c7i-flex.16xlarge") }
+        @inlinable public static var mlC7IFlex2Xlarge: Self { .init(rawValue: "ml.c7i-flex.2xlarge") }
+        @inlinable public static var mlC7IFlex4Xlarge: Self { .init(rawValue: "ml.c7i-flex.4xlarge") }
+        @inlinable public static var mlC7IFlex8Xlarge: Self { .init(rawValue: "ml.c7i-flex.8xlarge") }
+        @inlinable public static var mlC7IFlexXlarge: Self { .init(rawValue: "ml.c7i-flex.xlarge") }
         @inlinable public static var mlC7ILarge: Self { .init(rawValue: "ml.c7i.large") }
         @inlinable public static var mlC7IXlarge: Self { .init(rawValue: "ml.c7i.xlarge") }
         @inlinable public static var mlC8I12Xlarge: Self { .init(rawValue: "ml.c8i.12xlarge") }
@@ -3704,6 +4139,12 @@ extension SageMaker {
         @inlinable public static var mlC8I4Xlarge: Self { .init(rawValue: "ml.c8i.4xlarge") }
         @inlinable public static var mlC8I8Xlarge: Self { .init(rawValue: "ml.c8i.8xlarge") }
         @inlinable public static var mlC8I96Xlarge: Self { .init(rawValue: "ml.c8i.96xlarge") }
+        @inlinable public static var mlC8IFlex12Xlarge: Self { .init(rawValue: "ml.c8i-flex.12xlarge") }
+        @inlinable public static var mlC8IFlex16Xlarge: Self { .init(rawValue: "ml.c8i-flex.16xlarge") }
+        @inlinable public static var mlC8IFlex2Xlarge: Self { .init(rawValue: "ml.c8i-flex.2xlarge") }
+        @inlinable public static var mlC8IFlex4Xlarge: Self { .init(rawValue: "ml.c8i-flex.4xlarge") }
+        @inlinable public static var mlC8IFlex8Xlarge: Self { .init(rawValue: "ml.c8i-flex.8xlarge") }
+        @inlinable public static var mlC8IFlexXlarge: Self { .init(rawValue: "ml.c8i-flex.xlarge") }
         @inlinable public static var mlC8IXlarge: Self { .init(rawValue: "ml.c8i.xlarge") }
         @inlinable public static var mlG4Dn12Xlarge: Self { .init(rawValue: "ml.g4dn.12xlarge") }
         @inlinable public static var mlG4Dn16Xlarge: Self { .init(rawValue: "ml.g4dn.16xlarge") }
@@ -3774,6 +4215,13 @@ extension SageMaker {
         @inlinable public static var mlM7I48Xlarge: Self { .init(rawValue: "ml.m7i.48xlarge") }
         @inlinable public static var mlM7I4Xlarge: Self { .init(rawValue: "ml.m7i.4xlarge") }
         @inlinable public static var mlM7I8Xlarge: Self { .init(rawValue: "ml.m7i.8xlarge") }
+        @inlinable public static var mlM7IFlex12Xlarge: Self { .init(rawValue: "ml.m7i-flex.12xlarge") }
+        @inlinable public static var mlM7IFlex16Xlarge: Self { .init(rawValue: "ml.m7i-flex.16xlarge") }
+        @inlinable public static var mlM7IFlex2Xlarge: Self { .init(rawValue: "ml.m7i-flex.2xlarge") }
+        @inlinable public static var mlM7IFlex4Xlarge: Self { .init(rawValue: "ml.m7i-flex.4xlarge") }
+        @inlinable public static var mlM7IFlex8Xlarge: Self { .init(rawValue: "ml.m7i-flex.8xlarge") }
+        @inlinable public static var mlM7IFlexLarge: Self { .init(rawValue: "ml.m7i-flex.large") }
+        @inlinable public static var mlM7IFlexXlarge: Self { .init(rawValue: "ml.m7i-flex.xlarge") }
         @inlinable public static var mlM7ILarge: Self { .init(rawValue: "ml.m7i.large") }
         @inlinable public static var mlM7IXlarge: Self { .init(rawValue: "ml.m7i.xlarge") }
         @inlinable public static var mlM8I12Xlarge: Self { .init(rawValue: "ml.m8i.12xlarge") }
@@ -3785,6 +4233,13 @@ extension SageMaker {
         @inlinable public static var mlM8I4Xlarge: Self { .init(rawValue: "ml.m8i.4xlarge") }
         @inlinable public static var mlM8I8Xlarge: Self { .init(rawValue: "ml.m8i.8xlarge") }
         @inlinable public static var mlM8I96Xlarge: Self { .init(rawValue: "ml.m8i.96xlarge") }
+        @inlinable public static var mlM8IFlex12Xlarge: Self { .init(rawValue: "ml.m8i-flex.12xlarge") }
+        @inlinable public static var mlM8IFlex16Xlarge: Self { .init(rawValue: "ml.m8i-flex.16xlarge") }
+        @inlinable public static var mlM8IFlex2Xlarge: Self { .init(rawValue: "ml.m8i-flex.2xlarge") }
+        @inlinable public static var mlM8IFlex4Xlarge: Self { .init(rawValue: "ml.m8i-flex.4xlarge") }
+        @inlinable public static var mlM8IFlex8Xlarge: Self { .init(rawValue: "ml.m8i-flex.8xlarge") }
+        @inlinable public static var mlM8IFlexLarge: Self { .init(rawValue: "ml.m8i-flex.large") }
+        @inlinable public static var mlM8IFlexXlarge: Self { .init(rawValue: "ml.m8i-flex.xlarge") }
         @inlinable public static var mlM8ILarge: Self { .init(rawValue: "ml.m8i.large") }
         @inlinable public static var mlM8IXlarge: Self { .init(rawValue: "ml.m8i.xlarge") }
         @inlinable public static var mlP216Xlarge: Self { .init(rawValue: "ml.p2.16xlarge") }
@@ -3837,6 +4292,13 @@ extension SageMaker {
         @inlinable public static var mlR8I4Xlarge: Self { .init(rawValue: "ml.r8i.4xlarge") }
         @inlinable public static var mlR8I8Xlarge: Self { .init(rawValue: "ml.r8i.8xlarge") }
         @inlinable public static var mlR8I96Xlarge: Self { .init(rawValue: "ml.r8i.96xlarge") }
+        @inlinable public static var mlR8IFlex12Xlarge: Self { .init(rawValue: "ml.r8i-flex.12xlarge") }
+        @inlinable public static var mlR8IFlex16Xlarge: Self { .init(rawValue: "ml.r8i-flex.16xlarge") }
+        @inlinable public static var mlR8IFlex2Xlarge: Self { .init(rawValue: "ml.r8i-flex.2xlarge") }
+        @inlinable public static var mlR8IFlex4Xlarge: Self { .init(rawValue: "ml.r8i-flex.4xlarge") }
+        @inlinable public static var mlR8IFlex8Xlarge: Self { .init(rawValue: "ml.r8i-flex.8xlarge") }
+        @inlinable public static var mlR8IFlexLarge: Self { .init(rawValue: "ml.r8i-flex.large") }
+        @inlinable public static var mlR8IFlexXlarge: Self { .init(rawValue: "ml.r8i-flex.xlarge") }
         @inlinable public static var mlR8ILarge: Self { .init(rawValue: "ml.r8i.large") }
         @inlinable public static var mlR8IXlarge: Self { .init(rawValue: "ml.r8i.xlarge") }
         @inlinable public static var mlT32Xlarge: Self { .init(rawValue: "ml.t3.2xlarge") }
@@ -4278,6 +4740,18 @@ extension SageMaker {
         @inlinable public static var updateInProgress: Self { .init(rawValue: "UpdateInProgress") }
     }
 
+    public struct ProjectType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// A project that provisions resources from an Amazon Web Services Service Catalog product or from template providers.
+        @inlinable public static var classic: Self { .init(rawValue: "CLASSIC") }
+        /// A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard.
+        @inlinable public static var standard: Self { .init(rawValue: "STANDARD") }
+    }
+
     public struct RStudioServerProAccessStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -4450,6 +4924,18 @@ extension SageMaker {
         @inlinable public static var ultraserver: Self { .init(rawValue: "UltraServer") }
     }
 
+    public struct ResourceAssociationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "Active") }
+        @inlinable public static var deleting: Self { .init(rawValue: "Deleting") }
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        @inlinable public static var pending: Self { .init(rawValue: "Pending") }
+    }
+
     public struct ResourceCatalogSortBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -4528,12 +5014,27 @@ extension SageMaker {
         @inlinable public static var enabled: Self { .init(rawValue: "Enabled") }
     }
 
+    public struct RoutingStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The destination is serving, and the inference router can send it requests.
+        @inlinable public static var routable: Self { .init(rawValue: "Routable") }
+        /// SageMaker AI couldn't check the destination. The destination might be serving.
+        @inlinable public static var unknown: Self { .init(rawValue: "Unknown") }
+        /// The destination can't serve requests now, or it doesn't exist in your account.
+        @inlinable public static var unroutable: Self { .init(rawValue: "Unroutable") }
+    }
+
     public struct RoutingStrategy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var kvAware: Self { .init(rawValue: "KV_AWARE") }
         @inlinable public static var leastOutstandingRequests: Self { .init(rawValue: "LEAST_OUTSTANDING_REQUESTS") }
         @inlinable public static var prefixAware: Self { .init(rawValue: "PREFIX_AWARE") }
         @inlinable public static var random: Self { .init(rawValue: "RANDOM") }
@@ -4724,6 +5225,36 @@ extension SageMaker {
         @inlinable public static var none: Self { .init(rawValue: "None") }
     }
 
+    public struct SlurmHealthComponent: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var slurmdbd: Self { .init(rawValue: "Slurmdbd") }
+    }
+
+    public struct SlurmHealthReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var daemonDisabled: Self { .init(rawValue: "DaemonDisabled") }
+        @inlinable public static var daemonDown: Self { .init(rawValue: "DaemonDown") }
+        @inlinable public static var dbUnreachable: Self { .init(rawValue: "DbUnreachable") }
+    }
+
+    public struct SlurmHealthStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var healthy: Self { .init(rawValue: "Healthy") }
+        @inlinable public static var unhealthy: Self { .init(rawValue: "Unhealthy") }
+    }
+
     public struct SoftwareUpdateStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -4732,6 +5263,7 @@ extension SageMaker {
 
         @inlinable public static var failed: Self { .init(rawValue: "Failed") }
         @inlinable public static var inProgress: Self { .init(rawValue: "InProgress") }
+        @inlinable public static var partiallySucceeded: Self { .init(rawValue: "PartiallySucceeded") }
         @inlinable public static var pending: Self { .init(rawValue: "Pending") }
         @inlinable public static var rollbackComplete: Self { .init(rawValue: "RollbackComplete") }
         @inlinable public static var rollbackInProgress: Self { .init(rawValue: "RollbackInProgress") }
@@ -4915,6 +5447,17 @@ extension SageMaker {
 
         @inlinable public static var creationTime: Self { .init(rawValue: "CreationTime") }
         @inlinable public static var name: Self { .init(rawValue: "Name") }
+    }
+
+    public struct SpaceFeature: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var quickStartTemplates: Self { .init(rawValue: "QuickStartTemplates") }
+        @inlinable public static var remoteAccess: Self { .init(rawValue: "RemoteAccess") }
+        @inlinable public static var sharedSpaceCreation: Self { .init(rawValue: "SharedSpaceCreation") }
     }
 
     public struct SpaceSortKey: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -5266,6 +5809,12 @@ extension SageMaker {
         @inlinable public static var mlC7I48Xlarge: Self { .init(rawValue: "ml.c7i.48xlarge") }
         @inlinable public static var mlC7I4Xlarge: Self { .init(rawValue: "ml.c7i.4xlarge") }
         @inlinable public static var mlC7I8Xlarge: Self { .init(rawValue: "ml.c7i.8xlarge") }
+        @inlinable public static var mlC7IFlex12Xlarge: Self { .init(rawValue: "ml.c7i-flex.12xlarge") }
+        @inlinable public static var mlC7IFlex16Xlarge: Self { .init(rawValue: "ml.c7i-flex.16xlarge") }
+        @inlinable public static var mlC7IFlex2Xlarge: Self { .init(rawValue: "ml.c7i-flex.2xlarge") }
+        @inlinable public static var mlC7IFlex4Xlarge: Self { .init(rawValue: "ml.c7i-flex.4xlarge") }
+        @inlinable public static var mlC7IFlex8Xlarge: Self { .init(rawValue: "ml.c7i-flex.8xlarge") }
+        @inlinable public static var mlC7IFlexXlarge: Self { .init(rawValue: "ml.c7i-flex.xlarge") }
         @inlinable public static var mlC7ILarge: Self { .init(rawValue: "ml.c7i.large") }
         @inlinable public static var mlC7IXlarge: Self { .init(rawValue: "ml.c7i.xlarge") }
         @inlinable public static var mlC8I12Xlarge: Self { .init(rawValue: "ml.c8i.12xlarge") }
@@ -5277,6 +5826,12 @@ extension SageMaker {
         @inlinable public static var mlC8I4Xlarge: Self { .init(rawValue: "ml.c8i.4xlarge") }
         @inlinable public static var mlC8I8Xlarge: Self { .init(rawValue: "ml.c8i.8xlarge") }
         @inlinable public static var mlC8I96Xlarge: Self { .init(rawValue: "ml.c8i.96xlarge") }
+        @inlinable public static var mlC8IFlex12Xlarge: Self { .init(rawValue: "ml.c8i-flex.12xlarge") }
+        @inlinable public static var mlC8IFlex16Xlarge: Self { .init(rawValue: "ml.c8i-flex.16xlarge") }
+        @inlinable public static var mlC8IFlex2Xlarge: Self { .init(rawValue: "ml.c8i-flex.2xlarge") }
+        @inlinable public static var mlC8IFlex4Xlarge: Self { .init(rawValue: "ml.c8i-flex.4xlarge") }
+        @inlinable public static var mlC8IFlex8Xlarge: Self { .init(rawValue: "ml.c8i-flex.8xlarge") }
+        @inlinable public static var mlC8IFlexXlarge: Self { .init(rawValue: "ml.c8i-flex.xlarge") }
         @inlinable public static var mlC8IXlarge: Self { .init(rawValue: "ml.c8i.xlarge") }
         @inlinable public static var mlG4Dn12Xlarge: Self { .init(rawValue: "ml.g4dn.12xlarge") }
         @inlinable public static var mlG4Dn16Xlarge: Self { .init(rawValue: "ml.g4dn.16xlarge") }
@@ -5347,6 +5902,13 @@ extension SageMaker {
         @inlinable public static var mlM7I48Xlarge: Self { .init(rawValue: "ml.m7i.48xlarge") }
         @inlinable public static var mlM7I4Xlarge: Self { .init(rawValue: "ml.m7i.4xlarge") }
         @inlinable public static var mlM7I8Xlarge: Self { .init(rawValue: "ml.m7i.8xlarge") }
+        @inlinable public static var mlM7IFlex12Xlarge: Self { .init(rawValue: "ml.m7i-flex.12xlarge") }
+        @inlinable public static var mlM7IFlex16Xlarge: Self { .init(rawValue: "ml.m7i-flex.16xlarge") }
+        @inlinable public static var mlM7IFlex2Xlarge: Self { .init(rawValue: "ml.m7i-flex.2xlarge") }
+        @inlinable public static var mlM7IFlex4Xlarge: Self { .init(rawValue: "ml.m7i-flex.4xlarge") }
+        @inlinable public static var mlM7IFlex8Xlarge: Self { .init(rawValue: "ml.m7i-flex.8xlarge") }
+        @inlinable public static var mlM7IFlexLarge: Self { .init(rawValue: "ml.m7i-flex.large") }
+        @inlinable public static var mlM7IFlexXlarge: Self { .init(rawValue: "ml.m7i-flex.xlarge") }
         @inlinable public static var mlM7ILarge: Self { .init(rawValue: "ml.m7i.large") }
         @inlinable public static var mlM7IXlarge: Self { .init(rawValue: "ml.m7i.xlarge") }
         @inlinable public static var mlM8I12Xlarge: Self { .init(rawValue: "ml.m8i.12xlarge") }
@@ -5358,6 +5920,13 @@ extension SageMaker {
         @inlinable public static var mlM8I4Xlarge: Self { .init(rawValue: "ml.m8i.4xlarge") }
         @inlinable public static var mlM8I8Xlarge: Self { .init(rawValue: "ml.m8i.8xlarge") }
         @inlinable public static var mlM8I96Xlarge: Self { .init(rawValue: "ml.m8i.96xlarge") }
+        @inlinable public static var mlM8IFlex12Xlarge: Self { .init(rawValue: "ml.m8i-flex.12xlarge") }
+        @inlinable public static var mlM8IFlex16Xlarge: Self { .init(rawValue: "ml.m8i-flex.16xlarge") }
+        @inlinable public static var mlM8IFlex2Xlarge: Self { .init(rawValue: "ml.m8i-flex.2xlarge") }
+        @inlinable public static var mlM8IFlex4Xlarge: Self { .init(rawValue: "ml.m8i-flex.4xlarge") }
+        @inlinable public static var mlM8IFlex8Xlarge: Self { .init(rawValue: "ml.m8i-flex.8xlarge") }
+        @inlinable public static var mlM8IFlexLarge: Self { .init(rawValue: "ml.m8i-flex.large") }
+        @inlinable public static var mlM8IFlexXlarge: Self { .init(rawValue: "ml.m8i-flex.xlarge") }
         @inlinable public static var mlM8ILarge: Self { .init(rawValue: "ml.m8i.large") }
         @inlinable public static var mlM8IXlarge: Self { .init(rawValue: "ml.m8i.xlarge") }
         @inlinable public static var mlP216Xlarge: Self { .init(rawValue: "ml.p2.16xlarge") }
@@ -5419,6 +5988,13 @@ extension SageMaker {
         @inlinable public static var mlR8I4Xlarge: Self { .init(rawValue: "ml.r8i.4xlarge") }
         @inlinable public static var mlR8I8Xlarge: Self { .init(rawValue: "ml.r8i.8xlarge") }
         @inlinable public static var mlR8I96Xlarge: Self { .init(rawValue: "ml.r8i.96xlarge") }
+        @inlinable public static var mlR8IFlex12Xlarge: Self { .init(rawValue: "ml.r8i-flex.12xlarge") }
+        @inlinable public static var mlR8IFlex16Xlarge: Self { .init(rawValue: "ml.r8i-flex.16xlarge") }
+        @inlinable public static var mlR8IFlex2Xlarge: Self { .init(rawValue: "ml.r8i-flex.2xlarge") }
+        @inlinable public static var mlR8IFlex4Xlarge: Self { .init(rawValue: "ml.r8i-flex.4xlarge") }
+        @inlinable public static var mlR8IFlex8Xlarge: Self { .init(rawValue: "ml.r8i-flex.8xlarge") }
+        @inlinable public static var mlR8IFlexLarge: Self { .init(rawValue: "ml.r8i-flex.large") }
+        @inlinable public static var mlR8IFlexXlarge: Self { .init(rawValue: "ml.r8i-flex.xlarge") }
         @inlinable public static var mlR8ILarge: Self { .init(rawValue: "ml.r8i.large") }
         @inlinable public static var mlR8IXlarge: Self { .init(rawValue: "ml.r8i.xlarge") }
         @inlinable public static var mlT32Xlarge: Self { .init(rawValue: "ml.t3.2xlarge") }
@@ -5518,6 +6094,24 @@ extension SageMaker {
 
         @inlinable public static var platform: Self { .init(rawValue: "Platform") }
         @inlinable public static var vpc: Self { .init(rawValue: "Vpc") }
+    }
+
+    public struct TrainingSessionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var blocked: Self { .init(rawValue: "Blocked") }
+        @inlinable public static var created: Self { .init(rawValue: "Created") }
+        @inlinable public static var deleting: Self { .init(rawValue: "Deleting") }
+        @inlinable public static var deletionFailed: Self { .init(rawValue: "DeletionFailed") }
+        @inlinable public static var expired: Self { .init(rawValue: "Expired") }
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        @inlinable public static var running: Self { .init(rawValue: "Running") }
+        @inlinable public static var scheduled: Self { .init(rawValue: "Scheduled") }
+        @inlinable public static var stopped: Self { .init(rawValue: "Stopped") }
+        @inlinable public static var stopping: Self { .init(rawValue: "Stopping") }
     }
 
     public struct TransformInstanceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -5972,6 +6566,37 @@ extension SageMaker {
         }
     }
 
+    public enum CapacityReservationResourceAssociation: AWSDecodableShape, Sendable {
+        /// The association between the SageMaker AI endpoints in your account and the SageMaker Capacity Reservation, through one ML capacity reservation. The response includes one item for each ML capacity reservation.
+        case endpoints(CapacityReservationEndpointsAssociation)
+        /// The association between the SageMaker AI HyperPod clusters in your account and the SageMaker Capacity Reservation. The association applies to all HyperPod clusters in your account.
+        case hyperPodClusters(CapacityReservationHyperPodClustersAssociation)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .endpoints:
+                let value = try container.decode(CapacityReservationEndpointsAssociation.self, forKey: .endpoints)
+                self = .endpoints(value)
+            case .hyperPodClusters:
+                let value = try container.decode(CapacityReservationHyperPodClustersAssociation.self, forKey: .hyperPodClusters)
+                self = .hyperPodClusters(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpoints = "Endpoints"
+            case hyperPodClusters = "HyperPodClusters"
+        }
+    }
+
     public enum ClusterInstanceStorageConfig: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// Defines the configuration for attaching additional Amazon Elastic Block Store (EBS) volumes to the instances in the SageMaker HyperPod cluster instance group. The additional EBS volume is attached to each instance within the SageMaker HyperPod cluster instance group and mounted to /opt/sagemaker.
         case ebsVolumeConfig(ClusterEbsVolumeConfig)
@@ -6152,15 +6777,73 @@ extension SageMaker {
         }
     }
 
+    public enum EvaluationConfig: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// One Eval Criteria and its sampling settings.
+        case evalCriteria(EvalCriteriaConfig)
+        /// A list of Eval Criteria, each with its own sampling settings.
+        case evalCriteriaList([EvalCriteriaConfig])
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .evalCriteria:
+                let value = try container.decode(EvalCriteriaConfig.self, forKey: .evalCriteria)
+                self = .evalCriteria(value)
+            case .evalCriteriaList:
+                let value = try container.decode([EvalCriteriaConfig].self, forKey: .evalCriteriaList)
+                self = .evalCriteriaList(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .evalCriteria(let value):
+                try container.encode(value, forKey: .evalCriteria)
+            case .evalCriteriaList(let value):
+                try container.encode(value, forKey: .evalCriteriaList)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .evalCriteria(let value):
+                try value.validate(name: "\(name).evalCriteria")
+            case .evalCriteriaList(let value):
+                try value.forEach {
+                    try $0.validate(name: "\(name).evalCriteriaList[]")
+                }
+                try self.validate(value, name: "evalCriteriaList", parent: name, max: 1)
+                try self.validate(value, name: "evalCriteriaList", parent: name, min: 1)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evalCriteria = "EvalCriteria"
+            case evalCriteriaList = "EvalCriteriaList"
+        }
+    }
+
     public enum EventMetadata: AWSDecodableShape, Sendable {
         /// Metadata specific to cluster-level events.
         case cluster(ClusterMetadata)
+        /// Metadata specific to events about the external Slurm accounting database of the cluster.
+        case databaseConfiguration(DatabaseConfigurationMetadata)
         /// Metadata specific to instance-level events.
         case instance(InstanceMetadata)
         /// Metadata specific to instance group-level events.
         case instanceGroup(InstanceGroupMetadata)
         /// Metadata related to instance group scaling events.
         case instanceGroupScaling(InstanceGroupScalingMetadata)
+        /// Metadata specific to events about the health of the Slurm components on the controller node of the cluster.
+        case slurmHealth(SlurmHealthMetadata)
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -6175,6 +6858,9 @@ extension SageMaker {
             case .cluster:
                 let value = try container.decode(ClusterMetadata.self, forKey: .cluster)
                 self = .cluster(value)
+            case .databaseConfiguration:
+                let value = try container.decode(DatabaseConfigurationMetadata.self, forKey: .databaseConfiguration)
+                self = .databaseConfiguration(value)
             case .instance:
                 let value = try container.decode(InstanceMetadata.self, forKey: .instance)
                 self = .instance(value)
@@ -6184,14 +6870,19 @@ extension SageMaker {
             case .instanceGroupScaling:
                 let value = try container.decode(InstanceGroupScalingMetadata.self, forKey: .instanceGroupScaling)
                 self = .instanceGroupScaling(value)
+            case .slurmHealth:
+                let value = try container.decode(SlurmHealthMetadata.self, forKey: .slurmHealth)
+                self = .slurmHealth(value)
             }
         }
 
         private enum CodingKeys: String, CodingKey {
             case cluster = "Cluster"
+            case databaseConfiguration = "DatabaseConfiguration"
             case instance = "Instance"
             case instanceGroup = "InstanceGroup"
             case instanceGroupScaling = "InstanceGroupScaling"
+            case slurmHealth = "SlurmHealth"
         }
     }
 
@@ -6223,6 +6914,56 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case customized = "Customized"
             case predefined = "Predefined"
+        }
+    }
+
+    public enum MonitoringSource: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// An Amazon Bedrock model to monitor.
+        case bedrockModel(BedrockModelSource)
+        /// A SageMaker AI endpoint to monitor.
+        case sageMakerEndpoint(SageMakerEndpointSource)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .bedrockModel:
+                let value = try container.decode(BedrockModelSource.self, forKey: .bedrockModel)
+                self = .bedrockModel(value)
+            case .sageMakerEndpoint:
+                let value = try container.decode(SageMakerEndpointSource.self, forKey: .sageMakerEndpoint)
+                self = .sageMakerEndpoint(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .bedrockModel(let value):
+                try container.encode(value, forKey: .bedrockModel)
+            case .sageMakerEndpoint(let value):
+                try container.encode(value, forKey: .sageMakerEndpoint)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .bedrockModel(let value):
+                try value.validate(name: "\(name).bedrockModel")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bedrockModel = "BedrockModel"
+            case sageMakerEndpoint = "SageMakerEndpoint"
         }
     }
 
@@ -7111,6 +7852,52 @@ extension SageMaker {
         }
     }
 
+    public struct AcceleratorPartitionLayout: AWSEncodableShape & AWSDecodableShape {
+        /// The list of partition profiles to carve on each accelerator that this layout applies to. On NVIDIA GPUs these are Multi-Instance GPU (MIG) profiles, for example ["mig-3g.40gb", "mig-4g.40gb"]. The order of the profiles doesn't change how the accelerator is partitioned. However, when you update an endpoint, a layout with the same profiles in a different order counts as a different layout, and the update is rejected. Repeat a profile to request more than one partition of that size: for example, ["mig-3g.40gb", "mig-3g.40gb"] requests two mig-3g.40gb partitions.
+        public let acceleratorPartitionTypes: [String]?
+
+        @inlinable
+        public init(acceleratorPartitionTypes: [String]? = nil) {
+            self.acceleratorPartitionTypes = acceleratorPartitionTypes
+        }
+
+        public func validate(name: String) throws {
+            try self.acceleratorPartitionTypes?.forEach {
+                try validate($0, name: "acceleratorPartitionTypes[]", parent: name, max: 32)
+                try validate($0, name: "acceleratorPartitionTypes[]", parent: name, pattern: "^mig-[0-9]+g\\.[0-9]+gb([+-][a-z0-9.]+)*$")
+            }
+            try self.validate(self.acceleratorPartitionTypes, name: "acceleratorPartitionTypes", parent: name, max: 32)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acceleratorPartitionTypes = "AcceleratorPartitionTypes"
+        }
+    }
+
+    public struct AccessControlConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of the IAM role that you designate as the Platform Admin for the MLflow App. When you use this role while FGAC is enabled, you have unrestricted access inside the app. You can set the Platform Admin only with CreateMlflowApp or UpdateMlflowApp, not from the MLflow UI or MLflow APIs.
+        public let adminPrincipalArn: String?
+        /// Specifies whether the MLflow App uses fine-grained access control (FGAC). If you don't specify this parameter, the app doesn't use FGAC. Valid values:    ENABLED – You must register each principal other than the Platform Admin and grant it access before it has permissions in the app.    DISABLED – The app uses IAM-only access.
+        public let status: AccessControlStatus?
+
+        @inlinable
+        public init(adminPrincipalArn: String? = nil, status: AccessControlStatus? = nil) {
+            self.adminPrincipalArn = adminPrincipalArn
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.adminPrincipalArn, name: "adminPrincipalArn", parent: name, max: 2048)
+            try self.validate(self.adminPrincipalArn, name: "adminPrincipalArn", parent: name, min: 20)
+            try self.validate(self.adminPrincipalArn, name: "adminPrincipalArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adminPrincipalArn = "AdminPrincipalArn"
+            case status = "Status"
+        }
+    }
+
     public struct ActionSource: AWSEncodableShape & AWSDecodableShape {
         /// The ID of the source.
         public let sourceId: String?
@@ -7226,6 +8013,79 @@ extension SageMaker {
         }
     }
 
+    public struct AddCandidateRequest: AWSEncodableShape {
+        /// The configuration that identifies the candidate. Candidates with the same configuration have the same CandidateId.
+        public let candidateConfig: LeaderboardCandidateConfig?
+        /// A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.
+        public let clientToken: String?
+        /// A display name for the candidate. SageMaker uses this value only when it creates the candidate. If the candidate already exists, SageMaker keeps its existing display name. The display name can't contain control characters or format characters.
+        public let displayName: String?
+        /// The evaluation metrics to add to the candidate, grouped by evaluation criterion.
+        public let evaluationResults: [LeaderboardEvaluationResult]?
+        /// Key-value pairs that describe the candidate. Labels aren't part of the candidate's identity. If the candidate already exists, these labels replace its existing labels. To remove all labels, specify an empty map. If you don't specify labels, the existing labels are kept. Label keys and values can contain only Unicode letters, numbers, spaces, and the following characters: _ . : / = + - @.
+        public let labels: [String: String]?
+        /// The Amazon Resource Name (ARN) of the leaderboard to add the candidate to.
+        public let leaderboardArn: String?
+
+        @inlinable
+        public init(candidateConfig: LeaderboardCandidateConfig? = nil, clientToken: String? = AddCandidateRequest.idempotencyToken(), displayName: String? = nil, evaluationResults: [LeaderboardEvaluationResult]? = nil, labels: [String: String]? = nil, leaderboardArn: String? = nil) {
+            self.candidateConfig = candidateConfig
+            self.clientToken = clientToken
+            self.displayName = displayName
+            self.evaluationResults = evaluationResults
+            self.labels = labels
+            self.leaderboardArn = leaderboardArn
+        }
+
+        public func validate(name: String) throws {
+            try self.candidateConfig?.validate(name: "\(name).candidateConfig")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.displayName, name: "displayName", parent: name, max: 256)
+            try self.validate(self.displayName, name: "displayName", parent: name, pattern: "^[\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}]*$")
+            try self.evaluationResults?.forEach {
+                try $0.validate(name: "\(name).evaluationResults[]")
+            }
+            try self.validate(self.evaluationResults, name: "evaluationResults", parent: name, max: 100)
+            try self.validate(self.evaluationResults, name: "evaluationResults", parent: name, min: 1)
+            try self.labels?.forEach {
+                try validate($0.key, name: "labels.key", parent: name, max: 128)
+                try validate($0.key, name: "labels.key", parent: name, min: 1)
+                try validate($0.key, name: "labels.key", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+                try validate($0.value, name: "labels[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "labels[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+            try self.validate(self.labels, name: "labels", parent: name, max: 50)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, max: 2048)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, min: 20)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case candidateConfig = "CandidateConfig"
+            case clientToken = "ClientToken"
+            case displayName = "DisplayName"
+            case evaluationResults = "EvaluationResults"
+            case labels = "Labels"
+            case leaderboardArn = "LeaderboardArn"
+        }
+    }
+
+    public struct AddCandidateResponse: AWSDecodableShape {
+        /// The ID of the candidate. If the candidate already existed, this is its existing ID.
+        public let candidateId: String?
+
+        @inlinable
+        public init(candidateId: String? = nil) {
+            self.candidateId = candidateId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case candidateId = "CandidateId"
+        }
+    }
+
     public struct AddClusterNodeSpecification: AWSEncodableShape {
         /// The availability zones in which to add nodes. Use this to target node placement in specific availability zones within a flexible instance group.
         public let availabilityZones: [String]?
@@ -7264,6 +8124,76 @@ extension SageMaker {
             case incrementTargetCountBy = "IncrementTargetCountBy"
             case instanceGroupName = "InstanceGroupName"
             case instanceTypes = "InstanceTypes"
+        }
+    }
+
+    public struct AddInferenceGatewayRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway. The cluster must be in the same account and partition as the global inference gateway. It can be in a different Region, but not in an opt-in Region.
+        public let clusterArn: String?
+        /// The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+        public let identifier: String?
+        /// The name of the InferenceGatewayConfig resource that defines the in-cluster inference gateway.
+        public let name: String?
+        /// The Kubernetes namespace of the in-cluster inference gateway.
+        public let namespace: String?
+
+        @inlinable
+        public init(clusterArn: String? = nil, identifier: String? = nil, name: String? = nil, namespace: String? = nil) {
+            self.clusterArn = clusterArn
+            self.identifier = identifier
+            self.name = name
+            self.namespace = namespace
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, max: 256)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, min: 1)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 2048)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 253)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$")
+            try self.validate(self.namespace, name: "namespace", parent: name, max: 63)
+            try self.validate(self.namespace, name: "namespace", parent: name, min: 1)
+            try self.validate(self.namespace, name: "namespace", parent: name, pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case identifier = "Identifier"
+            case name = "Name"
+            case namespace = "Namespace"
+        }
+    }
+
+    public struct AddInferenceGatewayResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the global inference gateway.
+        public let arn: String?
+        /// The in-cluster inference gateway that you added.
+        public let gateway: GlobalInferenceGatewayMember?
+        /// The ID of the global inference gateway.
+        public let id: String?
+        /// The name of the global inference gateway.
+        public let name: String?
+        /// The status of the in-cluster inference gateway in the global inference gateway.
+        public let status: GlobalInferenceGatewayMemberStatus?
+
+        @inlinable
+        public init(arn: String? = nil, gateway: GlobalInferenceGatewayMember? = nil, id: String? = nil, name: String? = nil, status: GlobalInferenceGatewayMemberStatus? = nil) {
+            self.arn = arn
+            self.gateway = gateway
+            self.id = id
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case gateway = "Gateway"
+            case id = "Id"
+            case name = "Name"
+            case status = "Status"
         }
     }
 
@@ -7687,6 +8617,39 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case validationProfiles = "ValidationProfiles"
             case validationRole = "ValidationRole"
+        }
+    }
+
+    public struct AliasOperations: AWSEncodableShape {
+        /// The aliases to add to the pipeline version. If you assigned an alias to another version of the same pipeline, you must remove it from that version before you add it here.
+        public let add: [String]?
+        /// The aliases to remove from the pipeline version.
+        public let remove: [String]?
+
+        @inlinable
+        public init(add: [String]? = nil, remove: [String]? = nil) {
+            self.add = add
+            self.remove = remove
+        }
+
+        public func validate(name: String) throws {
+            try self.add?.forEach {
+                try validate($0, name: "add[]", parent: name, max: 128)
+                try validate($0, name: "add[]", parent: name, min: 1)
+                try validate($0, name: "add[]", parent: name, pattern: "^[a-zA-Z0-9._\\-]{1,128}$")
+            }
+            try self.validate(self.add, name: "add", parent: name, max: 10)
+            try self.remove?.forEach {
+                try validate($0, name: "remove[]", parent: name, max: 128)
+                try validate($0, name: "remove[]", parent: name, min: 1)
+                try validate($0, name: "remove[]", parent: name, pattern: "^[a-zA-Z0-9._\\-]{1,128}$")
+            }
+            try self.validate(self.remove, name: "remove", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case add = "Add"
+            case remove = "Remove"
         }
     }
 
@@ -8221,6 +9184,24 @@ extension SageMaker {
         }
     }
 
+    public struct AthenaStepMetadata: AWSDecodableShape {
+        /// The unique identifier of the Amazon Athena query execution that was run by this step execution.
+        public let queryExecutionId: String?
+        /// The Amazon S3 location of the Amazon Athena query results. This is the effective output location reported by GetQueryExecution for the query. This value can be absent when the query uses Athena managed query results.
+        public let s3OutputLocation: String?
+
+        @inlinable
+        public init(queryExecutionId: String? = nil, s3OutputLocation: String? = nil) {
+            self.queryExecutionId = queryExecutionId
+            self.s3OutputLocation = s3OutputLocation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queryExecutionId = "QueryExecutionId"
+            case s3OutputLocation = "S3OutputLocation"
+        }
+    }
+
     public struct AttachClusterNodeNetworkInterfaceRequest: AWSEncodableShape {
         ///  The name or Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that contains the target node.
         public let clusterName: String?
@@ -8238,7 +9219,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.validate(self.networkInterfaceId, name: "networkInterfaceId", parent: name, max: 21)
             try self.validate(self.networkInterfaceId, name: "networkInterfaceId", parent: name, min: 1)
             try self.validate(self.networkInterfaceId, name: "networkInterfaceId", parent: name, pattern: "^eni-[0-9a-f]{8}(?:[0-9a-f]{9})?$")
@@ -9071,7 +10052,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.nodesToAdd?.forEach {
                 try $0.validate(name: "\(name).nodesToAdd[]")
             }
@@ -9194,7 +10175,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.nodeIds?.forEach {
                 try validate($0, name: "nodeIds[]", parent: name, max: 256)
                 try validate($0, name: "nodeIds[]", parent: name, min: 1)
@@ -9408,7 +10389,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.nodeIds?.forEach {
                 try validate($0, name: "nodeIds[]", parent: name, max: 256)
                 try validate($0, name: "nodeIds[]", parent: name, min: 1)
@@ -9519,7 +10500,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.nodeIds?.forEach {
                 try validate($0, name: "nodeIds[]", parent: name, max: 256)
                 try validate($0, name: "nodeIds[]", parent: name, min: 1)
@@ -9683,6 +10664,34 @@ extension SageMaker {
         }
     }
 
+    public struct BedrockModelSource: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the Amazon Bedrock model.
+        public let modelId: String?
+        /// Limits monitoring to the model invocations that carry these Amazon Bedrock request metadata entries. For more information, see request metadata in the Amazon Bedrock User Guide.
+        public let requestMetadata: [String: String]?
+
+        @inlinable
+        public init(modelId: String? = nil, requestMetadata: [String: String]? = nil) {
+            self.modelId = modelId
+            self.requestMetadata = requestMetadata
+        }
+
+        public func validate(name: String) throws {
+            try self.requestMetadata?.forEach {
+                try validate($0.key, name: "requestMetadata.key", parent: name, max: 256)
+                try validate($0.key, name: "requestMetadata.key", parent: name, min: 1)
+                try validate($0.key, name: "requestMetadata.key", parent: name, pattern: "^[a-zA-Z0-9\\s:_@$#=/+,-.]+$")
+                try validate($0.value, name: "requestMetadata[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.requestMetadata, name: "requestMetadata", parent: name, max: 16)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelId = "ModelId"
+            case requestMetadata = "RequestMetadata"
+        }
+    }
+
     public struct BedrockProvisionedModelThroughputMetadata: AWSDecodableShape {
         ///  The Amazon Resource Name (ARN) of the Amazon Bedrock provisioned model throughput.
         public let arn: String?
@@ -9740,6 +10749,28 @@ extension SageMaker {
             case postTrainingReport = "PostTrainingReport"
             case preTrainingReport = "PreTrainingReport"
             case report = "Report"
+        }
+    }
+
+    public struct BillableTokenUsage: AWSDecodableShape {
+        /// The number of prefill tokens consumed.
+        public let prefillTokenCount: Int64?
+        /// The number of sample tokens consumed.
+        public let sampleTokenCount: Int64?
+        /// The number of training tokens consumed.
+        public let trainingTokenCount: Int64?
+
+        @inlinable
+        public init(prefillTokenCount: Int64? = nil, sampleTokenCount: Int64? = nil, trainingTokenCount: Int64? = nil) {
+            self.prefillTokenCount = prefillTokenCount
+            self.sampleTokenCount = sampleTokenCount
+            self.trainingTokenCount = trainingTokenCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case prefillTokenCount = "PrefillTokenCount"
+            case sampleTokenCount = "SampleTokenCount"
+            case trainingTokenCount = "TrainingTokenCount"
         }
     }
 
@@ -9939,6 +10970,242 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
             case type = "Type"
+        }
+    }
+
+    public struct CapacityReservationDetail: AWSDecodableShape {
+        /// The name of the Availability Zone of the reserved instances, for example us-east-1a. Availability Zone names can map to different physical zones in different accounts. To identify the same zone across accounts, use AvailabilityZoneId.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the reserved instances, for example use1-az1. An Availability Zone ID identifies the same physical zone in every account.
+        public let availabilityZoneId: String?
+        /// The time when the SageMaker Capacity Reservation was created.
+        public let creationTime: Date?
+        /// The time when the SageMaker Capacity Reservation ends. This value is not returned if the reservation has no end time.
+        public let endTime: Date?
+        /// The SageMaker AI instance type of the reserved instances, for example ml.p5.48xlarge.
+        public let instanceType: String?
+        /// The ID of the Amazon Web Services account that owns the SageMaker Capacity Reservation.
+        public let owner: String?
+        /// The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation.
+        public let smCapacityReservationArn: String?
+        /// The ID of the SageMaker Capacity Reservation. The ID is the last part of the ARN and starts with smcr-.
+        public let smCapacityReservationId: String?
+        /// The time when the reserved instances become available.
+        public let startTime: Date?
+        /// The status of the SageMaker Capacity Reservation. SageMaker AI sets the status from the start and end times of the reservation. Valid values:  Scheduled  The current time is before StartTime.  Active  The current time is between StartTime and EndTime. You can use the reserved instances.  Expired  The current time is at or after EndTime.
+        public let status: CapacityReservationStatus?
+        /// The number of instances in the SageMaker Capacity Reservation.
+        public let totalInstanceCount: Int?
+
+        @inlinable
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, creationTime: Date? = nil, endTime: Date? = nil, instanceType: String? = nil, owner: String? = nil, smCapacityReservationArn: String? = nil, smCapacityReservationId: String? = nil, startTime: Date? = nil, status: CapacityReservationStatus? = nil, totalInstanceCount: Int? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.creationTime = creationTime
+            self.endTime = endTime
+            self.instanceType = instanceType
+            self.owner = owner
+            self.smCapacityReservationArn = smCapacityReservationArn
+            self.smCapacityReservationId = smCapacityReservationId
+            self.startTime = startTime
+            self.status = status
+            self.totalInstanceCount = totalInstanceCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "AvailabilityZone"
+            case availabilityZoneId = "AvailabilityZoneId"
+            case creationTime = "CreationTime"
+            case endTime = "EndTime"
+            case instanceType = "InstanceType"
+            case owner = "Owner"
+            case smCapacityReservationArn = "SMCapacityReservationArn"
+            case smCapacityReservationId = "SMCapacityReservationId"
+            case startTime = "StartTime"
+            case status = "Status"
+            case totalInstanceCount = "TotalInstanceCount"
+        }
+    }
+
+    public struct CapacityReservationEndpointsAssociation: AWSDecodableShape {
+        /// The time when SageMaker AI started the current association. This time resets when you add the association again after it was removed or after it failed.
+        public let associatedTime: Date?
+        /// Whether one endpoint or multiple endpoints can use the ML capacity reservation. Valid values:  SingleEndpoint  Only one endpoint can use the ML capacity reservation.  MultipleEndpoints  Multiple endpoints can use the ML capacity reservation.
+        public let endpointSharing: CapacityReservationEndpointSharing?
+        /// The reason that the most recent attempt to add or remove the association failed. This value is returned only when the most recent attempt failed. After a failure to add the association, the status is Inactive. After a failure to remove the association, the status is Active.
+        public let failureReason: String?
+        /// How endpoints in your account match the ML capacity reservation. Valid values:  Open  Endpoints in your account use the ML capacity reservation automatically when their instance type matches. You don't specify the ML capacity reservation ARN when you create the endpoint.  Targeted  An endpoint uses the ML capacity reservation only when you specify its ARN when you create or update the endpoint.
+        public let matchCriteria: CapacityReservationMatchCriteria?
+        /// The Amazon Resource Name (ARN) of the ML capacity reservation. Specify this ARN in CreateEndpointConfig to use the reserved instances for an endpoint. For a new ML capacity reservation, this value is returned when the status is Active.
+        public let mlReservationArn: String?
+        /// The name of the ML capacity reservation. The name is the last part of the ML capacity reservation ARN.
+        public let mlReservationId: String?
+        /// The status of the association. Valid values:  Pending  SageMaker AI is adding or removing the association.  Active  The resources are associated with the SageMaker Capacity Reservation and can use its instances.  Inactive  The resources are not associated with the SageMaker Capacity Reservation.
+        public let status: CapacityReservationOptInStatus?
+
+        @inlinable
+        public init(associatedTime: Date? = nil, endpointSharing: CapacityReservationEndpointSharing? = nil, failureReason: String? = nil, matchCriteria: CapacityReservationMatchCriteria? = nil, mlReservationArn: String? = nil, mlReservationId: String? = nil, status: CapacityReservationOptInStatus? = nil) {
+            self.associatedTime = associatedTime
+            self.endpointSharing = endpointSharing
+            self.failureReason = failureReason
+            self.matchCriteria = matchCriteria
+            self.mlReservationArn = mlReservationArn
+            self.mlReservationId = mlReservationId
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedTime = "AssociatedTime"
+            case endpointSharing = "EndpointSharing"
+            case failureReason = "FailureReason"
+            case matchCriteria = "MatchCriteria"
+            case mlReservationArn = "MlReservationArn"
+            case mlReservationId = "MlReservationId"
+            case status = "Status"
+        }
+    }
+
+    public struct CapacityReservationFilter: AWSEncodableShape {
+        /// The name of the field to filter on. The only supported value is Status.
+        public let name: CapacityReservationFilterName?
+        /// The values to match. For the Status filter, valid values are Scheduled, Active, and Expired. Values are case sensitive. You can specify up to 10 values.
+        public let values: [String]?
+
+        @inlinable
+        public init(name: CapacityReservationFilterName? = nil, values: [String]? = nil) {
+            self.name = name
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 64)
+                try validate($0, name: "values[]", parent: name, min: 1)
+                try validate($0, name: "values[]", parent: name, pattern: "^(Scheduled|Active|Expired)$")
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 10)
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case values = "Values"
+        }
+    }
+
+    public struct CapacityReservationHyperPodClustersAssociation: AWSDecodableShape {
+        /// The time when SageMaker AI started the current association. This time resets when you add the association again after it was removed or after it failed.
+        public let associatedTime: Date?
+        /// The reason that the most recent attempt to add or remove the association failed. This value is returned only when the most recent attempt failed. After a failure to add the association, the status is Inactive. After a failure to remove the association, the status is Active.
+        public let failureReason: String?
+        /// The status of the association. Valid values:  Pending  SageMaker AI is adding or removing the association.  Active  The resources are associated with the SageMaker Capacity Reservation and can use its instances.  Inactive  The resources are not associated with the SageMaker Capacity Reservation.
+        public let status: CapacityReservationOptInStatus?
+
+        @inlinable
+        public init(associatedTime: Date? = nil, failureReason: String? = nil, status: CapacityReservationOptInStatus? = nil) {
+            self.associatedTime = associatedTime
+            self.failureReason = failureReason
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedTime = "AssociatedTime"
+            case failureReason = "FailureReason"
+            case status = "Status"
+        }
+    }
+
+    public struct CapacityReservationInstanceUsage: AWSDecodableShape {
+        /// The ID of the Amazon Web Services account that uses the instances.
+        public let accountId: String?
+        /// The number of instances that the account uses, across all resource types.
+        public let inUseInstanceCount: Int?
+        /// The instance usage for each resource type that has instances in use in the account.
+        public let resourcesUsage: [CapacityReservationResourceUsage]?
+
+        @inlinable
+        public init(accountId: String? = nil, inUseInstanceCount: Int? = nil, resourcesUsage: [CapacityReservationResourceUsage]? = nil) {
+            self.accountId = accountId
+            self.inUseInstanceCount = inUseInstanceCount
+            self.resourcesUsage = resourcesUsage
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case inUseInstanceCount = "InUseInstanceCount"
+            case resourcesUsage = "ResourcesUsage"
+        }
+    }
+
+    public struct CapacityReservationResourceUsage: AWSDecodableShape {
+        /// The number of instances from the SageMaker Capacity Reservation that are in use.
+        public let inUseInstanceCount: Int?
+        /// The type of resource that uses the instances. Valid values:  HyperPodClusters  SageMaker AI HyperPod clusters.  Endpoints  SageMaker AI endpoints.
+        public let resourceType: CapacityReservationResourceType?
+
+        @inlinable
+        public init(inUseInstanceCount: Int? = nil, resourceType: CapacityReservationResourceType? = nil) {
+            self.inUseInstanceCount = inUseInstanceCount
+            self.resourceType = resourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inUseInstanceCount = "InUseInstanceCount"
+            case resourceType = "ResourceType"
+        }
+    }
+
+    public struct CapacityReservationSummary: AWSDecodableShape {
+        /// The name of the Availability Zone of the reserved instances, for example us-east-1a. Availability Zone names can map to different physical zones in different accounts. To identify the same zone across accounts, use AvailabilityZoneId.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the reserved instances, for example use1-az1. An Availability Zone ID identifies the same physical zone in every account.
+        public let availabilityZoneId: String?
+        /// The time when the SageMaker Capacity Reservation was created.
+        public let creationTime: Date?
+        /// The time when the SageMaker Capacity Reservation ends. This value is not returned if the reservation has no end time.
+        public let endTime: Date?
+        /// The SageMaker AI instance type of the reserved instances, for example ml.p5.48xlarge.
+        public let instanceType: String?
+        /// The ID of the Amazon Web Services account that owns the SageMaker Capacity Reservation.
+        public let owner: String?
+        /// The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation.
+        public let smCapacityReservationArn: String?
+        /// The ID of the SageMaker Capacity Reservation. The ID is the last part of the ARN and starts with smcr-.
+        public let smCapacityReservationId: String?
+        /// The time when the reserved instances become available.
+        public let startTime: Date?
+        /// The status of the SageMaker Capacity Reservation. SageMaker AI sets the status from the start and end times of the reservation. Valid values:  Scheduled  The current time is before StartTime.  Active  The current time is between StartTime and EndTime. You can use the reserved instances.  Expired  The current time is at or after EndTime.
+        public let status: CapacityReservationStatus?
+        /// The number of instances in the SageMaker Capacity Reservation.
+        public let totalInstanceCount: Int?
+
+        @inlinable
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, creationTime: Date? = nil, endTime: Date? = nil, instanceType: String? = nil, owner: String? = nil, smCapacityReservationArn: String? = nil, smCapacityReservationId: String? = nil, startTime: Date? = nil, status: CapacityReservationStatus? = nil, totalInstanceCount: Int? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.creationTime = creationTime
+            self.endTime = endTime
+            self.instanceType = instanceType
+            self.owner = owner
+            self.smCapacityReservationArn = smCapacityReservationArn
+            self.smCapacityReservationId = smCapacityReservationId
+            self.startTime = startTime
+            self.status = status
+            self.totalInstanceCount = totalInstanceCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "AvailabilityZone"
+            case availabilityZoneId = "AvailabilityZoneId"
+            case creationTime = "CreationTime"
+            case endTime = "EndTime"
+            case instanceType = "InstanceType"
+            case owner = "Owner"
+            case smCapacityReservationArn = "SMCapacityReservationArn"
+            case smCapacityReservationId = "SMCapacityReservationId"
+            case startTime = "StartTime"
+            case status = "Status"
+            case totalInstanceCount = "TotalInstanceCount"
         }
     }
 
@@ -10679,27 +11946,122 @@ extension SageMaker {
         }
     }
 
+    public struct CleanupFailure: AWSDecodableShape {
+        /// The error code that identifies why the Cleanup step could not delete the output resources associated with the upstream step.
+        public let errorCode: CleanupFailureErrorCode?
+        /// A message describing why the Cleanup step could not delete the output resources associated with the upstream step.
+        public let errorMessage: String?
+        /// The name of the upstream step whose Amazon S3 output resources the Cleanup step could not delete.
+        public let stepName: String?
+
+        @inlinable
+        public init(errorCode: CleanupFailureErrorCode? = nil, errorMessage: String? = nil, stepName: String? = nil) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.stepName = stepName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case stepName = "StepName"
+        }
+    }
+
+    public struct CleanupStepMetadata: AWSDecodableShape {
+        /// The names of upstream steps whose Amazon S3 output resources the Cleanup step deleted successfully.
+        public let cleanedSteps: [String]?
+        /// The upstream steps whose Amazon S3 output resources the Cleanup step could not delete.
+        public let failedSteps: [CleanupFailure]?
+        /// The names of upstream steps that the Cleanup step skipped. The Cleanup step skips a step when the output properties needed to locate its resources are unavailable.
+        public let skippedSteps: [String]?
+
+        @inlinable
+        public init(cleanedSteps: [String]? = nil, failedSteps: [CleanupFailure]? = nil, skippedSteps: [String]? = nil) {
+            self.cleanedSteps = cleanedSteps
+            self.failedSteps = failedSteps
+            self.skippedSteps = skippedSteps
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cleanedSteps = "CleanedSteps"
+            case failedSteps = "FailedSteps"
+            case skippedSteps = "SkippedSteps"
+        }
+    }
+
+    public struct ClusterAccountingDatabase: AWSEncodableShape & AWSDecodableShape {
+        /// The hostname or endpoint of the accounting database, such as the endpoint of an Amazon RDS for MySQL or Aurora MySQL database. The database must be reachable from the subnets and security groups that you configure for the cluster.
+        public let endpoint: String
+        /// The name of the database schema that stores the Slurm accounting data. The default is slurm_acct_db_ followed by the cluster ID from the cluster ARN, for example slurm_acct_db_a1b2c3d4e5f6.
+        public let name: String?
+        /// The port that the accounting database listens on. The default is 3306.
+        public let port: Int?
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that contains the user name and password for the accounting database. The database user must be able to create the schema and to read from and write to it.
+        public let secretArn: String
+
+        @inlinable
+        public init(endpoint: String, name: String? = nil, port: Int? = nil, secretArn: String) {
+            self.endpoint = endpoint
+            self.name = name
+            self.port = port
+            self.secretArn = secretArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.endpoint, name: "endpoint", parent: name, max: 255)
+            try self.validate(self.endpoint, name: "endpoint", parent: name, min: 1)
+            try self.validate(self.endpoint, name: "endpoint", parent: name, pattern: "^(?=.{1,255}$)([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)(\\.[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)*$")
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9$_]+$")
+            try self.validate(self.port, name: "port", parent: name, max: 65535)
+            try self.validate(self.port, name: "port", parent: name, min: 1)
+            try self.validate(self.secretArn, name: "secretArn", parent: name, max: 2048)
+            try self.validate(self.secretArn, name: "secretArn", parent: name, min: 20)
+            try self.validate(self.secretArn, name: "secretArn", parent: name, pattern: "^arn:aws[a-z\\-]*:secretsmanager:[a-z0-9\\-]*:[0-9]{12}:secret:.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpoint = "Endpoint"
+            case name = "Name"
+            case port = "Port"
+            case secretArn = "SecretArn"
+        }
+    }
+
     public struct ClusterAutoPatchConfig: AWSEncodableShape {
         /// The deployment configuration for rolling patch updates, including rollback settings and batch sizes. Only applicable when using a rolling patching strategy.
         public let deploymentConfig: DeploymentConfiguration?
-        /// The strategy for applying patches to instances in the group.    WhenIdle: Cordons all instances and patches each instance as it becomes idle (no running jobs). Each instance is uncordoned immediately after patching and becomes available for new jobs. If instances do not become idle, they remain on the previous AMI version. You can then use UpdateClusterSoftware with the desired ImageReleaseVersion to manually update the remaining instances.    WhenAllIdle: Cordons all instances and waits for all to become idle before patching. All instances are uncordoned after patching completes. If not all instances become idle, no patching occurs and all instances remain on the previous AMI version.
+        /// The policy that controls how pods are evicted from an instance before it is patched. Valid only when PatchingStrategy is DrainFirst.
+        public let drainPolicy: ClusterDrainPolicy?
+        /// The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Automatic patching uncordons instances that don't become idle within this window, and they remain on the previous AMI version. Valid values are from 3600 (1 hour) to 2160000 (25 days). The default is 86400 (24 hours). This setting applies only to the WhenIdle and WhenAllIdle strategies.
+        public let idleWaitWindowInSeconds: Int?
+        /// The strategy for applying patches to instances in the group.    WhenIdle: Cordons all instances and patches each instance as it becomes idle (no running jobs). Each instance is uncordoned immediately after patching and becomes available for new jobs. If instances do not become idle, they remain on the previous AMI version. You can then use UpdateClusterSoftware with the desired ImageReleaseVersion to manually update the remaining instances.    WhenAllIdle: Cordons all instances and waits for all to become idle before patching. All instances are uncordoned after patching completes. If not all instances become idle, no patching occurs and all instances remain on the previous AMI version.    DrainFirst: Designed for workloads that never become idle, such as inference. Cordons instances, evicts the running pods, and then patches each instance in batches. Each instance is uncordoned after patching. Use DrainPolicy to control how long to wait for pods to drain and what happens if the drain times out. Requires MaximumBatchSize in DeploymentConfig. Available only for clusters that use Amazon EKS as the orchestrator.
         public let patchingStrategy: ClusterPatchingStrategy
         /// The schedule for automatic patching, including the next patch date.
         public let patchSchedule: ClusterPatchSchedule?
 
         @inlinable
-        public init(deploymentConfig: DeploymentConfiguration? = nil, patchingStrategy: ClusterPatchingStrategy, patchSchedule: ClusterPatchSchedule? = nil) {
+        public init(deploymentConfig: DeploymentConfiguration? = nil, drainPolicy: ClusterDrainPolicy? = nil, idleWaitWindowInSeconds: Int? = nil, patchingStrategy: ClusterPatchingStrategy, patchSchedule: ClusterPatchSchedule? = nil) {
             self.deploymentConfig = deploymentConfig
+            self.drainPolicy = drainPolicy
+            self.idleWaitWindowInSeconds = idleWaitWindowInSeconds
             self.patchingStrategy = patchingStrategy
             self.patchSchedule = patchSchedule
         }
 
         public func validate(name: String) throws {
             try self.deploymentConfig?.validate(name: "\(name).deploymentConfig")
+            try self.drainPolicy?.validate(name: "\(name).drainPolicy")
+            try self.validate(self.idleWaitWindowInSeconds, name: "idleWaitWindowInSeconds", parent: name, max: 2160000)
+            try self.validate(self.idleWaitWindowInSeconds, name: "idleWaitWindowInSeconds", parent: name, min: 3600)
         }
 
         private enum CodingKeys: String, CodingKey {
             case deploymentConfig = "DeploymentConfig"
+            case drainPolicy = "DrainPolicy"
+            case idleWaitWindowInSeconds = "IdleWaitWindowInSeconds"
             case patchingStrategy = "PatchingStrategy"
             case patchSchedule = "PatchSchedule"
         }
@@ -10712,14 +12074,20 @@ extension SageMaker {
         public let deploymentConfig: DeploymentConfiguration?
         /// The requested patch schedule. Differs from CurrentPatchSchedule when a reschedule request is pending.
         public let desiredPatchSchedule: ClusterPatchScheduleDetails?
-        /// The strategy used for applying patches to instances in the group.    WhenIdle: Cordons all instances and patches each instance as it becomes idle (no running jobs). Each instance is uncordoned immediately after patching and becomes available for new jobs. If instances do not become idle, they remain on the previous AMI version. You can then use UpdateClusterSoftware with the desired ImageReleaseVersion to manually update the remaining instances.    WhenAllIdle: Cordons all instances and waits for all to become idle before patching. All instances are uncordoned after patching completes. If not all instances become idle, no patching occurs and all instances remain on the previous AMI version.
+        /// The policy that controls how pods are evicted from an instance before it is patched. Applies only when PatchingStrategy is DrainFirst.
+        public let drainPolicy: ClusterDrainPolicy?
+        /// The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Automatic patching uncordons instances that don't become idle within this window, and they remain on the previous AMI version. The default is 86400 (24 hours).
+        public let idleWaitWindowInSeconds: Int?
+        /// The strategy used for applying patches to instances in the group.    WhenIdle: Cordons all instances and patches each instance as it becomes idle (no running jobs). Each instance is uncordoned immediately after patching and becomes available for new jobs. If instances do not become idle, they remain on the previous AMI version. You can then use UpdateClusterSoftware with the desired ImageReleaseVersion to manually update the remaining instances.    WhenAllIdle: Cordons all instances and waits for all to become idle before patching. All instances are uncordoned after patching completes. If not all instances become idle, no patching occurs and all instances remain on the previous AMI version.    DrainFirst: Designed for workloads that never become idle, such as inference. Cordons instances, evicts the running pods, and then patches each instance in batches. Each instance is uncordoned after patching. Use DrainPolicy to control how long to wait for pods to drain and what happens if the drain times out. Requires MaximumBatchSize in DeploymentConfig. Available only for clusters that use Amazon EKS as the orchestrator.
         public let patchingStrategy: ClusterPatchingStrategy?
 
         @inlinable
-        public init(currentPatchSchedule: ClusterPatchScheduleDetails? = nil, deploymentConfig: DeploymentConfiguration? = nil, desiredPatchSchedule: ClusterPatchScheduleDetails? = nil, patchingStrategy: ClusterPatchingStrategy? = nil) {
+        public init(currentPatchSchedule: ClusterPatchScheduleDetails? = nil, deploymentConfig: DeploymentConfiguration? = nil, desiredPatchSchedule: ClusterPatchScheduleDetails? = nil, drainPolicy: ClusterDrainPolicy? = nil, idleWaitWindowInSeconds: Int? = nil, patchingStrategy: ClusterPatchingStrategy? = nil) {
             self.currentPatchSchedule = currentPatchSchedule
             self.deploymentConfig = deploymentConfig
             self.desiredPatchSchedule = desiredPatchSchedule
+            self.drainPolicy = drainPolicy
+            self.idleWaitWindowInSeconds = idleWaitWindowInSeconds
             self.patchingStrategy = patchingStrategy
         }
 
@@ -10727,6 +12095,8 @@ extension SageMaker {
             case currentPatchSchedule = "CurrentPatchSchedule"
             case deploymentConfig = "DeploymentConfig"
             case desiredPatchSchedule = "DesiredPatchSchedule"
+            case drainPolicy = "DrainPolicy"
+            case idleWaitWindowInSeconds = "IdleWaitWindowInSeconds"
             case patchingStrategy = "PatchingStrategy"
         }
     }
@@ -10793,6 +12163,29 @@ extension SageMaker {
         }
     }
 
+    public struct ClusterDrainPolicy: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum time, in seconds, to wait for the pods on an instance to drain. Valid values are from 0 to 5400 (90 minutes). The default is 3600 (1 hour).
+        public let drainTimeoutInSeconds: Int?
+        /// The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. The default is Skip.    Skip: Doesn't patch the instance. The instance is uncordoned and remains on the previous AMI version. This can leave the instance group partially patched. You can then use UpdateClusterSoftware with the desired ImageReleaseVersion to manually update the remaining instances.    Force: Deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance.
+        public let onDrainTimeout: ClusterOnDrainTimeout?
+
+        @inlinable
+        public init(drainTimeoutInSeconds: Int? = nil, onDrainTimeout: ClusterOnDrainTimeout? = nil) {
+            self.drainTimeoutInSeconds = drainTimeoutInSeconds
+            self.onDrainTimeout = onDrainTimeout
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.drainTimeoutInSeconds, name: "drainTimeoutInSeconds", parent: name, max: 5400)
+            try self.validate(self.drainTimeoutInSeconds, name: "drainTimeoutInSeconds", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case drainTimeoutInSeconds = "DrainTimeoutInSeconds"
+            case onDrainTimeout = "OnDrainTimeout"
+        }
+    }
+
     public struct ClusterEbsVolumeConfig: AWSEncodableShape & AWSDecodableShape {
         /// Specifies whether the configuration is for the cluster's root or secondary Amazon EBS volume. You can specify two ClusterEbsVolumeConfig fields to configure both the root and secondary volumes. Set the value to True if you'd like to provide your own customer managed Amazon Web Services KMS key to encrypt the root volume. When True:   The configuration is applied to the root volume.   You can't specify the VolumeSizeInGB field. The size of the root volume is determined for you.   You must specify a KMS key ID for VolumeKmsKeyId to encrypt the root volume with your own KMS key instead of an Amazon Web Services owned KMS key.   Otherwise, by default, the value is False, and the following applies:   The configuration is applied to the secondary volume, while the root volume is encrypted with an Amazon Web Services owned key.   You must specify the VolumeSizeInGB field.   You can optionally specify the VolumeKmsKeyId to encrypt the secondary volume with your own KMS key instead of an Amazon Web Services owned KMS key.
         public let rootVolume: Bool?
@@ -10841,11 +12234,13 @@ extension SageMaker {
         public let instanceGroupName: String?
         /// The EC2 instance ID associated with the event, if applicable.
         public let instanceId: String?
+        /// The unique identifier (UUID) of the cluster operation that the event is associated with, such as a scaling operation. This field is not returned when the event is not associated with an operation.
+        public let operationId: String?
         /// The type of resource associated with the event. Valid values are Cluster, InstanceGroup, or Instance.
         public let resourceType: ClusterEventResourceType?
 
         @inlinable
-        public init(clusterArn: String? = nil, clusterName: String? = nil, description: String? = nil, eventDetails: EventDetails? = nil, eventId: String? = nil, eventLevel: ClusterEventLevel? = nil, eventTime: Date? = nil, instanceGroupName: String? = nil, instanceId: String? = nil, resourceType: ClusterEventResourceType? = nil) {
+        public init(clusterArn: String? = nil, clusterName: String? = nil, description: String? = nil, eventDetails: EventDetails? = nil, eventId: String? = nil, eventLevel: ClusterEventLevel? = nil, eventTime: Date? = nil, instanceGroupName: String? = nil, instanceId: String? = nil, operationId: String? = nil, resourceType: ClusterEventResourceType? = nil) {
             self.clusterArn = clusterArn
             self.clusterName = clusterName
             self.description = description
@@ -10855,6 +12250,7 @@ extension SageMaker {
             self.eventTime = eventTime
             self.instanceGroupName = instanceGroupName
             self.instanceId = instanceId
+            self.operationId = operationId
             self.resourceType = resourceType
         }
 
@@ -10868,6 +12264,7 @@ extension SageMaker {
             case eventTime = "EventTime"
             case instanceGroupName = "InstanceGroupName"
             case instanceId = "InstanceId"
+            case operationId = "OperationId"
             case resourceType = "ResourceType"
         }
     }
@@ -10889,11 +12286,13 @@ extension SageMaker {
         public let instanceGroupName: String?
         /// The Amazon Elastic Compute Cloud (EC2) instance ID associated with the event, if applicable.
         public let instanceId: String?
+        /// The unique identifier (UUID) of the cluster operation that the event is associated with, such as a scaling operation. This field is not returned when the event is not associated with an operation.
+        public let operationId: String?
         /// The type of resource associated with the event. Valid values are Cluster, InstanceGroup, or Instance.
         public let resourceType: ClusterEventResourceType?
 
         @inlinable
-        public init(clusterArn: String? = nil, clusterName: String? = nil, description: String? = nil, eventId: String? = nil, eventLevel: ClusterEventLevel? = nil, eventTime: Date? = nil, instanceGroupName: String? = nil, instanceId: String? = nil, resourceType: ClusterEventResourceType? = nil) {
+        public init(clusterArn: String? = nil, clusterName: String? = nil, description: String? = nil, eventId: String? = nil, eventLevel: ClusterEventLevel? = nil, eventTime: Date? = nil, instanceGroupName: String? = nil, instanceId: String? = nil, operationId: String? = nil, resourceType: ClusterEventResourceType? = nil) {
             self.clusterArn = clusterArn
             self.clusterName = clusterName
             self.description = description
@@ -10902,6 +12301,7 @@ extension SageMaker {
             self.eventTime = eventTime
             self.instanceGroupName = instanceGroupName
             self.instanceId = instanceId
+            self.operationId = operationId
             self.resourceType = resourceType
         }
 
@@ -10914,6 +12314,7 @@ extension SageMaker {
             case eventTime = "EventTime"
             case instanceGroupName = "InstanceGroupName"
             case instanceId = "InstanceId"
+            case operationId = "OperationId"
             case resourceType = "ResourceType"
         }
     }
@@ -11185,7 +12586,7 @@ extension SageMaker {
             try self.validate(self.executionRole, name: "executionRole", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
             try self.validate(self.imageId, name: "imageId", parent: name, max: 21)
             try self.validate(self.imageId, name: "imageId", parent: name, min: 7)
-            try self.validate(self.imageId, name: "imageId", parent: name, pattern: "^ami-[0-9a-fA-F]{8,17}|default$")
+            try self.validate(self.imageId, name: "imageId", parent: name, pattern: "^(ami-[0-9a-fA-F]{8,17}|default)$")
             try self.validate(self.imageReleaseVersion, name: "imageReleaseVersion", parent: name, max: 64)
             try self.validate(self.imageReleaseVersion, name: "imageReleaseVersion", parent: name, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$")
             try self.validate(self.instanceCount, name: "instanceCount", parent: name, max: 6758)
@@ -11697,6 +13098,84 @@ extension SageMaker {
         public init() {}
     }
 
+    public struct ClusterOperationScalingConfiguration: AWSDecodableShape {
+        /// The number of instances that were in the instance group at the time of the operation.
+        public let currentCount: Int?
+        /// The minimum number of instances that must be available in the instance group of a HyperPod cluster before it transitions to InService status.
+        public let minCount: Int?
+        /// The target number of instances for the instance group.
+        public let targetCount: Int?
+
+        @inlinable
+        public init(currentCount: Int? = nil, minCount: Int? = nil, targetCount: Int? = nil) {
+            self.currentCount = currentCount
+            self.minCount = minCount
+            self.targetCount = targetCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case currentCount = "CurrentCount"
+            case minCount = "MinCount"
+            case targetCount = "TargetCount"
+        }
+    }
+
+    public struct ClusterOperationScalingDetails: AWSDecodableShape {
+        /// The desired scaling configuration of the instance group for the scaling operation, including its target and minimum instance counts.
+        public let desired: ClusterOperationScalingConfiguration?
+        /// The name of the instance group being scaled.
+        public let instanceGroupName: String?
+        /// The scaling configuration of the instance group before the scaling operation was applied, including its current, target, and minimum instance counts.
+        public let original: ClusterOperationScalingConfiguration?
+        /// The status of the scaling operation for this instance group. Valid values are InProgress, Superseded, or Done.
+        public let status: ClusterOperationStatus?
+
+        @inlinable
+        public init(desired: ClusterOperationScalingConfiguration? = nil, instanceGroupName: String? = nil, original: ClusterOperationScalingConfiguration? = nil, status: ClusterOperationStatus? = nil) {
+            self.desired = desired
+            self.instanceGroupName = instanceGroupName
+            self.original = original
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case desired = "Desired"
+            case instanceGroupName = "InstanceGroupName"
+            case original = "Original"
+            case status = "Status"
+        }
+    }
+
+    public struct ClusterOperationSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the HyperPod cluster associated with the operation.
+        public let clusterArn: String?
+        /// The timestamp when the operation was created.
+        public let creationTime: Date?
+        /// The unique identifier (UUID) of the operation.
+        public let operationId: String?
+        /// The current status of the operation. Valid values are InProgress, Superseded, or Done.
+        public let status: ClusterOperationStatus?
+        /// The type of the operation. Valid values are Scaling or DeepHealthCheck.
+        public let type: ClusterOperationType?
+
+        @inlinable
+        public init(clusterArn: String? = nil, creationTime: Date? = nil, operationId: String? = nil, status: ClusterOperationStatus? = nil, type: ClusterOperationType? = nil) {
+            self.clusterArn = clusterArn
+            self.creationTime = creationTime
+            self.operationId = operationId
+            self.status = status
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case creationTime = "CreationTime"
+            case operationId = "OperationId"
+            case status = "Status"
+            case type = "Type"
+        }
+    }
+
     public struct ClusterOrchestrator: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon EKS cluster used as the orchestrator for the SageMaker HyperPod cluster.
         public let eks: ClusterOrchestratorEksConfig?
@@ -11711,6 +13190,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.eks?.validate(name: "\(name).eks")
+            try self.slurm?.validate(name: "\(name).slurm")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -11740,15 +13220,23 @@ extension SageMaker {
     }
 
     public struct ClusterOrchestratorSlurmConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The external database that stores the Slurm accounting data for the cluster, such as job history, associations, and usage. When you omit this field, Slurm accounting uses a database on the cluster's controller node.  This field is only supported for clusters using Continuous as the NodeProvisioningMode.
+        public let accountingDatabase: ClusterAccountingDatabase?
         /// The strategy for managing partitions for the Slurm configuration. Valid values are Managed, Overwrite, and Merge.
         public let slurmConfigStrategy: ClusterSlurmConfigStrategy?
 
         @inlinable
-        public init(slurmConfigStrategy: ClusterSlurmConfigStrategy? = nil) {
+        public init(accountingDatabase: ClusterAccountingDatabase? = nil, slurmConfigStrategy: ClusterSlurmConfigStrategy? = nil) {
+            self.accountingDatabase = accountingDatabase
             self.slurmConfigStrategy = slurmConfigStrategy
         }
 
+        public func validate(name: String) throws {
+            try self.accountingDatabase?.validate(name: "\(name).accountingDatabase")
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case accountingDatabase = "AccountingDatabase"
             case slurmConfigStrategy = "SlurmConfigStrategy"
         }
     }
@@ -12146,6 +13634,26 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case instanceMemoryAllocationPercentage = "InstanceMemoryAllocationPercentage"
             case mode = "Mode"
+        }
+    }
+
+    public struct CodeCommitConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The name of an existing CodeCommit repository in your account.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(repositoryName: String? = nil) {
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 100)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 1)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-zA-Z0-9._\\-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case repositoryName = "RepositoryName"
         }
     }
 
@@ -13590,6 +15098,71 @@ extension SageMaker {
         }
     }
 
+    public struct CreateClusterExtensionRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide so that the operation completes no more than one time. This token is valid for 8 hours. If you retry the request with the same client token and the same parameters within this time, the API returns the Amazon Resource Name (ARN) of the extension that the original request created, without creating a duplicate. If you use the same client token with different parameters, the request fails.
+        public let clientToken: String?
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which to install the extension. The cluster must use Slurm as the orchestrator and have NodeProvisioningMode set to Continuous.
+        public let clusterArn: String?
+        /// The configuration settings for the extension, as a JSON object serialized as a string, for example {"metricsProvider":{"nodeMetrics":{"level":"ADVANCED"}}}. Each extension version defines which settings it accepts. SageMaker HyperPod validates the settings against that definition, and rejects the request if a setting is unknown or has an invalid value. Settings that you omit use the extension's default values. If you omit ConfigurationValues, all settings use their default values.
+        public let configurationValues: String?
+        /// The name of the extension to install, for example sagemaker-observability.
+        public let extensionName: String?
+        /// The version of the extension to install, in MAJOR.MINOR.PATCH format, for example 1.0.0. If you don't specify a version, SageMaker HyperPod installs the latest available version of the extension.
+        public let extensionVersion: String?
+        /// Custom tags for managing the extension as an Amazon Web Services resource. You can add tags to your extension in the same way you add them in other Amazon Web Services services that support tagging. To learn more about tagging Amazon Web Services resources in general, see Tagging Amazon Web Services Resources User Guide. To use this operation to add tags when you create an extension, you must have the sagemaker:AddTags permission.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = nil, clusterArn: String? = nil, configurationValues: String? = nil, extensionName: String? = nil, extensionVersion: String? = nil, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.clusterArn = clusterArn
+            self.configurationValues = configurationValues
+            self.extensionName = extensionName
+            self.extensionVersion = extensionVersion
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, max: 256)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.configurationValues, name: "configurationValues", parent: name, max: 10240)
+            try self.validate(self.configurationValues, name: "configurationValues", parent: name, min: 1)
+            try self.validate(self.extensionName, name: "extensionName", parent: name, max: 128)
+            try self.validate(self.extensionName, name: "extensionName", parent: name, min: 1)
+            try self.validate(self.extensionName, name: "extensionName", parent: name, pattern: "^[a-z]([a-z0-9]|-[a-z0-9])*$")
+            try self.validate(self.extensionVersion, name: "extensionVersion", parent: name, max: 64)
+            try self.validate(self.extensionVersion, name: "extensionVersion", parent: name, min: 1)
+            try self.validate(self.extensionVersion, name: "extensionVersion", parent: name, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case clusterArn = "ClusterArn"
+            case configurationValues = "ConfigurationValues"
+            case extensionName = "ExtensionName"
+            case extensionVersion = "ExtensionVersion"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateClusterExtensionResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the extension that you created. Use this ARN to describe, update, or delete the extension.
+        public let extensionArn: String?
+
+        @inlinable
+        public init(extensionArn: String? = nil) {
+            self.extensionArn = extensionArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case extensionArn = "ExtensionArn"
+        }
+    }
+
     public struct CreateClusterRequest: AWSEncodableShape {
         /// The autoscaling configuration for the cluster. Enables automatic scaling of cluster nodes based on workload demand using a Karpenter-based system.
         public let autoScaling: ClusterAutoScalingConfig?
@@ -13694,7 +15267,7 @@ extension SageMaker {
         public let clusterArn: String?
         /// Description of the cluster policy.
         public let description: String?
-        /// Name for the cluster policy.
+        /// The name for the cluster policy. The name must be unique within the SageMaker AI HyperPod cluster specified by ClusterArn. You can use the same name in other clusters within a Region or across Regions.
         public let name: String?
         /// Configuration about the monitoring schedule.
         public let schedulerConfig: SchedulerConfig?
@@ -13886,7 +15459,7 @@ extension SageMaker {
         public let computeQuotaTarget: ComputeQuotaTarget?
         /// Description of the compute allocation definition.
         public let description: String?
-        /// Name to the compute allocation definition.
+        /// The name of the compute allocation definition. The name must be unique within the SageMaker AI HyperPod cluster specified by ClusterArn. You can use the same name in other clusters within a Region or across Regions.
         public let name: String?
         /// Tags of the compute allocation definition.
         public let tags: [Tag]?
@@ -14439,6 +16012,8 @@ extension SageMaker {
     public struct CreateEndpointConfigInput: AWSEncodableShape {
         /// Specifies configuration for how an endpoint performs asynchronous inference. This is a required field in order for your Endpoint to be invoked using InvokeEndpointAsync.
         public let asyncInferenceConfig: AsyncInferenceConfig?
+        /// The cross-Region traffic cap for the endpoint. The cap limits the requests per second that the endpoint accepts from inference routers in other Amazon Web Services Regions. If you don't specify it, these requests aren't limited. You can't specify it with serverless variants or with AsyncInferenceConfig. For information about the cross-Region traffic cap, see Limit requests from other Regions.
+        public let crossRegionTrafficConfig: CrossRegionTrafficConfig?
         public let dataCaptureConfig: DataCaptureConfig?
         /// Sets whether all model containers deployed to the endpoint are isolated. If they are, no inbound or outbound network calls can be made to or from the model containers.
         public let enableNetworkIsolation: Bool?
@@ -14458,11 +16033,14 @@ extension SageMaker {
         public let shadowProductionVariants: [ProductionVariant]?
         /// An array of key-value pairs. You can use tags to categorize your Amazon Web Services resources in different ways, for example, by purpose, owner, or environment. For more information, see Tagging Amazon Web Services Resources.
         public let tags: [Tag]?
+        /// The configuration for tracing the inference requests that the endpoint receives.
+        public let tracingConfig: TracingConfig?
         public let vpcConfig: VpcConfig?
 
         @inlinable
-        public init(asyncInferenceConfig: AsyncInferenceConfig? = nil, dataCaptureConfig: DataCaptureConfig? = nil, enableNetworkIsolation: Bool? = nil, endpointConfigName: String? = nil, executionRoleArn: String? = nil, explainerConfig: ExplainerConfig? = nil, kmsKeyId: String? = nil, metricsConfig: MetricsConfig? = nil, productionVariants: [ProductionVariant]? = nil, shadowProductionVariants: [ProductionVariant]? = nil, tags: [Tag]? = nil, vpcConfig: VpcConfig? = nil) {
+        public init(asyncInferenceConfig: AsyncInferenceConfig? = nil, crossRegionTrafficConfig: CrossRegionTrafficConfig? = nil, dataCaptureConfig: DataCaptureConfig? = nil, enableNetworkIsolation: Bool? = nil, endpointConfigName: String? = nil, executionRoleArn: String? = nil, explainerConfig: ExplainerConfig? = nil, kmsKeyId: String? = nil, metricsConfig: MetricsConfig? = nil, productionVariants: [ProductionVariant]? = nil, shadowProductionVariants: [ProductionVariant]? = nil, tags: [Tag]? = nil, tracingConfig: TracingConfig? = nil, vpcConfig: VpcConfig? = nil) {
             self.asyncInferenceConfig = asyncInferenceConfig
+            self.crossRegionTrafficConfig = crossRegionTrafficConfig
             self.dataCaptureConfig = dataCaptureConfig
             self.enableNetworkIsolation = enableNetworkIsolation
             self.endpointConfigName = endpointConfigName
@@ -14473,11 +16051,13 @@ extension SageMaker {
             self.productionVariants = productionVariants
             self.shadowProductionVariants = shadowProductionVariants
             self.tags = tags
+            self.tracingConfig = tracingConfig
             self.vpcConfig = vpcConfig
         }
 
         public func validate(name: String) throws {
             try self.asyncInferenceConfig?.validate(name: "\(name).asyncInferenceConfig")
+            try self.crossRegionTrafficConfig?.validate(name: "\(name).crossRegionTrafficConfig")
             try self.dataCaptureConfig?.validate(name: "\(name).dataCaptureConfig")
             try self.validate(self.endpointConfigName, name: "endpointConfigName", parent: name, max: 63)
             try self.validate(self.endpointConfigName, name: "endpointConfigName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
@@ -14501,11 +16081,13 @@ extension SageMaker {
                 try $0.validate(name: "\(name).tags[]")
             }
             try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.tracingConfig?.validate(name: "\(name).tracingConfig")
             try self.vpcConfig?.validate(name: "\(name).vpcConfig")
         }
 
         private enum CodingKeys: String, CodingKey {
             case asyncInferenceConfig = "AsyncInferenceConfig"
+            case crossRegionTrafficConfig = "CrossRegionTrafficConfig"
             case dataCaptureConfig = "DataCaptureConfig"
             case enableNetworkIsolation = "EnableNetworkIsolation"
             case endpointConfigName = "EndpointConfigName"
@@ -14516,6 +16098,7 @@ extension SageMaker {
             case productionVariants = "ProductionVariants"
             case shadowProductionVariants = "ShadowProductionVariants"
             case tags = "Tags"
+            case tracingConfig = "TracingConfig"
             case vpcConfig = "VpcConfig"
         }
     }
@@ -14796,6 +16379,103 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case flowDefinitionArn = "FlowDefinitionArn"
+        }
+    }
+
+    public struct CreateGlobalInferenceGatewayRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. An idempotent operation completes no more than one time. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.
+        public let clientToken: String?
+        /// The Amazon Resource Name (ARN) of the IAM role that the global inference gateway assumes to access your SageMaker HyperPod clusters. The role must be in your account and partition, and you must have iam:PassRole permission for it. You can't change the role after you create the global inference gateway.
+        public let executionRoleArn: String?
+        /// The 1 to 10 in-cluster inference gateways to add to the global inference gateway. A global
+        /// inference gateway must always have at least one in-cluster inference gateway, so
+        /// `RemoveInferenceGateway` can't remove the last one.
+        public let gateways: [GlobalInferenceGatewayMember]?
+        /// The name of the global inference gateway. The name must be unique in your account in the current Region, and is case-sensitive. The name can't be exactly 12 lowercase letters or digits, because the global inference gateway ID uses that format.
+        public let name: String?
+        /// The routing configuration of the global inference gateway. If you omit it, the global inference
+        /// gateway uses default routing weights.
+        public let routing: GlobalInferenceGatewayRouting?
+        /// Custom tags for managing the global inference gateway as an Amazon Web Services resource. You can add tags to your global inference gateway in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see Tagging your Amazon Web Services resources in the Tagging Amazon Web Services Resources User Guide. The global inference gateway doesn't return tags in its responses. To read the tags, use ListTags.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = CreateGlobalInferenceGatewayRequest.idempotencyToken(), executionRoleArn: String? = nil, gateways: [GlobalInferenceGatewayMember]? = nil, name: String? = nil, routing: GlobalInferenceGatewayRouting? = nil, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.executionRoleArn = executionRoleArn
+            self.gateways = gateways
+            self.name = name
+            self.routing = routing
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, max: 2048)
+            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, min: 20)
+            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::[0-9]{12}:role/[\\w+=,.@\\-/]{1,1017}$")
+            try self.gateways?.forEach {
+                try $0.validate(name: "\(name).gateways[]")
+            }
+            try self.validate(self.gateways, name: "gateways", parent: name, max: 10)
+            try self.validate(self.gateways, name: "gateways", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 63)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+            try self.routing?.validate(name: "\(name).routing")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case executionRoleArn = "ExecutionRoleArn"
+            case gateways = "Gateways"
+            case name = "Name"
+            case routing = "Routing"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateGlobalInferenceGatewayResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the global inference gateway.
+        public let arn: String?
+        /// The Amazon Resource Name (ARN) of the IAM role that the global inference gateway assumes to access your SageMaker HyperPod clusters.
+        public let executionRoleArn: String?
+        /// The in-cluster inference gateways that you specified in the request.
+        public let gateways: [GlobalInferenceGatewayMember]?
+        /// The ID of the global inference gateway.
+        public let id: String?
+        /// The name of the global inference gateway.
+        public let name: String?
+        /// The routing configuration of the global inference gateway.
+        public let routing: GlobalInferenceGatewayRouting?
+        /// The status of the global inference gateway. A new global inference gateway starts in the CREATING status.
+        public let status: GlobalInferenceGatewayStatus?
+
+        @inlinable
+        public init(arn: String? = nil, executionRoleArn: String? = nil, gateways: [GlobalInferenceGatewayMember]? = nil, id: String? = nil, name: String? = nil, routing: GlobalInferenceGatewayRouting? = nil, status: GlobalInferenceGatewayStatus? = nil) {
+            self.arn = arn
+            self.executionRoleArn = executionRoleArn
+            self.gateways = gateways
+            self.id = id
+            self.name = name
+            self.routing = routing
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case executionRoleArn = "ExecutionRoleArn"
+            case gateways = "Gateways"
+            case id = "Id"
+            case name = "Name"
+            case routing = "Routing"
+            case status = "Status"
         }
     }
 
@@ -15511,6 +17191,64 @@ extension SageMaker {
         }
     }
 
+    public struct CreateInferenceRouterInput: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you reuse a client token, use the same request parameters. Otherwise, the request fails.
+        public let clientToken: String?
+        /// The name of the inference router. The name must be unique within your account in the current Amazon Web Services Region. The name is case sensitive.
+        public let inferenceRouterName: String?
+        /// The routing targets of the inference router. Each routing target is a model that callers name when they invoke the router, and the destinations that serve it.
+        public let routingTargets: [RoutingTarget]?
+        /// A list of key-value pairs to apply to the inference router. For information about tagging, see Tagging Amazon Web Services resources in the Amazon Web Services General Reference.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = CreateInferenceRouterInput.idempotencyToken(), inferenceRouterName: String? = nil, routingTargets: [RoutingTarget]? = nil, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.inferenceRouterName = inferenceRouterName
+            self.routingTargets = routingTargets
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, max: 63)
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, min: 1)
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+            try self.routingTargets?.forEach {
+                try $0.validate(name: "\(name).routingTargets[]")
+            }
+            try self.validate(self.routingTargets, name: "routingTargets", parent: name, max: 20)
+            try self.validate(self.routingTargets, name: "routingTargets", parent: name, min: 1)
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case inferenceRouterName = "InferenceRouterName"
+            case routingTargets = "RoutingTargets"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateInferenceRouterOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the inference router.
+        public let inferenceRouterArn: String?
+
+        @inlinable
+        public init(inferenceRouterArn: String? = nil) {
+            self.inferenceRouterArn = inferenceRouterArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inferenceRouterArn = "InferenceRouterArn"
+        }
+    }
+
     public struct CreateJobRequest: AWSEncodableShape {
         /// The category of the job. The category determines the type of workload that the job runs.
         public let jobCategory: JobCategory?
@@ -15664,7 +17402,77 @@ extension SageMaker {
         }
     }
 
+    public struct CreateLeaderboardRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.
+        public let clientToken: String?
+        /// A description of the leaderboard.
+        public let description: String?
+        /// The name of the leaderboard. The name must be unique in your account in the current Region.
+        public let name: String?
+        /// The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion. SageMaker stores this list with the leaderboard and returns it in GetLeaderboard. AddCandidate doesn't check evaluation metrics against this list. You can't change the list after you create the leaderboard.
+        public let requiredMetrics: [LeaderboardRequiredMetric]?
+        /// Tags to apply to the leaderboard. You can add tags to your leaderboard in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see Tagging your Amazon Web Services resources in the Tagging Amazon Web Services Resources User Guide.
+        public let tags: [Tag]?
+        /// The type of the leaderboard. The type determines what kind of candidates the leaderboard ranks.
+        public let type: LeaderboardType?
+
+        @inlinable
+        public init(clientToken: String? = CreateLeaderboardRequest.idempotencyToken(), description: String? = nil, name: String? = nil, requiredMetrics: [LeaderboardRequiredMetric]? = nil, tags: [Tag]? = nil, type: LeaderboardType? = nil) {
+            self.clientToken = clientToken
+            self.description = description
+            self.name = name
+            self.requiredMetrics = requiredMetrics
+            self.tags = tags
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 63)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+            try self.requiredMetrics?.forEach {
+                try $0.validate(name: "\(name).requiredMetrics[]")
+            }
+            try self.validate(self.requiredMetrics, name: "requiredMetrics", parent: name, max: 100)
+            try self.validate(self.requiredMetrics, name: "requiredMetrics", parent: name, min: 1)
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case description = "Description"
+            case name = "Name"
+            case requiredMetrics = "RequiredMetrics"
+            case tags = "Tags"
+            case type = "Type"
+        }
+    }
+
+    public struct CreateLeaderboardResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the leaderboard.
+        public let arn: String?
+
+        @inlinable
+        public init(arn: String? = nil) {
+            self.arn = arn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+        }
+    }
+
     public struct CreateMlflowAppRequest: AWSEncodableShape {
+        /// Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set Status to ENABLED and specify an AdminPrincipalArn. If you don't specify this parameter, the app doesn't use FGAC.
+        public let accessControlConfiguration: AccessControlConfiguration?
         /// Indicates whether this MLflow app is the default for the entire account.
         public let accountDefaultStatus: AccountDefaultStatus?
         /// The S3 URI for a general purpose bucket to use as the MLflow App artifact store.
@@ -15685,7 +17493,8 @@ extension SageMaker {
         public let weeklyMaintenanceWindowStart: String?
 
         @inlinable
-        public init(accountDefaultStatus: AccountDefaultStatus? = nil, artifactStoreUri: String? = nil, defaultDomainIdList: [String]? = nil, kmsKeyId: String? = nil, modelRegistrationMode: ModelRegistrationMode? = nil, name: String? = nil, roleArn: String? = nil, tags: [Tag]? = nil, weeklyMaintenanceWindowStart: String? = nil) {
+        public init(accessControlConfiguration: AccessControlConfiguration? = nil, accountDefaultStatus: AccountDefaultStatus? = nil, artifactStoreUri: String? = nil, defaultDomainIdList: [String]? = nil, kmsKeyId: String? = nil, modelRegistrationMode: ModelRegistrationMode? = nil, name: String? = nil, roleArn: String? = nil, tags: [Tag]? = nil, weeklyMaintenanceWindowStart: String? = nil) {
+            self.accessControlConfiguration = accessControlConfiguration
             self.accountDefaultStatus = accountDefaultStatus
             self.artifactStoreUri = artifactStoreUri
             self.defaultDomainIdList = defaultDomainIdList
@@ -15698,6 +17507,7 @@ extension SageMaker {
         }
 
         public func validate(name: String) throws {
+            try self.accessControlConfiguration?.validate(name: "\(name).accessControlConfiguration")
             try self.validate(self.artifactStoreUri, name: "artifactStoreUri", parent: name, max: 1024)
             try self.validate(self.artifactStoreUri, name: "artifactStoreUri", parent: name, pattern: "^(https|s3)://([^/]+)/?(.*)$")
             try self.defaultDomainIdList?.forEach {
@@ -15721,6 +17531,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accessControlConfiguration = "AccessControlConfiguration"
             case accountDefaultStatus = "AccountDefaultStatus"
             case artifactStoreUri = "ArtifactStoreUri"
             case defaultDomainIdList = "DefaultDomainIdList"
@@ -16162,6 +17973,76 @@ extension SageMaker {
         }
     }
 
+    public struct CreateModelMonitorConfigRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.
+        public let clientToken: String?
+        /// The evaluation monitoring settings. Specify EvaluationConfig.
+        public let evaluationConfig: EvaluationConfig?
+        /// The name of the model monitor configuration.
+        public let modelMonitorConfigName: String?
+        /// The source that the model monitor configuration monitors.
+        public let monitoringSource: MonitoringSource?
+        /// The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.
+        public let roleArn: String?
+        /// The schedule on which the model monitor configuration runs.
+        public let scheduleConfig: ModelMonitorScheduleConfig?
+        /// A list of key-value pairs to apply to the model monitor configuration. For information about tagging, see Tagging Amazon Web Services resources in the Amazon Web Services General Reference.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = CreateModelMonitorConfigRequest.idempotencyToken(), evaluationConfig: EvaluationConfig? = nil, modelMonitorConfigName: String? = nil, monitoringSource: MonitoringSource? = nil, roleArn: String? = nil, scheduleConfig: ModelMonitorScheduleConfig? = nil, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.evaluationConfig = evaluationConfig
+            self.modelMonitorConfigName = modelMonitorConfigName
+            self.monitoringSource = monitoringSource
+            self.roleArn = roleArn
+            self.scheduleConfig = scheduleConfig
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.evaluationConfig?.validate(name: "\(name).evaluationConfig")
+            try self.validate(self.modelMonitorConfigName, name: "modelMonitorConfigName", parent: name, max: 128)
+            try self.validate(self.modelMonitorConfigName, name: "modelMonitorConfigName", parent: name, min: 1)
+            try self.validate(self.modelMonitorConfigName, name: "modelMonitorConfigName", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9-_]{0,127}$")
+            try self.monitoringSource?.validate(name: "\(name).monitoringSource")
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case evaluationConfig = "EvaluationConfig"
+            case modelMonitorConfigName = "ModelMonitorConfigName"
+            case monitoringSource = "MonitoringSource"
+            case roleArn = "RoleArn"
+            case scheduleConfig = "ScheduleConfig"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateModelMonitorConfigResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigArn: String?
+
+        @inlinable
+        public init(modelMonitorConfigArn: String? = nil) {
+            self.modelMonitorConfigArn = modelMonitorConfigArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelMonitorConfigArn = "ModelMonitorConfigArn"
+        }
+    }
+
     public struct CreateModelOutput: AWSDecodableShape {
         /// The ARN of the model created in SageMaker.
         public let modelArn: String?
@@ -16600,7 +18481,7 @@ extension SageMaker {
             try self.validate(self.notebookInstanceName, name: "notebookInstanceName", parent: name, max: 63)
             try self.validate(self.notebookInstanceName, name: "notebookInstanceName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$")
             try self.validate(self.platformIdentifier, name: "platformIdentifier", parent: name, max: 20)
-            try self.validate(self.platformIdentifier, name: "platformIdentifier", parent: name, pattern: "^(notebook-al1-v1|notebook-al2-v1|notebook-al2-v2|notebook-al2-v3|notebook-al2023-v1)$")
+            try self.validate(self.platformIdentifier, name: "platformIdentifier", parent: name, pattern: "^(notebook-al1-v1|notebook-al2-v1|notebook-al2-v2|notebook-al2-v3|notebook-al2023-v1|notebook-al2023-v2)$")
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
@@ -16976,13 +18857,15 @@ extension SageMaker {
         public let pipelineDisplayName: String?
         /// The name of the pipeline.
         public let pipelineName: String?
+        /// The aliases to assign to the first version of the pipeline. You can use an alias instead of a pipeline version ID to start an execution, describe the pipeline, or list its executions. Each alias can contain 1-128 letters, numbers, periods (.), hyphens (-), and underscores (_), and can't consist of numbers only. An alias must be unique within the pipeline, and a version can have up to 10 aliases.
+        public let pipelineVersionAliases: [String]?
         /// The Amazon Resource Name (ARN) of the role used by the pipeline to access and create resources.
         public let roleArn: String?
         /// A list of tags to apply to the created pipeline.
         public let tags: [Tag]?
 
         @inlinable
-        public init(clientRequestToken: String? = nil, parallelismConfiguration: ParallelismConfiguration? = nil, pipelineDefinition: String? = nil, pipelineDefinitionS3Location: PipelineDefinitionS3Location? = nil, pipelineDescription: String? = nil, pipelineDisplayName: String? = nil, pipelineName: String? = nil, roleArn: String? = nil, tags: [Tag]? = nil) {
+        public init(clientRequestToken: String? = nil, parallelismConfiguration: ParallelismConfiguration? = nil, pipelineDefinition: String? = nil, pipelineDefinitionS3Location: PipelineDefinitionS3Location? = nil, pipelineDescription: String? = nil, pipelineDisplayName: String? = nil, pipelineName: String? = nil, pipelineVersionAliases: [String]? = nil, roleArn: String? = nil, tags: [Tag]? = nil) {
             self.clientRequestToken = clientRequestToken
             self.parallelismConfiguration = parallelismConfiguration
             self.pipelineDefinition = pipelineDefinition
@@ -16990,6 +18873,7 @@ extension SageMaker {
             self.pipelineDescription = pipelineDescription
             self.pipelineDisplayName = pipelineDisplayName
             self.pipelineName = pipelineName
+            self.pipelineVersionAliases = pipelineVersionAliases
             self.roleArn = roleArn
             self.tags = tags
         }
@@ -17010,6 +18894,12 @@ extension SageMaker {
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, max: 256)
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, min: 1)
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$")
+            try self.pipelineVersionAliases?.forEach {
+                try validate($0, name: "pipelineVersionAliases[]", parent: name, max: 128)
+                try validate($0, name: "pipelineVersionAliases[]", parent: name, min: 1)
+                try validate($0, name: "pipelineVersionAliases[]", parent: name, pattern: "^[a-zA-Z0-9._\\-]{1,128}$")
+            }
+            try self.validate(self.pipelineVersionAliases, name: "pipelineVersionAliases", parent: name, max: 10)
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
@@ -17027,6 +18917,7 @@ extension SageMaker {
             case pipelineDescription = "PipelineDescription"
             case pipelineDisplayName = "PipelineDisplayName"
             case pipelineName = "PipelineName"
+            case pipelineVersionAliases = "PipelineVersionAliases"
             case roleArn = "RoleArn"
             case tags = "Tags"
         }
@@ -17337,6 +19228,8 @@ extension SageMaker {
     }
 
     public struct CreateProjectInput: AWSEncodableShape {
+        /// The configuration for a STANDARD project. Specify this to create a STANDARD project. You can't specify ProjectConfig together with ServiceCatalogProvisioningDetails or TemplateProviders.
+        public let projectConfig: ProjectConfig?
         /// A description for the project.
         public let projectDescription: String?
         /// The name of the project.
@@ -17349,7 +19242,8 @@ extension SageMaker {
         public let templateProviders: [CreateTemplateProvider]?
 
         @inlinable
-        public init(projectDescription: String? = nil, projectName: String? = nil, serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails? = nil, tags: [Tag]? = nil, templateProviders: [CreateTemplateProvider]? = nil) {
+        public init(projectConfig: ProjectConfig? = nil, projectDescription: String? = nil, projectName: String? = nil, serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails? = nil, tags: [Tag]? = nil, templateProviders: [CreateTemplateProvider]? = nil) {
+            self.projectConfig = projectConfig
             self.projectDescription = projectDescription
             self.projectName = projectName
             self.serviceCatalogProvisioningDetails = serviceCatalogProvisioningDetails
@@ -17358,6 +19252,7 @@ extension SageMaker {
         }
 
         public func validate(name: String) throws {
+            try self.projectConfig?.validate(name: "\(name).projectConfig")
             try self.validate(self.projectDescription, name: "projectDescription", parent: name, max: 1024)
             try self.validate(self.projectDescription, name: "projectDescription", parent: name, pattern: "^[\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}]*$")
             try self.validate(self.projectName, name: "projectName", parent: name, max: 32)
@@ -17376,6 +19271,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case projectConfig = "ProjectConfig"
             case projectDescription = "ProjectDescription"
             case projectName = "ProjectName"
             case serviceCatalogProvisioningDetails = "ServiceCatalogProvisioningDetails"
@@ -17776,6 +19672,82 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case trainingPlanArn = "TrainingPlanArn"
+        }
+    }
+
+    public struct CreateTrainingSessionRequest: AWSEncodableShape {
+        /// The Low-Rank Adaptation (LoRA) configuration for the training session, including the rank and alpha parameters.
+        public let loraConfig: LoraConfig?
+        /// The configuration for the base model, including the model ARN and end-user license agreement (EULA) acceptance.
+        public let modelConfig: TrainingSessionModelConfig?
+        /// The Amazon Resource Name (ARN) of the model package group where checkpoints and fine-tuned model artifacts are published.
+        public let modelPackageGroupArn: String?
+        /// The output configuration for the training session, including the S3 location and optional encryption settings.
+        public let outputConfig: TrainingSessionOutputConfig?
+        /// The Amazon Resource Name (ARN) of the IAM role that Amazon SageMaker assumes to access resources on your behalf. The role must have permissions to access the output S3 path and model package group.
+        public let roleArn: String?
+        /// An array of key-value pairs to apply to the training session as tags. For more information, see Tagging Amazon Web Services Resources.
+        public let tags: [Tag]?
+        /// The name of the training session.
+        public let trainingSessionName: String?
+        /// The Virtual Private Cloud (VPC) configuration for the training session. Specify subnets and security groups to run the training session in your VPC.
+        public let vpcConfig: VpcConfig?
+
+        @inlinable
+        public init(loraConfig: LoraConfig? = nil, modelConfig: TrainingSessionModelConfig? = nil, modelPackageGroupArn: String? = nil, outputConfig: TrainingSessionOutputConfig? = nil, roleArn: String? = nil, tags: [Tag]? = nil, trainingSessionName: String? = nil, vpcConfig: VpcConfig? = nil) {
+            self.loraConfig = loraConfig
+            self.modelConfig = modelConfig
+            self.modelPackageGroupArn = modelPackageGroupArn
+            self.outputConfig = outputConfig
+            self.roleArn = roleArn
+            self.tags = tags
+            self.trainingSessionName = trainingSessionName
+            self.vpcConfig = vpcConfig
+        }
+
+        public func validate(name: String) throws {
+            try self.loraConfig?.validate(name: "\(name).loraConfig")
+            try self.modelConfig?.validate(name: "\(name).modelConfig")
+            try self.validate(self.modelPackageGroupArn, name: "modelPackageGroupArn", parent: name, max: 2048)
+            try self.validate(self.modelPackageGroupArn, name: "modelPackageGroupArn", parent: name, min: 1)
+            try self.validate(self.modelPackageGroupArn, name: "modelPackageGroupArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]{9,16}:[0-9]{12}:model-package-group/[\\S]{1,2048}$")
+            try self.outputConfig?.validate(name: "\(name).outputConfig")
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, max: 63)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, min: 1)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+            try self.vpcConfig?.validate(name: "\(name).vpcConfig")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case loraConfig = "LoraConfig"
+            case modelConfig = "ModelConfig"
+            case modelPackageGroupArn = "ModelPackageGroupArn"
+            case outputConfig = "OutputConfig"
+            case roleArn = "RoleArn"
+            case tags = "Tags"
+            case trainingSessionName = "TrainingSessionName"
+            case vpcConfig = "VpcConfig"
+        }
+    }
+
+    public struct CreateTrainingSessionResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the training session.
+        public let trainingSessionArn: String?
+
+        @inlinable
+        public init(trainingSessionArn: String? = nil) {
+            self.trainingSessionArn = trainingSessionArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case trainingSessionArn = "TrainingSessionArn"
         }
     }
 
@@ -18243,6 +20215,31 @@ extension SageMaker {
         }
     }
 
+    public struct CrossRegionTrafficConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The percentage of the endpoint's capacity that requests from inference routers in other Amazon Web Services Regions can use.
+        public let maxCrossRegionPercentPerEndpoint: Int?
+        /// The number of invocations per second that you expect one InService instance to serve. One value applies to every production variant, whatever its instance type.
+        public let maxInvocationsPerSecondPerInstance: Int?
+
+        @inlinable
+        public init(maxCrossRegionPercentPerEndpoint: Int? = nil, maxInvocationsPerSecondPerInstance: Int? = nil) {
+            self.maxCrossRegionPercentPerEndpoint = maxCrossRegionPercentPerEndpoint
+            self.maxInvocationsPerSecondPerInstance = maxInvocationsPerSecondPerInstance
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxCrossRegionPercentPerEndpoint, name: "maxCrossRegionPercentPerEndpoint", parent: name, max: 100)
+            try self.validate(self.maxCrossRegionPercentPerEndpoint, name: "maxCrossRegionPercentPerEndpoint", parent: name, min: 1)
+            try self.validate(self.maxInvocationsPerSecondPerInstance, name: "maxInvocationsPerSecondPerInstance", parent: name, max: 10000)
+            try self.validate(self.maxInvocationsPerSecondPerInstance, name: "maxInvocationsPerSecondPerInstance", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxCrossRegionPercentPerEndpoint = "MaxCrossRegionPercentPerEndpoint"
+            case maxInvocationsPerSecondPerInstance = "MaxInvocationsPerSecondPerInstance"
+        }
+    }
+
     public struct CustomImage: AWSEncodableShape & AWSDecodableShape {
         /// The name of the AppImageConfig.
         public let appImageConfigName: String?
@@ -18595,6 +20592,28 @@ extension SageMaker {
             case datasetSource = "DatasetSource"
             case fileSystemDataSource = "FileSystemDataSource"
             case s3DataSource = "S3DataSource"
+        }
+    }
+
+    public struct DatabaseConfigurationMetadata: AWSDecodableShape {
+        /// Additional information about a change that succeeded, such as an action to take on the cluster.
+        public let advisory: String?
+        /// An error message describing why the accounting database change failed, and how to resolve it.
+        public let failureMessage: String?
+        /// Whether HyperPod restored the previous accounting database configuration after the change failed. Valid values:    NotApplicable: The change failed before HyperPod modified the cluster, for example because the database could not be reached or rejected the credentials, so there was nothing to restore.    Reverted: The change failed after it was applied, and HyperPod restored the previous configuration. The cluster continues to use the previous accounting database.    RevertFailed: The change failed and HyperPod could not restore the previous configuration, so Slurm accounting on the cluster might not be working.   This field is omitted when the change succeeds.
+        public let rollbackStatus: DatabaseConfigurationRollbackStatus?
+
+        @inlinable
+        public init(advisory: String? = nil, failureMessage: String? = nil, rollbackStatus: DatabaseConfigurationRollbackStatus? = nil) {
+            self.advisory = advisory
+            self.failureMessage = failureMessage
+            self.rollbackStatus = rollbackStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case advisory = "Advisory"
+            case failureMessage = "FailureMessage"
+            case rollbackStatus = "RollbackStatus"
         }
     }
 
@@ -19183,6 +21202,77 @@ extension SageMaker {
         }
     }
 
+    public struct DeleteCandidateRequest: AWSEncodableShape {
+        /// The ID of the candidate to delete.
+        public let candidateId: String?
+        /// The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
+        public let leaderboardArn: String?
+
+        @inlinable
+        public init(candidateId: String? = nil, leaderboardArn: String? = nil) {
+            self.candidateId = candidateId
+            self.leaderboardArn = leaderboardArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.candidateId, name: "candidateId", parent: name, max: 64)
+            try self.validate(self.candidateId, name: "candidateId", parent: name, min: 1)
+            try self.validate(self.candidateId, name: "candidateId", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9\\-]{0,63}$")
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, max: 2048)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, min: 20)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case candidateId = "CandidateId"
+            case leaderboardArn = "LeaderboardArn"
+        }
+    }
+
+    public struct DeleteCandidateResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteClusterExtensionRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which the extension is installed.
+        public let clusterArn: String?
+        /// The Amazon Resource Name (ARN) of the extension to delete.
+        public let extensionArn: String?
+
+        @inlinable
+        public init(clusterArn: String? = nil, extensionArn: String? = nil) {
+            self.clusterArn = clusterArn
+            self.extensionArn = extensionArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, max: 256)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, max: 256)
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, min: 1)
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:extension/(sagemaker|eks|pcs)-[a-z0-9-]+/[a-z0-9-]+/[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case extensionArn = "ExtensionArn"
+        }
+    }
+
+    public struct DeleteClusterExtensionResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the extension that is being deleted.
+        public let extensionArn: String?
+
+        @inlinable
+        public init(extensionArn: String? = nil) {
+            self.extensionArn = extensionArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case extensionArn = "ExtensionArn"
+        }
+    }
+
     public struct DeleteClusterRequest: AWSEncodableShape {
         /// The string name or the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster to delete.
         public let clusterName: String?
@@ -19194,7 +21284,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -19475,6 +21565,29 @@ extension SageMaker {
         }
     }
 
+    public struct DeleteEndpointPolicyRequest: AWSEncodableShape {
+        /// The name of the endpoint. The endpoint must be in your account and in the current Amazon Web Services Region.
+        public let endpointName: String?
+
+        @inlinable
+        public init(endpointName: String? = nil) {
+            self.endpointName = endpointName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.endpointName, name: "endpointName", parent: name, max: 63)
+            try self.validate(self.endpointName, name: "endpointName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpointName = "EndpointName"
+        }
+    }
+
+    public struct DeleteEndpointPolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteExperimentRequest: AWSEncodableShape {
         /// The name of the experiment to delete.
         public let experimentName: String?
@@ -19551,6 +21664,50 @@ extension SageMaker {
 
     public struct DeleteFlowDefinitionResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct DeleteGlobalInferenceGatewayRequest: AWSEncodableShape {
+        /// The name, Amazon Resource Name (ARN), or ID of the global inference gateway to delete.
+        public let identifier: String?
+
+        @inlinable
+        public init(identifier: String? = nil) {
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 2048)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identifier = "Identifier"
+        }
+    }
+
+    public struct DeleteGlobalInferenceGatewayResponse: AWSDecodableShape {
+        /// Set when a global inference gateway was deleted, and for an already-gone one when the Identifier was an
+        /// ARN or Id.
+        public let arn: String?
+        /// Set when a global inference gateway was deleted, and for an already-gone one when the Identifier was an
+        /// ARN or Id.
+        public let id: String?
+        /// Set when a global inference gateway was deleted, and for an already-gone one when the Identifier was a
+        /// name.
+        public let name: String?
+
+        @inlinable
+        public init(arn: String? = nil, id: String? = nil, name: String? = nil) {
+            self.arn = arn
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case id = "Id"
+            case name = "Name"
+        }
     }
 
     public struct DeleteHubContentReferenceRequest: AWSEncodableShape {
@@ -19791,6 +21948,26 @@ extension SageMaker {
         }
     }
 
+    public struct DeleteInferenceRouterInput: AWSEncodableShape {
+        /// The name of the inference router to delete.
+        public let inferenceRouterName: String?
+
+        @inlinable
+        public init(inferenceRouterName: String? = nil) {
+            self.inferenceRouterName = inferenceRouterName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, max: 63)
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, min: 1)
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inferenceRouterName = "InferenceRouterName"
+        }
+    }
+
     public struct DeleteJobRequest: AWSEncodableShape {
         /// The category of the job to delete.
         public let jobCategory: JobCategory?
@@ -19816,6 +21993,30 @@ extension SageMaker {
     }
 
     public struct DeleteJobResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteLeaderboardRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the leaderboard to delete.
+        public let arn: String?
+
+        @inlinable
+        public init(arn: String? = nil) {
+            self.arn = arn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.arn, name: "arn", parent: name, max: 2048)
+            try self.validate(self.arn, name: "arn", parent: name, min: 20)
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+        }
+    }
+
+    public struct DeleteLeaderboardResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -19964,6 +22165,30 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case modelName = "ModelName"
         }
+    }
+
+    public struct DeleteModelMonitorConfigRequest: AWSEncodableShape {
+        /// The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigNameOrArn: String?
+
+        @inlinable
+        public init(modelMonitorConfigNameOrArn: String? = nil) {
+            self.modelMonitorConfigNameOrArn = modelMonitorConfigNameOrArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, max: 2048)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, min: 1)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model-monitor-config/\\S+|[a-zA-Z][a-zA-Z0-9-_]{0,127})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelMonitorConfigNameOrArn = "ModelMonitorConfigNameOrArn"
+        }
+    }
+
+    public struct DeleteModelMonitorConfigResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct DeleteModelPackageGroupInput: AWSEncodableShape {
@@ -20341,6 +22566,30 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case trainingJobName = "TrainingJobName"
         }
+    }
+
+    public struct DeleteTrainingSessionRequest: AWSEncodableShape {
+        /// The name of the training session to delete.
+        public let trainingSessionName: String?
+
+        @inlinable
+        public init(trainingSessionName: String? = nil) {
+            self.trainingSessionName = trainingSessionName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, max: 63)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, min: 1)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case trainingSessionName = "TrainingSessionName"
+        }
+    }
+
+    public struct DeleteTrainingSessionResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct DeleteTrialComponentRequest: AWSEncodableShape {
@@ -21557,6 +23806,40 @@ extension SageMaker {
         }
     }
 
+    public struct DescribeCapacityReservationRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id.
+        public let smCapacityReservationArn: String?
+
+        @inlinable
+        public init(smCapacityReservationArn: String? = nil) {
+            self.smCapacityReservationArn = smCapacityReservationArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, max: 256)
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, min: 1)
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:sm-capacity-reservation/smcr-[0-9a-z]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case smCapacityReservationArn = "SMCapacityReservationArn"
+        }
+    }
+
+    public struct DescribeCapacityReservationResponse: AWSDecodableShape {
+        /// Details about the SageMaker Capacity Reservation.
+        public let capacityReservation: CapacityReservationDetail?
+
+        @inlinable
+        public init(capacityReservation: CapacityReservationDetail? = nil) {
+            self.capacityReservation = capacityReservation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case capacityReservation = "CapacityReservation"
+        }
+    }
+
     public struct DescribeClusterEventRequest: AWSEncodableShape {
         /// The name or Amazon Resource Name (ARN) of the HyperPod cluster associated with the event.
         public let clusterName: String?
@@ -21571,7 +23854,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.validate(self.eventId, name: "eventId", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
         }
 
@@ -21595,6 +23878,54 @@ extension SageMaker {
         }
     }
 
+    public struct DescribeClusterExtensionRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which the extension is installed.
+        public let clusterArn: String?
+        /// The Amazon Resource Name (ARN) of the extension to describe. CreateClusterExtension returns this ARN, and ListClusterExtensions lists it. If you delete an extension and create it again, the new extension has a new ARN.
+        public let extensionArn: String?
+
+        @inlinable
+        public init(clusterArn: String? = nil, extensionArn: String? = nil) {
+            self.clusterArn = clusterArn
+            self.extensionArn = extensionArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, max: 256)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, max: 256)
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, min: 1)
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:extension/(sagemaker|eks|pcs)-[a-z0-9-]+/[a-z0-9-]+/[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case extensionArn = "ExtensionArn"
+        }
+    }
+
+    public struct DescribeClusterExtensionResponse: AWSDecodableShape {
+        /// The details of the extension.
+        public let extensionDetails: ExtensionDetails?
+        /// The problems that affect the extension on the cluster's nodes, grouped by cause, with the number of nodes that each problem affects. Use it to find out why ActiveCount is lower than TotalCount, or why the status is Degraded, CreateFailed, or UpdateFailed. SageMaker HyperPod omits Health when no node has a problem. Nodes where SageMaker HyperPod hasn't finished installing or updating the extension aren't counted in any issue, unless an earlier attempt failed on them.
+        public let health: ExtensionHealth?
+        /// A summary of how many nodes in your cluster the extension targets, and how many of them run the extension's current version and configuration.
+        public let nodeSummary: ExtensionNodeSummary?
+
+        @inlinable
+        public init(extensionDetails: ExtensionDetails? = nil, health: ExtensionHealth? = nil, nodeSummary: ExtensionNodeSummary? = nil) {
+            self.extensionDetails = extensionDetails
+            self.health = health
+            self.nodeSummary = nodeSummary
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case extensionDetails = "ExtensionDetails"
+            case health = "Health"
+            case nodeSummary = "NodeSummary"
+        }
+    }
+
     public struct DescribeClusterNodeRequest: AWSEncodableShape {
         /// The string name or the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster in which the node is.
         public let clusterName: String?
@@ -21612,7 +23943,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.validate(self.nodeId, name: "nodeId", parent: name, max: 256)
             try self.validate(self.nodeId, name: "nodeId", parent: name, min: 1)
             try self.validate(self.nodeId, name: "nodeId", parent: name, pattern: "^i-[a-f0-9]{8}(?:[a-f0-9]{9})?$")
@@ -21642,6 +23973,68 @@ extension SageMaker {
         }
     }
 
+    public struct DescribeClusterOperationRequest: AWSEncodableShape {
+        /// The name or Amazon Resource Name (ARN) of the HyperPod cluster associated with the operation.
+        public let clusterName: String?
+        /// The unique identifier (UUID) of the operation to describe. This ID can be obtained from the ListClusterOperations operation.
+        public let operationId: String?
+
+        @inlinable
+        public init(clusterName: String? = nil, operationId: String? = nil) {
+            self.clusterName = clusterName
+            self.operationId = operationId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
+            try self.validate(self.operationId, name: "operationId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterName = "ClusterName"
+            case operationId = "OperationId"
+        }
+    }
+
+    public struct DescribeClusterOperationResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the HyperPod cluster associated with the operation.
+        public let clusterArn: String?
+        /// The timestamp when the operation was created.
+        public let creationTime: Date?
+        /// The deep health check details for the operation. This field is populated when the operation Type is DeepHealthCheck.
+        public let deepHealthCheckDetails: [InstanceGroupHealthCheckConfiguration]?
+        /// The unique identifier (UUID) of the operation.
+        public let operationId: String?
+        /// The per-instance-group scaling details for the operation. This field is populated when the operation Type is Scaling.
+        public let scalingDetails: [ClusterOperationScalingDetails]?
+        /// The current status of the operation. Valid values are InProgress, Superseded, or Done.
+        public let status: ClusterOperationStatus?
+        /// The type of the operation. Valid values are Scaling or DeepHealthCheck.
+        public let type: ClusterOperationType?
+
+        @inlinable
+        public init(clusterArn: String? = nil, creationTime: Date? = nil, deepHealthCheckDetails: [InstanceGroupHealthCheckConfiguration]? = nil, operationId: String? = nil, scalingDetails: [ClusterOperationScalingDetails]? = nil, status: ClusterOperationStatus? = nil, type: ClusterOperationType? = nil) {
+            self.clusterArn = clusterArn
+            self.creationTime = creationTime
+            self.deepHealthCheckDetails = deepHealthCheckDetails
+            self.operationId = operationId
+            self.scalingDetails = scalingDetails
+            self.status = status
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case creationTime = "CreationTime"
+            case deepHealthCheckDetails = "DeepHealthCheckDetails"
+            case operationId = "OperationId"
+            case scalingDetails = "ScalingDetails"
+            case status = "Status"
+            case type = "Type"
+        }
+    }
+
     public struct DescribeClusterRequest: AWSEncodableShape {
         /// The string name or the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster.
         public let clusterName: String?
@@ -21653,7 +24046,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -22704,6 +25097,8 @@ extension SageMaker {
         public let asyncInferenceConfig: AsyncInferenceConfig?
         /// A timestamp that shows when the endpoint configuration was created.
         public let creationTime: Date?
+        /// The cross-Region traffic cap, if the endpoint configuration sets one.
+        public let crossRegionTrafficConfig: CrossRegionTrafficConfig?
         public let dataCaptureConfig: DataCaptureConfig?
         /// Indicates whether all model containers deployed to the endpoint are isolated. If they are, no inbound or outbound network calls can be made to or from the model containers.
         public let enableNetworkIsolation: Bool?
@@ -22723,12 +25118,15 @@ extension SageMaker {
         public let productionVariants: [ProductionVariant]?
         /// An array of ProductionVariant objects, one for each model that you want to host at this endpoint in shadow mode with production traffic replicated from the model specified on ProductionVariants.
         public let shadowProductionVariants: [ProductionVariant]?
+        /// The tracing configuration, if the endpoint configuration sets one.
+        public let tracingConfig: TracingConfig?
         public let vpcConfig: VpcConfig?
 
         @inlinable
-        public init(asyncInferenceConfig: AsyncInferenceConfig? = nil, creationTime: Date? = nil, dataCaptureConfig: DataCaptureConfig? = nil, enableNetworkIsolation: Bool? = nil, endpointConfigArn: String? = nil, endpointConfigName: String? = nil, executionRoleArn: String? = nil, explainerConfig: ExplainerConfig? = nil, kmsKeyId: String? = nil, metricsConfig: MetricsConfig? = nil, productionVariants: [ProductionVariant]? = nil, shadowProductionVariants: [ProductionVariant]? = nil, vpcConfig: VpcConfig? = nil) {
+        public init(asyncInferenceConfig: AsyncInferenceConfig? = nil, creationTime: Date? = nil, crossRegionTrafficConfig: CrossRegionTrafficConfig? = nil, dataCaptureConfig: DataCaptureConfig? = nil, enableNetworkIsolation: Bool? = nil, endpointConfigArn: String? = nil, endpointConfigName: String? = nil, executionRoleArn: String? = nil, explainerConfig: ExplainerConfig? = nil, kmsKeyId: String? = nil, metricsConfig: MetricsConfig? = nil, productionVariants: [ProductionVariant]? = nil, shadowProductionVariants: [ProductionVariant]? = nil, tracingConfig: TracingConfig? = nil, vpcConfig: VpcConfig? = nil) {
             self.asyncInferenceConfig = asyncInferenceConfig
             self.creationTime = creationTime
+            self.crossRegionTrafficConfig = crossRegionTrafficConfig
             self.dataCaptureConfig = dataCaptureConfig
             self.enableNetworkIsolation = enableNetworkIsolation
             self.endpointConfigArn = endpointConfigArn
@@ -22739,12 +25137,14 @@ extension SageMaker {
             self.metricsConfig = metricsConfig
             self.productionVariants = productionVariants
             self.shadowProductionVariants = shadowProductionVariants
+            self.tracingConfig = tracingConfig
             self.vpcConfig = vpcConfig
         }
 
         private enum CodingKeys: String, CodingKey {
             case asyncInferenceConfig = "AsyncInferenceConfig"
             case creationTime = "CreationTime"
+            case crossRegionTrafficConfig = "CrossRegionTrafficConfig"
             case dataCaptureConfig = "DataCaptureConfig"
             case enableNetworkIsolation = "EnableNetworkIsolation"
             case endpointConfigArn = "EndpointConfigArn"
@@ -22755,6 +25155,7 @@ extension SageMaker {
             case metricsConfig = "MetricsConfig"
             case productionVariants = "ProductionVariants"
             case shadowProductionVariants = "ShadowProductionVariants"
+            case tracingConfig = "TracingConfig"
             case vpcConfig = "VpcConfig"
         }
     }
@@ -22783,6 +25184,8 @@ extension SageMaker {
         public let asyncInferenceConfig: AsyncInferenceConfig?
         /// A timestamp that shows when the endpoint was created.
         public let creationTime: Date?
+        /// The cross-Region traffic cap, if the endpoint configuration sets one.
+        public let crossRegionTrafficConfig: CrossRegionTrafficConfig?
         public let dataCaptureConfig: DataCaptureConfigSummary?
         /// The Amazon Resource Name (ARN) of the endpoint.
         public let endpointArn: String?
@@ -22808,11 +25211,14 @@ extension SageMaker {
         public let productionVariants: [ProductionVariantSummary]?
         /// An array of ProductionVariantSummary objects, one for each model that you want to host at this endpoint in shadow mode with production traffic replicated from the model specified on ProductionVariants.
         public let shadowProductionVariants: [ProductionVariantSummary]?
+        /// The tracing configuration of the endpoint, if its endpoint configuration sets one.
+        public let tracingConfig: TracingConfig?
 
         @inlinable
-        public init(asyncInferenceConfig: AsyncInferenceConfig? = nil, creationTime: Date? = nil, dataCaptureConfig: DataCaptureConfigSummary? = nil, endpointArn: String? = nil, endpointConfigName: String? = nil, endpointName: String? = nil, endpointStatus: EndpointStatus? = nil, explainerConfig: ExplainerConfig? = nil, failureReason: String? = nil, lastDeploymentConfig: DeploymentConfig? = nil, lastModifiedTime: Date? = nil, metricsConfig: MetricsConfig? = nil, pendingDeploymentSummary: PendingDeploymentSummary? = nil, productionVariants: [ProductionVariantSummary]? = nil, shadowProductionVariants: [ProductionVariantSummary]? = nil) {
+        public init(asyncInferenceConfig: AsyncInferenceConfig? = nil, creationTime: Date? = nil, crossRegionTrafficConfig: CrossRegionTrafficConfig? = nil, dataCaptureConfig: DataCaptureConfigSummary? = nil, endpointArn: String? = nil, endpointConfigName: String? = nil, endpointName: String? = nil, endpointStatus: EndpointStatus? = nil, explainerConfig: ExplainerConfig? = nil, failureReason: String? = nil, lastDeploymentConfig: DeploymentConfig? = nil, lastModifiedTime: Date? = nil, metricsConfig: MetricsConfig? = nil, pendingDeploymentSummary: PendingDeploymentSummary? = nil, productionVariants: [ProductionVariantSummary]? = nil, shadowProductionVariants: [ProductionVariantSummary]? = nil, tracingConfig: TracingConfig? = nil) {
             self.asyncInferenceConfig = asyncInferenceConfig
             self.creationTime = creationTime
+            self.crossRegionTrafficConfig = crossRegionTrafficConfig
             self.dataCaptureConfig = dataCaptureConfig
             self.endpointArn = endpointArn
             self.endpointConfigName = endpointConfigName
@@ -22826,11 +25232,13 @@ extension SageMaker {
             self.pendingDeploymentSummary = pendingDeploymentSummary
             self.productionVariants = productionVariants
             self.shadowProductionVariants = shadowProductionVariants
+            self.tracingConfig = tracingConfig
         }
 
         private enum CodingKeys: String, CodingKey {
             case asyncInferenceConfig = "AsyncInferenceConfig"
             case creationTime = "CreationTime"
+            case crossRegionTrafficConfig = "CrossRegionTrafficConfig"
             case dataCaptureConfig = "DataCaptureConfig"
             case endpointArn = "EndpointArn"
             case endpointConfigName = "EndpointConfigName"
@@ -22844,6 +25252,7 @@ extension SageMaker {
             case pendingDeploymentSummary = "PendingDeploymentSummary"
             case productionVariants = "ProductionVariants"
             case shadowProductionVariants = "ShadowProductionVariants"
+            case tracingConfig = "TracingConfig"
         }
     }
 
@@ -23159,6 +25568,80 @@ extension SageMaker {
         }
     }
 
+    public struct DescribeGlobalInferenceGatewayRequest: AWSEncodableShape {
+        /// The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+        public let identifier: String?
+
+        @inlinable
+        public init(identifier: String? = nil) {
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 2048)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identifier = "Identifier"
+        }
+    }
+
+    public struct DescribeGlobalInferenceGatewayResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the global inference gateway.
+        public let arn: String?
+        /// The time when the global inference gateway was created.
+        public let creationTime: Date?
+        /// The URL that you use to invoke the global inference gateway. This value is set after the global
+        /// inference gateway becomes `ACTIVE`.
+        public let endpointUrl: String?
+        /// The Amazon Resource Name (ARN) of the IAM role that the global inference gateway assumes to
+        /// access your SageMaker HyperPod clusters. You can't change the role after you create the global
+        /// inference gateway.
+        public let executionRoleArn: String?
+        /// The reason that the global inference gateway failed. SageMaker returns this value only when the status is FAILED.
+        public let failureReason: String?
+        /// The ID of the global inference gateway.
+        public let id: String?
+        /// The name of the global inference gateway.
+        public let name: String?
+        /// The routing configuration of the global inference gateway.
+        public let routing: GlobalInferenceGatewayRouting?
+        /// The status of the global inference gateway.
+        public let status: GlobalInferenceGatewayStatus?
+        /// The name of the VPC endpoint service to create an interface VPC endpoint (AWS PrivateLink) from,
+        /// so that you can call `EndpointUrl` without going over the internet. This value is set after the
+        /// global inference gateway becomes `ACTIVE`.
+        public let vpcEndpointServiceName: String?
+
+        @inlinable
+        public init(arn: String? = nil, creationTime: Date? = nil, endpointUrl: String? = nil, executionRoleArn: String? = nil, failureReason: String? = nil, id: String? = nil, name: String? = nil, routing: GlobalInferenceGatewayRouting? = nil, status: GlobalInferenceGatewayStatus? = nil, vpcEndpointServiceName: String? = nil) {
+            self.arn = arn
+            self.creationTime = creationTime
+            self.endpointUrl = endpointUrl
+            self.executionRoleArn = executionRoleArn
+            self.failureReason = failureReason
+            self.id = id
+            self.name = name
+            self.routing = routing
+            self.status = status
+            self.vpcEndpointServiceName = vpcEndpointServiceName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case creationTime = "CreationTime"
+            case endpointUrl = "EndpointUrl"
+            case executionRoleArn = "ExecutionRoleArn"
+            case failureReason = "FailureReason"
+            case id = "Id"
+            case name = "Name"
+            case routing = "Routing"
+            case status = "Status"
+            case vpcEndpointServiceName = "VpcEndpointServiceName"
+        }
+    }
+
     public struct DescribeHubContentRequest: AWSEncodableShape {
         /// The name of the content to describe.
         public let hubContentName: String?
@@ -23195,6 +25678,8 @@ extension SageMaker {
     }
 
     public struct DescribeHubContentResponse: AWSDecodableShape {
+        /// Information about the user who created the hub content.
+        public let createdBy: UserContext?
         /// The date and time that hub content was created.
         public let creationTime: Date?
         /// The document schema version for the hub content.
@@ -23227,6 +25712,8 @@ extension SageMaker {
         public let hubContentVersion: String?
         /// The name of the hub that contains the content.
         public let hubName: String?
+        /// Information about the user who last modified the hub content.
+        public let lastModifiedBy: UserContext?
         /// The last modified time of the hub content.
         public let lastModifiedTime: Date?
         /// The minimum version of the hub content.
@@ -23237,7 +25724,8 @@ extension SageMaker {
         public let supportStatus: HubContentSupportStatus?
 
         @inlinable
-        public init(creationTime: Date? = nil, documentSchemaVersion: String? = nil, failureReason: String? = nil, hubArn: String? = nil, hubContentArn: String? = nil, hubContentDependencies: [HubContentDependency]? = nil, hubContentDescription: String? = nil, hubContentDisplayName: String? = nil, hubContentDocument: String? = nil, hubContentMarkdown: String? = nil, hubContentName: String? = nil, hubContentSearchKeywords: [String]? = nil, hubContentStatus: HubContentStatus? = nil, hubContentType: HubContentType? = nil, hubContentVersion: String? = nil, hubName: String? = nil, lastModifiedTime: Date? = nil, referenceMinVersion: String? = nil, sageMakerPublicHubContentArn: String? = nil, supportStatus: HubContentSupportStatus? = nil) {
+        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, documentSchemaVersion: String? = nil, failureReason: String? = nil, hubArn: String? = nil, hubContentArn: String? = nil, hubContentDependencies: [HubContentDependency]? = nil, hubContentDescription: String? = nil, hubContentDisplayName: String? = nil, hubContentDocument: String? = nil, hubContentMarkdown: String? = nil, hubContentName: String? = nil, hubContentSearchKeywords: [String]? = nil, hubContentStatus: HubContentStatus? = nil, hubContentType: HubContentType? = nil, hubContentVersion: String? = nil, hubName: String? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, referenceMinVersion: String? = nil, sageMakerPublicHubContentArn: String? = nil, supportStatus: HubContentSupportStatus? = nil) {
+            self.createdBy = createdBy
             self.creationTime = creationTime
             self.documentSchemaVersion = documentSchemaVersion
             self.failureReason = failureReason
@@ -23254,6 +25742,7 @@ extension SageMaker {
             self.hubContentType = hubContentType
             self.hubContentVersion = hubContentVersion
             self.hubName = hubName
+            self.lastModifiedBy = lastModifiedBy
             self.lastModifiedTime = lastModifiedTime
             self.referenceMinVersion = referenceMinVersion
             self.sageMakerPublicHubContentArn = sageMakerPublicHubContentArn
@@ -23261,6 +25750,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case createdBy = "CreatedBy"
             case creationTime = "CreationTime"
             case documentSchemaVersion = "DocumentSchemaVersion"
             case failureReason = "FailureReason"
@@ -23277,6 +25767,7 @@ extension SageMaker {
             case hubContentType = "HubContentType"
             case hubContentVersion = "HubContentVersion"
             case hubName = "HubName"
+            case lastModifiedBy = "LastModifiedBy"
             case lastModifiedTime = "LastModifiedTime"
             case referenceMinVersion = "ReferenceMinVersion"
             case sageMakerPublicHubContentArn = "SageMakerPublicHubContentArn"
@@ -23303,6 +25794,8 @@ extension SageMaker {
     }
 
     public struct DescribeHubResponse: AWSDecodableShape {
+        /// Information about the user who created the hub.
+        public let createdBy: UserContext?
         /// The date and time that the hub was created.
         public let creationTime: Date?
         /// The failure reason if importing hub content failed.
@@ -23319,13 +25812,16 @@ extension SageMaker {
         public let hubSearchKeywords: [String]?
         /// The status of the hub.
         public let hubStatus: HubStatus?
+        /// Information about the user who last modified the hub.
+        public let lastModifiedBy: UserContext?
         /// The date and time that the hub was last modified.
         public let lastModifiedTime: Date?
         /// The Amazon S3 storage configuration for the hub.
         public let s3StorageConfig: HubS3StorageConfig?
 
         @inlinable
-        public init(creationTime: Date? = nil, failureReason: String? = nil, hubArn: String? = nil, hubDescription: String? = nil, hubDisplayName: String? = nil, hubName: String? = nil, hubSearchKeywords: [String]? = nil, hubStatus: HubStatus? = nil, lastModifiedTime: Date? = nil, s3StorageConfig: HubS3StorageConfig? = nil) {
+        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, failureReason: String? = nil, hubArn: String? = nil, hubDescription: String? = nil, hubDisplayName: String? = nil, hubName: String? = nil, hubSearchKeywords: [String]? = nil, hubStatus: HubStatus? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, s3StorageConfig: HubS3StorageConfig? = nil) {
+            self.createdBy = createdBy
             self.creationTime = creationTime
             self.failureReason = failureReason
             self.hubArn = hubArn
@@ -23334,11 +25830,13 @@ extension SageMaker {
             self.hubName = hubName
             self.hubSearchKeywords = hubSearchKeywords
             self.hubStatus = hubStatus
+            self.lastModifiedBy = lastModifiedBy
             self.lastModifiedTime = lastModifiedTime
             self.s3StorageConfig = s3StorageConfig
         }
 
         private enum CodingKeys: String, CodingKey {
+            case createdBy = "CreatedBy"
             case creationTime = "CreationTime"
             case failureReason = "FailureReason"
             case hubArn = "HubArn"
@@ -23347,6 +25845,7 @@ extension SageMaker {
             case hubName = "HubName"
             case hubSearchKeywords = "HubSearchKeywords"
             case hubStatus = "HubStatus"
+            case lastModifiedBy = "LastModifiedBy"
             case lastModifiedTime = "LastModifiedTime"
             case s3StorageConfig = "S3StorageConfig"
         }
@@ -23935,6 +26434,64 @@ extension SageMaker {
         }
     }
 
+    public struct DescribeInferenceRouterInput: AWSEncodableShape {
+        /// The name of the inference router to describe.
+        public let inferenceRouterName: String?
+
+        @inlinable
+        public init(inferenceRouterName: String? = nil) {
+            self.inferenceRouterName = inferenceRouterName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, max: 63)
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, min: 1)
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inferenceRouterName = "InferenceRouterName"
+        }
+    }
+
+    public struct DescribeInferenceRouterOutput: AWSDecodableShape {
+        /// The date and time that the inference router was created.
+        public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) of the inference router.
+        public let inferenceRouterArn: String?
+        /// The name of the inference router.
+        public let inferenceRouterName: String?
+        /// The date and time that the inference router was last updated.
+        public let lastModifiedTime: Date?
+        /// The routing targets of the inference router. Each destination includes its RoutingStatus. You can send these routing targets back in an UpdateInferenceRouter request without changes.
+        public let routingTargets: [RoutingTarget]?
+        /// The status of the inference router.
+        public let status: InferenceRouterStatus?
+        /// If the status is Failed, the reason that the inference router failed.
+        public let statusReason: String?
+
+        @inlinable
+        public init(creationTime: Date? = nil, inferenceRouterArn: String? = nil, inferenceRouterName: String? = nil, lastModifiedTime: Date? = nil, routingTargets: [RoutingTarget]? = nil, status: InferenceRouterStatus? = nil, statusReason: String? = nil) {
+            self.creationTime = creationTime
+            self.inferenceRouterArn = inferenceRouterArn
+            self.inferenceRouterName = inferenceRouterName
+            self.lastModifiedTime = lastModifiedTime
+            self.routingTargets = routingTargets
+            self.status = status
+            self.statusReason = statusReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTime = "CreationTime"
+            case inferenceRouterArn = "InferenceRouterArn"
+            case inferenceRouterName = "InferenceRouterName"
+            case lastModifiedTime = "LastModifiedTime"
+            case routingTargets = "RoutingTargets"
+            case status = "Status"
+            case statusReason = "StatusReason"
+        }
+    }
+
     public struct DescribeJobRequest: AWSEncodableShape {
         /// The category of the job.
         public let jobCategory: JobCategory?
@@ -24254,6 +26811,8 @@ extension SageMaker {
     }
 
     public struct DescribeMlflowAppResponse: AWSDecodableShape {
+        /// Contains the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the ARN of the Platform Admin.
+        public let accessControlConfiguration: AccessControlConfiguration?
         /// Indicates whether this MLflow app is the default for the entire account.
         public let accountDefaultStatus: AccountDefaultStatus?
         /// The ARN of the MLflow App.
@@ -24286,7 +26845,8 @@ extension SageMaker {
         public let weeklyMaintenanceWindowStart: String?
 
         @inlinable
-        public init(accountDefaultStatus: AccountDefaultStatus? = nil, arn: String? = nil, artifactStoreUri: String? = nil, createdBy: UserContext? = nil, creationTime: Date? = nil, defaultDomainIdList: [String]? = nil, kmsKeyId: String? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, maintenanceStatus: MaintenanceStatus? = nil, mlflowVersion: String? = nil, modelRegistrationMode: ModelRegistrationMode? = nil, name: String? = nil, roleArn: String? = nil, status: MlflowAppStatus? = nil, weeklyMaintenanceWindowStart: String? = nil) {
+        public init(accessControlConfiguration: AccessControlConfiguration? = nil, accountDefaultStatus: AccountDefaultStatus? = nil, arn: String? = nil, artifactStoreUri: String? = nil, createdBy: UserContext? = nil, creationTime: Date? = nil, defaultDomainIdList: [String]? = nil, kmsKeyId: String? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, maintenanceStatus: MaintenanceStatus? = nil, mlflowVersion: String? = nil, modelRegistrationMode: ModelRegistrationMode? = nil, name: String? = nil, roleArn: String? = nil, status: MlflowAppStatus? = nil, weeklyMaintenanceWindowStart: String? = nil) {
+            self.accessControlConfiguration = accessControlConfiguration
             self.accountDefaultStatus = accountDefaultStatus
             self.arn = arn
             self.artifactStoreUri = artifactStoreUri
@@ -24306,6 +26866,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accessControlConfiguration = "AccessControlConfiguration"
             case accountDefaultStatus = "AccountDefaultStatus"
             case arn = "Arn"
             case artifactStoreUri = "ArtifactStoreUri"
@@ -25615,13 +28176,17 @@ extension SageMaker {
         /// The status of the pipeline execution.
         public let pipelineExecutionStatus: PipelineExecutionStatus?
         public let pipelineExperimentConfig: PipelineExperimentConfig?
+        /// The aliases currently assigned to the pipeline version that the execution ran.
+        public let pipelineVersionAliases: [String]?
         /// The ID of the pipeline version.
         public let pipelineVersionId: Int64?
+        /// The Amazon Resource Name (ARN) of the IAM role that the execution uses. SageMaker returns this value only for executions of pipelines that Amazon Web Services manages.
+        public let roleArn: String?
         /// The selective execution configuration applied to the pipeline run.
         public let selectiveExecutionConfig: SelectiveExecutionConfig?
 
         @inlinable
-        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, failureReason: String? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, mLflowConfig: MLflowConfiguration? = nil, parallelismConfiguration: ParallelismConfiguration? = nil, pipelineArn: String? = nil, pipelineExecutionArn: String? = nil, pipelineExecutionDescription: String? = nil, pipelineExecutionDisplayName: String? = nil, pipelineExecutionStatus: PipelineExecutionStatus? = nil, pipelineExperimentConfig: PipelineExperimentConfig? = nil, pipelineVersionId: Int64? = nil, selectiveExecutionConfig: SelectiveExecutionConfig? = nil) {
+        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, failureReason: String? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, mLflowConfig: MLflowConfiguration? = nil, parallelismConfiguration: ParallelismConfiguration? = nil, pipelineArn: String? = nil, pipelineExecutionArn: String? = nil, pipelineExecutionDescription: String? = nil, pipelineExecutionDisplayName: String? = nil, pipelineExecutionStatus: PipelineExecutionStatus? = nil, pipelineExperimentConfig: PipelineExperimentConfig? = nil, pipelineVersionAliases: [String]? = nil, pipelineVersionId: Int64? = nil, roleArn: String? = nil, selectiveExecutionConfig: SelectiveExecutionConfig? = nil) {
             self.createdBy = createdBy
             self.creationTime = creationTime
             self.failureReason = failureReason
@@ -25635,7 +28200,9 @@ extension SageMaker {
             self.pipelineExecutionDisplayName = pipelineExecutionDisplayName
             self.pipelineExecutionStatus = pipelineExecutionStatus
             self.pipelineExperimentConfig = pipelineExperimentConfig
+            self.pipelineVersionAliases = pipelineVersionAliases
             self.pipelineVersionId = pipelineVersionId
+            self.roleArn = roleArn
             self.selectiveExecutionConfig = selectiveExecutionConfig
         }
 
@@ -25653,7 +28220,9 @@ extension SageMaker {
             case pipelineExecutionDisplayName = "PipelineExecutionDisplayName"
             case pipelineExecutionStatus = "PipelineExecutionStatus"
             case pipelineExperimentConfig = "PipelineExperimentConfig"
+            case pipelineVersionAliases = "PipelineVersionAliases"
             case pipelineVersionId = "PipelineVersionId"
+            case roleArn = "RoleArn"
             case selectiveExecutionConfig = "SelectiveExecutionConfig"
         }
     }
@@ -25661,12 +28230,15 @@ extension SageMaker {
     public struct DescribePipelineRequest: AWSEncodableShape {
         /// The name or Amazon Resource Name (ARN) of the pipeline to describe.
         public let pipelineName: String?
-        /// The ID of the pipeline version to describe.
+        /// The alias of the pipeline version to describe. You can't specify this with PipelineVersionId. If no version of the pipeline has this alias, the request fails with a ResourceNotFound error. If you specify neither, SageMaker describes the latest version of the pipeline.
+        public let pipelineVersionAlias: String?
+        /// The ID of the pipeline version to describe. You can't specify this with PipelineVersionAlias.
         public let pipelineVersionId: Int64?
 
         @inlinable
-        public init(pipelineName: String? = nil, pipelineVersionId: Int64? = nil) {
+        public init(pipelineName: String? = nil, pipelineVersionAlias: String? = nil, pipelineVersionId: Int64? = nil) {
             self.pipelineName = pipelineName
+            self.pipelineVersionAlias = pipelineVersionAlias
             self.pipelineVersionId = pipelineVersionId
         }
 
@@ -25674,11 +28246,15 @@ extension SageMaker {
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, max: 2048)
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, min: 1)
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:([0-9]{12}|aws):pipeline/.*)?([a-zA-Z0-9](-*[a-zA-Z0-9]){0,255})$")
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, max: 128)
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, min: 1)
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, pattern: "^[a-zA-Z0-9._\\-]{1,128}$")
             try self.validate(self.pipelineVersionId, name: "pipelineVersionId", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case pipelineName = "PipelineName"
+            case pipelineVersionAlias = "PipelineVersionAlias"
             case pipelineVersionId = "PipelineVersionId"
         }
     }
@@ -25706,6 +28282,8 @@ extension SageMaker {
         public let pipelineName: String?
         /// The status of the pipeline execution.
         public let pipelineStatus: PipelineStatus?
+        /// The aliases assigned to the pipeline version.
+        public let pipelineVersionAliases: [String]?
         /// The description of the pipeline version.
         public let pipelineVersionDescription: String?
         /// The display name of the pipeline version.
@@ -25714,7 +28292,7 @@ extension SageMaker {
         public let roleArn: String?
 
         @inlinable
-        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, lastRunTime: Date? = nil, parallelismConfiguration: ParallelismConfiguration? = nil, pipelineArn: String? = nil, pipelineDefinition: String? = nil, pipelineDescription: String? = nil, pipelineDisplayName: String? = nil, pipelineName: String? = nil, pipelineStatus: PipelineStatus? = nil, pipelineVersionDescription: String? = nil, pipelineVersionDisplayName: String? = nil, roleArn: String? = nil) {
+        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, lastRunTime: Date? = nil, parallelismConfiguration: ParallelismConfiguration? = nil, pipelineArn: String? = nil, pipelineDefinition: String? = nil, pipelineDescription: String? = nil, pipelineDisplayName: String? = nil, pipelineName: String? = nil, pipelineStatus: PipelineStatus? = nil, pipelineVersionAliases: [String]? = nil, pipelineVersionDescription: String? = nil, pipelineVersionDisplayName: String? = nil, roleArn: String? = nil) {
             self.createdBy = createdBy
             self.creationTime = creationTime
             self.lastModifiedBy = lastModifiedBy
@@ -25727,6 +28305,7 @@ extension SageMaker {
             self.pipelineDisplayName = pipelineDisplayName
             self.pipelineName = pipelineName
             self.pipelineStatus = pipelineStatus
+            self.pipelineVersionAliases = pipelineVersionAliases
             self.pipelineVersionDescription = pipelineVersionDescription
             self.pipelineVersionDisplayName = pipelineVersionDisplayName
             self.roleArn = roleArn
@@ -25745,6 +28324,7 @@ extension SageMaker {
             case pipelineDisplayName = "PipelineDisplayName"
             case pipelineName = "PipelineName"
             case pipelineStatus = "PipelineStatus"
+            case pipelineVersionAliases = "PipelineVersionAliases"
             case pipelineVersionDescription = "PipelineVersionDescription"
             case pipelineVersionDisplayName = "PipelineVersionDisplayName"
             case roleArn = "RoleArn"
@@ -25894,6 +28474,8 @@ extension SageMaker {
         public let lastModifiedTime: Date?
         /// The Amazon Resource Name (ARN) of the project.
         public let projectArn: String?
+        /// The configuration of a STANDARD project. Returned only for STANDARD projects.
+        public let projectConfigDetails: ProjectConfigDetails?
         /// The description of the project.
         public let projectDescription: String?
         /// The ID of the project.
@@ -25902,6 +28484,8 @@ extension SageMaker {
         public let projectName: String?
         /// The status of the project.
         public let projectStatus: ProjectStatus?
+        /// The type of the project. If this value is not returned, the project is a CLASSIC project.
+        public let projectType: ProjectType?
         /// Information about a provisioned service catalog product.
         public let serviceCatalogProvisionedProductDetails: ServiceCatalogProvisionedProductDetails?
         /// Information used to provision a service catalog product. For information, see What is Amazon Web Services Service Catalog.
@@ -25910,16 +28494,18 @@ extension SageMaker {
         public let templateProviderDetails: [TemplateProviderDetail]?
 
         @inlinable
-        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, projectArn: String? = nil, projectDescription: String? = nil, projectId: String? = nil, projectName: String? = nil, projectStatus: ProjectStatus? = nil, serviceCatalogProvisionedProductDetails: ServiceCatalogProvisionedProductDetails? = nil, serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails? = nil, templateProviderDetails: [TemplateProviderDetail]? = nil) {
+        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, projectArn: String? = nil, projectConfigDetails: ProjectConfigDetails? = nil, projectDescription: String? = nil, projectId: String? = nil, projectName: String? = nil, projectStatus: ProjectStatus? = nil, projectType: ProjectType? = nil, serviceCatalogProvisionedProductDetails: ServiceCatalogProvisionedProductDetails? = nil, serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails? = nil, templateProviderDetails: [TemplateProviderDetail]? = nil) {
             self.createdBy = createdBy
             self.creationTime = creationTime
             self.lastModifiedBy = lastModifiedBy
             self.lastModifiedTime = lastModifiedTime
             self.projectArn = projectArn
+            self.projectConfigDetails = projectConfigDetails
             self.projectDescription = projectDescription
             self.projectId = projectId
             self.projectName = projectName
             self.projectStatus = projectStatus
+            self.projectType = projectType
             self.serviceCatalogProvisionedProductDetails = serviceCatalogProvisionedProductDetails
             self.serviceCatalogProvisioningDetails = serviceCatalogProvisioningDetails
             self.templateProviderDetails = templateProviderDetails
@@ -25931,10 +28517,12 @@ extension SageMaker {
             case lastModifiedBy = "LastModifiedBy"
             case lastModifiedTime = "LastModifiedTime"
             case projectArn = "ProjectArn"
+            case projectConfigDetails = "ProjectConfigDetails"
             case projectDescription = "ProjectDescription"
             case projectId = "ProjectId"
             case projectName = "ProjectName"
             case projectStatus = "ProjectStatus"
+            case projectType = "ProjectType"
             case serviceCatalogProvisionedProductDetails = "ServiceCatalogProvisionedProductDetails"
             case serviceCatalogProvisioningDetails = "ServiceCatalogProvisioningDetails"
             case templateProviderDetails = "TemplateProviderDetails"
@@ -25964,6 +28552,8 @@ extension SageMaker {
     public struct DescribeReservedCapacityResponse: AWSDecodableShape {
         /// The Availability Zone where the reserved capacity is provisioned.
         public let availabilityZone: String?
+        /// The ID of the Availability Zone where the reserved capacity is provisioned, for example usw2-az1.
+        public let availabilityZoneId: String?
         /// The number of instances currently available for use in this reserved capacity.
         public let availableInstanceCount: Int?
         /// The total duration of the reserved capacity in hours.
@@ -25990,8 +28580,9 @@ extension SageMaker {
         public let ultraServerSummary: UltraServerSummary?
 
         @inlinable
-        public init(availabilityZone: String? = nil, availableInstanceCount: Int? = nil, durationHours: Int64? = nil, durationMinutes: Int64? = nil, endTime: Date? = nil, instanceType: ReservedCapacityInstanceType? = nil, inUseInstanceCount: Int? = nil, reservedCapacityArn: String? = nil, reservedCapacityType: ReservedCapacityType? = nil, startTime: Date? = nil, status: ReservedCapacityStatus? = nil, totalInstanceCount: Int? = nil, ultraServerSummary: UltraServerSummary? = nil) {
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, availableInstanceCount: Int? = nil, durationHours: Int64? = nil, durationMinutes: Int64? = nil, endTime: Date? = nil, instanceType: ReservedCapacityInstanceType? = nil, inUseInstanceCount: Int? = nil, reservedCapacityArn: String? = nil, reservedCapacityType: ReservedCapacityType? = nil, startTime: Date? = nil, status: ReservedCapacityStatus? = nil, totalInstanceCount: Int? = nil, ultraServerSummary: UltraServerSummary? = nil) {
             self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
             self.availableInstanceCount = availableInstanceCount
             self.durationHours = durationHours
             self.durationMinutes = durationMinutes
@@ -26008,6 +28599,7 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case availabilityZone = "AvailabilityZone"
+            case availabilityZoneId = "AvailabilityZoneId"
             case availableInstanceCount = "AvailableInstanceCount"
             case durationHours = "DurationHours"
             case durationMinutes = "DurationMinutes"
@@ -26020,6 +28612,64 @@ extension SageMaker {
             case status = "Status"
             case totalInstanceCount = "TotalInstanceCount"
             case ultraServerSummary = "UltraServerSummary"
+        }
+    }
+
+    public struct DescribeResourceAssociationsRequest: AWSEncodableShape {
+        /// The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+        public let maxResults: Int?
+        /// If the previous response was truncated, the response includes a NextToken value. To retrieve the next set of results, use that token in your next request.
+        public let nextToken: String?
+        /// The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id.
+        public let smCapacityReservationArn: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, smCapacityReservationArn: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.smCapacityReservationArn = smCapacityReservationArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, max: 256)
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, min: 1)
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:sm-capacity-reservation/smcr-[0-9a-z]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case smCapacityReservationArn = "SMCapacityReservationArn"
+        }
+    }
+
+    public struct DescribeResourceAssociationsResponse: AWSDecodableShape {
+        /// If the response is truncated, SageMaker AI returns this token. To retrieve the next set of results, use this token in your next request.
+        public let nextToken: String?
+        /// The associations between resources in your account and the SageMaker Capacity Reservation. The list is empty when your account has no associations with the reservation.
+        public let resourceAssociations: [CapacityReservationResourceAssociation]?
+        /// The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation.
+        public let smCapacityReservationArn: String?
+        /// The ID of the SageMaker Capacity Reservation. The ID is the last part of the ARN and starts with smcr-.
+        public let smCapacityReservationId: String?
+
+        @inlinable
+        public init(nextToken: String? = nil, resourceAssociations: [CapacityReservationResourceAssociation]? = nil, smCapacityReservationArn: String? = nil, smCapacityReservationId: String? = nil) {
+            self.nextToken = nextToken
+            self.resourceAssociations = resourceAssociations
+            self.smCapacityReservationArn = smCapacityReservationArn
+            self.smCapacityReservationId = smCapacityReservationId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case resourceAssociations = "ResourceAssociations"
+            case smCapacityReservationArn = "SMCapacityReservationArn"
+            case smCapacityReservationId = "SMCapacityReservationId"
         }
     }
 
@@ -26481,9 +29131,9 @@ extension SageMaker {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.trainingPlanName, name: "trainingPlanName", parent: name, max: 64)
+            try self.validate(self.trainingPlanName, name: "trainingPlanName", parent: name, max: 2048)
             try self.validate(self.trainingPlanName, name: "trainingPlanName", parent: name, min: 1)
-            try self.validate(self.trainingPlanName, name: "trainingPlanName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}$")
+            try self.validate(self.trainingPlanName, name: "trainingPlanName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-plan/)?[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -26508,13 +29158,15 @@ extension SageMaker {
         public let inUseInstanceCount: Int?
         /// The list of Reserved Capacity providing the underlying compute resources of the plan.
         public let reservedCapacitySummaries: [ReservedCapacitySummary]?
+        /// The target resources that the training plan is associated with by using  UpdateTrainingPlan , and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in TargetResources.
+        public let resourceAssociations: [ResourceAssociation]?
         /// The start time of the training plan.
         public let startTime: Date?
         /// The current status of the training plan (e.g., Pending, Active, Expired). To see the complete list of status values available for a training plan, refer to the Status attribute within the  TrainingPlanSummary  object.
         public let status: TrainingPlanStatus?
         /// A message providing additional information about the current status of the training plan.
         public let statusMessage: String?
-        /// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan. Training plans are specific to their target resource.   A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.   A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.   A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.   A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.
+        /// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan. You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using UpdateTrainingPlan.   SageMaker training jobs use the capacity to schedule and run training jobs.   HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.   SageMaker endpoints use the capacity to provide compute resources for model deployment.   Studio apps use the capacity to launch JupyterLab and Code Editor apps.   The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.
         public let targetResources: [SageMakerResourceName]?
         /// The total number of instances reserved in this training plan.
         public let totalInstanceCount: Int?
@@ -26530,7 +29182,7 @@ extension SageMaker {
         public let upfrontFee: String?
 
         @inlinable
-        public init(availableInstanceCount: Int? = nil, availableSpareInstanceCount: Int? = nil, currencyCode: String? = nil, durationHours: Int64? = nil, durationMinutes: Int64? = nil, endTime: Date? = nil, inUseInstanceCount: Int? = nil, reservedCapacitySummaries: [ReservedCapacitySummary]? = nil, startTime: Date? = nil, status: TrainingPlanStatus? = nil, statusMessage: String? = nil, targetResources: [SageMakerResourceName]? = nil, totalInstanceCount: Int? = nil, totalUltraServerCount: Int? = nil, trainingPlanArn: String? = nil, trainingPlanName: String? = nil, unhealthyInstanceCount: Int? = nil, upfrontFee: String? = nil) {
+        public init(availableInstanceCount: Int? = nil, availableSpareInstanceCount: Int? = nil, currencyCode: String? = nil, durationHours: Int64? = nil, durationMinutes: Int64? = nil, endTime: Date? = nil, inUseInstanceCount: Int? = nil, reservedCapacitySummaries: [ReservedCapacitySummary]? = nil, resourceAssociations: [ResourceAssociation]? = nil, startTime: Date? = nil, status: TrainingPlanStatus? = nil, statusMessage: String? = nil, targetResources: [SageMakerResourceName]? = nil, totalInstanceCount: Int? = nil, totalUltraServerCount: Int? = nil, trainingPlanArn: String? = nil, trainingPlanName: String? = nil, unhealthyInstanceCount: Int? = nil, upfrontFee: String? = nil) {
             self.availableInstanceCount = availableInstanceCount
             self.availableSpareInstanceCount = availableSpareInstanceCount
             self.currencyCode = currencyCode
@@ -26539,6 +29191,7 @@ extension SageMaker {
             self.endTime = endTime
             self.inUseInstanceCount = inUseInstanceCount
             self.reservedCapacitySummaries = reservedCapacitySummaries
+            self.resourceAssociations = resourceAssociations
             self.startTime = startTime
             self.status = status
             self.statusMessage = statusMessage
@@ -26560,6 +29213,7 @@ extension SageMaker {
             case endTime = "EndTime"
             case inUseInstanceCount = "InUseInstanceCount"
             case reservedCapacitySummaries = "ReservedCapacitySummaries"
+            case resourceAssociations = "ResourceAssociations"
             case startTime = "StartTime"
             case status = "Status"
             case statusMessage = "StatusMessage"
@@ -26570,6 +29224,40 @@ extension SageMaker {
             case trainingPlanName = "TrainingPlanName"
             case unhealthyInstanceCount = "UnhealthyInstanceCount"
             case upfrontFee = "UpfrontFee"
+        }
+    }
+
+    public struct DescribeTrainingSessionRequest: AWSEncodableShape {
+        /// The name of the training session to describe.
+        public let trainingSessionName: String?
+
+        @inlinable
+        public init(trainingSessionName: String? = nil) {
+            self.trainingSessionName = trainingSessionName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, max: 63)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, min: 1)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case trainingSessionName = "TrainingSessionName"
+        }
+    }
+
+    public struct DescribeTrainingSessionResponse: AWSDecodableShape {
+        /// The detailed information about the training session.
+        public let trainingSessionDetail: TrainingSessionDetail?
+
+        @inlinable
+        public init(trainingSessionDetail: TrainingSessionDetail? = nil) {
+            self.trainingSessionDetail = trainingSessionDetail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case trainingSessionDetail = "TrainingSessionDetail"
         }
     }
 
@@ -27033,6 +29721,30 @@ extension SageMaker {
             case desiredWeight = "DesiredWeight"
             case serverlessUpdateConfig = "ServerlessUpdateConfig"
             case variantName = "VariantName"
+        }
+    }
+
+    public struct Destination: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the endpoint or inference component. The destination can be in any account, and in any Amazon Web Services Region in the same partition as the inference router. To use a destination in another account, its owner must allow your account to invoke it through your router, in an endpoint policy.
+        public let resourceArn: String?
+        /// Whether the inference router can send requests to the destination, as checked when you called DescribeInferenceRouter. This value isn't the destination's own status. SageMaker AI ignores this field in CreateInferenceRouter and UpdateInferenceRouter requests.  Routable  The destination is serving and the router can send it requests. A routable destination can still be overloaded.  Unroutable  The destination can't serve requests. For example, it's being created or has failed, or it has no capacity and no way to get any. A destination in your account that doesn't exist is also Unroutable.  Unknown  SageMaker AI couldn't check the destination, for example because you aren't allowed to describe it or the check timed out. The destination might still be serving.
+        public let routingStatus: RoutingStatus?
+
+        @inlinable
+        public init(resourceArn: String? = nil, routingStatus: RoutingStatus? = nil) {
+            self.resourceArn = resourceArn
+            self.routingStatus = routingStatus
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 2048)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 20)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[a-z-]*:sagemaker:[a-z0-9-]+:[0-9]{12}:(endpoint|inference-component)/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceArn = "ResourceArn"
+            case routingStatus = "RoutingStatus"
         }
     }
 
@@ -27762,6 +30474,32 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case fileSystemId = "FileSystemId"
             case fileSystemPath = "FileSystemPath"
+        }
+    }
+
+    public struct EMRServerlessStepMetadata: AWSDecodableShape {
+        /// The identifier of the Amazon EMR Serverless application.
+        public let applicationId: String?
+        /// The identifier of the Amazon EMR Serverless job run.
+        public let jobRunId: String?
+        /// The name of the Amazon EMR Serverless job run.
+        public let jobRunName: String?
+        /// The path to the log file for the Amazon EMR Serverless job run.
+        public let logFilePath: String?
+
+        @inlinable
+        public init(applicationId: String? = nil, jobRunId: String? = nil, jobRunName: String? = nil, logFilePath: String? = nil) {
+            self.applicationId = applicationId
+            self.jobRunId = jobRunId
+            self.jobRunName = jobRunName
+            self.logFilePath = logFilePath
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applicationId = "ApplicationId"
+            case jobRunId = "JobRunId"
+            case jobRunName = "JobRunName"
+            case logFilePath = "LogFilePath"
         }
     }
 
@@ -28662,6 +31400,32 @@ extension SageMaker {
         }
     }
 
+    public struct EvalCriteriaConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Eval Criteria, a SageMaker AI hub content resource. The ARN can end with a version in the form major.minor.patch.
+        public let evalCriteriaArn: String?
+        /// The version of the Eval Criteria, in the form major.minor.patch. Each part is 1 to 4 digits.
+        public let evalCriteriaVersion: String?
+        /// The sampling settings that every evaluator under the Eval Criteria shares.
+        public let sampling: ModelMonitorSampling?
+
+        @inlinable
+        public init(evalCriteriaArn: String? = nil, evalCriteriaVersion: String? = nil, sampling: ModelMonitorSampling? = nil) {
+            self.evalCriteriaArn = evalCriteriaArn
+            self.evalCriteriaVersion = evalCriteriaVersion
+            self.sampling = sampling
+        }
+
+        public func validate(name: String) throws {
+            try self.sampling?.validate(name: "\(name).sampling")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evalCriteriaArn = "EvalCriteriaArn"
+            case evalCriteriaVersion = "EvalCriteriaVersion"
+            case sampling = "Sampling"
+        }
+    }
+
     public struct EventDetails: AWSDecodableShape {
         /// Metadata specific to the event, which may include information about the cluster, instance group, or instance involved.
         public let eventMetadata: EventMetadata?
@@ -28877,6 +31641,146 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case trainingPlanExtensions = "TrainingPlanExtensions"
+        }
+    }
+
+    public struct ExtensionDetails: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which the extension is installed.
+        public let clusterArn: String?
+        /// The configuration of the extension, as a JSON object serialized as a string. The configuration includes the default value of every setting that you didn't specify.
+        public let configurationValues: String?
+        /// The time when the extension was created.
+        public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) of the extension.
+        public let extensionArn: String?
+        /// The name of the extension.
+        public let extensionName: String?
+        /// The version of the extension. While SageMaker HyperPod creates or updates the extension, some nodes might still run a different version. To see how many nodes run this version, see NodeSummary.
+        public let extensionVersion: String?
+        /// The time when the extension was last updated.
+        public let lastModifiedTime: Date?
+        /// The status of the extension can be one of the following values:  Creating  SageMaker HyperPod is installing the extension on the cluster's nodes.  Active  The extension runs its current version and configuration on all of the cluster's nodes.  Updating  SageMaker HyperPod is applying a configuration change or version update to the cluster's nodes.  Degraded  The extension runs its current version and configuration on some of the cluster's nodes but not all of them. Or, at least one node recently reported that the extension is unhealthy.  CreateFailed  SageMaker HyperPod couldn't install the extension on any of the cluster's nodes.  UpdateFailed  SageMaker HyperPod couldn't apply the update on any of the cluster's nodes.  Deleting  SageMaker HyperPod is removing the extension from the cluster's nodes.  DeleteFailed  SageMaker HyperPod couldn't remove the extension from any of the cluster's nodes.
+        public let status: ExtensionStatus?
+
+        @inlinable
+        public init(clusterArn: String? = nil, configurationValues: String? = nil, creationTime: Date? = nil, extensionArn: String? = nil, extensionName: String? = nil, extensionVersion: String? = nil, lastModifiedTime: Date? = nil, status: ExtensionStatus? = nil) {
+            self.clusterArn = clusterArn
+            self.configurationValues = configurationValues
+            self.creationTime = creationTime
+            self.extensionArn = extensionArn
+            self.extensionName = extensionName
+            self.extensionVersion = extensionVersion
+            self.lastModifiedTime = lastModifiedTime
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case configurationValues = "ConfigurationValues"
+            case creationTime = "CreationTime"
+            case extensionArn = "ExtensionArn"
+            case extensionName = "ExtensionName"
+            case extensionVersion = "ExtensionVersion"
+            case lastModifiedTime = "LastModifiedTime"
+            case status = "Status"
+        }
+    }
+
+    public struct ExtensionHealth: AWSDecodableShape {
+        /// The problems that affect the extension, grouped by cause, from the problem that affects the most nodes to the one that affects the fewest. SageMaker HyperPod counts each node in at most one issue. The list contains at most 20 issues. If more than 20 different problems exist, the list shows the 19 that affect the most nodes, and the 20th issue has the code Other and counts the nodes that the remaining problems affect.
+        public let issues: [ExtensionHealthIssue]?
+
+        @inlinable
+        public init(issues: [ExtensionHealthIssue]? = nil) {
+            self.issues = issues
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case issues = "Issues"
+        }
+    }
+
+    public struct ExtensionHealthIssue: AWSDecodableShape {
+        /// A code that describes the type of issue.
+        public let code: ExtensionHealthIssueCode?
+        /// A description of the problem, for example the setting or component to check. Every node with the same problem has the same message.
+        public let message: String?
+        /// The number of nodes that have this problem.
+        public let nodeCount: Int?
+
+        @inlinable
+        public init(code: ExtensionHealthIssueCode? = nil, message: String? = nil, nodeCount: Int? = nil) {
+            self.code = code
+            self.message = message
+            self.nodeCount = nodeCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+            case nodeCount = "NodeCount"
+        }
+    }
+
+    public struct ExtensionNodeSummary: AWSDecodableShape {
+        /// The number of nodes that are running the extension's current version and configuration. Nodes that report the extension as unhealthy aren't counted. While SageMaker HyperPod creates or updates the extension, ActiveCount is lower than TotalCount. To see why nodes aren't counted, see Health in DescribeClusterExtension.
+        public let activeCount: Int?
+        /// The number of nodes in your cluster that the extension targets. SageMaker HyperPod targets every running node in your cluster, including nodes that you add after you create the extension.
+        public let totalCount: Int?
+
+        @inlinable
+        public init(activeCount: Int? = nil, totalCount: Int? = nil) {
+            self.activeCount = activeCount
+            self.totalCount = totalCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case activeCount = "ActiveCount"
+            case totalCount = "TotalCount"
+        }
+    }
+
+    public struct ExtensionSummary: AWSDecodableShape {
+        /// The time when the extension was created.
+        public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) of the extension.
+        public let extensionArn: String?
+        /// The name of the extension.
+        public let extensionName: String?
+        /// The version of the extension.
+        public let extensionVersion: String?
+        /// The status of the extension. For the meaning of each status, see ExtensionDetails.
+        public let status: ExtensionStatus?
+
+        @inlinable
+        public init(creationTime: Date? = nil, extensionArn: String? = nil, extensionName: String? = nil, extensionVersion: String? = nil, status: ExtensionStatus? = nil) {
+            self.creationTime = creationTime
+            self.extensionArn = extensionArn
+            self.extensionName = extensionName
+            self.extensionVersion = extensionVersion
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTime = "CreationTime"
+            case extensionArn = "ExtensionArn"
+            case extensionName = "ExtensionName"
+            case extensionVersion = "ExtensionVersion"
+            case status = "Status"
+        }
+    }
+
+    public struct ExtensionVersionSummary: AWSDecodableShape {
+        /// The version of the extension, in MAJOR.MINOR.PATCH format, for example 1.0.0.
+        public let extensionVersion: String?
+
+        @inlinable
+        public init(extensionVersion: String? = nil) {
+            self.extensionVersion = extensionVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case extensionVersion = "ExtensionVersion"
         }
     }
 
@@ -29399,6 +32303,62 @@ extension SageMaker {
         }
     }
 
+    public struct ForEachSelectorResult: AWSDecodableShape {
+        /// The index of the iteration within the ForEach step.
+        public let index: Int?
+        /// The name of the step associated with the iteration.
+        public let stepName: String?
+
+        @inlinable
+        public init(index: Int? = nil, stepName: String? = nil) {
+            self.index = index
+            self.stepName = stepName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case index = "Index"
+            case stepName = "StepName"
+        }
+    }
+
+    public struct ForEachStepMetadata: AWSDecodableShape {
+        /// The number of iteration steps that failed.
+        public let failedStepCount: Int?
+        /// The number of input items that the ForEach step iterates over.
+        public let inputItemCount: Int?
+        /// Identifies the body step and iteration selected within the ForEach step.
+        public let selector: ForEachSelectorResult?
+        /// The status of the ForEach step execution.
+        public let status: ForEachStatus?
+        /// The number of iteration steps that were stopped.
+        public let stoppedStepCount: Int?
+        /// The number of iteration steps that completed successfully.
+        public let succeededStepCount: Int?
+        /// The total number of steps generated across all iterations of the ForEach step.
+        public let totalStepCount: Int?
+
+        @inlinable
+        public init(failedStepCount: Int? = nil, inputItemCount: Int? = nil, selector: ForEachSelectorResult? = nil, status: ForEachStatus? = nil, stoppedStepCount: Int? = nil, succeededStepCount: Int? = nil, totalStepCount: Int? = nil) {
+            self.failedStepCount = failedStepCount
+            self.inputItemCount = inputItemCount
+            self.selector = selector
+            self.status = status
+            self.stoppedStepCount = stoppedStepCount
+            self.succeededStepCount = succeededStepCount
+            self.totalStepCount = totalStepCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failedStepCount = "FailedStepCount"
+            case inputItemCount = "InputItemCount"
+            case selector = "Selector"
+            case status = "Status"
+            case stoppedStepCount = "StoppedStepCount"
+            case succeededStepCount = "SucceededStepCount"
+            case totalStepCount = "TotalStepCount"
+        }
+    }
+
     public struct GenerativeAiSettings: AWSEncodableShape & AWSDecodableShape {
         /// The ARN of an Amazon Web Services IAM role that allows fine-tuning of large language models (LLMs) in Amazon Bedrock. The IAM role should have Amazon S3 read and write permissions, as well as a trust relationship that establishes bedrock.amazonaws.com as a service principal.
         public let amazonBedrockRoleArn: String?
@@ -29416,6 +32376,141 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case amazonBedrockRoleArn = "AmazonBedrockRoleArn"
+        }
+    }
+
+    public struct GetCandidateRequest: AWSEncodableShape {
+        /// The ID of the candidate.
+        public let candidateId: String?
+        /// The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
+        public let leaderboardArn: String?
+
+        @inlinable
+        public init(candidateId: String? = nil, leaderboardArn: String? = nil) {
+            self.candidateId = candidateId
+            self.leaderboardArn = leaderboardArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.candidateId, name: "candidateId", parent: name, max: 64)
+            try self.validate(self.candidateId, name: "candidateId", parent: name, min: 1)
+            try self.validate(self.candidateId, name: "candidateId", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9\\-]{0,63}$")
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, max: 2048)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, min: 20)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case candidateId = "CandidateId"
+            case leaderboardArn = "LeaderboardArn"
+        }
+    }
+
+    public struct GetCandidateResponse: AWSDecodableShape {
+        /// The configuration that identifies the candidate.
+        public let candidateConfig: LeaderboardCandidateConfig?
+        /// The ID of the candidate.
+        public let candidateId: String?
+        /// When the candidate was added to the leaderboard.
+        public let creationTime: Date?
+        /// The display name of the candidate.
+        public let displayName: String?
+        /// All of the evaluation metrics that were added to the candidate, grouped by evaluation criterion.
+        public let evaluationResults: [LeaderboardEvaluationResult]?
+        /// The labels of the candidate.
+        public let labels: [String: String]?
+        /// When the candidate was last modified.
+        public let lastModifiedTime: Date?
+        /// The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
+        public let leaderboardArn: String?
+
+        @inlinable
+        public init(candidateConfig: LeaderboardCandidateConfig? = nil, candidateId: String? = nil, creationTime: Date? = nil, displayName: String? = nil, evaluationResults: [LeaderboardEvaluationResult]? = nil, labels: [String: String]? = nil, lastModifiedTime: Date? = nil, leaderboardArn: String? = nil) {
+            self.candidateConfig = candidateConfig
+            self.candidateId = candidateId
+            self.creationTime = creationTime
+            self.displayName = displayName
+            self.evaluationResults = evaluationResults
+            self.labels = labels
+            self.lastModifiedTime = lastModifiedTime
+            self.leaderboardArn = leaderboardArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case candidateConfig = "CandidateConfig"
+            case candidateId = "CandidateId"
+            case creationTime = "CreationTime"
+            case displayName = "DisplayName"
+            case evaluationResults = "EvaluationResults"
+            case labels = "Labels"
+            case lastModifiedTime = "LastModifiedTime"
+            case leaderboardArn = "LeaderboardArn"
+        }
+    }
+
+    public struct GetCapacityReservationUsageRequest: AWSEncodableShape {
+        /// The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+        public let maxResults: Int?
+        /// If the previous response was truncated, the response includes a NextToken value. To retrieve the next set of results, use that token in your next request.
+        public let nextToken: String?
+        /// The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id.
+        public let smCapacityReservationArn: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, smCapacityReservationArn: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.smCapacityReservationArn = smCapacityReservationArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, max: 256)
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, min: 1)
+            try self.validate(self.smCapacityReservationArn, name: "smCapacityReservationArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:sm-capacity-reservation/smcr-[0-9a-z]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case smCapacityReservationArn = "SMCapacityReservationArn"
+        }
+    }
+
+    public struct GetCapacityReservationUsageResponse: AWSDecodableShape {
+        /// The number of instances in the SageMaker Capacity Reservation that are not in use.
+        public let availableInstanceCount: Int?
+        /// The instance usage for each account that uses instances from the SageMaker Capacity Reservation, sorted by account ID. Each account appears at most once across all pages. The list is empty when no instances are in use.
+        public let instanceUsageSet: [CapacityReservationInstanceUsage]?
+        /// The time when SageMaker AI last refreshed the usage counts in this response.
+        public let lastRefreshTime: Date?
+        /// If the response is truncated, SageMaker AI returns this token. To retrieve the next set of results, use this token in your next request.
+        public let nextToken: String?
+        /// The ID of the SageMaker Capacity Reservation. The ID is the last part of the ARN and starts with smcr-.
+        public let smCapacityReservationId: String?
+        /// The number of instances in the SageMaker Capacity Reservation.
+        public let totalInstanceCount: Int?
+
+        @inlinable
+        public init(availableInstanceCount: Int? = nil, instanceUsageSet: [CapacityReservationInstanceUsage]? = nil, lastRefreshTime: Date? = nil, nextToken: String? = nil, smCapacityReservationId: String? = nil, totalInstanceCount: Int? = nil) {
+            self.availableInstanceCount = availableInstanceCount
+            self.instanceUsageSet = instanceUsageSet
+            self.lastRefreshTime = lastRefreshTime
+            self.nextToken = nextToken
+            self.smCapacityReservationId = smCapacityReservationId
+            self.totalInstanceCount = totalInstanceCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availableInstanceCount = "AvailableInstanceCount"
+            case instanceUsageSet = "InstanceUsageSet"
+            case lastRefreshTime = "LastRefreshTime"
+            case nextToken = "NextToken"
+            case smCapacityReservationId = "SMCapacityReservationId"
+            case totalInstanceCount = "TotalInstanceCount"
         }
     }
 
@@ -29481,6 +32576,105 @@ extension SageMaker {
         }
     }
 
+    public struct GetEndpointPolicyRequest: AWSEncodableShape {
+        /// The name of the endpoint. The endpoint must be in your account and in the current Amazon Web Services Region.
+        public let endpointName: String?
+
+        @inlinable
+        public init(endpointName: String? = nil) {
+            self.endpointName = endpointName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.endpointName, name: "endpointName", parent: name, max: 63)
+            try self.validate(self.endpointName, name: "endpointName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpointName = "EndpointName"
+        }
+    }
+
+    public struct GetEndpointPolicyResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the endpoint.
+        public let endpointArn: String?
+        /// The name of the endpoint.
+        public let endpointName: String?
+        /// The endpoint policy, as a JSON policy document.
+        public let resourcePolicy: String?
+
+        @inlinable
+        public init(endpointArn: String? = nil, endpointName: String? = nil, resourcePolicy: String? = nil) {
+            self.endpointArn = endpointArn
+            self.endpointName = endpointName
+            self.resourcePolicy = resourcePolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpointArn = "EndpointArn"
+            case endpointName = "EndpointName"
+            case resourcePolicy = "ResourcePolicy"
+        }
+    }
+
+    public struct GetLeaderboardRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the leaderboard.
+        public let arn: String?
+
+        @inlinable
+        public init(arn: String? = nil) {
+            self.arn = arn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.arn, name: "arn", parent: name, max: 2048)
+            try self.validate(self.arn, name: "arn", parent: name, min: 20)
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+        }
+    }
+
+    public struct GetLeaderboardResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the leaderboard.
+        public let arn: String?
+        /// When the leaderboard was created.
+        public let creationTime: Date?
+        /// The description of the leaderboard.
+        public let description: String?
+        /// The name of the leaderboard.
+        public let name: String?
+        /// The metrics that you specified for the leaderboard when you created it, grouped by evaluation criterion.
+        public let requiredMetrics: [LeaderboardRequiredMetric]?
+        ///  GetLeaderboard doesn't return this field. To get the tags of a leaderboard, use ListTags.
+        public let tags: [Tag]?
+        /// The type of the leaderboard.
+        public let type: LeaderboardType?
+
+        @inlinable
+        public init(arn: String? = nil, creationTime: Date? = nil, description: String? = nil, name: String? = nil, requiredMetrics: [LeaderboardRequiredMetric]? = nil, tags: [Tag]? = nil, type: LeaderboardType? = nil) {
+            self.arn = arn
+            self.creationTime = creationTime
+            self.description = description
+            self.name = name
+            self.requiredMetrics = requiredMetrics
+            self.tags = tags
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case creationTime = "CreationTime"
+            case description = "Description"
+            case name = "Name"
+            case requiredMetrics = "RequiredMetrics"
+            case tags = "Tags"
+            case type = "Type"
+        }
+    }
+
     public struct GetLineageGroupPolicyRequest: AWSEncodableShape {
         /// The name or Amazon Resource Name (ARN) of the lineage group.
         public let lineageGroupName: String?
@@ -29516,6 +32710,182 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case lineageGroupArn = "LineageGroupArn"
             case resourcePolicy = "ResourcePolicy"
+        }
+    }
+
+    public struct GetModelMonitorConfigRequest: AWSEncodableShape {
+        /// The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigNameOrArn: String?
+
+        @inlinable
+        public init(modelMonitorConfigNameOrArn: String? = nil) {
+            self.modelMonitorConfigNameOrArn = modelMonitorConfigNameOrArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, max: 2048)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, min: 1)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model-monitor-config/\\S+|[a-zA-Z][a-zA-Z0-9-_]{0,127})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelMonitorConfigNameOrArn = "ModelMonitorConfigNameOrArn"
+        }
+    }
+
+    public struct GetModelMonitorConfigResponse: AWSDecodableShape {
+        /// The date and time that the model monitor configuration was created.
+        public let createdAt: Date?
+        /// The evaluation monitoring settings. This field is present for an evaluation monitor.
+        public let evaluationConfig: EvaluationConfig?
+        /// The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigArn: String?
+        /// The name of the model monitor configuration.
+        public let modelMonitorConfigName: String?
+        /// The source that the model monitor configuration monitors.
+        public let monitoringSource: MonitoringSource?
+        /// The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.
+        public let roleArn: String?
+        /// The schedule on which the model monitor configuration runs.
+        public let scheduleConfig: ModelMonitorScheduleConfig?
+        /// The status of the model monitor configuration.
+        public let status: ModelMonitorConfigStatus?
+        /// Details about the failure, if the status of the model monitor configuration is Failed or DeleteFailed.
+        public let statusReason: String?
+        /// The date and time that the model monitor configuration was last updated.
+        public let updatedAt: Date?
+        /// The version of the model monitor configuration. The version increments each time you update the configuration, so you can trace results to the configuration that produced them.
+        public let version: Int64?
+
+        @inlinable
+        public init(createdAt: Date? = nil, evaluationConfig: EvaluationConfig? = nil, modelMonitorConfigArn: String? = nil, modelMonitorConfigName: String? = nil, monitoringSource: MonitoringSource? = nil, roleArn: String? = nil, scheduleConfig: ModelMonitorScheduleConfig? = nil, status: ModelMonitorConfigStatus? = nil, statusReason: String? = nil, updatedAt: Date? = nil, version: Int64? = nil) {
+            self.createdAt = createdAt
+            self.evaluationConfig = evaluationConfig
+            self.modelMonitorConfigArn = modelMonitorConfigArn
+            self.modelMonitorConfigName = modelMonitorConfigName
+            self.monitoringSource = monitoringSource
+            self.roleArn = roleArn
+            self.scheduleConfig = scheduleConfig
+            self.status = status
+            self.statusReason = statusReason
+            self.updatedAt = updatedAt
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case evaluationConfig = "EvaluationConfig"
+            case modelMonitorConfigArn = "ModelMonitorConfigArn"
+            case modelMonitorConfigName = "ModelMonitorConfigName"
+            case monitoringSource = "MonitoringSource"
+            case roleArn = "RoleArn"
+            case scheduleConfig = "ScheduleConfig"
+            case status = "Status"
+            case statusReason = "StatusReason"
+            case updatedAt = "UpdatedAt"
+            case version = "Version"
+        }
+    }
+
+    public struct GetModelMonitorExecutionRequest: AWSEncodableShape {
+        /// The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigNameOrArn: String?
+        /// The date and time that the execution was scheduled to run.
+        public let scheduledAt: Date?
+
+        @inlinable
+        public init(modelMonitorConfigNameOrArn: String? = nil, scheduledAt: Date? = nil) {
+            self.modelMonitorConfigNameOrArn = modelMonitorConfigNameOrArn
+            self.scheduledAt = scheduledAt
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, max: 2048)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, min: 1)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model-monitor-config/\\S+|[a-zA-Z][a-zA-Z0-9-_]{0,127})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelMonitorConfigNameOrArn = "ModelMonitorConfigNameOrArn"
+            case scheduledAt = "ScheduledAt"
+        }
+    }
+
+    public struct GetModelMonitorExecutionResponse: AWSDecodableShape {
+        /// The version of the model monitor configuration that the execution used.
+        public let configVersion: Int64?
+        /// The date and time that the execution ended.
+        public let endedAt: Date?
+        /// The version of the Eval Criteria that the execution used.
+        public let evalCriteriaVersion: String?
+        /// The reason that the execution failed, if it failed.
+        public let failureReason: String?
+        /// The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigArn: String?
+        /// The name of the model monitor configuration.
+        public let modelMonitorConfigName: String?
+        /// The invocation counts for each scorer in the execution.
+        public let perScorer: [ModelMonitorScorerStat]?
+        /// The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.
+        public let reasonCode: ModelMonitorExecutionReasonCode?
+        /// The date and time that the execution was scheduled to run.
+        public let scheduledAt: Date?
+        /// The number of scorers that the execution used.
+        public let scorerCount: Int?
+        /// The number of scorer invocations that failed.
+        public let scorerInvocationsFailed: Int64?
+        /// The number of scorer invocations that ran.
+        public let scorerInvocationsRun: Int64?
+        /// The number of scorer invocations that succeeded.
+        public let scorerInvocationsSucceeded: Int64?
+        /// The date and time that the execution started.
+        public let startedAt: Date?
+        /// The status of the execution.
+        public let status: ModelMonitorExecutionStatus?
+        /// The number of traces that the execution read.
+        public let tracesRead: Int64?
+        /// The number of traces that the execution sampled.
+        public let tracesSampled: Int64?
+
+        @inlinable
+        public init(configVersion: Int64? = nil, endedAt: Date? = nil, evalCriteriaVersion: String? = nil, failureReason: String? = nil, modelMonitorConfigArn: String? = nil, modelMonitorConfigName: String? = nil, perScorer: [ModelMonitorScorerStat]? = nil, reasonCode: ModelMonitorExecutionReasonCode? = nil, scheduledAt: Date? = nil, scorerCount: Int? = nil, scorerInvocationsFailed: Int64? = nil, scorerInvocationsRun: Int64? = nil, scorerInvocationsSucceeded: Int64? = nil, startedAt: Date? = nil, status: ModelMonitorExecutionStatus? = nil, tracesRead: Int64? = nil, tracesSampled: Int64? = nil) {
+            self.configVersion = configVersion
+            self.endedAt = endedAt
+            self.evalCriteriaVersion = evalCriteriaVersion
+            self.failureReason = failureReason
+            self.modelMonitorConfigArn = modelMonitorConfigArn
+            self.modelMonitorConfigName = modelMonitorConfigName
+            self.perScorer = perScorer
+            self.reasonCode = reasonCode
+            self.scheduledAt = scheduledAt
+            self.scorerCount = scorerCount
+            self.scorerInvocationsFailed = scorerInvocationsFailed
+            self.scorerInvocationsRun = scorerInvocationsRun
+            self.scorerInvocationsSucceeded = scorerInvocationsSucceeded
+            self.startedAt = startedAt
+            self.status = status
+            self.tracesRead = tracesRead
+            self.tracesSampled = tracesSampled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configVersion = "ConfigVersion"
+            case endedAt = "EndedAt"
+            case evalCriteriaVersion = "EvalCriteriaVersion"
+            case failureReason = "FailureReason"
+            case modelMonitorConfigArn = "ModelMonitorConfigArn"
+            case modelMonitorConfigName = "ModelMonitorConfigName"
+            case perScorer = "PerScorer"
+            case reasonCode = "ReasonCode"
+            case scheduledAt = "ScheduledAt"
+            case scorerCount = "ScorerCount"
+            case scorerInvocationsFailed = "ScorerInvocationsFailed"
+            case scorerInvocationsRun = "ScorerInvocationsRun"
+            case scorerInvocationsSucceeded = "ScorerInvocationsSucceeded"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case tracesRead = "TracesRead"
+            case tracesSampled = "TracesSampled"
         }
     }
 
@@ -29735,6 +33105,202 @@ extension SageMaker {
         }
     }
 
+    public struct GlobalInferenceGatewayFilter: AWSEncodableShape {
+        /// The attribute to filter global inference gateways on. The only supported value is Status.
+        public let name: GlobalInferenceGatewayFilterName?
+        /// The value to match. For the Status filter, specify a global inference gateway status.
+        public let value: String?
+
+        @inlinable
+        public init(name: GlobalInferenceGatewayFilterName? = nil, value: String? = nil) {
+            self.name = name
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 256)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case value = "Value"
+        }
+    }
+
+    public struct GlobalInferenceGatewayMember: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway. The cluster must be in the same account and partition as the global inference gateway. It can be in a different Region, but not in an opt-in Region.
+        public let clusterArn: String?
+        /// The name of the InferenceGatewayConfig resource that defines the in-cluster inference gateway.
+        public let name: String?
+        /// The Kubernetes namespace of the in-cluster inference gateway.
+        public let namespace: String?
+
+        @inlinable
+        public init(clusterArn: String? = nil, name: String? = nil, namespace: String? = nil) {
+            self.clusterArn = clusterArn
+            self.name = name
+            self.namespace = namespace
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, max: 256)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, min: 1)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.name, name: "name", parent: name, max: 253)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$")
+            try self.validate(self.namespace, name: "namespace", parent: name, max: 63)
+            try self.validate(self.namespace, name: "namespace", parent: name, min: 1)
+            try self.validate(self.namespace, name: "namespace", parent: name, pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case name = "Name"
+            case namespace = "Namespace"
+        }
+    }
+
+    public struct GlobalInferenceGatewayMemberFilter: AWSEncodableShape {
+        /// The attribute to filter in-cluster inference gateways on. Supported values are Status and ClusterArn.
+        public let name: GlobalInferenceGatewayMemberFilterName?
+        /// The value to match. For the Status filter, specify a status of an in-cluster inference gateway. For the ClusterArn filter, specify the Amazon Resource Name (ARN) of a SageMaker HyperPod cluster.
+        public let value: String?
+
+        @inlinable
+        public init(name: GlobalInferenceGatewayMemberFilterName? = nil, value: String? = nil) {
+            self.name = name
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 256)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case value = "Value"
+        }
+    }
+
+    public struct GlobalInferenceGatewayMemberSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway.
+        public let clusterArn: String?
+        /// The reason that adding or removing the in-cluster inference gateway failed. This value is set
+        /// only when the status is `FAILED`.
+        public let failureReason: String?
+        /// The name of the InferenceGatewayConfig resource that defines the in-cluster inference gateway.
+        public let name: String?
+        /// The Kubernetes namespace of the in-cluster inference gateway.
+        public let namespace: String?
+        /// The status of the in-cluster inference gateway in the global inference gateway. This status describes the membership in the global inference gateway, not the health of the in-cluster inference gateway.
+        public let status: GlobalInferenceGatewayMemberStatus?
+
+        @inlinable
+        public init(clusterArn: String? = nil, failureReason: String? = nil, name: String? = nil, namespace: String? = nil, status: GlobalInferenceGatewayMemberStatus? = nil) {
+            self.clusterArn = clusterArn
+            self.failureReason = failureReason
+            self.name = name
+            self.namespace = namespace
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case failureReason = "FailureReason"
+            case name = "Name"
+            case namespace = "Namespace"
+            case status = "Status"
+        }
+    }
+
+    public struct GlobalInferenceGatewayRouting: AWSEncodableShape & AWSDecodableShape {
+        /// The weights that the global inference gateway applies to each routing signal when it scores the in-cluster inference gateways for a request.
+        public let weights: GlobalInferenceGatewayRoutingWeights?
+
+        @inlinable
+        public init(weights: GlobalInferenceGatewayRoutingWeights? = nil) {
+            self.weights = weights
+        }
+
+        public func validate(name: String) throws {
+            try self.weights?.validate(name: "\(name).weights")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case weights = "Weights"
+        }
+    }
+
+    public struct GlobalInferenceGatewayRoutingWeights: AWSEncodableShape & AWSDecodableShape {
+        /// The weight of the recent error rate of the cluster.
+        public let errorRate: Float?
+        /// The weight of the free key-value (KV) cache capacity on the cluster.
+        public let kvHeadroom: Float?
+        /// The weight of the number of requests that are waiting on the cluster.
+        public let queueDepth: Float?
+        /// The weight of how close the cluster is to the caller.
+        public let regionProximity: Float?
+
+        @inlinable
+        public init(errorRate: Float? = nil, kvHeadroom: Float? = nil, queueDepth: Float? = nil, regionProximity: Float? = nil) {
+            self.errorRate = errorRate
+            self.kvHeadroom = kvHeadroom
+            self.queueDepth = queueDepth
+            self.regionProximity = regionProximity
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.errorRate, name: "errorRate", parent: name, max: 1.0)
+            try self.validate(self.errorRate, name: "errorRate", parent: name, min: 0.0)
+            try self.validate(self.kvHeadroom, name: "kvHeadroom", parent: name, max: 1.0)
+            try self.validate(self.kvHeadroom, name: "kvHeadroom", parent: name, min: 0.0)
+            try self.validate(self.queueDepth, name: "queueDepth", parent: name, max: 1.0)
+            try self.validate(self.queueDepth, name: "queueDepth", parent: name, min: 0.0)
+            try self.validate(self.regionProximity, name: "regionProximity", parent: name, max: 1.0)
+            try self.validate(self.regionProximity, name: "regionProximity", parent: name, min: 0.0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorRate = "ErrorRate"
+            case kvHeadroom = "KVHeadroom"
+            case queueDepth = "QueueDepth"
+            case regionProximity = "RegionProximity"
+        }
+    }
+
+    public struct GlobalInferenceGatewaySummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the global inference gateway.
+        public let arn: String?
+        /// The time when the global inference gateway was created.
+        public let creationTime: Date?
+        /// The ID of the global inference gateway.
+        public let id: String?
+        /// The name of the global inference gateway.
+        public let name: String?
+        /// The status of the global inference gateway.
+        public let status: GlobalInferenceGatewayStatus?
+
+        @inlinable
+        public init(arn: String? = nil, creationTime: Date? = nil, id: String? = nil, name: String? = nil, status: GlobalInferenceGatewayStatus? = nil) {
+            self.arn = arn
+            self.creationTime = creationTime
+            self.id = id
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case creationTime = "CreationTime"
+            case id = "Id"
+            case name = "Name"
+            case status = "Status"
+        }
+    }
+
     public struct HiddenSageMakerImage: AWSEncodableShape & AWSDecodableShape {
         ///  The SageMaker image name that you are hiding from the Studio user interface.
         public let sageMakerImageName: SageMakerImageName?
@@ -29802,6 +33368,8 @@ extension SageMaker {
     }
 
     public struct HubContent: AWSDecodableShape {
+        /// Information about the user who created the hub content.
+        public let createdBy: UserContext?
         /// The date and time that hub content was created.
         public let creationTime: Date?
         /// The document schema version for the hub content.
@@ -29834,6 +33402,8 @@ extension SageMaker {
         public let hubContentVersion: String?
         /// The name of the hub that contains the content.
         public let hubName: String?
+        /// Information about the user who last modified the hub content.
+        public let lastModifiedBy: UserContext?
         /// The last modified time of the hub content.
         public let lastModifiedTime: Date?
         /// The minimum version of the hub content.
@@ -29846,7 +33416,8 @@ extension SageMaker {
         public let tags: [Tag]?
 
         @inlinable
-        public init(creationTime: Date? = nil, documentSchemaVersion: String? = nil, failureReason: String? = nil, hubArn: String? = nil, hubContentArn: String? = nil, hubContentDependencies: [HubContentDependency]? = nil, hubContentDescription: String? = nil, hubContentDisplayName: String? = nil, hubContentDocument: String? = nil, hubContentMarkdown: String? = nil, hubContentName: String? = nil, hubContentSearchKeywords: [String]? = nil, hubContentStatus: HubContentStatus? = nil, hubContentType: HubContentType? = nil, hubContentVersion: String? = nil, hubName: String? = nil, lastModifiedTime: Date? = nil, referenceMinVersion: String? = nil, sageMakerPublicHubContentArn: String? = nil, supportStatus: HubContentSupportStatus? = nil, tags: [Tag]? = nil) {
+        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, documentSchemaVersion: String? = nil, failureReason: String? = nil, hubArn: String? = nil, hubContentArn: String? = nil, hubContentDependencies: [HubContentDependency]? = nil, hubContentDescription: String? = nil, hubContentDisplayName: String? = nil, hubContentDocument: String? = nil, hubContentMarkdown: String? = nil, hubContentName: String? = nil, hubContentSearchKeywords: [String]? = nil, hubContentStatus: HubContentStatus? = nil, hubContentType: HubContentType? = nil, hubContentVersion: String? = nil, hubName: String? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, referenceMinVersion: String? = nil, sageMakerPublicHubContentArn: String? = nil, supportStatus: HubContentSupportStatus? = nil, tags: [Tag]? = nil) {
+            self.createdBy = createdBy
             self.creationTime = creationTime
             self.documentSchemaVersion = documentSchemaVersion
             self.failureReason = failureReason
@@ -29863,6 +33434,7 @@ extension SageMaker {
             self.hubContentType = hubContentType
             self.hubContentVersion = hubContentVersion
             self.hubName = hubName
+            self.lastModifiedBy = lastModifiedBy
             self.lastModifiedTime = lastModifiedTime
             self.referenceMinVersion = referenceMinVersion
             self.sageMakerPublicHubContentArn = sageMakerPublicHubContentArn
@@ -29871,6 +33443,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case createdBy = "CreatedBy"
             case creationTime = "CreationTime"
             case documentSchemaVersion = "DocumentSchemaVersion"
             case failureReason = "FailureReason"
@@ -29887,6 +33460,7 @@ extension SageMaker {
             case hubContentType = "HubContentType"
             case hubContentVersion = "HubContentVersion"
             case hubName = "HubName"
+            case lastModifiedBy = "LastModifiedBy"
             case lastModifiedTime = "LastModifiedTime"
             case referenceMinVersion = "ReferenceMinVersion"
             case sageMakerPublicHubContentArn = "SageMakerPublicHubContentArn"
@@ -29972,6 +33546,24 @@ extension SageMaker {
             case originalCreationTime = "OriginalCreationTime"
             case sageMakerPublicHubContentArn = "SageMakerPublicHubContentArn"
             case supportStatus = "SupportStatus"
+        }
+    }
+
+    public struct HubContentStepMetadata: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the hub that the step imported the content into.
+        public let hubArn: String?
+        /// The Amazon Resource Name (ARN) of the hub content that was imported by this step execution.
+        public let hubContentArn: String?
+
+        @inlinable
+        public init(hubArn: String? = nil, hubContentArn: String? = nil) {
+            self.hubArn = hubArn
+            self.hubContentArn = hubContentArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case hubArn = "HubArn"
+            case hubContentArn = "HubContentArn"
         }
     }
 
@@ -31308,6 +34900,8 @@ extension SageMaker {
     }
 
     public struct InferenceComponentComputeResourceRequirements: AWSEncodableShape & AWSDecodableShape {
+        /// The accelerator partition profile this inference component occupies; on NVIDIA GPUs this is a Multi-Instance GPU (MIG) profile such as mig-3g.40gb. It must be one of the partition profiles declared in the target endpoint's accelerator partition layout, and when set, NumberOfAcceleratorDevicesRequired must be 1. This field is required when the endpoint's production variant has an accelerator partition layout. For endpoints without a layout, omit this field to place the inference component on a whole accelerator.
+        public let acceleratorPartitionType: String?
         /// The maximum MB of memory to allocate to run a model that you assign to an inference component.
         public let maxMemoryRequiredInMb: Int?
         /// The minimum MB of memory to allocate to run a model that you assign to an inference component.
@@ -31318,7 +34912,8 @@ extension SageMaker {
         public let numberOfCpuCoresRequired: Float?
 
         @inlinable
-        public init(maxMemoryRequiredInMb: Int? = nil, minMemoryRequiredInMb: Int? = nil, numberOfAcceleratorDevicesRequired: Float? = nil, numberOfCpuCoresRequired: Float? = nil) {
+        public init(acceleratorPartitionType: String? = nil, maxMemoryRequiredInMb: Int? = nil, minMemoryRequiredInMb: Int? = nil, numberOfAcceleratorDevicesRequired: Float? = nil, numberOfCpuCoresRequired: Float? = nil) {
+            self.acceleratorPartitionType = acceleratorPartitionType
             self.maxMemoryRequiredInMb = maxMemoryRequiredInMb
             self.minMemoryRequiredInMb = minMemoryRequiredInMb
             self.numberOfAcceleratorDevicesRequired = numberOfAcceleratorDevicesRequired
@@ -31326,6 +34921,8 @@ extension SageMaker {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.acceleratorPartitionType, name: "acceleratorPartitionType", parent: name, max: 32)
+            try self.validate(self.acceleratorPartitionType, name: "acceleratorPartitionType", parent: name, pattern: "^mig-[0-9]+g\\.[0-9]+gb([+-][a-z0-9.]+)*$")
             try self.validate(self.maxMemoryRequiredInMb, name: "maxMemoryRequiredInMb", parent: name, min: 128)
             try self.validate(self.minMemoryRequiredInMb, name: "minMemoryRequiredInMb", parent: name, min: 128)
             try self.validate(self.numberOfAcceleratorDevicesRequired, name: "numberOfAcceleratorDevicesRequired", parent: name, min: 1.0)
@@ -31333,6 +34930,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceleratorPartitionType = "AcceleratorPartitionType"
             case maxMemoryRequiredInMb = "MaxMemoryRequiredInMb"
             case minMemoryRequiredInMb = "MinMemoryRequiredInMb"
             case numberOfAcceleratorDevicesRequired = "NumberOfAcceleratorDevicesRequired"
@@ -32017,6 +35615,32 @@ extension SageMaker {
         }
     }
 
+    public struct InferenceRouterSummary: AWSDecodableShape {
+        /// The date and time that the inference router was created.
+        public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) of the inference router.
+        public let inferenceRouterArn: String?
+        /// The name of the inference router.
+        public let inferenceRouterName: String?
+        /// The date and time that the inference router was last updated.
+        public let lastModifiedTime: Date?
+
+        @inlinable
+        public init(creationTime: Date? = nil, inferenceRouterArn: String? = nil, inferenceRouterName: String? = nil, lastModifiedTime: Date? = nil) {
+            self.creationTime = creationTime
+            self.inferenceRouterArn = inferenceRouterArn
+            self.inferenceRouterName = inferenceRouterName
+            self.lastModifiedTime = lastModifiedTime
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTime = "CreationTime"
+            case inferenceRouterArn = "InferenceRouterArn"
+            case inferenceRouterName = "InferenceRouterName"
+            case lastModifiedTime = "LastModifiedTime"
+        }
+    }
+
     public struct InferenceSpecification: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon ECR registry path of the Docker image that contains the inference code.
         public let containers: [ModelPackageContainerDefinition]?
@@ -32144,7 +35768,7 @@ extension SageMaker {
         }
     }
 
-    public struct InstanceGroupHealthCheckConfiguration: AWSEncodableShape {
+    public struct InstanceGroupHealthCheckConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// A list of deep health checks to be performed.
         public let deepHealthChecks: [DeepHealthCheckType]
         /// The name of the instance group.
@@ -32290,7 +35914,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.minimumInstanceMetadataServiceVersion, name: "minimumInstanceMetadataServiceVersion", parent: name, max: 1)
-            try self.validate(self.minimumInstanceMetadataServiceVersion, name: "minimumInstanceMetadataServiceVersion", parent: name, pattern: "^1|2$")
+            try self.validate(self.minimumInstanceMetadataServiceVersion, name: "minimumInstanceMetadataServiceVersion", parent: name, pattern: "^(1|2)$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -32478,6 +36102,28 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case maxValue = "MaxValue"
             case minValue = "MinValue"
+        }
+    }
+
+    public struct IterationContext: AWSDecodableShape {
+        /// The index of the iteration within the ForEach step.
+        public let index: Int?
+        /// The input item that is being processed in this iteration.
+        public let item: String?
+        /// The name of the ForEach step that generated this iteration.
+        public let parentStepName: String?
+
+        @inlinable
+        public init(index: Int? = nil, item: String? = nil, parentStepName: String? = nil) {
+            self.index = index
+            self.item = item
+            self.parentStepName = parentStepName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case index = "Index"
+            case item = "Item"
+            case parentStepName = "ParentStepName"
         }
     }
 
@@ -33259,6 +36905,341 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case failureReason = "FailureReason"
             case status = "Status"
+        }
+    }
+
+    public struct LeaderboardCandidateConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The configuration of a candidate that is one of your models.
+        public let customerModelConfig: LeaderboardCustomerModelConfig?
+
+        @inlinable
+        public init(customerModelConfig: LeaderboardCustomerModelConfig? = nil) {
+            self.customerModelConfig = customerModelConfig
+        }
+
+        public func validate(name: String) throws {
+            try self.customerModelConfig?.validate(name: "\(name).customerModelConfig")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customerModelConfig = "CustomerModelConfig"
+        }
+    }
+
+    public struct LeaderboardCandidateDimension: AWSEncodableShape & AWSDecodableShape {
+        /// The dimension key.
+        public let key: String?
+        /// The dimension value. The required format depends on the key.
+        public let value: String?
+
+        @inlinable
+        public init(key: String? = nil, value: String? = nil) {
+            self.key = key
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 64)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+            try self.validate(self.key, name: "key", parent: name, pattern: "^[A-Z][A-Z0-9_]*$")
+            try self.validate(self.value, name: "value", parent: name, max: 2048)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+            try self.validate(self.value, name: "value", parent: name, pattern: "^[^|\\s]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case value = "Value"
+        }
+    }
+
+    public struct LeaderboardCandidateEvaluationResult: AWSDecodableShape {
+        /// The name of the evaluation criterion.
+        public let criterionName: String?
+        /// The metric values for the criterion, as a map of metric name to value.
+        public let metrics: [String: Double]?
+        /// When the evaluation result was produced.
+        public let recordedAt: Date?
+        /// The identifier of the source run that produced the result, such as an MLflow run ID.
+        public let sourceId: String?
+
+        @inlinable
+        public init(criterionName: String? = nil, metrics: [String: Double]? = nil, recordedAt: Date? = nil, sourceId: String? = nil) {
+            self.criterionName = criterionName
+            self.metrics = metrics
+            self.recordedAt = recordedAt
+            self.sourceId = sourceId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case criterionName = "CriterionName"
+            case metrics = "Metrics"
+            case recordedAt = "RecordedAt"
+            case sourceId = "SourceId"
+        }
+    }
+
+    public struct LeaderboardCandidateFilters: AWSEncodableShape {
+        /// Returns only the candidates with this dataset. You can specify:   The ARN of a SageMaker hub content document of type DataSet.   The S3 URI of the dataset.
+        public let datasetArn: String?
+        /// Returns only the candidates with this evaluation criteria ARN, the ARN of a SageMaker hub content document of type JsonDoc.
+        public let evalCriteriaArn: String?
+
+        @inlinable
+        public init(datasetArn: String? = nil, evalCriteriaArn: String? = nil) {
+            self.datasetArn = datasetArn
+            self.evalCriteriaArn = evalCriteriaArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.datasetArn, name: "datasetArn", parent: name, max: 2048)
+            try self.validate(self.datasetArn, name: "datasetArn", parent: name, min: 8)
+            try self.validate(self.datasetArn, name: "datasetArn", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:([0-9]{12}|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/DataSet/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?|s3://[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9](/[^\\s\\p{Cc}\\p{Cf}]*)?)$")
+            try self.validate(self.evalCriteriaArn, name: "evalCriteriaArn", parent: name, max: 2048)
+            try self.validate(self.evalCriteriaArn, name: "evalCriteriaArn", parent: name, min: 20)
+            try self.validate(self.evalCriteriaArn, name: "evalCriteriaArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:([0-9]{12}|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/JsonDoc/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case datasetArn = "DatasetArn"
+            case evalCriteriaArn = "EvalCriteriaArn"
+        }
+    }
+
+    public struct LeaderboardCandidateSummary: AWSDecodableShape {
+        /// The configuration that identifies the candidate.
+        public let candidateConfig: LeaderboardCandidateConfig?
+        /// The ID of the candidate.
+        public let candidateId: String?
+        /// The display name of the candidate.
+        public let displayName: String?
+        /// For each evaluation criterion, the metrics from the candidate's most recent evaluation run.
+        public let evaluationResults: [LeaderboardCandidateEvaluationResult]?
+        /// The labels of the candidate.
+        public let labels: [String: String]?
+
+        @inlinable
+        public init(candidateConfig: LeaderboardCandidateConfig? = nil, candidateId: String? = nil, displayName: String? = nil, evaluationResults: [LeaderboardCandidateEvaluationResult]? = nil, labels: [String: String]? = nil) {
+            self.candidateConfig = candidateConfig
+            self.candidateId = candidateId
+            self.displayName = displayName
+            self.evaluationResults = evaluationResults
+            self.labels = labels
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case candidateConfig = "CandidateConfig"
+            case candidateId = "CandidateId"
+            case displayName = "DisplayName"
+            case evaluationResults = "EvaluationResults"
+            case labels = "Labels"
+        }
+    }
+
+    public struct LeaderboardCustomerModelConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the
+        /// dataset. Optional.
+        public let datasetArn: String?
+        /// Additional key-value pairs that define the candidate, such as the retrieval-augmented generation
+        /// (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the
+        /// candidate's identity: two candidates that differ only in their dimensions are distinct candidates.
+        /// Each key can appear at most once.
+        public let dimensions: [LeaderboardCandidateDimension]?
+        /// The ARN of the evaluation criteria that the candidate was evaluated with. Specify the ARN of a SageMaker hub content document of type JsonDoc, optionally with its version, for example arn:aws:sagemaker:aa-example-3:111122223333:hub-content/my-hub/JsonDoc/my-criteria/1.0.0. For content in a public hub, the account is aws.
+        public let evalCriteriaArn: String?
+        /// A reference to the model that was evaluated, such as the ARN of a SageMaker model package or a model identifier.
+        public let modelRef: String?
+        /// The Amazon Resource Name (ARN) of the prompt template that you use with the model. Optional. Specify the ARN of a SageMaker hub content document or of an Amazon Bedrock prompt, such as a prompt version ARN.
+        public let promptTemplateArn: String?
+
+        @inlinable
+        public init(datasetArn: String? = nil, dimensions: [LeaderboardCandidateDimension]? = nil, evalCriteriaArn: String? = nil, modelRef: String? = nil, promptTemplateArn: String? = nil) {
+            self.datasetArn = datasetArn
+            self.dimensions = dimensions
+            self.evalCriteriaArn = evalCriteriaArn
+            self.modelRef = modelRef
+            self.promptTemplateArn = promptTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.datasetArn, name: "datasetArn", parent: name, max: 2048)
+            try self.validate(self.datasetArn, name: "datasetArn", parent: name, min: 8)
+            try self.validate(self.datasetArn, name: "datasetArn", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:([0-9]{12}|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/DataSet/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?|s3://[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9](/[^\\s\\p{Cc}\\p{Cf}]*)?)$")
+            try self.dimensions?.forEach {
+                try $0.validate(name: "\(name).dimensions[]")
+            }
+            try self.validate(self.dimensions, name: "dimensions", parent: name, max: 50)
+            try self.validate(self.evalCriteriaArn, name: "evalCriteriaArn", parent: name, max: 2048)
+            try self.validate(self.evalCriteriaArn, name: "evalCriteriaArn", parent: name, min: 20)
+            try self.validate(self.evalCriteriaArn, name: "evalCriteriaArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:([0-9]{12}|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/JsonDoc/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?$")
+            try self.validate(self.modelRef, name: "modelRef", parent: name, max: 2048)
+            try self.validate(self.modelRef, name: "modelRef", parent: name, min: 1)
+            try self.validate(self.modelRef, name: "modelRef", parent: name, pattern: "^\\S{1,2048}$")
+            try self.validate(self.promptTemplateArn, name: "promptTemplateArn", parent: name, max: 2048)
+            try self.validate(self.promptTemplateArn, name: "promptTemplateArn", parent: name, min: 20)
+            try self.validate(self.promptTemplateArn, name: "promptTemplateArn", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:([0-9]{12}|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/[a-zA-Z]+/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?|arn:aws[a-z\\-]*:bedrock:[a-z0-9\\-]+:[0-9]{12}:prompt/[^\\s\\p{Cc}\\p{Cf}]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case datasetArn = "DatasetArn"
+            case dimensions = "Dimensions"
+            case evalCriteriaArn = "EvalCriteriaArn"
+            case modelRef = "ModelRef"
+            case promptTemplateArn = "PromptTemplateArn"
+        }
+    }
+
+    public struct LeaderboardEvaluationResult: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the evaluation criterion.
+        public let criterionName: String?
+        /// When SageMaker added the result to the leaderboard. SageMaker sets this value. If you specify it in AddCandidate, SageMaker ignores it.
+        public let ingestedAt: Date?
+        /// The metric values for the criterion, as a map of metric name to value.
+        public let metrics: [String: Double]?
+        /// The source that produced the evaluation result.
+        public let producer: LeaderboardCandidateProducer?
+        /// When the evaluation result was produced. ListCandidates uses this value to find the candidate's most recent evaluation run.
+        public let recordedAt: Date?
+        /// Key-value pairs that link the result to related resources. Keys can contain only Unicode letters, numbers, spaces, and the following characters: _ . : / = + - @. Values can't contain control characters or format characters.
+        public let references: [String: String]?
+        /// The ID that the producer's system, such as MLflow, assigns to the evaluation run that produced the result. The ID must begin with a letter or number and can contain only letters, numbers, hyphens (-), and underscores (_).
+        public let sourceId: String?
+        /// A URL where you can view the evaluation run that produced the result. The URL must begin with https://.
+        public let sourceUrl: String?
+
+        @inlinable
+        public init(criterionName: String? = nil, ingestedAt: Date? = nil, metrics: [String: Double]? = nil, producer: LeaderboardCandidateProducer? = nil, recordedAt: Date? = nil, references: [String: String]? = nil, sourceId: String? = nil, sourceUrl: String? = nil) {
+            self.criterionName = criterionName
+            self.ingestedAt = ingestedAt
+            self.metrics = metrics
+            self.producer = producer
+            self.recordedAt = recordedAt
+            self.references = references
+            self.sourceId = sourceId
+            self.sourceUrl = sourceUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.criterionName, name: "criterionName", parent: name, max: 64)
+            try self.validate(self.criterionName, name: "criterionName", parent: name, min: 1)
+            try self.validate(self.criterionName, name: "criterionName", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_\\-]{0,63}$")
+            try self.metrics?.forEach {
+                try validate($0.key, name: "metrics.key", parent: name, max: 256)
+                try validate($0.key, name: "metrics.key", parent: name, min: 1)
+                try validate($0.key, name: "metrics.key", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_\\-/:.]{0,255}$")
+            }
+            try self.validate(self.metrics, name: "metrics", parent: name, max: 100)
+            try self.validate(self.metrics, name: "metrics", parent: name, min: 1)
+            try self.references?.forEach {
+                try validate($0.key, name: "references.key", parent: name, max: 128)
+                try validate($0.key, name: "references.key", parent: name, min: 1)
+                try validate($0.key, name: "references.key", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+                try validate($0.value, name: "references[\"\($0.key)\"]", parent: name, max: 2048)
+                try validate($0.value, name: "references[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "references[\"\($0.key)\"]", parent: name, pattern: "^[\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}]*$")
+            }
+            try self.validate(self.references, name: "references", parent: name, max: 20)
+            try self.validate(self.sourceId, name: "sourceId", parent: name, max: 256)
+            try self.validate(self.sourceId, name: "sourceId", parent: name, min: 1)
+            try self.validate(self.sourceId, name: "sourceId", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_\\-]{0,255}$")
+            try self.validate(self.sourceUrl, name: "sourceUrl", parent: name, max: 2048)
+            try self.validate(self.sourceUrl, name: "sourceUrl", parent: name, min: 1)
+            try self.validate(self.sourceUrl, name: "sourceUrl", parent: name, pattern: "^https://([^/]+)/?(.*)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case criterionName = "CriterionName"
+            case ingestedAt = "IngestedAt"
+            case metrics = "Metrics"
+            case producer = "Producer"
+            case recordedAt = "RecordedAt"
+            case references = "References"
+            case sourceId = "SourceId"
+            case sourceUrl = "SourceUrl"
+        }
+    }
+
+    public struct LeaderboardRequiredMetric: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the evaluation criterion.
+        public let criterionName: String?
+        /// The names of the metrics for the criterion.
+        public let metricNames: [String]?
+
+        @inlinable
+        public init(criterionName: String? = nil, metricNames: [String]? = nil) {
+            self.criterionName = criterionName
+            self.metricNames = metricNames
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.criterionName, name: "criterionName", parent: name, max: 64)
+            try self.validate(self.criterionName, name: "criterionName", parent: name, min: 1)
+            try self.validate(self.criterionName, name: "criterionName", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_\\-]{0,63}$")
+            try self.metricNames?.forEach {
+                try validate($0, name: "metricNames[]", parent: name, max: 256)
+                try validate($0, name: "metricNames[]", parent: name, min: 1)
+                try validate($0, name: "metricNames[]", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_\\-/:.]{0,255}$")
+            }
+            try self.validate(self.metricNames, name: "metricNames", parent: name, max: 100)
+            try self.validate(self.metricNames, name: "metricNames", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case criterionName = "CriterionName"
+            case metricNames = "MetricNames"
+        }
+    }
+
+    public struct LeaderboardSortMetric: AWSEncodableShape {
+        /// The name of the evaluation criterion that reports the metric.
+        public let criterionName: String?
+        /// The name of the metric.
+        public let metricName: String?
+
+        @inlinable
+        public init(criterionName: String? = nil, metricName: String? = nil) {
+            self.criterionName = criterionName
+            self.metricName = metricName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.criterionName, name: "criterionName", parent: name, max: 64)
+            try self.validate(self.criterionName, name: "criterionName", parent: name, min: 1)
+            try self.validate(self.criterionName, name: "criterionName", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_\\-]{0,63}$")
+            try self.validate(self.metricName, name: "metricName", parent: name, max: 256)
+            try self.validate(self.metricName, name: "metricName", parent: name, min: 1)
+            try self.validate(self.metricName, name: "metricName", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_\\-/:.]{0,255}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case criterionName = "CriterionName"
+            case metricName = "MetricName"
+        }
+    }
+
+    public struct LeaderboardSummary: AWSDecodableShape {
+        /// The ARN of the leaderboard.
+        public let arn: String?
+        /// When the leaderboard was created.
+        public let creationTime: Date?
+        /// When the leaderboard was last modified.
+        public let lastModifiedTime: Date?
+        /// The name of the leaderboard.
+        public let name: String?
+
+        @inlinable
+        public init(arn: String? = nil, creationTime: Date? = nil, lastModifiedTime: Date? = nil, name: String? = nil) {
+            self.arn = arn
+            self.creationTime = creationTime
+            self.lastModifiedTime = lastModifiedTime
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case creationTime = "CreationTime"
+            case lastModifiedTime = "LastModifiedTime"
+            case name = "Name"
         }
     }
 
@@ -34162,6 +38143,126 @@ extension SageMaker {
         }
     }
 
+    public struct ListCandidatesRequest: AWSEncodableShape {
+        /// Filters that return only the candidates that match all of the filter values that you specify.
+        public let filters: LeaderboardCandidateFilters?
+        /// The Amazon Resource Name (ARN) of the leaderboard.
+        public let leaderboardArn: String?
+        /// The maximum number of candidates to return in the response. The default is 20.
+        public let maxResults: Int?
+        /// If the result of the previous ListCandidates request was truncated, the response includes a NextToken. To retrieve the next set of candidates, use the token in the next request. Use the same Filters, SortBy, SortMetric, and SortOrder as in the previous request. Otherwise, ListCandidates returns a ValidationException error.
+        public let nextToken: String?
+        /// The field to sort the candidates by. If you specify METRIC, you must also specify SortMetric. If you don't specify SortBy, the candidates are sorted by CandidateId.
+        public let sortBy: LeaderboardSortBy?
+        /// The metric to sort the candidates by. Required when SortBy is METRIC. The response includes only the candidates whose most recent evaluation run reports this metric.
+        public let sortMetric: LeaderboardSortMetric?
+        /// The sort order. The default is DESCENDING.
+        public let sortOrder: LeaderboardSortOrder?
+
+        @inlinable
+        public init(filters: LeaderboardCandidateFilters? = nil, leaderboardArn: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, sortBy: LeaderboardSortBy? = nil, sortMetric: LeaderboardSortMetric? = nil, sortOrder: LeaderboardSortOrder? = nil) {
+            self.filters = filters
+            self.leaderboardArn = leaderboardArn
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sortBy = sortBy
+            self.sortMetric = sortMetric
+            self.sortOrder = sortOrder
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, max: 2048)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, min: 20)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+            try self.sortMetric?.validate(name: "\(name).sortMetric")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case leaderboardArn = "LeaderboardArn"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case sortBy = "SortBy"
+            case sortMetric = "SortMetric"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct ListCandidatesResponse: AWSDecodableShape {
+        /// The candidates on the leaderboard that match the request.
+        public let items: [LeaderboardCandidateSummary]?
+        /// If the response is truncated, SageMaker returns this token. To retrieve the next set of candidates, use it in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [LeaderboardCandidateSummary]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "Items"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListCapacityReservationsRequest: AWSEncodableShape {
+        /// A filter that returns only the reservations that match it. You can specify one filter. If you don't specify a filter, the response includes all reservations in your account.
+        public let filters: [CapacityReservationFilter]?
+        /// The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+        public let maxResults: Int?
+        /// If the previous response was truncated, the response includes a NextToken value. To retrieve the next set of results, use that token in your next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(filters: [CapacityReservationFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 1)
+            try self.validate(self.filters, name: "filters", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListCapacityReservationsResponse: AWSDecodableShape {
+        /// Summaries of the SageMaker Capacity Reservations in your account.
+        public let capacityReservationSummaries: [CapacityReservationSummary]?
+        /// If the response is truncated, SageMaker AI returns this token. To retrieve the next set of results, use this token in your next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(capacityReservationSummaries: [CapacityReservationSummary]? = nil, nextToken: String? = nil) {
+            self.capacityReservationSummaries = capacityReservationSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case capacityReservationSummaries = "CapacityReservationSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListClusterEventsRequest: AWSEncodableShape {
         /// The name or Amazon Resource Name (ARN) of the HyperPod cluster for which to list events.
         public let clusterName: String?
@@ -34177,6 +38278,8 @@ extension SageMaker {
         public let nextToken: String?
         /// The EC2 instance ID to filter events. If specified, only events related to this instance are returned.
         public let nodeId: String?
+        /// The unique identifier (UUID) of a cluster operation for which to filter events. If specified, only events associated with this operation are returned. This ID can be obtained from the ListClusterOperations operation.
+        public let operationId: String?
         /// The type of resource for which to filter events. Valid values are Cluster, InstanceGroup, or Instance.
         public let resourceType: ClusterEventResourceType?
         /// The field to use for sorting the event list. Currently, the only supported value is EventTime.
@@ -34185,7 +38288,7 @@ extension SageMaker {
         public let sortOrder: SortOrder?
 
         @inlinable
-        public init(clusterName: String? = nil, eventTimeAfter: Date? = nil, eventTimeBefore: Date? = nil, instanceGroupName: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, nodeId: String? = nil, resourceType: ClusterEventResourceType? = nil, sortBy: EventSortBy? = nil, sortOrder: SortOrder? = nil) {
+        public init(clusterName: String? = nil, eventTimeAfter: Date? = nil, eventTimeBefore: Date? = nil, instanceGroupName: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, nodeId: String? = nil, operationId: String? = nil, resourceType: ClusterEventResourceType? = nil, sortBy: EventSortBy? = nil, sortOrder: SortOrder? = nil) {
             self.clusterName = clusterName
             self.eventTimeAfter = eventTimeAfter
             self.eventTimeBefore = eventTimeBefore
@@ -34193,6 +38296,7 @@ extension SageMaker {
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.nodeId = nodeId
+            self.operationId = operationId
             self.resourceType = resourceType
             self.sortBy = sortBy
             self.sortOrder = sortOrder
@@ -34200,7 +38304,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.validate(self.instanceGroupName, name: "instanceGroupName", parent: name, max: 63)
             try self.validate(self.instanceGroupName, name: "instanceGroupName", parent: name, min: 1)
             try self.validate(self.instanceGroupName, name: "instanceGroupName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$")
@@ -34211,6 +38315,7 @@ extension SageMaker {
             try self.validate(self.nodeId, name: "nodeId", parent: name, max: 256)
             try self.validate(self.nodeId, name: "nodeId", parent: name, min: 1)
             try self.validate(self.nodeId, name: "nodeId", parent: name, pattern: "^i-[a-f0-9]{8}(?:[a-f0-9]{9})?$")
+            try self.validate(self.operationId, name: "operationId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -34221,6 +38326,7 @@ extension SageMaker {
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
             case nodeId = "NodeId"
+            case operationId = "OperationId"
             case resourceType = "ResourceType"
             case sortBy = "SortBy"
             case sortOrder = "SortOrder"
@@ -34241,6 +38347,113 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case events = "Events"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListClusterExtensionVersionsRequest: AWSEncodableShape {
+        /// The name of the extension whose versions you want to list, for example sagemaker-observability.
+        public let extensionName: String?
+        /// The maximum number of versions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 versions.
+        public let maxResults: Int?
+        /// If the result of the previous ListClusterExtensionVersions request was truncated, the response includes a NextToken. To retrieve the next set of versions, use the token in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(extensionName: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.extensionName = extensionName
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.extensionName, name: "extensionName", parent: name, max: 128)
+            try self.validate(self.extensionName, name: "extensionName", parent: name, min: 1)
+            try self.validate(self.extensionName, name: "extensionName", parent: name, pattern: "^[a-z]([a-z0-9]|-[a-z0-9])*$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case extensionName = "ExtensionName"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListClusterExtensionVersionsResponse: AWSDecodableShape {
+        /// The versions of the extension that you can install, from the highest version to the lowest.
+        public let extensionVersions: [ExtensionVersionSummary]?
+        /// If the response is truncated, a token that you can use in the next request to retrieve the next set of versions.
+        public let nextToken: String?
+
+        @inlinable
+        public init(extensionVersions: [ExtensionVersionSummary]? = nil, nextToken: String? = nil) {
+            self.extensionVersions = extensionVersions
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case extensionVersions = "ExtensionVersions"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListClusterExtensionsRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster whose extensions you want to list.
+        public let clusterArn: String?
+        /// A filter that returns extensions created at or after the specified time. Timestamps are formatted according to the ISO 8601 standard.
+        public let creationTimeAfter: Date?
+        /// A filter that returns extensions created at or before the specified time. The acceptable formats are the same as the timestamp formats for CreationTimeAfter.
+        public let creationTimeBefore: Date?
+        /// The maximum number of extensions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 extensions.
+        public let maxResults: Int?
+        /// If the result of the previous ListClusterExtensions request was truncated, the response includes a NextToken. To retrieve the next set of extensions, use the token in the next request. When you use the CreationTimeAfter or CreationTimeBefore filters, a response can contain fewer extensions than MaxResults, or none, and still include a NextToken. Continue until the response doesn't include a NextToken.
+        public let nextToken: String?
+
+        @inlinable
+        public init(clusterArn: String? = nil, creationTimeAfter: Date? = nil, creationTimeBefore: Date? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.clusterArn = clusterArn
+            self.creationTimeAfter = creationTimeAfter
+            self.creationTimeBefore = creationTimeBefore
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, max: 256)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case creationTimeAfter = "CreationTimeAfter"
+            case creationTimeBefore = "CreationTimeBefore"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListClusterExtensionsResponse: AWSDecodableShape {
+        /// The list of extensions installed on the cluster.
+        public let extensions: [ExtensionSummary]?
+        /// The next token specified for listing extensions on a SageMaker HyperPod cluster.
+        public let nextToken: String?
+
+        @inlinable
+        public init(extensions: [ExtensionSummary]? = nil, nextToken: String? = nil) {
+            self.extensions = extensions
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case extensions = "Extensions"
             case nextToken = "NextToken"
         }
     }
@@ -34280,7 +38493,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.validate(self.instanceGroupNameContains, name: "instanceGroupNameContains", parent: name, max: 63)
             try self.validate(self.instanceGroupNameContains, name: "instanceGroupNameContains", parent: name, min: 1)
             try self.validate(self.instanceGroupNameContains, name: "instanceGroupNameContains", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$")
@@ -34317,6 +38530,79 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case clusterNodeSummaries = "ClusterNodeSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListClusterOperationsRequest: AWSEncodableShape {
+        /// The name or Amazon Resource Name (ARN) of the HyperPod cluster for which to list operations.
+        public let clusterName: String?
+        /// The start of the time range for filtering operations. Only operations created after this time are included in the results.
+        public let creationTimeAfter: Date?
+        /// The end of the time range for filtering operations. Only operations created before this time are included in the results.
+        public let creationTimeBefore: Date?
+        /// The maximum number of operations to return in the response. Valid range is 1 to 100.
+        public let maxResults: Int?
+        /// A token to retrieve the next set of results. This token is obtained from the output of a previous ListClusterOperations call.
+        public let nextToken: String?
+        /// The field to use for sorting the operation list. Currently, the only supported value is CreationTime.
+        public let sortBy: ClusterOperationSortBy?
+        /// The order in which to sort the results. Valid values are Ascending or Descending (the default is Descending).
+        public let sortOrder: SortOrder?
+        /// The operation status to filter by. If specified, only operations with this status are returned. Valid values are InProgress, Superseded, or Done.
+        public let status: ClusterOperationStatus?
+        /// The operation type to filter by. If specified, only operations of this type are returned. Valid values are Scaling or DeepHealthCheck.
+        public let type: ClusterOperationType?
+
+        @inlinable
+        public init(clusterName: String? = nil, creationTimeAfter: Date? = nil, creationTimeBefore: Date? = nil, maxResults: Int? = nil, nextToken: String? = nil, sortBy: ClusterOperationSortBy? = nil, sortOrder: SortOrder? = nil, status: ClusterOperationStatus? = nil, type: ClusterOperationType? = nil) {
+            self.clusterName = clusterName
+            self.creationTimeAfter = creationTimeAfter
+            self.creationTimeBefore = creationTimeBefore
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+            self.status = status
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterName = "ClusterName"
+            case creationTimeAfter = "CreationTimeAfter"
+            case creationTimeBefore = "CreationTimeBefore"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+            case status = "Status"
+            case type = "Type"
+        }
+    }
+
+    public struct ListClusterOperationsResponse: AWSDecodableShape {
+        /// A list of operation summaries matching the specified criteria.
+        public let clusterOperationSummaries: [ClusterOperationSummary]?
+        /// A token to retrieve the next set of results. Include this token in subsequent ListClusterOperations calls to fetch more operations.
+        public let nextToken: String?
+
+        @inlinable
+        public init(clusterOperationSummaries: [ClusterOperationSummary]? = nil, nextToken: String? = nil) {
+            self.clusterOperationSummaries = clusterOperationSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterOperationSummaries = "ClusterOperationSummaries"
             case nextToken = "NextToken"
         }
     }
@@ -35501,6 +39787,58 @@ extension SageMaker {
         }
     }
 
+    public struct ListGlobalInferenceGatewaysRequest: AWSEncodableShape {
+        /// The filters to apply to the results. You can filter by `Status`. Multiple filters are combined
+        /// with a logical AND.
+        public let filters: [GlobalInferenceGatewayFilter]?
+        /// The maximum number of global inference gateways to return in the response.
+        public let maxResults: Int?
+        /// If the result of the previous ListGlobalInferenceGateways request was truncated, the response includes a NextToken. To retrieve the next set of global inference gateways, use the token in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(filters: [GlobalInferenceGatewayFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 10)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListGlobalInferenceGatewaysResponse: AWSDecodableShape {
+        /// The summaries of the global inference gateways.
+        public let globalInferenceGatewaySummaries: [GlobalInferenceGatewaySummary]?
+        /// If the result of the previous ListGlobalInferenceGateways request was truncated, the response includes a NextToken. To retrieve the next set of global inference gateways, use the token in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(globalInferenceGatewaySummaries: [GlobalInferenceGatewaySummary]? = nil, nextToken: String? = nil) {
+            self.globalInferenceGatewaySummaries = globalInferenceGatewaySummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case globalInferenceGatewaySummaries = "GlobalInferenceGatewaySummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListHubContentVersionsRequest: AWSEncodableShape {
         /// Only list hub content versions that were created after the time specified.
         public let creationTimeAfter: Date?
@@ -36192,6 +40530,64 @@ extension SageMaker {
         }
     }
 
+    public struct ListInferenceGatewaysRequest: AWSEncodableShape {
+        /// The filters to apply to the results. You can filter by `Status` and `ClusterArn`. Multiple
+        /// filters are combined with a logical AND.
+        public let filters: [GlobalInferenceGatewayMemberFilter]?
+        /// The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+        public let identifier: String?
+        /// The maximum number of in-cluster inference gateways to return in the response.
+        public let maxResults: Int?
+        /// If the result of the previous ListInferenceGateways request was truncated, the response includes a NextToken. To retrieve the next set of in-cluster inference gateways, use the token in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(filters: [GlobalInferenceGatewayMemberFilter]? = nil, identifier: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.filters = filters
+            self.identifier = identifier
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 10)
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 2048)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case identifier = "Identifier"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListInferenceGatewaysResponse: AWSDecodableShape {
+        /// The summaries of the in-cluster inference gateways, in the order that they were added.
+        public let inferenceGatewaySummaries: [GlobalInferenceGatewayMemberSummary]?
+        /// If the result of the previous ListInferenceGateways request was truncated, the response includes a NextToken. To retrieve the next set of in-cluster inference gateways, use the token in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(inferenceGatewaySummaries: [GlobalInferenceGatewayMemberSummary]? = nil, nextToken: String? = nil) {
+            self.inferenceGatewaySummaries = inferenceGatewaySummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inferenceGatewaySummaries = "InferenceGatewaySummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListInferenceRecommendationsJobStepsRequest: AWSEncodableShape {
         /// The name for the Inference Recommender job.
         public let jobName: String?
@@ -36336,6 +40732,49 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case inferenceRecommendationsJobs = "InferenceRecommendationsJobs"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListInferenceRoutersInput: AWSEncodableShape {
+        /// The maximum number of inference routers to return in the response.
+        public let maxResults: Int?
+        /// If the previous response was truncated, you receive this token. To get the next set of inference routers, use it in your next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListInferenceRoutersOutput: AWSDecodableShape {
+        /// A list of summaries of the inference routers.
+        public let inferenceRouters: [InferenceRouterSummary]?
+        /// If the response is truncated, SageMaker AI returns this token. To get the next set of inference routers, use it in your next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(inferenceRouters: [InferenceRouterSummary]? = nil, nextToken: String? = nil) {
+            self.inferenceRouters = inferenceRouters
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inferenceRouters = "InferenceRouters"
             case nextToken = "NextToken"
         }
     }
@@ -36613,6 +41052,49 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case labelingJobSummaryList = "LabelingJobSummaryList"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListLeaderboardsRequest: AWSEncodableShape {
+        /// The maximum number of leaderboards to return in the response. The default is 20.
+        public let maxResults: Int?
+        /// If the result of the previous ListLeaderboards request was truncated, the response includes a NextToken. To retrieve the next set of leaderboards, use the token in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListLeaderboardsResponse: AWSDecodableShape {
+        /// The leaderboards in your account in the current Region.
+        public let items: [LeaderboardSummary]?
+        /// If the response is truncated, SageMaker returns this token. To retrieve the next set of leaderboards, use it in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [LeaderboardSummary]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "Items"
             case nextToken = "NextToken"
         }
     }
@@ -37229,6 +41711,121 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case modelMetadataSummaries = "ModelMetadataSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListModelMonitorConfigsRequest: AWSEncodableShape {
+        /// The maximum number of results to return in the response.
+        public let maxResults: Int?
+        /// If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.
+        public let nextToken: String?
+        /// The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on TargetType.
+        public let targetName: String?
+        /// The type of the target whose model monitor configurations you want to list.
+        public let targetType: ModelMonitorTargetType?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, targetName: String? = nil, targetType: ModelMonitorTargetType? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.targetName = targetName
+            self.targetType = targetType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+            try self.validate(self.targetName, name: "targetName", parent: name, max: 1024)
+            try self.validate(self.targetName, name: "targetName", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case targetName = "TargetName"
+            case targetType = "TargetType"
+        }
+    }
+
+    public struct ListModelMonitorConfigsResponse: AWSDecodableShape {
+        /// A list of summaries of the model monitor configurations.
+        public let modelMonitorConfigSummaries: [ModelMonitorConfigSummary]?
+        /// If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(modelMonitorConfigSummaries: [ModelMonitorConfigSummary]? = nil, nextToken: String? = nil) {
+            self.modelMonitorConfigSummaries = modelMonitorConfigSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelMonitorConfigSummaries = "ModelMonitorConfigSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListModelMonitorExecutionsRequest: AWSEncodableShape {
+        /// The maximum number of results to return in the response.
+        public let maxResults: Int?
+        /// The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigNameOrArn: String?
+        /// If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.
+        public let nextToken: String?
+        /// A filter that returns only executions that were scheduled to run after the specified time.
+        public let scheduledAfter: Date?
+        /// A filter that returns only executions that were scheduled to run before the specified time.
+        public let scheduledBefore: Date?
+        /// A filter that returns only executions with the specified status.
+        public let statusEquals: ModelMonitorExecutionStatus?
+
+        @inlinable
+        public init(maxResults: Int? = nil, modelMonitorConfigNameOrArn: String? = nil, nextToken: String? = nil, scheduledAfter: Date? = nil, scheduledBefore: Date? = nil, statusEquals: ModelMonitorExecutionStatus? = nil) {
+            self.maxResults = maxResults
+            self.modelMonitorConfigNameOrArn = modelMonitorConfigNameOrArn
+            self.nextToken = nextToken
+            self.scheduledAfter = scheduledAfter
+            self.scheduledBefore = scheduledBefore
+            self.statusEquals = statusEquals
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, max: 2048)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, min: 1)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model-monitor-config/\\S+|[a-zA-Z][a-zA-Z0-9-_]{0,127})$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case modelMonitorConfigNameOrArn = "ModelMonitorConfigNameOrArn"
+            case nextToken = "NextToken"
+            case scheduledAfter = "ScheduledAfter"
+            case scheduledBefore = "ScheduledBefore"
+            case statusEquals = "StatusEquals"
+        }
+    }
+
+    public struct ListModelMonitorExecutionsResponse: AWSDecodableShape {
+        /// A list of summaries of the executions.
+        public let modelMonitorExecutionSummaries: [ModelMonitorExecutionSummary]?
+        /// If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(modelMonitorExecutionSummaries: [ModelMonitorExecutionSummary]? = nil, nextToken: String? = nil) {
+            self.modelMonitorExecutionSummaries = modelMonitorExecutionSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelMonitorExecutionSummaries = "ModelMonitorExecutionSummaries"
             case nextToken = "NextToken"
         }
     }
@@ -38201,18 +42798,21 @@ extension SageMaker {
         public let nextToken: String?
         /// The name or Amazon Resource Name (ARN) of the pipeline.
         public let pipelineName: String?
+        /// The alias of a pipeline version. The response includes only the executions of the version that has this alias when you make the request. If no version of the pipeline has this alias, the request fails with a ResourceNotFound error.
+        public let pipelineVersionAlias: String?
         /// The field by which to sort results. The default is CreatedTime.
         public let sortBy: SortPipelineExecutionsBy?
         /// The sort order for results.
         public let sortOrder: SortOrder?
 
         @inlinable
-        public init(createdAfter: Date? = nil, createdBefore: Date? = nil, maxResults: Int? = nil, nextToken: String? = nil, pipelineName: String? = nil, sortBy: SortPipelineExecutionsBy? = nil, sortOrder: SortOrder? = nil) {
+        public init(createdAfter: Date? = nil, createdBefore: Date? = nil, maxResults: Int? = nil, nextToken: String? = nil, pipelineName: String? = nil, pipelineVersionAlias: String? = nil, sortBy: SortPipelineExecutionsBy? = nil, sortOrder: SortOrder? = nil) {
             self.createdAfter = createdAfter
             self.createdBefore = createdBefore
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.pipelineName = pipelineName
+            self.pipelineVersionAlias = pipelineVersionAlias
             self.sortBy = sortBy
             self.sortOrder = sortOrder
         }
@@ -38225,6 +42825,9 @@ extension SageMaker {
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, max: 2048)
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, min: 1)
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:([0-9]{12}|aws):pipeline/.*)?([a-zA-Z0-9](-*[a-zA-Z0-9]){0,255})$")
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, max: 128)
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, min: 1)
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, pattern: "^[a-zA-Z0-9._\\-]{1,128}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -38233,6 +42836,7 @@ extension SageMaker {
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
             case pipelineName = "PipelineName"
+            case pipelineVersionAlias = "PipelineVersionAlias"
             case sortBy = "SortBy"
             case sortOrder = "SortOrder"
         }
@@ -38372,6 +42976,8 @@ extension SageMaker {
         public let createdAfter: Date?
         /// A filter that returns the pipelines that were created before a specified time.
         public let createdBefore: Date?
+        /// Filters the pipelines by who manages them. Specify AWS to return pipelines that Amazon Web Services manages, or CUSTOMER to return pipelines that you created. If you don't specify a value, the response includes only pipelines that you created.
+        public let managedBy: PipelineManagedBy?
         /// The maximum number of pipelines to return in the response.
         public let maxResults: Int?
         /// If the result of the previous ListPipelines request was truncated, the response includes a NextToken. To retrieve the next set of pipelines, use the token in the next request.
@@ -38384,9 +42990,10 @@ extension SageMaker {
         public let sortOrder: SortOrder?
 
         @inlinable
-        public init(createdAfter: Date? = nil, createdBefore: Date? = nil, maxResults: Int? = nil, nextToken: String? = nil, pipelineNamePrefix: String? = nil, sortBy: SortPipelinesBy? = nil, sortOrder: SortOrder? = nil) {
+        public init(createdAfter: Date? = nil, createdBefore: Date? = nil, managedBy: PipelineManagedBy? = nil, maxResults: Int? = nil, nextToken: String? = nil, pipelineNamePrefix: String? = nil, sortBy: SortPipelinesBy? = nil, sortOrder: SortOrder? = nil) {
             self.createdAfter = createdAfter
             self.createdBefore = createdBefore
+            self.managedBy = managedBy
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.pipelineNamePrefix = pipelineNamePrefix
@@ -38407,6 +43014,7 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case createdAfter = "CreatedAfter"
             case createdBefore = "CreatedBefore"
+            case managedBy = "ManagedBy"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
             case pipelineNamePrefix = "PipelineNamePrefix"
@@ -38519,18 +43127,21 @@ extension SageMaker {
         public let nameContains: String?
         /// If the result of the previous ListProjects request was truncated, the response includes a NextToken. To retrieve the next set of projects, use the token in the next request.
         public let nextToken: String?
+        /// A filter that returns only projects of the specified type. A CLASSIC filter also returns projects that have no project type.
+        public let projectType: ProjectType?
         /// The field by which to sort results. The default is CreationTime.
         public let sortBy: ProjectSortBy?
         /// The sort order for results. The default is Ascending.
         public let sortOrder: ProjectSortOrder?
 
         @inlinable
-        public init(creationTimeAfter: Date? = nil, creationTimeBefore: Date? = nil, maxResults: Int? = nil, nameContains: String? = nil, nextToken: String? = nil, sortBy: ProjectSortBy? = nil, sortOrder: ProjectSortOrder? = nil) {
+        public init(creationTimeAfter: Date? = nil, creationTimeBefore: Date? = nil, maxResults: Int? = nil, nameContains: String? = nil, nextToken: String? = nil, projectType: ProjectType? = nil, sortBy: ProjectSortBy? = nil, sortOrder: ProjectSortOrder? = nil) {
             self.creationTimeAfter = creationTimeAfter
             self.creationTimeBefore = creationTimeBefore
             self.maxResults = maxResults
             self.nameContains = nameContains
             self.nextToken = nextToken
+            self.projectType = projectType
             self.sortBy = sortBy
             self.sortOrder = sortOrder
         }
@@ -38551,6 +43162,7 @@ extension SageMaker {
             case maxResults = "MaxResults"
             case nameContains = "NameContains"
             case nextToken = "NextToken"
+            case projectType = "ProjectType"
             case sortBy = "SortBy"
             case sortOrder = "SortOrder"
         }
@@ -39155,6 +43767,67 @@ extension SageMaker {
         }
     }
 
+    public struct ListTrainingSessionsRequest: AWSEncodableShape {
+        /// A filter that returns only training sessions created after the specified time.
+        public let creationTimeAfter: Date?
+        /// A filter that returns only training sessions created before the specified time.
+        public let creationTimeBefore: Date?
+        /// The maximum number of training sessions to return in the response.
+        public let maxResults: Int?
+        /// A string in the training session name to filter results. Only sessions whose name contains the specified string are returned.
+        public let nameContains: String?
+        /// If the response was truncated, use the token returned in the previous response to retrieve the next page of results.
+        public let nextToken: String?
+        /// A filter that returns only training sessions with the specified status.
+        public let statusEquals: TrainingSessionStatus?
+
+        @inlinable
+        public init(creationTimeAfter: Date? = nil, creationTimeBefore: Date? = nil, maxResults: Int? = nil, nameContains: String? = nil, nextToken: String? = nil, statusEquals: TrainingSessionStatus? = nil) {
+            self.creationTimeAfter = creationTimeAfter
+            self.creationTimeBefore = creationTimeBefore
+            self.maxResults = maxResults
+            self.nameContains = nameContains
+            self.nextToken = nextToken
+            self.statusEquals = statusEquals
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nameContains, name: "nameContains", parent: name, max: 63)
+            try self.validate(self.nameContains, name: "nameContains", parent: name, pattern: "^[a-zA-Z0-9\\-]+$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTimeAfter = "CreationTimeAfter"
+            case creationTimeBefore = "CreationTimeBefore"
+            case maxResults = "MaxResults"
+            case nameContains = "NameContains"
+            case nextToken = "NextToken"
+            case statusEquals = "StatusEquals"
+        }
+    }
+
+    public struct ListTrainingSessionsResponse: AWSDecodableShape {
+        /// If the response is truncated, this token retrieves the next set of results.
+        public let nextToken: String?
+        /// An array of TrainingSessionSummary objects that provide summary information about the training sessions.
+        public let trainingSessionSummaries: [TrainingSessionSummary]?
+
+        @inlinable
+        public init(nextToken: String? = nil, trainingSessionSummaries: [TrainingSessionSummary]? = nil) {
+            self.nextToken = nextToken
+            self.trainingSessionSummaries = trainingSessionSummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case trainingSessionSummaries = "TrainingSessionSummaries"
+        }
+    }
+
     public struct ListTransformJobsRequest: AWSEncodableShape {
         /// A filter that returns only transform jobs created after the specified time.
         public let creationTimeAfter: Date?
@@ -39609,6 +44282,30 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case workteams = "Workteams"
+        }
+    }
+
+    public struct LoraConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The Low-Rank Adaptation (LoRA) scaling factor.
+        public let alpha: Int?
+        /// The rank of the Low-Rank Adaptation (LoRA) adapter matrices.
+        public let rank: Int?
+
+        @inlinable
+        public init(alpha: Int? = nil, rank: Int? = nil) {
+            self.alpha = alpha
+            self.rank = rank
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.alpha, name: "alpha", parent: name, min: 1)
+            try self.validate(self.rank, name: "rank", parent: name, max: 256)
+            try self.validate(self.rank, name: "rank", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case alpha = "Alpha"
+            case rank = "Rank"
         }
     }
 
@@ -40959,6 +45656,157 @@ extension SageMaker {
             case explainability = "Explainability"
             case modelDataQuality = "ModelDataQuality"
             case modelQuality = "ModelQuality"
+        }
+    }
+
+    public struct ModelMonitorConfigSummary: AWSDecodableShape {
+        /// The date and time that the model monitor configuration was created.
+        public let createdAt: Date?
+        /// The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigArn: String?
+        /// The name of the model monitor configuration.
+        public let modelMonitorConfigName: String?
+        /// The status of the model monitor configuration.
+        public let status: ModelMonitorConfigStatus?
+        /// The target that the model monitor configuration is attached to.
+        public let target: ModelMonitorTarget?
+
+        @inlinable
+        public init(createdAt: Date? = nil, modelMonitorConfigArn: String? = nil, modelMonitorConfigName: String? = nil, status: ModelMonitorConfigStatus? = nil, target: ModelMonitorTarget? = nil) {
+            self.createdAt = createdAt
+            self.modelMonitorConfigArn = modelMonitorConfigArn
+            self.modelMonitorConfigName = modelMonitorConfigName
+            self.status = status
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case modelMonitorConfigArn = "ModelMonitorConfigArn"
+            case modelMonitorConfigName = "ModelMonitorConfigName"
+            case status = "Status"
+            case target = "Target"
+        }
+    }
+
+    public struct ModelMonitorExecutionSummary: AWSDecodableShape {
+        /// The date and time that the execution ended.
+        public let endedAt: Date?
+        /// The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.
+        public let reasonCode: ModelMonitorExecutionReasonCode?
+        /// The date and time that the execution was scheduled to run.
+        public let scheduledAt: Date?
+        /// The date and time that the execution started.
+        public let startedAt: Date?
+        /// The status of the execution.
+        public let status: ModelMonitorExecutionStatus?
+        /// The number of traces that the execution sampled.
+        public let tracesSampled: Int64?
+
+        @inlinable
+        public init(endedAt: Date? = nil, reasonCode: ModelMonitorExecutionReasonCode? = nil, scheduledAt: Date? = nil, startedAt: Date? = nil, status: ModelMonitorExecutionStatus? = nil, tracesSampled: Int64? = nil) {
+            self.endedAt = endedAt
+            self.reasonCode = reasonCode
+            self.scheduledAt = scheduledAt
+            self.startedAt = startedAt
+            self.status = status
+            self.tracesSampled = tracesSampled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endedAt = "EndedAt"
+            case reasonCode = "ReasonCode"
+            case scheduledAt = "ScheduledAt"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case tracesSampled = "TracesSampled"
+        }
+    }
+
+    public struct ModelMonitorSampling: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum number of records to sample. Valid values are from 1 to 5000.
+        public let maxRecords: Int?
+        /// The percentage of traces to sample. Valid values are from 0.01 to 100.
+        public let samplingPercentage: Double?
+
+        @inlinable
+        public init(maxRecords: Int? = nil, samplingPercentage: Double? = nil) {
+            self.maxRecords = maxRecords
+            self.samplingPercentage = samplingPercentage
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, max: 10000)
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, min: 1)
+            try self.validate(self.samplingPercentage, name: "samplingPercentage", parent: name, max: 100.0)
+            try self.validate(self.samplingPercentage, name: "samplingPercentage", parent: name, min: 0.01)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxRecords = "MaxRecords"
+            case samplingPercentage = "SamplingPercentage"
+        }
+    }
+
+    public struct ModelMonitorScheduleConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The schedule expression for the model monitor configuration.
+        public let scheduleExpression: String?
+
+        @inlinable
+        public init(scheduleExpression: String? = nil) {
+            self.scheduleExpression = scheduleExpression
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scheduleExpression = "ScheduleExpression"
+        }
+    }
+
+    public struct ModelMonitorScorerStat: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the evaluator.
+        public let evaluatorArn: String?
+        /// The kind of failure, if the scorer's invocations failed.
+        public let failureKind: String?
+        /// The number of scorer invocations that failed.
+        public let scorerInvocationsFailed: Int64?
+        /// The number of scorer invocations that ran.
+        public let scorerInvocationsRun: Int64?
+        /// The number of scorer invocations that succeeded.
+        public let scorerInvocationsSucceeded: Int64?
+
+        @inlinable
+        public init(evaluatorArn: String? = nil, failureKind: String? = nil, scorerInvocationsFailed: Int64? = nil, scorerInvocationsRun: Int64? = nil, scorerInvocationsSucceeded: Int64? = nil) {
+            self.evaluatorArn = evaluatorArn
+            self.failureKind = failureKind
+            self.scorerInvocationsFailed = scorerInvocationsFailed
+            self.scorerInvocationsRun = scorerInvocationsRun
+            self.scorerInvocationsSucceeded = scorerInvocationsSucceeded
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evaluatorArn = "EvaluatorArn"
+            case failureKind = "FailureKind"
+            case scorerInvocationsFailed = "ScorerInvocationsFailed"
+            case scorerInvocationsRun = "ScorerInvocationsRun"
+            case scorerInvocationsSucceeded = "ScorerInvocationsSucceeded"
+        }
+    }
+
+    public struct ModelMonitorTarget: AWSDecodableShape {
+        /// The name of the target: the endpoint name or the Amazon Bedrock model ID, depending on TargetType.
+        public let targetName: String?
+        /// The type of the target.
+        public let targetType: ModelMonitorTargetType?
+
+        @inlinable
+        public init(targetName: String? = nil, targetType: ModelMonitorTargetType? = nil) {
+            self.targetName = targetName
+            self.targetType = targetType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case targetName = "TargetName"
+            case targetType = "TargetType"
         }
     }
 
@@ -42583,6 +47431,147 @@ extension SageMaker {
         }
     }
 
+    public struct MoveClusterNodeLogicalIdsError: AWSDecodableShape {
+        /// The error code associated with the error encountered when moving the node. The error code is one of the following values:    NodeIdNotFound: The node does not exist in the source instance group.    InvalidNodeStatus: The node is not in a state that allows the move. For example, the node is not Running, is not in a subnet of the target instance group, or has an attached Amazon EBS volume that you must detach first.    NodeIdInUse: Another operation is already in progress for this node. Wait for the operation to complete before retrying.    NodeInstanceTypeMismatch: The target instance group does not support the node's instance type.
+        public let code: MoveClusterNodesErrorCode?
+        /// A human-readable message describing the error encountered when moving the node.
+        public let message: String?
+        /// The NodeLogicalId of the node that could not be moved.
+        public let nodeLogicalId: String?
+
+        @inlinable
+        public init(code: MoveClusterNodesErrorCode? = nil, message: String? = nil, nodeLogicalId: String? = nil) {
+            self.code = code
+            self.message = message
+            self.nodeLogicalId = nodeLogicalId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+            case nodeLogicalId = "NodeLogicalId"
+        }
+    }
+
+    public struct MoveClusterNodesError: AWSDecodableShape {
+        /// The error code associated with the error encountered when moving the node. The error code is one of the following values:    NodeIdNotFound: The node does not exist in the source instance group.    InvalidNodeStatus: The node is not in a state that allows the move. For example, the node is not Running, is not in a subnet of the target instance group, or has an attached Amazon EBS volume that you must detach first.    NodeIdInUse: Another operation is already in progress for this node. Wait for the operation to complete before retrying.    NodeInstanceTypeMismatch: The target instance group does not support the node's instance type.
+        public let code: MoveClusterNodesErrorCode?
+        /// A human-readable message describing the error encountered when moving the node.
+        public let message: String?
+        /// The instance ID of the node that could not be moved.
+        public let nodeId: String?
+
+        @inlinable
+        public init(code: MoveClusterNodesErrorCode? = nil, message: String? = nil, nodeId: String? = nil) {
+            self.code = code
+            self.message = message
+            self.nodeId = nodeId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+            case nodeId = "NodeId"
+        }
+    }
+
+    public struct MoveClusterNodesRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry the request with the same client token and the same parameters within 8 hours, the service returns the original response. It doesn't start a new move. If you reuse a client token with different parameters, the request fails.
+        public let clientToken: String?
+        /// The number of nodes to move, from 1 to 50. HyperPod selects the nodes from the source instance group. If fewer than this number of nodes are eligible to move, the request fails and no nodes are moved. Specify exactly one of NodeIds, NodeLogicalIds, or InstanceCount.
+        public let instanceCount: Int?
+        /// A list of instance IDs of the nodes to move. You can specify up to 50 instance IDs. Each node is evaluated separately, so some nodes can be moved while others fail. The request fails if moving the eligible nodes would reduce the source instance group below its minimum instance count. Specify exactly one of NodeIds, NodeLogicalIds, or InstanceCount.
+        public let nodeIds: [String]?
+        /// A list of NodeLogicalIds of the nodes to move. You can specify up to 50 NodeLogicalIds. Each node is evaluated separately, so some nodes can be moved while others fail. The request fails if moving the eligible nodes would reduce the source instance group below its minimum instance count. Specify exactly one of NodeIds, NodeLogicalIds, or InstanceCount.
+        public let nodeLogicalIds: [String]?
+        /// The Amazon Resource Name (ARN) of the HyperPod cluster that the nodes are moved from.
+        public let sourceClusterArn: String?
+        /// The name of the instance group in the source cluster that the nodes are moved from.
+        public let sourceInstanceGroupName: String?
+        /// The Amazon Resource Name (ARN) of the HyperPod cluster that the nodes are moved to. The target cluster must be in the same account and Region as the source cluster, and can be the same cluster as the source.
+        public let targetClusterArn: String?
+        /// The name of the instance group in the target cluster that the nodes are moved to. If the target cluster is the same as the source cluster, the target instance group must be different from the source instance group.
+        public let targetInstanceGroupName: String?
+
+        @inlinable
+        public init(clientToken: String? = nil, instanceCount: Int? = nil, nodeIds: [String]? = nil, nodeLogicalIds: [String]? = nil, sourceClusterArn: String? = nil, sourceInstanceGroupName: String? = nil, targetClusterArn: String? = nil, targetInstanceGroupName: String? = nil) {
+            self.clientToken = clientToken
+            self.instanceCount = instanceCount
+            self.nodeIds = nodeIds
+            self.nodeLogicalIds = nodeLogicalIds
+            self.sourceClusterArn = sourceClusterArn
+            self.sourceInstanceGroupName = sourceInstanceGroupName
+            self.targetClusterArn = targetClusterArn
+            self.targetInstanceGroupName = targetInstanceGroupName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.instanceCount, name: "instanceCount", parent: name, max: 50)
+            try self.validate(self.instanceCount, name: "instanceCount", parent: name, min: 1)
+            try self.nodeIds?.forEach {
+                try validate($0, name: "nodeIds[]", parent: name, max: 256)
+                try validate($0, name: "nodeIds[]", parent: name, min: 1)
+                try validate($0, name: "nodeIds[]", parent: name, pattern: "^i-[a-f0-9]{8}(?:[a-f0-9]{9})?$")
+            }
+            try self.validate(self.nodeIds, name: "nodeIds", parent: name, max: 50)
+            try self.validate(self.nodeIds, name: "nodeIds", parent: name, min: 1)
+            try self.nodeLogicalIds?.forEach {
+                try validate($0, name: "nodeLogicalIds[]", parent: name, max: 128)
+                try validate($0, name: "nodeLogicalIds[]", parent: name, min: 1)
+                try validate($0, name: "nodeLogicalIds[]", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9]$")
+            }
+            try self.validate(self.nodeLogicalIds, name: "nodeLogicalIds", parent: name, max: 50)
+            try self.validate(self.nodeLogicalIds, name: "nodeLogicalIds", parent: name, min: 1)
+            try self.validate(self.sourceClusterArn, name: "sourceClusterArn", parent: name, max: 256)
+            try self.validate(self.sourceClusterArn, name: "sourceClusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.sourceInstanceGroupName, name: "sourceInstanceGroupName", parent: name, max: 63)
+            try self.validate(self.sourceInstanceGroupName, name: "sourceInstanceGroupName", parent: name, min: 1)
+            try self.validate(self.sourceInstanceGroupName, name: "sourceInstanceGroupName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$")
+            try self.validate(self.targetClusterArn, name: "targetClusterArn", parent: name, max: 256)
+            try self.validate(self.targetClusterArn, name: "targetClusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.targetInstanceGroupName, name: "targetInstanceGroupName", parent: name, max: 63)
+            try self.validate(self.targetInstanceGroupName, name: "targetInstanceGroupName", parent: name, min: 1)
+            try self.validate(self.targetInstanceGroupName, name: "targetInstanceGroupName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case instanceCount = "InstanceCount"
+            case nodeIds = "NodeIds"
+            case nodeLogicalIds = "NodeLogicalIds"
+            case sourceClusterArn = "SourceClusterArn"
+            case sourceInstanceGroupName = "SourceInstanceGroupName"
+            case targetClusterArn = "TargetClusterArn"
+            case targetInstanceGroupName = "TargetInstanceGroupName"
+        }
+    }
+
+    public struct MoveClusterNodesResponse: AWSDecodableShape {
+        /// The instance IDs that could not be moved, each with an error code and message. The response includes this list when you specify NodeIds. If none of the specified nodes can be moved, the request fails and no nodes are moved.
+        public let failed: [MoveClusterNodesError]?
+        /// The NodeLogicalIds that could not be moved, each with an error code and message. The response includes this list when you specify NodeLogicalIds. If none of the specified nodes can be moved, the request fails and no nodes are moved.
+        public let failedNodeLogicalIds: [MoveClusterNodeLogicalIdsError]?
+        /// This list contains the instance IDs of the nodes that were accepted for the move. The response includes this list when you specify NodeIds or InstanceCount.
+        public let successful: [String]?
+        /// The NodeLogicalIds of the nodes that were accepted for the move. The response includes this list when you specify NodeLogicalIds.
+        public let successfulNodeLogicalIds: [String]?
+
+        @inlinable
+        public init(failed: [MoveClusterNodesError]? = nil, failedNodeLogicalIds: [MoveClusterNodeLogicalIdsError]? = nil, successful: [String]? = nil, successfulNodeLogicalIds: [String]? = nil) {
+            self.failed = failed
+            self.failedNodeLogicalIds = failedNodeLogicalIds
+            self.successful = successful
+            self.successfulNodeLogicalIds = successfulNodeLogicalIds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failed = "Failed"
+            case failedNodeLogicalIds = "FailedNodeLogicalIds"
+            case successful = "Successful"
+            case successfulNodeLogicalIds = "SuccessfulNodeLogicalIds"
+        }
+    }
+
     public struct MultiModelConfig: AWSEncodableShape & AWSDecodableShape {
         /// Whether to cache models for a multi-model endpoint. By default, multi-model endpoints cache models so that a model does not have to be loaded into memory each time it is invoked. Some use cases do not benefit from model caching. For example, if an endpoint hosts a large number of models that are each invoked infrequently, the endpoint might perform better if you disable model caching. To disable model caching, set the value of this parameter to Disabled.
         public let modelCacheSetting: ModelCacheSetting?
@@ -43732,6 +48721,8 @@ extension SageMaker {
     }
 
     public struct PendingProductionVariantSummary: AWSDecodableShape {
+        /// The accelerator partition layout that SageMaker is applying to this production variant. On NVIDIA GPUs, the profiles are Multi-Instance GPU (MIG) profiles. SageMaker returns the accelerator partition layout as you provided it in the pending deployment configuration, without normalization.
+        public let acceleratorPartitionLayouts: [AcceleratorPartitionLayout]?
         /// This parameter is no longer supported. Elastic Inference (EI) is no longer available. This parameter was used to specify the size of the EI instance to use for the production variant.
         public let acceleratorType: ProductionVariantAcceleratorType?
         /// The number of instances associated with the variant.
@@ -43762,7 +48753,8 @@ extension SageMaker {
         public let variantStatus: [ProductionVariantStatus]?
 
         @inlinable
-        public init(acceleratorType: ProductionVariantAcceleratorType? = nil, currentInstanceCount: Int? = nil, currentServerlessConfig: ProductionVariantServerlessConfig? = nil, currentWeight: Float? = nil, deployedImages: [DeployedImage]? = nil, desiredInstanceCount: Int? = nil, desiredServerlessConfig: ProductionVariantServerlessConfig? = nil, desiredWeight: Float? = nil, instancePools: [InstancePoolSummary]? = nil, instanceType: ProductionVariantInstanceType? = nil, managedInstanceScaling: ProductionVariantManagedInstanceScaling? = nil, routingConfig: ProductionVariantRoutingConfig? = nil, variantName: String? = nil, variantStatus: [ProductionVariantStatus]? = nil) {
+        public init(acceleratorPartitionLayouts: [AcceleratorPartitionLayout]? = nil, acceleratorType: ProductionVariantAcceleratorType? = nil, currentInstanceCount: Int? = nil, currentServerlessConfig: ProductionVariantServerlessConfig? = nil, currentWeight: Float? = nil, deployedImages: [DeployedImage]? = nil, desiredInstanceCount: Int? = nil, desiredServerlessConfig: ProductionVariantServerlessConfig? = nil, desiredWeight: Float? = nil, instancePools: [InstancePoolSummary]? = nil, instanceType: ProductionVariantInstanceType? = nil, managedInstanceScaling: ProductionVariantManagedInstanceScaling? = nil, routingConfig: ProductionVariantRoutingConfig? = nil, variantName: String? = nil, variantStatus: [ProductionVariantStatus]? = nil) {
+            self.acceleratorPartitionLayouts = acceleratorPartitionLayouts
             self.acceleratorType = acceleratorType
             self.currentInstanceCount = currentInstanceCount
             self.currentServerlessConfig = currentServerlessConfig
@@ -43780,6 +48772,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceleratorPartitionLayouts = "AcceleratorPartitionLayouts"
             case acceleratorType = "AcceleratorType"
             case currentInstanceCount = "CurrentInstanceCount"
             case currentServerlessConfig = "CurrentServerlessConfig"
@@ -43999,6 +48992,8 @@ extension SageMaker {
         public let endTime: Date?
         /// The reason why the step failed execution. This is only returned if the step failed its execution.
         public let failureReason: String?
+        /// The context for the iteration of a ForEach step that generated this step execution.
+        public let iterationContext: IterationContext?
         /// Metadata to run the pipeline step.
         public let metadata: PipelineExecutionStepMetadata?
         /// The ARN from an execution of the current pipeline from which results are reused for this step.
@@ -44015,11 +49010,12 @@ extension SageMaker {
         public let stepStatus: StepStatus?
 
         @inlinable
-        public init(attemptCount: Int? = nil, cacheHitResult: CacheHitResult? = nil, endTime: Date? = nil, failureReason: String? = nil, metadata: PipelineExecutionStepMetadata? = nil, selectiveExecutionResult: SelectiveExecutionResult? = nil, startTime: Date? = nil, stepDescription: String? = nil, stepDisplayName: String? = nil, stepName: String? = nil, stepStatus: StepStatus? = nil) {
+        public init(attemptCount: Int? = nil, cacheHitResult: CacheHitResult? = nil, endTime: Date? = nil, failureReason: String? = nil, iterationContext: IterationContext? = nil, metadata: PipelineExecutionStepMetadata? = nil, selectiveExecutionResult: SelectiveExecutionResult? = nil, startTime: Date? = nil, stepDescription: String? = nil, stepDisplayName: String? = nil, stepName: String? = nil, stepStatus: StepStatus? = nil) {
             self.attemptCount = attemptCount
             self.cacheHitResult = cacheHitResult
             self.endTime = endTime
             self.failureReason = failureReason
+            self.iterationContext = iterationContext
             self.metadata = metadata
             self.selectiveExecutionResult = selectiveExecutionResult
             self.startTime = startTime
@@ -44034,6 +49030,7 @@ extension SageMaker {
             case cacheHitResult = "CacheHitResult"
             case endTime = "EndTime"
             case failureReason = "FailureReason"
+            case iterationContext = "IterationContext"
             case metadata = "Metadata"
             case selectiveExecutionResult = "SelectiveExecutionResult"
             case startTime = "StartTime"
@@ -44045,6 +49042,8 @@ extension SageMaker {
     }
 
     public struct PipelineExecutionStepMetadata: AWSDecodableShape {
+        /// The metadata for the Athena step execution.
+        public let athena: AthenaStepMetadata?
         /// The Amazon Resource Name (ARN) of the AutoML job that was run by this step.
         public let autoMLJob: AutoMLJobStepMetadata?
         ///  The metadata of the Amazon Bedrock custom model used in the pipeline execution step.
@@ -44059,16 +49058,24 @@ extension SageMaker {
         public let callback: CallbackStepMetadata?
         /// Container for the metadata for a Clarify check step. The configurations and outcomes of the check step execution. This includes:    The type of the check conducted,   The Amazon S3 URIs of baseline constraints and statistics files to be used for the drift check.   The Amazon S3 URIs of newly calculated baseline constraints and statistics.   The model package group name provided.   The Amazon S3 URI of the violation report if violations detected.   The Amazon Resource Name (ARN) of check processing job initiated by the step execution.   The boolean flags indicating if the drift check is skipped.   If step property BaselineUsedForDriftCheck is set the same as CalculatedBaseline.
         public let clarifyCheck: ClarifyCheckStepMetadata?
+        /// The metadata for the cleanup step execution.
+        public let cleanup: CleanupStepMetadata?
         /// The outcome of the condition evaluation that was run by this step execution.
         public let condition: ConditionStepMetadata?
         /// The configurations and outcomes of an Amazon EMR step execution.
         public let emr: EMRStepMetadata?
+        /// The configurations and outcomes of an Amazon EMR Serverless step execution.
+        public let emrServerless: EMRServerlessStepMetadata?
         /// The endpoint that was invoked during this step execution.
         public let endpoint: EndpointStepMetadata?
         /// The endpoint configuration used to create an endpoint during this step execution.
         public let endpointConfig: EndpointConfigStepMetadata?
         /// The configurations and outcomes of a Fail step execution.
         public let fail: FailStepMetadata?
+        /// The metadata for the ForEach step execution.
+        public let forEach: ForEachStepMetadata?
+        /// The metadata for the HubContent step execution.
+        public let hubContent: HubContentStepMetadata?
         ///  The metadata of the inference component used in pipeline execution step.
         public let inferenceComponent: InferenceComponentMetadata?
         /// The metadata for a SageMaker job used in a pipeline execution step.
@@ -44093,7 +49100,8 @@ extension SageMaker {
         public let tuningJob: TuningJobStepMetaData?
 
         @inlinable
-        public init(autoMLJob: AutoMLJobStepMetadata? = nil, bedrockCustomModel: BedrockCustomModelMetadata? = nil, bedrockCustomModelDeployment: BedrockCustomModelDeploymentMetadata? = nil, bedrockModelImport: BedrockModelImportMetadata? = nil, bedrockProvisionedModelThroughput: BedrockProvisionedModelThroughputMetadata? = nil, callback: CallbackStepMetadata? = nil, clarifyCheck: ClarifyCheckStepMetadata? = nil, condition: ConditionStepMetadata? = nil, emr: EMRStepMetadata? = nil, endpoint: EndpointStepMetadata? = nil, endpointConfig: EndpointConfigStepMetadata? = nil, fail: FailStepMetadata? = nil, inferenceComponent: InferenceComponentMetadata? = nil, job: JobStepMetadata? = nil, lambda: LambdaStepMetadata? = nil, lineage: LineageMetadata? = nil, model: ModelStepMetadata? = nil, processingJob: ProcessingJobStepMetadata? = nil, qualityCheck: QualityCheckStepMetadata? = nil, registerModel: RegisterModelStepMetadata? = nil, trainingJob: TrainingJobStepMetadata? = nil, transformJob: TransformJobStepMetadata? = nil, tuningJob: TuningJobStepMetaData? = nil) {
+        public init(athena: AthenaStepMetadata? = nil, autoMLJob: AutoMLJobStepMetadata? = nil, bedrockCustomModel: BedrockCustomModelMetadata? = nil, bedrockCustomModelDeployment: BedrockCustomModelDeploymentMetadata? = nil, bedrockModelImport: BedrockModelImportMetadata? = nil, bedrockProvisionedModelThroughput: BedrockProvisionedModelThroughputMetadata? = nil, callback: CallbackStepMetadata? = nil, clarifyCheck: ClarifyCheckStepMetadata? = nil, cleanup: CleanupStepMetadata? = nil, condition: ConditionStepMetadata? = nil, emr: EMRStepMetadata? = nil, emrServerless: EMRServerlessStepMetadata? = nil, endpoint: EndpointStepMetadata? = nil, endpointConfig: EndpointConfigStepMetadata? = nil, fail: FailStepMetadata? = nil, forEach: ForEachStepMetadata? = nil, hubContent: HubContentStepMetadata? = nil, inferenceComponent: InferenceComponentMetadata? = nil, job: JobStepMetadata? = nil, lambda: LambdaStepMetadata? = nil, lineage: LineageMetadata? = nil, model: ModelStepMetadata? = nil, processingJob: ProcessingJobStepMetadata? = nil, qualityCheck: QualityCheckStepMetadata? = nil, registerModel: RegisterModelStepMetadata? = nil, trainingJob: TrainingJobStepMetadata? = nil, transformJob: TransformJobStepMetadata? = nil, tuningJob: TuningJobStepMetaData? = nil) {
+            self.athena = athena
             self.autoMLJob = autoMLJob
             self.bedrockCustomModel = bedrockCustomModel
             self.bedrockCustomModelDeployment = bedrockCustomModelDeployment
@@ -44101,11 +49109,15 @@ extension SageMaker {
             self.bedrockProvisionedModelThroughput = bedrockProvisionedModelThroughput
             self.callback = callback
             self.clarifyCheck = clarifyCheck
+            self.cleanup = cleanup
             self.condition = condition
             self.emr = emr
+            self.emrServerless = emrServerless
             self.endpoint = endpoint
             self.endpointConfig = endpointConfig
             self.fail = fail
+            self.forEach = forEach
+            self.hubContent = hubContent
             self.inferenceComponent = inferenceComponent
             self.job = job
             self.lambda = lambda
@@ -44120,6 +49132,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case athena = "Athena"
             case autoMLJob = "AutoMLJob"
             case bedrockCustomModel = "BedrockCustomModel"
             case bedrockCustomModelDeployment = "BedrockCustomModelDeployment"
@@ -44127,11 +49140,15 @@ extension SageMaker {
             case bedrockProvisionedModelThroughput = "BedrockProvisionedModelThroughput"
             case callback = "Callback"
             case clarifyCheck = "ClarifyCheck"
+            case cleanup = "Cleanup"
             case condition = "Condition"
             case emr = "EMR"
+            case emrServerless = "EMRServerless"
             case endpoint = "Endpoint"
             case endpointConfig = "EndpointConfig"
             case fail = "Fail"
+            case forEach = "ForEach"
+            case hubContent = "HubContent"
             case inferenceComponent = "InferenceComponent"
             case job = "Job"
             case lambda = "Lambda"
@@ -44157,16 +49174,19 @@ extension SageMaker {
         public let pipelineExecutionFailureReason: String?
         /// The status of the pipeline execution.
         public let pipelineExecutionStatus: PipelineExecutionStatus?
+        /// The aliases currently assigned to the pipeline version that the execution ran.
+        public let pipelineVersionAliases: [String]?
         /// The start time of the pipeline execution.
         public let startTime: Date?
 
         @inlinable
-        public init(pipelineExecutionArn: String? = nil, pipelineExecutionDescription: String? = nil, pipelineExecutionDisplayName: String? = nil, pipelineExecutionFailureReason: String? = nil, pipelineExecutionStatus: PipelineExecutionStatus? = nil, startTime: Date? = nil) {
+        public init(pipelineExecutionArn: String? = nil, pipelineExecutionDescription: String? = nil, pipelineExecutionDisplayName: String? = nil, pipelineExecutionFailureReason: String? = nil, pipelineExecutionStatus: PipelineExecutionStatus? = nil, pipelineVersionAliases: [String]? = nil, startTime: Date? = nil) {
             self.pipelineExecutionArn = pipelineExecutionArn
             self.pipelineExecutionDescription = pipelineExecutionDescription
             self.pipelineExecutionDisplayName = pipelineExecutionDisplayName
             self.pipelineExecutionFailureReason = pipelineExecutionFailureReason
             self.pipelineExecutionStatus = pipelineExecutionStatus
+            self.pipelineVersionAliases = pipelineVersionAliases
             self.startTime = startTime
         }
 
@@ -44176,6 +49196,7 @@ extension SageMaker {
             case pipelineExecutionDisplayName = "PipelineExecutionDisplayName"
             case pipelineExecutionFailureReason = "PipelineExecutionFailureReason"
             case pipelineExecutionStatus = "PipelineExecutionStatus"
+            case pipelineVersionAliases = "PipelineVersionAliases"
             case startTime = "StartTime"
         }
     }
@@ -44255,6 +49276,8 @@ extension SageMaker {
         public let lastModifiedTime: Date?
         /// The Amazon Resource Name (ARN) of the pipeline.
         public let pipelineArn: String?
+        /// The aliases assigned to the pipeline version.
+        public let pipelineVersionAliases: [String]?
         /// The description of the pipeline version.
         public let pipelineVersionDescription: String?
         /// The display name of the pipeline version.
@@ -44263,7 +49286,7 @@ extension SageMaker {
         public let pipelineVersionId: Int64?
 
         @inlinable
-        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, lastExecutedPipelineExecutionArn: String? = nil, lastExecutedPipelineExecutionDisplayName: String? = nil, lastExecutedPipelineExecutionStatus: PipelineExecutionStatus? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, pipelineArn: String? = nil, pipelineVersionDescription: String? = nil, pipelineVersionDisplayName: String? = nil, pipelineVersionId: Int64? = nil) {
+        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, lastExecutedPipelineExecutionArn: String? = nil, lastExecutedPipelineExecutionDisplayName: String? = nil, lastExecutedPipelineExecutionStatus: PipelineExecutionStatus? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, pipelineArn: String? = nil, pipelineVersionAliases: [String]? = nil, pipelineVersionDescription: String? = nil, pipelineVersionDisplayName: String? = nil, pipelineVersionId: Int64? = nil) {
             self.createdBy = createdBy
             self.creationTime = creationTime
             self.lastExecutedPipelineExecutionArn = lastExecutedPipelineExecutionArn
@@ -44272,6 +49295,7 @@ extension SageMaker {
             self.lastModifiedBy = lastModifiedBy
             self.lastModifiedTime = lastModifiedTime
             self.pipelineArn = pipelineArn
+            self.pipelineVersionAliases = pipelineVersionAliases
             self.pipelineVersionDescription = pipelineVersionDescription
             self.pipelineVersionDisplayName = pipelineVersionDisplayName
             self.pipelineVersionId = pipelineVersionId
@@ -44286,6 +49310,7 @@ extension SageMaker {
             case lastModifiedBy = "LastModifiedBy"
             case lastModifiedTime = "LastModifiedTime"
             case pipelineArn = "PipelineArn"
+            case pipelineVersionAliases = "PipelineVersionAliases"
             case pipelineVersionDescription = "PipelineVersionDescription"
             case pipelineVersionDisplayName = "PipelineVersionDisplayName"
             case pipelineVersionId = "PipelineVersionId"
@@ -44299,6 +49324,8 @@ extension SageMaker {
         public let lastExecutionPipelineExecutionArn: String?
         /// The Amazon Resource Name (ARN) of the pipeline.
         public let pipelineArn: String?
+        /// The aliases assigned to the pipeline version.
+        public let pipelineVersionAliases: [String]?
         /// The description of the pipeline version.
         public let pipelineVersionDescription: String?
         /// The display name of the pipeline version.
@@ -44307,10 +49334,11 @@ extension SageMaker {
         public let pipelineVersionId: Int64?
 
         @inlinable
-        public init(creationTime: Date? = nil, lastExecutionPipelineExecutionArn: String? = nil, pipelineArn: String? = nil, pipelineVersionDescription: String? = nil, pipelineVersionDisplayName: String? = nil, pipelineVersionId: Int64? = nil) {
+        public init(creationTime: Date? = nil, lastExecutionPipelineExecutionArn: String? = nil, pipelineArn: String? = nil, pipelineVersionAliases: [String]? = nil, pipelineVersionDescription: String? = nil, pipelineVersionDisplayName: String? = nil, pipelineVersionId: Int64? = nil) {
             self.creationTime = creationTime
             self.lastExecutionPipelineExecutionArn = lastExecutionPipelineExecutionArn
             self.pipelineArn = pipelineArn
+            self.pipelineVersionAliases = pipelineVersionAliases
             self.pipelineVersionDescription = pipelineVersionDescription
             self.pipelineVersionDisplayName = pipelineVersionDisplayName
             self.pipelineVersionId = pipelineVersionId
@@ -44320,6 +49348,7 @@ extension SageMaker {
             case creationTime = "CreationTime"
             case lastExecutionPipelineExecutionArn = "LastExecutionPipelineExecutionArn"
             case pipelineArn = "PipelineArn"
+            case pipelineVersionAliases = "PipelineVersionAliases"
             case pipelineVersionDescription = "PipelineVersionDescription"
             case pipelineVersionDisplayName = "PipelineVersionDisplayName"
             case pipelineVersionId = "PipelineVersionId"
@@ -44364,9 +49393,9 @@ extension SageMaker {
     }
 
     public struct PrefixAwareRoutingConfig: AWSEncodableShape & AWSDecodableShape {
-        /// The maximum number of in-flight requests on the target instance before the endpoint routes to another instance. Required when RoutingStrategy is PREFIX_AWARE. When in-flight requests on the prefix-selected instance reach this threshold, the endpoint routes the request to an instance with more available capacity.
+        /// The number of in-flight requests on the selected instance or inference component copy at which the endpoint routes a request to another copy or instance. Required when RoutingStrategy is PREFIX_AWARE. On an endpoint without inference components, the endpoint compares this threshold with the number of in-flight requests on the selected instance. When that number reaches the threshold, the endpoint routes the request to another instance. On an endpoint with inference components, the endpoint compares this threshold with the number of in-flight requests on the selected copy of the invoked inference component. Requests to other inference components on the same instance don't count. When the instance hosts more than one copy of the inference component, the endpoint routes requests that share a prefix to the same copy and, while that copy has reached the threshold, to another copy on the instance that is under the threshold. When every copy on the instance has reached the threshold, the endpoint routes the request to another instance. The threshold applies to every instance and every copy of every inference component in the production variant, so choose a value that suits the instance or copy that can serve the fewest concurrent requests.
         public let concurrencyThreshold: Int?
-        /// The maximum length of the prefix used for routing decisions. Required when RoutingStrategy is PREFIX_AWARE.   For the SageMaker Runtime InvokeEndpoint and InvokeEndpointWithResponseStream APIs, this value specifies the number of bytes from the beginning of the request body.   For OpenAI-compatible API, this value specifies the number of characters from the text content of the messages array.   The endpoint routes requests that share the same prefix to the same instance. Set this value to cover shared content (such as system prompts) plus enough unique content to distribute workloads across instances.
+        /// The maximum length of the prefix used for routing decisions. Required when RoutingStrategy is PREFIX_AWARE.   For the SageMaker Runtime InvokeEndpoint and InvokeEndpointWithResponseStream APIs, this value specifies the number of bytes from the beginning of the request body.   For OpenAI-compatible API, this value specifies the number of characters from the text content of the messages array.   The endpoint routes requests that share the same prefix to the same instance and, when that instance hosts more than one copy of the invoked inference component, to the same copy. Set this value to cover shared content (such as system prompts) plus enough unique content to distribute workloads across instances and copies.
         public let prefixLength: Int?
 
         @inlinable
@@ -44877,6 +49906,8 @@ extension SageMaker {
     }
 
     public struct ProductionVariant: AWSEncodableShape & AWSDecodableShape {
+        /// The accelerator partition layout for the accelerators backing this production variant. A layout lists the partition profiles to carve on the accelerators it applies to; on NVIDIA GPUs these are Multi-Instance GPU (MIG) profiles such as mig-3g.40gb. Specify a single layout: SageMaker applies it uniformly to every accelerator on the variant's instance type, and you place one inference component on each partition. Omit this field to use whole, unpartitioned accelerators.
+        public let acceleratorPartitionLayouts: [AcceleratorPartitionLayout]?
         /// This parameter is no longer supported. Elastic Inference (EI) is no longer available. This parameter was used to specify the size of the EI instance to use for the production variant.
         public let acceleratorType: ProductionVariantAcceleratorType?
         /// Settings for the capacity reservation for the compute instances that SageMaker AI reserves for an endpoint.
@@ -44915,7 +49946,8 @@ extension SageMaker {
         public let volumeSizeInGB: Int?
 
         @inlinable
-        public init(acceleratorType: ProductionVariantAcceleratorType? = nil, capacityReservationConfig: ProductionVariantCapacityReservationConfig? = nil, containerStartupHealthCheckTimeoutInSeconds: Int? = nil, coreDumpConfig: ProductionVariantCoreDumpConfig? = nil, enableSSMAccess: Bool? = nil, inferenceAmiVersion: ProductionVariantInferenceAmiVersion? = nil, initialInstanceCount: Int? = nil, initialVariantWeight: Float? = nil, instancePools: [InstancePool]? = nil, instanceType: ProductionVariantInstanceType? = nil, managedInstanceScaling: ProductionVariantManagedInstanceScaling? = nil, modelDataDownloadTimeoutInSeconds: Int? = nil, modelName: String? = nil, routingConfig: ProductionVariantRoutingConfig? = nil, serverlessConfig: ProductionVariantServerlessConfig? = nil, variantInstanceProvisionTimeoutInSeconds: Int? = nil, variantName: String? = nil, volumeSizeInGB: Int? = nil) {
+        public init(acceleratorPartitionLayouts: [AcceleratorPartitionLayout]? = nil, acceleratorType: ProductionVariantAcceleratorType? = nil, capacityReservationConfig: ProductionVariantCapacityReservationConfig? = nil, containerStartupHealthCheckTimeoutInSeconds: Int? = nil, coreDumpConfig: ProductionVariantCoreDumpConfig? = nil, enableSSMAccess: Bool? = nil, inferenceAmiVersion: ProductionVariantInferenceAmiVersion? = nil, initialInstanceCount: Int? = nil, initialVariantWeight: Float? = nil, instancePools: [InstancePool]? = nil, instanceType: ProductionVariantInstanceType? = nil, managedInstanceScaling: ProductionVariantManagedInstanceScaling? = nil, modelDataDownloadTimeoutInSeconds: Int? = nil, modelName: String? = nil, routingConfig: ProductionVariantRoutingConfig? = nil, serverlessConfig: ProductionVariantServerlessConfig? = nil, variantInstanceProvisionTimeoutInSeconds: Int? = nil, variantName: String? = nil, volumeSizeInGB: Int? = nil) {
+            self.acceleratorPartitionLayouts = acceleratorPartitionLayouts
             self.acceleratorType = acceleratorType
             self.capacityReservationConfig = capacityReservationConfig
             self.containerStartupHealthCheckTimeoutInSeconds = containerStartupHealthCheckTimeoutInSeconds
@@ -44937,6 +49969,10 @@ extension SageMaker {
         }
 
         public func validate(name: String) throws {
+            try self.acceleratorPartitionLayouts?.forEach {
+                try $0.validate(name: "\(name).acceleratorPartitionLayouts[]")
+            }
+            try self.validate(self.acceleratorPartitionLayouts, name: "acceleratorPartitionLayouts", parent: name, max: 32)
             try self.capacityReservationConfig?.validate(name: "\(name).capacityReservationConfig")
             try self.validate(self.containerStartupHealthCheckTimeoutInSeconds, name: "containerStartupHealthCheckTimeoutInSeconds", parent: name, max: 3600)
             try self.validate(self.containerStartupHealthCheckTimeoutInSeconds, name: "containerStartupHealthCheckTimeoutInSeconds", parent: name, min: 60)
@@ -44964,6 +50000,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceleratorPartitionLayouts = "AcceleratorPartitionLayouts"
             case acceleratorType = "AcceleratorType"
             case capacityReservationConfig = "CapacityReservationConfig"
             case containerStartupHealthCheckTimeoutInSeconds = "ContainerStartupHealthCheckTimeoutInSeconds"
@@ -45132,7 +50169,7 @@ extension SageMaker {
     public struct ProductionVariantRoutingConfig: AWSEncodableShape & AWSDecodableShape {
         /// The configuration for prefix-aware routing. Specify this parameter only when you set RoutingStrategy to PREFIX_AWARE.
         public let prefixAwareRoutingConfig: PrefixAwareRoutingConfig?
-        /// Sets how the endpoint routes incoming traffic:    LEAST_OUTSTANDING_REQUESTS: The endpoint routes requests to the specific instances that have more capacity to process them.    RANDOM: The endpoint routes each request to a randomly chosen instance.    PREFIX_AWARE: The endpoint routes requests that share the same prompt prefix to the same instance. When the number of in-flight requests on the selected instance reaches the configured threshold, the endpoint routes the request to an instance with more available capacity.
+        /// Sets how the endpoint routes incoming traffic:    LEAST_OUTSTANDING_REQUESTS: The endpoint routes requests to the specific instances that have more capacity to process them.    RANDOM: The endpoint routes each request to a randomly chosen instance.    PREFIX_AWARE: The endpoint routes requests that share the same prompt prefix to the same instance and, when that instance hosts more than one copy of the invoked inference component, to the same copy. When the number of in-flight requests on the selected instance or copy reaches the ConcurrencyThreshold value, the endpoint routes the request to another copy on that instance or to another instance. The endpoint applies prefix-aware routing only when two or more instances can serve the request.    KV_AWARE: The endpoint routes each request to an instance that already holds the start of the request's prompt in its key-value (KV) cache, and weighs the length of that match against how busy each instance is. On an endpoint with inference components, the endpoint chooses among the copies of the invoked inference component in the same way. When the endpoint can't find an instance or copy that holds the start of the prompt and isn't too busy, it chooses an instance as it does with LEAST_OUTSTANDING_REQUESTS. KV_AWARE works only with supported containers, such as the SageMaker AI vLLM Deep Learning Container.
         public let routingStrategy: RoutingStrategy?
 
         @inlinable
@@ -45230,6 +50267,8 @@ extension SageMaker {
     }
 
     public struct ProductionVariantSummary: AWSDecodableShape {
+        /// The accelerator partition layout that SageMaker applies to this production variant. On NVIDIA GPUs, the profiles are Multi-Instance GPU (MIG) profiles. SageMaker returns the accelerator partition layout as you provided it when you created the variant, without normalization.
+        public let acceleratorPartitionLayouts: [AcceleratorPartitionLayout]?
         /// Settings for the capacity reservation for the compute instances that SageMaker AI reserves for an endpoint.
         public let capacityReservationConfig: ProductionVariantCapacityReservationSummary?
         /// The number of instances associated with the variant.
@@ -45258,7 +50297,8 @@ extension SageMaker {
         public let variantStatus: [ProductionVariantStatus]?
 
         @inlinable
-        public init(capacityReservationConfig: ProductionVariantCapacityReservationSummary? = nil, currentInstanceCount: Int? = nil, currentServerlessConfig: ProductionVariantServerlessConfig? = nil, currentWeight: Float? = nil, deployedImages: [DeployedImage]? = nil, desiredInstanceCount: Int? = nil, desiredServerlessConfig: ProductionVariantServerlessConfig? = nil, desiredWeight: Float? = nil, instancePools: [InstancePoolSummary]? = nil, managedInstanceScaling: ProductionVariantManagedInstanceScaling? = nil, routingConfig: ProductionVariantRoutingConfig? = nil, variantName: String? = nil, variantStatus: [ProductionVariantStatus]? = nil) {
+        public init(acceleratorPartitionLayouts: [AcceleratorPartitionLayout]? = nil, capacityReservationConfig: ProductionVariantCapacityReservationSummary? = nil, currentInstanceCount: Int? = nil, currentServerlessConfig: ProductionVariantServerlessConfig? = nil, currentWeight: Float? = nil, deployedImages: [DeployedImage]? = nil, desiredInstanceCount: Int? = nil, desiredServerlessConfig: ProductionVariantServerlessConfig? = nil, desiredWeight: Float? = nil, instancePools: [InstancePoolSummary]? = nil, managedInstanceScaling: ProductionVariantManagedInstanceScaling? = nil, routingConfig: ProductionVariantRoutingConfig? = nil, variantName: String? = nil, variantStatus: [ProductionVariantStatus]? = nil) {
+            self.acceleratorPartitionLayouts = acceleratorPartitionLayouts
             self.capacityReservationConfig = capacityReservationConfig
             self.currentInstanceCount = currentInstanceCount
             self.currentServerlessConfig = currentServerlessConfig
@@ -45275,6 +50315,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceleratorPartitionLayouts = "AcceleratorPartitionLayouts"
             case capacityReservationConfig = "CapacityReservationConfig"
             case currentInstanceCount = "CurrentInstanceCount"
             case currentServerlessConfig = "CurrentServerlessConfig"
@@ -45468,6 +50509,8 @@ extension SageMaker {
         public let lastModifiedTime: Date?
         /// The Amazon Resource Name (ARN) of the project.
         public let projectArn: String?
+        /// The configuration of a STANDARD project. Returned only for STANDARD projects.
+        public let projectConfigDetails: ProjectConfigDetails?
         /// The description of the project.
         public let projectDescription: String?
         /// The ID of the project.
@@ -45476,6 +50519,8 @@ extension SageMaker {
         public let projectName: String?
         /// The status of the project.
         public let projectStatus: ProjectStatus?
+        /// The type of the project. If this value is not returned, the project is a CLASSIC project.
+        public let projectType: ProjectType?
         public let serviceCatalogProvisionedProductDetails: ServiceCatalogProvisionedProductDetails?
         public let serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails?
         /// An array of key-value pairs. You can use tags to categorize your Amazon Web Services resources in different ways, for example, by purpose, owner, or environment. For more information, see Tagging Amazon Web Services Resources.
@@ -45484,16 +50529,18 @@ extension SageMaker {
         public let templateProviderDetails: [TemplateProviderDetail]?
 
         @inlinable
-        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, projectArn: String? = nil, projectDescription: String? = nil, projectId: String? = nil, projectName: String? = nil, projectStatus: ProjectStatus? = nil, serviceCatalogProvisionedProductDetails: ServiceCatalogProvisionedProductDetails? = nil, serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails? = nil, tags: [Tag]? = nil, templateProviderDetails: [TemplateProviderDetail]? = nil) {
+        public init(createdBy: UserContext? = nil, creationTime: Date? = nil, lastModifiedBy: UserContext? = nil, lastModifiedTime: Date? = nil, projectArn: String? = nil, projectConfigDetails: ProjectConfigDetails? = nil, projectDescription: String? = nil, projectId: String? = nil, projectName: String? = nil, projectStatus: ProjectStatus? = nil, projectType: ProjectType? = nil, serviceCatalogProvisionedProductDetails: ServiceCatalogProvisionedProductDetails? = nil, serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails? = nil, tags: [Tag]? = nil, templateProviderDetails: [TemplateProviderDetail]? = nil) {
             self.createdBy = createdBy
             self.creationTime = creationTime
             self.lastModifiedBy = lastModifiedBy
             self.lastModifiedTime = lastModifiedTime
             self.projectArn = projectArn
+            self.projectConfigDetails = projectConfigDetails
             self.projectDescription = projectDescription
             self.projectId = projectId
             self.projectName = projectName
             self.projectStatus = projectStatus
+            self.projectType = projectType
             self.serviceCatalogProvisionedProductDetails = serviceCatalogProvisionedProductDetails
             self.serviceCatalogProvisioningDetails = serviceCatalogProvisioningDetails
             self.tags = tags
@@ -45506,14 +50553,67 @@ extension SageMaker {
             case lastModifiedBy = "LastModifiedBy"
             case lastModifiedTime = "LastModifiedTime"
             case projectArn = "ProjectArn"
+            case projectConfigDetails = "ProjectConfigDetails"
             case projectDescription = "ProjectDescription"
             case projectId = "ProjectId"
             case projectName = "ProjectName"
             case projectStatus = "ProjectStatus"
+            case projectType = "ProjectType"
             case serviceCatalogProvisionedProductDetails = "ServiceCatalogProvisionedProductDetails"
             case serviceCatalogProvisioningDetails = "ServiceCatalogProvisioningDetails"
             case tags = "Tags"
             case templateProviderDetails = "TemplateProviderDetails"
+        }
+    }
+
+    public struct ProjectConfig: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of an existing leaderboard to use for the project. If you don't specify a leaderboard, SageMaker creates one.
+        public let leaderboardArn: String?
+        /// The source code repository for the project. If you don't specify a repository, SageMaker creates an Amazon Web Services CodeCommit repository named sagemaker- followed by the project ID.
+        public let repositoryConfig: RepositoryConfig?
+
+        @inlinable
+        public init(leaderboardArn: String? = nil, repositoryConfig: RepositoryConfig? = nil) {
+            self.leaderboardArn = leaderboardArn
+            self.repositoryConfig = repositoryConfig
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, max: 2048)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, min: 20)
+            try self.validate(self.leaderboardArn, name: "leaderboardArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$")
+            try self.repositoryConfig?.validate(name: "\(name).repositoryConfig")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case leaderboardArn = "LeaderboardArn"
+            case repositoryConfig = "RepositoryConfig"
+        }
+    }
+
+    public struct ProjectConfigDetails: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the project's leaderboard.
+        public let leaderboardArn: String?
+        /// The source code repository for the project.
+        public let repositoryConfig: RepositoryConfig?
+        /// The HTTPS clone URL of the project's source code repository.
+        public let repositoryUrl: String?
+        /// Why creating the project failed. Set only when creation fails.
+        public let statusMessage: String?
+
+        @inlinable
+        public init(leaderboardArn: String? = nil, repositoryConfig: RepositoryConfig? = nil, repositoryUrl: String? = nil, statusMessage: String? = nil) {
+            self.leaderboardArn = leaderboardArn
+            self.repositoryConfig = repositoryConfig
+            self.repositoryUrl = repositoryUrl
+            self.statusMessage = statusMessage
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case leaderboardArn = "LeaderboardArn"
+            case repositoryConfig = "RepositoryConfig"
+            case repositoryUrl = "RepositoryUrl"
+            case statusMessage = "StatusMessage"
         }
     }
 
@@ -45530,15 +50630,18 @@ extension SageMaker {
         public let projectName: String?
         /// The status of the project.
         public let projectStatus: ProjectStatus?
+        /// The type of the project.
+        public let projectType: ProjectType?
 
         @inlinable
-        public init(creationTime: Date? = nil, projectArn: String? = nil, projectDescription: String? = nil, projectId: String? = nil, projectName: String? = nil, projectStatus: ProjectStatus? = nil) {
+        public init(creationTime: Date? = nil, projectArn: String? = nil, projectDescription: String? = nil, projectId: String? = nil, projectName: String? = nil, projectStatus: ProjectStatus? = nil, projectType: ProjectType? = nil) {
             self.creationTime = creationTime
             self.projectArn = projectArn
             self.projectDescription = projectDescription
             self.projectId = projectId
             self.projectName = projectName
             self.projectStatus = projectStatus
+            self.projectType = projectType
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -45548,6 +50651,7 @@ extension SageMaker {
             case projectId = "ProjectId"
             case projectName = "ProjectName"
             case projectStatus = "ProjectStatus"
+            case projectType = "ProjectType"
         }
     }
 
@@ -45625,6 +50729,46 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case amountInUsd = "AmountInUsd"
+        }
+    }
+
+    public struct PutEndpointPolicyRequest: AWSEncodableShape {
+        /// The name of the endpoint. The endpoint must be in your account and in the current Amazon Web Services Region.
+        public let endpointName: String?
+        /// The endpoint policy, as a JSON policy document. The policy can contain only ASCII characters. For information about the policy rules, see Use destinations in other accounts.
+        public let resourcePolicy: String?
+
+        @inlinable
+        public init(endpointName: String? = nil, resourcePolicy: String? = nil) {
+            self.endpointName = endpointName
+            self.resourcePolicy = resourcePolicy
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.endpointName, name: "endpointName", parent: name, max: 63)
+            try self.validate(self.endpointName, name: "endpointName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+            try self.validate(self.resourcePolicy, name: "resourcePolicy", parent: name, max: 20480)
+            try self.validate(self.resourcePolicy, name: "resourcePolicy", parent: name, min: 1)
+            try self.validate(self.resourcePolicy, name: "resourcePolicy", parent: name, pattern: ".*(?:[ \\r\\n\\t].*)*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpointName = "EndpointName"
+            case resourcePolicy = "ResourcePolicy"
+        }
+    }
+
+    public struct PutEndpointPolicyResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the endpoint.
+        public let endpointArn: String?
+
+        @inlinable
+        public init(endpointArn: String? = nil) {
+            self.endpointArn = endpointArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpointArn = "EndpointArn"
         }
     }
 
@@ -45777,6 +50921,8 @@ extension SageMaker {
         public let filters: QueryFilters?
         ///  Setting this value to True retrieves not only the entities of interest but also the Associations and lineage entities on the path. Set to False to only return lineage entities that match your query.
         public let includeEdges: Bool?
+        /// Set to True to include the Source of each lineage entity in the response. The default is False.
+        public let includeSource: Bool?
         /// The maximum depth in lineage relationships from the StartArns that are traversed. Depth is a measure of the number of Associations from the StartArn entity to the matched results.
         public let maxDepth: Int?
         /// Limits the number of vertices in the results. Use the NextToken in a response to to retrieve the next page of results.
@@ -45787,10 +50933,11 @@ extension SageMaker {
         public let startArns: [String]?
 
         @inlinable
-        public init(direction: Direction? = nil, filters: QueryFilters? = nil, includeEdges: Bool? = nil, maxDepth: Int? = nil, maxResults: Int? = nil, nextToken: String? = nil, startArns: [String]? = nil) {
+        public init(direction: Direction? = nil, filters: QueryFilters? = nil, includeEdges: Bool? = nil, includeSource: Bool? = nil, maxDepth: Int? = nil, maxResults: Int? = nil, nextToken: String? = nil, startArns: [String]? = nil) {
             self.direction = direction
             self.filters = filters
             self.includeEdges = includeEdges
+            self.includeSource = includeSource
             self.maxDepth = maxDepth
             self.maxResults = maxResults
             self.nextToken = nextToken
@@ -45813,6 +50960,7 @@ extension SageMaker {
             case direction = "Direction"
             case filters = "Filters"
             case includeEdges = "IncludeEdges"
+            case includeSource = "IncludeSource"
             case maxDepth = "MaxDepth"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
@@ -46498,6 +51646,77 @@ extension SageMaker {
         }
     }
 
+    public struct RemoveInferenceGatewayRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway.
+        public let clusterArn: String?
+        /// The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+        public let identifier: String?
+        /// The name of the InferenceGatewayConfig resource that defines the in-cluster inference gateway.
+        public let name: String?
+        /// The Kubernetes namespace of the in-cluster inference gateway.
+        public let namespace: String?
+
+        @inlinable
+        public init(clusterArn: String? = nil, identifier: String? = nil, name: String? = nil, namespace: String? = nil) {
+            self.clusterArn = clusterArn
+            self.identifier = identifier
+            self.name = name
+            self.namespace = namespace
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, max: 256)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, min: 1)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 2048)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 253)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$")
+            try self.validate(self.namespace, name: "namespace", parent: name, max: 63)
+            try self.validate(self.namespace, name: "namespace", parent: name, min: 1)
+            try self.validate(self.namespace, name: "namespace", parent: name, pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "ClusterArn"
+            case identifier = "Identifier"
+            case name = "Name"
+            case namespace = "Namespace"
+        }
+    }
+
+    public struct RemoveInferenceGatewayResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the global inference gateway.
+        public let arn: String?
+        /// The in-cluster inference gateway that you removed.
+        public let gateway: GlobalInferenceGatewayMember?
+        /// The ID of the global inference gateway.
+        public let id: String?
+        /// The name of the global inference gateway.
+        public let name: String?
+        /// The status of the in-cluster inference gateway in the global inference gateway. This value is
+        /// absent if the in-cluster inference gateway wasn't in the global inference gateway.
+        public let status: GlobalInferenceGatewayMemberStatus?
+
+        @inlinable
+        public init(arn: String? = nil, gateway: GlobalInferenceGatewayMember? = nil, id: String? = nil, name: String? = nil, status: GlobalInferenceGatewayMemberStatus? = nil) {
+            self.arn = arn
+            self.gateway = gateway
+            self.id = id
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case gateway = "Gateway"
+            case id = "Id"
+            case name = "Name"
+            case status = "Status"
+        }
+    }
+
     public struct RenderUiTemplateRequest: AWSEncodableShape {
         /// The HumanTaskUiArn of the worker UI that you want to render. Do not provide a HumanTaskUiArn if you use the UiTemplate parameter. See a list of available Human Ui Amazon Resource Names (ARNs) in UiConfig.
         public let humanTaskUiArn: String?
@@ -46610,9 +51829,29 @@ extension SageMaker {
         }
     }
 
+    public struct RepositoryConfig: AWSEncodableShape & AWSDecodableShape {
+        /// An existing Amazon Web Services CodeCommit repository to use for the project.
+        public let codeCommitConfig: CodeCommitConfig?
+
+        @inlinable
+        public init(codeCommitConfig: CodeCommitConfig? = nil) {
+            self.codeCommitConfig = codeCommitConfig
+        }
+
+        public func validate(name: String) throws {
+            try self.codeCommitConfig?.validate(name: "\(name).codeCommitConfig")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case codeCommitConfig = "CodeCommitConfig"
+        }
+    }
+
     public struct ReservedCapacityOffering: AWSDecodableShape {
         /// The availability zone for the reserved capacity offering.
         public let availabilityZone: String?
+        /// The ID of the Availability Zone for the reserved capacity offering, for example usw2-az1.
+        public let availabilityZoneId: String?
         /// The number of whole hours in the total duration for this reserved capacity offering.
         public let durationHours: Int64?
         /// The additional minutes beyond whole hours in the total duration for this reserved capacity offering.
@@ -46637,8 +51876,9 @@ extension SageMaker {
         public let ultraServerType: String?
 
         @inlinable
-        public init(availabilityZone: String? = nil, durationHours: Int64? = nil, durationMinutes: Int64? = nil, endTime: Date? = nil, extensionEndTime: Date? = nil, extensionStartTime: Date? = nil, instanceCount: Int? = nil, instanceType: ReservedCapacityInstanceType? = nil, reservedCapacityType: ReservedCapacityType? = nil, startTime: Date? = nil, ultraServerCount: Int? = nil, ultraServerType: String? = nil) {
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, durationHours: Int64? = nil, durationMinutes: Int64? = nil, endTime: Date? = nil, extensionEndTime: Date? = nil, extensionStartTime: Date? = nil, instanceCount: Int? = nil, instanceType: ReservedCapacityInstanceType? = nil, reservedCapacityType: ReservedCapacityType? = nil, startTime: Date? = nil, ultraServerCount: Int? = nil, ultraServerType: String? = nil) {
             self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
             self.durationHours = durationHours
             self.durationMinutes = durationMinutes
             self.endTime = endTime
@@ -46654,6 +51894,7 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case availabilityZone = "AvailabilityZone"
+            case availabilityZoneId = "AvailabilityZoneId"
             case durationHours = "DurationHours"
             case durationMinutes = "DurationMinutes"
             case endTime = "EndTime"
@@ -46747,6 +51988,24 @@ extension SageMaker {
             case autoMLJobObjective = "AutoMLJobObjective"
             case completionCriteria = "CompletionCriteria"
             case problemType = "ProblemType"
+        }
+    }
+
+    public struct ResourceAssociation: AWSDecodableShape {
+        /// The status of the association:    Pending: SageMaker is associating the plan with the target resource. This can take several minutes.    Active: The target resource can use the plan's capacity.    Failed: The association didn't complete. You can try again.    Deleting: SageMaker is removing the target resource from the plan.
+        public let status: ResourceAssociationStatus?
+        /// The target resource that the training plan is associated with.
+        public let targetResource: SageMakerResourceName?
+
+        @inlinable
+        public init(status: ResourceAssociationStatus? = nil, targetResource: SageMakerResourceName? = nil) {
+            self.status = status
+            self.targetResource = targetResource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+            case targetResource = "TargetResource"
         }
     }
 
@@ -47145,6 +52404,151 @@ extension SageMaker {
         }
     }
 
+    public struct RoutingTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The asynchronous inference settings of the routing target. Specify this setting to make the routing target asynchronous. If you omit it, the routing target serves real-time requests. Asynchronous routing targets aren't available in all Amazon Web Services Regions. For information about asynchronous routing targets and Region availability, see Send asynchronous requests through an inference router. Because UpdateInferenceRouter replaces all routing targets, include this setting in every update of an asynchronous routing target. For information about asynchronous routing targets, see Send asynchronous requests through an inference router.
+        public let asyncInferenceConfig: RoutingTargetAsyncInferenceConfig?
+        /// The endpoints and inference components that serve the routing target. Each destination can appear only once in a routing target. In an asynchronous routing target, every destination must be an asynchronous inference endpoint. In a real-time routing target, no destination can be one. SageMaker AI checks an endpoint in another account with your credentials, so both your IAM policy and the endpoint policy must allow sagemaker:DescribeEndpoint. If an endpoint can't be checked, for example because it isn't found or can't be read in time, it's accepted, and requests to it fail if it's the wrong mode.
+        public let destinations: [Destination]?
+        /// The name of the routing target. Callers specify this name in the RoutingTargetName parameter when they invoke the inference router. The name must be unique within the router.
+        public let name: String?
+        /// How the inference router chooses among the routing target's destinations. The default is LocalRegionFirst.  LocalRegionFirst  The router uses destinations in its own Region first. When the request leaves the Region, the router spreads it across healthy destinations in other Regions.  InstancePoolOrder  The router prefers destinations by instance type first and by Region second. Every destination must be an endpoint that lists the same two or more instance types, each with a different priority, in the same priority order. This value is supported only for asynchronous routing targets.   With either value, the router uses destinations whose health or capacity is reduced after the others, but doesn't exclude them.
+        public let routingPreference: InferenceRouterRoutingPreference?
+
+        @inlinable
+        public init(asyncInferenceConfig: RoutingTargetAsyncInferenceConfig? = nil, destinations: [Destination]? = nil, name: String? = nil, routingPreference: InferenceRouterRoutingPreference? = nil) {
+            self.asyncInferenceConfig = asyncInferenceConfig
+            self.destinations = destinations
+            self.name = name
+            self.routingPreference = routingPreference
+        }
+
+        public func validate(name: String) throws {
+            try self.asyncInferenceConfig?.validate(name: "\(name).asyncInferenceConfig")
+            try self.destinations?.forEach {
+                try $0.validate(name: "\(name).destinations[]")
+            }
+            try self.validate(self.destinations, name: "destinations", parent: name, max: 10)
+            try self.validate(self.destinations, name: "destinations", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 63)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case asyncInferenceConfig = "AsyncInferenceConfig"
+            case destinations = "Destinations"
+            case name = "Name"
+            case routingPreference = "RoutingPreference"
+        }
+    }
+
+    public struct RoutingTargetAsyncInferenceClientConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum time, in seconds, that a request can wait at a destination before the inference router moves it to another destination. The default is 900 seconds.
+        public let maxTimeInBacklogSeconds: Int?
+
+        @inlinable
+        public init(maxTimeInBacklogSeconds: Int? = nil) {
+            self.maxTimeInBacklogSeconds = maxTimeInBacklogSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxTimeInBacklogSeconds, name: "maxTimeInBacklogSeconds", parent: name, max: 21600)
+            try self.validate(self.maxTimeInBacklogSeconds, name: "maxTimeInBacklogSeconds", parent: name, min: 60)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxTimeInBacklogSeconds = "MaxTimeInBacklogSeconds"
+        }
+    }
+
+    public struct RoutingTargetAsyncInferenceConfig: AWSEncodableShape & AWSDecodableShape {
+        /// How the inference router submits requests to destinations.
+        public let clientConfig: RoutingTargetAsyncInferenceClientConfig?
+        /// The Amazon S3 locations for the results of asynchronous requests, and the notification settings.
+        public let outputConfig: RoutingTargetAsyncInferenceOutputConfig?
+
+        @inlinable
+        public init(clientConfig: RoutingTargetAsyncInferenceClientConfig? = nil, outputConfig: RoutingTargetAsyncInferenceOutputConfig? = nil) {
+            self.clientConfig = clientConfig
+            self.outputConfig = outputConfig
+        }
+
+        public func validate(name: String) throws {
+            try self.clientConfig?.validate(name: "\(name).clientConfig")
+            try self.outputConfig?.validate(name: "\(name).outputConfig")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientConfig = "ClientConfig"
+            case outputConfig = "OutputConfig"
+        }
+    }
+
+    public struct RoutingTargetAsyncInferenceNotificationConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of the Amazon SNS topic to publish to when a request fails, or when the router can't place it on any destination. The topic must be a standard topic, and can be in any Amazon Web Services Region.
+        public let errorTopic: String?
+        /// The ARN of the Amazon SNS topic to publish to when a request completes. The topic must be a standard topic, and can be in any Amazon Web Services Region.
+        public let successTopic: String?
+
+        @inlinable
+        public init(errorTopic: String? = nil, successTopic: String? = nil) {
+            self.errorTopic = errorTopic
+            self.successTopic = successTopic
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.errorTopic, name: "errorTopic", parent: name, max: 2048)
+            try self.validate(self.errorTopic, name: "errorTopic", parent: name, min: 20)
+            try self.validate(self.errorTopic, name: "errorTopic", parent: name, pattern: "^arn:aws[a-z-]*:sns:[a-z0-9-]*:[0-9]{12}:[a-zA-Z0-9_.-]+$")
+            try self.validate(self.successTopic, name: "successTopic", parent: name, max: 2048)
+            try self.validate(self.successTopic, name: "successTopic", parent: name, min: 20)
+            try self.validate(self.successTopic, name: "successTopic", parent: name, pattern: "^arn:aws[a-z-]*:sns:[a-z0-9-]*:[0-9]{12}:[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorTopic = "ErrorTopic"
+            case successTopic = "SuccessTopic"
+        }
+    }
+
+    public struct RoutingTargetAsyncInferenceOutputConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The KMS key that encrypts the results in Amazon S3. You can specify a key ID, key ARN, alias name, or alias ARN. If any destination is in a different account or Amazon Web Services Region from the inference router, specify a key ARN or an alias ARN.
+        public let kmsKeyId: String?
+        /// The Amazon SNS topics that the inference router publishes to when a request completes or fails.
+        public let notificationConfig: RoutingTargetAsyncInferenceNotificationConfig?
+        /// The Amazon S3 location for the failure details of failed requests. The bucket must be in the inference router's Amazon Web Services Region and owned by the router's account.
+        public let s3FailurePath: String?
+        /// The Amazon S3 location for the results of successful requests. The bucket must be in the inference router's Amazon Web Services Region and owned by the router's account.
+        public let s3OutputPath: String?
+
+        @inlinable
+        public init(kmsKeyId: String? = nil, notificationConfig: RoutingTargetAsyncInferenceNotificationConfig? = nil, s3FailurePath: String? = nil, s3OutputPath: String? = nil) {
+            self.kmsKeyId = kmsKeyId
+            self.notificationConfig = notificationConfig
+            self.s3FailurePath = s3FailurePath
+            self.s3OutputPath = s3OutputPath
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, pattern: "^[a-zA-Z0-9:/_-]*$")
+            try self.notificationConfig?.validate(name: "\(name).notificationConfig")
+            try self.validate(self.s3FailurePath, name: "s3FailurePath", parent: name, max: 512)
+            try self.validate(self.s3FailurePath, name: "s3FailurePath", parent: name, min: 1)
+            try self.validate(self.s3FailurePath, name: "s3FailurePath", parent: name, pattern: "^(https|s3)://([^/])/?(.*)$")
+            try self.validate(self.s3OutputPath, name: "s3OutputPath", parent: name, max: 512)
+            try self.validate(self.s3OutputPath, name: "s3OutputPath", parent: name, min: 1)
+            try self.validate(self.s3OutputPath, name: "s3OutputPath", parent: name, pattern: "^(https|s3)://([^/])/?(.*)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyId = "KmsKeyId"
+            case notificationConfig = "NotificationConfig"
+            case s3FailurePath = "S3FailurePath"
+            case s3OutputPath = "S3OutputPath"
+        }
+    }
+
     public struct S3DataSource: AWSEncodableShape & AWSDecodableShape {
         /// A list of one or more attribute names to use that are found in a specified augmented manifest file.
         public let attributeNames: [String]?
@@ -47335,6 +52739,24 @@ extension SageMaker {
             case kmsKeyId = "KmsKeyId"
             case resolvedOutputS3Uri = "ResolvedOutputS3Uri"
             case s3Uri = "S3Uri"
+        }
+    }
+
+    public struct SageMakerEndpointSource: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the endpoint.
+        public let endpointName: String?
+        /// The name of the production variant on the endpoint.
+        public let variantName: String?
+
+        @inlinable
+        public init(endpointName: String? = nil, variantName: String? = nil) {
+            self.endpointName = endpointName
+            self.variantName = variantName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpointName = "EndpointName"
+            case variantName = "VariantName"
         }
     }
 
@@ -47664,7 +53086,7 @@ extension SageMaker {
         public let instanceType: ReservedCapacityInstanceType?
         /// A filter to search for training plan offerings with a start time after a specified date.
         public let startTimeAfter: Date?
-        /// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings. Training plans are specific to their target resource.   A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.   A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.   A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.   A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.
+        /// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings. You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using UpdateTrainingPlan.   SageMaker training jobs use the capacity to schedule and run training jobs.   HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.   SageMaker endpoints use the capacity to provide compute resources for model deployment.   Studio apps use the capacity to launch JupyterLab and Code Editor apps.   SageMaker searches for offerings for the first target resource in the list. Each offering's EligibleResources lists the target resources that you can associate with a plan bought from that offering.
         public let targetResources: [SageMakerResourceName]?
         /// The Amazon Resource Name (ARN); of an existing training plan to search for extension offerings. When specified, the API returns extension offerings that can be used to extend the specified training plan.
         public let trainingPlanArn: String?
@@ -47923,7 +53345,7 @@ extension SageMaker {
         public let jobType: ServerlessJobType
         ///  The parameter-efficient fine-tuning configuration.
         public let peft: Peft?
-        ///  The maximum sequence length, in tokens, that the customization job supports. SageMaker uses this value to select a training configuration for the base model that you specify. The parameter supports the following values:     1K     2K     4K     8K     16K     32K     64K     128K     If you don't specify a value, SageMaker selects a training configuration based on the other values that you specify. The selection is not restricted to a particular sequence length.
+        ///  The maximum sequence length, in tokens, that the customization job supports. SageMaker uses this value to select a training configuration for the base model that you specify. The value must be an integer value from 1K to 1024K (for example, 32K).   If you don't specify a value, SageMaker selects a training configuration based on the other values that you specify. The selection is not restricted to a particular sequence length.
         public let sequenceLength: String?
 
         @inlinable
@@ -48152,6 +53574,28 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case seed = "Seed"
+        }
+    }
+
+    public struct SlurmHealthMetadata: AWSDecodableShape {
+        /// The Slurm component that the health information describes. The valid value is Slurmdbd, the Slurm accounting daemon.
+        public let component: SlurmHealthComponent?
+        /// The reason the component is unhealthy. Valid values:    DaemonDown: The daemon is not running, so job accounting records are not being written.    DaemonDisabled: The daemon is running and its accounting database is responding, but the daemon is not enabled to start automatically. Job accounting stops the next time the controller node restarts.    DbUnreachable: The daemon is running, but its accounting database did not respond. Job accounting records might not be written.   This field is omitted when the component is healthy.
+        public let reason: SlurmHealthReason?
+        /// The health of the component. Valid values are Healthy and Unhealthy.
+        public let status: SlurmHealthStatus?
+
+        @inlinable
+        public init(component: SlurmHealthComponent? = nil, reason: SlurmHealthReason? = nil, status: SlurmHealthStatus? = nil) {
+            self.component = component
+            self.reason = reason
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case component = "Component"
+            case reason = "Reason"
+            case status = "Status"
         }
     }
 
@@ -48536,7 +53980,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.deepHealthCheckConfigurations.forEach {
                 try $0.validate(name: "\(name).deepHealthCheckConfigurations[]")
             }
@@ -48713,13 +54157,17 @@ extension SageMaker {
         public let pipelineName: String?
         /// Contains a list of pipeline parameters. This list can be empty.
         public let pipelineParameters: [Parameter]?
-        /// The ID of the pipeline version to start execution from.
+        /// The alias of the pipeline version to start the execution from. You can't specify this with PipelineVersionId. If no version of the pipeline has this alias, the request fails with a ResourceNotFound error.
+        public let pipelineVersionAlias: String?
+        /// The ID of the pipeline version to start execution from. You can't specify this with PipelineVersionAlias.
         public let pipelineVersionId: Int64?
+        /// The Amazon Resource Name (ARN) of the IAM role that the execution uses. You must specify this parameter when you start an execution of a pipeline that Amazon Web Services manages. You can't specify it for a pipeline that you create, because its executions use the pipeline's role.
+        public let roleArn: String?
         /// The selective execution configuration applied to the pipeline run.
         public let selectiveExecutionConfig: SelectiveExecutionConfig?
 
         @inlinable
-        public init(clientRequestToken: String? = nil, mlflowExperimentName: String? = nil, parallelismConfiguration: ParallelismConfiguration? = nil, pipelineExecutionDescription: String? = nil, pipelineExecutionDisplayName: String? = nil, pipelineName: String? = nil, pipelineParameters: [Parameter]? = nil, pipelineVersionId: Int64? = nil, selectiveExecutionConfig: SelectiveExecutionConfig? = nil) {
+        public init(clientRequestToken: String? = nil, mlflowExperimentName: String? = nil, parallelismConfiguration: ParallelismConfiguration? = nil, pipelineExecutionDescription: String? = nil, pipelineExecutionDisplayName: String? = nil, pipelineName: String? = nil, pipelineParameters: [Parameter]? = nil, pipelineVersionAlias: String? = nil, pipelineVersionId: Int64? = nil, roleArn: String? = nil, selectiveExecutionConfig: SelectiveExecutionConfig? = nil) {
             self.clientRequestToken = clientRequestToken
             self.mlflowExperimentName = mlflowExperimentName
             self.parallelismConfiguration = parallelismConfiguration
@@ -48727,7 +54175,9 @@ extension SageMaker {
             self.pipelineExecutionDisplayName = pipelineExecutionDisplayName
             self.pipelineName = pipelineName
             self.pipelineParameters = pipelineParameters
+            self.pipelineVersionAlias = pipelineVersionAlias
             self.pipelineVersionId = pipelineVersionId
+            self.roleArn = roleArn
             self.selectiveExecutionConfig = selectiveExecutionConfig
         }
 
@@ -48750,7 +54200,13 @@ extension SageMaker {
                 try $0.validate(name: "\(name).pipelineParameters[]")
             }
             try self.validate(self.pipelineParameters, name: "pipelineParameters", parent: name, max: 200)
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, max: 128)
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, min: 1)
+            try self.validate(self.pipelineVersionAlias, name: "pipelineVersionAlias", parent: name, pattern: "^[a-zA-Z0-9._\\-]{1,128}$")
             try self.validate(self.pipelineVersionId, name: "pipelineVersionId", parent: name, min: 1)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
             try self.selectiveExecutionConfig?.validate(name: "\(name).selectiveExecutionConfig")
         }
 
@@ -48762,7 +54218,9 @@ extension SageMaker {
             case pipelineExecutionDisplayName = "PipelineExecutionDisplayName"
             case pipelineName = "PipelineName"
             case pipelineParameters = "PipelineParameters"
+            case pipelineVersionAlias = "PipelineVersionAlias"
             case pipelineVersionId = "PipelineVersionId"
+            case roleArn = "RoleArn"
             case selectiveExecutionConfig = "SelectiveExecutionConfig"
         }
     }
@@ -49301,6 +54759,30 @@ extension SageMaker {
         }
     }
 
+    public struct StopTrainingSessionRequest: AWSEncodableShape {
+        /// The name of the training session to stop.
+        public let trainingSessionName: String?
+
+        @inlinable
+        public init(trainingSessionName: String? = nil) {
+            self.trainingSessionName = trainingSessionName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, max: 63)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, min: 1)
+            try self.validate(self.trainingSessionName, name: "trainingSessionName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case trainingSessionName = "TrainingSessionName"
+        }
+    }
+
+    public struct StopTrainingSessionResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct StopTransformJobRequest: AWSEncodableShape {
         /// The name of the batch transform job to stop.
         public let transformJobName: String?
@@ -49391,14 +54873,17 @@ extension SageMaker {
         public let hiddenMlTools: [MlTools]?
         ///  The version aliases you are hiding from the Studio user interface.
         public let hiddenSageMakerImageVersionAliases: [HiddenSageMakerImage]?
+        /// The space features that are hidden from the Studio user interface. Valid values:    RemoteAccess - Hides the remote access option for a space.    QuickStartTemplates - Hides the space templates.    SharedSpaceCreation - Hides the option to create shared spaces.   Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.
+        public let hiddenSpaceFeatures: [SpaceFeature]?
 
         @inlinable
-        public init(executionRoleSessionNameMode: ExecutionRoleSessionNameMode? = nil, hiddenAppTypes: [AppType]? = nil, hiddenInstanceTypes: [AppInstanceType]? = nil, hiddenMlTools: [MlTools]? = nil, hiddenSageMakerImageVersionAliases: [HiddenSageMakerImage]? = nil) {
+        public init(executionRoleSessionNameMode: ExecutionRoleSessionNameMode? = nil, hiddenAppTypes: [AppType]? = nil, hiddenInstanceTypes: [AppInstanceType]? = nil, hiddenMlTools: [MlTools]? = nil, hiddenSageMakerImageVersionAliases: [HiddenSageMakerImage]? = nil, hiddenSpaceFeatures: [SpaceFeature]? = nil) {
             self.executionRoleSessionNameMode = executionRoleSessionNameMode
             self.hiddenAppTypes = hiddenAppTypes
             self.hiddenInstanceTypes = hiddenInstanceTypes
             self.hiddenMlTools = hiddenMlTools
             self.hiddenSageMakerImageVersionAliases = hiddenSageMakerImageVersionAliases
+            self.hiddenSpaceFeatures = hiddenSpaceFeatures
         }
 
         public func validate(name: String) throws {
@@ -49406,6 +54891,7 @@ extension SageMaker {
                 try $0.validate(name: "\(name).hiddenSageMakerImageVersionAliases[]")
             }
             try self.validate(self.hiddenSageMakerImageVersionAliases, name: "hiddenSageMakerImageVersionAliases", parent: name, max: 5)
+            try self.validate(self.hiddenSpaceFeatures, name: "hiddenSpaceFeatures", parent: name, max: 3)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -49414,6 +54900,7 @@ extension SageMaker {
             case hiddenInstanceTypes = "HiddenInstanceTypes"
             case hiddenMlTools = "HiddenMlTools"
             case hiddenSageMakerImageVersionAliases = "HiddenSageMakerImageVersionAliases"
+            case hiddenSpaceFeatures = "HiddenSpaceFeatures"
         }
     }
 
@@ -49895,7 +55382,7 @@ extension SageMaker {
             try self.validate(self.featureSpecificationS3Uri, name: "featureSpecificationS3Uri", parent: name, pattern: "^(https|s3)://([^/]+)/?(.*)$")
             try self.validate(self.forecastFrequency, name: "forecastFrequency", parent: name, max: 5)
             try self.validate(self.forecastFrequency, name: "forecastFrequency", parent: name, min: 1)
-            try self.validate(self.forecastFrequency, name: "forecastFrequency", parent: name, pattern: "^1Y|Y|([1-9]|1[0-1])M|M|[1-4]W|W|[1-6]D|D|([1-9]|1[0-9]|2[0-3])H|H|([1-9]|[1-5][0-9])min$")
+            try self.validate(self.forecastFrequency, name: "forecastFrequency", parent: name, pattern: "^(1Y|Y|([1-9]|1[0-1])M|M|[1-4]W|W|[1-6]D|D|([1-9]|1[0-9]|2[0-3])H|H|([1-9]|[1-5][0-9])min)$")
             try self.validate(self.forecastHorizon, name: "forecastHorizon", parent: name, min: 1)
             try self.forecastQuantiles?.forEach {
                 try validate($0, name: "forecastQuantiles[]", parent: name, max: 4)
@@ -50000,6 +55487,41 @@ extension SageMaker {
         private enum CodingKeys: String, CodingKey {
             case relation = "Relation"
             case value = "Value"
+        }
+    }
+
+    public struct TracingConfig: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether tracing is enabled. Set to true to send traces to the log group. If you don't specify TracingConfig, tracing is disabled.
+        public let enableTracing: Bool?
+        /// The percentage of inference requests to trace. Valid values: 0 to 100. With 0, SageMaker traces no requests.
+        public let initialSamplingPercentage: Int?
+        /// The ID or ARN of the Key Management Service key that SageMaker uses to encrypt the payloads that it delivers to LargePayloadDeliveryS3Uri. If you specify a key, you also need to specify LargePayloadDeliveryS3Uri. The KmsKeyId can be any of the following formats, in the endpoint's Region:   Key ID – the unique identifier of the key   Key ARN – the Amazon Resource Name (ARN) of the key   Alias name – an alias for the key, starting with alias/    Alias ARN – the ARN of the alias
+        public let kmsKeyId: String?
+        /// The Amazon S3 URI that SageMaker delivers large request and response payloads of traced requests to. SageMaker truncates payloads larger than 512 KiB in the trace and delivers the full payload to the specified S3 URI. If you don't specify one, only the truncated payload is available.
+        public let largePayloadDeliveryS3Uri: String?
+
+        @inlinable
+        public init(enableTracing: Bool? = nil, initialSamplingPercentage: Int? = nil, kmsKeyId: String? = nil, largePayloadDeliveryS3Uri: String? = nil) {
+            self.enableTracing = enableTracing
+            self.initialSamplingPercentage = initialSamplingPercentage
+            self.kmsKeyId = kmsKeyId
+            self.largePayloadDeliveryS3Uri = largePayloadDeliveryS3Uri
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.initialSamplingPercentage, name: "initialSamplingPercentage", parent: name, max: 100)
+            try self.validate(self.initialSamplingPercentage, name: "initialSamplingPercentage", parent: name, min: 0)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, pattern: "^[a-zA-Z0-9:/_-]*$")
+            try self.validate(self.largePayloadDeliveryS3Uri, name: "largePayloadDeliveryS3Uri", parent: name, max: 512)
+            try self.validate(self.largePayloadDeliveryS3Uri, name: "largePayloadDeliveryS3Uri", parent: name, pattern: "^(https|s3)://([^/])/?(.*)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enableTracing = "EnableTracing"
+            case initialSamplingPercentage = "InitialSamplingPercentage"
+            case kmsKeyId = "KmsKeyId"
+            case largePayloadDeliveryS3Uri = "LargePayloadDeliveryS3Uri"
         }
     }
 
@@ -50557,13 +56079,15 @@ extension SageMaker {
         public let durationHours: Int64?
         /// The additional minutes beyond whole hours in the total duration for this training plan offering.
         public let durationMinutes: Int64?
+        /// The target resources that a training plan bought from this offering can be associated with by using UpdateTrainingPlan, in addition to the offering's target resource.
+        public let eligibleResources: [SageMakerResourceName]?
         /// The requested end time that the user specified when searching for the training plan offering.
         public let requestedEndTimeBefore: Date?
         /// The requested start time that the user specified when searching for the training plan offering.
         public let requestedStartTimeAfter: Date?
         /// A list of reserved capacity offerings associated with this training plan offering.
         public let reservedCapacityOfferings: [ReservedCapacityOffering]?
-        /// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering. Training plans are specific to their target resource.   A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.   A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.   A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.   A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.
+        /// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering. You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using UpdateTrainingPlan.   SageMaker training jobs use the capacity to schedule and run training jobs.   HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.   SageMaker endpoints use the capacity to provide compute resources for model deployment.   Studio apps use the capacity to launch JupyterLab and Code Editor apps.
         public let targetResources: [SageMakerResourceName]?
         /// The unique identifier for this training plan offering.
         public let trainingPlanOfferingId: String?
@@ -50571,10 +56095,11 @@ extension SageMaker {
         public let upfrontFee: String?
 
         @inlinable
-        public init(currencyCode: String? = nil, durationHours: Int64? = nil, durationMinutes: Int64? = nil, requestedEndTimeBefore: Date? = nil, requestedStartTimeAfter: Date? = nil, reservedCapacityOfferings: [ReservedCapacityOffering]? = nil, targetResources: [SageMakerResourceName]? = nil, trainingPlanOfferingId: String? = nil, upfrontFee: String? = nil) {
+        public init(currencyCode: String? = nil, durationHours: Int64? = nil, durationMinutes: Int64? = nil, eligibleResources: [SageMakerResourceName]? = nil, requestedEndTimeBefore: Date? = nil, requestedStartTimeAfter: Date? = nil, reservedCapacityOfferings: [ReservedCapacityOffering]? = nil, targetResources: [SageMakerResourceName]? = nil, trainingPlanOfferingId: String? = nil, upfrontFee: String? = nil) {
             self.currencyCode = currencyCode
             self.durationHours = durationHours
             self.durationMinutes = durationMinutes
+            self.eligibleResources = eligibleResources
             self.requestedEndTimeBefore = requestedEndTimeBefore
             self.requestedStartTimeAfter = requestedStartTimeAfter
             self.reservedCapacityOfferings = reservedCapacityOfferings
@@ -50587,6 +56112,7 @@ extension SageMaker {
             case currencyCode = "CurrencyCode"
             case durationHours = "DurationHours"
             case durationMinutes = "DurationMinutes"
+            case eligibleResources = "EligibleResources"
             case requestedEndTimeBefore = "RequestedEndTimeBefore"
             case requestedStartTimeAfter = "RequestedStartTimeAfter"
             case reservedCapacityOfferings = "ReservedCapacityOfferings"
@@ -50617,7 +56143,7 @@ extension SageMaker {
         public let status: TrainingPlanStatus?
         /// A message providing additional information about the current status of the training plan.
         public let statusMessage: String?
-        /// The target resources (e.g., training jobs, HyperPod clusters, Endpoints, Studio apps) that can use this training plan. Training plans are specific to their target resource.   A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.   A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.   A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.   A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.
+        /// The target resources (e.g., training jobs, HyperPod clusters, Endpoints, Studio apps) that can use this training plan. You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using UpdateTrainingPlan.   SageMaker training jobs use the capacity to schedule and run training jobs.   HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.   SageMaker endpoints use the capacity to provide compute resources for model deployment.   Studio apps use the capacity to launch JupyterLab and Code Editor apps.   The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.
         public let targetResources: [SageMakerResourceName]?
         /// The total number of instances reserved in this training plan.
         public let totalInstanceCount: Int?
@@ -50713,6 +56239,175 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case trainingRepositoryCredentialsProviderArn = "TrainingRepositoryCredentialsProviderArn"
+        }
+    }
+
+    public struct TrainingSessionDetail: AWSDecodableShape {
+        /// The billable token usage for the training session.
+        public let billableTokenUsage: BillableTokenUsage?
+        /// The date and time that the training session was created.
+        public let creationTime: Date?
+        /// The date and time that the training session ended.
+        public let endTime: Date?
+        /// If the training session failed or is blocked, detailed error information.
+        public let errorDetails: String?
+        /// The date and time that the training session was last modified.
+        public let lastModifiedTime: Date?
+        /// The sequence number of the last training operation received by the session.
+        public let lastReceivedSequenceNumber: Int?
+        /// The Low-Rank Adaptation (LoRA) configuration for the training session.
+        public let loraConfig: LoraConfig?
+        /// The configuration for the base model.
+        public let modelConfig: TrainingSessionModelConfig?
+        /// The Amazon Resource Name (ARN) of the model package group where checkpoints are published.
+        public let modelPackageGroupArn: String?
+        /// The output configuration for the training session.
+        public let outputConfig: TrainingSessionOutputConfig?
+        /// The Amazon Resource Name (ARN) of the IAM role associated with the training session.
+        public let roleArn: String?
+        /// The tags associated with the training session.
+        public let tags: [Tag]?
+        /// The Amazon Resource Name (ARN) of the training session.
+        public let trainingSessionArn: String?
+        /// The name of the training session.
+        public let trainingSessionName: String?
+        /// The current status of the training session.
+        public let trainingSessionStatus: TrainingSessionStatus?
+        /// The Virtual Private Cloud (VPC) configuration for the training session.
+        public let vpcConfig: VpcConfig?
+
+        @inlinable
+        public init(billableTokenUsage: BillableTokenUsage? = nil, creationTime: Date? = nil, endTime: Date? = nil, errorDetails: String? = nil, lastModifiedTime: Date? = nil, lastReceivedSequenceNumber: Int? = nil, loraConfig: LoraConfig? = nil, modelConfig: TrainingSessionModelConfig? = nil, modelPackageGroupArn: String? = nil, outputConfig: TrainingSessionOutputConfig? = nil, roleArn: String? = nil, tags: [Tag]? = nil, trainingSessionArn: String? = nil, trainingSessionName: String? = nil, trainingSessionStatus: TrainingSessionStatus? = nil, vpcConfig: VpcConfig? = nil) {
+            self.billableTokenUsage = billableTokenUsage
+            self.creationTime = creationTime
+            self.endTime = endTime
+            self.errorDetails = errorDetails
+            self.lastModifiedTime = lastModifiedTime
+            self.lastReceivedSequenceNumber = lastReceivedSequenceNumber
+            self.loraConfig = loraConfig
+            self.modelConfig = modelConfig
+            self.modelPackageGroupArn = modelPackageGroupArn
+            self.outputConfig = outputConfig
+            self.roleArn = roleArn
+            self.tags = tags
+            self.trainingSessionArn = trainingSessionArn
+            self.trainingSessionName = trainingSessionName
+            self.trainingSessionStatus = trainingSessionStatus
+            self.vpcConfig = vpcConfig
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case billableTokenUsage = "BillableTokenUsage"
+            case creationTime = "CreationTime"
+            case endTime = "EndTime"
+            case errorDetails = "ErrorDetails"
+            case lastModifiedTime = "LastModifiedTime"
+            case lastReceivedSequenceNumber = "LastReceivedSequenceNumber"
+            case loraConfig = "LoraConfig"
+            case modelConfig = "ModelConfig"
+            case modelPackageGroupArn = "ModelPackageGroupArn"
+            case outputConfig = "OutputConfig"
+            case roleArn = "RoleArn"
+            case tags = "Tags"
+            case trainingSessionArn = "TrainingSessionArn"
+            case trainingSessionName = "TrainingSessionName"
+            case trainingSessionStatus = "TrainingSessionStatus"
+            case vpcConfig = "VpcConfig"
+        }
+    }
+
+    public struct TrainingSessionModelConfig: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether you accept the end-user license agreement (EULA) for gated models.
+        public let acceptEula: Bool?
+        /// The Amazon Resource Name (ARN) of the base foundation model from SageMaker Hub.
+        public let baseModelArn: String?
+
+        @inlinable
+        public init(acceptEula: Bool? = nil, baseModelArn: String? = nil) {
+            self.acceptEula = acceptEula
+            self.baseModelArn = baseModelArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.baseModelArn, name: "baseModelArn", parent: name, max: 2048)
+            try self.validate(self.baseModelArn, name: "baseModelArn", parent: name, min: 1)
+            try self.validate(self.baseModelArn, name: "baseModelArn", parent: name, pattern: "^(arn:[a-z0-9-.]{1,63}:sagemaker:[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)+:([0-9]{12}|aws):hub-content/)[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/Model/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acceptEula = "AcceptEula"
+            case baseModelArn = "BaseModelArn"
+        }
+    }
+
+    public struct TrainingSessionOutputConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon S3 location where training session outputs, including checkpoints and model artifacts, are stored.
+        public let s3Location: TrainingSessionS3Location?
+
+        @inlinable
+        public init(s3Location: TrainingSessionS3Location? = nil) {
+            self.s3Location = s3Location
+        }
+
+        public func validate(name: String) throws {
+            try self.s3Location?.validate(name: "\(name).s3Location")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3Location = "S3Location"
+        }
+    }
+
+    public struct TrainingSessionS3Location: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the KMS key used to encrypt output data. If not specified, the default Amazon S3 encryption is used.
+        public let kmsKeyArn: String?
+        /// The Amazon S3 path where training session outputs are stored.
+        public let path: String?
+
+        @inlinable
+        public init(kmsKeyArn: String? = nil, path: String? = nil) {
+            self.kmsKeyArn = kmsKeyArn
+            self.path = path
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws[a-z\\-]*:kms:[a-z0-9\\-]+:[0-9]{12}:key/(mrk-)?[a-f0-9\\-]+$")
+            try self.validate(self.path, name: "path", parent: name, max: 1024)
+            try self.validate(self.path, name: "path", parent: name, min: 1)
+            try self.validate(self.path, name: "path", parent: name, pattern: "^(https|s3)://([^/]+)/?(.*)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "KmsKeyArn"
+            case path = "Path"
+        }
+    }
+
+    public struct TrainingSessionSummary: AWSDecodableShape {
+        /// The date and time that the training session was created.
+        public let creationTime: Date?
+        /// The date and time that the training session was last modified.
+        public let lastModifiedTime: Date?
+        /// The Amazon Resource Name (ARN) of the training session.
+        public let trainingSessionArn: String?
+        /// The current status of the training session.
+        public let trainingSessionStatus: TrainingSessionStatus?
+
+        @inlinable
+        public init(creationTime: Date? = nil, lastModifiedTime: Date? = nil, trainingSessionArn: String? = nil, trainingSessionStatus: TrainingSessionStatus? = nil) {
+            self.creationTime = creationTime
+            self.lastModifiedTime = lastModifiedTime
+            self.trainingSessionArn = trainingSessionArn
+            self.trainingSessionStatus = trainingSessionStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTime = "CreationTime"
+            case lastModifiedTime = "LastModifiedTime"
+            case trainingSessionArn = "TrainingSessionArn"
+            case trainingSessionStatus = "TrainingSessionStatus"
         }
     }
 
@@ -52039,6 +57734,63 @@ extension SageMaker {
         }
     }
 
+    public struct UpdateClusterExtensionRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide so that the request is idempotent. If you send the same update more than once, SageMaker HyperPod applies it once and doesn't return an error.
+        public let clientToken: String?
+        /// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which the extension is installed.
+        public let clusterArn: String?
+        /// The configuration changes to apply, as a JSON object serialized as a string. Settings that you include are changed, settings that you omit are unchanged, and a setting with the value null returns to its default value. The resulting configuration must be valid for the target extension version. If you omit ConfigurationValues, the configuration is unchanged.
+        public let configurationValues: String?
+        /// The Amazon Resource Name (ARN) of the extension to update.
+        public let extensionArn: String?
+        /// The version to update the extension to, in MAJOR.MINOR.PATCH format. The version must be later than the extension's current version. If you omit this parameter, the extension keeps its current version.
+        public let extensionVersion: String?
+
+        @inlinable
+        public init(clientToken: String? = nil, clusterArn: String? = nil, configurationValues: String? = nil, extensionArn: String? = nil, extensionVersion: String? = nil) {
+            self.clientToken = clientToken
+            self.clusterArn = clusterArn
+            self.configurationValues = configurationValues
+            self.extensionArn = extensionArn
+            self.extensionVersion = extensionVersion
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, max: 256)
+            try self.validate(self.clusterArn, name: "clusterArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$")
+            try self.validate(self.configurationValues, name: "configurationValues", parent: name, max: 10240)
+            try self.validate(self.configurationValues, name: "configurationValues", parent: name, min: 1)
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, max: 256)
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, min: 1)
+            try self.validate(self.extensionArn, name: "extensionArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:extension/(sagemaker|eks|pcs)-[a-z0-9-]+/[a-z0-9-]+/[a-z0-9]+$")
+            try self.validate(self.extensionVersion, name: "extensionVersion", parent: name, max: 64)
+            try self.validate(self.extensionVersion, name: "extensionVersion", parent: name, min: 1)
+            try self.validate(self.extensionVersion, name: "extensionVersion", parent: name, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case clusterArn = "ClusterArn"
+            case configurationValues = "ConfigurationValues"
+            case extensionArn = "ExtensionArn"
+            case extensionVersion = "ExtensionVersion"
+        }
+    }
+
+    public struct UpdateClusterExtensionResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the extension that is being updated. To track the update, call DescribeClusterExtension.
+        public let extensionArn: String?
+
+        @inlinable
+        public init(extensionArn: String? = nil) {
+            self.extensionArn = extensionArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case extensionArn = "ExtensionArn"
+        }
+    }
+
     public struct UpdateClusterRequest: AWSEncodableShape {
         /// Updates the autoscaling configuration for the cluster. Use to enable or disable automatic node scaling.
         public let autoScaling: ClusterAutoScalingConfig?
@@ -52079,7 +57831,7 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.validate(self.clusterRole, name: "clusterRole", parent: name, max: 2048)
             try self.validate(self.clusterRole, name: "clusterRole", parent: name, min: 20)
             try self.validate(self.clusterRole, name: "clusterRole", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
@@ -52231,11 +57983,11 @@ extension SageMaker {
 
         public func validate(name: String) throws {
             try self.validate(self.clusterName, name: "clusterName", parent: name, max: 256)
-            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})$")
+            try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^((arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}))$")
             try self.deploymentConfig?.validate(name: "\(name).deploymentConfig")
             try self.validate(self.imageId, name: "imageId", parent: name, max: 21)
             try self.validate(self.imageId, name: "imageId", parent: name, min: 7)
-            try self.validate(self.imageId, name: "imageId", parent: name, pattern: "^ami-[0-9a-fA-F]{8,17}|default$")
+            try self.validate(self.imageId, name: "imageId", parent: name, pattern: "^(ami-[0-9a-fA-F]{8,17}|default)$")
             try self.instanceGroups?.forEach {
                 try $0.validate(name: "\(name).instanceGroups[]")
             }
@@ -52821,6 +58573,60 @@ extension SageMaker {
         }
     }
 
+    public struct UpdateGlobalInferenceGatewayRequest: AWSEncodableShape {
+        /// The name, Amazon Resource Name (ARN), or ID of the global inference gateway to update.
+        public let identifier: String?
+        /// The new routing configuration of the global inference gateway.
+        public let routing: GlobalInferenceGatewayRouting?
+
+        @inlinable
+        public init(identifier: String? = nil, routing: GlobalInferenceGatewayRouting? = nil) {
+            self.identifier = identifier
+            self.routing = routing
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 2048)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.routing?.validate(name: "\(name).routing")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identifier = "Identifier"
+            case routing = "Routing"
+        }
+    }
+
+    public struct UpdateGlobalInferenceGatewayResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the global inference gateway.
+        public let arn: String?
+        /// The ID of the global inference gateway.
+        public let id: String?
+        /// The name of the global inference gateway.
+        public let name: String?
+        /// The routing configuration that you specified in the request.
+        public let routing: GlobalInferenceGatewayRouting?
+        /// The status of the global inference gateway.
+        public let status: GlobalInferenceGatewayStatus?
+
+        @inlinable
+        public init(arn: String? = nil, id: String? = nil, name: String? = nil, routing: GlobalInferenceGatewayRouting? = nil, status: GlobalInferenceGatewayStatus? = nil) {
+            self.arn = arn
+            self.id = id
+            self.name = name
+            self.routing = routing
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case id = "Id"
+            case name = "Name"
+            case routing = "Routing"
+            case status = "Status"
+        }
+    }
+
     public struct UpdateHubContentReferenceRequest: AWSEncodableShape {
         /// The name of the hub content resource that you want to update.
         public let hubContentName: String?
@@ -53334,7 +59140,52 @@ extension SageMaker {
         }
     }
 
+    public struct UpdateInferenceRouterInput: AWSEncodableShape {
+        /// The name of the inference router to update.
+        public let inferenceRouterName: String?
+        /// The complete list of routing targets for the inference router. To remove the last routing target, delete the router.
+        public let routingTargets: [RoutingTarget]?
+
+        @inlinable
+        public init(inferenceRouterName: String? = nil, routingTargets: [RoutingTarget]? = nil) {
+            self.inferenceRouterName = inferenceRouterName
+            self.routingTargets = routingTargets
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, max: 63)
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, min: 1)
+            try self.validate(self.inferenceRouterName, name: "inferenceRouterName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$")
+            try self.routingTargets?.forEach {
+                try $0.validate(name: "\(name).routingTargets[]")
+            }
+            try self.validate(self.routingTargets, name: "routingTargets", parent: name, max: 20)
+            try self.validate(self.routingTargets, name: "routingTargets", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inferenceRouterName = "InferenceRouterName"
+            case routingTargets = "RoutingTargets"
+        }
+    }
+
+    public struct UpdateInferenceRouterOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the inference router.
+        public let inferenceRouterArn: String?
+
+        @inlinable
+        public init(inferenceRouterArn: String? = nil) {
+            self.inferenceRouterArn = inferenceRouterArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inferenceRouterArn = "InferenceRouterArn"
+        }
+    }
+
     public struct UpdateMlflowAppRequest: AWSEncodableShape {
+        /// Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.
+        public let accessControlConfiguration: AccessControlConfiguration?
         /// Indicates whether this this MLflow App is the default for the account.
         public let accountDefaultStatus: AccountDefaultStatus?
         /// The ARN of the MLflow App to update.
@@ -53351,7 +59202,8 @@ extension SageMaker {
         public let weeklyMaintenanceWindowStart: String?
 
         @inlinable
-        public init(accountDefaultStatus: AccountDefaultStatus? = nil, arn: String? = nil, artifactStoreUri: String? = nil, defaultDomainIdList: [String]? = nil, modelRegistrationMode: ModelRegistrationMode? = nil, name: String? = nil, weeklyMaintenanceWindowStart: String? = nil) {
+        public init(accessControlConfiguration: AccessControlConfiguration? = nil, accountDefaultStatus: AccountDefaultStatus? = nil, arn: String? = nil, artifactStoreUri: String? = nil, defaultDomainIdList: [String]? = nil, modelRegistrationMode: ModelRegistrationMode? = nil, name: String? = nil, weeklyMaintenanceWindowStart: String? = nil) {
+            self.accessControlConfiguration = accessControlConfiguration
             self.accountDefaultStatus = accountDefaultStatus
             self.arn = arn
             self.artifactStoreUri = artifactStoreUri
@@ -53362,6 +59214,7 @@ extension SageMaker {
         }
 
         public func validate(name: String) throws {
+            try self.accessControlConfiguration?.validate(name: "\(name).accessControlConfiguration")
             try self.validate(self.arn, name: "arn", parent: name, max: 128)
             try self.validate(self.arn, name: "arn", parent: name, min: 1)
             try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:mlflow-app/")
@@ -53379,6 +59232,7 @@ extension SageMaker {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accessControlConfiguration = "AccessControlConfiguration"
             case accountDefaultStatus = "AccountDefaultStatus"
             case arn = "Arn"
             case artifactStoreUri = "ArtifactStoreUri"
@@ -53509,6 +59363,75 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case modelCardArn = "ModelCardArn"
+        }
+    }
+
+    public struct UpdateModelMonitorConfigRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.
+        public let clientToken: String?
+        /// Specifies whether the model monitor configuration is enabled. Use this parameter to pause or resume the configuration.    true - Resume the configuration. The status becomes Active, and the configuration runs on its schedule.    false - Pause the configuration. The status becomes Inactive. The configuration keeps its schedule but doesn't run.   If you omit this parameter, the configuration stays enabled or disabled as it is. You can enable or disable a configuration only when its status is Active or Inactive. Otherwise, you get a ConflictException.
+        public let enabled: Bool?
+        /// The evaluation monitoring settings. The settings that you specify replace the current evaluation settings. If you omit this parameter, the current value doesn't change.
+        public let evaluationConfig: EvaluationConfig?
+        /// The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigNameOrArn: String?
+        /// The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses. If you omit this parameter, the current value doesn't change.
+        public let roleArn: String?
+        /// The schedule on which the model monitor configuration runs. If you omit this parameter, the current value doesn't change.
+        public let scheduleConfig: ModelMonitorScheduleConfig?
+
+        @inlinable
+        public init(clientToken: String? = UpdateModelMonitorConfigRequest.idempotencyToken(), enabled: Bool? = nil, evaluationConfig: EvaluationConfig? = nil, modelMonitorConfigNameOrArn: String? = nil, roleArn: String? = nil, scheduleConfig: ModelMonitorScheduleConfig? = nil) {
+            self.clientToken = clientToken
+            self.enabled = enabled
+            self.evaluationConfig = evaluationConfig
+            self.modelMonitorConfigNameOrArn = modelMonitorConfigNameOrArn
+            self.roleArn = roleArn
+            self.scheduleConfig = scheduleConfig
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.evaluationConfig?.validate(name: "\(name).evaluationConfig")
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, max: 2048)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, min: 1)
+            try self.validate(self.modelMonitorConfigNameOrArn, name: "modelMonitorConfigNameOrArn", parent: name, pattern: "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model-monitor-config/\\S+|[a-zA-Z][a-zA-Z0-9-_]{0,127})$")
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case enabled = "Enabled"
+            case evaluationConfig = "EvaluationConfig"
+            case modelMonitorConfigNameOrArn = "ModelMonitorConfigNameOrArn"
+            case roleArn = "RoleArn"
+            case scheduleConfig = "ScheduleConfig"
+        }
+    }
+
+    public struct UpdateModelMonitorConfigResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the model monitor configuration.
+        public let modelMonitorConfigArn: String?
+        /// The status of the model monitor configuration after the update is applied: Active if the configuration is enabled, or Inactive if it's disabled. Use this field to confirm that a pause or resume took effect.
+        public let status: ModelMonitorConfigStatus?
+        /// The version of the model monitor configuration after the update is applied.
+        public let version: Int64?
+
+        @inlinable
+        public init(modelMonitorConfigArn: String? = nil, status: ModelMonitorConfigStatus? = nil, version: Int64? = nil) {
+            self.modelMonitorConfigArn = modelMonitorConfigArn
+            self.status = status
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelMonitorConfigArn = "ModelMonitorConfigArn"
+            case status = "Status"
+            case version = "Version"
         }
     }
 
@@ -53786,7 +59709,7 @@ extension SageMaker {
             try self.validate(self.notebookInstanceName, name: "notebookInstanceName", parent: name, max: 63)
             try self.validate(self.notebookInstanceName, name: "notebookInstanceName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$")
             try self.validate(self.platformIdentifier, name: "platformIdentifier", parent: name, max: 20)
-            try self.validate(self.platformIdentifier, name: "platformIdentifier", parent: name, pattern: "^(notebook-al1-v1|notebook-al2-v1|notebook-al2-v2|notebook-al2-v3|notebook-al2023-v1)$")
+            try self.validate(self.platformIdentifier, name: "platformIdentifier", parent: name, pattern: "^(notebook-al1-v1|notebook-al2-v1|notebook-al2-v2|notebook-al2-v3|notebook-al2023-v1|notebook-al2023-v2)$")
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
@@ -54009,17 +59932,20 @@ extension SageMaker {
         public let pipelineDisplayName: String?
         /// The name of the pipeline to update.
         public let pipelineName: String?
+        /// The aliases to assign to the new pipeline version that this update creates. You can specify aliases only when the update changes the pipeline definition. To change the aliases of an existing version, use UpdatePipelineVersion. An alias must be unique within the pipeline. To move an alias from an existing version to the new version, first remove the alias from the existing version with UpdatePipelineVersion.
+        public let pipelineVersionAliases: [String]?
         /// The Amazon Resource Name (ARN) that the pipeline uses to execute.
         public let roleArn: String?
 
         @inlinable
-        public init(parallelismConfiguration: ParallelismConfiguration? = nil, pipelineDefinition: String? = nil, pipelineDefinitionS3Location: PipelineDefinitionS3Location? = nil, pipelineDescription: String? = nil, pipelineDisplayName: String? = nil, pipelineName: String? = nil, roleArn: String? = nil) {
+        public init(parallelismConfiguration: ParallelismConfiguration? = nil, pipelineDefinition: String? = nil, pipelineDefinitionS3Location: PipelineDefinitionS3Location? = nil, pipelineDescription: String? = nil, pipelineDisplayName: String? = nil, pipelineName: String? = nil, pipelineVersionAliases: [String]? = nil, roleArn: String? = nil) {
             self.parallelismConfiguration = parallelismConfiguration
             self.pipelineDefinition = pipelineDefinition
             self.pipelineDefinitionS3Location = pipelineDefinitionS3Location
             self.pipelineDescription = pipelineDescription
             self.pipelineDisplayName = pipelineDisplayName
             self.pipelineName = pipelineName
+            self.pipelineVersionAliases = pipelineVersionAliases
             self.roleArn = roleArn
         }
 
@@ -54037,6 +59963,12 @@ extension SageMaker {
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, max: 256)
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, min: 1)
             try self.validate(self.pipelineName, name: "pipelineName", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$")
+            try self.pipelineVersionAliases?.forEach {
+                try validate($0, name: "pipelineVersionAliases[]", parent: name, max: 128)
+                try validate($0, name: "pipelineVersionAliases[]", parent: name, min: 1)
+                try validate($0, name: "pipelineVersionAliases[]", parent: name, pattern: "^[a-zA-Z0-9._\\-]{1,128}$")
+            }
+            try self.validate(self.pipelineVersionAliases, name: "pipelineVersionAliases", parent: name, max: 10)
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
@@ -54049,6 +59981,7 @@ extension SageMaker {
             case pipelineDescription = "PipelineDescription"
             case pipelineDisplayName = "PipelineDisplayName"
             case pipelineName = "PipelineName"
+            case pipelineVersionAliases = "PipelineVersionAliases"
             case roleArn = "RoleArn"
         }
     }
@@ -54074,6 +60007,8 @@ extension SageMaker {
     public struct UpdatePipelineVersionRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the pipeline.
         public let pipelineArn: String?
+        /// The aliases to add to or remove from the pipeline version.
+        public let pipelineVersionAliasOperations: AliasOperations?
         /// The description of the pipeline version.
         public let pipelineVersionDescription: String?
         /// The display name of the pipeline version.
@@ -54082,8 +60017,9 @@ extension SageMaker {
         public let pipelineVersionId: Int64?
 
         @inlinable
-        public init(pipelineArn: String? = nil, pipelineVersionDescription: String? = nil, pipelineVersionDisplayName: String? = nil, pipelineVersionId: Int64? = nil) {
+        public init(pipelineArn: String? = nil, pipelineVersionAliasOperations: AliasOperations? = nil, pipelineVersionDescription: String? = nil, pipelineVersionDisplayName: String? = nil, pipelineVersionId: Int64? = nil) {
             self.pipelineArn = pipelineArn
+            self.pipelineVersionAliasOperations = pipelineVersionAliasOperations
             self.pipelineVersionDescription = pipelineVersionDescription
             self.pipelineVersionDisplayName = pipelineVersionDisplayName
             self.pipelineVersionId = pipelineVersionId
@@ -54092,6 +60028,7 @@ extension SageMaker {
         public func validate(name: String) throws {
             try self.validate(self.pipelineArn, name: "pipelineArn", parent: name, max: 2048)
             try self.validate(self.pipelineArn, name: "pipelineArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:([0-9]{12}|aws):pipeline/")
+            try self.pipelineVersionAliasOperations?.validate(name: "\(name).pipelineVersionAliasOperations")
             try self.validate(self.pipelineVersionDescription, name: "pipelineVersionDescription", parent: name, max: 3072)
             try self.validate(self.pipelineVersionDescription, name: "pipelineVersionDescription", parent: name, pattern: ".*")
             try self.validate(self.pipelineVersionDisplayName, name: "pipelineVersionDisplayName", parent: name, max: 82)
@@ -54102,6 +60039,7 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case pipelineArn = "PipelineArn"
+            case pipelineVersionAliasOperations = "PipelineVersionAliasOperations"
             case pipelineVersionDescription = "PipelineVersionDescription"
             case pipelineVersionDisplayName = "PipelineVersionDisplayName"
             case pipelineVersionId = "PipelineVersionId"
@@ -54309,6 +60247,57 @@ extension SageMaker {
 
         private enum CodingKeys: String, CodingKey {
             case trainingJobArn = "TrainingJobArn"
+        }
+    }
+
+    public struct UpdateTrainingPlanRequest: AWSEncodableShape {
+        /// The complete list of target resources that you want the training plan to have. Include the plan's current target resources and add or remove exactly one target resource.
+        public let targetResources: [SageMakerResourceName]?
+        /// The Amazon Resource Name (ARN); of the training plan to update.
+        public let trainingPlanArn: String?
+
+        @inlinable
+        public init(targetResources: [SageMakerResourceName]? = nil, trainingPlanArn: String? = nil) {
+            self.targetResources = targetResources
+            self.trainingPlanArn = trainingPlanArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.targetResources, name: "targetResources", parent: name, min: 1)
+            try self.validate(self.trainingPlanArn, name: "trainingPlanArn", parent: name, max: 2048)
+            try self.validate(self.trainingPlanArn, name: "trainingPlanArn", parent: name, min: 50)
+            try self.validate(self.trainingPlanArn, name: "trainingPlanArn", parent: name, pattern: "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-plan/")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case targetResources = "TargetResources"
+            case trainingPlanArn = "TrainingPlanArn"
+        }
+    }
+
+    public struct UpdateTrainingPlanResponse: AWSDecodableShape {
+        /// The target resources associated with the training plan and the status of each association.
+        public let resourceAssociations: [ResourceAssociation]?
+        /// The current status of the training plan.
+        public let status: TrainingPlanStatus?
+        /// The target resources that can use the training plan now. The first value is the target resource that the plan was bought for. A target resource that you just added appears here once it can use the plan's capacity.
+        public let targetResources: [SageMakerResourceName]?
+        /// The Amazon Resource Name (ARN); of the updated training plan.
+        public let trainingPlanArn: String?
+
+        @inlinable
+        public init(resourceAssociations: [ResourceAssociation]? = nil, status: TrainingPlanStatus? = nil, targetResources: [SageMakerResourceName]? = nil, trainingPlanArn: String? = nil) {
+            self.resourceAssociations = resourceAssociations
+            self.status = status
+            self.targetResources = targetResources
+            self.trainingPlanArn = trainingPlanArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceAssociations = "ResourceAssociations"
+            case status = "Status"
+            case targetResources = "TargetResources"
+            case trainingPlanArn = "TrainingPlanArn"
         }
     }
 
@@ -54620,7 +60609,7 @@ extension SageMaker {
     public struct UserContext: AWSDecodableShape {
         /// The domain associated with the user.
         public let domainId: String?
-        /// The IAM Identity details associated with the user. These details are associated with model package groups, model packages, and project entities only.
+        /// The IAM Identity details associated with the user. These details are associated with model package groups, model packages, project entities, hubs, and hub content only.
         public let iamIdentity: IamIdentity?
         /// The Amazon Resource Name (ARN) of the user's profile.
         public let userProfileArn: String?
@@ -54820,20 +60809,38 @@ extension SageMaker {
         public let arn: String?
         /// The type of resource of the lineage entity.
         public let lineageType: LineageType?
+        /// The source of the lineage entity. QueryLineage returns this only when you set IncludeSource to True. QueryLineage doesn't return the source for a deleted entity or for an entity in another account.
+        public let source: VertexSource?
         /// The type of the lineage entity resource. For example: DataSet, Model, Endpoint, etc...
         public let type: String?
 
         @inlinable
-        public init(arn: String? = nil, lineageType: LineageType? = nil, type: String? = nil) {
+        public init(arn: String? = nil, lineageType: LineageType? = nil, source: VertexSource? = nil, type: String? = nil) {
             self.arn = arn
             self.lineageType = lineageType
+            self.source = source
             self.type = type
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
             case lineageType = "LineageType"
+            case source = "Source"
             case type = "Type"
+        }
+    }
+
+    public struct VertexSource: AWSDecodableShape {
+        /// The URI of the source of the lineage entity. For a trial component, this is the ARN of the job that created it.
+        public let sourceUri: String?
+
+        @inlinable
+        public init(sourceUri: String? = nil) {
+            self.sourceUri = sourceUri
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceUri = "SourceUri"
         }
     }
 
@@ -55245,6 +61252,8 @@ public struct SageMakerErrorType: AWSErrorType, Decodable {
     public enum Code: String, Sendable, Equatable {
         /// There was a conflict when you attempted to modify a SageMaker entity such as an Experiment or Artifact.
         case conflictException = "ConflictException"
+        /// The resource that you are trying to create already exists. Use a different resource name, or delete the existing resource before retrying.
+        case resourceAlreadyExists = "ResourceAlreadyExists"
         /// Resource being accessed is in use.
         case resourceInUse = "ResourceInUse"
         ///  You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created.

@@ -42,6 +42,17 @@ extension EventBridgeV2 {
         @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
     }
 
+    public struct ConnectivityState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var provisionFailed: Self { .init(rawValue: "PROVISION_FAILED") }
+        @inlinable public static var provisioning: Self { .init(rawValue: "PROVISIONING") }
+    }
+
     public struct DeduplicationType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -74,6 +85,7 @@ extension EventBridgeV2 {
 
         @inlinable public static var awsServiceEvents: Self { .init(rawValue: "AWS_SERVICE_EVENTS") }
         @inlinable public static var partnerEvents: Self { .init(rawValue: "PARTNER_EVENTS") }
+        @inlinable public static var webhookEvents: Self { .init(rawValue: "WEBHOOK_EVENTS") }
     }
 
     public struct FilterLanguage: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -125,6 +137,39 @@ extension EventBridgeV2 {
         @inlinable public static var error: Self { .init(rawValue: "ERROR") }
         @inlinable public static var info: Self { .init(rawValue: "INFO") }
         @inlinable public static var off: Self { .init(rawValue: "OFF") }
+    }
+
+    public struct MskAcks: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var all: Self { .init(rawValue: "ALL") }
+        @inlinable public static var leader: Self { .init(rawValue: "LEADER") }
+    }
+
+    public struct MskCompression: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var gzip: Self { .init(rawValue: "GZIP") }
+        @inlinable public static var lz4: Self { .init(rawValue: "LZ4") }
+        @inlinable public static var none: Self { .init(rawValue: "NONE") }
+        @inlinable public static var snappy: Self { .init(rawValue: "SNAPPY") }
+        @inlinable public static var zstd: Self { .init(rawValue: "ZSTD") }
+    }
+
+    public struct MskConnectivity: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var `private`: Self { .init(rawValue: "PRIVATE") }
+        @inlinable public static var `public`: Self { .init(rawValue: "PUBLIC") }
     }
 
     public struct OrderingType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -219,9 +264,64 @@ extension EventBridgeV2 {
         @inlinable public static var withMetadata: Self { .init(rawValue: "WITH_METADATA") }
     }
 
+    public struct WebhookDeduplicationType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Duplicates are detected by a hash of the event content.
+        @inlinable public static var contentBased: Self { .init(rawValue: "CONTENT_BASED") }
+    }
+
+    public struct WebhookHmacAlgorithm: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var sha1: Self { .init(rawValue: "SHA1") }
+        @inlinable public static var sha256: Self { .init(rawValue: "SHA256") }
+    }
+
+    public struct WebhookHmacEncoding: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var base64: Self { .init(rawValue: "BASE64") }
+        @inlinable public static var hex: Self { .init(rawValue: "HEX") }
+    }
+
+    public struct WebhookSecretEncoding: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var base64: Self { .init(rawValue: "BASE64") }
+        @inlinable public static var raw: Self { .init(rawValue: "RAW") }
+    }
+
+    public struct WebhookSignedMessageComposition: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var body: Self { .init(rawValue: "BODY") }
+        @inlinable public static var messageIdDotTimestampDotBody: Self { .init(rawValue: "MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY") }
+        @inlinable public static var timestampDotBody: Self { .init(rawValue: "TIMESTAMP_DOT_BODY") }
+    }
+
     public enum EventSourceConfiguration: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Configuration for forwarding a single AWS service's events from the account's default event bus.
         case awsServiceEventsConfiguration(AwsServiceEventsSourceConfiguration)
+        /// Configuration for forwarding a partner event source's events through a managed partner event bus.
         case partnerEventsConfiguration(PartnerEventsSourceConfiguration)
+        /// Configuration for receiving events that a third-party provider sends to an HTTPS webhook URL.
+        case webhookEventsConfiguration(WebhookEventsSourceConfiguration)
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -239,6 +339,9 @@ extension EventBridgeV2 {
             case .partnerEventsConfiguration:
                 let value = try container.decode(PartnerEventsSourceConfiguration.self, forKey: .partnerEventsConfiguration)
                 self = .partnerEventsConfiguration(value)
+            case .webhookEventsConfiguration:
+                let value = try container.decode(WebhookEventsSourceConfiguration.self, forKey: .webhookEventsConfiguration)
+                self = .webhookEventsConfiguration(value)
             }
         }
 
@@ -249,6 +352,8 @@ extension EventBridgeV2 {
                 try container.encode(value, forKey: .awsServiceEventsConfiguration)
             case .partnerEventsConfiguration(let value):
                 try container.encode(value, forKey: .partnerEventsConfiguration)
+            case .webhookEventsConfiguration(let value):
+                try container.encode(value, forKey: .webhookEventsConfiguration)
             }
         }
 
@@ -258,24 +363,127 @@ extension EventBridgeV2 {
                 try value.validate(name: "\(name).awsServiceEventsConfiguration")
             case .partnerEventsConfiguration(let value):
                 try value.validate(name: "\(name).partnerEventsConfiguration")
+            case .webhookEventsConfiguration(let value):
+                try value.validate(name: "\(name).webhookEventsConfiguration")
             }
         }
 
         private enum CodingKeys: String, CodingKey {
             case awsServiceEventsConfiguration = "AwsServiceEventsConfiguration"
             case partnerEventsConfiguration = "PartnerEventsConfiguration"
+            case webhookEventsConfiguration = "WebhookEventsConfiguration"
+        }
+    }
+
+    public enum WebhookAuthConfiguration: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The provider uses HTTP Basic authentication.
+        case basicHttpAuthConfiguration(WebhookBasicHttpAuthConfiguration)
+        /// The provider signs each request with an HMAC of the secret.
+        case hmacAuthConfiguration(WebhookHmacAuthConfiguration)
+        /// The provider sends a static token in an HTTP header.
+        case staticTokenAuthConfiguration(WebhookStaticTokenAuthConfiguration)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .basicHttpAuthConfiguration:
+                let value = try container.decode(WebhookBasicHttpAuthConfiguration.self, forKey: .basicHttpAuthConfiguration)
+                self = .basicHttpAuthConfiguration(value)
+            case .hmacAuthConfiguration:
+                let value = try container.decode(WebhookHmacAuthConfiguration.self, forKey: .hmacAuthConfiguration)
+                self = .hmacAuthConfiguration(value)
+            case .staticTokenAuthConfiguration:
+                let value = try container.decode(WebhookStaticTokenAuthConfiguration.self, forKey: .staticTokenAuthConfiguration)
+                self = .staticTokenAuthConfiguration(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .basicHttpAuthConfiguration(let value):
+                try container.encode(value, forKey: .basicHttpAuthConfiguration)
+            case .hmacAuthConfiguration(let value):
+                try container.encode(value, forKey: .hmacAuthConfiguration)
+            case .staticTokenAuthConfiguration(let value):
+                try container.encode(value, forKey: .staticTokenAuthConfiguration)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .basicHttpAuthConfiguration(let value):
+                try value.validate(name: "\(name).basicHttpAuthConfiguration")
+            case .hmacAuthConfiguration(let value):
+                try value.validate(name: "\(name).hmacAuthConfiguration")
+            case .staticTokenAuthConfiguration(let value):
+                try value.validate(name: "\(name).staticTokenAuthConfiguration")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case basicHttpAuthConfiguration = "BasicHttpAuthConfiguration"
+            case hmacAuthConfiguration = "HmacAuthConfiguration"
+            case staticTokenAuthConfiguration = "StaticTokenAuthConfiguration"
+        }
+    }
+
+    public enum WebhookCredential: AWSEncodableShape, Sendable {
+        /// The new password for HTTP Basic authentication. The username does not change.
+        case basicHttpPassword(String)
+        /// The new HMAC secret, in the SecretEncoding of the EventSource. With BASE64, EventBridge removes a leading "whsec_". The key must be 16 to 512 bytes; with BASE64 SecretEncoding, this is measured after decoding.
+        case hmacSecretValue(String)
+        /// The new token for static token authentication.
+        case staticTokenSecretValue(String)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .basicHttpPassword(let value):
+                try container.encode(value, forKey: .basicHttpPassword)
+            case .hmacSecretValue(let value):
+                try container.encode(value, forKey: .hmacSecretValue)
+            case .staticTokenSecretValue(let value):
+                try container.encode(value, forKey: .staticTokenSecretValue)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .basicHttpPassword(let value):
+                try self.validate(value, name: "basicHttpPassword", parent: name, max: 512)
+                try self.validate(value, name: "basicHttpPassword", parent: name, min: 6)
+            case .hmacSecretValue(let value):
+                try self.validate(value, name: "hmacSecretValue", parent: name, max: 512)
+                try self.validate(value, name: "hmacSecretValue", parent: name, min: 6)
+            case .staticTokenSecretValue(let value):
+                try self.validate(value, name: "staticTokenSecretValue", parent: name, max: 512)
+                try self.validate(value, name: "staticTokenSecretValue", parent: name, min: 6)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case basicHttpPassword = "BasicHttpPassword"
+            case hmacSecretValue = "HmacSecretValue"
+            case staticTokenSecretValue = "StaticTokenSecretValue"
         }
     }
 
     // MARK: Shapes
 
     public struct AwsServiceEventsSourceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// A single AWS service source identifier, e.g. "aws.s3". Wildcards and lists are rejected.
         public let awsService: String
         /// The destination for events that could not be forwarded.
         public let onFailureConfiguration: OnFailureConfiguration?
-        /// A filter pattern, as a JSON string, that defines which of the service's events are
-        /// forwarded to the event bus. Do not include source, account, or region as top-level
-        /// fields. If no pattern is specified, all events from the service are forwarded.
+        /// A filter pattern, as a JSON string, that defines which of the service's events are forwarded to the event bus. Do not include source, account, or region as top-level fields. If no pattern is specified, all events from the service are forwarded.
         public let pattern: String?
 
         @inlinable
@@ -301,17 +509,9 @@ extension EventBridgeV2 {
     }
 
     public struct BatchConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// The maximum number of events to include in a single batch delivered to the target.
-        /// The service delivers up to this many events per batch; fewer may be delivered when
-        /// the batch window elapses or the target's per-batch limit is smaller. This is a
-        /// maximum, not a guaranteed count. Valid range is 1-500 (default: 10, or the
-        /// target API's per-batch maximum). The resolved value applied by the service is returned on read.
+        /// The maximum number of events to include in a single batch delivered to the target. The service delivers up to this many events per batch; fewer may be delivered when the batch window elapses or the target's per-batch limit is smaller. This is a maximum, not a guaranteed count. Valid range is 1-500 (default: 10, or the target API's per-batch maximum). The resolved value applied by the service is returned on read.
         public let maxBatchSize: Int?
-        /// The maximum time in seconds to wait for a batch to fill before delivering it to
-        /// the target. This is a maximum; a batch may be delivered sooner if it reaches
-        /// MaxBatchSize or another delivery condition is met. Valid range is 0-300
-        /// (default: 0, meaning no wait). The resolved value applied by the service is
-        /// always returned on read.
+        /// The maximum time in seconds to wait for a batch to fill before delivering it to the target. This is a maximum; a batch may be delivered sooner if it reaches MaxBatchSize or another delivery condition is met. Valid range is 0-300 (default: 0, meaning no wait). The resolved value applied by the service is always returned on read.
         public let maxBatchWindowInSeconds: Int?
 
         @inlinable
@@ -347,11 +547,17 @@ extension EventBridgeV2 {
     }
 
     public struct CreateEventBusRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.
         public let clientToken: String?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// Encryption configuration for an event bus.
         public let encryptionConfiguration: EncryptionConfiguration?
+        /// Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.
         public let name: String
+        /// Event storage configuration for an event bus.
         public let storageConfiguration: StorageConfiguration?
+        /// Tags attached to a resource, as key-value pairs.
         public let tags: [String: String]?
 
         @inlinable
@@ -398,12 +604,19 @@ extension EventBridgeV2 {
     public struct CreateEventBusResponse: AWSDecodableShape {
         /// The time the event bus was created.
         public let creationTime: Date?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// Encryption configuration for an event bus.
         public let encryptionConfiguration: EncryptionConfiguration?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.
         public let name: String?
+        /// Lifecycle state of an event bus.   CREATING: Bus creation is in progress.   CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.   ACTIVE: Bus is fully operational and can accept events.   UPDATING: Bus update is in progress.   UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.   DELETING: Bus deletion is actively in progress.   DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.
         public let state: BusState?
+        /// Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.
         public let stateReason: String?
+        /// Event storage configuration of an event bus, as returned on reads.
         public let storageConfiguration: StorageConfigurationOutput?
 
         @inlinable
@@ -431,11 +644,17 @@ extension EventBridgeV2 {
     }
 
     public struct CreateEventSourceRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.
         public let clientToken: String?
+        /// Discriminated EventSource configuration. Exactly one variant must be set.
         public let configuration: EventSourceConfiguration
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String
+        /// EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.
         public let name: String
+        /// Tags attached to a resource, as key-value pairs.
         public let tags: [String: String]?
 
         @inlinable
@@ -484,16 +703,23 @@ extension EventBridgeV2 {
     public struct CreateEventSourceResponse: AWSDecodableShape {
         /// The time the EventSource was created.
         public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.
         public let eventSourceArn: String?
+        /// Values EventBridge generated for this EventSource type, such as a webhook's URL and the ARN of its secret. Absent for EventSource types that have no generated values.
+        public let eventSourceDetails: EventSourceDetails?
+        /// EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.
         public let name: String?
+        /// Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.
         public let state: EventSourceState?
 
         @inlinable
-        public init(creationTime: Date? = nil, eventBusArn: String? = nil, eventSourceArn: String? = nil, name: String? = nil, state: EventSourceState? = nil) {
+        public init(creationTime: Date? = nil, eventBusArn: String? = nil, eventSourceArn: String? = nil, eventSourceDetails: EventSourceDetails? = nil, name: String? = nil, state: EventSourceState? = nil) {
             self.creationTime = creationTime
             self.eventBusArn = eventBusArn
             self.eventSourceArn = eventSourceArn
+            self.eventSourceDetails = eventSourceDetails
             self.name = name
             self.state = state
         }
@@ -502,28 +728,44 @@ extension EventBridgeV2 {
             case creationTime = "CreationTime"
             case eventBusArn = "EventBusArn"
             case eventSourceArn = "EventSourceArn"
+            case eventSourceDetails = "EventSourceDetails"
             case name = "Name"
             case state = "State"
         }
     }
 
     public struct CreateSubscriberRequest: AWSEncodableShape {
+        /// Batching configuration for a subscriber.
         public let batchConfiguration: BatchConfiguration?
+        /// Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.
         public let clientToken: String?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String
+        /// Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty FilterConfiguration:{} clears the existing filter. Any non-empty shape (including {Language:X} without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.
         public let filterConfiguration: FilterConfiguration?
+        /// Configuration for how the subscriber invokes its target.
         public let invokeConfiguration: InvokeConfiguration
+        /// Log configuration for a subscriber.
         public let logConfiguration: LogConfiguration?
+        /// Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
         public let name: String
+        /// On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.
         public let onFailureConfiguration: OnFailureConfiguration?
+        /// Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
         public let pointInTimeConfiguration: PointInTimeConfiguration?
+        /// Retry policy for a subscriber.
         public let retryPolicy: RetryPolicy?
+        /// Starting position for a subscriber.
         public let startingPosition: StartingPosition?
+        /// Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
         public let state: SubscriberState?
+        /// Tags attached to a resource, as key-value pairs.
         public let tags: [String: String]?
-        /// Not applicable to universal (aws-sdk) targets, whose input transformation is UniversalTargetParameters.Input; a Transformer on such a target is rejected.
+        /// Transformer configuration for a subscriber.
         public let transformer: Transformer?
+        /// Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.
         public let type: OrderingType?
 
         @inlinable
@@ -594,16 +836,24 @@ extension EventBridgeV2 {
     public struct CreateSubscriberResponse: AWSDecodableShape {
         /// The time the subscriber was created.
         public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
         public let name: String?
+        /// Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
         public let pointInTimeConfiguration: PointInTimeConfiguration?
+        /// Starting position for a subscriber.
         public let startingPosition: StartingPosition?
+        /// Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
         public let state: SubscriberState?
+        /// The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
         public let subscriberArn: String?
+        public let subscriberDetails: SubscriberDetails?
+        /// Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.
         public let type: OrderingType?
 
         @inlinable
-        public init(creationTime: Date? = nil, eventBusArn: String? = nil, name: String? = nil, pointInTimeConfiguration: PointInTimeConfiguration? = nil, startingPosition: StartingPosition? = nil, state: SubscriberState? = nil, subscriberArn: String? = nil, type: OrderingType? = nil) {
+        public init(creationTime: Date? = nil, eventBusArn: String? = nil, name: String? = nil, pointInTimeConfiguration: PointInTimeConfiguration? = nil, startingPosition: StartingPosition? = nil, state: SubscriberState? = nil, subscriberArn: String? = nil, subscriberDetails: SubscriberDetails? = nil, type: OrderingType? = nil) {
             self.creationTime = creationTime
             self.eventBusArn = eventBusArn
             self.name = name
@@ -611,6 +861,7 @@ extension EventBridgeV2 {
             self.startingPosition = startingPosition
             self.state = state
             self.subscriberArn = subscriberArn
+            self.subscriberDetails = subscriberDetails
             self.type = type
         }
 
@@ -622,11 +873,13 @@ extension EventBridgeV2 {
             case startingPosition = "StartingPosition"
             case state = "State"
             case subscriberArn = "SubscriberArn"
+            case subscriberDetails = "SubscriberDetails"
             case type = "Type"
         }
     }
 
     public struct DeduplicationConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// How duplicate events are detected: by a hash of the event content (CONTENT_BASED). To deduplicate by a caller-supplied token instead, omit DeduplicationConfiguration and set DeduplicationId on each entry.
         public let deduplicationType: DeduplicationType
 
         @inlinable
@@ -640,6 +893,7 @@ extension EventBridgeV2 {
     }
 
     public struct DeleteEventBusRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String
 
         @inlinable
@@ -663,6 +917,7 @@ extension EventBridgeV2 {
     }
 
     public struct DeleteEventSourceRequest: AWSEncodableShape {
+        /// EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.
         public let eventSourceArn: String
 
         @inlinable
@@ -673,7 +928,7 @@ extension EventBridgeV2 {
         public func validate(name: String) throws {
             try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, max: 1011)
             try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, min: 1)
-            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):event-sourcev2\\/(aws\\.service|aws\\.partner)\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
+            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):event-sourcev2\\/(aws\\.service|aws\\.partner|webhook)\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -686,23 +941,11 @@ extension EventBridgeV2 {
     }
 
     public struct DeleteResourcePolicyRequest: AWSEncodableShape {
-        /// The delete succeeds only if the named policy's current revision ID matches
-        /// this value; if it differs or the policy does not exist, the operation fails
-        /// with ConflictException. The "NO_POLICY" sentinel is not valid here. When
-        /// omitted, deleting an absent policy is an idempotent success. Supplying this
-        /// value makes the delete non-idempotent: once it succeeds the expected
-        /// revision no longer exists, so retrying an unanswered request fails with
-        /// ConflictException even though the policy was deleted. To establish the
-        /// outcome, read the policy back: ResourceNotFoundException means the delete
-        /// took effect.
+        /// The delete succeeds only if the named policy's current revision ID matches this value; if it differs or the policy does not exist, the operation fails with ConflictException. The "NO_POLICY" sentinel is not valid here. When omitted, deleting an absent policy is an idempotent success. Supplying this value makes the delete non-idempotent: once it succeeds the expected revision no longer exists, so retrying an unanswered request fails with ConflictException even though the policy was deleted. To establish the outcome, read the policy back: ResourceNotFoundException means the delete took effect.
         public let expectedRevisionId: String?
-        /// Which named policy to delete. Defaults to "default" when omitted (a delete AWS
-        /// Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead).
-        /// The two writers are exclusive in both directions — only Resource Access Manager can
-        /// delete "AWS_RAM", and only the bus owner can delete "default" — so naming the other
-        /// party's policy fails with AccessDeniedException. A well-formed name that is neither
-        /// of the two fails with InvalidInputException.
+        /// Which named policy to delete. Defaults to "default" when omitted (a delete AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can delete "AWS_RAM", and only the bus owner can delete "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.
         public let policyName: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let resourceArn: String
 
         @inlinable
@@ -745,6 +988,7 @@ extension EventBridgeV2 {
     }
 
     public struct DeleteSubscriberRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
         public let subscriberArn: String
 
         @inlinable
@@ -768,6 +1012,7 @@ extension EventBridgeV2 {
     }
 
     public struct DescribeEventBusRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String
 
         @inlinable
@@ -789,14 +1034,21 @@ extension EventBridgeV2 {
     public struct DescribeEventBusResponse: AWSDecodableShape {
         /// The time the event bus was created.
         public let creationTime: Date?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// Encryption configuration for an event bus.
         public let encryptionConfiguration: EncryptionConfiguration?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
         /// The time the event bus was last modified.
         public let lastModifiedTime: Date?
+        /// Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.
         public let name: String?
+        /// Lifecycle state of an event bus.   CREATING: Bus creation is in progress.   CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.   ACTIVE: Bus is fully operational and can accept events.   UPDATING: Bus update is in progress.   UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.   DELETING: Bus deletion is actively in progress.   DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.
         public let state: BusState?
+        /// Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.
         public let stateReason: String?
+        /// Event storage configuration of an event bus, as returned on reads.
         public let storageConfiguration: StorageConfigurationOutput?
 
         @inlinable
@@ -826,6 +1078,7 @@ extension EventBridgeV2 {
     }
 
     public struct DescribeEventSourceRequest: AWSEncodableShape {
+        /// EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.
         public let eventSourceArn: String
 
         @inlinable
@@ -836,7 +1089,7 @@ extension EventBridgeV2 {
         public func validate(name: String) throws {
             try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, max: 1011)
             try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, min: 1)
-            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):event-sourcev2\\/(aws\\.service|aws\\.partner)\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
+            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):event-sourcev2\\/(aws\\.service|aws\\.partner|webhook)\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -845,30 +1098,35 @@ extension EventBridgeV2 {
     }
 
     public struct DescribeEventSourceResponse: AWSDecodableShape {
+        /// Discriminated EventSource configuration. Exactly one variant must be set.
         public let configuration: EventSourceConfiguration?
         /// The time the EventSource was created.
         public let creationTime: Date?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.
         public let eventSourceArn: String?
+        /// Values EventBridge generated for this EventSource type, such as a webhook's URL and the ARN of its secret. Absent for EventSource types that have no generated values.
+        public let eventSourceDetails: EventSourceDetails?
         /// The time the EventSource was last modified.
         public let lastModifiedTime: Date?
+        /// EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.
         public let name: String?
-        /// True when the bus owner has withdrawn this EventSource. Present only when true, so an
-        /// absent member means the EventSource is not revoked. Revocation is terminal: it never
-        /// returns to false. Mutating operations on a revoked EventSource fail with
-        /// InvalidStateException, except DeleteEventSource, which stays available so a revoked
-        /// EventSource can still be cleaned up.
+        /// True when the bus owner has withdrawn this EventSource. Present only when true, so an absent member means the EventSource is not revoked. Revocation is terminal: it never returns to false. Mutating operations on a revoked EventSource fail with InvalidStateException, except DeleteEventSource, which stays available so a revoked EventSource can still be cleaned up.
         public let revoked: Bool?
+        /// Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.
         public let state: EventSourceState?
 
         @inlinable
-        public init(configuration: EventSourceConfiguration? = nil, creationTime: Date? = nil, description: String? = nil, eventBusArn: String? = nil, eventSourceArn: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, revoked: Bool? = nil, state: EventSourceState? = nil) {
+        public init(configuration: EventSourceConfiguration? = nil, creationTime: Date? = nil, description: String? = nil, eventBusArn: String? = nil, eventSourceArn: String? = nil, eventSourceDetails: EventSourceDetails? = nil, lastModifiedTime: Date? = nil, name: String? = nil, revoked: Bool? = nil, state: EventSourceState? = nil) {
             self.configuration = configuration
             self.creationTime = creationTime
             self.description = description
             self.eventBusArn = eventBusArn
             self.eventSourceArn = eventSourceArn
+            self.eventSourceDetails = eventSourceDetails
             self.lastModifiedTime = lastModifiedTime
             self.name = name
             self.revoked = revoked
@@ -881,6 +1139,7 @@ extension EventBridgeV2 {
             case description = "Description"
             case eventBusArn = "EventBusArn"
             case eventSourceArn = "EventSourceArn"
+            case eventSourceDetails = "EventSourceDetails"
             case lastModifiedTime = "LastModifiedTime"
             case name = "Name"
             case revoked = "Revoked"
@@ -889,6 +1148,7 @@ extension EventBridgeV2 {
     }
 
     public struct DescribeSubscriberRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
         public let subscriberArn: String
 
         @inlinable
@@ -908,35 +1168,46 @@ extension EventBridgeV2 {
     }
 
     public struct DescribeSubscriberResponse: AWSDecodableShape {
+        /// Batching configuration for a subscriber.
         public let batchConfiguration: BatchConfiguration?
         /// The time the subscriber was created.
         public let creationTime: Date?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty FilterConfiguration:{} clears the existing filter. Any non-empty shape (including {Language:X} without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.
         public let filterConfiguration: FilterConfiguration?
+        /// Configuration for how the subscriber invokes its target.
         public let invokeConfiguration: InvokeConfiguration?
         /// The time the subscriber was last modified.
         public let lastModifiedTime: Date?
+        /// Log configuration for a subscriber.
         public let logConfiguration: LogConfiguration?
+        /// Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
         public let name: String?
+        /// On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.
         public let onFailureConfiguration: OnFailureConfiguration?
+        /// Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
         public let pointInTimeConfiguration: PointInTimeConfiguration?
+        /// Retry policy for a subscriber.
         public let retryPolicy: RetryPolicy?
-        /// True when the bus owner has revoked this subscriber. Present only when true, so an
-        /// absent member means the subscriber is not revoked. Revocation is terminal: it never
-        /// returns to false. Mutating operations on a revoked subscriber fail with
-        /// InvalidStateException, except DeleteSubscriber, which stays available so a revoked
-        /// subscriber can still be cleaned up.
+        /// True when the bus owner has revoked this subscriber. Present only when true, so an absent member means the subscriber is not revoked. Revocation is terminal: it never returns to false. Mutating operations on a revoked subscriber fail with InvalidStateException, except DeleteSubscriber, which stays available so a revoked subscriber can still be cleaned up.
         public let revoked: Bool?
+        /// Starting position for a subscriber.
         public let startingPosition: StartingPosition?
+        /// Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
         public let state: SubscriberState?
+        /// The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
         public let subscriberArn: String?
-        /// Absent for universal (aws-sdk) targets, whose input transformation is UniversalTargetParameters.Input.
+        public let subscriberDetails: SubscriberDetails?
+        /// Transformer configuration for a subscriber.
         public let transformer: Transformer?
+        /// Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.
         public let type: OrderingType?
 
         @inlinable
-        public init(batchConfiguration: BatchConfiguration? = nil, creationTime: Date? = nil, description: String? = nil, eventBusArn: String? = nil, filterConfiguration: FilterConfiguration? = nil, invokeConfiguration: InvokeConfiguration? = nil, lastModifiedTime: Date? = nil, logConfiguration: LogConfiguration? = nil, name: String? = nil, onFailureConfiguration: OnFailureConfiguration? = nil, pointInTimeConfiguration: PointInTimeConfiguration? = nil, retryPolicy: RetryPolicy? = nil, revoked: Bool? = nil, startingPosition: StartingPosition? = nil, state: SubscriberState? = nil, subscriberArn: String? = nil, transformer: Transformer? = nil, type: OrderingType? = nil) {
+        public init(batchConfiguration: BatchConfiguration? = nil, creationTime: Date? = nil, description: String? = nil, eventBusArn: String? = nil, filterConfiguration: FilterConfiguration? = nil, invokeConfiguration: InvokeConfiguration? = nil, lastModifiedTime: Date? = nil, logConfiguration: LogConfiguration? = nil, name: String? = nil, onFailureConfiguration: OnFailureConfiguration? = nil, pointInTimeConfiguration: PointInTimeConfiguration? = nil, retryPolicy: RetryPolicy? = nil, revoked: Bool? = nil, startingPosition: StartingPosition? = nil, state: SubscriberState? = nil, subscriberArn: String? = nil, subscriberDetails: SubscriberDetails? = nil, transformer: Transformer? = nil, type: OrderingType? = nil) {
             self.batchConfiguration = batchConfiguration
             self.creationTime = creationTime
             self.description = description
@@ -953,6 +1224,7 @@ extension EventBridgeV2 {
             self.startingPosition = startingPosition
             self.state = state
             self.subscriberArn = subscriberArn
+            self.subscriberDetails = subscriberDetails
             self.transformer = transformer
             self.type = type
         }
@@ -974,12 +1246,14 @@ extension EventBridgeV2 {
             case startingPosition = "StartingPosition"
             case state = "State"
             case subscriberArn = "SubscriberArn"
+            case subscriberDetails = "SubscriberDetails"
             case transformer = "Transformer"
             case type = "Type"
         }
     }
 
     public struct EncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Identifier of the AWS KMS customer managed key used to encrypt events: a key ID, key ARN, alias name, or alias ARN. When absent, events are encrypted with an AWS owned key.
         public let kmsKeyIdentifier: String?
 
         @inlinable
@@ -1000,13 +1274,19 @@ extension EventBridgeV2 {
     public struct EventBusSummary: AWSDecodableShape {
         /// The time the event bus was created.
         public let creationTime: Date?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// AWS Account Id.
         public let eventBusAccountId: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
         /// The time the event bus was last modified.
         public let lastModifiedTime: Date?
+        /// Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.
         public let name: String?
+        /// Lifecycle state of an event bus.   CREATING: Bus creation is in progress.   CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.   ACTIVE: Bus is fully operational and can accept events.   UPDATING: Bus update is in progress.   UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.   DELETING: Bus deletion is actively in progress.   DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.
         public let state: BusState?
+        /// Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.
         public let stateReason: String?
 
         @inlinable
@@ -1060,11 +1340,9 @@ extension EventBridgeV2 {
     }
 
     public struct EventBusV2SystemMetadata: AWSEncodableShape & AWSDecodableShape {
-        /// Deduplication ID for FIFO deduplication on the downstream bus. Accepts a
-        /// literal or a JSONata expression.
+        /// Deduplication ID for FIFO deduplication on the downstream bus. Accepts a literal or a JSONata expression.
         public let deduplicationId: String?
-        /// Event group ID for FIFO ordering on the downstream bus. Accepts a literal
-        /// or a JSONata expression.
+        /// Event group ID for FIFO ordering on the downstream bus. Accepts a literal or a JSONata expression.
         public let eventGroupId: String?
 
         @inlinable
@@ -1079,20 +1357,38 @@ extension EventBridgeV2 {
         }
     }
 
+    public struct EventSourceDetails: AWSDecodableShape {
+        /// Values generated for a webhook EventSource.
+        public let webhookDetails: WebhookDetails?
+
+        @inlinable
+        public init(webhookDetails: WebhookDetails? = nil) {
+            self.webhookDetails = webhookDetails
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case webhookDetails = "WebhookDetails"
+        }
+    }
+
     public struct EventSourceSummary: AWSDecodableShape {
         /// The time the EventSource was created.
         public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// AWS Account Id.
         public let eventSourceAccountId: String?
+        /// EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.
         public let eventSourceArn: String?
         /// The time the EventSource was last modified.
         public let lastModifiedTime: Date?
+        /// EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.
         public let name: String?
-        /// True when the bus owner has withdrawn this EventSource. Present only when true, so a bus
-        /// owner listing EventSources sees at a glance which ones they revoked. See
-        /// DescribeEventSourceResponse$Revoked.
+        /// True when the bus owner has withdrawn this EventSource. Present only when true, so a bus owner listing EventSources sees at a glance which ones they revoked. See DescribeEventSourceResponse$Revoked.
         public let revoked: Bool?
+        /// Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.
         public let state: EventSourceState?
+        /// Origin type of an EventSource.   AWS_SERVICE_EVENTS - Events from an AWS service.   PARTNER_EVENTS - Events from a partner event source.   WEBHOOK_EVENTS - Events that a third-party provider sends to a webhook URL.
         public let type: EventSourceType?
 
         @inlinable
@@ -1122,7 +1418,9 @@ extension EventBridgeV2 {
     }
 
     public struct Filter: AWSEncodableShape & AWSDecodableShape {
+        /// An event pattern, as a JSON string, that selects which events match.
         public let pattern: String
+        /// Scope of a filter pattern within a FilterConfiguration.
         public let scope: FilterScope
 
         @inlinable
@@ -1142,6 +1440,7 @@ extension EventBridgeV2 {
     }
 
     public struct FilterConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// List of filters. An event must match every filter to be delivered.
         public let filters: [Filter]?
         /// Defaults to EVENT_BRIDGE_PATTERN when not specified.
         public let language: FilterLanguage?
@@ -1167,13 +1466,9 @@ extension EventBridgeV2 {
     }
 
     public struct GetResourcePolicyRequest: AWSEncodableShape {
-        /// Which named policy to read. Defaults to "default" when omitted (a read AWS Resource Access
-        /// Manager makes on the owner's behalf resolves to "AWS_RAM" instead). Unlike writing, neither
-        /// name is reserved on a read: the bus owner can read both. There is no fallback between the
-        /// two, so a bus shared only through Resource Access Manager fails with
-        /// ResourceNotFoundException until "AWS_RAM" is named explicitly. A well-formed name that is
-        /// neither of the two fails with InvalidInputException.
+        /// Which named policy to read. Defaults to "default" when omitted (a read AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). Unlike writing, neither name is reserved on a read: the bus owner can read both. There is no fallback between the two, so a bus shared only through Resource Access Manager fails with ResourceNotFoundException until "AWS_RAM" is named explicitly. A well-formed name that is neither of the two fails with InvalidInputException.
         public let policyName: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let resourceArn: String
 
         @inlinable
@@ -1198,9 +1493,13 @@ extension EventBridgeV2 {
     }
 
     public struct GetResourcePolicyResponse: AWSDecodableShape {
+        /// A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.
         public let policyDocument: String
+        /// Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by AWS Resource Access Manager). Any other value is rejected.
         public let policyName: String
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let resourceArn: String
+        /// Revision ID of a resource policy. A new revision ID is generated on every successful write.
         public let revisionId: String
 
         @inlinable
@@ -1220,11 +1519,13 @@ extension EventBridgeV2 {
     }
 
     public struct HttpParameters: AWSEncodableShape & AWSDecodableShape {
+        /// Map of HTTP header names to values, sent with the request to an HTTP target.
         public let headerParameters: [String: String]?
-        /// Timeout in seconds for each invocation of the target (1-30). String-typed
-        /// (not integer) so the value may be a JSONata expression.
+        /// Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression.
         public let invocationTimeoutSeconds: String?
+        /// Values substituted, in order, for the path-parameter placeholders in an HTTP target's endpoint path.
         public let pathParameterValues: [String]?
+        /// Map of query-string parameter names to values, appended to the request to an HTTP target.
         public let queryStringParameters: [String: String]?
 
         @inlinable
@@ -1265,25 +1566,36 @@ extension EventBridgeV2 {
     }
 
     public struct InvokeConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Parameters for forwarding events to another EventBridge event bus.
         public let eventBusV2Parameters: EventBusV2Parameters?
+        /// HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.
         public let httpParameters: HttpParameters?
+        /// Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.partitionKey %}").
         public let kinesisParameters: KinesisParameters?
+        /// Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a JSONata expression (e.g. "{% $events.Data.qualifier %}").
         public let lambdaParameters: LambdaParameters?
-        /// IAM role the service assumes to invoke the target. Must belong to the
-        /// calling account.
+        /// MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.
+        public let mskParameters: MskParameters?
+        /// IAM role the service assumes to invoke the target. Must belong to the calling account.
         public let roleArn: String
+        /// SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.groupId %}").
         public let snsParameters: SnsParameters?
+        /// SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.groupId %}").
         public let sqsParameters: SqsParameters?
+        /// Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution API. Every string member accepts a literal or a JSONata expression (e.g. "{% $events.Data.executionName %}").
         public let stepFunctionsParameters: StepFunctionsParameters?
+        /// ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and the USI form omits region and account.
         public let targetArn: String
+        /// Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format arn:aws:events:::aws-sdk:{service}:{apiAction}
         public let universalTargetParameters: UniversalTargetParameters?
 
         @inlinable
-        public init(eventBusV2Parameters: EventBusV2Parameters? = nil, httpParameters: HttpParameters? = nil, kinesisParameters: KinesisParameters? = nil, lambdaParameters: LambdaParameters? = nil, roleArn: String, snsParameters: SnsParameters? = nil, sqsParameters: SqsParameters? = nil, stepFunctionsParameters: StepFunctionsParameters? = nil, targetArn: String, universalTargetParameters: UniversalTargetParameters? = nil) {
+        public init(eventBusV2Parameters: EventBusV2Parameters? = nil, httpParameters: HttpParameters? = nil, kinesisParameters: KinesisParameters? = nil, lambdaParameters: LambdaParameters? = nil, mskParameters: MskParameters? = nil, roleArn: String, snsParameters: SnsParameters? = nil, sqsParameters: SqsParameters? = nil, stepFunctionsParameters: StepFunctionsParameters? = nil, targetArn: String, universalTargetParameters: UniversalTargetParameters? = nil) {
             self.eventBusV2Parameters = eventBusV2Parameters
             self.httpParameters = httpParameters
             self.kinesisParameters = kinesisParameters
             self.lambdaParameters = lambdaParameters
+            self.mskParameters = mskParameters
             self.roleArn = roleArn
             self.snsParameters = snsParameters
             self.sqsParameters = sqsParameters
@@ -1295,6 +1607,7 @@ extension EventBridgeV2 {
         public func validate(name: String) throws {
             try self.eventBusV2Parameters?.validate(name: "\(name).eventBusV2Parameters")
             try self.httpParameters?.validate(name: "\(name).httpParameters")
+            try self.mskParameters?.validate(name: "\(name).mskParameters")
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 1600)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
@@ -1311,6 +1624,7 @@ extension EventBridgeV2 {
             case httpParameters = "HttpParameters"
             case kinesisParameters = "KinesisParameters"
             case lambdaParameters = "LambdaParameters"
+            case mskParameters = "MskParameters"
             case roleArn = "RoleArn"
             case snsParameters = "SnsParameters"
             case sqsParameters = "SqsParameters"
@@ -1355,14 +1669,11 @@ extension EventBridgeV2 {
     public struct LambdaParameters: AWSEncodableShape & AWSDecodableShape {
         /// Durable execution name. Accepts a JSONata expression.
         public let durableExecutionName: String?
-        /// Timeout in seconds for each invocation of the target. String-typed so the value
-        /// may be a JSONata expression.
+        /// Timeout in seconds for each invocation of the target. String-typed so the value may be a JSONata expression.
         public let invocationTimeoutSeconds: String?
-        /// Lambda invocation type. EVENT invokes the function asynchronously; REQUEST_RESPONSE waits for
-        /// its result.
+        /// Lambda invocation type. EVENT invokes the function asynchronously; REQUEST_RESPONSE waits for its result.
         public let invocationType: InvocationType?
-        /// Lambda qualifier: $LATEST, $LATEST.PUBLISHED, a numeric version, or an alias. Accepts a
-        /// JSONata expression.
+        /// Lambda qualifier: $LATEST, $LATEST.PUBLISHED, a numeric version, or an alias. Accepts a JSONata expression.
         public let qualifier: String?
         /// Tenant identifier. Accepts a JSONata expression.
         public let tenantId: String?
@@ -1386,9 +1697,13 @@ extension EventBridgeV2 {
     }
 
     public struct ListEventBusesRequest: AWSEncodableShape {
+        /// AWS Account Id.
         public let eventBusAccountId: String?
+        /// Maximum number of results to return in one page of a List operation.
         public let maxResults: Int?
+        /// Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.
         public let namePrefix: String?
+        /// Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
         public let nextToken: String?
 
         @inlinable
@@ -1421,7 +1736,9 @@ extension EventBridgeV2 {
     }
 
     public struct ListEventBusesResponse: AWSDecodableShape {
+        /// List of event bus summaries.
         public let eventBuses: [EventBusSummary]?
+        /// Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
         public let nextToken: String?
 
         @inlinable
@@ -1437,9 +1754,13 @@ extension EventBridgeV2 {
     }
 
     public struct ListEventSourcesRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// Maximum number of results to return in one page of a List operation.
         public let maxResults: Int?
+        /// EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.
         public let namePrefix: String?
+        /// Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
         public let nextToken: String?
 
         @inlinable
@@ -1472,7 +1793,9 @@ extension EventBridgeV2 {
     }
 
     public struct ListEventSourcesResponse: AWSDecodableShape {
+        /// List of EventSource summaries.
         public let eventSources: [EventSourceSummary]?
+        /// Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
         public let nextToken: String?
 
         @inlinable
@@ -1488,8 +1811,11 @@ extension EventBridgeV2 {
     }
 
     public struct ListResourcePoliciesRequest: AWSEncodableShape {
+        /// Maximum number of results to return in one page of a List operation.
         public let maxResults: Int?
+        /// Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
         public let nextToken: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let resourceArn: String
 
         @inlinable
@@ -1517,7 +1843,9 @@ extension EventBridgeV2 {
     }
 
     public struct ListResourcePoliciesResponse: AWSDecodableShape {
+        /// Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
         public let nextToken: String?
+        /// List of resource policy summaries.
         public let policySummaries: [ResourcePolicySummary]?
 
         @inlinable
@@ -1533,9 +1861,13 @@ extension EventBridgeV2 {
     }
 
     public struct ListSubscribersRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// Maximum number of results to return in one page of a List operation.
         public let maxResults: Int?
+        /// Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
         public let namePrefix: String?
+        /// Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
         public let nextToken: String?
 
         @inlinable
@@ -1568,7 +1900,9 @@ extension EventBridgeV2 {
     }
 
     public struct ListSubscribersResponse: AWSDecodableShape {
+        /// Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
         public let nextToken: String?
+        /// List of subscriber summaries.
         public let subscribers: [SubscriberSummary]?
 
         @inlinable
@@ -1584,6 +1918,7 @@ extension EventBridgeV2 {
     }
 
     public struct ListTagsForResourceRequest: AWSEncodableShape {
+        /// ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.
         public let resourceArn: String
 
         @inlinable
@@ -1594,7 +1929,7 @@ extension EventBridgeV2 {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(event-busv2|subscriber|event-sourcev2\\/(aws\\.service|aws\\.partner))\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(event-busv2|subscriber|event-sourcev2\\/(aws\\.service|aws\\.partner|webhook))\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1603,6 +1938,7 @@ extension EventBridgeV2 {
     }
 
     public struct ListTagsForResourceResponse: AWSDecodableShape {
+        /// Tags attached to a resource, as key-value pairs.
         public let tags: [String: String]?
 
         @inlinable
@@ -1633,9 +1969,94 @@ extension EventBridgeV2 {
         }
     }
 
+    public struct MskDetails: AWSDecodableShape {
+        /// Provisioning state of the connectivity EventBridge sets up to the cluster. Distinct from the subscriber's State, which the customer controls.
+        public let connectivityState: ConnectivityState?
+        /// Why provisioning failed. Present only when ConnectivityState is PROVISION_FAILED.
+        public let stateReason: String?
+        /// ARN of the VPC connection EventBridge uses to reach the cluster. Present only for PRIVATE connectivity, once the connection exists. It is the connection the cluster owner sees through the MSK ListClientVpcConnections API.
+        public let vpcConnectionArn: String?
+
+        @inlinable
+        public init(connectivityState: ConnectivityState? = nil, stateReason: String? = nil, vpcConnectionArn: String? = nil) {
+            self.connectivityState = connectivityState
+            self.stateReason = stateReason
+            self.vpcConnectionArn = vpcConnectionArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectivityState = "ConnectivityState"
+            case stateReason = "StateReason"
+            case vpcConnectionArn = "VpcConnectionArn"
+        }
+    }
+
+    public struct MskHeader: AWSEncodableShape & AWSDecodableShape {
+        /// The header key. Accepts a literal or a JSONata expression.
+        public let key: String
+        /// The header value. Accepts a literal or a JSONata expression.
+        public let value: String?
+
+        @inlinable
+        public init(key: String, value: String? = nil) {
+            self.key = key
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case value = "Value"
+        }
+    }
+
+    public struct MskParameters: AWSEncodableShape & AWSDecodableShape {
+        /// Producer acknowledgement mode. Defaults to ALL.
+        public let acks: MskAcks?
+        /// Producer client.id passed to the Kafka broker. Identifies the producer in broker-side logs, metrics, and quota enforcement. A literal, not a JSONata expression: it is a connection-level setting resolved once when the producer is created, not per event. If you do not set it, EventBridge uses the subscriber ARN.
+        public let clientId: String?
+        /// Producer compression codec applied to the record batch. Defaults to NONE.
+        public let compression: MskCompression?
+        /// How the service connects to the cluster. A cluster can have public access and multi-VPC private connectivity turned on at the same time, so the subscriber names the one to use. That path must be turned on, with IAM access control, on the cluster.
+        public let connectivity: MskConnectivity
+        /// Kafka record headers attached to each produced record.
+        public let headers: [MskHeader]?
+        /// Kafka record key. Accepts a literal or a JSONata expression (e.g. "{% $events.data.customerId %}") resolved once per delivered event; the resolved value selects the destination partition. If you omit it, the producer selects the partition; on an ordered (FIFO) subscriber, EventBridge instead uses the event group ID as the record key to preserve ordering.
+        public let partitionKey: String?
+        /// Name of the Kafka topic events are produced to. Accepts a literal or a JSONata expression resolved once per delivered event.
+        public let topicName: String
+
+        @inlinable
+        public init(acks: MskAcks? = nil, clientId: String? = nil, compression: MskCompression? = nil, connectivity: MskConnectivity, headers: [MskHeader]? = nil, partitionKey: String? = nil, topicName: String) {
+            self.acks = acks
+            self.clientId = clientId
+            self.compression = compression
+            self.connectivity = connectivity
+            self.headers = headers
+            self.partitionKey = partitionKey
+            self.topicName = topicName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 255)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.headers, name: "headers", parent: name, max: 100)
+            try self.validate(self.topicName, name: "topicName", parent: name, max: 8192)
+            try self.validate(self.topicName, name: "topicName", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acks = "Acks"
+            case clientId = "ClientId"
+            case compression = "Compression"
+            case connectivity = "Connectivity"
+            case headers = "Headers"
+            case partitionKey = "PartitionKey"
+            case topicName = "TopicName"
+        }
+    }
+
     public struct OnFailureConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// The ARN of the destination that receives events that could not be delivered.
-        /// An Amazon SQS queue is the supported destination.
+        /// The ARN of the destination that receives events that could not be delivered. An Amazon SQS queue is the supported destination.
         public let arn: String?
 
         @inlinable
@@ -1655,14 +2076,13 @@ extension EventBridgeV2 {
     }
 
     public struct PartnerEventsSourceConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// The destination for events that could not be forwarded, covering both the forwarding
-        /// target and the managed partner event bus.
+        /// The destination for events that could not be forwarded, covering both the forwarding target and the managed partner event bus.
         public let onFailureConfiguration: OnFailureConfiguration?
+        /// Identifier of the AWS KMS customer managed key used to encrypt events: a key ID, key ARN, alias name, or alias ARN. When absent, events are encrypted with an AWS owned key.
         public let partnerBusKmsKeyIdentifier: String?
+        /// ARN of the partner event source to forward. It is a partner-owned resource, so the account segment is empty: arn:aws:events:&lt;region&gt;::event-source/aws.partner/&lt;name&gt;.
         public let partnerEventSourceArn: String
-        /// A filter pattern, as a JSON string, that defines which of the partner event source's
-        /// events are forwarded to the event bus. If no pattern is specified, all events from the
-        /// partner event source are forwarded.
+        /// A filter pattern, as a JSON string, that defines which of the partner event source's events are forwarded to the event bus. If no pattern is specified, all events from the partner event source are forwarded.
         public let pattern: String?
 
         @inlinable
@@ -1716,7 +2136,9 @@ extension EventBridgeV2 {
     public struct PutEventsRequest: AWSEncodableShape {
         /// Request-level deduplication settings, applied to every entry in the batch.
         public let deduplicationConfiguration: DeduplicationConfiguration?
+        /// List of event entries to publish. Must contain at least one entry.
         public let entries: [PutEventsRequestEntry]
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String
 
         @inlinable
@@ -1747,16 +2169,15 @@ extension EventBridgeV2 {
     public struct PutEventsRequestEntry: AWSEncodableShape {
         /// The event payload, as a valid JSON string.
         public let detail: String?
+        /// Free-form detail-type classifying an event within its source.
         public let detailType: String
-        /// ARNs of resources the event concerns. Included in the event delivered to
-        /// subscribers.
+        /// ARNs of resources the event concerns. Included in the event delivered to subscribers.
         public let resources: [String]?
-        /// The source of the event. The `aws.` value prefix is service-reserved and
-        /// cannot be used as a value.
+        /// The source of the event. The aws. value prefix is service-reserved and cannot be used as a value.
         public let source: String
+        /// System metadata for PutEvents entries. ContentType is not applicable (always application/eventbridge+json, set server-side).
         public let systemMetadata: PutEventsSystemMetadata?
-        /// The time the event occurred. Defaults to the time the service receives the
-        /// event when omitted.
+        /// The time the event occurred. Defaults to the time the service receives the event when omitted.
         public let time: Date?
 
         @inlinable
@@ -1792,6 +2213,7 @@ extension EventBridgeV2 {
     }
 
     public struct PutEventsResponse: AWSDecodableShape {
+        /// List of per-entry publish results, in the same order as the request entries.
         public let entries: [PutEventsResultEntry]?
         /// The number of entries in the batch that failed to be published.
         public let failedEntryCount: Int?
@@ -1809,10 +2231,15 @@ extension EventBridgeV2 {
     }
 
     public struct PutEventsResultEntry: AWSDecodableShape {
+        /// Error code if the entry failed.
         public let errorCode: String?
+        /// Error message if the entry failed.
         public let errorMessage: String?
+        /// Unique event ID assigned by the service.
         public let eventId: String?
+        /// Sequence number assigned to the message for ordering within the message group.
         public let sequenceNumber: String?
+        /// Indicates the outcome for a successfully processed publish entry.
         public let successCode: SuccessCode?
 
         @inlinable
@@ -1862,12 +2289,11 @@ extension EventBridgeV2 {
     public struct PutRawEventsRequest: AWSEncodableShape {
         /// Request-level deduplication settings, applied to every entry in the batch.
         public let deduplicationConfiguration: DeduplicationConfiguration?
+        /// List of event entries to publish. Must contain at least one entry.
         public let entries: [PutRawEventsRequestEntry]
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String
-        /// Schema-registry settings for encoding open-format (Avro/Protobuf) events.
-        /// Required for open-format entries; ignored for JSON entries. The registry
-        /// is read with the caller's credentials, so the caller needs read
-        /// access to the registry it references.
+        /// Schema-registry settings for encoding open-format (Avro/Protobuf) events. Required for open-format entries; ignored for JSON entries. The registry is read with the caller's credentials, so the caller needs read access to the registry it references.
         public let schemaRegistryConfiguration: SchemaRegistryConfiguration?
 
         @inlinable
@@ -1932,6 +2358,7 @@ extension EventBridgeV2 {
     }
 
     public struct PutRawEventsResponse: AWSDecodableShape {
+        /// List of per-entry publish results, in the same order as the request entries.
         public let entries: [PutRawEventsResultEntry]?
         /// The number of entries in the batch that failed to be published.
         public let failedEntryCount: Int?
@@ -1979,7 +2406,7 @@ extension EventBridgeV2 {
     }
 
     public struct PutRawEventsSystemMetadata: AWSEncodableShape {
-        /// Content type of the event data (e.g., "application/cloudevents+json").
+        /// Content type of the event data. Valid values: application/json, application/avro, application/protobuf, application/octet-stream.
         public let contentType: String
         /// Deduplication ID for FIFO deduplication.
         public let deduplicationId: String?
@@ -2012,23 +2439,13 @@ extension EventBridgeV2 {
     }
 
     public struct PutResourcePolicyRequest: AWSEncodableShape {
-        /// The write succeeds only if the named policy's current revision ID matches
-        /// this value; a policy that does not exist yet matches only the sentinel
-        /// "NO_POLICY" (create-only). On mismatch the operation fails with
-        /// ConflictException. When omitted, the write is unconditional. Every attempt
-        /// stores a newly generated revision ID, so retrying an unanswered request can
-        /// conflict with the caller's own earlier attempt; read the policy back and
-        /// compare it with the one you intended before treating a conflict as another
-        /// writer's change.
+        /// The write succeeds only if the named policy's current revision ID matches this value; a policy that does not exist yet matches only the sentinel "NO_POLICY" (create-only). On mismatch the operation fails with ConflictException. When omitted, the write is unconditional. Every attempt stores a newly generated revision ID, so retrying an unanswered request can conflict with the caller's own earlier attempt; read the policy back and compare it with the one you intended before treating a conflict as another writer's change.
         public let expectedRevisionId: String?
+        /// A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.
         public let policyDocument: String
-        /// Which named policy to write. Defaults to "default", the customer-managed policy,
-        /// when omitted (a write AWS Resource Access Manager makes on the owner's behalf
-        /// resolves to "AWS_RAM" instead). The two writers are exclusive in both directions —
-        /// only Resource Access Manager can write "AWS_RAM", and only the bus owner can write
-        /// "default" — so naming the other party's policy fails with AccessDeniedException.
-        /// A well-formed name that is neither of the two fails with InvalidInputException.
+        /// Which named policy to write. Defaults to "default", the customer-managed policy, when omitted (a write AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can write "AWS_RAM", and only the bus owner can write "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.
         public let policyName: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let resourceArn: String
 
         @inlinable
@@ -2061,7 +2478,9 @@ extension EventBridgeV2 {
     }
 
     public struct PutResourcePolicyResponse: AWSDecodableShape {
+        /// Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by AWS Resource Access Manager). Any other value is rejected.
         public let policyName: String
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let resourceArn: String
         /// Absent when the write removed the policy; a removal produces no new revision.
         public let revisionId: String?
@@ -2081,7 +2500,9 @@ extension EventBridgeV2 {
     }
 
     public struct ResourcePolicySummary: AWSDecodableShape {
+        /// Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by AWS Resource Access Manager). Any other value is rejected.
         public let policyName: String
+        /// Revision ID of a resource policy. A new revision ID is generated on every successful write.
         public let revisionId: String
 
         @inlinable
@@ -2119,6 +2540,7 @@ extension EventBridgeV2 {
     }
 
     public struct RevokeResourceRequest: AWSEncodableShape {
+        /// ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn; buses are not revocable.
         public let arn: String
 
         @inlinable
@@ -2129,7 +2551,7 @@ extension EventBridgeV2 {
         public func validate(name: String) throws {
             try self.validate(self.arn, name: "arn", parent: name, max: 1011)
             try self.validate(self.arn, name: "arn", parent: name, min: 1)
-            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(subscriber|event-sourcev2\\/(aws\\.service|aws\\.partner))\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(subscriber|event-sourcev2\\/(aws\\.service|aws\\.partner|webhook))\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2138,6 +2560,7 @@ extension EventBridgeV2 {
     }
 
     public struct RevokeResourceResponse: AWSDecodableShape {
+        /// ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn; buses are not revocable.
         public let arn: String?
 
         @inlinable
@@ -2147,6 +2570,52 @@ extension EventBridgeV2 {
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
+        }
+    }
+
+    public struct RotateWebhookCredentialsRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.
+        public let clientToken: String?
+        /// The new credential. Set the member that matches the authentication type of the EventSource. If you set a member that does not match the authentication type, EventBridge returns InvalidInputException. If you omit Credential, EventBridge generates a value.
+        public let credential: WebhookCredential?
+        /// The ARN of the webhook EventSource.
+        public let eventSourceArn: String
+
+        @inlinable
+        public init(clientToken: String? = RotateWebhookCredentialsRequest.idempotencyToken(), credential: WebhookCredential? = nil, eventSourceArn: String) {
+            self.clientToken = clientToken
+            self.credential = credential
+            self.eventSourceArn = eventSourceArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\u0021-\\u007E]+$")
+            try self.credential?.validate(name: "\(name).credential")
+            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, max: 1011)
+            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, min: 1)
+            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):event-sourcev2\\/webhook\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case credential = "Credential"
+            case eventSourceArn = "EventSourceArn"
+        }
+    }
+
+    public struct RotateWebhookCredentialsResponse: AWSDecodableShape {
+        /// The ARN of the AWS Secrets Manager secret that holds the credential. It doesn't change when the credential is rotated.
+        public let secretArn: String
+
+        @inlinable
+        public init(secretArn: String) {
+            self.secretArn = secretArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case secretArn = "SecretArn"
         }
     }
 
@@ -2178,8 +2647,7 @@ extension EventBridgeV2 {
     public struct SnsMessageAttributeValue: AWSEncodableShape & AWSDecodableShape {
         /// Base64-encoded literal binary attribute value.
         public let binaryValue: String?
-        /// Attribute data type. Requiredness and the accepted vocabulary belong to SNS, which rejects
-        /// an attribute without a data type on delivery.
+        /// Attribute data type. Requiredness and the accepted vocabulary belong to SNS, which rejects an attribute without a data type on delivery.
         public let dataType: String?
         /// String attribute value. A JSONata expression resolves once per delivered event.
         public let stringValue: String?
@@ -2205,8 +2673,7 @@ extension EventBridgeV2 {
         public let messageDeduplicationId: String?
         /// Message group ID for FIFO topics. Accepts JSONata expression.
         public let messageGroupId: String?
-        /// Per-protocol message formatting mode, forwarded to SNS Publish unchanged. Accepts JSONata
-        /// expression.
+        /// Per-protocol message formatting mode, forwarded to SNS Publish unchanged. Accepts JSONata expression.
         public let messageStructure: String?
         /// Subject line for email protocol subscriptions. Accepts JSONata expression.
         public let subject: String?
@@ -2239,8 +2706,7 @@ extension EventBridgeV2 {
     public struct SqsMessageAttributeValue: AWSEncodableShape & AWSDecodableShape {
         /// Base64-encoded literal binary attribute value.
         public let binaryValue: String?
-        /// Attribute data type. Requiredness, the accepted vocabulary, and any custom label belong to
-        /// SQS, which rejects an attribute without a data type on delivery.
+        /// Attribute data type. Requiredness, the accepted vocabulary, and any custom label belong to SQS, which rejects an attribute without a data type on delivery.
         public let dataType: String?
         /// String attribute value. A JSONata expression resolves once per delivered event.
         public let stringValue: String?
@@ -2260,8 +2726,7 @@ extension EventBridgeV2 {
     }
 
     public struct SqsParameters: AWSEncodableShape & AWSDecodableShape {
-        /// Delay in seconds before the message becomes visible, standard queues only. Accepts JSONata
-        /// expression.
+        /// Delay in seconds before the message becomes visible, standard queues only. Accepts JSONata expression.
         public let delaySeconds: String?
         /// Custom message attributes (name/type/value).
         public let messageAttributes: [String: SqsMessageAttributeValue]?
@@ -2302,8 +2767,7 @@ extension EventBridgeV2 {
     }
 
     public struct StepFunctionsParameters: AWSEncodableShape & AWSDecodableShape {
-        /// Timeout in seconds for each invocation of the target (1-30). String-typed
-        /// (not integer) so the value may be a JSONata expression.
+        /// Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression.
         public let invocationTimeoutSeconds: String?
         /// Selects StartExecution (EVENT) or StartSyncExecution (REQUEST_RESPONSE) at delivery.
         public let invocationType: InvocationType?
@@ -2329,6 +2793,7 @@ extension EventBridgeV2 {
     }
 
     public struct StorageConfiguration: AWSEncodableShape {
+        /// Number of days events are retained on the event bus.
         public let retentionPeriodInDays: Int?
 
         @inlinable
@@ -2347,9 +2812,9 @@ extension EventBridgeV2 {
     }
 
     public struct StorageConfigurationOutput: AWSDecodableShape {
+        /// Number of days events are retained on the event bus.
         public let retentionPeriodInDays: Int?
-        /// The earliest point in time from which stored events are available. Events
-        /// older than this have expired from retention.
+        /// The earliest point in time from which stored events are available. Events older than this have expired from retention.
         public let retentionWindowStartTime: Date?
 
         @inlinable
@@ -2364,21 +2829,40 @@ extension EventBridgeV2 {
         }
     }
 
+    public struct SubscriberDetails: AWSDecodableShape {
+        /// Values EventBridge manages for a subscriber that targets an Amazon MSK cluster.
+        public let mskDetails: MskDetails?
+
+        @inlinable
+        public init(mskDetails: MskDetails? = nil) {
+            self.mskDetails = mskDetails
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mskDetails = "MskDetails"
+        }
+    }
+
     public struct SubscriberSummary: AWSDecodableShape {
         /// The time the subscriber was created.
         public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
         /// The time the subscriber was last modified.
         public let lastModifiedTime: Date?
+        /// Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
         public let name: String?
-        /// True when the bus owner has revoked this subscriber. Present only when true, so a bus
-        /// owner listing subscribers sees at a glance which ones they revoked. See
-        /// DescribeSubscriberResponse$Revoked.
+        /// True when the bus owner has revoked this subscriber. Present only when true, so a bus owner listing subscribers sees at a glance which ones they revoked. See DescribeSubscriberResponse$Revoked.
         public let revoked: Bool?
+        /// Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
         public let state: SubscriberState?
+        /// AWS Account Id.
         public let subscriberAccountId: String?
+        /// The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
         public let subscriberArn: String?
+        /// ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and the USI form omits region and account.
         public let targetArn: String?
+        /// Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.
         public let type: OrderingType?
 
         @inlinable
@@ -2410,7 +2894,9 @@ extension EventBridgeV2 {
     }
 
     public struct TagResourceRequest: AWSEncodableShape {
+        /// ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.
         public let resourceArn: String
+        /// Tags attached to a resource, as key-value pairs.
         public let tags: [String: String]
 
         @inlinable
@@ -2422,7 +2908,7 @@ extension EventBridgeV2 {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(event-busv2|subscriber|event-sourcev2\\/(aws\\.service|aws\\.partner))\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(event-busv2|subscriber|event-sourcev2\\/(aws\\.service|aws\\.partner|webhook))\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
             try self.tags.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -2462,14 +2948,9 @@ extension EventBridgeV2 {
     }
 
     public struct UniversalTargetParameters: AWSEncodableShape & AWSDecodableShape {
-        /// JSON string or JSONata expression that produces the API request.
-        /// Supports {% ... %} JSONata expressions for dynamic values from the event.
+        /// JSON string or JSONata expression that produces the API request. Supports {% ... %} JSONata expressions for dynamic values from the event.
         public let input: String
-        /// Timeout in seconds for each invocation of the target (1-30, default 30).
-        /// Accepts a literal integer or a {% ... %} JSONata expression evaluated against the event
-        /// at invocation time. A JSONata expression is syntax-checked at create time. Resolved values
-        /// outside of the range [1, 30] will be constrained to the nearest bound at delivery time.
-        /// Defaults to 30 seconds when unset.
+        /// Timeout in seconds for each invocation of the target (1-30, default 30). Must be a literal integer; JSONata expressions are not supported for this field. String-typed to match the other targets' timeout fields. Defaults to 30s when unset.
         public let invocationTimeoutSeconds: String?
 
         @inlinable
@@ -2490,7 +2971,9 @@ extension EventBridgeV2 {
     }
 
     public struct UntagResourceRequest: AWSEncodableShape {
+        /// ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.
         public let resourceArn: String
+        /// List of tag keys.
         public let tagKeys: [String]
 
         @inlinable
@@ -2502,7 +2985,7 @@ extension EventBridgeV2 {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(event-busv2|subscriber|event-sourcev2\\/(aws\\.service|aws\\.partner))\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):(event-busv2|subscriber|event-sourcev2\\/(aws\\.service|aws\\.partner|webhook))\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -2522,9 +3005,13 @@ extension EventBridgeV2 {
     }
 
     public struct UpdateEventBusRequest: AWSEncodableShape {
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// Encryption configuration for an event bus.
         public let encryptionConfiguration: EncryptionConfiguration?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String
+        /// Event storage configuration for an event bus.
         public let storageConfiguration: StorageConfiguration?
 
         @inlinable
@@ -2554,14 +3041,21 @@ extension EventBridgeV2 {
     }
 
     public struct UpdateEventBusResponse: AWSDecodableShape {
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// Encryption configuration for an event bus.
         public let encryptionConfiguration: EncryptionConfiguration?
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
         /// The time the event bus was last modified.
         public let lastModifiedTime: Date?
+        /// Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.
         public let name: String?
+        /// Lifecycle state of an event bus.   CREATING: Bus creation is in progress.   CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.   ACTIVE: Bus is fully operational and can accept events.   UPDATING: Bus update is in progress.   UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.   DELETING: Bus deletion is actively in progress.   DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.
         public let state: BusState?
+        /// Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.
         public let stateReason: String?
+        /// Event storage configuration of an event bus, as returned on reads.
         public let storageConfiguration: StorageConfigurationOutput?
 
         @inlinable
@@ -2589,8 +3083,11 @@ extension EventBridgeV2 {
     }
 
     public struct UpdateEventSourceRequest: AWSEncodableShape {
+        /// Discriminated EventSource configuration. Exactly one variant must be set.
         public let configuration: EventSourceConfiguration?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.
         public let eventSourceArn: String
 
         @inlinable
@@ -2606,7 +3103,7 @@ extension EventBridgeV2 {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]*(?![\\s\\S])")
             try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, max: 1011)
             try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, min: 1)
-            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):event-sourcev2\\/(aws\\.service|aws\\.partner)\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
+            try self.validate(self.eventSourceArn, name: "eventSourceArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:events:[a-z][a-z0-9]*(-[a-z0-9]+)*:([0-9]{12}):event-sourcev2\\/(aws\\.service|aws\\.partner|webhook)\\/[A-Za-z0-9][\\.\\-_A-Za-z0-9]{0,255}\\/[a-z0-9]{25}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2617,11 +3114,15 @@ extension EventBridgeV2 {
     }
 
     public struct UpdateEventSourceResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
+        /// EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.
         public let eventSourceArn: String?
         /// The time the EventSource was last modified.
         public let lastModifiedTime: Date?
+        /// EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.
         public let name: String?
+        /// Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.
         public let state: EventSourceState?
 
         @inlinable
@@ -2643,24 +3144,34 @@ extension EventBridgeV2 {
     }
 
     public struct UpdateInvokeConfiguration: AWSEncodableShape {
+        /// Parameters for forwarding events to another EventBridge event bus.
         public let eventBusV2Parameters: EventBusV2Parameters?
+        /// HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.
         public let httpParameters: HttpParameters?
+        /// Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.partitionKey %}").
         public let kinesisParameters: KinesisParameters?
+        /// Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a JSONata expression (e.g. "{% $events.Data.qualifier %}").
         public let lambdaParameters: LambdaParameters?
-        /// IAM role the service assumes to invoke the target. Must belong to the
-        /// calling account.
+        /// MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.
+        public let mskParameters: MskParameters?
+        /// IAM role the service assumes to invoke the target. Must belong to the calling account.
         public let roleArn: String
+        /// SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.groupId %}").
         public let snsParameters: SnsParameters?
+        /// SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.groupId %}").
         public let sqsParameters: SqsParameters?
+        /// Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution API. Every string member accepts a literal or a JSONata expression (e.g. "{% $events.Data.executionName %}").
         public let stepFunctionsParameters: StepFunctionsParameters?
+        /// Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format arn:aws:events:::aws-sdk:{service}:{apiAction}
         public let universalTargetParameters: UniversalTargetParameters?
 
         @inlinable
-        public init(eventBusV2Parameters: EventBusV2Parameters? = nil, httpParameters: HttpParameters? = nil, kinesisParameters: KinesisParameters? = nil, lambdaParameters: LambdaParameters? = nil, roleArn: String, snsParameters: SnsParameters? = nil, sqsParameters: SqsParameters? = nil, stepFunctionsParameters: StepFunctionsParameters? = nil, universalTargetParameters: UniversalTargetParameters? = nil) {
+        public init(eventBusV2Parameters: EventBusV2Parameters? = nil, httpParameters: HttpParameters? = nil, kinesisParameters: KinesisParameters? = nil, lambdaParameters: LambdaParameters? = nil, mskParameters: MskParameters? = nil, roleArn: String, snsParameters: SnsParameters? = nil, sqsParameters: SqsParameters? = nil, stepFunctionsParameters: StepFunctionsParameters? = nil, universalTargetParameters: UniversalTargetParameters? = nil) {
             self.eventBusV2Parameters = eventBusV2Parameters
             self.httpParameters = httpParameters
             self.kinesisParameters = kinesisParameters
             self.lambdaParameters = lambdaParameters
+            self.mskParameters = mskParameters
             self.roleArn = roleArn
             self.snsParameters = snsParameters
             self.sqsParameters = sqsParameters
@@ -2671,6 +3182,7 @@ extension EventBridgeV2 {
         public func validate(name: String) throws {
             try self.eventBusV2Parameters?.validate(name: "\(name).eventBusV2Parameters")
             try self.httpParameters?.validate(name: "\(name).httpParameters")
+            try self.mskParameters?.validate(name: "\(name).mskParameters")
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 1600)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
@@ -2684,6 +3196,7 @@ extension EventBridgeV2 {
             case httpParameters = "HttpParameters"
             case kinesisParameters = "KinesisParameters"
             case lambdaParameters = "LambdaParameters"
+            case mskParameters = "MskParameters"
             case roleArn = "RoleArn"
             case snsParameters = "SnsParameters"
             case sqsParameters = "SqsParameters"
@@ -2693,17 +3206,27 @@ extension EventBridgeV2 {
     }
 
     public struct UpdateSubscriberRequest: AWSEncodableShape {
+        /// Batching configuration for a subscriber.
         public let batchConfiguration: BatchConfiguration?
+        /// Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
         public let description: String?
+        /// Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty FilterConfiguration:{} clears the existing filter. Any non-empty shape (including {Language:X} without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.
         public let filterConfiguration: FilterConfiguration?
+        /// Update-able configuration for how the subscriber invokes its target.
         public let invokeConfiguration: UpdateInvokeConfiguration?
+        /// Log configuration for a subscriber.
         public let logConfiguration: LogConfiguration?
+        /// On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.
         public let onFailureConfiguration: OnFailureConfiguration?
+        /// Position from which delivery resumes when a subscriber is unpaused. Honored only on an UpdateSubscriber call that transitions State from STOPPED to RUNNING (unpause); ignored on any other call and not accepted on Create. Defaults to LAST_PROCESSED when omitted.
         public let resumePosition: ResumePosition?
+        /// Retry policy for a subscriber.
         public let retryPolicy: RetryPolicy?
+        /// Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
         public let state: SubscriberState?
+        /// The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
         public let subscriberArn: String
-        /// Not applicable to universal (aws-sdk) targets, whose input transformation is UniversalTargetParameters.Input; a Transformer on such a target is rejected.
+        /// Transformer configuration for a subscriber.
         public let transformer: Transformer?
 
         @inlinable
@@ -2748,18 +3271,26 @@ extension EventBridgeV2 {
     }
 
     public struct UpdateSubscriberResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) that uniquely identifies an event bus.
         public let eventBusArn: String?
         /// The time the subscriber was last modified.
         public let lastModifiedTime: Date?
+        /// Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
         public let name: String?
+        /// Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
         public let pointInTimeConfiguration: PointInTimeConfiguration?
+        /// Starting position for a subscriber.
         public let startingPosition: StartingPosition?
+        /// Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
         public let state: SubscriberState?
+        /// The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
         public let subscriberArn: String?
+        public let subscriberDetails: SubscriberDetails?
+        /// Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.
         public let type: OrderingType?
 
         @inlinable
-        public init(eventBusArn: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, pointInTimeConfiguration: PointInTimeConfiguration? = nil, startingPosition: StartingPosition? = nil, state: SubscriberState? = nil, subscriberArn: String? = nil, type: OrderingType? = nil) {
+        public init(eventBusArn: String? = nil, lastModifiedTime: Date? = nil, name: String? = nil, pointInTimeConfiguration: PointInTimeConfiguration? = nil, startingPosition: StartingPosition? = nil, state: SubscriberState? = nil, subscriberArn: String? = nil, subscriberDetails: SubscriberDetails? = nil, type: OrderingType? = nil) {
             self.eventBusArn = eventBusArn
             self.lastModifiedTime = lastModifiedTime
             self.name = name
@@ -2767,6 +3298,7 @@ extension EventBridgeV2 {
             self.startingPosition = startingPosition
             self.state = state
             self.subscriberArn = subscriberArn
+            self.subscriberDetails = subscriberDetails
             self.type = type
         }
 
@@ -2778,7 +3310,224 @@ extension EventBridgeV2 {
             case startingPosition = "StartingPosition"
             case state = "State"
             case subscriberArn = "SubscriberArn"
+            case subscriberDetails = "SubscriberDetails"
             case type = "Type"
+        }
+    }
+
+    public struct WebhookBasicHttpAuthConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The password.
+        public let password: String?
+        /// The username.
+        public let username: String?
+
+        @inlinable
+        public init(password: String? = nil, username: String? = nil) {
+            self.password = password
+            self.username = username
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.password, name: "password", parent: name, max: 512)
+            try self.validate(self.password, name: "password", parent: name, min: 6)
+            try self.validate(self.username, name: "username", parent: name, max: 512)
+            try self.validate(self.username, name: "username", parent: name, min: 1)
+            try self.validate(self.username, name: "username", parent: name, pattern: "^[^:\\s]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case password = "Password"
+            case username = "Username"
+        }
+    }
+
+    public struct WebhookDeduplicationConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// How duplicate events are detected.
+        public let deduplicationType: WebhookDeduplicationType
+
+        @inlinable
+        public init(deduplicationType: WebhookDeduplicationType) {
+            self.deduplicationType = deduplicationType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deduplicationType = "DeduplicationType"
+        }
+    }
+
+    public struct WebhookDetails: AWSDecodableShape {
+        /// The ARN of the AWS Secrets Manager secret, in your account, that holds the secret.
+        public let secretArn: String?
+        /// The HTTPS URL to configure in the provider. The URL doesn't change for the life of the EventSource.
+        public let webhookUrl: String?
+
+        @inlinable
+        public init(secretArn: String? = nil, webhookUrl: String? = nil) {
+            self.secretArn = secretArn
+            self.webhookUrl = webhookUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case secretArn = "SecretArn"
+            case webhookUrl = "WebhookUrl"
+        }
+    }
+
+    public struct WebhookEventsSourceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// How the provider authenticates its requests. Exactly one authentication type must be set, and it can't be changed after the EventSource is created.
+        public let authConfiguration: WebhookAuthConfiguration
+        /// Optional. Deduplicates this EventSource's events on the event bus. Omit it to deduplicate nothing.
+        public let deduplicationConfiguration: WebhookDeduplicationConfiguration?
+        /// Optional. The AWS KMS key that encrypts the EventSource's secret in AWS Secrets Manager. Omit it to encrypt the secret with the AWS managed key aws/secretsmanager. A key you supply must be an enabled customer managed key in your account and Region. Changing it re-encrypts the secret under the new key. The previous key can still decrypt the stored versions until the credential is next rotated.
+        public let kmsKeyIdentifier: String?
+        /// Optional. Controls the log records EventBridge delivers for this EventSource's webhook requests. Omit it to deliver no logs. Logs are delivered to the destinations you configure with Amazon CloudWatch Logs vended log delivery.
+        public let logConfiguration: LogConfiguration?
+        /// The HTTP request headers to add to each event's metadata, up to 20. Header names are case-insensitive and can't repeat. Each header is added under its lowercase name. Omit the list to add no headers. Headers that carry credentials or that describe the network path, and the header that carries the static token, can't be listed.
+        public let metadataHttpHeaders: [String]?
+        /// IAM role the service assumes to put the webhook's events on the event bus. Must belong to the calling account.
+        public let roleArn: String
+
+        @inlinable
+        public init(authConfiguration: WebhookAuthConfiguration, deduplicationConfiguration: WebhookDeduplicationConfiguration? = nil, kmsKeyIdentifier: String? = nil, logConfiguration: LogConfiguration? = nil, metadataHttpHeaders: [String]? = nil, roleArn: String) {
+            self.authConfiguration = authConfiguration
+            self.deduplicationConfiguration = deduplicationConfiguration
+            self.kmsKeyIdentifier = kmsKeyIdentifier
+            self.logConfiguration = logConfiguration
+            self.metadataHttpHeaders = metadataHttpHeaders
+            self.roleArn = roleArn
+        }
+
+        public func validate(name: String) throws {
+            try self.authConfiguration.validate(name: "\(name).authConfiguration")
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, max: 2048)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, pattern: "^[a-zA-Z0-9_\\-/:]*$")
+            try self.metadataHttpHeaders?.forEach {
+                try validate($0, name: "metadataHttpHeaders[]", parent: name, max: 128)
+                try validate($0, name: "metadataHttpHeaders[]", parent: name, min: 1)
+                try validate($0, name: "metadataHttpHeaders[]", parent: name, pattern: "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$")
+            }
+            try self.validate(self.metadataHttpHeaders, name: "metadataHttpHeaders", parent: name, max: 20)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 1600)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws(-[a-z0-9]+)*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case authConfiguration = "AuthConfiguration"
+            case deduplicationConfiguration = "DeduplicationConfiguration"
+            case kmsKeyIdentifier = "KmsKeyIdentifier"
+            case logConfiguration = "LogConfiguration"
+            case metadataHttpHeaders = "MetadataHttpHeaders"
+            case roleArn = "RoleArn"
+        }
+    }
+
+    public struct WebhookHmacAuthConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The hash algorithm the provider uses to compute the signature.
+        public let algorithm: WebhookHmacAlgorithm
+        /// The separator between parts of the signature header value, for example a comma for a header value of t=1727816400,v1=&lt;signature&gt;, or a space when the header carries several signatures. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+        public let delimiter: String?
+        /// How the provider encodes the signature in the header.
+        public let encoding: WebhookHmacEncoding
+        /// The name of the header that carries the message ID. Required when SignedMessageComposition is MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY. Requests whose message ID contains a period (.) are rejected. Reserved names are rejected, as described on StaticTokenAuthConfiguration's TokenHttpHeader.
+        public let messageIdHttpHeader: String?
+        /// How the secret is encoded. RAW uses the secret's characters as the signing key. BASE64 decodes the secret first, as providers that follow the Standard Webhooks specification require. The default is RAW.
+        public let secretEncoding: WebhookSecretEncoding?
+        /// The signing key shared with the provider. If you omit it, EventBridge generates one. EventBridge stores the key only in AWS Secrets Manager and never returns it, including from DescribeEventSource. The key must be 16 to 512 bytes; with BASE64 SecretEncoding, this is measured after decoding.
+        public let secretValue: String?
+        /// The name of the header that carries the signature, for example X-Hub-Signature-256. When TimestampHttpHeader names the same header, Delimiter, SignaturePrefix and TimestampPrefix are all required. Reserved names are rejected, as described on StaticTokenAuthConfiguration's TokenHttpHeader.
+        public let signatureHttpHeader: String
+        /// The text that precedes the signature in the header value, for example sha256=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+        public let signaturePrefix: String?
+        /// How the provider assembles the message it signs from the request.   BODY - The request body alone. BODY provides no replay protection.   TIMESTAMP_DOT_BODY - &lt;timestamp&gt;.&lt;body&gt;. Requires TimestampHttpHeader.   MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY - &lt;messageId&gt;.&lt;timestamp&gt;.&lt;body&gt;, as in the Standard Webhooks specification. Requires TimestampHttpHeader and MessageIdHttpHeader.
+        public let signedMessageComposition: WebhookSignedMessageComposition
+        /// The name of the header that carries the request timestamp. Required when SignedMessageComposition is TIMESTAMP_DOT_BODY or MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY, or when TimestampToleranceInSeconds is set. Not allowed when SignedMessageComposition is BODY, because BODY does not sign the timestamp. Reserved names are rejected, as described on StaticTokenAuthConfiguration's TokenHttpHeader.
+        public let timestampHttpHeader: String?
+        /// The text that precedes the timestamp in the header value, for example t=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+        public let timestampPrefix: String?
+        /// The maximum difference, in seconds, allowed between the request timestamp and the time EventBridge receives the request. Requests outside this window are rejected. The default is 300 seconds. Requires TimestampHttpHeader. Not allowed when SignedMessageComposition is BODY, because BODY does not sign the timestamp.
+        public let timestampToleranceInSeconds: Int?
+
+        @inlinable
+        public init(algorithm: WebhookHmacAlgorithm, delimiter: String? = nil, encoding: WebhookHmacEncoding, messageIdHttpHeader: String? = nil, secretEncoding: WebhookSecretEncoding? = nil, secretValue: String? = nil, signatureHttpHeader: String, signaturePrefix: String? = nil, signedMessageComposition: WebhookSignedMessageComposition, timestampHttpHeader: String? = nil, timestampPrefix: String? = nil, timestampToleranceInSeconds: Int? = nil) {
+            self.algorithm = algorithm
+            self.delimiter = delimiter
+            self.encoding = encoding
+            self.messageIdHttpHeader = messageIdHttpHeader
+            self.secretEncoding = secretEncoding
+            self.secretValue = secretValue
+            self.signatureHttpHeader = signatureHttpHeader
+            self.signaturePrefix = signaturePrefix
+            self.signedMessageComposition = signedMessageComposition
+            self.timestampHttpHeader = timestampHttpHeader
+            self.timestampPrefix = timestampPrefix
+            self.timestampToleranceInSeconds = timestampToleranceInSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.delimiter, name: "delimiter", parent: name, max: 64)
+            try self.validate(self.delimiter, name: "delimiter", parent: name, min: 1)
+            try self.validate(self.delimiter, name: "delimiter", parent: name, pattern: "^[\\u0020-\\u007E]+$")
+            try self.validate(self.messageIdHttpHeader, name: "messageIdHttpHeader", parent: name, max: 512)
+            try self.validate(self.messageIdHttpHeader, name: "messageIdHttpHeader", parent: name, min: 1)
+            try self.validate(self.messageIdHttpHeader, name: "messageIdHttpHeader", parent: name, pattern: "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$")
+            try self.validate(self.secretValue, name: "secretValue", parent: name, max: 512)
+            try self.validate(self.secretValue, name: "secretValue", parent: name, min: 6)
+            try self.validate(self.signatureHttpHeader, name: "signatureHttpHeader", parent: name, max: 512)
+            try self.validate(self.signatureHttpHeader, name: "signatureHttpHeader", parent: name, min: 1)
+            try self.validate(self.signatureHttpHeader, name: "signatureHttpHeader", parent: name, pattern: "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$")
+            try self.validate(self.signaturePrefix, name: "signaturePrefix", parent: name, max: 64)
+            try self.validate(self.signaturePrefix, name: "signaturePrefix", parent: name, min: 1)
+            try self.validate(self.signaturePrefix, name: "signaturePrefix", parent: name, pattern: "^[\\u0020-\\u007E]+$")
+            try self.validate(self.timestampHttpHeader, name: "timestampHttpHeader", parent: name, max: 512)
+            try self.validate(self.timestampHttpHeader, name: "timestampHttpHeader", parent: name, min: 1)
+            try self.validate(self.timestampHttpHeader, name: "timestampHttpHeader", parent: name, pattern: "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$")
+            try self.validate(self.timestampPrefix, name: "timestampPrefix", parent: name, max: 64)
+            try self.validate(self.timestampPrefix, name: "timestampPrefix", parent: name, min: 1)
+            try self.validate(self.timestampPrefix, name: "timestampPrefix", parent: name, pattern: "^[\\u0020-\\u007E]+$")
+            try self.validate(self.timestampToleranceInSeconds, name: "timestampToleranceInSeconds", parent: name, max: 900)
+            try self.validate(self.timestampToleranceInSeconds, name: "timestampToleranceInSeconds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case algorithm = "Algorithm"
+            case delimiter = "Delimiter"
+            case encoding = "Encoding"
+            case messageIdHttpHeader = "MessageIdHttpHeader"
+            case secretEncoding = "SecretEncoding"
+            case secretValue = "SecretValue"
+            case signatureHttpHeader = "SignatureHttpHeader"
+            case signaturePrefix = "SignaturePrefix"
+            case signedMessageComposition = "SignedMessageComposition"
+            case timestampHttpHeader = "TimestampHttpHeader"
+            case timestampPrefix = "TimestampPrefix"
+            case timestampToleranceInSeconds = "TimestampToleranceInSeconds"
+        }
+    }
+
+    public struct WebhookStaticTokenAuthConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The token the provider sends in the header. If you omit it, EventBridge generates one. EventBridge stores the token only in AWS Secrets Manager and never returns it, including from DescribeEventSource. EventBridge compares it against the entire header value, so a provider that sends Authorization: Bearer &lt;token&gt; needs SecretValue to include the "Bearer " prefix.
+        public let secretValue: String?
+        /// The name of the header that carries the secret, for example X-Webhook-Secret. Reserved names are rejected: the names EventBridge's edge writes, such as Host and the X-Forwarded-* family, and the hop-by-hop and framing names an HTTP intermediary may rewrite, such as Connection and Content-Length. Authorization is allowed.
+        public let tokenHttpHeader: String
+
+        @inlinable
+        public init(secretValue: String? = nil, tokenHttpHeader: String) {
+            self.secretValue = secretValue
+            self.tokenHttpHeader = tokenHttpHeader
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.secretValue, name: "secretValue", parent: name, max: 512)
+            try self.validate(self.secretValue, name: "secretValue", parent: name, min: 6)
+            try self.validate(self.tokenHttpHeader, name: "tokenHttpHeader", parent: name, max: 512)
+            try self.validate(self.tokenHttpHeader, name: "tokenHttpHeader", parent: name, min: 1)
+            try self.validate(self.tokenHttpHeader, name: "tokenHttpHeader", parent: name, pattern: "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case secretValue = "SecretValue"
+            case tokenHttpHeader = "TokenHttpHeader"
         }
     }
 }
@@ -2789,58 +3538,35 @@ extension EventBridgeV2 {
 public struct EventBridgeV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {
-        /// The caller does not have the permissions required to perform the operation.
-        /// This error is also returned when the operation cannot use the AWS KMS key for
-        /// the event bus.
+        /// The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.
         case accessDeniedException = "AccessDeniedException"
         /// Another change to the resource is already in progress. Retry the request.
         case concurrentModificationException = "ConcurrentModificationException"
-        /// A client-supplied precondition (e.g. ExpectedRevisionId on a resource-policy
-        /// write) did not match the current state of the resource. Retrying the same
-        /// request will fail again; re-read the resource and re-evaluate before retrying.
-        /// A conditional request is not retry-safe on its own. If an earlier attempt
-        /// committed but its response never reached the caller, retrying fails with this
-        /// error, which is indistinguishable from another writer having won. Compare the
-        /// resource's current contents with what the request intended: a successful
-        /// attempt stores a revision ID the caller never saw, so the revision alone
-        /// cannot tell the two apart, but matching contents mean the change took effect.
+        /// A client-supplied precondition (e.g. ExpectedRevisionId on a resource-policy write) did not match the current state of the resource. Retrying the same request will fail again; re-read the resource and re-evaluate before retrying. A conditional request is not retry-safe on its own. If an earlier attempt committed but its response never reached the caller, retrying fails with this error, which is indistinguishable from another writer having won. Compare the resource's current contents with what the request intended: a successful attempt stores a revision ID the caller never saw, so the revision alone cannot tell the two apart, but matching contents mean the change took effect.
         case conflictException = "ConflictException"
-        /// The request reuses the client token of an earlier request with different
-        /// parameters. Use a new client token, or resend the earlier request unchanged.
+        /// The request reuses the client token of an earlier request with different parameters. Use a new client token, or resend the earlier request unchanged.
         case idempotentParameterMismatchException = "IdempotentParameterMismatchException"
         /// The request failed because of an internal service error. Retry the request.
         case internalException = "InternalException"
         /// A request parameter is missing or not valid.
         case invalidInputException = "InvalidInputException"
-        /// The resource is not in a state that allows the operation. For example, an
-        /// event bus that is still being created cannot accept events.
+        /// The resource is not in a state that allows the operation. For example, an event bus that is still being created cannot accept events.
         case invalidStateException = "InvalidStateException"
         /// The request would exceed a service quota for the account.
         case limitExceededException = "LimitExceededException"
-        /// The policy document is larger than the account's resource policy size quota, or
-        /// larger than the service maximum.
+        /// The policy document exceeds the maximum allowed size.
         case policyLengthExceededException = "PolicyLengthExceededException"
-        /// The policy was rejected because it would grant public access to the event bus.
-        /// A statement grants public access when its principal is a wildcard and no
-        /// condition limits the callers to specific AWS accounts or principals. To fix
-        /// it, replace the wildcard principal with specific principals, or add a
-        /// condition that limits the callers to specific AWS accounts. Conditions on
-        /// event content (events:source, events:detail-type, events:Metadata/*) do not
-        /// identify the caller and do not make a wildcard principal non-public. Returned
-        /// only for the "default" policy; the "AWS_RAM" policy is composed by AWS
-        /// Resource Access Manager and never grants public access.
+        /// The policy was rejected because it would grant public access to the event bus. A statement grants public access when its principal is a wildcard and no condition limits the callers to specific AWS accounts or principals. To fix it, replace the wildcard principal with specific principals, or add a condition that limits the callers to specific AWS accounts. Conditions on event content (events:source, events:detail-type, events:Metadata/*) do not identify the caller and do not make a wildcard principal non-public. Returned only for the "default" policy; the "AWS_RAM" policy is composed by AWS Resource Access Manager and never grants public access.
         case publicPolicyException = "PublicPolicyException"
         /// A resource with the same name already exists.
         case resourceAlreadyExistsException = "ResourceAlreadyExistsException"
-        /// The resource is in use and cannot be deleted. For example, an event bus with
-        /// subscribers or event sources cannot be deleted until they are deleted.
+        /// The resource is in use and cannot be deleted. For example, an event bus with subscribers or event sources cannot be deleted until they are deleted.
         case resourceInUseException = "ResourceInUseException"
         /// The resource does not exist.
         case resourceNotFoundException = "ResourceNotFoundException"
         /// The configured schema registry could not be reached. Retry the request.
         case schemaRegistryUnavailableException = "SchemaRegistryUnavailableException"
-        /// The request was throttled because it exceeds a request rate limit. Retry the
-        /// request with backoff.
+        /// The request was throttled because it exceeds a request rate limit. Retry the request with backoff.
         case throttlingException = "ThrottlingException"
     }
 

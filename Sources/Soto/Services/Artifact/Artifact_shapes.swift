@@ -127,7 +127,6 @@ extension Artifact {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var aiOnly: Self { .init(rawValue: "AI_ONLY") }
-        @inlinable public static var fullSupport: Self { .init(rawValue: "FULL_SUPPORT") }
     }
 
     public struct NotificationSubscriptionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -672,7 +671,7 @@ extension Artifact {
         public let status: InquiryStatus
         /// Status message providing additional context.
         public let statusMessage: InquiryStatusMessage
-        /// Support mode for this inquiry. AI_ONLY provides AI-generated responses. FULL_SUPPORT includes human expert review.
+        /// Support mode for this inquiry. AI_ONLY provides AI-generated responses.
         public let supportMode: InquirySupportMode?
         /// Timestamp indicating when the resource was last modified.
         @OptionalCustomCoding<ISO8601DateCoder>

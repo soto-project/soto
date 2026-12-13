@@ -155,6 +155,16 @@ extension OpenSearch {
         @inlinable public static var updating: Self { .init(rawValue: "updating") }
     }
 
+    public struct ClonedBlueGreenScheduledActionType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var automaticCutoverToPrimary: Self { .init(rawValue: "AutomaticCutoverToPrimaryCluster") }
+        @inlinable public static var deletePrimaryCluster: Self { .init(rawValue: "DeletePrimaryCluster") }
+    }
+
     public struct ConfigChangeStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -179,6 +189,27 @@ extension OpenSearch {
 
         @inlinable public static var direct: Self { .init(rawValue: "DIRECT") }
         @inlinable public static var vpcEndpoint: Self { .init(rawValue: "VPC_ENDPOINT") }
+    }
+
+    public struct CutoverStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var completed: Self { .init(rawValue: "Completed") }
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        @inlinable public static var inProgress: Self { .init(rawValue: "InProgress") }
+    }
+
+    public struct CutoverTarget: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var clonedCluster: Self { .init(rawValue: "ClonedCluster") }
+        @inlinable public static var primaryCluster: Self { .init(rawValue: "PrimaryCluster") }
     }
 
     public struct DataSourceAttachmentStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -225,6 +256,15 @@ extension OpenSearch {
         @inlinable public static var capacityOptimized: Self { .init(rawValue: "CapacityOptimized") }
     }
 
+    public struct DeploymentStrategyOverride: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var clonedBlueGreen: Self { .init(rawValue: "ClonedBlueGreen") }
+    }
+
     public struct DescribePackagesFilterName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -237,6 +277,25 @@ extension OpenSearch {
         @inlinable public static var packageOwner: Self { .init(rawValue: "PackageOwner") }
         @inlinable public static var packageStatus: Self { .init(rawValue: "PackageStatus") }
         @inlinable public static var packageType: Self { .init(rawValue: "PackageType") }
+    }
+
+    public struct DiffFieldPolicy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var redacted: Self { .init(rawValue: "redacted") }
+    }
+
+    public struct DiffStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var compared: Self { .init(rawValue: "compared") }
+        @inlinable public static var error: Self { .init(rawValue: "error") }
     }
 
     public struct DomainHealth: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -312,6 +371,16 @@ extension OpenSearch {
         @inlinable public static var verbose: Self { .init(rawValue: "Verbose") }
     }
 
+    public struct EncryptionMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disk: Self { .init(rawValue: "DISK") }
+        @inlinable public static var native: Self { .init(rawValue: "NATIVE") }
+    }
+
     public struct EngineMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -367,6 +436,73 @@ extension OpenSearch {
         @inlinable public static var created: Self { .init(rawValue: "CREATED") }
         @inlinable public static var deleted: Self { .init(rawValue: "DELETED") }
         @inlinable public static var updated: Self { .init(rawValue: "UPDATED") }
+    }
+
+    public struct IngestionInitialScan: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
+    }
+
+    public struct IngestionIssueCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var destinationAccessDenied: Self { .init(rawValue: "DESTINATION_ACCESS_DENIED") }
+        @inlinable public static var destinationResourceNotFound: Self { .init(rawValue: "DESTINATION_RESOURCE_NOT_FOUND") }
+        @inlinable public static var internalServerError: Self { .init(rawValue: "INTERNAL_SERVER_ERROR") }
+        @inlinable public static var sourceAccessDenied: Self { .init(rawValue: "SOURCE_ACCESS_DENIED") }
+        @inlinable public static var sourceResourceNotFound: Self { .init(rawValue: "SOURCE_RESOURCE_NOT_FOUND") }
+    }
+
+    public struct IngestionJobStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var cancelFailed: Self { .init(rawValue: "CANCEL_FAILED") }
+        @inlinable public static var cancelled: Self { .init(rawValue: "CANCELLED") }
+        @inlinable public static var cancelling: Self { .init(rawValue: "CANCELLING") }
+        @inlinable public static var completed: Self { .init(rawValue: "COMPLETED") }
+        @inlinable public static var createFailed: Self { .init(rawValue: "CREATE_FAILED") }
+        @inlinable public static var creating: Self { .init(rawValue: "CREATING") }
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+    }
+
+    public struct IngestionState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var ingestionComplete: Self { .init(rawValue: "INGESTION_COMPLETE") }
+        @inlinable public static var ingestionInProgress: Self { .init(rawValue: "INGESTION_IN_PROGRESS") }
+        @inlinable public static var scanning: Self { .init(rawValue: "SCANNING") }
+        @inlinable public static var starting: Self { .init(rawValue: "STARTING") }
+        @inlinable public static var stopped: Self { .init(rawValue: "STOPPED") }
+    }
+
+    public struct IngestionStreamStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var createFailed: Self { .init(rawValue: "CREATE_FAILED") }
+        @inlinable public static var creating: Self { .init(rawValue: "CREATING") }
+        @inlinable public static var deleteFailed: Self { .init(rawValue: "DELETE_FAILED") }
+        @inlinable public static var deleted: Self { .init(rawValue: "DELETED") }
+        @inlinable public static var deleting: Self { .init(rawValue: "DELETING") }
     }
 
     public struct InitiatedBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -808,6 +944,32 @@ extension OpenSearch {
         @inlinable public static var stringifiedJson: Self { .init(rawValue: "STRINGIFIED_JSON") }
     }
 
+    public struct ReplicationRole: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var primary: Self { .init(rawValue: "PRIMARY") }
+        @inlinable public static var secondary: Self { .init(rawValue: "SECONDARY") }
+    }
+
+    public struct ReplicationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var detached: Self { .init(rawValue: "DETACHED") }
+        @inlinable public static var ejected: Self { .init(rawValue: "EJECTED") }
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var failingOver: Self { .init(rawValue: "FAILING_OVER") }
+        @inlinable public static var pendingRemoval: Self { .init(rawValue: "PENDING_REMOVAL") }
+        @inlinable public static var pendingSetup: Self { .init(rawValue: "PENDING_SETUP") }
+        @inlinable public static var switchingOver: Self { .init(rawValue: "SWITCHING_OVER") }
+    }
+
     public struct RequirementLevel: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -828,6 +990,16 @@ extension OpenSearch {
         @inlinable public static var allUpfront: Self { .init(rawValue: "ALL_UPFRONT") }
         @inlinable public static var noUpfront: Self { .init(rawValue: "NO_UPFRONT") }
         @inlinable public static var partialUpfront: Self { .init(rawValue: "PARTIAL_UPFRONT") }
+    }
+
+    public struct RetentionAction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var deletePrimaryCluster: Self { .init(rawValue: "DeletePrimaryCluster") }
+        @inlinable public static var rollbackToPrimaryCluster: Self { .init(rawValue: "RollbackToPrimaryCluster") }
     }
 
     public struct RolesKeyIdCOption: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -921,6 +1093,7 @@ extension OpenSearch {
 
         @inlinable public static var policyMinTls10201907: Self { .init(rawValue: "Policy-Min-TLS-1-0-2019-07") }
         @inlinable public static var policyMinTls12201907: Self { .init(rawValue: "Policy-Min-TLS-1-2-2019-07") }
+        @inlinable public static var policyMinTls12FipsPq202610: Self { .init(rawValue: "Policy-Min-TLS-1-2-FIPS-PQ-2026-10") }
         @inlinable public static var policyMinTls12Pfs202310: Self { .init(rawValue: "Policy-Min-TLS-1-2-PFS-2023-10") }
         @inlinable public static var policyMinTls12Rfc9151Fips202408: Self { .init(rawValue: "Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08") }
     }
@@ -932,6 +1105,26 @@ extension OpenSearch {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var hours: Self { .init(rawValue: "HOURS") }
+    }
+
+    public struct TrafficSplitStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var completed: Self { .init(rawValue: "Completed") }
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        @inlinable public static var inProgress: Self { .init(rawValue: "InProgress") }
+    }
+
+    public struct TrafficStrategy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var shiftReadTrafficPercent: Self { .init(rawValue: "ShiftReadTrafficPercent") }
     }
 
     public struct UpgradeStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -955,6 +1148,16 @@ extension OpenSearch {
         @inlinable public static var preUpgradeCheck: Self { .init(rawValue: "PRE_UPGRADE_CHECK") }
         @inlinable public static var snapshot: Self { .init(rawValue: "SNAPSHOT") }
         @inlinable public static var upgrade: Self { .init(rawValue: "UPGRADE") }
+    }
+
+    public struct ValidationFailureSeverity: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var critical: Self { .init(rawValue: "Critical") }
+        @inlinable public static var warning: Self { .init(rawValue: "Warning") }
     }
 
     public struct VolumeType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1062,6 +1265,47 @@ extension OpenSearch {
             case cloudWatchLog = "CloudWatchLog"
             case prometheus = "Prometheus"
             case securityLake = "SecurityLake"
+        }
+    }
+
+    public enum RetentionOptions: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Ends the retention period now. Valid only after cutover completes.
+        case retentionAction(RetentionAction)
+        /// The number of hours to keep the cluster that you cut over from. The retention period starts when cutover completes. The minimum is 1 hour. In an UpdateClone response after cutover completes, this value is the number of hours remaining in the retention period, rounded up.
+        case retentionInHours(Int)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .retentionAction:
+                let value = try container.decode(RetentionAction.self, forKey: .retentionAction)
+                self = .retentionAction(value)
+            case .retentionInHours:
+                let value = try container.decode(Int.self, forKey: .retentionInHours)
+                self = .retentionInHours(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .retentionAction(let value):
+                try container.encode(value, forKey: .retentionAction)
+            case .retentionInHours(let value):
+                try container.encode(value, forKey: .retentionInHours)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case retentionAction = "RetentionAction"
+            case retentionInHours = "RetentionInHours"
         }
     }
 
@@ -1345,6 +1589,61 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case dataSourceArn = "DataSourceArn"
+        }
+    }
+
+    public struct AddReplicationPeerRequest: AWSEncodableShape {
+        public let domainName: String
+        /// When true, validates the request and reports whether replication could be established, without changing either domain.
+        public let dryRun: Bool?
+        /// The Amazon Resource Name (ARN) of the domain to replicate to. The peer must be in a different Region from the domain you are calling, and in the same AWS account.
+        public let peerDomainArn: String
+
+        @inlinable
+        public init(domainName: String, dryRun: Bool? = nil, peerDomainArn: String) {
+            self.domainName = domainName
+            self.dryRun = dryRun
+            self.peerDomainArn = peerDomainArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            try container.encodeIfPresent(self.dryRun, forKey: .dryRun)
+            try container.encode(self.peerDomainArn, forKey: .peerDomainArn)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, max: 512)
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, min: 1)
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, pattern: "^arn:aws[a-z\\-]*:[a-z]+:[a-z0-9\\-]+:[0-9]+:domain\\/[a-z0-9\\-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case peerDomainArn = "PeerDomainArn"
+        }
+    }
+
+    public struct AddReplicationPeerResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the domain that is now replicating to the peer.
+        public let domainArn: String?
+        /// The state of the replication relationship. This is PENDING_SETUP immediately after the request is accepted.
+        public let status: ReplicationStatus?
+
+        @inlinable
+        public init(domainArn: String? = nil, status: ReplicationStatus? = nil) {
+            self.domainArn = domainArn
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainArn = "DomainArn"
+            case status = "Status"
         }
     }
 
@@ -2168,6 +2467,63 @@ extension OpenSearch {
         }
     }
 
+    public struct CancelIngestionJobRequest: AWSEncodableShape {
+        /// The name of the domain that the ingestion job belongs to.
+        public let domainName: String
+        /// The unique identifier of the ingestion job to cancel.
+        public let ingestionJobId: String
+
+        @inlinable
+        public init(domainName: String, ingestionJobId: String) {
+            self.domainName = domainName
+            self.ingestionJobId = ingestionJobId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.ingestionJobId, key: "IngestionJobId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.ingestionJobId, name: "ingestionJobId", parent: name, max: 64)
+            try self.validate(self.ingestionJobId, name: "ingestionJobId", parent: name, min: 20)
+            try self.validate(self.ingestionJobId, name: "ingestionJobId", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct CancelIngestionJobResponse: AWSDecodableShape {
+        /// The name of the domain that the ingestion job belongs to.
+        public let domainName: String?
+        /// The unique identifier of the cancelled ingestion job.
+        public let ingestionJobId: String?
+        /// The name of the cancelled ingestion job.
+        public let ingestionJobName: String?
+        /// The current status of the ingestion job.
+        public let status: IngestionJobStatus?
+
+        @inlinable
+        public init(domainName: String? = nil, ingestionJobId: String? = nil, ingestionJobName: String? = nil, status: IngestionJobStatus? = nil) {
+            self.domainName = domainName
+            self.ingestionJobId = ingestionJobId
+            self.ingestionJobName = ingestionJobName
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainName = "DomainName"
+            case ingestionJobId = "IngestionJobId"
+            case ingestionJobName = "IngestionJobName"
+            case status = "Status"
+        }
+    }
+
     public struct CancelServiceSoftwareUpdateRequest: AWSEncodableShape {
         /// Name of the OpenSearch Service domain that you want to cancel the service software update on.
         public let domainName: String
@@ -2242,6 +2598,84 @@ extension OpenSearch {
         }
     }
 
+    public struct CatalogOptions: AWSEncodableShape & AWSDecodableShape {
+        /// The catalog that the domain publishes to.
+        public let catalog: CatalogConfiguration?
+        /// Whether the domain publishes data to the catalog.
+        public let enabled: Bool
+
+        @inlinable
+        public init(catalog: CatalogConfiguration? = nil, enabled: Bool) {
+            self.catalog = catalog
+            self.enabled = enabled
+        }
+
+        public func validate(name: String) throws {
+            try self.catalog?.validate(name: "\(name).catalog")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case enabled = "Enabled"
+        }
+    }
+
+    public struct CatalogOptionsStatus: AWSDecodableShape {
+        /// The catalog options configured for the domain.
+        public let options: CatalogOptions?
+        /// The status of the catalog options for the domain.
+        public let status: OptionStatus?
+
+        @inlinable
+        public init(options: CatalogOptions? = nil, status: OptionStatus? = nil) {
+            self.options = options
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case options = "Options"
+            case status = "Status"
+        }
+    }
+
+    public struct CategoryDiffResult: AWSDecodableShape {
+        /// The number of items that exist on both domains but differ.
+        public let diverged: Int?
+        /// The number of items that are identical on both domains.
+        public let inSync: Int?
+        /// The names of the items that differ, and for diverging items, the fields that differ.
+        public let items: DiffItems?
+        /// The number of items that exist only on the source domain.
+        public let sourceOnly: Int?
+        /// Whether the category was compared successfully. compared means the result is complete; error means the category could not be read.
+        public let status: DiffStatus?
+        /// The number of items that exist only on the target domain.
+        public let targetOnly: Int?
+        /// Whether Items omits some differences because the category contained more than the response can carry. The counts remain complete when this is true.
+        public let truncated: Bool?
+
+        @inlinable
+        public init(diverged: Int? = nil, inSync: Int? = nil, items: DiffItems? = nil, sourceOnly: Int? = nil, status: DiffStatus? = nil, targetOnly: Int? = nil, truncated: Bool? = nil) {
+            self.diverged = diverged
+            self.inSync = inSync
+            self.items = items
+            self.sourceOnly = sourceOnly
+            self.status = status
+            self.targetOnly = targetOnly
+            self.truncated = truncated
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case diverged = "Diverged"
+            case inSync = "InSync"
+            case items = "Items"
+            case sourceOnly = "SourceOnly"
+            case status = "Status"
+            case targetOnly = "TargetOnly"
+            case truncated = "Truncated"
+        }
+    }
+
     public struct ChangeProgressDetails: AWSDecodableShape {
         /// The ID of the configuration change.
         public let changeId: String?
@@ -2303,10 +2737,14 @@ extension OpenSearch {
     }
 
     public struct ChangeProgressStatusDetails: AWSDecodableShape {
+        /// The list of advisory warning codes that were accepted for the configuration change.
+        public let acceptedWarnings: [String]?
         /// The unique change identifier associated with a specific domain configuration change.
         public let changeId: String?
         /// The specific stages that the domain is going through to perform the configuration change.
         public let changeProgressStages: [ChangeProgressStage]?
+        /// Details about a cloned blue/green upgrade, when the change is one.
+        public let clonedBlueGreenUpgradeDetails: ClonedBlueGreenUpgradeDetails?
         /// The list of properties in the domain configuration change that have completed.
         public let completedProperties: [String]?
         /// The current status of the configuration change.
@@ -2323,11 +2761,15 @@ extension OpenSearch {
         public let status: OverallChangeStatus?
         /// The total number of stages required for the configuration change.
         public let totalNumberOfStages: Int?
+        /// The validation failures that occurred as a result of the configuration change.
+        public let validationFailures: [ValidationFailure]?
 
         @inlinable
-        public init(changeId: String? = nil, changeProgressStages: [ChangeProgressStage]? = nil, completedProperties: [String]? = nil, configChangeStatus: ConfigChangeStatus? = nil, initiatedBy: InitiatedBy? = nil, lastUpdatedTime: Date? = nil, pendingProperties: [String]? = nil, startTime: Date? = nil, status: OverallChangeStatus? = nil, totalNumberOfStages: Int? = nil) {
+        public init(acceptedWarnings: [String]? = nil, changeId: String? = nil, changeProgressStages: [ChangeProgressStage]? = nil, clonedBlueGreenUpgradeDetails: ClonedBlueGreenUpgradeDetails? = nil, completedProperties: [String]? = nil, configChangeStatus: ConfigChangeStatus? = nil, initiatedBy: InitiatedBy? = nil, lastUpdatedTime: Date? = nil, pendingProperties: [String]? = nil, startTime: Date? = nil, status: OverallChangeStatus? = nil, totalNumberOfStages: Int? = nil, validationFailures: [ValidationFailure]? = nil) {
+            self.acceptedWarnings = acceptedWarnings
             self.changeId = changeId
             self.changeProgressStages = changeProgressStages
+            self.clonedBlueGreenUpgradeDetails = clonedBlueGreenUpgradeDetails
             self.completedProperties = completedProperties
             self.configChangeStatus = configChangeStatus
             self.initiatedBy = initiatedBy
@@ -2336,11 +2778,14 @@ extension OpenSearch {
             self.startTime = startTime
             self.status = status
             self.totalNumberOfStages = totalNumberOfStages
+            self.validationFailures = validationFailures
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceptedWarnings = "AcceptedWarnings"
             case changeId = "ChangeId"
             case changeProgressStages = "ChangeProgressStages"
+            case clonedBlueGreenUpgradeDetails = "ClonedBlueGreenUpgradeDetails"
             case completedProperties = "CompletedProperties"
             case configChangeStatus = "ConfigChangeStatus"
             case initiatedBy = "InitiatedBy"
@@ -2349,6 +2794,61 @@ extension OpenSearch {
             case startTime = "StartTime"
             case status = "Status"
             case totalNumberOfStages = "TotalNumberOfStages"
+            case validationFailures = "ValidationFailures"
+        }
+    }
+
+    public struct ClonedBlueGreenOptions: AWSEncodableShape & AWSDecodableShape {
+        /// How long to keep the cluster that you cut over from after cutover completes. When you start the upgrade, only RetentionInHours is accepted.
+        public let retentionOptions: RetentionOptions?
+
+        @inlinable
+        public init(retentionOptions: RetentionOptions? = nil) {
+            self.retentionOptions = retentionOptions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case retentionOptions = "RetentionOptions"
+        }
+    }
+
+    public struct ClonedBlueGreenScheduledAction: AWSDecodableShape {
+        /// The action that the service takes.
+        public let action: ClonedBlueGreenScheduledActionType?
+        /// The time at which the service takes the action.
+        public let scheduledTime: Date?
+
+        @inlinable
+        public init(action: ClonedBlueGreenScheduledActionType? = nil, scheduledTime: Date? = nil) {
+            self.action = action
+            self.scheduledTime = scheduledTime
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case scheduledTime = "ScheduledTime"
+        }
+    }
+
+    public struct ClonedBlueGreenUpgradeDetails: AWSDecodableShape {
+        /// The retention period, in hours, for the cluster that you cut over from.
+        public let retentionInHours: Int?
+        /// The action that the service takes automatically if you don't act before the scheduled time.
+        public let scheduledAction: ClonedBlueGreenScheduledAction?
+        /// The current split of search traffic between the primary and cloned clusters.
+        public let trafficSplit: TrafficPercents?
+
+        @inlinable
+        public init(retentionInHours: Int? = nil, scheduledAction: ClonedBlueGreenScheduledAction? = nil, trafficSplit: TrafficPercents? = nil) {
+            self.retentionInHours = retentionInHours
+            self.scheduledAction = scheduledAction
+            self.trafficSplit = trafficSplit
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case retentionInHours = "RetentionInHours"
+            case scheduledAction = "ScheduledAction"
+            case trafficSplit = "TrafficSplit"
         }
     }
 
@@ -2522,6 +3022,65 @@ extension OpenSearch {
         }
     }
 
+    public struct CompareDomainConfigurationRequest: AWSEncodableShape {
+        /// The metadata categories to compare. At least one is required, and only the categories you name are read and returned.    aliases     alerting_monitors     cluster_settings     component_templates     ingest_pipelines     ism_policies — index state management policies    security_action_groups     security_internal_users     security_role_mappings     security_roles     templates — index templates   The set of categories grows over time, so this list is not fixed. A category the service does not recognise is rejected with the supported categories named in the error message.
+        public let categories: [String]
+        /// The Amazon Resource Name (ARN) of the domain to compare from.
+        public let sourceDomainArn: String
+        /// The Amazon Resource Name (ARN) of the domain to compare against.
+        public let targetDomainArn: String
+
+        @inlinable
+        public init(categories: [String], sourceDomainArn: String, targetDomainArn: String) {
+            self.categories = categories
+            self.sourceDomainArn = sourceDomainArn
+            self.targetDomainArn = targetDomainArn
+        }
+
+        public func validate(name: String) throws {
+            try self.categories.forEach {
+                try validate($0, name: "categories[]", parent: name, max: 128)
+                try validate($0, name: "categories[]", parent: name, min: 1)
+            }
+            try self.validate(self.categories, name: "categories", parent: name, max: 20)
+            try self.validate(self.categories, name: "categories", parent: name, min: 1)
+            try self.validate(self.sourceDomainArn, name: "sourceDomainArn", parent: name, max: 512)
+            try self.validate(self.sourceDomainArn, name: "sourceDomainArn", parent: name, min: 1)
+            try self.validate(self.sourceDomainArn, name: "sourceDomainArn", parent: name, pattern: "^arn:aws[a-z\\-]*:[a-z]+:[a-z0-9\\-]+:[0-9]+:domain\\/[a-z0-9\\-]+$")
+            try self.validate(self.targetDomainArn, name: "targetDomainArn", parent: name, max: 512)
+            try self.validate(self.targetDomainArn, name: "targetDomainArn", parent: name, min: 1)
+            try self.validate(self.targetDomainArn, name: "targetDomainArn", parent: name, pattern: "^arn:aws[a-z\\-]*:[a-z]+:[a-z0-9\\-]+:[0-9]+:domain\\/[a-z0-9\\-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case categories = "Categories"
+            case sourceDomainArn = "SourceDomainArn"
+            case targetDomainArn = "TargetDomainArn"
+        }
+    }
+
+    public struct CompareDomainConfigurationResponse: AWSDecodableShape {
+        /// The comparison result for each category you requested, keyed by category name.
+        public let categories: [String: CategoryDiffResult]?
+        /// The Amazon Resource Name (ARN) of the domain that was compared from.
+        public let sourceDomainArn: String?
+        /// The Amazon Resource Name (ARN) of the domain that was compared against.
+        public let targetDomainArn: String?
+
+        @inlinable
+        public init(categories: [String: CategoryDiffResult]? = nil, sourceDomainArn: String? = nil, targetDomainArn: String? = nil) {
+            self.categories = categories
+            self.sourceDomainArn = sourceDomainArn
+            self.targetDomainArn = targetDomainArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case categories = "Categories"
+            case sourceDomainArn = "SourceDomainArn"
+            case targetDomainArn = "TargetDomainArn"
+        }
+    }
+
     public struct CompatibleVersionsMap: AWSDecodableShape {
         /// The current version that the OpenSearch Service domain is running.
         public let sourceVersion: String?
@@ -2678,6 +3237,8 @@ extension OpenSearch {
         public let automatedSnapshotPauseOptions: AutomatedSnapshotPauseRequestOptions?
         /// Options for Auto-Tune.
         public let autoTuneOptions: AutoTuneOptionsInput?
+        /// Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.
+        public let catalogOptions: CatalogOptions?
         /// Container for the cluster configuration of a domain.
         public let clusterConfig: ClusterConfig?
         /// Key-value pairs to configure Amazon Cognito authentication. For more information, see Configuring Amazon Cognito authentication for OpenSearch Dashboards.
@@ -2718,13 +3279,14 @@ extension OpenSearch {
         public let vpcOptions: VPCOptions?
 
         @inlinable
-        public init(accessPolicies: String? = nil, advancedOptions: [String: String]? = nil, advancedSecurityOptions: AdvancedSecurityOptionsInput? = nil, aimlOptions: AIMLOptionsInput? = nil, automatedSnapshotPauseOptions: AutomatedSnapshotPauseRequestOptions? = nil, autoTuneOptions: AutoTuneOptionsInput? = nil, clusterConfig: ClusterConfig? = nil, cognitoOptions: CognitoOptions? = nil, deploymentStrategyOptions: DeploymentStrategyOptions? = nil, domainEndpointOptions: DomainEndpointOptions? = nil, domainName: String, ebsOptions: EBSOptions? = nil, encryptionAtRestOptions: EncryptionAtRestOptions? = nil, engineMode: EngineMode? = nil, engineVersion: String? = nil, identityCenterOptions: IdentityCenterOptionsInput? = nil, ipAddressType: IPAddressType? = nil, logPublishingOptions: [LogType: LogPublishingOption]? = nil, nodeToNodeEncryptionOptions: NodeToNodeEncryptionOptions? = nil, offPeakWindowOptions: OffPeakWindowOptions? = nil, snapshotOptions: SnapshotOptions? = nil, softwareUpdateOptions: SoftwareUpdateOptions? = nil, tagList: [Tag]? = nil, useCase: DomainUseCase? = nil, vpcOptions: VPCOptions? = nil) {
+        public init(accessPolicies: String? = nil, advancedOptions: [String: String]? = nil, advancedSecurityOptions: AdvancedSecurityOptionsInput? = nil, aimlOptions: AIMLOptionsInput? = nil, automatedSnapshotPauseOptions: AutomatedSnapshotPauseRequestOptions? = nil, autoTuneOptions: AutoTuneOptionsInput? = nil, catalogOptions: CatalogOptions? = nil, clusterConfig: ClusterConfig? = nil, cognitoOptions: CognitoOptions? = nil, deploymentStrategyOptions: DeploymentStrategyOptions? = nil, domainEndpointOptions: DomainEndpointOptions? = nil, domainName: String, ebsOptions: EBSOptions? = nil, encryptionAtRestOptions: EncryptionAtRestOptions? = nil, engineMode: EngineMode? = nil, engineVersion: String? = nil, identityCenterOptions: IdentityCenterOptionsInput? = nil, ipAddressType: IPAddressType? = nil, logPublishingOptions: [LogType: LogPublishingOption]? = nil, nodeToNodeEncryptionOptions: NodeToNodeEncryptionOptions? = nil, offPeakWindowOptions: OffPeakWindowOptions? = nil, snapshotOptions: SnapshotOptions? = nil, softwareUpdateOptions: SoftwareUpdateOptions? = nil, tagList: [Tag]? = nil, useCase: DomainUseCase? = nil, vpcOptions: VPCOptions? = nil) {
             self.accessPolicies = accessPolicies
             self.advancedOptions = advancedOptions
             self.advancedSecurityOptions = advancedSecurityOptions
             self.aimlOptions = aimlOptions
             self.automatedSnapshotPauseOptions = automatedSnapshotPauseOptions
             self.autoTuneOptions = autoTuneOptions
+            self.catalogOptions = catalogOptions
             self.clusterConfig = clusterConfig
             self.cognitoOptions = cognitoOptions
             self.deploymentStrategyOptions = deploymentStrategyOptions
@@ -2751,6 +3313,7 @@ extension OpenSearch {
             try self.validate(self.accessPolicies, name: "accessPolicies", parent: name, pattern: ".*")
             try self.advancedSecurityOptions?.validate(name: "\(name).advancedSecurityOptions")
             try self.autoTuneOptions?.validate(name: "\(name).autoTuneOptions")
+            try self.catalogOptions?.validate(name: "\(name).catalogOptions")
             try self.cognitoOptions?.validate(name: "\(name).cognitoOptions")
             try self.domainEndpointOptions?.validate(name: "\(name).domainEndpointOptions")
             try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
@@ -2777,6 +3340,7 @@ extension OpenSearch {
             case aimlOptions = "AIMLOptions"
             case automatedSnapshotPauseOptions = "AutomatedSnapshotPauseOptions"
             case autoTuneOptions = "AutoTuneOptions"
+            case catalogOptions = "CatalogOptions"
             case clusterConfig = "ClusterConfig"
             case cognitoOptions = "CognitoOptions"
             case deploymentStrategyOptions = "DeploymentStrategyOptions"
@@ -2861,6 +3425,168 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case status = "Status"
+        }
+    }
+
+    public struct CreateIngestionJobRequest: AWSEncodableShape {
+        /// The name of the domain to ingest data into.
+        public let domainName: String
+        /// The name of the index where documents that fail to be ingested are recorded.
+        public let failureIndexName: String?
+        /// The name of the index to ingest documents into.
+        public let indexName: String
+        /// The name of the ingestion job. The name must be unique within the domain.
+        public let ingestionJobName: String
+        /// The Amazon S3 source to ingest data from.
+        public let source: IngestionJobSource
+        /// A list of tags to add to the ingestion job upon creation. You can specify up to 50 tags.
+        public let tagList: [Tag]?
+
+        @inlinable
+        public init(domainName: String, failureIndexName: String? = nil, indexName: String, ingestionJobName: String, source: IngestionJobSource, tagList: [Tag]? = nil) {
+            self.domainName = domainName
+            self.failureIndexName = failureIndexName
+            self.indexName = indexName
+            self.ingestionJobName = ingestionJobName
+            self.source = source
+            self.tagList = tagList
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            try container.encodeIfPresent(self.failureIndexName, forKey: .failureIndexName)
+            try container.encode(self.indexName, forKey: .indexName)
+            try container.encode(self.ingestionJobName, forKey: .ingestionJobName)
+            try container.encode(self.source, forKey: .source)
+            try container.encodeIfPresent(self.tagList, forKey: .tagList)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.failureIndexName, name: "failureIndexName", parent: name, max: 255)
+            try self.validate(self.failureIndexName, name: "failureIndexName", parent: name, min: 1)
+            try self.validate(self.failureIndexName, name: "failureIndexName", parent: name, pattern: "^([a-z0-9][a-z0-9._-]*|\\.[a-z0-9_-][a-z0-9._-]*|\\.\\.[a-z0-9._-]+)$")
+            try self.validate(self.indexName, name: "indexName", parent: name, max: 255)
+            try self.validate(self.indexName, name: "indexName", parent: name, min: 1)
+            try self.validate(self.indexName, name: "indexName", parent: name, pattern: "^([a-z0-9][a-z0-9._-]*|\\.[a-z0-9_-][a-z0-9._-]*|\\.\\.[a-z0-9._-]+)$")
+            try self.validate(self.ingestionJobName, name: "ingestionJobName", parent: name, max: 32)
+            try self.validate(self.ingestionJobName, name: "ingestionJobName", parent: name, min: 3)
+            try self.validate(self.ingestionJobName, name: "ingestionJobName", parent: name, pattern: "^[a-z][a-z0-9-]*$")
+            try self.source.validate(name: "\(name).source")
+            try self.tagList?.forEach {
+                try $0.validate(name: "\(name).tagList[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failureIndexName = "FailureIndexName"
+            case indexName = "IndexName"
+            case ingestionJobName = "IngestionJobName"
+            case source = "Source"
+            case tagList = "TagList"
+        }
+    }
+
+    public struct CreateIngestionJobResponse: AWSDecodableShape {
+        /// Details about the created ingestion job.
+        public let ingestionJobDetail: IngestionJobDetail?
+
+        @inlinable
+        public init(ingestionJobDetail: IngestionJobDetail? = nil) {
+            self.ingestionJobDetail = ingestionJobDetail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ingestionJobDetail = "IngestionJobDetail"
+        }
+    }
+
+    public struct CreateIngestionStreamRequest: AWSEncodableShape {
+        /// The name of the domain to ingest data into.
+        public let domainName: String
+        /// The name of the index where documents that fail to be ingested are recorded.
+        public let failureIndexName: String?
+        /// The name of the index to ingest documents into.
+        public let indexName: String
+        /// The name of the ingestion stream. The name must be unique within the domain.
+        public let ingestionStreamName: String
+        /// The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source. You must use a role that is in the same account as the domain.
+        public let roleArn: String
+        /// The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives Amazon S3 event notifications.
+        public let source: IngestionStreamSource
+        /// A list of tags to add to the ingestion stream upon creation. You can specify up to 50 tags.
+        public let tagList: [Tag]?
+
+        @inlinable
+        public init(domainName: String, failureIndexName: String? = nil, indexName: String, ingestionStreamName: String, roleArn: String, source: IngestionStreamSource, tagList: [Tag]? = nil) {
+            self.domainName = domainName
+            self.failureIndexName = failureIndexName
+            self.indexName = indexName
+            self.ingestionStreamName = ingestionStreamName
+            self.roleArn = roleArn
+            self.source = source
+            self.tagList = tagList
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            try container.encodeIfPresent(self.failureIndexName, forKey: .failureIndexName)
+            try container.encode(self.indexName, forKey: .indexName)
+            try container.encode(self.ingestionStreamName, forKey: .ingestionStreamName)
+            try container.encode(self.roleArn, forKey: .roleArn)
+            try container.encode(self.source, forKey: .source)
+            try container.encodeIfPresent(self.tagList, forKey: .tagList)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.failureIndexName, name: "failureIndexName", parent: name, max: 255)
+            try self.validate(self.failureIndexName, name: "failureIndexName", parent: name, min: 1)
+            try self.validate(self.failureIndexName, name: "failureIndexName", parent: name, pattern: "^([a-z0-9][a-z0-9._-]*|\\.[a-z0-9_-][a-z0-9._-]*|\\.\\.[a-z0-9._-]+)$")
+            try self.validate(self.indexName, name: "indexName", parent: name, max: 255)
+            try self.validate(self.indexName, name: "indexName", parent: name, min: 1)
+            try self.validate(self.indexName, name: "indexName", parent: name, pattern: "^([a-z0-9][a-z0-9._-]*|\\.[a-z0-9_-][a-z0-9._-]*|\\.\\.[a-z0-9._-]+)$")
+            try self.validate(self.ingestionStreamName, name: "ingestionStreamName", parent: name, max: 32)
+            try self.validate(self.ingestionStreamName, name: "ingestionStreamName", parent: name, min: 3)
+            try self.validate(self.ingestionStreamName, name: "ingestionStreamName", parent: name, pattern: "^[a-z][a-z0-9-]*$")
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws[a-z-]*:iam::\\d{12}:role/.+$")
+            try self.source.validate(name: "\(name).source")
+            try self.tagList?.forEach {
+                try $0.validate(name: "\(name).tagList[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failureIndexName = "FailureIndexName"
+            case indexName = "IndexName"
+            case ingestionStreamName = "IngestionStreamName"
+            case roleArn = "RoleArn"
+            case source = "Source"
+            case tagList = "TagList"
+        }
+    }
+
+    public struct CreateIngestionStreamResponse: AWSDecodableShape {
+        /// Details about the created ingestion stream.
+        public let ingestionStreamDetail: IngestionStreamDetail?
+
+        @inlinable
+        public init(ingestionStreamDetail: IngestionStreamDetail? = nil) {
+            self.ingestionStreamDetail = ingestionStreamDetail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ingestionStreamDetail = "IngestionStreamDetail"
         }
     }
 
@@ -3063,6 +3789,38 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case skipUnavailable = "SkipUnavailable"
+        }
+    }
+
+    public struct CutoverOptions: AWSDecodableShape {
+        /// The status of the cutover.
+        public let status: CutoverStatus
+        /// The cluster that the domain is cutting over to.
+        public let target: CutoverTarget
+
+        @inlinable
+        public init(status: CutoverStatus, target: CutoverTarget) {
+            self.status = status
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+            case target = "Target"
+        }
+    }
+
+    public struct CutoverRequestOptions: AWSEncodableShape {
+        /// The cluster to cut over to. ClonedCluster makes the cloned cluster serve the domain. PrimaryCluster keeps the primary cluster and ends the upgrade.
+        public let target: CutoverTarget
+
+        @inlinable
+        public init(target: CutoverTarget) {
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case target = "Target"
         }
     }
 
@@ -3360,6 +4118,63 @@ extension OpenSearch {
         }
     }
 
+    public struct DeleteIngestionStreamRequest: AWSEncodableShape {
+        /// The name of the domain that the ingestion stream belongs to.
+        public let domainName: String
+        /// The unique identifier of the ingestion stream to delete.
+        public let ingestionStreamId: String
+
+        @inlinable
+        public init(domainName: String, ingestionStreamId: String) {
+            self.domainName = domainName
+            self.ingestionStreamId = ingestionStreamId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.ingestionStreamId, key: "IngestionStreamId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.ingestionStreamId, name: "ingestionStreamId", parent: name, max: 64)
+            try self.validate(self.ingestionStreamId, name: "ingestionStreamId", parent: name, min: 20)
+            try self.validate(self.ingestionStreamId, name: "ingestionStreamId", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteIngestionStreamResponse: AWSDecodableShape {
+        /// The name of the domain that the ingestion stream belonged to.
+        public let domainName: String?
+        /// The unique identifier of the deleted ingestion stream.
+        public let ingestionStreamId: String?
+        /// The name of the deleted ingestion stream.
+        public let ingestionStreamName: String?
+        /// The current status of the ingestion stream.
+        public let status: IngestionStreamStatus?
+
+        @inlinable
+        public init(domainName: String? = nil, ingestionStreamId: String? = nil, ingestionStreamName: String? = nil, status: IngestionStreamStatus? = nil) {
+            self.domainName = domainName
+            self.ingestionStreamId = ingestionStreamId
+            self.ingestionStreamName = ingestionStreamName
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainName = "DomainName"
+            case ingestionStreamId = "IngestionStreamId"
+            case ingestionStreamName = "IngestionStreamName"
+            case status = "Status"
+        }
+    }
+
     public struct DeleteOutboundConnectionRequest: AWSEncodableShape {
         /// The ID of the outbound connection you want to permanently delete.
         public let connectionId: String
@@ -3501,6 +4316,24 @@ extension OpenSearch {
         private enum CodingKeys: String, CodingKey {
             case options = "Options"
             case status = "Status"
+        }
+    }
+
+    public struct DeploymentStrategyOverrideOptions: AWSEncodableShape & AWSDecodableShape {
+        /// Options that apply when DeploymentStrategy is ClonedBlueGreen.
+        public let clonedBlueGreenOptions: ClonedBlueGreenOptions?
+        /// The deployment strategy to use for this operation. The only valid value is ClonedBlueGreen, which creates a cloned cluster on the target version next to the primary cluster so that you can validate it and shift traffic to it before you cut over.
+        public let deploymentStrategy: DeploymentStrategyOverride
+
+        @inlinable
+        public init(clonedBlueGreenOptions: ClonedBlueGreenOptions? = nil, deploymentStrategy: DeploymentStrategyOverride) {
+            self.clonedBlueGreenOptions = clonedBlueGreenOptions
+            self.deploymentStrategy = deploymentStrategy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clonedBlueGreenOptions = "ClonedBlueGreenOptions"
+            case deploymentStrategy = "DeploymentStrategy"
         }
     }
 
@@ -3860,6 +4693,51 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case domainNodesStatusList = "DomainNodesStatusList"
+        }
+    }
+
+    public struct DescribeDomainReplicationRequest: AWSEncodableShape {
+        public let domainName: String
+
+        @inlinable
+        public init(domainName: String) {
+            self.domainName = domainName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DescribeDomainReplicationResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the domain described.
+        public let domainArn: String?
+        /// The domains that this domain replicates with. Each entry carries the state of that one relationship. Empty when the domain is not replicating.
+        public let peers: [ReplicationPeer]?
+        /// The domain's role in the arrangement, either PRIMARY or SECONDARY. Absent when the domain is not replicating.
+        public let role: ReplicationRole?
+
+        @inlinable
+        public init(domainArn: String? = nil, peers: [ReplicationPeer]? = nil, role: ReplicationRole? = nil) {
+            self.domainArn = domainArn
+            self.peers = peers
+            self.role = role
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainArn = "DomainArn"
+            case peers = "Peers"
+            case role = "Role"
         }
     }
 
@@ -4444,6 +5322,28 @@ extension OpenSearch {
         }
     }
 
+    public struct DiffItems: AWSDecodableShape {
+        /// The items that exist on both domains but differ, with the diverging fields.
+        public let diverged: [DivergentItem]?
+        /// The names of items that exist only on the source domain.
+        public let sourceOnly: [String]?
+        /// The names of items that exist only on the target domain.
+        public let targetOnly: [String]?
+
+        @inlinable
+        public init(diverged: [DivergentItem]? = nil, sourceOnly: [String]? = nil, targetOnly: [String]? = nil) {
+            self.diverged = diverged
+            self.sourceOnly = sourceOnly
+            self.targetOnly = targetOnly
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case diverged = "Diverged"
+            case sourceOnly = "SourceOnly"
+            case targetOnly = "TargetOnly"
+        }
+    }
+
     public struct DirectQueryDataSource: AWSDecodableShape {
         ///  The unique, system-generated identifier that represents the data source.
         public let dataSourceArn: String?
@@ -4561,6 +5461,50 @@ extension OpenSearch {
         }
     }
 
+    public struct DivergentField: AWSDecodableShape {
+        /// The location of the field within the item.
+        public let path: String?
+        /// How the comparison treats this field.
+        public let policy: DiffFieldPolicy?
+        /// The field's value on the source domain.
+        public let sourceValue: String?
+        /// The field's value on the target domain.
+        public let targetValue: String?
+
+        @inlinable
+        public init(path: String? = nil, policy: DiffFieldPolicy? = nil, sourceValue: String? = nil, targetValue: String? = nil) {
+            self.path = path
+            self.policy = policy
+            self.sourceValue = sourceValue
+            self.targetValue = targetValue
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case path = "Path"
+            case policy = "Policy"
+            case sourceValue = "SourceValue"
+            case targetValue = "TargetValue"
+        }
+    }
+
+    public struct DivergentItem: AWSDecodableShape {
+        /// The fields of the item that differ.
+        public let fields: [DivergentField]?
+        /// The name of the item.
+        public let name: String?
+
+        @inlinable
+        public init(fields: [DivergentField]? = nil, name: String? = nil) {
+            self.fields = fields
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fields = "Fields"
+            case name = "Name"
+        }
+    }
+
     public struct DomainConfig: AWSDecodableShape {
         /// Specifies the access policies for the domain.
         public let accessPolicies: AccessPoliciesStatus?
@@ -4574,6 +5518,8 @@ extension OpenSearch {
         public let automatedSnapshotPauseOptions: AutomatedSnapshotPauseOptionsStatus?
         /// Container for Auto-Tune settings for the domain.
         public let autoTuneOptions: AutoTuneOptionsStatus?
+        /// The catalog options configured for the domain and their current status.
+        public let catalogOptions: CatalogOptionsStatus?
         /// Container for information about the progress of an existing configuration change.
         public let changeProgressDetails: ChangeProgressDetails?
         /// Container for the cluster configuration of a the domain.
@@ -4614,13 +5560,14 @@ extension OpenSearch {
         public let vpcOptions: VPCDerivedInfoStatus?
 
         @inlinable
-        public init(accessPolicies: AccessPoliciesStatus? = nil, advancedOptions: AdvancedOptionsStatus? = nil, advancedSecurityOptions: AdvancedSecurityOptionsStatus? = nil, aimlOptions: AIMLOptionsStatus? = nil, automatedSnapshotPauseOptions: AutomatedSnapshotPauseOptionsStatus? = nil, autoTuneOptions: AutoTuneOptionsStatus? = nil, changeProgressDetails: ChangeProgressDetails? = nil, clusterConfig: ClusterConfigStatus? = nil, cognitoOptions: CognitoOptionsStatus? = nil, deploymentStrategyOptions: DeploymentStrategyOptionsStatus? = nil, domainEndpointOptions: DomainEndpointOptionsStatus? = nil, ebsOptions: EBSOptionsStatus? = nil, encryptionAtRestOptions: EncryptionAtRestOptionsStatus? = nil, engineMode: EngineModeStatus? = nil, engineVersion: VersionStatus? = nil, identityCenterOptions: IdentityCenterOptionsStatus? = nil, ipAddressType: IPAddressTypeStatus? = nil, logPublishingOptions: LogPublishingOptionsStatus? = nil, modifyingProperties: [ModifyingProperties]? = nil, nodeToNodeEncryptionOptions: NodeToNodeEncryptionOptionsStatus? = nil, offPeakWindowOptions: OffPeakWindowOptionsStatus? = nil, snapshotOptions: SnapshotOptionsStatus? = nil, softwareUpdateOptions: SoftwareUpdateOptionsStatus? = nil, useCase: UseCaseStatus? = nil, vpcOptions: VPCDerivedInfoStatus? = nil) {
+        public init(accessPolicies: AccessPoliciesStatus? = nil, advancedOptions: AdvancedOptionsStatus? = nil, advancedSecurityOptions: AdvancedSecurityOptionsStatus? = nil, aimlOptions: AIMLOptionsStatus? = nil, automatedSnapshotPauseOptions: AutomatedSnapshotPauseOptionsStatus? = nil, autoTuneOptions: AutoTuneOptionsStatus? = nil, catalogOptions: CatalogOptionsStatus? = nil, changeProgressDetails: ChangeProgressDetails? = nil, clusterConfig: ClusterConfigStatus? = nil, cognitoOptions: CognitoOptionsStatus? = nil, deploymentStrategyOptions: DeploymentStrategyOptionsStatus? = nil, domainEndpointOptions: DomainEndpointOptionsStatus? = nil, ebsOptions: EBSOptionsStatus? = nil, encryptionAtRestOptions: EncryptionAtRestOptionsStatus? = nil, engineMode: EngineModeStatus? = nil, engineVersion: VersionStatus? = nil, identityCenterOptions: IdentityCenterOptionsStatus? = nil, ipAddressType: IPAddressTypeStatus? = nil, logPublishingOptions: LogPublishingOptionsStatus? = nil, modifyingProperties: [ModifyingProperties]? = nil, nodeToNodeEncryptionOptions: NodeToNodeEncryptionOptionsStatus? = nil, offPeakWindowOptions: OffPeakWindowOptionsStatus? = nil, snapshotOptions: SnapshotOptionsStatus? = nil, softwareUpdateOptions: SoftwareUpdateOptionsStatus? = nil, useCase: UseCaseStatus? = nil, vpcOptions: VPCDerivedInfoStatus? = nil) {
             self.accessPolicies = accessPolicies
             self.advancedOptions = advancedOptions
             self.advancedSecurityOptions = advancedSecurityOptions
             self.aimlOptions = aimlOptions
             self.automatedSnapshotPauseOptions = automatedSnapshotPauseOptions
             self.autoTuneOptions = autoTuneOptions
+            self.catalogOptions = catalogOptions
             self.changeProgressDetails = changeProgressDetails
             self.clusterConfig = clusterConfig
             self.cognitoOptions = cognitoOptions
@@ -4649,6 +5596,7 @@ extension OpenSearch {
             case aimlOptions = "AIMLOptions"
             case automatedSnapshotPauseOptions = "AutomatedSnapshotPauseOptions"
             case autoTuneOptions = "AutoTuneOptions"
+            case catalogOptions = "CatalogOptions"
             case changeProgressDetails = "ChangeProgressDetails"
             case clusterConfig = "ClusterConfig"
             case cognitoOptions = "CognitoOptions"
@@ -4680,7 +5628,7 @@ extension OpenSearch {
         public let customEndpointEnabled: Bool?
         /// True to require that all traffic to the domain arrive over HTTPS.
         public let enforceHTTPS: Bool?
-        /// Specify the TLS security policy to apply to the HTTPS endpoint of the domain. The policy can be one of the following values:    Policy-Min-TLS-1-0-2019-07: TLS security policy that supports TLS version 1.0 to TLS version 1.2    Policy-Min-TLS-1-2-2019-07: TLS security policy that supports only TLS version 1.2    Policy-Min-TLS-1-2-PFS-2023-10: TLS security policy that supports TLS version 1.2 to TLS version 1.3 with perfect forward secrecy cipher suites    Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08: TLS  security policy that supports TLS version 1.3 with FIPS
+        /// Specify the TLS security policy to apply to the HTTPS endpoint of the domain. The policy can be one of the following values:    Policy-Min-TLS-1-0-2019-07: TLS security policy that supports TLS version 1.0 to TLS version 1.2    Policy-Min-TLS-1-2-2019-07: TLS security policy that supports only TLS version 1.2    Policy-Min-TLS-1-2-PFS-2023-10: TLS security policy that supports TLS version 1.2 to TLS version 1.3 with perfect forward secrecy cipher suites    Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08: TLS  security policy that supports TLS version 1.3 with FIPS    Policy-Min-TLS-1-2-FIPS-PQ-2026-10: TLS security policy that supports TLS version 1.2 to TLS version 1.3 with FIPS and post-quantum cipher suites
         public let tlsSecurityPolicy: TLSSecurityPolicy?
 
         @inlinable
@@ -4917,6 +5865,8 @@ extension OpenSearch {
         public let automatedSnapshotPauseOptions: AutomatedSnapshotPauseOptions?
         /// Auto-Tune settings for the domain.
         public let autoTuneOptions: AutoTuneOptionsOutput?
+        /// The catalog options for the domain.
+        public let catalogOptions: CatalogOptions?
         /// Information about a configuration change happening on the domain.
         public let changeProgressDetails: ChangeProgressDetails?
         /// Container for the cluster configuration of the domain.
@@ -4981,7 +5931,7 @@ extension OpenSearch {
         public let vpcOptions: VPCDerivedInfo?
 
         @inlinable
-        public init(accessPolicies: String? = nil, advancedOptions: [String: String]? = nil, advancedSecurityOptions: AdvancedSecurityOptions? = nil, aimlOptions: AIMLOptionsOutput? = nil, arn: String, automatedSnapshotPauseOptions: AutomatedSnapshotPauseOptions? = nil, autoTuneOptions: AutoTuneOptionsOutput? = nil, changeProgressDetails: ChangeProgressDetails? = nil, clusterConfig: ClusterConfig, cognitoOptions: CognitoOptions? = nil, created: Bool? = nil, deleted: Bool? = nil, deploymentStrategyOptions: DeploymentStrategyOptions? = nil, domainEndpointOptions: DomainEndpointOptions? = nil, domainEndpointV2HostedZoneId: String? = nil, domainId: String, domainName: String, domainProcessingStatus: DomainProcessingStatusType? = nil, ebsOptions: EBSOptions? = nil, encryptionAtRestOptions: EncryptionAtRestOptions? = nil, endpoint: String? = nil, endpoints: [String: String]? = nil, endpointV2: String? = nil, engineMode: EngineMode? = nil, engineVersion: String? = nil, identityCenterOptions: IdentityCenterOptions? = nil, ipAddressType: IPAddressType? = nil, logPublishingOptions: [LogType: LogPublishingOption]? = nil, modifyingProperties: [ModifyingProperties]? = nil, nodeToNodeEncryptionOptions: NodeToNodeEncryptionOptions? = nil, offPeakWindowOptions: OffPeakWindowOptions? = nil, processing: Bool? = nil, serviceSoftwareOptions: ServiceSoftwareOptions? = nil, snapshotOptions: SnapshotOptions? = nil, softwareUpdateOptions: SoftwareUpdateOptions? = nil, upgradeProcessing: Bool? = nil, useCase: DomainUseCase? = nil, vpcOptions: VPCDerivedInfo? = nil) {
+        public init(accessPolicies: String? = nil, advancedOptions: [String: String]? = nil, advancedSecurityOptions: AdvancedSecurityOptions? = nil, aimlOptions: AIMLOptionsOutput? = nil, arn: String, automatedSnapshotPauseOptions: AutomatedSnapshotPauseOptions? = nil, autoTuneOptions: AutoTuneOptionsOutput? = nil, catalogOptions: CatalogOptions? = nil, changeProgressDetails: ChangeProgressDetails? = nil, clusterConfig: ClusterConfig, cognitoOptions: CognitoOptions? = nil, created: Bool? = nil, deleted: Bool? = nil, deploymentStrategyOptions: DeploymentStrategyOptions? = nil, domainEndpointOptions: DomainEndpointOptions? = nil, domainEndpointV2HostedZoneId: String? = nil, domainId: String, domainName: String, domainProcessingStatus: DomainProcessingStatusType? = nil, ebsOptions: EBSOptions? = nil, encryptionAtRestOptions: EncryptionAtRestOptions? = nil, endpoint: String? = nil, endpoints: [String: String]? = nil, endpointV2: String? = nil, engineMode: EngineMode? = nil, engineVersion: String? = nil, identityCenterOptions: IdentityCenterOptions? = nil, ipAddressType: IPAddressType? = nil, logPublishingOptions: [LogType: LogPublishingOption]? = nil, modifyingProperties: [ModifyingProperties]? = nil, nodeToNodeEncryptionOptions: NodeToNodeEncryptionOptions? = nil, offPeakWindowOptions: OffPeakWindowOptions? = nil, processing: Bool? = nil, serviceSoftwareOptions: ServiceSoftwareOptions? = nil, snapshotOptions: SnapshotOptions? = nil, softwareUpdateOptions: SoftwareUpdateOptions? = nil, upgradeProcessing: Bool? = nil, useCase: DomainUseCase? = nil, vpcOptions: VPCDerivedInfo? = nil) {
             self.accessPolicies = accessPolicies
             self.advancedOptions = advancedOptions
             self.advancedSecurityOptions = advancedSecurityOptions
@@ -4989,6 +5939,7 @@ extension OpenSearch {
             self.arn = arn
             self.automatedSnapshotPauseOptions = automatedSnapshotPauseOptions
             self.autoTuneOptions = autoTuneOptions
+            self.catalogOptions = catalogOptions
             self.changeProgressDetails = changeProgressDetails
             self.clusterConfig = clusterConfig
             self.cognitoOptions = cognitoOptions
@@ -5030,6 +5981,7 @@ extension OpenSearch {
             case arn = "ARN"
             case automatedSnapshotPauseOptions = "AutomatedSnapshotPauseOptions"
             case autoTuneOptions = "AutoTuneOptions"
+            case catalogOptions = "CatalogOptions"
             case changeProgressDetails = "ChangeProgressDetails"
             case clusterConfig = "ClusterConfig"
             case cognitoOptions = "CognitoOptions"
@@ -5065,6 +6017,8 @@ extension OpenSearch {
     }
 
     public struct DryRunProgressStatus: AWSDecodableShape {
+        /// The list of advisory warning codes that were accepted for the configuration change.
+        public let acceptedWarnings: [String]?
         /// The timestamp when the dry run was initiated.
         public let creationDate: String
         /// The unique identifier of the dry run.
@@ -5073,11 +6027,12 @@ extension OpenSearch {
         public let dryRunStatus: String
         /// The timestamp when the dry run was last updated.
         public let updateDate: String
-        /// Any validation failures that occurred as a result of the dry run.
+        /// The validation failures that occurred as a result of the dry run.
         public let validationFailures: [ValidationFailure]?
 
         @inlinable
-        public init(creationDate: String, dryRunId: String, dryRunStatus: String, updateDate: String, validationFailures: [ValidationFailure]? = nil) {
+        public init(acceptedWarnings: [String]? = nil, creationDate: String, dryRunId: String, dryRunStatus: String, updateDate: String, validationFailures: [ValidationFailure]? = nil) {
+            self.acceptedWarnings = acceptedWarnings
             self.creationDate = creationDate
             self.dryRunId = dryRunId
             self.dryRunStatus = dryRunStatus
@@ -5086,6 +6041,7 @@ extension OpenSearch {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceptedWarnings = "AcceptedWarnings"
             case creationDate = "CreationDate"
             case dryRunId = "DryRunId"
             case dryRunStatus = "DryRunStatus"
@@ -5186,12 +6142,15 @@ extension OpenSearch {
     public struct EncryptionAtRestOptions: AWSEncodableShape & AWSDecodableShape {
         /// True to enable encryption at rest.
         public let enabled: Bool?
+        /// The type of encryption at rest applied to the domain's data. Valid values are DISK and NATIVE. DISK is the default and uses volume-level encryption. NATIVE uses engine-native, index-level encryption and requires encryption at rest to be enabled and OpenSearch version 3.3 or later. After the mode is set to NATIVE, it can't be changed back to DISK.
+        public let encryptionMode: EncryptionMode?
         /// The KMS key ID. Takes the form 1a2a3a4-1a2a-3a4a-5a6a-1a2a3a4a5a6a.
         public let kmsKeyId: String?
 
         @inlinable
-        public init(enabled: Bool? = nil, kmsKeyId: String? = nil) {
+        public init(enabled: Bool? = nil, encryptionMode: EncryptionMode? = nil, kmsKeyId: String? = nil) {
             self.enabled = enabled
+            self.encryptionMode = encryptionMode
             self.kmsKeyId = kmsKeyId
         }
 
@@ -5203,6 +6162,7 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case enabled = "Enabled"
+            case encryptionMode = "EncryptionMode"
             case kmsKeyId = "KmsKeyId"
         }
     }
@@ -5294,6 +6254,61 @@ extension OpenSearch {
             case includeReferencesDeep = "includeReferencesDeep"
             case objects = "objects"
             case types = "types"
+        }
+    }
+
+    public struct FailoverReplicationRequest: AWSEncodableShape {
+        /// Acknowledges that writes which had not yet replicated are lost. You must set this to true; the request is rejected otherwise.
+        public let allowDataLoss: Bool
+        public let domainName: String
+        /// The Amazon Resource Name (ARN) of the relationship's current primary. The request is rejected if this domain is no longer the peer of the domain you are calling.
+        public let peerDomainArn: String
+
+        @inlinable
+        public init(allowDataLoss: Bool, domainName: String, peerDomainArn: String) {
+            self.allowDataLoss = allowDataLoss
+            self.domainName = domainName
+            self.peerDomainArn = peerDomainArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.allowDataLoss, forKey: .allowDataLoss)
+            request.encodePath(self.domainName, key: "DomainName")
+            try container.encode(self.peerDomainArn, forKey: .peerDomainArn)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, max: 512)
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, min: 1)
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, pattern: "^arn:aws[a-z\\-]*:[a-z]+:[a-z0-9\\-]+:[0-9]+:domain\\/[a-z0-9\\-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowDataLoss = "AllowDataLoss"
+            case peerDomainArn = "PeerDomainArn"
+        }
+    }
+
+    public struct FailoverReplicationResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the domain being promoted.
+        public let domainArn: String?
+        /// The state of the replication relationship. This is FAILING_OVER while the promotion is in progress.
+        public let status: ReplicationStatus?
+
+        @inlinable
+        public init(domainArn: String? = nil, status: ReplicationStatus? = nil) {
+            self.domainArn = domainArn
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainArn = "DomainArn"
+            case status = "Status"
         }
     }
 
@@ -5733,6 +6748,96 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case indexSchema = "IndexSchema"
+        }
+    }
+
+    public struct GetIngestionJobRequest: AWSEncodableShape {
+        /// The name of the domain that the ingestion job belongs to.
+        public let domainName: String
+        /// The unique identifier of the ingestion job to retrieve.
+        public let ingestionJobId: String
+
+        @inlinable
+        public init(domainName: String, ingestionJobId: String) {
+            self.domainName = domainName
+            self.ingestionJobId = ingestionJobId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.ingestionJobId, key: "IngestionJobId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.ingestionJobId, name: "ingestionJobId", parent: name, max: 64)
+            try self.validate(self.ingestionJobId, name: "ingestionJobId", parent: name, min: 20)
+            try self.validate(self.ingestionJobId, name: "ingestionJobId", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetIngestionJobResponse: AWSDecodableShape {
+        /// Details about the requested ingestion job.
+        public let ingestionJobDetail: IngestionJobDetail?
+
+        @inlinable
+        public init(ingestionJobDetail: IngestionJobDetail? = nil) {
+            self.ingestionJobDetail = ingestionJobDetail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ingestionJobDetail = "IngestionJobDetail"
+        }
+    }
+
+    public struct GetIngestionStreamRequest: AWSEncodableShape {
+        /// The name of the domain that the ingestion stream belongs to.
+        public let domainName: String
+        /// The unique identifier of the ingestion stream to retrieve.
+        public let ingestionStreamId: String
+
+        @inlinable
+        public init(domainName: String, ingestionStreamId: String) {
+            self.domainName = domainName
+            self.ingestionStreamId = ingestionStreamId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.ingestionStreamId, key: "IngestionStreamId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.ingestionStreamId, name: "ingestionStreamId", parent: name, max: 64)
+            try self.validate(self.ingestionStreamId, name: "ingestionStreamId", parent: name, min: 20)
+            try self.validate(self.ingestionStreamId, name: "ingestionStreamId", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetIngestionStreamResponse: AWSDecodableShape {
+        /// Details about the requested ingestion stream.
+        public let ingestionStreamDetail: IngestionStreamDetail?
+
+        @inlinable
+        public init(ingestionStreamDetail: IngestionStreamDetail? = nil) {
+            self.ingestionStreamDetail = ingestionStreamDetail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ingestionStreamDetail = "IngestionStreamDetail"
         }
     }
 
@@ -6214,6 +7319,407 @@ extension OpenSearch {
         private enum CodingKeys: String, CodingKey {
             case message = "Message"
             case statusCode = "StatusCode"
+        }
+    }
+
+    public struct IngestionIssue: AWSDecodableShape {
+        /// The code that identifies the issue.
+        public let code: IngestionIssueCode?
+        /// A description of the issue.
+        public let message: String?
+
+        @inlinable
+        public init(code: IngestionIssueCode? = nil, message: String? = nil) {
+            self.code = code
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+        }
+    }
+
+    public struct IngestionJobDetail: AWSDecodableShape {
+        /// Active alerts about operational issues that currently affect the ingestion job. Alerts are cleared when the issue is resolved.
+        public let activeAlerts: [IngestionIssue]?
+        /// The Amazon Resource Name (ARN) of the ingestion job.
+        public let arn: String?
+        /// The date and time when the ingestion job was created.
+        public let createdAt: Date?
+        /// The Amazon Resource Name (ARN) of the domain that the ingestion job belongs to.
+        public let domainArn: String?
+        /// The name of the domain that the ingestion job belongs to.
+        public let domainName: String?
+        /// The name of the index where documents that fail to be ingested are recorded.
+        public let failureIndexName: String?
+        /// The reasons that the ingestion job reached a terminal failure state, if applicable.
+        public let failureReasons: [IngestionIssue]?
+        /// The name of the index that documents are ingested into.
+        public let indexName: String?
+        /// The unique identifier of the ingestion job.
+        public let ingestionJobId: String?
+        /// The name of the ingestion job.
+        public let ingestionJobName: String?
+        /// The Amazon S3 source that the ingestion job ingests data from.
+        public let source: IngestionJobSource?
+        /// The current processing state of the ingestion job can be one of the following values:    STARTING - The ingestion job is preparing to process the source.    SCANNING - The ingestion job is listing objects in the Amazon S3 source.    INGESTION_IN_PROGRESS - The ingestion job is indexing documents.    INGESTION_COMPLETE - The ingestion job finished indexing all discovered objects.    STOPPED - Processing stopped, for example because the job was cancelled.    FAILED - Processing stopped because of an error.
+        public let state: IngestionState?
+        /// Processing statistics for the ingestion job, such as the number of Amazon S3 objects discovered, ingested, and failed.
+        public let statistics: IngestionStatistics?
+        /// The current lifecycle status of the ingestion job can be one of the following values:    CREATING - The ingestion job is being created.    ACTIVE - The ingestion job is running.    COMPLETED - The ingestion job finished processing the source.    CANCELLING - The ingestion job is being cancelled.    CANCELLED - The ingestion job was cancelled.    FAILED - The ingestion job stopped because of an error. For details, see FailureReasons.    CREATE_FAILED - The ingestion job could not be created.    CANCEL_FAILED - The ingestion job could not be cancelled.
+        public let status: IngestionJobStatus?
+        /// The date and time when the ingestion job was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(activeAlerts: [IngestionIssue]? = nil, arn: String? = nil, createdAt: Date? = nil, domainArn: String? = nil, domainName: String? = nil, failureIndexName: String? = nil, failureReasons: [IngestionIssue]? = nil, indexName: String? = nil, ingestionJobId: String? = nil, ingestionJobName: String? = nil, source: IngestionJobSource? = nil, state: IngestionState? = nil, statistics: IngestionStatistics? = nil, status: IngestionJobStatus? = nil, updatedAt: Date? = nil) {
+            self.activeAlerts = activeAlerts
+            self.arn = arn
+            self.createdAt = createdAt
+            self.domainArn = domainArn
+            self.domainName = domainName
+            self.failureIndexName = failureIndexName
+            self.failureReasons = failureReasons
+            self.indexName = indexName
+            self.ingestionJobId = ingestionJobId
+            self.ingestionJobName = ingestionJobName
+            self.source = source
+            self.state = state
+            self.statistics = statistics
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case activeAlerts = "ActiveAlerts"
+            case arn = "Arn"
+            case createdAt = "CreatedAt"
+            case domainArn = "DomainArn"
+            case domainName = "DomainName"
+            case failureIndexName = "FailureIndexName"
+            case failureReasons = "FailureReasons"
+            case indexName = "IndexName"
+            case ingestionJobId = "IngestionJobId"
+            case ingestionJobName = "IngestionJobName"
+            case source = "Source"
+            case state = "State"
+            case statistics = "Statistics"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct IngestionJobS3Source: AWSEncodableShape & AWSDecodableShape {
+        /// The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data from.
+        public let bucket: String
+        /// The Amazon Web Services account ID that owns the Amazon S3 bucket.
+        public let bucketOwnerAccountId: String?
+        /// A key prefix that limits ingestion to objects in the Amazon S3 bucket whose keys begin with the prefix.
+        public let keyPrefix: String?
+
+        @inlinable
+        public init(bucket: String, bucketOwnerAccountId: String? = nil, keyPrefix: String? = nil) {
+            self.bucket = bucket
+            self.bucketOwnerAccountId = bucketOwnerAccountId
+            self.keyPrefix = keyPrefix
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucket, name: "bucket", parent: name, max: 2048)
+            try self.validate(self.bucket, name: "bucket", parent: name, min: 3)
+            try self.validate(self.bucket, name: "bucket", parent: name, pattern: "^(arn:[a-z0-9\\-]+:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]|[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$")
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, max: 12)
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, min: 12)
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.keyPrefix, name: "keyPrefix", parent: name, max: 1024)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucket = "Bucket"
+            case bucketOwnerAccountId = "BucketOwnerAccountId"
+            case keyPrefix = "KeyPrefix"
+        }
+    }
+
+    public struct IngestionJobSource: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon S3 source configuration for the ingestion job.
+        public let s3: IngestionJobS3Source
+
+        @inlinable
+        public init(s3: IngestionJobS3Source) {
+            self.s3 = s3
+        }
+
+        public func validate(name: String) throws {
+            try self.s3.validate(name: "\(name).s3")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3 = "S3"
+        }
+    }
+
+    public struct IngestionJobSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the ingestion job.
+        public let arn: String?
+        /// The date and time when the ingestion job was created.
+        public let createdAt: Date?
+        /// The name of the index that documents are ingested into.
+        public let indexName: String?
+        /// The unique identifier of the ingestion job.
+        public let ingestionJobId: String?
+        /// The name of the ingestion job.
+        public let ingestionJobName: String?
+        /// The current lifecycle status of the ingestion job.
+        public let status: IngestionJobStatus?
+        /// The date and time when the ingestion job was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(arn: String? = nil, createdAt: Date? = nil, indexName: String? = nil, ingestionJobId: String? = nil, ingestionJobName: String? = nil, status: IngestionJobStatus? = nil, updatedAt: Date? = nil) {
+            self.arn = arn
+            self.createdAt = createdAt
+            self.indexName = indexName
+            self.ingestionJobId = ingestionJobId
+            self.ingestionJobName = ingestionJobName
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createdAt = "CreatedAt"
+            case indexName = "IndexName"
+            case ingestionJobId = "IngestionJobId"
+            case ingestionJobName = "IngestionJobName"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct IngestionS3Statistics: AWSDecodableShape {
+        /// The number of Amazon S3 objects discovered for ingestion.
+        public let objectsDiscovered: Int64?
+        /// The number of Amazon S3 objects that failed to be ingested.
+        public let objectsFailed: Int64?
+        /// The number of Amazon S3 objects successfully ingested.
+        public let objectsIngested: Int64?
+
+        @inlinable
+        public init(objectsDiscovered: Int64? = nil, objectsFailed: Int64? = nil, objectsIngested: Int64? = nil) {
+            self.objectsDiscovered = objectsDiscovered
+            self.objectsFailed = objectsFailed
+            self.objectsIngested = objectsIngested
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case objectsDiscovered = "ObjectsDiscovered"
+            case objectsFailed = "ObjectsFailed"
+            case objectsIngested = "ObjectsIngested"
+        }
+    }
+
+    public struct IngestionStatistics: AWSDecodableShape {
+        /// Processing statistics for the Amazon S3 source.
+        public let s3: IngestionS3Statistics?
+
+        @inlinable
+        public init(s3: IngestionS3Statistics? = nil) {
+            self.s3 = s3
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3 = "S3"
+        }
+    }
+
+    public struct IngestionStreamBucketConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data from.
+        public let bucket: String
+        /// The Amazon Web Services account ID that owns the Amazon S3 bucket. If omitted, the bucket is assumed to be owned by the same account as the one in SqsArn. For cross-account buckets, you must set this value to the account ID of the bucket owner.
+        public let bucketOwnerAccountId: String?
+        /// Specifies whether to perform a one-time scan of the objects that already exist in the bucket before the stream begins processing Amazon S3 event notifications. If DISABLED, only new objects are ingested.
+        public let initialScan: IngestionInitialScan?
+
+        @inlinable
+        public init(bucket: String, bucketOwnerAccountId: String? = nil, initialScan: IngestionInitialScan? = nil) {
+            self.bucket = bucket
+            self.bucketOwnerAccountId = bucketOwnerAccountId
+            self.initialScan = initialScan
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucket, name: "bucket", parent: name, max: 2048)
+            try self.validate(self.bucket, name: "bucket", parent: name, min: 3)
+            try self.validate(self.bucket, name: "bucket", parent: name, pattern: "^(arn:[a-z0-9\\-]+:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]|[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$")
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, max: 12)
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, min: 12)
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucket = "Bucket"
+            case bucketOwnerAccountId = "BucketOwnerAccountId"
+            case initialScan = "InitialScan"
+        }
+    }
+
+    public struct IngestionStreamDetail: AWSDecodableShape {
+        /// Active alerts about operational issues that currently affect the ingestion stream. Alerts are cleared when the issue is resolved.
+        public let activeAlerts: [IngestionIssue]?
+        /// The Amazon Resource Name (ARN) of the ingestion stream.
+        public let arn: String?
+        /// The date and time when the ingestion stream was created.
+        public let createdAt: Date?
+        /// The Amazon Resource Name (ARN) of the domain that the ingestion stream belongs to.
+        public let domainArn: String?
+        /// The name of the domain that the ingestion stream belongs to.
+        public let domainName: String?
+        /// The name of the index where documents that fail to be ingested are recorded.
+        public let failureIndexName: String?
+        /// The reasons that the ingestion stream reached a terminal failure state, if applicable.
+        public let failureReasons: [IngestionIssue]?
+        /// The name of the index that documents are ingested into.
+        public let indexName: String?
+        /// The unique identifier of the ingestion stream.
+        public let ingestionStreamId: String?
+        /// The name of the ingestion stream.
+        public let ingestionStreamName: String?
+        /// The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source.
+        public let roleArn: String?
+        /// The Amazon S3 source that the ingestion stream ingests data from.
+        public let source: IngestionStreamSource?
+        /// The current processing state of the ingestion stream can be one of the following values:    STARTING - The ingestion stream is preparing to process the source.    SCANNING - The ingestion stream is scanning existing objects in a bucket that has InitialScan enabled.    INGESTION_IN_PROGRESS - The ingestion stream is indexing documents.    INGESTION_COMPLETE - The ingestion stream finished indexing all objects received so far.    STOPPED - Processing stopped, for example because the stream was deleted.    FAILED - Processing stopped because of an error.
+        public let state: IngestionState?
+        /// Processing statistics for the ingestion stream, such as the number of Amazon S3 objects discovered, ingested, and failed.
+        public let statistics: IngestionStatistics?
+        /// The current lifecycle status of the ingestion stream can be one of the following values:    CREATING - The ingestion stream is being created.    ACTIVE - The ingestion stream is running.    DELETING - The ingestion stream is being deleted.    DELETED - The ingestion stream was deleted.    CREATE_FAILED - The ingestion stream could not be created.    DELETE_FAILED - The ingestion stream could not be deleted.
+        public let status: IngestionStreamStatus?
+        /// The date and time when the ingestion stream was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(activeAlerts: [IngestionIssue]? = nil, arn: String? = nil, createdAt: Date? = nil, domainArn: String? = nil, domainName: String? = nil, failureIndexName: String? = nil, failureReasons: [IngestionIssue]? = nil, indexName: String? = nil, ingestionStreamId: String? = nil, ingestionStreamName: String? = nil, roleArn: String? = nil, source: IngestionStreamSource? = nil, state: IngestionState? = nil, statistics: IngestionStatistics? = nil, status: IngestionStreamStatus? = nil, updatedAt: Date? = nil) {
+            self.activeAlerts = activeAlerts
+            self.arn = arn
+            self.createdAt = createdAt
+            self.domainArn = domainArn
+            self.domainName = domainName
+            self.failureIndexName = failureIndexName
+            self.failureReasons = failureReasons
+            self.indexName = indexName
+            self.ingestionStreamId = ingestionStreamId
+            self.ingestionStreamName = ingestionStreamName
+            self.roleArn = roleArn
+            self.source = source
+            self.state = state
+            self.statistics = statistics
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case activeAlerts = "ActiveAlerts"
+            case arn = "Arn"
+            case createdAt = "CreatedAt"
+            case domainArn = "DomainArn"
+            case domainName = "DomainName"
+            case failureIndexName = "FailureIndexName"
+            case failureReasons = "FailureReasons"
+            case indexName = "IndexName"
+            case ingestionStreamId = "IngestionStreamId"
+            case ingestionStreamName = "IngestionStreamName"
+            case roleArn = "RoleArn"
+            case source = "Source"
+            case state = "State"
+            case statistics = "Statistics"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct IngestionStreamS3Source: AWSEncodableShape & AWSDecodableShape {
+        /// The configuration for each Amazon S3 bucket that the ingestion stream ingests data from. You can specify up to 5 buckets.
+        public let buckets: [IngestionStreamBucketConfig]?
+        /// The Amazon Resource Name (ARN) of the Amazon SQS queue that receives Amazon S3 event notifications for the source buckets.
+        public let sqsArn: String
+
+        @inlinable
+        public init(buckets: [IngestionStreamBucketConfig]? = nil, sqsArn: String) {
+            self.buckets = buckets
+            self.sqsArn = sqsArn
+        }
+
+        public func validate(name: String) throws {
+            try self.buckets?.forEach {
+                try $0.validate(name: "\(name).buckets[]")
+            }
+            try self.validate(self.buckets, name: "buckets", parent: name, max: 5)
+            try self.validate(self.sqsArn, name: "sqsArn", parent: name, max: 2048)
+            try self.validate(self.sqsArn, name: "sqsArn", parent: name, min: 1)
+            try self.validate(self.sqsArn, name: "sqsArn", parent: name, pattern: "^arn:aws[a-z-]*:sqs:[a-z0-9-]+:\\d{12}:.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case buckets = "Buckets"
+            case sqsArn = "SqsArn"
+        }
+    }
+
+    public struct IngestionStreamSource: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon S3 source configuration for the ingestion stream.
+        public let s3: IngestionStreamS3Source
+
+        @inlinable
+        public init(s3: IngestionStreamS3Source) {
+            self.s3 = s3
+        }
+
+        public func validate(name: String) throws {
+            try self.s3.validate(name: "\(name).s3")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3 = "S3"
+        }
+    }
+
+    public struct IngestionStreamSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the ingestion stream.
+        public let arn: String?
+        /// The date and time when the ingestion stream was created.
+        public let createdAt: Date?
+        /// The name of the index that documents are ingested into.
+        public let indexName: String?
+        /// The unique identifier of the ingestion stream.
+        public let ingestionStreamId: String?
+        /// The name of the ingestion stream.
+        public let ingestionStreamName: String?
+        /// The current lifecycle status of the ingestion stream.
+        public let status: IngestionStreamStatus?
+        /// The date and time when the ingestion stream was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(arn: String? = nil, createdAt: Date? = nil, indexName: String? = nil, ingestionStreamId: String? = nil, ingestionStreamName: String? = nil, status: IngestionStreamStatus? = nil, updatedAt: Date? = nil) {
+            self.arn = arn
+            self.createdAt = createdAt
+            self.indexName = indexName
+            self.ingestionStreamId = ingestionStreamId
+            self.ingestionStreamName = ingestionStreamName
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createdAt = "CreatedAt"
+            case indexName = "IndexName"
+            case ingestionStreamId = "IngestionStreamId"
+            case ingestionStreamName = "IngestionStreamName"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -6888,6 +8394,110 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case domainPackageDetailsList = "DomainPackageDetailsList"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListIngestionJobsRequest: AWSEncodableShape {
+        /// The name of the domain to list ingestion jobs for.
+        public let domainName: String
+        /// The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use nextToken to get the next page of results.
+        public let maxResults: Int?
+        /// If your initial ListIngestionJobs operation returns a nextToken, you can include the returned nextToken in subsequent ListIngestionJobs operations, which returns results in the next page.
+        public let nextToken: String?
+
+        @inlinable
+        public init(domainName: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.domainName = domainName
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListIngestionJobsResponse: AWSDecodableShape {
+        /// Summary information about each ingestion job.
+        public let ingestionJobSummaries: [IngestionJobSummary]?
+        /// When nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.
+        public let nextToken: String?
+
+        @inlinable
+        public init(ingestionJobSummaries: [IngestionJobSummary]? = nil, nextToken: String? = nil) {
+            self.ingestionJobSummaries = ingestionJobSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ingestionJobSummaries = "IngestionJobSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListIngestionStreamsRequest: AWSEncodableShape {
+        /// The name of the domain to list ingestion streams for.
+        public let domainName: String
+        /// The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use nextToken to get the next page of results.
+        public let maxResults: Int?
+        /// If your initial ListIngestionStreams operation returns a nextToken, you can include the returned nextToken in subsequent ListIngestionStreams operations, which returns results in the next page.
+        public let nextToken: String?
+
+        @inlinable
+        public init(domainName: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.domainName = domainName
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListIngestionStreamsResponse: AWSDecodableShape {
+        /// Summary information about each ingestion stream.
+        public let ingestionStreamSummaries: [IngestionStreamSummary]?
+        /// When nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.
+        public let nextToken: String?
+
+        @inlinable
+        public init(ingestionStreamSummaries: [IngestionStreamSummary]? = nil, nextToken: String? = nil) {
+            self.ingestionStreamSummaries = ingestionStreamSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ingestionStreamSummaries = "IngestionStreamSummaries"
             case nextToken = "NextToken"
         }
     }
@@ -8374,6 +9984,56 @@ extension OpenSearch {
         }
     }
 
+    public struct RemoveReplicationPeerRequest: AWSEncodableShape {
+        public let domainName: String
+        /// The Amazon Resource Name (ARN) of the peer to stop replicating with. Both domains are named so that the request identifies exactly one replication relationship.
+        public let peerDomainArn: String
+
+        @inlinable
+        public init(domainName: String, peerDomainArn: String) {
+            self.domainName = domainName
+            self.peerDomainArn = peerDomainArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            try container.encode(self.peerDomainArn, forKey: .peerDomainArn)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, max: 512)
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, min: 1)
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, pattern: "^arn:aws[a-z\\-]*:[a-z]+:[a-z0-9\\-]+:[0-9]+:domain\\/[a-z0-9\\-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case peerDomainArn = "PeerDomainArn"
+        }
+    }
+
+    public struct RemoveReplicationPeerResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the domain that is no longer replicating.
+        public let domainArn: String?
+        /// The state of the replication relationship. This is PENDING_REMOVAL while replication is being stopped.
+        public let status: ReplicationStatus?
+
+        @inlinable
+        public init(domainArn: String? = nil, status: ReplicationStatus? = nil) {
+            self.domainArn = domainArn
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainArn = "DomainArn"
+            case status = "Status"
+        }
+    }
+
     public struct RemoveTagsRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the domain, data source, or application from which you want to delete the specified tags.
         public let arn: String
@@ -8395,6 +10055,32 @@ extension OpenSearch {
         private enum CodingKeys: String, CodingKey {
             case arn = "ARN"
             case tagKeys = "TagKeys"
+        }
+    }
+
+    public struct ReplicationPeer: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the peer domain.
+        public let peerDomainArn: String?
+        /// The peer's role in the relationship, either PRIMARY or SECONDARY.
+        public let peerRole: ReplicationRole?
+        /// The state of the relationship:    PENDING_SETUP - replication is being established.    ACTIVE - replication is running.    SWITCHING_OVER - a planned promotion is in progress.    FAILING_OVER - an unplanned promotion is in progress.    PENDING_REMOVAL - replication is being stopped.    DETACHED - the relationship has ended.    EJECTED - a failover promoted the other domain. The former primary keeps the data it had when it was ejected and stays read-only until you remove the peer, or discard that data and pair again.    FAILED - setup or teardown could not complete. You can still remove the relationship.   A relationship that is removed successfully no longer appears in Peers.
+        public let status: ReplicationStatus?
+        /// An explanation of why the relationship is in its current state, when more detail is available.
+        public let statusMessage: String?
+
+        @inlinable
+        public init(peerDomainArn: String? = nil, peerRole: ReplicationRole? = nil, status: ReplicationStatus? = nil, statusMessage: String? = nil) {
+            self.peerDomainArn = peerDomainArn
+            self.peerRole = peerRole
+            self.status = status
+            self.statusMessage = statusMessage
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case peerDomainArn = "PeerDomainArn"
+            case peerRole = "PeerRole"
+            case status = "Status"
+            case statusMessage = "StatusMessage"
         }
     }
 
@@ -8629,6 +10315,30 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case roleArn = "RoleArn"
+        }
+    }
+
+    public struct S3TablesEncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Whether to encrypt the tables with the AWS KMS key specified in KmsKeyArn.
+        public let enabled: Bool?
+        /// The ARN of the AWS KMS key to encrypt the tables with. Takes the form arn:aws:kms:region:account-id:key/key-id.
+        public let kmsKeyArn: String?
+
+        @inlinable
+        public init(enabled: Bool? = nil, kmsKeyArn: String? = nil) {
+            self.enabled = enabled
+            self.kmsKeyArn = kmsKeyArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 20)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
+            case kmsKeyArn = "KmsKeyArn"
         }
     }
 
@@ -8869,6 +10579,24 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case enabled = "Enabled"
+        }
+    }
+
+    public struct ServiceManagedS3TablesCatalog: AWSEncodableShape & AWSDecodableShape {
+        /// Encryption settings for the tables in the catalog.
+        public let encryptionConfiguration: S3TablesEncryptionConfiguration?
+
+        @inlinable
+        public init(encryptionConfiguration: S3TablesEncryptionConfiguration? = nil) {
+            self.encryptionConfiguration = encryptionConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptionConfiguration = "EncryptionConfiguration"
         }
     }
 
@@ -9198,6 +10926,56 @@ extension OpenSearch {
         }
     }
 
+    public struct SwitchoverReplicationRequest: AWSEncodableShape {
+        public let domainName: String
+        /// The Amazon Resource Name (ARN) of the relationship's current primary. The request is rejected if this domain is no longer the peer of the domain you are calling.
+        public let peerDomainArn: String
+
+        @inlinable
+        public init(domainName: String, peerDomainArn: String) {
+            self.domainName = domainName
+            self.peerDomainArn = peerDomainArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            try container.encode(self.peerDomainArn, forKey: .peerDomainArn)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, max: 512)
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, min: 1)
+            try self.validate(self.peerDomainArn, name: "peerDomainArn", parent: name, pattern: "^arn:aws[a-z\\-]*:[a-z]+:[a-z0-9\\-]+:[0-9]+:domain\\/[a-z0-9\\-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case peerDomainArn = "PeerDomainArn"
+        }
+    }
+
+    public struct SwitchoverReplicationResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the domain being promoted.
+        public let domainArn: String?
+        /// The state of the replication relationship. This is SWITCHING_OVER while the promotion is in progress.
+        public let status: ReplicationStatus?
+
+        @inlinable
+        public init(domainArn: String? = nil, status: ReplicationStatus? = nil) {
+            self.domainArn = domainArn
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainArn = "DomainArn"
+            case status = "Status"
+        }
+    }
+
     public struct Tag: AWSEncodableShape & AWSDecodableShape {
         /// The tag key. Tag keys must be unique for the domain to which they are attached.
         public let key: String
@@ -9221,6 +10999,69 @@ extension OpenSearch {
         private enum CodingKeys: String, CodingKey {
             case key = "Key"
             case value = "Value"
+        }
+    }
+
+    public struct TrafficPercents: AWSDecodableShape {
+        /// The percentage of search traffic sent to the cloned cluster.
+        public let cloneReadTrafficPercent: Int
+        /// The percentage of search traffic sent to the primary cluster.
+        public let primaryReadTrafficPercent: Int
+
+        @inlinable
+        public init(cloneReadTrafficPercent: Int, primaryReadTrafficPercent: Int) {
+            self.cloneReadTrafficPercent = cloneReadTrafficPercent
+            self.primaryReadTrafficPercent = primaryReadTrafficPercent
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cloneReadTrafficPercent = "CloneReadTrafficPercent"
+            case primaryReadTrafficPercent = "PrimaryReadTrafficPercent"
+        }
+    }
+
+    public struct TrafficSplitOptions: AWSDecodableShape {
+        /// The traffic split currently in effect.
+        public let current: TrafficPercents
+        /// The status of the traffic shift.
+        public let status: TrafficSplitStatus
+        /// The requested traffic split.
+        public let target: TrafficPercents
+
+        @inlinable
+        public init(current: TrafficPercents, status: TrafficSplitStatus, target: TrafficPercents) {
+            self.current = current
+            self.status = status
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case current = "Current"
+            case status = "Status"
+            case target = "Target"
+        }
+    }
+
+    public struct TrafficSplitRequestOptions: AWSEncodableShape {
+        /// The percentage of search traffic, from 0 to 100, to send to the cloned cluster. The rest goes to the primary cluster.
+        public let cloneReadTrafficPercent: Int
+        /// The traffic shifting strategy. The only valid value is ShiftReadTrafficPercent.
+        public let strategy: TrafficStrategy
+
+        @inlinable
+        public init(cloneReadTrafficPercent: Int = 0, strategy: TrafficStrategy) {
+            self.cloneReadTrafficPercent = cloneReadTrafficPercent
+            self.strategy = strategy
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cloneReadTrafficPercent, name: "cloneReadTrafficPercent", parent: name, max: 100)
+            try self.validate(self.cloneReadTrafficPercent, name: "cloneReadTrafficPercent", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cloneReadTrafficPercent = "CloneReadTrafficPercent"
+            case strategy = "Strategy"
         }
     }
 
@@ -9308,6 +11149,77 @@ extension OpenSearch {
             case id = "id"
             case lastUpdatedAt = "lastUpdatedAt"
             case name = "name"
+        }
+    }
+
+    public struct UpdateCloneRequest: AWSEncodableShape {
+        /// Cuts the domain over to the cloned cluster or back to the primary cluster.
+        public let cutoverOptions: CutoverRequestOptions?
+        /// The name of the domain that has a cloned blue/green upgrade in progress.
+        public let domainName: String
+        /// Changes the retention period, or ends it after cutover completes.
+        public let retentionOptions: RetentionOptions?
+        /// Shifts a percentage of search traffic from the primary cluster to the cloned cluster.
+        public let trafficSplitOptions: TrafficSplitRequestOptions?
+
+        @inlinable
+        public init(cutoverOptions: CutoverRequestOptions? = nil, domainName: String, retentionOptions: RetentionOptions? = nil, trafficSplitOptions: TrafficSplitRequestOptions? = nil) {
+            self.cutoverOptions = cutoverOptions
+            self.domainName = domainName
+            self.retentionOptions = retentionOptions
+            self.trafficSplitOptions = trafficSplitOptions
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.cutoverOptions, forKey: .cutoverOptions)
+            request.encodePath(self.domainName, key: "DomainName")
+            try container.encodeIfPresent(self.retentionOptions, forKey: .retentionOptions)
+            try container.encodeIfPresent(self.trafficSplitOptions, forKey: .trafficSplitOptions)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 3)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-z][a-z0-9\\-]+$")
+            try self.trafficSplitOptions?.validate(name: "\(name).trafficSplitOptions")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cutoverOptions = "CutoverOptions"
+            case retentionOptions = "RetentionOptions"
+            case trafficSplitOptions = "TrafficSplitOptions"
+        }
+    }
+
+    public struct UpdateCloneResponse: AWSDecodableShape {
+        /// The unique identifier of the configuration change. Use it with DescribeDomainChangeProgress to track the change.
+        public let changeId: String
+        /// The requested cutover target and the status of the cutover.
+        public let cutoverOptions: CutoverOptions?
+        /// The name of the domain.
+        public let domainName: String
+        /// The retention settings for the upgrade.
+        public let retentionOptions: RetentionOptions?
+        /// The current and requested traffic split, and the status of the traffic shift.
+        public let trafficSplitOptions: TrafficSplitOptions?
+
+        @inlinable
+        public init(changeId: String, cutoverOptions: CutoverOptions? = nil, domainName: String, retentionOptions: RetentionOptions? = nil, trafficSplitOptions: TrafficSplitOptions? = nil) {
+            self.changeId = changeId
+            self.cutoverOptions = cutoverOptions
+            self.domainName = domainName
+            self.retentionOptions = retentionOptions
+            self.trafficSplitOptions = trafficSplitOptions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case changeId = "ChangeId"
+            case cutoverOptions = "CutoverOptions"
+            case domainName = "DomainName"
+            case retentionOptions = "RetentionOptions"
+            case trafficSplitOptions = "TrafficSplitOptions"
         }
     }
 
@@ -9445,6 +11357,8 @@ extension OpenSearch {
     }
 
     public struct UpdateDomainConfigRequest: AWSEncodableShape {
+        /// A list of advisory warning codes to accept for this configuration change. By default, any advisory warning blocks the change. Include the code of each warning you want to accept so the change can proceed. You can find warning codes in the ValidationFailures list returned by DescribeDomainChangeProgress and DescribeDryRunProgress. Critical validation failures cannot be accepted and always block the change. If you omit this parameter or pass an empty list, all warnings block the change. For more information, see Validating a domain update.
+        public let acceptedWarnings: [String]?
         /// Identity and Access Management (IAM) access policy as a JSON-formatted string.
         public let accessPolicies: String?
         /// Key-value pairs to specify advanced configuration options. The following key-value pairs are supported:    "rest.action.multi.allow_explicit_index": "true" | "false" - Note the use of a string rather than a boolean. Specifies whether explicit references to indexes are allowed inside the body of HTTP requests. If you want to configure access policies for domain sub-resources, such as specific indexes and domain APIs, you must disable this property. Default is true.    "indices.fielddata.cache.size": "80"  - Note the use of a string rather than a boolean. Specifies the percentage of heap space allocated to field data. Default is unbounded.    "indices.query.bool.max_clause_count": "1024" - Note the use of a string rather than a boolean. Specifies the maximum number of clauses allowed in a Lucene boolean query. Default is 1,024. Queries with more than the permitted number of clauses result in a TooManyClauses error.   For more information, see Advanced cluster parameters.
@@ -9457,6 +11371,8 @@ extension OpenSearch {
         public let automatedSnapshotPauseOptions: AutomatedSnapshotPauseRequestOptions?
         /// Options for Auto-Tune.
         public let autoTuneOptions: AutoTuneOptions?
+        /// Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.
+        public let catalogOptions: CatalogOptions?
         /// Changes that you want to make to the cluster configuration, such as the instance type and number of EC2 instances.
         public let clusterConfig: ClusterConfig?
         /// Key-value pairs to configure Amazon Cognito authentication for OpenSearch Dashboards.
@@ -9496,13 +11412,15 @@ extension OpenSearch {
         public let vpcOptions: VPCOptions?
 
         @inlinable
-        public init(accessPolicies: String? = nil, advancedOptions: [String: String]? = nil, advancedSecurityOptions: AdvancedSecurityOptionsInput? = nil, aimlOptions: AIMLOptionsInput? = nil, automatedSnapshotPauseOptions: AutomatedSnapshotPauseRequestOptions? = nil, autoTuneOptions: AutoTuneOptions? = nil, clusterConfig: ClusterConfig? = nil, cognitoOptions: CognitoOptions? = nil, deploymentStrategyOptions: DeploymentStrategyOptions? = nil, domainEndpointOptions: DomainEndpointOptions? = nil, domainName: String, dryRun: Bool? = nil, dryRunMode: DryRunMode? = nil, ebsOptions: EBSOptions? = nil, encryptionAtRestOptions: EncryptionAtRestOptions? = nil, engineMode: EngineMode? = nil, identityCenterOptions: IdentityCenterOptionsInput? = nil, ipAddressType: IPAddressType? = nil, logPublishingOptions: [LogType: LogPublishingOption]? = nil, nodeToNodeEncryptionOptions: NodeToNodeEncryptionOptions? = nil, offPeakWindowOptions: OffPeakWindowOptions? = nil, snapshotOptions: SnapshotOptions? = nil, softwareUpdateOptions: SoftwareUpdateOptions? = nil, useCase: DomainUseCase? = nil, vpcOptions: VPCOptions? = nil) {
+        public init(acceptedWarnings: [String]? = nil, accessPolicies: String? = nil, advancedOptions: [String: String]? = nil, advancedSecurityOptions: AdvancedSecurityOptionsInput? = nil, aimlOptions: AIMLOptionsInput? = nil, automatedSnapshotPauseOptions: AutomatedSnapshotPauseRequestOptions? = nil, autoTuneOptions: AutoTuneOptions? = nil, catalogOptions: CatalogOptions? = nil, clusterConfig: ClusterConfig? = nil, cognitoOptions: CognitoOptions? = nil, deploymentStrategyOptions: DeploymentStrategyOptions? = nil, domainEndpointOptions: DomainEndpointOptions? = nil, domainName: String, dryRun: Bool? = nil, dryRunMode: DryRunMode? = nil, ebsOptions: EBSOptions? = nil, encryptionAtRestOptions: EncryptionAtRestOptions? = nil, engineMode: EngineMode? = nil, identityCenterOptions: IdentityCenterOptionsInput? = nil, ipAddressType: IPAddressType? = nil, logPublishingOptions: [LogType: LogPublishingOption]? = nil, nodeToNodeEncryptionOptions: NodeToNodeEncryptionOptions? = nil, offPeakWindowOptions: OffPeakWindowOptions? = nil, snapshotOptions: SnapshotOptions? = nil, softwareUpdateOptions: SoftwareUpdateOptions? = nil, useCase: DomainUseCase? = nil, vpcOptions: VPCOptions? = nil) {
+            self.acceptedWarnings = acceptedWarnings
             self.accessPolicies = accessPolicies
             self.advancedOptions = advancedOptions
             self.advancedSecurityOptions = advancedSecurityOptions
             self.aimlOptions = aimlOptions
             self.automatedSnapshotPauseOptions = automatedSnapshotPauseOptions
             self.autoTuneOptions = autoTuneOptions
+            self.catalogOptions = catalogOptions
             self.clusterConfig = clusterConfig
             self.cognitoOptions = cognitoOptions
             self.deploymentStrategyOptions = deploymentStrategyOptions
@@ -9527,12 +11445,14 @@ extension OpenSearch {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.acceptedWarnings, forKey: .acceptedWarnings)
             try container.encodeIfPresent(self.accessPolicies, forKey: .accessPolicies)
             try container.encodeIfPresent(self.advancedOptions, forKey: .advancedOptions)
             try container.encodeIfPresent(self.advancedSecurityOptions, forKey: .advancedSecurityOptions)
             try container.encodeIfPresent(self.aimlOptions, forKey: .aimlOptions)
             try container.encodeIfPresent(self.automatedSnapshotPauseOptions, forKey: .automatedSnapshotPauseOptions)
             try container.encodeIfPresent(self.autoTuneOptions, forKey: .autoTuneOptions)
+            try container.encodeIfPresent(self.catalogOptions, forKey: .catalogOptions)
             try container.encodeIfPresent(self.clusterConfig, forKey: .clusterConfig)
             try container.encodeIfPresent(self.cognitoOptions, forKey: .cognitoOptions)
             try container.encodeIfPresent(self.deploymentStrategyOptions, forKey: .deploymentStrategyOptions)
@@ -9555,10 +11475,12 @@ extension OpenSearch {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.acceptedWarnings, name: "acceptedWarnings", parent: name, max: 25)
             try self.validate(self.accessPolicies, name: "accessPolicies", parent: name, max: 102400)
             try self.validate(self.accessPolicies, name: "accessPolicies", parent: name, pattern: ".*")
             try self.advancedSecurityOptions?.validate(name: "\(name).advancedSecurityOptions")
             try self.autoTuneOptions?.validate(name: "\(name).autoTuneOptions")
+            try self.catalogOptions?.validate(name: "\(name).catalogOptions")
             try self.cognitoOptions?.validate(name: "\(name).cognitoOptions")
             try self.domainEndpointOptions?.validate(name: "\(name).domainEndpointOptions")
             try self.validate(self.domainName, name: "domainName", parent: name, max: 28)
@@ -9573,12 +11495,14 @@ extension OpenSearch {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceptedWarnings = "AcceptedWarnings"
             case accessPolicies = "AccessPolicies"
             case advancedOptions = "AdvancedOptions"
             case advancedSecurityOptions = "AdvancedSecurityOptions"
             case aimlOptions = "AIMLOptions"
             case automatedSnapshotPauseOptions = "AutomatedSnapshotPauseOptions"
             case autoTuneOptions = "AutoTuneOptions"
+            case catalogOptions = "CatalogOptions"
             case clusterConfig = "ClusterConfig"
             case cognitoOptions = "CognitoOptions"
             case deploymentStrategyOptions = "DeploymentStrategyOptions"
@@ -9882,6 +11806,8 @@ extension OpenSearch {
     public struct UpgradeDomainRequest: AWSEncodableShape {
         /// Only supports the override_main_response_version parameter and not other advanced options. You can only include this option when upgrading to an OpenSearch version. Specifies whether the domain reports its version as 7.10 so that it continues to work with Elasticsearch OSS clients and plugins.
         public let advancedOptions: [String: String]?
+        /// Overrides the deployment strategy for this upgrade. To run a cloned blue/green upgrade, set DeploymentStrategy to ClonedBlueGreen.
+        public let deploymentStrategyOptions: DeploymentStrategyOverrideOptions?
         /// Name of the OpenSearch Service domain that you want to upgrade.
         public let domainName: String
         /// When true, indicates that an upgrade eligibility check needs to be performed. Does not actually perform the upgrade.
@@ -9890,8 +11816,9 @@ extension OpenSearch {
         public let targetVersion: String
 
         @inlinable
-        public init(advancedOptions: [String: String]? = nil, domainName: String, performCheckOnly: Bool? = nil, targetVersion: String) {
+        public init(advancedOptions: [String: String]? = nil, deploymentStrategyOptions: DeploymentStrategyOverrideOptions? = nil, domainName: String, performCheckOnly: Bool? = nil, targetVersion: String) {
             self.advancedOptions = advancedOptions
+            self.deploymentStrategyOptions = deploymentStrategyOptions
             self.domainName = domainName
             self.performCheckOnly = performCheckOnly
             self.targetVersion = targetVersion
@@ -9908,6 +11835,7 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case advancedOptions = "AdvancedOptions"
+            case deploymentStrategyOptions = "DeploymentStrategyOptions"
             case domainName = "DomainName"
             case performCheckOnly = "PerformCheckOnly"
             case targetVersion = "TargetVersion"
@@ -9919,6 +11847,8 @@ extension OpenSearch {
         public let advancedOptions: [String: String]?
         /// Container for information about a configuration change happening on a domain.
         public let changeProgressDetails: ChangeProgressDetails?
+        /// The deployment strategy override used for the upgrade.
+        public let deploymentStrategyOptions: DeploymentStrategyOverrideOptions?
         /// The name of the domain that was upgraded.
         public let domainName: String?
         /// When true, indicates that an upgrade eligibility check was performed.
@@ -9929,9 +11859,10 @@ extension OpenSearch {
         public let upgradeId: String?
 
         @inlinable
-        public init(advancedOptions: [String: String]? = nil, changeProgressDetails: ChangeProgressDetails? = nil, domainName: String? = nil, performCheckOnly: Bool? = nil, targetVersion: String? = nil, upgradeId: String? = nil) {
+        public init(advancedOptions: [String: String]? = nil, changeProgressDetails: ChangeProgressDetails? = nil, deploymentStrategyOptions: DeploymentStrategyOverrideOptions? = nil, domainName: String? = nil, performCheckOnly: Bool? = nil, targetVersion: String? = nil, upgradeId: String? = nil) {
             self.advancedOptions = advancedOptions
             self.changeProgressDetails = changeProgressDetails
+            self.deploymentStrategyOptions = deploymentStrategyOptions
             self.domainName = domainName
             self.performCheckOnly = performCheckOnly
             self.targetVersion = targetVersion
@@ -9941,6 +11872,7 @@ extension OpenSearch {
         private enum CodingKeys: String, CodingKey {
             case advancedOptions = "AdvancedOptions"
             case changeProgressDetails = "ChangeProgressDetails"
+            case deploymentStrategyOptions = "DeploymentStrategyOptions"
             case domainName = "DomainName"
             case performCheckOnly = "PerformCheckOnly"
             case targetVersion = "TargetVersion"
@@ -10093,16 +12025,20 @@ extension OpenSearch {
         public let code: String?
         /// A message corresponding to the failure.
         public let message: String?
+        /// The severity of the validation failure.
+        public let severity: ValidationFailureSeverity?
 
         @inlinable
-        public init(code: String? = nil, message: String? = nil) {
+        public init(code: String? = nil, message: String? = nil, severity: ValidationFailureSeverity? = nil) {
             self.code = code
             self.message = message
+            self.severity = severity
         }
 
         private enum CodingKeys: String, CodingKey {
             case code = "Code"
             case message = "Message"
+            case severity = "Severity"
         }
     }
 
@@ -10302,6 +12238,24 @@ extension OpenSearch {
 
         private enum CodingKeys: String, CodingKey {
             case aiConfig = "aiConfig"
+        }
+    }
+
+    public struct CatalogConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// An Amazon S3 Tables catalog that OpenSearch Service creates and manages for the domain.
+        public let serviceManagedS3Tables: ServiceManagedS3TablesCatalog?
+
+        @inlinable
+        public init(serviceManagedS3Tables: ServiceManagedS3TablesCatalog? = nil) {
+            self.serviceManagedS3Tables = serviceManagedS3Tables
+        }
+
+        public func validate(name: String) throws {
+            try self.serviceManagedS3Tables?.validate(name: "\(name).serviceManagedS3Tables")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case serviceManagedS3Tables = "ServiceManagedS3Tables"
         }
     }
 

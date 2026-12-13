@@ -88,6 +88,27 @@ extension Athena {
         @inlinable public static var unknown: Self { .init(rawValue: "UNKNOWN") }
     }
 
+    public struct CompatibilityConfidence: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var noTranslationNeeded: Self { .init(rawValue: "NO_TRANSLATION_NEEDED") }
+        @inlinable public static var translatedToTargetDialect: Self { .init(rawValue: "TRANSLATED_TO_TARGET_DIALECT") }
+        @inlinable public static var translationNeedsHumanReview: Self { .init(rawValue: "TRANSLATION_NEEDS_HUMAN_REVIEW") }
+    }
+
+    public struct CompatibilityStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var succeeded: Self { .init(rawValue: "SUCCEEDED") }
+    }
+
     public struct ConnectionType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -143,6 +164,15 @@ extension Athena {
         @inlinable public static var glue: Self { .init(rawValue: "GLUE") }
         @inlinable public static var hive: Self { .init(rawValue: "HIVE") }
         @inlinable public static var lambda: Self { .init(rawValue: "LAMBDA") }
+    }
+
+    public struct DatabaseAttributes: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var name: Self { .init(rawValue: "NAME") }
     }
 
     public struct EncryptionOption: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -247,6 +277,34 @@ extension Athena {
         @inlinable public static var ddl: Self { .init(rawValue: "DDL") }
         @inlinable public static var dml: Self { .init(rawValue: "DML") }
         @inlinable public static var utility: Self { .init(rawValue: "UTILITY") }
+    }
+
+    public struct SystemTableName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var all: Self { .init(rawValue: "ALL") }
+    }
+
+    public struct SystemTableType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var queryExecutions: Self { .init(rawValue: "QUERY_EXECUTIONS") }
+    }
+
+    public struct TableAttributes: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var name: Self { .init(rawValue: "NAME") }
+        @inlinable public static var tableType: Self { .init(rawValue: "TABLE_TYPE") }
     }
 
     public struct ThrottleReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -382,6 +440,13 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.preparedStatementNames, forKey: .preparedStatementNames)
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.preparedStatementNames.forEach {
                 try validate($0, name: "preparedStatementNames[]", parent: name, max: 256)
@@ -393,7 +458,6 @@ extension Athena {
 
         private enum CodingKeys: String, CodingKey {
             case preparedStatementNames = "PreparedStatementNames"
-            case workGroup = "WorkGroup"
         }
     }
 
@@ -576,15 +640,19 @@ extension Athena {
             self.name = name
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.name, key: "Name")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 128)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9._-]+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case name = "Name"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct CancelCapacityReservationOutput: AWSDecodableShape {
@@ -724,7 +792,7 @@ extension Athena {
     public struct CloudWatchLoggingConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Enables CloudWatch logging.
         public let enabled: Bool
-        /// The name of the log group in Amazon CloudWatch Logs where you want to publish  your logs.
+        /// The name of the log group in Amazon CloudWatch Logs where you want to publish your logs.
         public let logGroup: String?
         /// Prefix for the CloudWatch log stream name.
         public let logStreamNamePrefix: String?
@@ -825,6 +893,70 @@ extension Athena {
             case schemaName = "SchemaName"
             case tableName = "TableName"
             case type = "Type"
+        }
+    }
+
+    public struct CompatibilityContext: AWSDecodableShape {
+        /// The unique ID of the translation.
+        public let id: String?
+        /// The ID of the original query execution that was translated.
+        public let sourceQueryExecutionId: String?
+        /// The name of the workgroup that ran the original query.
+        public let sourceWorkGroup: String?
+
+        @inlinable
+        public init(id: String? = nil, sourceQueryExecutionId: String? = nil, sourceWorkGroup: String? = nil) {
+            self.id = id
+            self.sourceQueryExecutionId = sourceQueryExecutionId
+            self.sourceWorkGroup = sourceWorkGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case sourceQueryExecutionId = "SourceQueryExecutionId"
+            case sourceWorkGroup = "SourceWorkGroup"
+        }
+    }
+
+    public struct CompatibilityResult: AWSDecodableShape {
+        /// The confidence that the translated query is equivalent to the original query. Valid values are NO_TRANSLATION_NEEDED, TRANSLATED_TO_TARGET_DIALECT, and TRANSLATION_NEEDS_HUMAN_REVIEW.
+        public let confidence: CompatibilityConfidence?
+        /// The unique ID of the translation.
+        public let id: String?
+        /// A JSON-formatted summary of the validation, including execution and data validation checks, the checks that passed and failed, and the execution times of the original and translated queries.
+        public let resultSummary: String?
+        /// The ID of a previous query execution whose translation result was reused for this query, if any.
+        public let sourceQueryExecutionId: String?
+        /// The status of the translation, and of the validation if one was run. Valid values are SUCCEEDED and FAILED.
+        public let status: CompatibilityStatus?
+        /// The translated query string for DuckDB.
+        public let targetQuery: String?
+        /// The IDs of all query executions that were attempted to validate the translated query on DuckDB. Present only when the translated query was validated.
+        public let targetQueryExecutionAttempts: [String]?
+        /// The ID of the query execution that ran the translated query on DuckDB for validation.
+        public let targetQueryExecutionId: String?
+
+        @inlinable
+        public init(confidence: CompatibilityConfidence? = nil, id: String? = nil, resultSummary: String? = nil, sourceQueryExecutionId: String? = nil, status: CompatibilityStatus? = nil, targetQuery: String? = nil, targetQueryExecutionAttempts: [String]? = nil, targetQueryExecutionId: String? = nil) {
+            self.confidence = confidence
+            self.id = id
+            self.resultSummary = resultSummary
+            self.sourceQueryExecutionId = sourceQueryExecutionId
+            self.status = status
+            self.targetQuery = targetQuery
+            self.targetQueryExecutionAttempts = targetQueryExecutionAttempts
+            self.targetQueryExecutionId = targetQueryExecutionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case confidence = "Confidence"
+            case id = "Id"
+            case resultSummary = "ResultSummary"
+            case sourceQueryExecutionId = "SourceQueryExecutionId"
+            case status = "Status"
+            case targetQuery = "TargetQuery"
+            case targetQueryExecutionAttempts = "TargetQueryExecutionAttempts"
+            case targetQueryExecutionId = "TargetQueryExecutionId"
         }
     }
 
@@ -1001,6 +1133,14 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
+            try container.encode(self.name, forKey: .name)
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 36)
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
@@ -1014,7 +1154,6 @@ extension Athena {
         private enum CodingKeys: String, CodingKey {
             case clientRequestToken = "ClientRequestToken"
             case name = "Name"
-            case workGroup = "WorkGroup"
         }
     }
 
@@ -1050,6 +1189,15 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encode(self.queryStatement, forKey: .queryStatement)
+            try container.encode(self.statementName, forKey: .statementName)
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.description, name: "description", parent: name, min: 1)
@@ -1065,7 +1213,6 @@ extension Athena {
             case description = "Description"
             case queryStatement = "QueryStatement"
             case statementName = "StatementName"
-            case workGroup = "WorkGroup"
         }
     }
 
@@ -1082,14 +1229,18 @@ extension Athena {
             self.sessionId = sessionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.sessionId, key: "SessionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.sessionId, name: "sessionId", parent: name, max: 256)
             try self.validate(self.sessionId, name: "sessionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case sessionId = "SessionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct CreatePresignedNotebookUrlResponse: AWSDecodableShape {
@@ -1111,6 +1262,69 @@ extension Athena {
             case authToken = "AuthToken"
             case authTokenExpirationTime = "AuthTokenExpirationTime"
             case notebookUrl = "NotebookUrl"
+        }
+    }
+
+    public struct CreateSystemTableConfigurationInput: AWSEncodableShape {
+        /// A unique case-sensitive string used to ensure the request to create the system table configuration is idempotent (executes only once). If another CreateSystemTableConfiguration request is received with the same client token but different parameters, the request fails with an InvalidRequestException.
+        public let clientRequestToken: String?
+        /// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.
+        public let kmsKeyArn: String?
+        /// The system table configuration to create. The only accepted value is ALL, the reserved keyword that enables all system tables for the account.
+        public let tableName: SystemTableName
+        /// The tags to add to the system table configuration.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientRequestToken: String? = CreateSystemTableConfigurationInput.idempotencyToken(), kmsKeyArn: String? = nil, tableName: SystemTableName, tags: [Tag]? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.kmsKeyArn = kmsKeyArn
+            self.tableName = tableName
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 128)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 32)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 20)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws[a-z\\-]*:kms:[a-z0-9\\-]+:\\d{12}:(key/(mrk-)?[0-9a-f\\-]+|alias/[a-zA-Z0-9/_\\-]+)$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case kmsKeyArn = "KmsKeyArn"
+            case tableName = "TableName"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateSystemTableConfigurationOutput: AWSDecodableShape {
+        /// The date and time the system table configuration was created.
+        public let createdAt: Date?
+        /// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for encrypting the system table data.
+        public let kmsKeyArn: String?
+        /// The date and time the system table configuration was last modified.
+        public let lastModifiedAt: Date?
+        /// The system table configuration that was created. Always ALL.
+        public let tableName: SystemTableName?
+
+        @inlinable
+        public init(createdAt: Date? = nil, kmsKeyArn: String? = nil, lastModifiedAt: Date? = nil, tableName: SystemTableName? = nil) {
+            self.createdAt = createdAt
+            self.kmsKeyArn = kmsKeyArn
+            self.lastModifiedAt = lastModifiedAt
+            self.tableName = tableName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case kmsKeyArn = "KmsKeyArn"
+            case lastModifiedAt = "LastModifiedAt"
+            case tableName = "TableName"
         }
     }
 
@@ -1165,7 +1379,7 @@ extension Athena {
         public func validate(name: String) throws {
             try self.validate(self.kmsKey, name: "kmsKey", parent: name, max: 2048)
             try self.validate(self.kmsKey, name: "kmsKey", parent: name, min: 1)
-            try self.validate(self.kmsKey, name: "kmsKey", parent: name, pattern: "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.kmsKey, name: "kmsKey", parent: name, pattern: "^(arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+|arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+|alias/[a-zA-Z0-9/_-]+|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1286,15 +1500,19 @@ extension Athena {
             self.name = name
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.name, key: "Name")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 128)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9._-]+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case name = "Name"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DeleteCapacityReservationOutput: AWSDecodableShape {
@@ -1313,16 +1531,20 @@ extension Athena {
             self.name = name
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.deleteCatalogOnly, key: "DeleteCatalogOnly")
+            request.encodePath(self.name, key: "Name")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case deleteCatalogOnly = "DeleteCatalogOnly"
-            case name = "Name"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DeleteDataCatalogOutput: AWSDecodableShape {
@@ -1347,15 +1569,19 @@ extension Athena {
             self.namedQueryId = namedQueryId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.namedQueryId, key: "NamedQueryId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.namedQueryId, name: "namedQueryId", parent: name, max: 128)
             try self.validate(self.namedQueryId, name: "namedQueryId", parent: name, min: 1)
             try self.validate(self.namedQueryId, name: "namedQueryId", parent: name, pattern: "^\\S+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case namedQueryId = "NamedQueryId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DeleteNamedQueryOutput: AWSDecodableShape {
@@ -1371,15 +1597,19 @@ extension Athena {
             self.notebookId = notebookId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.notebookId, key: "NotebookId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.notebookId, name: "notebookId", parent: name, max: 36)
             try self.validate(self.notebookId, name: "notebookId", parent: name, min: 1)
             try self.validate(self.notebookId, name: "notebookId", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case notebookId = "NotebookId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DeleteNotebookOutput: AWSDecodableShape {
@@ -1398,6 +1628,13 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.statementName, key: "StatementName")
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.statementName, name: "statementName", parent: name, max: 256)
             try self.validate(self.statementName, name: "statementName", parent: name, min: 1)
@@ -1405,13 +1642,32 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case statementName = "StatementName"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DeletePreparedStatementOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteSystemTableConfigurationInput: AWSEncodableShape {
+        /// The system table configuration to delete. The only accepted value is ALL.
+        public let tableName: SystemTableName
+
+        @inlinable
+        public init(tableName: SystemTableName) {
+            self.tableName = tableName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.tableName, key: "TableName")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteSystemTableConfigurationOutput: AWSDecodableShape {
         public init() {}
     }
 
@@ -1427,14 +1683,18 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.recursiveDeleteOption, key: "RecursiveDeleteOption")
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case recursiveDeleteOption = "RecursiveDeleteOption"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DeleteWorkGroupOutput: AWSDecodableShape {
@@ -1585,15 +1845,19 @@ extension Athena {
             self.notebookId = notebookId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.notebookId, key: "NotebookId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.notebookId, name: "notebookId", parent: name, max: 36)
             try self.validate(self.notebookId, name: "notebookId", parent: name, min: 1)
             try self.validate(self.notebookId, name: "notebookId", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case notebookId = "NotebookId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ExportNotebookOutput: AWSDecodableShape {
@@ -1643,14 +1907,18 @@ extension Athena {
             self.calculationExecutionId = calculationExecutionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.calculationExecutionId, key: "CalculationExecutionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.calculationExecutionId, name: "calculationExecutionId", parent: name, max: 36)
             try self.validate(self.calculationExecutionId, name: "calculationExecutionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case calculationExecutionId = "CalculationExecutionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetCalculationExecutionCodeResponse: AWSDecodableShape {
@@ -1676,14 +1944,18 @@ extension Athena {
             self.calculationExecutionId = calculationExecutionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.calculationExecutionId, key: "CalculationExecutionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.calculationExecutionId, name: "calculationExecutionId", parent: name, max: 36)
             try self.validate(self.calculationExecutionId, name: "calculationExecutionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case calculationExecutionId = "CalculationExecutionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetCalculationExecutionResponse: AWSDecodableShape {
@@ -1733,14 +2005,18 @@ extension Athena {
             self.calculationExecutionId = calculationExecutionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.calculationExecutionId, key: "CalculationExecutionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.calculationExecutionId, name: "calculationExecutionId", parent: name, max: 36)
             try self.validate(self.calculationExecutionId, name: "calculationExecutionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case calculationExecutionId = "CalculationExecutionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetCalculationExecutionStatusResponse: AWSDecodableShape {
@@ -1770,15 +2046,19 @@ extension Athena {
             self.capacityReservationName = capacityReservationName
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.capacityReservationName, key: "CapacityReservationName")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.capacityReservationName, name: "capacityReservationName", parent: name, max: 128)
             try self.validate(self.capacityReservationName, name: "capacityReservationName", parent: name, min: 1)
             try self.validate(self.capacityReservationName, name: "capacityReservationName", parent: name, pattern: "^[a-zA-Z0-9._-]+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case capacityReservationName = "CapacityReservationName"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetCapacityAssignmentConfigurationOutput: AWSDecodableShape {
@@ -1804,15 +2084,19 @@ extension Athena {
             self.name = name
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.name, key: "Name")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 128)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9._-]+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case name = "Name"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetCapacityReservationOutput: AWSDecodableShape {
@@ -1841,6 +2125,13 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.name, key: "Name")
+            request.encodeQuery(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 1)
@@ -1848,10 +2139,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case name = "Name"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetDataCatalogOutput: AWSDecodableShape {
@@ -1883,6 +2171,14 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.catalogName, key: "CatalogName")
+            request.encodePath(self.databaseName, key: "DatabaseName")
+            request.encodeQuery(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.catalogName, name: "catalogName", parent: name, max: 256)
             try self.validate(self.catalogName, name: "catalogName", parent: name, min: 1)
@@ -1892,11 +2188,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case catalogName = "CatalogName"
-            case databaseName = "DatabaseName"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetDatabaseOutput: AWSDecodableShape {
@@ -1922,15 +2214,19 @@ extension Athena {
             self.namedQueryId = namedQueryId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.namedQueryId, key: "NamedQueryId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.namedQueryId, name: "namedQueryId", parent: name, max: 128)
             try self.validate(self.namedQueryId, name: "namedQueryId", parent: name, min: 1)
             try self.validate(self.namedQueryId, name: "namedQueryId", parent: name, pattern: "^\\S+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case namedQueryId = "NamedQueryId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetNamedQueryOutput: AWSDecodableShape {
@@ -1956,15 +2252,19 @@ extension Athena {
             self.notebookId = notebookId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.notebookId, key: "NotebookId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.notebookId, name: "notebookId", parent: name, max: 36)
             try self.validate(self.notebookId, name: "notebookId", parent: name, min: 1)
             try self.validate(self.notebookId, name: "notebookId", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case notebookId = "NotebookId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetNotebookMetadataOutput: AWSDecodableShape {
@@ -1993,6 +2293,13 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.statementName, key: "StatementName")
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.statementName, name: "statementName", parent: name, max: 256)
             try self.validate(self.statementName, name: "statementName", parent: name, min: 1)
@@ -2000,10 +2307,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case statementName = "StatementName"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetPreparedStatementOutput: AWSDecodableShape {
@@ -2029,15 +2333,19 @@ extension Athena {
             self.queryExecutionId = queryExecutionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.queryExecutionId, key: "QueryExecutionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, max: 128)
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, min: 1)
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, pattern: "^\\S+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case queryExecutionId = "QueryExecutionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetQueryExecutionOutput: AWSDecodableShape {
@@ -2052,6 +2360,67 @@ extension Athena {
         private enum CodingKeys: String, CodingKey {
             case queryExecution = "QueryExecution"
         }
+    }
+
+    public struct GetQueryResultStreamInput: AWSEncodableShape {
+        /// The unique ID of the query execution.
+        public let queryExecutionId: String
+        /// An optional byte range header. Format: bytes=N-M. When specified, returns HTTP 206 with the requested byte slice.
+        public let range: String?
+
+        @inlinable
+        public init(queryExecutionId: String, range: String? = nil) {
+            self.queryExecutionId = queryExecutionId
+            self.range = range
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.queryExecutionId, key: "QueryExecutionId")
+            request.encodeHeader(self.range, key: "Range")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, max: 128)
+            try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, min: 1)
+            try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, pattern: "^\\S+$")
+            try self.validate(self.range, name: "range", parent: name, max: 256)
+            try self.validate(self.range, name: "range", parent: name, pattern: "^bytes=[0-9]+-[0-9]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetQueryResultStreamOutput: AWSDecodableShape {
+        public static let _options: AWSShapeOptions = [.rawPayload]
+        /// Indicates the server accepts byte-range requests. Value: bytes.
+        public let acceptRanges: String?
+        /// The raw binary stream of query result data.
+        public let body: AWSHTTPBody
+        /// The content range for partial responses (HTTP 206).
+        public let contentRange: String?
+        /// The MIME type of the result data.
+        public let contentType: String?
+
+        @inlinable
+        public init(acceptRanges: String? = nil, body: AWSHTTPBody, contentRange: String? = nil, contentType: String? = nil) {
+            self.acceptRanges = acceptRanges
+            self.body = body
+            self.contentRange = contentRange
+            self.contentType = contentType
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.awsResponseContainer
+            let container = try decoder.singleValueContainer()
+            self.acceptRanges = try response.decodeHeaderIfPresent(String.self, key: "Accept-Ranges")
+            self.body = try container.decode(AWSHTTPBody.self)
+            self.contentRange = try response.decodeHeaderIfPresent(String.self, key: "Content-Range")
+            self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
+        }
+
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetQueryResultsInput: AWSEncodableShape {
@@ -2072,6 +2441,15 @@ extension Athena {
             self.queryResultType = queryResultType
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodePath(self.queryExecutionId, key: "QueryExecutionId")
+            request.encodeQuery(self.queryResultType, key: "QueryResultType")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -2082,12 +2460,7 @@ extension Athena {
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, pattern: "^\\S+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case queryExecutionId = "QueryExecutionId"
-            case queryResultType = "QueryResultType"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetQueryResultsOutput: AWSDecodableShape {
@@ -2121,15 +2494,19 @@ extension Athena {
             self.queryExecutionId = queryExecutionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.queryExecutionId, key: "QueryExecutionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, max: 128)
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, min: 1)
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, pattern: "^\\S+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case queryExecutionId = "QueryExecutionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetQueryRuntimeStatisticsOutput: AWSDecodableShape {
@@ -2155,14 +2532,18 @@ extension Athena {
             self.resourceARN = resourceARN
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.resourceARN, key: "ResourceARN")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 1011)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case resourceARN = "ResourceARN"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetResourceDashboardResponse: AWSDecodableShape {
@@ -2188,14 +2569,18 @@ extension Athena {
             self.sessionId = sessionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.sessionId, key: "SessionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.sessionId, name: "sessionId", parent: name, max: 256)
             try self.validate(self.sessionId, name: "sessionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case sessionId = "SessionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetSessionEndpointResponse: AWSDecodableShape {
@@ -2229,14 +2614,18 @@ extension Athena {
             self.sessionId = sessionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.sessionId, key: "SessionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.sessionId, name: "sessionId", parent: name, max: 256)
             try self.validate(self.sessionId, name: "sessionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case sessionId = "SessionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetSessionResponse: AWSDecodableShape {
@@ -2297,14 +2686,18 @@ extension Athena {
             self.sessionId = sessionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.sessionId, key: "SessionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.sessionId, name: "sessionId", parent: name, max: 256)
             try self.validate(self.sessionId, name: "sessionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case sessionId = "SessionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetSessionStatusResponse: AWSDecodableShape {
@@ -2322,6 +2715,50 @@ extension Athena {
         private enum CodingKeys: String, CodingKey {
             case sessionId = "SessionId"
             case status = "Status"
+        }
+    }
+
+    public struct GetSystemTableConfigurationInput: AWSEncodableShape {
+        /// The system table configuration to retrieve. The only accepted value is ALL.
+        public let tableName: SystemTableName
+
+        @inlinable
+        public init(tableName: SystemTableName) {
+            self.tableName = tableName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.tableName, key: "TableName")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetSystemTableConfigurationOutput: AWSDecodableShape {
+        /// The date and time the system table configuration was created.
+        public let createdAt: Date?
+        /// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for encrypting the system table data.
+        public let kmsKeyArn: String?
+        /// The date and time the system table configuration was last modified.
+        public let lastModifiedAt: Date?
+        /// The system table configuration. Always ALL.
+        public let tableName: SystemTableName?
+
+        @inlinable
+        public init(createdAt: Date? = nil, kmsKeyArn: String? = nil, lastModifiedAt: Date? = nil, tableName: SystemTableName? = nil) {
+            self.createdAt = createdAt
+            self.kmsKeyArn = kmsKeyArn
+            self.lastModifiedAt = lastModifiedAt
+            self.tableName = tableName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case kmsKeyArn = "KmsKeyArn"
+            case lastModifiedAt = "LastModifiedAt"
+            case tableName = "TableName"
         }
     }
 
@@ -2343,6 +2780,15 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.catalogName, key: "CatalogName")
+            request.encodePath(self.databaseName, key: "DatabaseName")
+            request.encodePath(self.tableName, key: "TableName")
+            request.encodeQuery(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.catalogName, name: "catalogName", parent: name, max: 256)
             try self.validate(self.catalogName, name: "catalogName", parent: name, min: 1)
@@ -2354,12 +2800,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case catalogName = "CatalogName"
-            case databaseName = "DatabaseName"
-            case tableName = "TableName"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetTableMetadataOutput: AWSDecodableShape {
@@ -2385,13 +2826,17 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetWorkGroupOutput: AWSDecodableShape {
@@ -2455,6 +2900,17 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
+            try container.encode(self.name, forKey: .name)
+            try container.encodeIfPresent(self.notebookS3LocationUri, forKey: .notebookS3LocationUri)
+            try container.encodeIfPresent(self.payload, forKey: .payload)
+            try container.encode(self.type, forKey: .type)
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 36)
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
@@ -2475,7 +2931,6 @@ extension Athena {
             case notebookS3LocationUri = "NotebookS3LocationUri"
             case payload = "Payload"
             case type = "Type"
-            case workGroup = "WorkGroup"
         }
     }
 
@@ -2518,6 +2973,13 @@ extension Athena {
             self.nextToken = nextToken
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -2525,10 +2987,7 @@ extension Athena {
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListApplicationDPUSizesOutput: AWSDecodableShape {
@@ -2567,6 +3026,15 @@ extension Athena {
             self.stateFilter = stateFilter
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodePath(self.sessionId, key: "SessionId")
+            request.encodeQuery(self.stateFilter, key: "StateFilter")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -2575,12 +3043,7 @@ extension Athena {
             try self.validate(self.sessionId, name: "sessionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case sessionId = "SessionId"
-            case stateFilter = "StateFilter"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListCalculationExecutionsResponse: AWSDecodableShape {
@@ -2613,6 +3076,13 @@ extension Athena {
             self.nextToken = nextToken
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -2620,10 +3090,7 @@ extension Athena {
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListCapacityReservationsOutput: AWSDecodableShape {
@@ -2659,6 +3126,14 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodeQuery(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 2)
@@ -2667,11 +3142,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListDataCatalogsOutput: AWSDecodableShape {
@@ -2693,6 +3164,8 @@ extension Athena {
     }
 
     public struct ListDatabasesInput: AWSEncodableShape {
+        /// Specifies the database properties returned by the ListDatabases call. The only valid value is NAME, which returns only the name of each database and omits the remaining properties. If you omit this parameter or specify an empty list, all database properties are returned. Requesting only names can reduce response time for catalogs that contain many databases, especially resource links to databases shared from other accounts. This parameter applies only to the Glue Data Catalog. For other data catalog types, it is ignored.
+        public let attributesToGet: [DatabaseAttributes]?
         /// The name of the data catalog that contains the databases to return.
         public let catalogName: String
         /// Specifies the maximum number of results to return.
@@ -2703,14 +3176,26 @@ extension Athena {
         public let workGroup: String?
 
         @inlinable
-        public init(catalogName: String, maxResults: Int? = nil, nextToken: String? = nil, workGroup: String? = nil) {
+        public init(attributesToGet: [DatabaseAttributes]? = nil, catalogName: String, maxResults: Int? = nil, nextToken: String? = nil, workGroup: String? = nil) {
+            self.attributesToGet = attributesToGet
             self.catalogName = catalogName
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.attributesToGet, key: "AttributesToGet")
+            request.encodePath(self.catalogName, key: "CatalogName")
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodeQuery(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
+            try self.validate(self.attributesToGet, name: "attributesToGet", parent: name, max: 1)
             try self.validate(self.catalogName, name: "catalogName", parent: name, max: 256)
             try self.validate(self.catalogName, name: "catalogName", parent: name, min: 1)
             try self.validate(self.catalogName, name: "catalogName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -2721,12 +3206,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case catalogName = "CatalogName"
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListDatabasesOutput: AWSDecodableShape {
@@ -2759,6 +3239,13 @@ extension Athena {
             self.nextToken = nextToken
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 10)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -2766,10 +3253,7 @@ extension Athena {
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListEngineVersionsOutput: AWSDecodableShape {
@@ -2808,6 +3292,15 @@ extension Athena {
             self.sessionId = sessionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.executorStateFilter, key: "ExecutorStateFilter")
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodePath(self.sessionId, key: "SessionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -2816,12 +3309,7 @@ extension Athena {
             try self.validate(self.sessionId, name: "sessionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case executorStateFilter = "ExecutorStateFilter"
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case sessionId = "SessionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListExecutorsResponse: AWSDecodableShape {
@@ -2861,6 +3349,14 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodeQuery(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 0)
@@ -2869,11 +3365,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListNamedQueriesOutput: AWSDecodableShape {
@@ -2912,6 +3404,15 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.filters, forKey: .filters)
+            try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
+            try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.filters?.validate(name: "\(name).filters")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
@@ -2925,7 +3426,6 @@ extension Athena {
             case filters = "Filters"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
-            case workGroup = "WorkGroup"
         }
     }
 
@@ -2962,6 +3462,14 @@ extension Athena {
             self.notebookId = notebookId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodePath(self.notebookId, key: "NotebookId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -2972,11 +3480,7 @@ extension Athena {
             try self.validate(self.notebookId, name: "notebookId", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case notebookId = "NotebookId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListNotebookSessionsResponse: AWSDecodableShape {
@@ -3012,6 +3516,14 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -3020,11 +3532,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListPreparedStatementsOutput: AWSDecodableShape {
@@ -3060,6 +3568,14 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodeQuery(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 0)
@@ -3068,11 +3584,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListQueryExecutionsOutput: AWSDecodableShape {
@@ -3111,6 +3623,15 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodeQuery(self.stateFilter, key: "StateFilter")
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -3118,12 +3639,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case stateFilter = "StateFilter"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListSessionsResponse: AWSDecodableShape {
@@ -3144,7 +3660,56 @@ extension Athena {
         }
     }
 
+    public struct ListSystemTableStatusesInput: AWSEncodableShape {
+        /// Specifies the maximum number of results to return.
+        public let maxResults: Int?
+        /// A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListSystemTableStatusesOutput: AWSDecodableShape {
+        /// The list of system tables and their enablement status for the current account.
+        public let items: [SystemTableStatus]
+        /// A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the NextToken from the response object of the previous page call.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [SystemTableStatus], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "Items"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListTableMetadataInput: AWSEncodableShape {
+        /// Specifies the table properties returned by the ListTableMetadata call. This parameter doesn't accept an empty list, and the request must include NAME. The valid combinations of values are NAME, which returns the name of each table, and NAME and TABLE_TYPE, which return the name and table type of each table. The remaining properties are omitted. If you omit this parameter, all table properties are returned. Requesting only the properties you need can reduce response time for databases that contain many tables. This parameter applies only to the Glue Data Catalog. For other data catalog types, it is ignored.
+        public let attributesToGet: [TableAttributes]?
         /// The name of the data catalog for which table metadata should be returned.
         public let catalogName: String
         /// The name of the database for which table metadata should be returned.
@@ -3159,7 +3724,8 @@ extension Athena {
         public let workGroup: String?
 
         @inlinable
-        public init(catalogName: String, databaseName: String, expression: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, workGroup: String? = nil) {
+        public init(attributesToGet: [TableAttributes]? = nil, catalogName: String, databaseName: String, expression: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, workGroup: String? = nil) {
+            self.attributesToGet = attributesToGet
             self.catalogName = catalogName
             self.databaseName = databaseName
             self.expression = expression
@@ -3168,7 +3734,21 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.attributesToGet, key: "AttributesToGet")
+            request.encodePath(self.catalogName, key: "CatalogName")
+            request.encodePath(self.databaseName, key: "DatabaseName")
+            request.encodeQuery(self.expression, key: "Expression")
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodeQuery(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
+            try self.validate(self.attributesToGet, name: "attributesToGet", parent: name, max: 2)
+            try self.validate(self.attributesToGet, name: "attributesToGet", parent: name, min: 1)
             try self.validate(self.catalogName, name: "catalogName", parent: name, max: 256)
             try self.validate(self.catalogName, name: "catalogName", parent: name, min: 1)
             try self.validate(self.catalogName, name: "catalogName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
@@ -3182,14 +3762,7 @@ extension Athena {
             try self.validate(self.workGroup, name: "workGroup", parent: name, pattern: "^[a-zA-Z0-9._-]{1,128}$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case catalogName = "CatalogName"
-            case databaseName = "DatabaseName"
-            case expression = "Expression"
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case workGroup = "WorkGroup"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListTableMetadataOutput: AWSDecodableShape {
@@ -3225,6 +3798,14 @@ extension Athena {
             self.resourceARN = resourceARN
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodePath(self.resourceARN, key: "ResourceARN")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 75)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
@@ -3233,11 +3814,7 @@ extension Athena {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-            case resourceARN = "ResourceARN"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListTagsForResourceOutput: AWSDecodableShape {
@@ -3270,6 +3847,13 @@ extension Athena {
             self.nextToken = nextToken
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -3277,10 +3861,7 @@ extension Athena {
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListWorkGroupsOutput: AWSDecodableShape {
@@ -3316,7 +3897,7 @@ extension Athena {
         public func validate(name: String) throws {
             try self.validate(self.kmsKey, name: "kmsKey", parent: name, max: 2048)
             try self.validate(self.kmsKey, name: "kmsKey", parent: name, min: 1)
-            try self.validate(self.kmsKey, name: "kmsKey", parent: name, pattern: "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.kmsKey, name: "kmsKey", parent: name, pattern: "^(arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+|arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+|alias/[a-zA-Z0-9/_-]+|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3385,7 +3966,7 @@ extension Athena {
         public func validate(name: String) throws {
             try self.validate(self.kmsKey, name: "kmsKey", parent: name, max: 2048)
             try self.validate(self.kmsKey, name: "kmsKey", parent: name, min: 1)
-            try self.validate(self.kmsKey, name: "kmsKey", parent: name, pattern: "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.kmsKey, name: "kmsKey", parent: name, pattern: "^(arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+|arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+|alias/[a-zA-Z0-9/_-]+|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3422,6 +4003,8 @@ extension Athena {
     }
 
     public struct NamedQuery: AWSDecodableShape {
+        /// The result of translating the named query to DuckDB, if a translation has been performed.
+        public let compatibilityResult: NamedQueryCompatibilityResult?
         /// The database to which the query belongs.
         public let database: String
         /// The query description.
@@ -3436,7 +4019,8 @@ extension Athena {
         public let workGroup: String?
 
         @inlinable
-        public init(database: String, description: String? = nil, name: String, namedQueryId: String? = nil, queryString: String, workGroup: String? = nil) {
+        public init(compatibilityResult: NamedQueryCompatibilityResult? = nil, database: String, description: String? = nil, name: String, namedQueryId: String? = nil, queryString: String, workGroup: String? = nil) {
+            self.compatibilityResult = compatibilityResult
             self.database = database
             self.description = description
             self.name = name
@@ -3446,12 +4030,43 @@ extension Athena {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case compatibilityResult = "CompatibilityResult"
             case database = "Database"
             case description = "Description"
             case name = "Name"
             case namedQueryId = "NamedQueryId"
             case queryString = "QueryString"
             case workGroup = "WorkGroup"
+        }
+    }
+
+    public struct NamedQueryCompatibilityResult: AWSDecodableShape {
+        /// The confidence that the translated query is equivalent to the original query. Valid values are NO_TRANSLATION_NEEDED, TRANSLATED_TO_TARGET_DIALECT, and TRANSLATION_NEEDS_HUMAN_REVIEW.
+        public let confidence: CompatibilityConfidence?
+        /// The unique ID of the translation.
+        public let id: String?
+        /// A JSON-formatted summary of the translation, including any validation checks that were run and their results.
+        public let resultSummary: String?
+        /// The status of the translation. Valid values are SUCCEEDED and FAILED.
+        public let status: CompatibilityStatus?
+        /// The translated query string for DuckDB.
+        public let targetQuery: String?
+
+        @inlinable
+        public init(confidence: CompatibilityConfidence? = nil, id: String? = nil, resultSummary: String? = nil, status: CompatibilityStatus? = nil, targetQuery: String? = nil) {
+            self.confidence = confidence
+            self.id = id
+            self.resultSummary = resultSummary
+            self.status = status
+            self.targetQuery = targetQuery
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case confidence = "Confidence"
+            case id = "Id"
+            case resultSummary = "ResultSummary"
+            case status = "Status"
+            case targetQuery = "TargetQuery"
         }
     }
 
@@ -3567,6 +4182,13 @@ extension Athena {
             self.capacityReservationName = capacityReservationName
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.capacityAssignments, forKey: .capacityAssignments)
+            request.encodePath(self.capacityReservationName, key: "CapacityReservationName")
+        }
+
         public func validate(name: String) throws {
             try self.capacityAssignments.forEach {
                 try $0.validate(name: "\(name).capacityAssignments[]")
@@ -3578,7 +4200,6 @@ extension Athena {
 
         private enum CodingKeys: String, CodingKey {
             case capacityAssignments = "CapacityAssignments"
-            case capacityReservationName = "CapacityReservationName"
         }
     }
 
@@ -3587,6 +4208,12 @@ extension Athena {
     }
 
     public struct QueryExecution: AWSDecodableShape {
+        /// For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from.
+        public let compatibilityContext: CompatibilityContext?
+        /// The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the SUCCEEDED state.
+        public let compatibilityResult: CompatibilityResult?
+        /// The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation.
+        public let engineConfiguration: EngineConfiguration?
         /// The engine version that executed the query.
         public let engineVersion: EngineVersion?
         /// A list of values for the parameters in a query. The values are applied sequentially to the parameters in the query in the order in which the parameters occur. The list of parameters is not returned in the response.
@@ -3617,7 +4244,10 @@ extension Athena {
         public let workGroup: String?
 
         @inlinable
-        public init(engineVersion: EngineVersion? = nil, executionParameters: [String]? = nil, managedQueryResultsConfiguration: ManagedQueryResultsConfiguration? = nil, query: String? = nil, queryExecutionContext: QueryExecutionContext? = nil, queryExecutionId: String? = nil, queryResultsS3AccessGrantsConfiguration: QueryResultsS3AccessGrantsConfiguration? = nil, resultConfiguration: ResultConfiguration? = nil, resultReuseConfiguration: ResultReuseConfiguration? = nil, statementType: StatementType? = nil, statistics: QueryExecutionStatistics? = nil, status: QueryExecutionStatus? = nil, substatementType: String? = nil, workGroup: String? = nil) {
+        public init(compatibilityContext: CompatibilityContext? = nil, compatibilityResult: CompatibilityResult? = nil, engineConfiguration: EngineConfiguration? = nil, engineVersion: EngineVersion? = nil, executionParameters: [String]? = nil, managedQueryResultsConfiguration: ManagedQueryResultsConfiguration? = nil, query: String? = nil, queryExecutionContext: QueryExecutionContext? = nil, queryExecutionId: String? = nil, queryResultsS3AccessGrantsConfiguration: QueryResultsS3AccessGrantsConfiguration? = nil, resultConfiguration: ResultConfiguration? = nil, resultReuseConfiguration: ResultReuseConfiguration? = nil, statementType: StatementType? = nil, statistics: QueryExecutionStatistics? = nil, status: QueryExecutionStatus? = nil, substatementType: String? = nil, workGroup: String? = nil) {
+            self.compatibilityContext = compatibilityContext
+            self.compatibilityResult = compatibilityResult
+            self.engineConfiguration = engineConfiguration
             self.engineVersion = engineVersion
             self.executionParameters = executionParameters
             self.managedQueryResultsConfiguration = managedQueryResultsConfiguration
@@ -3635,6 +4265,9 @@ extension Athena {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case compatibilityContext = "CompatibilityContext"
+            case compatibilityResult = "CompatibilityResult"
+            case engineConfiguration = "EngineConfiguration"
             case engineVersion = "EngineVersion"
             case executionParameters = "ExecutionParameters"
             case managedQueryResultsConfiguration = "ManagedQueryResultsConfiguration"
@@ -3683,6 +4316,8 @@ extension Athena {
         public let dataManifestLocation: String?
         /// The number of bytes in the data that was queried.
         public let dataScannedInBytes: Int64?
+        /// The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).
+        public let dpuConsumedInMillis: Int64?
         /// The number of Data Processing Units (DPUs) that Athena used to run the query.
         public let dpuCount: Double?
         /// The number of milliseconds that the query took to execute.
@@ -3701,9 +4336,10 @@ extension Athena {
         public let totalExecutionTimeInMillis: Int64?
 
         @inlinable
-        public init(dataManifestLocation: String? = nil, dataScannedInBytes: Int64? = nil, dpuCount: Double? = nil, engineExecutionTimeInMillis: Int64? = nil, queryPlanningTimeInMillis: Int64? = nil, queryQueueTimeInMillis: Int64? = nil, resultReuseInformation: ResultReuseInformation? = nil, servicePreProcessingTimeInMillis: Int64? = nil, serviceProcessingTimeInMillis: Int64? = nil, totalExecutionTimeInMillis: Int64? = nil) {
+        public init(dataManifestLocation: String? = nil, dataScannedInBytes: Int64? = nil, dpuConsumedInMillis: Int64? = nil, dpuCount: Double? = nil, engineExecutionTimeInMillis: Int64? = nil, queryPlanningTimeInMillis: Int64? = nil, queryQueueTimeInMillis: Int64? = nil, resultReuseInformation: ResultReuseInformation? = nil, servicePreProcessingTimeInMillis: Int64? = nil, serviceProcessingTimeInMillis: Int64? = nil, totalExecutionTimeInMillis: Int64? = nil) {
             self.dataManifestLocation = dataManifestLocation
             self.dataScannedInBytes = dataScannedInBytes
+            self.dpuConsumedInMillis = dpuConsumedInMillis
             self.dpuCount = dpuCount
             self.engineExecutionTimeInMillis = engineExecutionTimeInMillis
             self.queryPlanningTimeInMillis = queryPlanningTimeInMillis
@@ -3717,6 +4353,7 @@ extension Athena {
         private enum CodingKeys: String, CodingKey {
             case dataManifestLocation = "DataManifestLocation"
             case dataScannedInBytes = "DataScannedInBytes"
+            case dpuConsumedInMillis = "DpuConsumedInMillis"
             case dpuCount = "DpuCount"
             case engineExecutionTimeInMillis = "EngineExecutionTimeInMillis"
             case queryPlanningTimeInMillis = "QueryPlanningTimeInMillis"
@@ -4145,7 +4782,7 @@ extension Athena {
         public func validate(name: String) throws {
             try self.validate(self.kmsKey, name: "kmsKey", parent: name, max: 2048)
             try self.validate(self.kmsKey, name: "kmsKey", parent: name, min: 1)
-            try self.validate(self.kmsKey, name: "kmsKey", parent: name, pattern: "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.kmsKey, name: "kmsKey", parent: name, pattern: "^(arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+|arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+|alias/[a-zA-Z0-9/_-]+|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$")
             try self.validate(self.logLocation, name: "logLocation", parent: name, max: 1024)
             try self.validate(self.logLocation, name: "logLocation", parent: name, pattern: "^s3://[a-z0-9][a-z0-9\\-]*[a-z0-9](/.*)?$")
         }
@@ -4295,6 +4932,16 @@ extension Athena {
             self.sessionId = sessionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.calculationConfiguration, forKey: .calculationConfiguration)
+            try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
+            try container.encodeIfPresent(self.codeBlock, forKey: .codeBlock)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.sessionId, key: "SessionId")
+        }
+
         public func validate(name: String) throws {
             try self.calculationConfiguration?.validate(name: "\(name).calculationConfiguration")
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 128)
@@ -4311,7 +4958,6 @@ extension Athena {
             case clientRequestToken = "ClientRequestToken"
             case codeBlock = "CodeBlock"
             case description = "Description"
-            case sessionId = "SessionId"
         }
     }
 
@@ -4336,8 +4982,10 @@ extension Athena {
     public struct StartQueryExecutionInput: AWSEncodableShape {
         /// A unique case-sensitive string used to ensure the request to create the query is idempotent (executes only once). If another StartQueryExecution request is received, the same response is returned and another query is not created. An error is returned if a parameter, such as QueryString, has changed. A call to StartQueryExecution that uses a previous client request token returns the same QueryExecutionId even if the requester doesn't have permission on the tables specified in QueryString.  This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.
         public let clientRequestToken: String?
-        /// The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs). To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing EngineConfiguration should have the following values: The name of the Classifications should be athena-query-engine-properties, with the only allowed properties as max-dpu-count and min-dpu-count.
+        /// The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs). To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing EngineConfiguration should have the following values: The name of the Classifications should be athena-query-engine-properties, with the only allowed properties as max-dpu-count and min-dpu-count.  Note: When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.
         public let engineConfiguration: EngineConfiguration?
+        /// The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of ListEngineVersions. AUTO is not supported. If not specified, the query runs on the engine version of the workgroup.
+        public let engineVersion: String?
         /// A list of values for the parameters in a query. The values are applied sequentially to the parameters in the query in the order in which the parameters occur.
         public let executionParameters: [String]?
         /// The database within which the query executes.
@@ -4352,9 +5000,10 @@ extension Athena {
         public let workGroup: String?
 
         @inlinable
-        public init(clientRequestToken: String? = StartQueryExecutionInput.idempotencyToken(), engineConfiguration: EngineConfiguration? = nil, executionParameters: [String]? = nil, queryExecutionContext: QueryExecutionContext? = nil, queryString: String, resultConfiguration: ResultConfiguration? = nil, resultReuseConfiguration: ResultReuseConfiguration? = nil, workGroup: String? = nil) {
+        public init(clientRequestToken: String? = StartQueryExecutionInput.idempotencyToken(), engineConfiguration: EngineConfiguration? = nil, engineVersion: String? = nil, executionParameters: [String]? = nil, queryExecutionContext: QueryExecutionContext? = nil, queryString: String, resultConfiguration: ResultConfiguration? = nil, resultReuseConfiguration: ResultReuseConfiguration? = nil, workGroup: String? = nil) {
             self.clientRequestToken = clientRequestToken
             self.engineConfiguration = engineConfiguration
+            self.engineVersion = engineVersion
             self.executionParameters = executionParameters
             self.queryExecutionContext = queryExecutionContext
             self.queryString = queryString
@@ -4367,6 +5016,8 @@ extension Athena {
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 128)
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 32)
             try self.engineConfiguration?.validate(name: "\(name).engineConfiguration")
+            try self.validate(self.engineVersion, name: "engineVersion", parent: name, max: 128)
+            try self.validate(self.engineVersion, name: "engineVersion", parent: name, min: 1)
             try self.executionParameters?.forEach {
                 try validate($0, name: "executionParameters[]", parent: name, max: 1024)
                 try validate($0, name: "executionParameters[]", parent: name, min: 1)
@@ -4383,6 +5034,7 @@ extension Athena {
         private enum CodingKeys: String, CodingKey {
             case clientRequestToken = "ClientRequestToken"
             case engineConfiguration = "EngineConfiguration"
+            case engineVersion = "EngineVersion"
             case executionParameters = "ExecutionParameters"
             case queryExecutionContext = "QueryExecutionContext"
             case queryString = "QueryString"
@@ -4417,7 +5069,7 @@ extension Athena {
         public let engineConfiguration: EngineConfiguration
         /// The ARN of the execution role used to access user resources for Spark sessions and Identity Center enabled workgroups. This property applies only to Spark enabled workgroups and Identity Center enabled workgroups.
         public let executionRole: String?
-        /// Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets,  Amazon CloudWatch log groups etc.
+        /// Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, Amazon CloudWatch log groups etc.
         public let monitoringConfiguration: MonitoringConfiguration?
         /// The notebook version. This value is supplied automatically for notebook sessions in the Athena console and is not required for programmatic session access. The only valid notebook version is Athena notebook version 1. If you specify a value for NotebookVersion, you must also specify a value for NotebookId. See EngineConfiguration$AdditionalConfigs.
         public let notebookVersion: String?
@@ -4440,6 +5092,21 @@ extension Athena {
             self.sessionIdleTimeoutInMinutes = sessionIdleTimeoutInMinutes
             self.tags = tags
             self.workGroup = workGroup
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
+            try container.encodeIfPresent(self.copyWorkGroupTags, forKey: .copyWorkGroupTags)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encode(self.engineConfiguration, forKey: .engineConfiguration)
+            try container.encodeIfPresent(self.executionRole, forKey: .executionRole)
+            try container.encodeIfPresent(self.monitoringConfiguration, forKey: .monitoringConfiguration)
+            try container.encodeIfPresent(self.notebookVersion, forKey: .notebookVersion)
+            try container.encodeIfPresent(self.sessionIdleTimeoutInMinutes, forKey: .sessionIdleTimeoutInMinutes)
+            try container.encodeIfPresent(self.tags, forKey: .tags)
+            request.encodePath(self.workGroup, key: "WorkGroup")
         }
 
         public func validate(name: String) throws {
@@ -4472,7 +5139,6 @@ extension Athena {
             case notebookVersion = "NotebookVersion"
             case sessionIdleTimeoutInMinutes = "SessionIdleTimeoutInMinutes"
             case tags = "Tags"
-            case workGroup = "WorkGroup"
         }
     }
 
@@ -4503,14 +5169,18 @@ extension Athena {
             self.calculationExecutionId = calculationExecutionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.calculationExecutionId, key: "CalculationExecutionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.calculationExecutionId, name: "calculationExecutionId", parent: name, max: 36)
             try self.validate(self.calculationExecutionId, name: "calculationExecutionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case calculationExecutionId = "CalculationExecutionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct StopCalculationExecutionResponse: AWSDecodableShape {
@@ -4536,19 +5206,41 @@ extension Athena {
             self.queryExecutionId = queryExecutionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.queryExecutionId, key: "QueryExecutionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, max: 128)
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, min: 1)
             try self.validate(self.queryExecutionId, name: "queryExecutionId", parent: name, pattern: "^\\S+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case queryExecutionId = "QueryExecutionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct StopQueryExecutionOutput: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct SystemTableStatus: AWSEncodableShape & AWSDecodableShape {
+        /// Indicates whether the system table is enabled for the account.
+        public let enabled: Bool
+        /// The name of the system table, such as QUERY_EXECUTIONS.
+        public let tableName: SystemTableType
+
+        @inlinable
+        public init(enabled: Bool, tableName: SystemTableType) {
+            self.enabled = enabled
+            self.tableName = tableName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
+            case tableName = "TableName"
+        }
     }
 
     public struct TableMetadata: AWSDecodableShape {
@@ -4625,6 +5317,13 @@ extension Athena {
             self.tags = tags
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.resourceARN, key: "ResourceARN")
+            try container.encode(self.tags, forKey: .tags)
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 1011)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
@@ -4634,7 +5333,6 @@ extension Athena {
         }
 
         private enum CodingKeys: String, CodingKey {
-            case resourceARN = "ResourceARN"
             case tags = "Tags"
         }
     }
@@ -4652,14 +5350,18 @@ extension Athena {
             self.sessionId = sessionId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.sessionId, key: "SessionId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.sessionId, name: "sessionId", parent: name, max: 256)
             try self.validate(self.sessionId, name: "sessionId", parent: name, min: 1)
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case sessionId = "SessionId"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct TerminateSessionResponse: AWSDecodableShape {
@@ -4767,6 +5469,13 @@ extension Athena {
             self.tagKeys = tagKeys
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.resourceARN, key: "ResourceARN")
+            request.encodeQuery(self.tagKeys, key: "TagKeys")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 1011)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
@@ -4776,10 +5485,7 @@ extension Athena {
             }
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case resourceARN = "ResourceARN"
-            case tagKeys = "TagKeys"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct UntagResourceOutput: AWSDecodableShape {
@@ -4798,6 +5504,13 @@ extension Athena {
             self.targetDpus = targetDpus
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.name, key: "Name")
+            try container.encode(self.targetDpus, forKey: .targetDpus)
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 128)
             try self.validate(self.name, name: "name", parent: name, min: 1)
@@ -4806,7 +5519,6 @@ extension Athena {
         }
 
         private enum CodingKeys: String, CodingKey {
-            case name = "Name"
             case targetDpus = "TargetDpus"
         }
     }
@@ -4833,6 +5545,15 @@ extension Athena {
             self.type = type
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.name, key: "Name")
+            try container.encodeIfPresent(self.parameters, forKey: .parameters)
+            try container.encode(self.type, forKey: .type)
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.description, name: "description", parent: name, min: 1)
@@ -4849,7 +5570,6 @@ extension Athena {
 
         private enum CodingKeys: String, CodingKey {
             case description = "Description"
-            case name = "Name"
             case parameters = "Parameters"
             case type = "Type"
         }
@@ -4877,6 +5597,15 @@ extension Athena {
             self.queryString = queryString
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encode(self.name, forKey: .name)
+            request.encodePath(self.namedQueryId, key: "NamedQueryId")
+            try container.encode(self.queryString, forKey: .queryString)
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.name, name: "name", parent: name, max: 128)
@@ -4891,7 +5620,6 @@ extension Athena {
         private enum CodingKeys: String, CodingKey {
             case description = "Description"
             case name = "Name"
-            case namedQueryId = "NamedQueryId"
             case queryString = "QueryString"
         }
     }
@@ -4921,6 +5649,16 @@ extension Athena {
             self.type = type
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
+            request.encodePath(self.notebookId, key: "NotebookId")
+            try container.encode(self.payload, forKey: .payload)
+            try container.encodeIfPresent(self.sessionId, forKey: .sessionId)
+            try container.encode(self.type, forKey: .type)
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 36)
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
@@ -4936,7 +5674,6 @@ extension Athena {
 
         private enum CodingKeys: String, CodingKey {
             case clientRequestToken = "ClientRequestToken"
-            case notebookId = "NotebookId"
             case payload = "Payload"
             case sessionId = "SessionId"
             case type = "Type"
@@ -4958,6 +5695,14 @@ extension Athena {
             self.notebookId = notebookId
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
+            try container.encode(self.name, forKey: .name)
+            request.encodePath(self.notebookId, key: "NotebookId")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 36)
             try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
@@ -4973,7 +5718,6 @@ extension Athena {
         private enum CodingKeys: String, CodingKey {
             case clientRequestToken = "ClientRequestToken"
             case name = "Name"
-            case notebookId = "NotebookId"
         }
     }
 
@@ -5003,6 +5747,15 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encode(self.queryStatement, forKey: .queryStatement)
+            request.encodePath(self.statementName, key: "StatementName")
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.description, name: "description", parent: name, min: 1)
@@ -5017,13 +5770,67 @@ extension Athena {
         private enum CodingKeys: String, CodingKey {
             case description = "Description"
             case queryStatement = "QueryStatement"
-            case statementName = "StatementName"
-            case workGroup = "WorkGroup"
         }
     }
 
     public struct UpdatePreparedStatementOutput: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct UpdateSystemTableConfigurationInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.
+        public let kmsKeyArn: String?
+        /// The system table configuration to update. The only accepted value is ALL.
+        public let tableName: SystemTableName
+
+        @inlinable
+        public init(kmsKeyArn: String? = nil, tableName: SystemTableName) {
+            self.kmsKeyArn = kmsKeyArn
+            self.tableName = tableName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.kmsKeyArn, forKey: .kmsKeyArn)
+            request.encodePath(self.tableName, key: "TableName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 20)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws[a-z\\-]*:kms:[a-z0-9\\-]+:\\d{12}:(key/(mrk-)?[0-9a-f\\-]+|alias/[a-zA-Z0-9/_\\-]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "KmsKeyArn"
+        }
+    }
+
+    public struct UpdateSystemTableConfigurationOutput: AWSDecodableShape {
+        /// The date and time the system table configuration was created.
+        public let createdAt: Date?
+        /// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for encrypting the system table data.
+        public let kmsKeyArn: String?
+        /// The date and time the system table configuration was last modified.
+        public let lastModifiedAt: Date?
+        /// The system table configuration. Always ALL.
+        public let tableName: SystemTableName?
+
+        @inlinable
+        public init(createdAt: Date? = nil, kmsKeyArn: String? = nil, lastModifiedAt: Date? = nil, tableName: SystemTableName? = nil) {
+            self.createdAt = createdAt
+            self.kmsKeyArn = kmsKeyArn
+            self.lastModifiedAt = lastModifiedAt
+            self.tableName = tableName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case kmsKeyArn = "KmsKeyArn"
+            case lastModifiedAt = "LastModifiedAt"
+            case tableName = "TableName"
+        }
     }
 
     public struct UpdateWorkGroupInput: AWSEncodableShape {
@@ -5044,6 +5851,15 @@ extension Athena {
             self.workGroup = workGroup
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.configurationUpdates, forKey: .configurationUpdates)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.state, forKey: .state)
+            request.encodePath(self.workGroup, key: "WorkGroup")
+        }
+
         public func validate(name: String) throws {
             try self.configurationUpdates?.validate(name: "\(name).configurationUpdates")
             try self.validate(self.description, name: "description", parent: name, max: 1024)
@@ -5054,7 +5870,6 @@ extension Athena {
             case configurationUpdates = "ConfigurationUpdates"
             case description = "Description"
             case state = "State"
-            case workGroup = "WorkGroup"
         }
     }
 
@@ -5108,7 +5923,7 @@ extension Athena {
         /// If set to "true", the settings for the workgroup override client-side settings. If set to "false", client-side settings are used. This property is not required for Apache Spark enabled workgroups. For more information, see Workgroup Settings Override Client-Side Settings.
         public let enforceWorkGroupConfiguration: Bool?
         public let engineConfiguration: EngineConfiguration?
-        /// The engine version that all queries running on the workgroup use. Queries on the AmazonAthenaPreviewFunctionality workgroup run on the preview engine regardless of this setting.
+        /// The engine version that all queries running on the workgroup use.
         public let engineVersion: EngineVersion?
         /// The ARN of the execution role used to access user resources for Spark sessions and IAM Identity Center enabled workgroups. This property applies only to Spark enabled workgroups and IAM Identity Center enabled workgroups. The property is required for IAM Identity Center enabled workgroups.
         public let executionRole: String?
@@ -5116,7 +5931,7 @@ extension Athena {
         public let identityCenterConfiguration: IdentityCenterConfiguration?
         ///  The configuration for storing results in Athena owned storage, which includes whether this feature is enabled; whether encryption configuration, if any, is used for encrypting query results.
         public let managedQueryResultsConfiguration: ManagedQueryResultsConfiguration?
-        /// Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets,  Amazon CloudWatch log groups etc.
+        /// Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, Amazon CloudWatch log groups etc.
         public let monitoringConfiguration: MonitoringConfiguration?
         /// Indicates that the Amazon CloudWatch metrics are enabled for the workgroup.
         public let publishCloudWatchMetricsEnabled: Bool?
@@ -5126,9 +5941,11 @@ extension Athena {
         public let requesterPaysEnabled: Bool?
         /// The configuration for the workgroup, which includes the location in Amazon S3 where query and calculation results are stored and the encryption option, if any, used for query and calculation results. To run the query, you must specify the query results location using one of the ways: either in the workgroup using this setting, or for individual queries (client-side), using ResultConfiguration$OutputLocation. If none of them is set, Athena issues an error that no output location is provided.
         public let resultConfiguration: ResultConfiguration?
+        /// The read-only enablement status of each system table for the account. This field is returned by GetWorkGroup and is ignored on write.
+        public let systemTableStatuses: [SystemTableStatus]?
 
         @inlinable
-        public init(additionalConfiguration: String? = nil, bytesScannedCutoffPerQuery: Int64? = nil, customerContentEncryptionConfiguration: CustomerContentEncryptionConfiguration? = nil, enableMinimumEncryptionConfiguration: Bool? = nil, enforceWorkGroupConfiguration: Bool? = nil, engineConfiguration: EngineConfiguration? = nil, engineVersion: EngineVersion? = nil, executionRole: String? = nil, identityCenterConfiguration: IdentityCenterConfiguration? = nil, managedQueryResultsConfiguration: ManagedQueryResultsConfiguration? = nil, monitoringConfiguration: MonitoringConfiguration? = nil, publishCloudWatchMetricsEnabled: Bool? = nil, queryResultsS3AccessGrantsConfiguration: QueryResultsS3AccessGrantsConfiguration? = nil, requesterPaysEnabled: Bool? = nil, resultConfiguration: ResultConfiguration? = nil) {
+        public init(additionalConfiguration: String? = nil, bytesScannedCutoffPerQuery: Int64? = nil, customerContentEncryptionConfiguration: CustomerContentEncryptionConfiguration? = nil, enableMinimumEncryptionConfiguration: Bool? = nil, enforceWorkGroupConfiguration: Bool? = nil, engineConfiguration: EngineConfiguration? = nil, engineVersion: EngineVersion? = nil, executionRole: String? = nil, identityCenterConfiguration: IdentityCenterConfiguration? = nil, managedQueryResultsConfiguration: ManagedQueryResultsConfiguration? = nil, monitoringConfiguration: MonitoringConfiguration? = nil, publishCloudWatchMetricsEnabled: Bool? = nil, queryResultsS3AccessGrantsConfiguration: QueryResultsS3AccessGrantsConfiguration? = nil, requesterPaysEnabled: Bool? = nil, resultConfiguration: ResultConfiguration? = nil, systemTableStatuses: [SystemTableStatus]? = nil) {
             self.additionalConfiguration = additionalConfiguration
             self.bytesScannedCutoffPerQuery = bytesScannedCutoffPerQuery
             self.customerContentEncryptionConfiguration = customerContentEncryptionConfiguration
@@ -5144,6 +5961,7 @@ extension Athena {
             self.queryResultsS3AccessGrantsConfiguration = queryResultsS3AccessGrantsConfiguration
             self.requesterPaysEnabled = requesterPaysEnabled
             self.resultConfiguration = resultConfiguration
+            self.systemTableStatuses = systemTableStatuses
         }
 
         public func validate(name: String) throws {
@@ -5160,6 +5978,7 @@ extension Athena {
             try self.managedQueryResultsConfiguration?.validate(name: "\(name).managedQueryResultsConfiguration")
             try self.monitoringConfiguration?.validate(name: "\(name).monitoringConfiguration")
             try self.resultConfiguration?.validate(name: "\(name).resultConfiguration")
+            try self.validate(self.systemTableStatuses, name: "systemTableStatuses", parent: name, max: 50)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5178,6 +5997,7 @@ extension Athena {
             case queryResultsS3AccessGrantsConfiguration = "QueryResultsS3AccessGrantsConfiguration"
             case requesterPaysEnabled = "RequesterPaysEnabled"
             case resultConfiguration = "ResultConfiguration"
+            case systemTableStatuses = "SystemTableStatuses"
         }
     }
 
@@ -5192,13 +6012,13 @@ extension Athena {
         /// If set to "true", the settings for the workgroup override client-side settings. If set to "false" client-side settings are used. For more information, see Workgroup Settings Override Client-Side Settings.
         public let enforceWorkGroupConfiguration: Bool?
         public let engineConfiguration: EngineConfiguration?
-        /// The engine version requested when a workgroup is updated. After the update, all queries on the workgroup run on the requested engine version. If no value was previously set, the default is Auto. Queries on the AmazonAthenaPreviewFunctionality workgroup run on the preview engine regardless of this setting.
+        /// The engine version requested when a workgroup is updated. After the update, all queries on the workgroup run on the requested engine version. If no value was previously set, the default is Auto.
         public let engineVersion: EngineVersion?
         /// The ARN of the execution role used to access user resources for Spark sessions and Identity Center enabled workgroups. This property applies only to Spark enabled workgroups and Identity Center enabled workgroups.
         public let executionRole: String?
         /// Updates configuration information for managed query results in the workgroup.
         public let managedQueryResultsConfigurationUpdates: ManagedQueryResultsConfigurationUpdates?
-        /// Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets,  Amazon CloudWatch log groups etc.
+        /// Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, Amazon CloudWatch log groups etc.
         public let monitoringConfiguration: MonitoringConfiguration?
         /// Indicates whether this workgroup enables publishing metrics to Amazon CloudWatch.
         public let publishCloudWatchMetricsEnabled: Bool?
@@ -5273,7 +6093,7 @@ extension Athena {
         public let creationTime: Date?
         /// The workgroup description.
         public let description: String?
-        /// The engine version setting for all queries on the workgroup. Queries on the AmazonAthenaPreviewFunctionality workgroup run on the preview engine regardless of this setting.
+        /// The engine version setting for all queries on the workgroup.
         public let engineVersion: EngineVersion?
         /// The ARN of the IAM Identity Center enabled application associated with the workgroup.
         public let identityCenterApplicationArn: String?
@@ -5315,6 +6135,8 @@ public struct AthenaErrorType: AWSErrorType, Decodable {
         case invalidRequestException(Athena.InvalidRequestException)
         /// An exception that Athena received when it called a custom metastore. Occurs if the error is not caused by user input (InvalidRequestException) or from the Athena platform (InternalServerException). For example, if a user-created Lambda function is missing permissions, the Lambda 4XX exception is returned in a MetadataException.
         case metadataException
+        /// The byte range specified in the Range header cannot be satisfied for the query result. Returned with HTTP status code 416.
+        case rangeNotSatisfiableException
         /// A resource, such as a workgroup, was not found.
         case resourceNotFoundException(Athena.ResourceNotFoundException)
         /// The specified session already exists.
@@ -5336,6 +6158,7 @@ public struct AthenaErrorType: AWSErrorType, Decodable {
             let context = try singleValueContainer.decode(Athena.InvalidRequestException.self)
             self.error = .invalidRequestException(context)
         case "MetadataException": self.error = .metadataException
+        case "RangeNotSatisfiableException": self.error = .rangeNotSatisfiableException
         case "ResourceNotFoundException":
             let context = try singleValueContainer.decode(Athena.ResourceNotFoundException.self)
             self.error = .resourceNotFoundException(context)
@@ -5356,6 +6179,7 @@ public struct AthenaErrorType: AWSErrorType, Decodable {
         case .internalServerException: "InternalServerException"
         case .invalidRequestException: "InvalidRequestException"
         case .metadataException: "MetadataException"
+        case .rangeNotSatisfiableException: "RangeNotSatisfiableException"
         case .resourceNotFoundException: "ResourceNotFoundException"
         case .sessionAlreadyExistsException: "SessionAlreadyExistsException"
         case .tooManyRequestsException: "TooManyRequestsException"

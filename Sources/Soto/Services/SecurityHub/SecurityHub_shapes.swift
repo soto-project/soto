@@ -104,6 +104,7 @@ extension SecurityHub {
 
         @inlinable public static var externalIntegration: Self { .init(rawValue: "EXTERNAL_INTEGRATION") }
         @inlinable public static var findingFieldsUpdate: Self { .init(rawValue: "FINDING_FIELDS_UPDATE") }
+        @inlinable public static var resourceFieldsUpdate: Self { .init(rawValue: "RESOURCE_FIELDS_UPDATE") }
     }
 
     public struct AwsIamAccessKeyStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -146,6 +147,7 @@ extension SecurityHub {
 
         @inlinable public static var aws: Self { .init(rawValue: "AWS") }
         @inlinable public static var azure: Self { .init(rawValue: "Azure") }
+        @inlinable public static var gcp: Self { .init(rawValue: "GCP") }
     }
 
     public struct ComplianceStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -166,6 +168,7 @@ extension SecurityHub {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
         @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
         @inlinable public static var pending: Self { .init(rawValue: "PENDING") }
         @inlinable public static var success: Self { .init(rawValue: "SUCCESS") }
@@ -198,6 +201,7 @@ extension SecurityHub {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var azure: Self { .init(rawValue: "AZURE") }
+        @inlinable public static var gcp: Self { .init(rawValue: "GCP") }
         @inlinable public static var jiraCloud: Self { .init(rawValue: "JIRA_CLOUD") }
         @inlinable public static var servicenow: Self { .init(rawValue: "SERVICENOW") }
     }
@@ -236,6 +240,19 @@ extension SecurityHub {
         @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
     }
 
+    public struct CriticalitySourceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var automationRule: Self { .init(rawValue: "AutomationRule") }
+        @inlinable public static var cloudwatchTelemetryInference: Self { .init(rawValue: "CloudWatchTelemetryInference") }
+        @inlinable public static var installedSoftwareAndPackageInference: Self { .init(rawValue: "InstalledSoftwareAndPackageInference") }
+        @inlinable public static var resourceName: Self { .init(rawValue: "ResourceName") }
+        @inlinable public static var tagInference: Self { .init(rawValue: "TagInference") }
+    }
+
     public struct CspmConnectorProviderName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -243,6 +260,7 @@ extension SecurityHub {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var azure: Self { .init(rawValue: "AZURE") }
+        @inlinable public static var gcp: Self { .init(rawValue: "GCP") }
     }
 
     public struct CspmConnectorStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -313,6 +331,62 @@ extension SecurityHub {
         @inlinable public static var pendingUpdate: Self { .init(rawValue: "PENDING_UPDATE") }
     }
 
+    public struct ExportDataType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var findings: Self { .init(rawValue: "FINDINGS") }
+    }
+
+    public struct ExportFailureCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var accessDenied: Self { .init(rawValue: "ACCESS_DENIED") }
+        @inlinable public static var internalError: Self { .init(rawValue: "INTERNAL_ERROR") }
+        @inlinable public static var resourceNotFound: Self { .init(rawValue: "RESOURCE_NOT_FOUND") }
+    }
+
+    public struct ExportStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var cancelled: Self { .init(rawValue: "CANCELLED") }
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var running: Self { .init(rawValue: "RUNNING") }
+        @inlinable public static var succeeded: Self { .init(rawValue: "SUCCEEDED") }
+    }
+
+    public struct ExposureImpact: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var reduces: Self { .init(rawValue: "Reduces") }
+        @inlinable public static var resolves: Self { .init(rawValue: "Resolves") }
+        @inlinable public static var unchanged: Self { .init(rawValue: "Unchanged") }
+    }
+
+    public struct ExposureSeverity: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var critical: Self { .init(rawValue: "Critical") }
+        @inlinable public static var high: Self { .init(rawValue: "High") }
+        @inlinable public static var informational: Self { .init(rawValue: "Informational") }
+        @inlinable public static var low: Self { .init(rawValue: "Low") }
+        @inlinable public static var medium: Self { .init(rawValue: "Medium") }
+    }
+
     public struct FeatureName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -340,6 +414,133 @@ extension SecurityHub {
 
         @inlinable public static var batchImportFindings: Self { .init(rawValue: "BATCH_IMPORT_FINDINGS") }
         @inlinable public static var batchUpdateFindings: Self { .init(rawValue: "BATCH_UPDATE_FINDINGS") }
+    }
+
+    public struct FindingsExportFormat: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var csv: Self { .init(rawValue: "CSV") }
+        @inlinable public static var ocsfJson: Self { .init(rawValue: "OCSF_JSON") }
+    }
+
+    public struct FindingsSelectableField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var activityId: Self { .init(rawValue: "activity_id") }
+        @inlinable public static var activityName: Self { .init(rawValue: "activity_name") }
+        @inlinable public static var className: Self { .init(rawValue: "class_name") }
+        @inlinable public static var cloudAccountName: Self { .init(rawValue: "cloud.account.name") }
+        @inlinable public static var cloudAccountUid: Self { .init(rawValue: "cloud.account.uid") }
+        @inlinable public static var cloudProvider: Self { .init(rawValue: "cloud.provider") }
+        @inlinable public static var cloudRegion: Self { .init(rawValue: "cloud.region") }
+        @inlinable public static var comment: Self { .init(rawValue: "comment") }
+        @inlinable public static var complianceAssessmentsCategory: Self { .init(rawValue: "compliance.assessments.category") }
+        @inlinable public static var complianceAssessmentsMeetsCriteria: Self { .init(rawValue: "compliance.assessments.meets_criteria") }
+        @inlinable public static var complianceAssessmentsName: Self { .init(rawValue: "compliance.assessments.name") }
+        @inlinable public static var complianceControl: Self { .init(rawValue: "compliance.control") }
+        @inlinable public static var complianceControlParameters: Self { .init(rawValue: "compliance.control_parameters") }
+        @inlinable public static var complianceStandards: Self { .init(rawValue: "compliance.standards") }
+        @inlinable public static var complianceStatus: Self { .init(rawValue: "compliance.status") }
+        @inlinable public static var complianceStatusId: Self { .init(rawValue: "compliance.status_id") }
+        @inlinable public static var confidenceScore: Self { .init(rawValue: "confidence_score") }
+        @inlinable public static var databucketEncryptionDetailsAlgorithm: Self { .init(rawValue: "databucket.encryption_details.algorithm") }
+        @inlinable public static var databucketEncryptionDetailsKeyUid: Self { .init(rawValue: "databucket.encryption_details.key_uid") }
+        @inlinable public static var databucketFileDataClassificationsClassifierDetailsType: Self { .init(rawValue: "databucket.file.data_classifications.classifier_details.type") }
+        @inlinable public static var databucketTags: Self { .init(rawValue: "databucket.tags") }
+        @inlinable public static var evidencesActorUserAccountUid: Self { .init(rawValue: "evidences.actor.user.account.uid") }
+        @inlinable public static var evidencesApiOperation: Self { .init(rawValue: "evidences.api.operation") }
+        @inlinable public static var evidencesApiResponseCode: Self { .init(rawValue: "evidences.api.response.code") }
+        @inlinable public static var evidencesApiResponseErrorMessage: Self { .init(rawValue: "evidences.api.response.error_message") }
+        @inlinable public static var evidencesApiServiceName: Self { .init(rawValue: "evidences.api.service.name") }
+        @inlinable public static var evidencesConnectionInfoDirection: Self { .init(rawValue: "evidences.connection_info.direction") }
+        @inlinable public static var evidencesConnectionInfoProtocolName: Self { .init(rawValue: "evidences.connection_info.protocol_name") }
+        @inlinable public static var evidencesDstEndpointAutonomousSystemName: Self { .init(rawValue: "evidences.dst_endpoint.autonomous_system.name") }
+        @inlinable public static var evidencesDstEndpointAutonomousSystemNumber: Self { .init(rawValue: "evidences.dst_endpoint.autonomous_system.number") }
+        @inlinable public static var evidencesDstEndpointIp: Self { .init(rawValue: "evidences.dst_endpoint.ip") }
+        @inlinable public static var evidencesDstEndpointLocationCity: Self { .init(rawValue: "evidences.dst_endpoint.location.city") }
+        @inlinable public static var evidencesDstEndpointLocationCountry: Self { .init(rawValue: "evidences.dst_endpoint.location.country") }
+        @inlinable public static var evidencesDstEndpointPort: Self { .init(rawValue: "evidences.dst_endpoint.port") }
+        @inlinable public static var evidencesSrcEndpointAutonomousSystemName: Self { .init(rawValue: "evidences.src_endpoint.autonomous_system.name") }
+        @inlinable public static var evidencesSrcEndpointAutonomousSystemNumber: Self { .init(rawValue: "evidences.src_endpoint.autonomous_system.number") }
+        @inlinable public static var evidencesSrcEndpointHostname: Self { .init(rawValue: "evidences.src_endpoint.hostname") }
+        @inlinable public static var evidencesSrcEndpointIp: Self { .init(rawValue: "evidences.src_endpoint.ip") }
+        @inlinable public static var evidencesSrcEndpointLocationCity: Self { .init(rawValue: "evidences.src_endpoint.location.city") }
+        @inlinable public static var evidencesSrcEndpointLocationCountry: Self { .init(rawValue: "evidences.src_endpoint.location.country") }
+        @inlinable public static var evidencesSrcEndpointPort: Self { .init(rawValue: "evidences.src_endpoint.port") }
+        @inlinable public static var findingInfoAnalyticName: Self { .init(rawValue: "finding_info.analytic.name") }
+        @inlinable public static var findingInfoCreatedTimeDt: Self { .init(rawValue: "finding_info.created_time_dt") }
+        @inlinable public static var findingInfoDesc: Self { .init(rawValue: "finding_info.desc") }
+        @inlinable public static var findingInfoFirstSeenTimeDt: Self { .init(rawValue: "finding_info.first_seen_time_dt") }
+        @inlinable public static var findingInfoLastSeenTimeDt: Self { .init(rawValue: "finding_info.last_seen_time_dt") }
+        @inlinable public static var findingInfoModifiedTimeDt: Self { .init(rawValue: "finding_info.modified_time_dt") }
+        @inlinable public static var findingInfoRelatedEventsCount: Self { .init(rawValue: "finding_info.related_events_count") }
+        @inlinable public static var findingInfoRelatedEventsProductUid: Self { .init(rawValue: "finding_info.related_events.product.uid") }
+        @inlinable public static var findingInfoRelatedEventsTitle: Self { .init(rawValue: "finding_info.related_events.title") }
+        @inlinable public static var findingInfoRelatedEventsTraitsCategory: Self { .init(rawValue: "finding_info.related_events.traits.category") }
+        @inlinable public static var findingInfoRelatedEventsUid: Self { .init(rawValue: "finding_info.related_events.uid") }
+        @inlinable public static var findingInfoSrcUrl: Self { .init(rawValue: "finding_info.src_url") }
+        @inlinable public static var findingInfoTags: Self { .init(rawValue: "finding_info.tags") }
+        @inlinable public static var findingInfoTitle: Self { .init(rawValue: "finding_info.title") }
+        @inlinable public static var findingInfoTypes: Self { .init(rawValue: "finding_info.types") }
+        @inlinable public static var findingInfoUid: Self { .init(rawValue: "finding_info.uid") }
+        @inlinable public static var malwareName: Self { .init(rawValue: "malware.name") }
+        @inlinable public static var malwareScanInfoUid: Self { .init(rawValue: "malware_scan_info.uid") }
+        @inlinable public static var malwareSeverity: Self { .init(rawValue: "malware.severity") }
+        @inlinable public static var metadataProductFeatureUid: Self { .init(rawValue: "metadata.product.feature.uid") }
+        @inlinable public static var metadataProductName: Self { .init(rawValue: "metadata.product.name") }
+        @inlinable public static var metadataProductUid: Self { .init(rawValue: "metadata.product.uid") }
+        @inlinable public static var metadataProductVendorName: Self { .init(rawValue: "metadata.product.vendor_name") }
+        @inlinable public static var metadataUid: Self { .init(rawValue: "metadata.uid") }
+        @inlinable public static var remediationDesc: Self { .init(rawValue: "remediation.desc") }
+        @inlinable public static var remediationReferences: Self { .init(rawValue: "remediation.references") }
+        @inlinable public static var resourcesCloudFunctionLayersUidAlt: Self { .init(rawValue: "resources.cloud_function.layers.uid_alt") }
+        @inlinable public static var resourcesCloudFunctionRuntime: Self { .init(rawValue: "resources.cloud_function.runtime") }
+        @inlinable public static var resourcesCloudFunctionUserUid: Self { .init(rawValue: "resources.cloud_function.user.uid") }
+        @inlinable public static var resourcesCloudPartition: Self { .init(rawValue: "resources.cloud_partition") }
+        @inlinable public static var resourcesDeviceEncryptionDetailsKeyUid: Self { .init(rawValue: "resources.device.encryption_details.key_uid") }
+        @inlinable public static var resourcesDeviceImageUid: Self { .init(rawValue: "resources.device.image.uid") }
+        @inlinable public static var resourcesImageArchitecture: Self { .init(rawValue: "resources.image.architecture") }
+        @inlinable public static var resourcesImageCreatedTimeDt: Self { .init(rawValue: "resources.image.created_time_dt") }
+        @inlinable public static var resourcesImageInUseCount: Self { .init(rawValue: "resources.image.in_use_count") }
+        @inlinable public static var resourcesImageLastUsedTimeDt: Self { .init(rawValue: "resources.image.last_used_time_dt") }
+        @inlinable public static var resourcesImageRegistryUid: Self { .init(rawValue: "resources.image.registry_uid") }
+        @inlinable public static var resourcesImageRepositoryName: Self { .init(rawValue: "resources.image.repository_name") }
+        @inlinable public static var resourcesImageUid: Self { .init(rawValue: "resources.image.uid") }
+        @inlinable public static var resourcesModifiedTimeDt: Self { .init(rawValue: "resources.modified_time_dt") }
+        @inlinable public static var resourcesName: Self { .init(rawValue: "resources.name") }
+        @inlinable public static var resourcesOwnerAccountName: Self { .init(rawValue: "resources.owner.account.name") }
+        @inlinable public static var resourcesOwnerAccountUid: Self { .init(rawValue: "resources.owner.account.uid") }
+        @inlinable public static var resourcesOwnerOrgUid: Self { .init(rawValue: "resources.owner.org.uid") }
+        @inlinable public static var resourcesProvider: Self { .init(rawValue: "resources.provider") }
+        @inlinable public static var resourcesRegion: Self { .init(rawValue: "resources.region") }
+        @inlinable public static var resourcesSubnetInfoUid: Self { .init(rawValue: "resources.subnet_info.uid") }
+        @inlinable public static var resourcesTags: Self { .init(rawValue: "resources.tags") }
+        @inlinable public static var resourcesType: Self { .init(rawValue: "resources.type") }
+        @inlinable public static var resourcesUid: Self { .init(rawValue: "resources.uid") }
+        @inlinable public static var resourcesVpcUid: Self { .init(rawValue: "resources.vpc_uid") }
+        @inlinable public static var severity: Self { .init(rawValue: "severity") }
+        @inlinable public static var severityId: Self { .init(rawValue: "severity_id") }
+        @inlinable public static var status: Self { .init(rawValue: "status") }
+        @inlinable public static var statusId: Self { .init(rawValue: "status_id") }
+        @inlinable public static var vendorAttributesSeverity: Self { .init(rawValue: "vendor_attributes.severity") }
+        @inlinable public static var vendorAttributesSeverityId: Self { .init(rawValue: "vendor_attributes.severity_id") }
+        @inlinable public static var vulnerabilitiesAffectedCodeFilePath: Self { .init(rawValue: "vulnerabilities.affected_code.file.path") }
+        @inlinable public static var vulnerabilitiesAffectedPackagesName: Self { .init(rawValue: "vulnerabilities.affected_packages.name") }
+        @inlinable public static var vulnerabilitiesCveCvssBaseScore: Self { .init(rawValue: "vulnerabilities.cve.cvss.base_score") }
+        @inlinable public static var vulnerabilitiesCveCvssVendorName: Self { .init(rawValue: "vulnerabilities.cve.cvss.vendor_name") }
+        @inlinable public static var vulnerabilitiesCveCvssVersion: Self { .init(rawValue: "vulnerabilities.cve.cvss.version") }
+        @inlinable public static var vulnerabilitiesCveEpssScore: Self { .init(rawValue: "vulnerabilities.cve.epss.score") }
+        @inlinable public static var vulnerabilitiesCveUid: Self { .init(rawValue: "vulnerabilities.cve.uid") }
+        @inlinable public static var vulnerabilitiesFixCoverage: Self { .init(rawValue: "vulnerabilities.fix_coverage") }
+        @inlinable public static var vulnerabilitiesIsExploitAvailable: Self { .init(rawValue: "vulnerabilities.is_exploit_available") }
+        @inlinable public static var vulnerabilitiesIsFixAvailable: Self { .init(rawValue: "vulnerabilities.is_fix_available") }
+        @inlinable public static var vulnerabilitiesRelatedVulnerabilities: Self { .init(rawValue: "vulnerabilities.related_vulnerabilities") }
     }
 
     public struct FindingsTrendsStringField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -384,6 +585,16 @@ extension SecurityHub {
         @inlinable public static var securityHubV2MultiCloudAzure: Self { .init(rawValue: "SECURITY_HUB_V2_MULTI_CLOUD_AZURE") }
     }
 
+    public struct GcpScopeType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var organization: Self { .init(rawValue: "ORGANIZATION") }
+        @inlinable public static var project: Self { .init(rawValue: "PROJECT") }
+    }
+
     public struct GranularityField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -415,10 +626,13 @@ extension SecurityHub {
         @inlinable public static var findingInfoRelatedEventsTraitsCategory: Self { .init(rawValue: "finding_info.related_events.traits.category") }
         @inlinable public static var findingInfoTitle: Self { .init(rawValue: "finding_info.title") }
         @inlinable public static var findingInfoTypes: Self { .init(rawValue: "finding_info.types") }
+        @inlinable public static var impact: Self { .init(rawValue: "impact") }
+        @inlinable public static var likelihood: Self { .init(rawValue: "likelihood") }
         @inlinable public static var metadataProductName: Self { .init(rawValue: "metadata.product.name") }
         @inlinable public static var metadataProductUid: Self { .init(rawValue: "metadata.product.uid") }
         @inlinable public static var metadataProductVendorName: Self { .init(rawValue: "metadata.product.vendor_name") }
         @inlinable public static var resourcesCloudPartition: Self { .init(rawValue: "resources.cloud_partition") }
+        @inlinable public static var resourcesCriticality: Self { .init(rawValue: "resources.criticality") }
         @inlinable public static var resourcesName: Self { .init(rawValue: "resources.name") }
         @inlinable public static var resourcesOwnerAccountName: Self { .init(rawValue: "resources.owner.account.name") }
         @inlinable public static var resourcesOwnerAccountUid: Self { .init(rawValue: "resources.owner.account.uid") }
@@ -432,6 +646,23 @@ extension SecurityHub {
         @inlinable public static var vendorAttributesSeverity: Self { .init(rawValue: "vendor_attributes.severity") }
         @inlinable public static var vulnerabilitiesAffectedPackagesName: Self { .init(rawValue: "vulnerabilities.affected_packages.name") }
         @inlinable public static var vulnerabilitiesFixCoverage: Self { .init(rawValue: "vulnerabilities.fix_coverage") }
+    }
+
+    public struct GuidanceFormat: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var all: Self { .init(rawValue: "All") }
+        @inlinable public static var awsCli: Self { .init(rawValue: "AwsCli") }
+        @inlinable public static var cdk: Self { .init(rawValue: "Cdk") }
+        @inlinable public static var cli: Self { .init(rawValue: "Cli") }
+        @inlinable public static var cloudformation: Self { .init(rawValue: "CloudFormation") }
+        @inlinable public static var iac: Self { .init(rawValue: "IaC") }
+        @inlinable public static var python: Self { .init(rawValue: "Python") }
+        @inlinable public static var template: Self { .init(rawValue: "Template") }
+        @inlinable public static var terraform: Self { .init(rawValue: "Terraform") }
     }
 
     public struct HealthIssueCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -642,6 +873,8 @@ extension SecurityHub {
         @inlinable public static var findingInfoTitle: Self { .init(rawValue: "finding_info.title") }
         @inlinable public static var findingInfoTypes: Self { .init(rawValue: "finding_info.types") }
         @inlinable public static var findingInfoUid: Self { .init(rawValue: "finding_info.uid") }
+        @inlinable public static var impact: Self { .init(rawValue: "impact") }
+        @inlinable public static var likelihood: Self { .init(rawValue: "likelihood") }
         @inlinable public static var malwareName: Self { .init(rawValue: "malware.name") }
         @inlinable public static var malwareScanInfoUid: Self { .init(rawValue: "malware_scan_info.uid") }
         @inlinable public static var malwareSeverity: Self { .init(rawValue: "malware.severity") }
@@ -655,6 +888,7 @@ extension SecurityHub {
         @inlinable public static var resourcesCloudFunctionRuntime: Self { .init(rawValue: "resources.cloud_function.runtime") }
         @inlinable public static var resourcesCloudFunctionUserUid: Self { .init(rawValue: "resources.cloud_function.user.uid") }
         @inlinable public static var resourcesCloudPartition: Self { .init(rawValue: "resources.cloud_partition") }
+        @inlinable public static var resourcesCriticality: Self { .init(rawValue: "resources.criticality") }
         @inlinable public static var resourcesDeviceEncryptionDetailsKeyUid: Self { .init(rawValue: "resources.device.encryption_details.key_uid") }
         @inlinable public static var resourcesDeviceImageUid: Self { .init(rawValue: "resources.device.image.uid") }
         @inlinable public static var resourcesImageArchitecture: Self { .init(rawValue: "resources.image.architecture") }
@@ -698,6 +932,7 @@ extension SecurityHub {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
         @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
         @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
         @inlinable public static var pending: Self { .init(rawValue: "PENDING") }
@@ -767,6 +1002,43 @@ extension SecurityHub {
         @inlinable public static var unavailable: Self { .init(rawValue: "UNAVAILABLE") }
     }
 
+    public struct RemediationPriority: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var critical: Self { .init(rawValue: "Critical") }
+        @inlinable public static var high: Self { .init(rawValue: "High") }
+        @inlinable public static var low: Self { .init(rawValue: "Low") }
+        @inlinable public static var medium: Self { .init(rawValue: "Medium") }
+    }
+
+    public struct RemediationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var new: Self { .init(rawValue: "New") }
+        @inlinable public static var resolved: Self { .init(rawValue: "Resolved") }
+        @inlinable public static var updated: Self { .init(rawValue: "Updated") }
+    }
+
+    public struct RemediationStringField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var priority: Self { .init(rawValue: "Priority") }
+        @inlinable public static var resourceCloudProvider: Self { .init(rawValue: "Resource.CloudProvider") }
+        @inlinable public static var resourceId: Self { .init(rawValue: "Resource.Id") }
+        @inlinable public static var resourceOwnerAccountId: Self { .init(rawValue: "Resource.ResourceOwnerAccountId") }
+        @inlinable public static var resourceType: Self { .init(rawValue: "Resource.Type") }
+        @inlinable public static var status: Self { .init(rawValue: "Status") }
+    }
+
     public struct ResourceCategory: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -784,6 +1056,19 @@ extension SecurityHub {
         @inlinable public static var storage: Self { .init(rawValue: "Storage") }
     }
 
+    public struct ResourceCriticality: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var high: Self { .init(rawValue: "High") }
+        @inlinable public static var low: Self { .init(rawValue: "Low") }
+        @inlinable public static var medium: Self { .init(rawValue: "Medium") }
+        @inlinable public static var unknown: Self { .init(rawValue: "Unknown") }
+        @inlinable public static var veryHigh: Self { .init(rawValue: "Very High") }
+    }
+
     public struct ResourceGroupByField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -799,6 +1084,7 @@ extension SecurityHub {
         @inlinable public static var region: Self { .init(rawValue: "Region") }
         @inlinable public static var resourceCategory: Self { .init(rawValue: "ResourceCategory") }
         @inlinable public static var resourceCloudPartition: Self { .init(rawValue: "ResourceCloudPartition") }
+        @inlinable public static var resourceCriticality: Self { .init(rawValue: "ResourceCriticality") }
         @inlinable public static var resourceName: Self { .init(rawValue: "ResourceName") }
         @inlinable public static var resourceOwnerAccountId: Self { .init(rawValue: "ResourceOwnerAccountId") }
         @inlinable public static var resourceOwnerOrgId: Self { .init(rawValue: "ResourceOwnerOrgId") }
@@ -888,6 +1174,7 @@ extension SecurityHub {
         @inlinable public static var region: Self { .init(rawValue: "Region") }
         @inlinable public static var resourceCategory: Self { .init(rawValue: "ResourceCategory") }
         @inlinable public static var resourceCloudPartition: Self { .init(rawValue: "ResourceCloudPartition") }
+        @inlinable public static var resourceCriticality: Self { .init(rawValue: "ResourceCriticality") }
         @inlinable public static var resourceGuid: Self { .init(rawValue: "ResourceGuid") }
         @inlinable public static var resourceId: Self { .init(rawValue: "ResourceId") }
         @inlinable public static var resourceName: Self { .init(rawValue: "ResourceName") }
@@ -962,6 +1249,7 @@ extension SecurityHub {
 
         @inlinable public static var aws: Self { .init(rawValue: "AWS") }
         @inlinable public static var azure: Self { .init(rawValue: "Azure") }
+        @inlinable public static var gcp: Self { .init(rawValue: "GCP") }
     }
 
     public struct SecurityHubFeature: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -999,6 +1287,46 @@ extension SecurityHub {
         @inlinable public static var medium: Self { .init(rawValue: "MEDIUM") }
     }
 
+    public struct SoftwareGroupByField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var accountId: Self { .init(rawValue: "AccountId") }
+        @inlinable public static var packageName: Self { .init(rawValue: "PackageName") }
+        @inlinable public static var packageType: Self { .init(rawValue: "PackageType") }
+        @inlinable public static var packageVersion: Self { .init(rawValue: "PackageVersion") }
+        @inlinable public static var region: Self { .init(rawValue: "Region") }
+        @inlinable public static var resourceCloudPartition: Self { .init(rawValue: "ResourceCloudPartition") }
+        @inlinable public static var resourceId: Self { .init(rawValue: "ResourceId") }
+        @inlinable public static var resourceOwnerAccountId: Self { .init(rawValue: "ResourceOwnerAccountId") }
+        @inlinable public static var resourceOwnerOrgId: Self { .init(rawValue: "ResourceOwnerOrgId") }
+        @inlinable public static var resourceProvider: Self { .init(rawValue: "ResourceProvider") }
+        @inlinable public static var resourceRegion: Self { .init(rawValue: "ResourceRegion") }
+        @inlinable public static var resourceType: Self { .init(rawValue: "ResourceType") }
+    }
+
+    public struct SoftwareStringField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var accountId: Self { .init(rawValue: "AccountId") }
+        @inlinable public static var packageName: Self { .init(rawValue: "PackageName") }
+        @inlinable public static var packageType: Self { .init(rawValue: "PackageType") }
+        @inlinable public static var packageVersion: Self { .init(rawValue: "PackageVersion") }
+        @inlinable public static var region: Self { .init(rawValue: "Region") }
+        @inlinable public static var resourceCloudPartition: Self { .init(rawValue: "ResourceCloudPartition") }
+        @inlinable public static var resourceId: Self { .init(rawValue: "ResourceId") }
+        @inlinable public static var resourceOwnerAccountId: Self { .init(rawValue: "ResourceOwnerAccountId") }
+        @inlinable public static var resourceOwnerOrgId: Self { .init(rawValue: "ResourceOwnerOrgId") }
+        @inlinable public static var resourceProvider: Self { .init(rawValue: "ResourceProvider") }
+        @inlinable public static var resourceRegion: Self { .init(rawValue: "ResourceRegion") }
+        @inlinable public static var resourceType: Self { .init(rawValue: "ResourceType") }
+    }
+
     public struct SortOrder: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1027,6 +1355,7 @@ extension SecurityHub {
 
         @inlinable public static var aws: Self { .init(rawValue: "AWS") }
         @inlinable public static var azure: Self { .init(rawValue: "Azure") }
+        @inlinable public static var gcp: Self { .init(rawValue: "GCP") }
     }
 
     public struct StandardsStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1270,6 +1599,149 @@ extension SecurityHub {
         }
     }
 
+    public enum Criteria: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The filtering conditions that align with OCSF standards.
+        case ocsfFindingCriteria(OcsfFindingFilters)
+        /// The filtering conditions for resources.
+        case resourceCriteria(ResourcesFilters)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .ocsfFindingCriteria:
+                let value = try container.decode(OcsfFindingFilters.self, forKey: .ocsfFindingCriteria)
+                self = .ocsfFindingCriteria(value)
+            case .resourceCriteria:
+                let value = try container.decode(ResourcesFilters.self, forKey: .resourceCriteria)
+                self = .resourceCriteria(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .ocsfFindingCriteria(let value):
+                try container.encode(value, forKey: .ocsfFindingCriteria)
+            case .resourceCriteria(let value):
+                try container.encode(value, forKey: .resourceCriteria)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .ocsfFindingCriteria(let value):
+                try value.validate(name: "\(name).ocsfFindingCriteria")
+            case .resourceCriteria(let value):
+                try value.validate(name: "\(name).resourceCriteria")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ocsfFindingCriteria = "OcsfFindingCriteria"
+            case resourceCriteria = "ResourceCriteria"
+        }
+    }
+
+    public enum CspmProviderConfiguration: AWSEncodableShape, Sendable {
+        /// The Azure provider configuration.
+        case azure(AzureProviderConfiguration)
+        /// The GCP provider configuration.
+        case gcp(GcpProviderConfiguration)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .azure(let value):
+                try container.encode(value, forKey: .azure)
+            case .gcp(let value):
+                try container.encode(value, forKey: .gcp)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .azure(let value):
+                try value.validate(name: "\(name).azure")
+            case .gcp(let value):
+                try value.validate(name: "\(name).gcp")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+            case gcp = "GCP"
+        }
+    }
+
+    public enum CspmProviderDetail: AWSDecodableShape, Sendable {
+        /// The Azure provider detail.
+        case azure(AzureDetail)
+        /// The GCP provider detail.
+        case gcp(GcpDetail)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .azure:
+                let value = try container.decode(AzureDetail.self, forKey: .azure)
+                self = .azure(value)
+            case .gcp:
+                let value = try container.decode(GcpDetail.self, forKey: .gcp)
+                self = .gcp(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+            case gcp = "GCP"
+        }
+    }
+
+    public enum CspmProviderUpdateConfiguration: AWSEncodableShape, Sendable {
+        /// The Azure update configuration.
+        case azure(AzureUpdateConfiguration)
+        /// The GCP update configuration.
+        case gcp(GcpUpdateConfiguration)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .azure(let value):
+                try container.encode(value, forKey: .azure)
+            case .gcp(let value):
+                try container.encode(value, forKey: .gcp)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .azure(let value):
+                try value.validate(name: "\(name).azure")
+            case .gcp(let value):
+                try value.validate(name: "\(name).gcp")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+            case gcp = "GCP"
+        }
+    }
+
     public enum ParameterValue: AWSEncodableShape & AWSDecodableShape, Sendable {
         ///  A control parameter that is a boolean.
         case boolean(Bool)
@@ -1381,6 +1853,8 @@ extension SecurityHub {
     public enum ProviderConfiguration: AWSEncodableShape, Sendable {
         /// The configuration settings required to establish a CSPM integration with Microsoft Azure.
         case azure(AzureProviderConfiguration)
+        /// The configuration settings required to establish a CSPM integration with Google Cloud Platform (GCP).
+        case gcp(GcpProviderConfiguration)
         /// The configuration settings required to establish an integration with Jira Cloud.
         case jiraCloud(JiraCloudProviderConfiguration)
         /// The configuration settings required to establish an integration with ServiceNow ITSM.
@@ -1391,6 +1865,8 @@ extension SecurityHub {
             switch self {
             case .azure(let value):
                 try container.encode(value, forKey: .azure)
+            case .gcp(let value):
+                try container.encode(value, forKey: .gcp)
             case .jiraCloud(let value):
                 try container.encode(value, forKey: .jiraCloud)
             case .serviceNow(let value):
@@ -1402,6 +1878,8 @@ extension SecurityHub {
             switch self {
             case .azure(let value):
                 try value.validate(name: "\(name).azure")
+            case .gcp(let value):
+                try value.validate(name: "\(name).gcp")
             case .jiraCloud(let value):
                 try value.validate(name: "\(name).jiraCloud")
             case .serviceNow(let value):
@@ -1411,6 +1889,7 @@ extension SecurityHub {
 
         private enum CodingKeys: String, CodingKey {
             case azure = "Azure"
+            case gcp = "GCP"
             case jiraCloud = "JiraCloud"
             case serviceNow = "ServiceNow"
         }
@@ -1419,6 +1898,8 @@ extension SecurityHub {
     public enum ProviderDetail: AWSDecodableShape, Sendable {
         /// Details about a Microsoft Azure CSPM integration.
         case azure(AzureDetail)
+        /// Details about a Google Cloud Platform (GCP) CSPM integration.
+        case gcp(GcpDetail)
         /// Details about a Jira Cloud integration.
         case jiraCloud(JiraCloudDetail)
         /// Details about a ServiceNow ITSM integration.
@@ -1437,6 +1918,9 @@ extension SecurityHub {
             case .azure:
                 let value = try container.decode(AzureDetail.self, forKey: .azure)
                 self = .azure(value)
+            case .gcp:
+                let value = try container.decode(GcpDetail.self, forKey: .gcp)
+                self = .gcp(value)
             case .jiraCloud:
                 let value = try container.decode(JiraCloudDetail.self, forKey: .jiraCloud)
                 self = .jiraCloud(value)
@@ -1448,6 +1932,7 @@ extension SecurityHub {
 
         private enum CodingKeys: String, CodingKey {
             case azure = "Azure"
+            case gcp = "GCP"
             case jiraCloud = "JiraCloud"
             case serviceNow = "ServiceNow"
         }
@@ -1456,6 +1941,8 @@ extension SecurityHub {
     public enum ProviderUpdateConfiguration: AWSEncodableShape, Sendable {
         /// The parameters required to update the configuration for a Microsoft Azure CSPM integration.
         case azure(AzureUpdateConfiguration)
+        /// The parameters required to update the configuration for a Google Cloud Platform (GCP) CSPM integration.
+        case gcp(GcpUpdateConfiguration)
         /// The parameters required to update the configuration for a Jira Cloud integration.
         case jiraCloud(JiraCloudUpdateConfiguration)
         /// The parameters required to update the configuration for a ServiceNow integration.
@@ -1466,6 +1953,8 @@ extension SecurityHub {
             switch self {
             case .azure(let value):
                 try container.encode(value, forKey: .azure)
+            case .gcp(let value):
+                try container.encode(value, forKey: .gcp)
             case .jiraCloud(let value):
                 try container.encode(value, forKey: .jiraCloud)
             case .serviceNow(let value):
@@ -1477,6 +1966,8 @@ extension SecurityHub {
             switch self {
             case .azure(let value):
                 try value.validate(name: "\(name).azure")
+            case .gcp(let value):
+                try value.validate(name: "\(name).gcp")
             case .jiraCloud(let value):
                 try value.validate(name: "\(name).jiraCloud")
             case .serviceNow(let value):
@@ -1486,6 +1977,7 @@ extension SecurityHub {
 
         private enum CodingKeys: String, CodingKey {
             case azure = "Azure"
+            case gcp = "GCP"
             case jiraCloud = "JiraCloud"
             case serviceNow = "ServiceNow"
         }
@@ -2049,7 +2541,7 @@ extension SecurityHub {
     }
 
     public struct AssociationFilters: AWSEncodableShape {
-        ///  The current status of the association between a target and a configuration policy.
+        ///  The current status of the association between a target and a configuration policy. Possible values are PENDING, SUCCESS, FAILED, and DISABLED. The value is DISABLED when central configuration is disabled because the organization is managed by Security Hub CSPM policies in Organizations.
         public let associationStatus: ConfigurationPolicyAssociationStatus?
         ///  Indicates whether the association between a target and a configuration was directly applied by the Security Hub CSPM delegated administrator or inherited from a parent.
         public let associationType: AssociationType?
@@ -2180,13 +2672,16 @@ extension SecurityHub {
         public let externalIntegrationConfiguration: ExternalIntegrationConfiguration?
         /// The changes to be applied to fields in a security finding when an automation rule is triggered.
         public let findingFieldsUpdate: AutomationRulesFindingFieldsUpdateV2?
+        /// The changes to be applied to resource fields when an automation rule is triggered.
+        public let resourceFieldsUpdate: AutomationRulesResourceFieldsUpdateV2?
         /// The category of action to be executed by the automation rule.
         public let type: AutomationRulesActionTypeV2?
 
         @inlinable
-        public init(externalIntegrationConfiguration: ExternalIntegrationConfiguration? = nil, findingFieldsUpdate: AutomationRulesFindingFieldsUpdateV2? = nil, type: AutomationRulesActionTypeV2? = nil) {
+        public init(externalIntegrationConfiguration: ExternalIntegrationConfiguration? = nil, findingFieldsUpdate: AutomationRulesFindingFieldsUpdateV2? = nil, resourceFieldsUpdate: AutomationRulesResourceFieldsUpdateV2? = nil, type: AutomationRulesActionTypeV2? = nil) {
             self.externalIntegrationConfiguration = externalIntegrationConfiguration
             self.findingFieldsUpdate = findingFieldsUpdate
+            self.resourceFieldsUpdate = resourceFieldsUpdate
             self.type = type
         }
 
@@ -2198,6 +2693,7 @@ extension SecurityHub {
         private enum CodingKeys: String, CodingKey {
             case externalIntegrationConfiguration = "ExternalIntegrationConfiguration"
             case findingFieldsUpdate = "FindingFieldsUpdate"
+            case resourceFieldsUpdate = "ResourceFieldsUpdate"
             case type = "Type"
         }
     }
@@ -2733,6 +3229,20 @@ extension SecurityHub {
             case ruleOrder = "RuleOrder"
             case ruleStatus = "RuleStatus"
             case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct AutomationRulesResourceFieldsUpdateV2: AWSEncodableShape & AWSDecodableShape {
+        /// The criticality level to be assigned to resources that match the automation rule criteria.
+        public let criticality: ResourceCriticality?
+
+        @inlinable
+        public init(criticality: ResourceCriticality? = nil) {
+            self.criticality = criticality
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case criticality = "Criticality"
         }
     }
 
@@ -15741,7 +16251,7 @@ extension SecurityHub {
         }
     }
 
-    public struct AwsOrganizationScope: AWSEncodableShape {
+    public struct AwsOrganizationScope: AWSEncodableShape & AWSDecodableShape {
         /// The unique identifier (ID) of the organizational unit (OU) (for example, ou-ab12-cd345678). The OU must exist within the delegated administrator's own organization. When specified, the results include only data from accounts in this OU.
         public let organizationalUnitId: String?
         /// The unique identifier (ID) of the organization (for example, o-abcd1234567890). The organization must be the delegated administrator's own organization. If you omit this value and provide OrganizationalUnitId, Security Hub uses the caller's organization ID.
@@ -22476,6 +22986,48 @@ extension SecurityHub {
         }
     }
 
+    public struct CancelExportJobV2Request: AWSEncodableShape {
+        /// The unique identifier of the export job to cancel. This is the value returned by StartExportJobV2.
+        public let exportJobId: String
+
+        @inlinable
+        public init(exportJobId: String) {
+            self.exportJobId = exportJobId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.exportJobId, key: "ExportJobId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.exportJobId, name: "exportJobId", parent: name, max: 64)
+            try self.validate(self.exportJobId, name: "exportJobId", parent: name, min: 1)
+            try self.validate(self.exportJobId, name: "exportJobId", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct CancelExportJobV2Response: AWSDecodableShape {
+        /// The unique identifier of the export job.
+        public let exportJobId: String?
+        /// The state of the export job after the cancel request.
+        public let status: ExportStatus?
+
+        @inlinable
+        public init(exportJobId: String? = nil, status: ExportStatus? = nil) {
+            self.exportJobId = exportJobId
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case exportJobId = "ExportJobId"
+            case status = "Status"
+        }
+    }
+
     public struct Cell: AWSEncodableShape & AWSDecodableShape {
         /// For a Microsoft Excel workbook, provides the location of the cell, as an absolute cell reference, that contains the data. For example, Sheet2!C5 for cell C5 on Sheet2.
         public let cellReference: String?
@@ -22835,7 +23387,7 @@ extension SecurityHub {
     }
 
     public struct ConfigurationPolicyAssociationSummary: AWSDecodableShape {
-        ///  The current status of the association between the specified target and the configuration.
+        ///  The current status of the association between the specified target and the configuration. Possible values are:     PENDING - The association is in progress.    SUCCESS - The association succeeded.    FAILED - The association failed. For details, see AssociationStatusMessage.    DISABLED - Central configuration is disabled because the organization is managed by Security Hub CSPM policies in Organizations.
         public let associationStatus: ConfigurationPolicyAssociationStatus?
         ///  The explanation for a FAILED value for AssociationStatus.
         public let associationStatusMessage: String?
@@ -23723,6 +24275,24 @@ extension SecurityHub {
         private enum CodingKeys: String, CodingKey {
             case ticketId = "TicketId"
             case ticketSrcUrl = "TicketSrcUrl"
+        }
+    }
+
+    public struct CriticalitySource: AWSDecodableShape {
+        /// The reason the criticality was assigned.
+        public let reason: String?
+        /// The source of the criticality.
+        public let source: CriticalitySourceType?
+
+        @inlinable
+        public init(reason: String? = nil, source: CriticalitySourceType? = nil) {
+            self.reason = reason
+            self.source = source
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reason = "Reason"
+            case source = "Source"
         }
     }
 
@@ -24628,7 +25198,7 @@ extension SecurityHub {
         public let maxResults: Int?
         /// The token that is required for pagination. On your first call to the DescribeStandards operation, set the value of this parameter to NULL. For subsequent calls to the operation, to continue listing data, set the value of this parameter to the value returned from the previous response.
         public let nextToken: String?
-        /// A list of cloud providers to filter the standards by. For example, specify Azure to return only standards that evaluate Azure resources.
+        /// A list of cloud providers to filter the standards by. For example, specify Azure to return only standards that evaluate Azure resources, or GCP to return only standards that evaluate GCP resources.
         public let providers: [StandardsProvider]?
 
         @inlinable
@@ -25063,6 +25633,112 @@ extension SecurityHub {
         }
     }
 
+    public struct ExportScopes: AWSEncodableShape & AWSDecodableShape {
+        /// A list of Organizations scopes to include in the export. Each entry in the list specifies an organization or organizational unit to include for the delegated administrator's account. If the list specifies multiple entries, the entries are combined using OR logic.
+        public let awsOrganizations: [AwsOrganizationScope]?
+
+        @inlinable
+        public init(awsOrganizations: [AwsOrganizationScope]? = nil) {
+            self.awsOrganizations = awsOrganizations
+        }
+
+        public func validate(name: String) throws {
+            try self.awsOrganizations?.forEach {
+                try $0.validate(name: "\(name).awsOrganizations[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsOrganizations = "AwsOrganizations"
+        }
+    }
+
+    public struct ExportSummary: AWSDecodableShape {
+        /// The category of data that the export job produces.
+        public let dataType: ExportDataType?
+        /// The destination that the export job writes to.
+        public let destination: ExportDestination?
+        /// The time when the export job reached a terminal state. Absent while the job is RUNNING. For more information about the validation and formatting of timestamp fields in Security Hub, see Timestamps.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The unique identifier of the export job.
+        public let exportJobId: String?
+        /// A code that classifies why the export job failed. Present only when Status is FAILED.
+        public let failureCode: ExportFailureCode?
+        /// A human-readable message about why the export job failed. Present only when Status is FAILED.
+        public let failureMessage: String?
+        /// The user-provided name of the export job, if one was specified.
+        public let name: String?
+        /// The output configuration of the export job. For findings exports, this reports the output format. Present only for findings exports; absent for other data types.
+        public let outputConfiguration: ExportOutputSummary?
+        /// The organization scopes that the export job was started with, echoed verbatim. Absent if the caller didn't supply Scopes.
+        public let scopes: ExportScopes?
+        /// The time when the export job was created. For more information about the validation and formatting of timestamp fields in Security Hub, see Timestamps.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var startedAt: Date?
+        /// The current state of the export job.
+        public let status: ExportStatus?
+
+        @inlinable
+        public init(dataType: ExportDataType? = nil, destination: ExportDestination? = nil, endedAt: Date? = nil, exportJobId: String? = nil, failureCode: ExportFailureCode? = nil, failureMessage: String? = nil, name: String? = nil, outputConfiguration: ExportOutputSummary? = nil, scopes: ExportScopes? = nil, startedAt: Date? = nil, status: ExportStatus? = nil) {
+            self.dataType = dataType
+            self.destination = destination
+            self.endedAt = endedAt
+            self.exportJobId = exportJobId
+            self.failureCode = failureCode
+            self.failureMessage = failureMessage
+            self.name = name
+            self.outputConfiguration = outputConfiguration
+            self.scopes = scopes
+            self.startedAt = startedAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataType = "DataType"
+            case destination = "Destination"
+            case endedAt = "EndedAt"
+            case exportJobId = "ExportJobId"
+            case failureCode = "FailureCode"
+            case failureMessage = "FailureMessage"
+            case name = "Name"
+            case outputConfiguration = "OutputConfiguration"
+            case scopes = "Scopes"
+            case startedAt = "StartedAt"
+            case status = "Status"
+        }
+    }
+
+    public struct ExposureFinding: AWSDecodableShape {
+        /// The impact resolving a remediation target has on the exposure finding.    Reduces specifies that resolving the remediation target lowers the severity of the exposure finding, but does not resolve it.    Resolves specifies that resolving the remediation target resolves the exposure finding.    Unchanged specifies that resolving the remediation target does not change the severity of the exposure finding.
+        public let impact: ExposureImpact?
+        /// The unique identifier (ID) of the Security Hub exposure finding, found under the metadata.uid field of the finding.
+        public let metadataUid: String?
+        /// The severity of the exposure finding before the remediation target is resolved.
+        public let previousSeverity: ExposureSeverity?
+        /// The severity of the exposure finding after the remediation target is resolved.
+        public let projectedSeverity: ExposureSeverity?
+        /// The title of the exposure finding.
+        public let title: String?
+
+        @inlinable
+        public init(impact: ExposureImpact? = nil, metadataUid: String? = nil, previousSeverity: ExposureSeverity? = nil, projectedSeverity: ExposureSeverity? = nil, title: String? = nil) {
+            self.impact = impact
+            self.metadataUid = metadataUid
+            self.previousSeverity = previousSeverity
+            self.projectedSeverity = projectedSeverity
+            self.title = title
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case impact = "Impact"
+            case metadataUid = "MetadataUid"
+            case previousSeverity = "PreviousSeverity"
+            case projectedSeverity = "ProjectedSeverity"
+            case title = "Title"
+        }
+    }
+
     public struct ExternalIntegrationConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The ARN of the connector that establishes the integration.
         public let connectorArn: String?
@@ -25311,6 +25987,48 @@ extension SecurityHub {
         }
     }
 
+    public struct FindingsOutput: AWSEncodableShape & AWSDecodableShape {
+        /// An optional set of OCSF finding filters that restrict which findings are exported. The filter structure is the same as the one used by GetFindingsV2. If you omit this member, Security Hub exports all findings available to the caller. When echoed by GetExportJobV2, relative date ranges are returned unresolved.
+        public let filters: OcsfFindingFilters?
+        /// The output format of the export. CSV produces comma-separated rows that are suitable for spreadsheets and analysis tools. OCSF_JSON produces newline-delimited JSON records in the Open Cybersecurity Schema Framework (OCSF) format used elsewhere in Security Hub.
+        public let format: FindingsExportFormat?
+        /// The OCSF finding fields to include in the export, specified as OCSF field paths (for example, finding_info.title or severity). You can specify from 1 to 50 fields. Whether this parameter is required depends on the value of Format:    CSV – Required. The field paths that you specify become the columns of the output, in the order that you provide them. If you omit this parameter, the request returns a ValidationException.    OCSF_JSON – Not supported. This format includes each finding in full, so field selection doesn't apply. If you specify this parameter, the request returns a ValidationException.
+        public let selectedFields: [FindingsSelectableField]?
+
+        @inlinable
+        public init(filters: OcsfFindingFilters? = nil, format: FindingsExportFormat? = nil, selectedFields: [FindingsSelectableField]? = nil) {
+            self.filters = filters
+            self.format = format
+            self.selectedFields = selectedFields
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.selectedFields, name: "selectedFields", parent: name, max: 50)
+            try self.validate(self.selectedFields, name: "selectedFields", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case format = "Format"
+            case selectedFields = "SelectedFields"
+        }
+    }
+
+    public struct FindingsOutputSummary: AWSDecodableShape {
+        /// The output format of the export. CSV produces comma-separated rows that are suitable for spreadsheets and analysis tools. OCSF_JSON produces newline-delimited JSON records in the Open Cybersecurity Schema Framework (OCSF) format used elsewhere in Security Hub.
+        public let format: FindingsExportFormat?
+
+        @inlinable
+        public init(format: FindingsExportFormat? = nil) {
+            self.format = format
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case format = "Format"
+        }
+    }
+
     public struct FindingsTrendsCompositeFilter: AWSEncodableShape {
         /// A list of nested composite filters that you can use to create complex filter conditions for findings trend data.
         public let nestedCompositeFilters: [FindingsTrendsCompositeFilter]?
@@ -25507,7 +26225,7 @@ extension SecurityHub {
         /// The date and time at which the free trial period began.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var startedAt: Date?
-        /// Whether the free trial period is currently active. Valid values:    ACTIVE specifies that the free trial period is ongoing.    INACTIVE specifies that the free trial period has ended, or that it never started.   To determine whether a trial has expired, compare ExpiresAt to the current time.
+        /// Specifies whether the free trial period is currently active. Valid values:    ACTIVE specifies that the free trial period is ongoing.    INACTIVE specifies that the free trial period has ended, or that it never started.   To determine whether a trial has expired, compare ExpiresAt to the current time.
         public let status: FreeTrialStatusValue?
 
         @inlinable
@@ -25523,6 +26241,112 @@ extension SecurityHub {
             case featureType = "FeatureType"
             case startedAt = "StartedAt"
             case status = "Status"
+        }
+    }
+
+    public struct GcpDetail: AWSDecodableShape {
+        /// The ARN of the multi-cloud configuration connector used to establish the connection to GCP.
+        public let awsConfigConnectorArn: String?
+        /// The list of GCP regions being monitored.
+        public let gcpRegions: [String]?
+        /// The scope configuration that defines which GCP resources are monitored.
+        public let scopeConfiguration: GcpScopeConfiguration?
+
+        @inlinable
+        public init(awsConfigConnectorArn: String? = nil, gcpRegions: [String]? = nil, scopeConfiguration: GcpScopeConfiguration? = nil) {
+            self.awsConfigConnectorArn = awsConfigConnectorArn
+            self.gcpRegions = gcpRegions
+            self.scopeConfiguration = scopeConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsConfigConnectorArn = "AWSConfigConnectorArn"
+            case gcpRegions = "GCPRegions"
+            case scopeConfiguration = "ScopeConfiguration"
+        }
+    }
+
+    public struct GcpProviderConfiguration: AWSEncodableShape {
+        /// The ARN of the multi-cloud configuration connector used to establish the connection to GCP.
+        public let awsConfigConnectorArn: String?
+        /// The list of GCP regions to monitor.
+        public let gcpRegions: [String]?
+        /// The scope configuration that defines which GCP resources are monitored.
+        public let scopeConfiguration: GcpScopeConfiguration?
+
+        @inlinable
+        public init(awsConfigConnectorArn: String? = nil, gcpRegions: [String]? = nil, scopeConfiguration: GcpScopeConfiguration? = nil) {
+            self.awsConfigConnectorArn = awsConfigConnectorArn
+            self.gcpRegions = gcpRegions
+            self.scopeConfiguration = scopeConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsConfigConnectorArn, name: "awsConfigConnectorArn", parent: name, pattern: "\\S")
+            try self.gcpRegions?.forEach {
+                try validate($0, name: "gcpRegions[]", parent: name, pattern: "\\S")
+            }
+            try self.validate(self.gcpRegions, name: "gcpRegions", parent: name, max: 256)
+            try self.validate(self.gcpRegions, name: "gcpRegions", parent: name, min: 1)
+            try self.scopeConfiguration?.validate(name: "\(name).scopeConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsConfigConnectorArn = "AWSConfigConnectorArn"
+            case gcpRegions = "GCPRegions"
+            case scopeConfiguration = "ScopeConfiguration"
+        }
+    }
+
+    public struct GcpScopeConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The type of scope. Valid values are ORGANIZATION and PROJECT.
+        public let scopeType: GcpScopeType?
+        /// The list of scope values. Use an organization ID when the scope type is ORGANIZATION, or project IDs when the scope type is PROJECT.
+        public let scopeValues: [String]?
+
+        @inlinable
+        public init(scopeType: GcpScopeType? = nil, scopeValues: [String]? = nil) {
+            self.scopeType = scopeType
+            self.scopeValues = scopeValues
+        }
+
+        public func validate(name: String) throws {
+            try self.scopeValues?.forEach {
+                try validate($0, name: "scopeValues[]", parent: name, pattern: "\\S")
+            }
+            try self.validate(self.scopeValues, name: "scopeValues", parent: name, max: 100)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scopeType = "ScopeType"
+            case scopeValues = "ScopeValues"
+        }
+    }
+
+    public struct GcpUpdateConfiguration: AWSEncodableShape {
+        /// The updated list of GCP regions to monitor.
+        public let gcpRegions: [String]?
+        /// The updated scope configuration.
+        public let scopeConfiguration: GcpScopeConfiguration?
+
+        @inlinable
+        public init(gcpRegions: [String]? = nil, scopeConfiguration: GcpScopeConfiguration? = nil) {
+            self.gcpRegions = gcpRegions
+            self.scopeConfiguration = scopeConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.gcpRegions?.forEach {
+                try validate($0, name: "gcpRegions[]", parent: name, pattern: "\\S")
+            }
+            try self.validate(self.gcpRegions, name: "gcpRegions", parent: name, max: 256)
+            try self.validate(self.gcpRegions, name: "gcpRegions", parent: name, min: 1)
+            try self.scopeConfiguration?.validate(name: "\(name).scopeConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case gcpRegions = "GCPRegions"
+            case scopeConfiguration = "ScopeConfiguration"
         }
     }
 
@@ -25754,7 +26578,7 @@ extension SecurityHub {
     }
 
     public struct GetConfigurationPolicyAssociationResponse: AWSDecodableShape {
-        ///  The current status of the association between the specified target and the configuration.
+        ///  The current status of the association between the specified target and the configuration. Possible values are:     PENDING - The association is in progress.    SUCCESS - The association succeeded.    FAILED - The association failed. For details, see AssociationStatusMessage.    DISABLED - Central configuration is disabled because the organization is managed by Security Hub CSPM policies in Organizations.
         public let associationStatus: ConfigurationPolicyAssociationStatus?
         ///  The explanation for a FAILED value for AssociationStatus.
         public let associationStatusMessage: String?
@@ -26011,7 +26835,7 @@ extension SecurityHub {
         public let maxResults: Int?
         /// The token that is required for pagination. On your first call to the GetEnabledStandards operation, set the value of this parameter to NULL. For subsequent calls to the operation, to continue listing data, set the value of this parameter to the value returned from the previous response.
         public let nextToken: String?
-        /// A list of cloud providers to filter the enabled standards by. For example, specify Azure to return only enabled standards that evaluate Azure resources.
+        /// A list of cloud providers to filter the enabled standards by. For example, specify Azure to return only enabled standards that evaluate Azure resources, or GCP to return only enabled standards that evaluate GCP resources.
         public let providers: [StandardsProvider]?
         /// The list of the standards subscription ARNs for the standards to retrieve.
         public let standardsSubscriptionArns: [String]?
@@ -26057,6 +26881,86 @@ extension SecurityHub {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case standardsSubscriptions = "StandardsSubscriptions"
+        }
+    }
+
+    public struct GetExportJobV2Request: AWSEncodableShape {
+        /// The unique identifier of the export job to retrieve. This is the value returned by StartExportJobV2.
+        public let exportJobId: String
+
+        @inlinable
+        public init(exportJobId: String) {
+            self.exportJobId = exportJobId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.exportJobId, key: "ExportJobId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.exportJobId, name: "exportJobId", parent: name, max: 64)
+            try self.validate(self.exportJobId, name: "exportJobId", parent: name, min: 1)
+            try self.validate(self.exportJobId, name: "exportJobId", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetExportJobV2Response: AWSDecodableShape {
+        /// The category of data that the export job produces.
+        public let dataType: ExportDataType?
+        /// The destination that the export job writes to.
+        public let destination: ExportDestination?
+        /// The time when the export job reached a terminal state (SUCCEEDED, FAILED, or CANCELLED). This parameter is absent while the job is RUNNING. For more information about the validation and formatting of timestamp fields in Security Hub, see Timestamps.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The unique identifier of the export job.
+        public let exportJobId: String?
+        /// A code that classifies why the export job failed. Present only when Status is FAILED.
+        public let failureCode: ExportFailureCode?
+        /// A human-readable message that provides more detail about why the export job failed. Present only when Status is FAILED.
+        public let failureMessage: String?
+        /// The user-provided name of the export job, if one was specified when the job was started.
+        public let name: String?
+        /// The output configuration that the export job was started with, including the format and any filters or selected fields.
+        public let outputConfiguration: ExportOutput?
+        /// The organization scopes that the export job was started with, echoed verbatim. This parameter is absent if the caller didn't supply Scopes. It contains only the organization or organizational unit (OU) identifiers that the caller submitted; it never contains resolved member-account identifiers.
+        public let scopes: ExportScopes?
+        /// The time when the export job was created. For more information about the validation and formatting of timestamp fields in Security Hub, see Timestamps.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var startedAt: Date?
+        /// The current state of the export job.
+        public let status: ExportStatus?
+
+        @inlinable
+        public init(dataType: ExportDataType? = nil, destination: ExportDestination? = nil, endedAt: Date? = nil, exportJobId: String? = nil, failureCode: ExportFailureCode? = nil, failureMessage: String? = nil, name: String? = nil, outputConfiguration: ExportOutput? = nil, scopes: ExportScopes? = nil, startedAt: Date? = nil, status: ExportStatus? = nil) {
+            self.dataType = dataType
+            self.destination = destination
+            self.endedAt = endedAt
+            self.exportJobId = exportJobId
+            self.failureCode = failureCode
+            self.failureMessage = failureMessage
+            self.name = name
+            self.outputConfiguration = outputConfiguration
+            self.scopes = scopes
+            self.startedAt = startedAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataType = "DataType"
+            case destination = "Destination"
+            case endedAt = "EndedAt"
+            case exportJobId = "ExportJobId"
+            case failureCode = "FailureCode"
+            case failureMessage = "FailureMessage"
+            case name = "Name"
+            case outputConfiguration = "OutputConfiguration"
+            case scopes = "Scopes"
+            case startedAt = "StartedAt"
+            case status = "Status"
         }
     }
 
@@ -26599,6 +27503,72 @@ extension SecurityHub {
         }
     }
 
+    public struct GetRemediationsV2Request: AWSEncodableShape {
+        /// Filters remediation targets based on a set of criteria. You can't use Filters together with TargetUid or MetadataUid.
+        public let filters: RemediationFilters?
+        /// The format of the remediation guidance examples to return. Valid values are All, AwsCli, Cli, Python, Terraform, Cdk, CloudFormation, IaC, and Template. If you don't specify a value, all formats are returned. Applies only when ShowGuidance is true.
+        public let guidanceFormat: GuidanceFormat?
+        /// The maximum number of results to return. Valid range is 1-100. If you don't specify a value, the operation returns up to 25 results.
+        public let maxResults: Int?
+        /// The unique identifier (ID) of the Security Hub exposure finding, found under the metadata.uid field of the finding. Returns the remediation targets associated with that finding. You can't use MetadataUid together with TargetUid or Filters.
+        public let metadataUid: String?
+        /// The token used to paginate the remediations target list returned. On your first call to GetRemediationsV2, omit this parameter or set it to NULL. For subsequent calls, use the NextToken value returned in the previous response to retrieve the next page of results.
+        public let nextToken: String?
+        /// Specifies whether to show remediation target guidance.
+        public let showGuidance: Bool?
+        /// The unique identifier (ID) of an existing remediation target to return. Returns the single matching target. You can't use TargetUid together with MetadataUid or Filters.
+        public let targetUid: String?
+
+        @inlinable
+        public init(filters: RemediationFilters? = nil, guidanceFormat: GuidanceFormat? = nil, maxResults: Int? = nil, metadataUid: String? = nil, nextToken: String? = nil, showGuidance: Bool? = nil, targetUid: String? = nil) {
+            self.filters = filters
+            self.guidanceFormat = guidanceFormat
+            self.maxResults = maxResults
+            self.metadataUid = metadataUid
+            self.nextToken = nextToken
+            self.showGuidance = showGuidance
+            self.targetUid = targetUid
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.metadataUid, name: "metadataUid", parent: name, max: 2048)
+            try self.validate(self.metadataUid, name: "metadataUid", parent: name, min: 1)
+            try self.validate(self.targetUid, name: "targetUid", parent: name, max: 2048)
+            try self.validate(self.targetUid, name: "targetUid", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case guidanceFormat = "GuidanceFormat"
+            case maxResults = "MaxResults"
+            case metadataUid = "MetadataUid"
+            case nextToken = "NextToken"
+            case showGuidance = "ShowGuidance"
+            case targetUid = "TargetUid"
+        }
+    }
+
+    public struct GetRemediationsV2Response: AWSDecodableShape {
+        /// An array of remediation targets returned by the operation.
+        public let items: [RemediationV2Item]?
+        /// The pagination token to use to request the next page of results. Otherwise, this parameter is null.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [RemediationV2Item]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "Items"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct GetResourcesStatisticsV2Request: AWSEncodableShape {
         /// How resource statistics should be aggregated and organized in the response.
         public let groupByRules: [ResourceGroupByRule]?
@@ -26798,6 +27768,186 @@ extension SecurityHub {
 
         private enum CodingKeys: String, CodingKey {
             case securityControlDefinition = "SecurityControlDefinition"
+        }
+    }
+
+    public struct GetSoftwareResourcesV2Request: AWSEncodableShape {
+        /// Filters the returned resources based on a set of criteria. You can nest composite filters up to three levels deep.
+        public let filters: SoftwareFilters?
+        /// The maximum number of results to return. Valid values are 1–100. The default is 100.
+        public let maxResults: Int?
+        /// The token required for pagination. On your first call, set the value of this parameter to NULL. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. A token expires one hour after it's issued. If you change the request parameters between calls, the token is no longer valid and the request fails with a ValidationException.
+        public let nextToken: String?
+        /// The name of the software package, for example openssl. This value must match the PackageName returned by GetSoftwareV2.
+        public let packageName: String?
+        /// The type of the software package, for example operating-system, application, or library. This value must match the PackageType returned by GetSoftwareV2.
+        public let packageType: String?
+        /// The version of the software package, for example 3.0.8. If you omit this value, the response includes resources that contain any version of the package.
+        public let packageVersion: String?
+        /// Limits the results to resources from specific organizational units or from the delegated administrator's organization. Only the delegated administrator account can use this parameter. Other accounts receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator sees resources from all accounts across the entire organization. Other accounts see only their own resources. You can specify up to 10 entries in Scopes.AwsOrganizations. If multiple entries are specified, the entries are combined using OR logic.
+        public let scopes: SoftwareScopes?
+        /// The resource attribute used to sort the list of returned resources, for example Region or ResourceType. You can specify one sort criterion.
+        public let sortCriteria: [SortCriterion]?
+
+        @inlinable
+        public init(filters: SoftwareFilters? = nil, maxResults: Int? = nil, nextToken: String? = nil, packageName: String? = nil, packageType: String? = nil, packageVersion: String? = nil, scopes: SoftwareScopes? = nil, sortCriteria: [SortCriterion]? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.packageName = packageName
+            self.packageType = packageType
+            self.packageVersion = packageVersion
+            self.scopes = scopes
+            self.sortCriteria = sortCriteria
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.packageName, name: "packageName", parent: name, pattern: "\\S")
+            try self.validate(self.packageType, name: "packageType", parent: name, pattern: "\\S")
+            try self.validate(self.packageVersion, name: "packageVersion", parent: name, pattern: "\\S")
+            try self.scopes?.validate(name: "\(name).scopes")
+            try self.sortCriteria?.forEach {
+                try $0.validate(name: "\(name).sortCriteria[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case packageName = "PackageName"
+            case packageType = "PackageType"
+            case packageVersion = "PackageVersion"
+            case scopes = "Scopes"
+            case sortCriteria = "SortCriteria"
+        }
+    }
+
+    public struct GetSoftwareResourcesV2Response: AWSDecodableShape {
+        /// The pagination token to use to request the next page of results. Otherwise, this parameter is null.
+        public let nextToken: String?
+        /// An array of resources that contain the specified software package.
+        public let softwareResources: [SoftwareResourceResult]?
+
+        @inlinable
+        public init(nextToken: String? = nil, softwareResources: [SoftwareResourceResult]? = nil) {
+            self.nextToken = nextToken
+            self.softwareResources = softwareResources
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case softwareResources = "SoftwareResources"
+        }
+    }
+
+    public struct GetSoftwareStatisticsV2Request: AWSEncodableShape {
+        /// How software statistics should be aggregated and organized in the response.
+        public let groupByRules: [SoftwareGroupByRule]?
+        /// The maximum number of grouping values to return. Valid values are 1–400. The default is 400.
+        public let maxStatisticResults: Int?
+        /// Limits the results to software on resources from specific organizational units or from the delegated administrator's organization. Only the delegated administrator account can use this parameter. Other accounts receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator sees statistics from all accounts across the entire organization. Other accounts see only statistics for software on their own resources. You can specify up to 10 entries in Scopes.AwsOrganizations. If multiple entries are specified, the entries are combined using OR logic.
+        public let scopes: SoftwareScopes?
+        /// Sorts aggregated statistics by count. The default is descending, which returns the values with the highest counts first.
+        public let sortOrder: SortOrder?
+
+        @inlinable
+        public init(groupByRules: [SoftwareGroupByRule]? = nil, maxStatisticResults: Int? = nil, scopes: SoftwareScopes? = nil, sortOrder: SortOrder? = nil) {
+            self.groupByRules = groupByRules
+            self.maxStatisticResults = maxStatisticResults
+            self.scopes = scopes
+            self.sortOrder = sortOrder
+        }
+
+        public func validate(name: String) throws {
+            try self.groupByRules?.forEach {
+                try $0.validate(name: "\(name).groupByRules[]")
+            }
+            try self.validate(self.maxStatisticResults, name: "maxStatisticResults", parent: name, max: 400)
+            try self.validate(self.maxStatisticResults, name: "maxStatisticResults", parent: name, min: 1)
+            try self.scopes?.validate(name: "\(name).scopes")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groupByRules = "GroupByRules"
+            case maxStatisticResults = "MaxStatisticResults"
+            case scopes = "Scopes"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct GetSoftwareStatisticsV2Response: AWSDecodableShape {
+        /// The aggregated statistics about software based on the specified grouping rule.
+        public let groupByResults: [GroupByResult]?
+
+        @inlinable
+        public init(groupByResults: [GroupByResult]? = nil) {
+            self.groupByResults = groupByResults
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groupByResults = "GroupByResults"
+        }
+    }
+
+    public struct GetSoftwareV2Request: AWSEncodableShape {
+        /// Filters software packages based on a set of criteria. You can nest composite filters up to three levels deep.
+        public let filters: SoftwareFilters?
+        /// The maximum number of results to return. Valid values are 1–100. The default is 100.
+        public let maxResults: Int?
+        /// The token required for pagination. On your first call, set the value of this parameter to NULL. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. A token expires one hour after it's issued. If you change Filters or SortCriteria between calls, the token is no longer valid and the request fails with a ValidationException.
+        public let nextToken: String?
+        /// Limits the results to software on resources from specific organizational units or from the delegated administrator's organization. Only the delegated administrator account can use this parameter. Other accounts receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator sees software from all accounts across the entire organization. Other accounts see only software on their own resources. You can specify up to 10 entries in Scopes.AwsOrganizations. If multiple entries are specified, the entries are combined using OR logic.
+        public let scopes: SoftwareScopes?
+        /// The software attributes used to sort the list of returned software packages. You can't sort by ResourceCount.
+        public let sortCriteria: [SortCriterion]?
+
+        @inlinable
+        public init(filters: SoftwareFilters? = nil, maxResults: Int? = nil, nextToken: String? = nil, scopes: SoftwareScopes? = nil, sortCriteria: [SortCriterion]? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.scopes = scopes
+            self.sortCriteria = sortCriteria
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.scopes?.validate(name: "\(name).scopes")
+            try self.sortCriteria?.forEach {
+                try $0.validate(name: "\(name).sortCriteria[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case scopes = "Scopes"
+            case sortCriteria = "SortCriteria"
+        }
+    }
+
+    public struct GetSoftwareV2Response: AWSDecodableShape {
+        /// The pagination token to use to request the next page of results. Otherwise, this parameter is null.
+        public let nextToken: String?
+        /// An array of software packages returned by the operation.
+        public let software: [SoftwareResult]?
+
+        @inlinable
+        public init(nextToken: String? = nil, software: [SoftwareResult]? = nil) {
+            self.nextToken = nextToken
+            self.software = software
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case software = "Software"
         }
     }
 
@@ -27350,6 +28500,24 @@ extension SecurityHub {
         }
     }
 
+    public struct KbArticle: AWSDecodableShape {
+        /// The title of the KbArticle.
+        public let title: String?
+        /// The URL of the KbArticle.
+        public let url: String?
+
+        @inlinable
+        public init(title: String? = nil, url: String? = nil) {
+            self.title = title
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case title = "Title"
+            case url = "Url"
+        }
+    }
+
     public struct KeywordFilter: AWSEncodableShape & AWSDecodableShape {
         /// A value for the keyword.
         public let value: String?
@@ -27766,6 +28934,122 @@ extension SecurityHub {
         }
     }
 
+    public struct ListExportJobsV2Request: AWSEncodableShape {
+        /// Filters the results to export jobs that produce the specified data type.
+        public let dataType: ExportDataType?
+        /// The maximum number of results to return in a single call. Valid range is 1–20.
+        public let maxResults: Int?
+        /// The token required for pagination. On your first call, set the value of this parameter to NULL. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response.
+        public let nextToken: String?
+        /// Filters the results to export jobs that have the specified status.
+        public let status: ExportStatus?
+
+        @inlinable
+        public init(dataType: ExportDataType? = nil, maxResults: Int? = nil, nextToken: String? = nil, status: ExportStatus? = nil) {
+            self.dataType = dataType
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.status = status
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.dataType, key: "DataType")
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodeQuery(self.status, key: "Status")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 20)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListExportJobsV2Response: AWSDecodableShape {
+        /// The export jobs that match the request, as ExportSummary objects.
+        public let items: [ExportSummary]?
+        /// The pagination token to use to request the next page of results. Otherwise, this parameter is null.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [ExportSummary]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "Items"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListExposuresByRemediationV2Request: AWSEncodableShape {
+        /// The maximum number of results to return. Valid range is 1-100. If you don't specify a value, the operation returns up to 25 results.
+        public let maxResults: Int?
+        /// The token used to paginate the exposures list returned. On your first call to ListExposuresByRemediationV2, omit this parameter or set it to NULL. For subsequent calls, use the NextToken value returned in the previous response to retrieve the next page of results.
+        public let nextToken: String?
+        /// The unique identifier (ID) of an existing remediation target to list exposure findings for.
+        public let targetUid: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, targetUid: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.targetUid = targetUid
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.targetUid, name: "targetUid", parent: name, max: 2048)
+            try self.validate(self.targetUid, name: "targetUid", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case targetUid = "TargetUid"
+        }
+    }
+
+    public struct ListExposuresByRemediationV2Response: AWSDecodableShape {
+        /// An array of exposure findings returned by the operation.
+        public let items: [ExposureFinding]?
+        /// The pagination token to use to request the next page of results. Otherwise, this parameter is null.
+        public let nextToken: String?
+        /// Provides comprehensive details about a resource.
+        public let resource: RemediationResource?
+        /// The unique identifier (ID) of the remediation target that the exposure findings are associated with.
+        public let targetUid: String?
+        /// The total count of exposure findings associated with the remediation target.
+        public let totalCount: Int?
+        /// The specific trait associated with the remediation target.
+        public let trait: RemediationTrait?
+
+        @inlinable
+        public init(items: [ExposureFinding]? = nil, nextToken: String? = nil, resource: RemediationResource? = nil, targetUid: String? = nil, totalCount: Int? = nil, trait: RemediationTrait? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+            self.resource = resource
+            self.targetUid = targetUid
+            self.totalCount = totalCount
+            self.trait = trait
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "Items"
+            case nextToken = "NextToken"
+            case resource = "Resource"
+            case targetUid = "TargetUid"
+            case totalCount = "TotalCount"
+            case trait = "Trait"
+        }
+    }
+
     public struct ListFindingAggregatorsRequest: AWSEncodableShape {
         /// The maximum number of results to return. This operation currently only returns a single result.
         public let maxResults: Int?
@@ -28019,7 +29303,7 @@ extension SecurityHub {
         public let maxResults: Int?
         ///  Optional pagination parameter.
         public let nextToken: String?
-        /// A list of cloud providers to filter the security control definitions by. For example, specify Azure to return only controls that evaluate Azure resources.
+        /// A list of cloud providers to filter the security control definitions by. For example, specify Azure to return only controls that evaluate Azure resources, or GCP to return only controls that evaluate GCP resources.
         public let providers: [SecurityControlsProvider]?
         ///  The Amazon Resource Name (ARN) of the standard that you want to view controls for.
         public let standardsArn: String?
@@ -28889,7 +30173,7 @@ extension SecurityHub {
     public struct OrganizationConfiguration: AWSEncodableShape & AWSDecodableShape {
         ///  Indicates whether the organization uses local or central configuration.  If you use local configuration, the Security Hub CSPM delegated administrator can set AutoEnable to true and AutoEnableStandards to DEFAULT. This automatically enables Security Hub CSPM and default security standards in new organization accounts. These new account settings must be set separately in each Amazon Web Services Region, and settings may be different in each Region.   If you use central configuration, the delegated administrator can create configuration policies. Configuration policies can be used to configure Security Hub CSPM, security standards, and security controls in multiple accounts and Regions. If you want new organization accounts to use a specific configuration, you can create a configuration policy and associate it with the root or specific organizational units (OUs). New accounts will inherit the policy from the root or their assigned OU.
         public let configurationType: OrganizationConfigurationConfigurationType?
-        ///  Describes whether central configuration could be enabled as the ConfigurationType for the organization. If your ConfigurationType is local configuration, then the value of Status is always ENABLED.
+        ///  Describes whether central configuration could be enabled as the ConfigurationType for the organization. If your ConfigurationType is local configuration, then the value of Status is always ENABLED.   If the value of Status is DISABLED, central configuration is disabled because the organization is managed by Security Hub CSPM policies in Organizations.
         public let status: OrganizationConfigurationStatus?
         ///  Provides an explanation if the value of Status is equal to FAILED when ConfigurationType is equal to CENTRAL.
         public let statusMessage: String?
@@ -29485,6 +30769,502 @@ extension SecurityHub {
         }
     }
 
+    public struct RemediationCompositeFilter: AWSEncodableShape {
+        /// Enables filtering based on string field values.
+        public let stringFilters: [RemediationStringFilter]?
+
+        @inlinable
+        public init(stringFilters: [RemediationStringFilter]? = nil) {
+            self.stringFilters = stringFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.stringFilters?.forEach {
+                try $0.validate(name: "\(name).stringFilters[]")
+            }
+            try self.validate(self.stringFilters, name: "stringFilters", parent: name, max: 2)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case stringFilters = "StringFilters"
+        }
+    }
+
+    public struct RemediationFilters: AWSEncodableShape {
+        /// A collection of complex filtering conditions that can be applied to remediation target data.
+        public let compositeFilters: [RemediationCompositeFilter]?
+
+        @inlinable
+        public init(compositeFilters: [RemediationCompositeFilter]? = nil) {
+            self.compositeFilters = compositeFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.compositeFilters?.forEach {
+                try $0.validate(name: "\(name).compositeFilters[]")
+            }
+            try self.validate(self.compositeFilters, name: "compositeFilters", parent: name, max: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case compositeFilters = "CompositeFilters"
+        }
+    }
+
+    public struct RemediationGuidance: AWSDecodableShape {
+        /// The context behind the remediation target's existence and guidance.
+        public let context: RemediationGuidanceContext?
+        /// Provided remediation guidance examples in different formats that can be run for remediating the target.
+        public let examples: RemediationGuidanceExamples?
+        /// The metadata of the remediation guidance.
+        public let metadata: RemediationGuidanceMetadata?
+        /// The remediation pattern of the remediation target.
+        public let pattern: String?
+        /// The specification of the remediation target guidance. This outlines required resource parameters and permissions, remediation steps, and the end state.
+        public let specification: RemediationGuidanceSpecification?
+        /// The name of the remediation target type.
+        public let targetTypeName: String?
+        /// The guidance version.
+        public let version: String?
+
+        @inlinable
+        public init(context: RemediationGuidanceContext? = nil, examples: RemediationGuidanceExamples? = nil, metadata: RemediationGuidanceMetadata? = nil, pattern: String? = nil, specification: RemediationGuidanceSpecification? = nil, targetTypeName: String? = nil, version: String? = nil) {
+            self.context = context
+            self.examples = examples
+            self.metadata = metadata
+            self.pattern = pattern
+            self.specification = specification
+            self.targetTypeName = targetTypeName
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case context = "Context"
+            case examples = "Examples"
+            case metadata = "Metadata"
+            case pattern = "Pattern"
+            case specification = "Specification"
+            case targetTypeName = "TargetTypeName"
+            case version = "Version"
+        }
+    }
+
+    public struct RemediationGuidanceContext: AWSDecodableShape {
+        /// The scope of the resources affected by the resolution of the remediation target.
+        public let affectedScope: String?
+        /// An array of prerequisite steps in resolving the remediation target.
+        public let prerequisites: [String]?
+        /// Explains the cause which directly created the remediation target.
+        public let problemStatement: String?
+        /// An assessment of the existing risk the remediation target creates.
+        public let riskAssessment: String?
+
+        @inlinable
+        public init(affectedScope: String? = nil, prerequisites: [String]? = nil, problemStatement: String? = nil, riskAssessment: String? = nil) {
+            self.affectedScope = affectedScope
+            self.prerequisites = prerequisites
+            self.problemStatement = problemStatement
+            self.riskAssessment = riskAssessment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case affectedScope = "AffectedScope"
+            case prerequisites = "Prerequisites"
+            case problemStatement = "ProblemStatement"
+            case riskAssessment = "RiskAssessment"
+        }
+    }
+
+    public struct RemediationGuidanceExamples: AWSDecodableShape {
+        /// An CLI snippet version of the example.
+        public let awsCli: String?
+        /// A CDK snippet version of the example.
+        public let cdk: String?
+        /// A CLI snippet version of the example.
+        public let cli: String?
+        /// A CloudFormation snippet version of the example.
+        public let cloudFormation: String?
+        /// An IaC snippet version of the example.
+        public let iaC: String?
+        /// A Python snippet version of the example.
+        public let python: String?
+        /// A Template snippet version of the example.
+        public let template: String?
+        /// A Terraform snippet version of the example.
+        public let terraform: String?
+
+        @inlinable
+        public init(awsCli: String? = nil, cdk: String? = nil, cli: String? = nil, cloudFormation: String? = nil, iaC: String? = nil, python: String? = nil, template: String? = nil, terraform: String? = nil) {
+            self.awsCli = awsCli
+            self.cdk = cdk
+            self.cli = cli
+            self.cloudFormation = cloudFormation
+            self.iaC = iaC
+            self.python = python
+            self.template = template
+            self.terraform = terraform
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsCli = "AwsCli"
+            case cdk = "Cdk"
+            case cli = "Cli"
+            case cloudFormation = "CloudFormation"
+            case iaC = "IaC"
+            case python = "Python"
+            case template = "Template"
+            case terraform = "Terraform"
+        }
+    }
+
+    public struct RemediationGuidanceMetadata: AWSDecodableShape {
+        /// The extent to which the guidance can be automated, for example Full.
+        public let automationLevel: String?
+        /// The exposure type of the related exposure findings.
+        public let exposureType: String?
+        /// When the fix takes effect, for example Immediate or Deferred.
+        public let fixEffect: String?
+        /// Timestamp of when the guidance was generated. For more information about the validation and formatting of timestamp fields in Security Hub CSPM, see Timestamps.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var generatedAt: Date?
+        /// Specifies whether human review is required.
+        public let humanReviewRequired: Bool?
+        /// The resource type of the remediation target.
+        public let resourceType: String?
+        /// The extent to which changes made in accordance with the guidance can be reversed, for example Fully reversible.
+        public let reversibility: String?
+        /// The risk when implementing the guidance provided.
+        public let riskLevel: String?
+        /// The titles of traits this guidance applies to.
+        public let traitTitles: [String]?
+        /// Verification status of the guidance.
+        public let verificationStatus: String?
+
+        @inlinable
+        public init(automationLevel: String? = nil, exposureType: String? = nil, fixEffect: String? = nil, generatedAt: Date? = nil, humanReviewRequired: Bool? = nil, resourceType: String? = nil, reversibility: String? = nil, riskLevel: String? = nil, traitTitles: [String]? = nil, verificationStatus: String? = nil) {
+            self.automationLevel = automationLevel
+            self.exposureType = exposureType
+            self.fixEffect = fixEffect
+            self.generatedAt = generatedAt
+            self.humanReviewRequired = humanReviewRequired
+            self.resourceType = resourceType
+            self.reversibility = reversibility
+            self.riskLevel = riskLevel
+            self.traitTitles = traitTitles
+            self.verificationStatus = verificationStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case automationLevel = "AutomationLevel"
+            case exposureType = "ExposureType"
+            case fixEffect = "FixEffect"
+            case generatedAt = "GeneratedAt"
+            case humanReviewRequired = "HumanReviewRequired"
+            case resourceType = "ResourceType"
+            case reversibility = "Reversibility"
+            case riskLevel = "RiskLevel"
+            case traitTitles = "TraitTitles"
+            case verificationStatus = "VerificationStatus"
+        }
+    }
+
+    public struct RemediationGuidanceSpecification: AWSDecodableShape {
+        /// The expected end state of the associated resources after completion of the steps.
+        public let expectedEndState: String?
+        /// An array of the parameters used in running the steps provided.
+        public let parameters: [RemediationParameter]?
+        /// An array of required permissions to run the steps.
+        public let requiredPermissions: [String]?
+        /// An array of ordered steps for resolving the remediation targets.
+        public let steps: [RemediationStep]?
+
+        @inlinable
+        public init(expectedEndState: String? = nil, parameters: [RemediationParameter]? = nil, requiredPermissions: [String]? = nil, steps: [RemediationStep]? = nil) {
+            self.expectedEndState = expectedEndState
+            self.parameters = parameters
+            self.requiredPermissions = requiredPermissions
+            self.steps = steps
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expectedEndState = "ExpectedEndState"
+            case parameters = "Parameters"
+            case requiredPermissions = "RequiredPermissions"
+            case steps = "Steps"
+        }
+    }
+
+    public struct RemediationOutcome: AWSDecodableShape {
+        /// The number of associated exposure findings that are resolved by remediating the target.
+        public let resolvedFindingsCount: Int?
+        /// The number of associated exposure findings whose severity is reduced by remediating the target.
+        public let severityReductionFindingsCount: Int?
+        /// The number of associated exposure findings whose severity is unchanged by remediating the target.
+        public let severityUnchangedCount: Int?
+
+        @inlinable
+        public init(resolvedFindingsCount: Int? = nil, severityReductionFindingsCount: Int? = nil, severityUnchangedCount: Int? = nil) {
+            self.resolvedFindingsCount = resolvedFindingsCount
+            self.severityReductionFindingsCount = severityReductionFindingsCount
+            self.severityUnchangedCount = severityUnchangedCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resolvedFindingsCount = "ResolvedFindingsCount"
+            case severityReductionFindingsCount = "SeverityReductionFindingsCount"
+            case severityUnchangedCount = "SeverityUnchangedCount"
+        }
+    }
+
+    public struct RemediationParameter: AWSDecodableShape {
+        /// A description of the parameter.
+        public let description: String?
+        /// The name of the parameter.
+        public let name: String?
+        /// Specifies whether the parameter is required for running the guidance steps.
+        public let required: Bool?
+        /// The type of the parameter.
+        public let type: String?
+
+        @inlinable
+        public init(description: String? = nil, name: String? = nil, required: Bool? = nil, type: String? = nil) {
+            self.description = description
+            self.name = name
+            self.required = required
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case name = "Name"
+            case required = "Required"
+            case type = "Type"
+        }
+    }
+
+    public struct RemediationResource: AWSDecodableShape {
+        /// The Amazon Web Services account that recorded the resource data in Security Hub.
+        public let accountId: String?
+        /// The cloud provider where the resource exists.    AWS specifies that the resource exists in Amazon Web Services.    Azure specifies that the resource exists in Microsoft Azure.
+        public let cloudProvider: CloudProviderName?
+        /// The unique identifier for a resource.
+        public let id: String?
+        /// The name of the resource.
+        public let name: String?
+        /// The Amazon Web Services Region in which Security Hub recorded the resource data.
+        public let region: String?
+        /// The global identifier used to identify a resource.
+        public let resourceGuid: String?
+        /// The identifier of the cloud account that owns the resource. For Amazon Web Services resources, this is the Amazon Web Services account ID. For Azure resources, this is the Azure subscription ID.
+        public let resourceOwnerAccountId: String?
+        /// The identifier of the cloud organization that owns the resource. For Amazon Web Services resources, this is the Organizations ID. For Azure resources, this is the Azure tenant ID.
+        public let resourceOwnerOrgId: String?
+        /// The native cloud region where the resource is located. For Amazon Web Services, this is an Amazon Web Services Region (for example, us-east-1). For Azure resources, this is the Azure region (for example, westus2). This field is always included.
+        public let resourceRegion: String?
+        /// The type of the resource.
+        public let type: String?
+
+        @inlinable
+        public init(accountId: String? = nil, cloudProvider: CloudProviderName? = nil, id: String? = nil, name: String? = nil, region: String? = nil, resourceGuid: String? = nil, resourceOwnerAccountId: String? = nil, resourceOwnerOrgId: String? = nil, resourceRegion: String? = nil, type: String? = nil) {
+            self.accountId = accountId
+            self.cloudProvider = cloudProvider
+            self.id = id
+            self.name = name
+            self.region = region
+            self.resourceGuid = resourceGuid
+            self.resourceOwnerAccountId = resourceOwnerAccountId
+            self.resourceOwnerOrgId = resourceOwnerOrgId
+            self.resourceRegion = resourceRegion
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case cloudProvider = "CloudProvider"
+            case id = "Id"
+            case name = "Name"
+            case region = "Region"
+            case resourceGuid = "ResourceGuid"
+            case resourceOwnerAccountId = "ResourceOwnerAccountId"
+            case resourceOwnerOrgId = "ResourceOwnerOrgId"
+            case resourceRegion = "ResourceRegion"
+            case type = "Type"
+        }
+    }
+
+    public struct RemediationStep: AWSDecodableShape {
+        /// The action to be taken for this step.
+        public let action: String?
+        /// A description of what the step does.
+        public let description: String?
+        /// The inverse of the step, to be used if the step needs to be rolled back.
+        public let inverse: String?
+        /// The logic behind the existence of this step.
+        public let logic: String?
+        /// The phase of the remediation plan that this step belongs to (for example, FIX).
+        public let phase: String?
+        /// Which service this step is performed in.
+        public let service: String?
+        /// The action to take after the step to verify its success.
+        public let verifyAfter: String?
+
+        @inlinable
+        public init(action: String? = nil, description: String? = nil, inverse: String? = nil, logic: String? = nil, phase: String? = nil, service: String? = nil, verifyAfter: String? = nil) {
+            self.action = action
+            self.description = description
+            self.inverse = inverse
+            self.logic = logic
+            self.phase = phase
+            self.service = service
+            self.verifyAfter = verifyAfter
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case description = "Description"
+            case inverse = "Inverse"
+            case logic = "Logic"
+            case phase = "Phase"
+            case service = "Service"
+            case verifyAfter = "VerifyAfter"
+        }
+    }
+
+    public struct RemediationStringFilter: AWSEncodableShape {
+        /// The name of the filter field. Valid values are Resource.Type, Priority, Status, Resource.Id, Resource.ResourceOwnerAccountId, and Resource.CloudProvider.
+        public let fieldName: RemediationStringField?
+        /// The string filter definition.
+        public let filter: RemediationStringFilterCondition?
+
+        @inlinable
+        public init(fieldName: RemediationStringField? = nil, filter: RemediationStringFilterCondition? = nil) {
+            self.fieldName = fieldName
+            self.filter = filter
+        }
+
+        public func validate(name: String) throws {
+            try self.filter?.validate(name: "\(name).filter")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fieldName = "FieldName"
+            case filter = "Filter"
+        }
+    }
+
+    public struct RemediationStringFilterCondition: AWSEncodableShape {
+        /// The value the string filter is comparing against.
+        public let value: String?
+
+        @inlinable
+        public init(value: String? = nil) {
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, pattern: "\\S")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case value = "Value"
+        }
+    }
+
+    public struct RemediationSummaryDetail: AWSDecodableShape {
+        /// A summarized action to take for the remediation target.
+        public let action: String?
+        /// A description of the remediation target.
+        public let description: String?
+        /// Specifies whether the effect of this target is immediate.
+        public let isImmediate: Bool?
+        /// An array of KbArticle objects.
+        public let kbArticles: [KbArticle]?
+        /// An array of steps to be taken after remediation.
+        public let postRemediationSteps: [String]?
+
+        @inlinable
+        public init(action: String? = nil, description: String? = nil, isImmediate: Bool? = nil, kbArticles: [KbArticle]? = nil, postRemediationSteps: [String]? = nil) {
+            self.action = action
+            self.description = description
+            self.isImmediate = isImmediate
+            self.kbArticles = kbArticles
+            self.postRemediationSteps = postRemediationSteps
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case description = "Description"
+            case isImmediate = "IsImmediate"
+            case kbArticles = "KbArticles"
+            case postRemediationSteps = "PostRemediationSteps"
+        }
+    }
+
+    public struct RemediationTrait: AWSDecodableShape {
+        /// The trait title.
+        public let title: String?
+        /// The trait type.
+        public let type: String?
+
+        @inlinable
+        public init(title: String? = nil, type: String? = nil) {
+            self.title = title
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case title = "Title"
+            case type = "Type"
+        }
+    }
+
+    public struct RemediationV2Item: AWSDecodableShape {
+        /// The remediation target's guidance. Returned only when ShowGuidance is true in the request.
+        public let guidance: RemediationGuidance?
+        /// The outcome of the remediation target's resolution.
+        public let outcome: RemediationOutcome?
+        /// The remediation target's priority. Valid values are Critical, High, Medium, and Low.
+        public let priority: RemediationPriority?
+        /// A summary of the remediation target.
+        public let remediationSummary: RemediationSummaryDetail?
+        /// The remediation target's associated resource.
+        public let resource: RemediationResource?
+        /// The current status of the remediation target.    New specifies that the remediation target was newly identified.    Updated specifies that the remediation target changed after it was identified.    Resolved specifies that the remediation target is no longer present.
+        public let status: RemediationStatus?
+        /// The unique identifier (ID) of the remediation target.
+        public let targetUid: String?
+        /// The trait associated with the remediation target.
+        public let trait: RemediationTrait?
+        /// The remediation target's last updated timestamp. For more information about the validation and formatting of timestamp fields in Security Hub CSPM, see Timestamps.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(guidance: RemediationGuidance? = nil, outcome: RemediationOutcome? = nil, priority: RemediationPriority? = nil, remediationSummary: RemediationSummaryDetail? = nil, resource: RemediationResource? = nil, status: RemediationStatus? = nil, targetUid: String? = nil, trait: RemediationTrait? = nil, updatedAt: Date? = nil) {
+            self.guidance = guidance
+            self.outcome = outcome
+            self.priority = priority
+            self.remediationSummary = remediationSummary
+            self.resource = resource
+            self.status = status
+            self.targetUid = targetUid
+            self.trait = trait
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case guidance = "Guidance"
+            case outcome = "Outcome"
+            case priority = "Priority"
+            case remediationSummary = "RemediationSummary"
+            case resource = "Resource"
+            case status = "Status"
+            case targetUid = "TargetUid"
+            case trait = "Trait"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
     public struct Resource: AWSEncodableShape & AWSDecodableShape {
         ///  The Amazon Resource Name (ARN) of the application that is related to a finding.
         public let applicationArn: String?
@@ -29776,11 +31556,13 @@ extension SecurityHub {
         public let codeRepository: CodeRepositoryDetails?
         /// Details about a container resource related to a finding.
         public let container: ContainerDetails?
+        /// Details about a GCP resource that is related to a finding.
+        public let gcpResource: AWSDocument?
         /// Details about a resource that are not available in a type-specific details object. Use the Other object in the following cases.   The type-specific object does not contain all of the fields that you want to populate. In this case, first use the type-specific object to populate those fields. Use the Other object to populate the fields that are missing from the type-specific object.   The resource type does not have a corresponding object. This includes resources for which the type is Other.
         public let other: [String: String]?
 
         @inlinable
-        public init(awsAmazonMqBroker: AwsAmazonMqBrokerDetails? = nil, awsApiGatewayRestApi: AwsApiGatewayRestApiDetails? = nil, awsApiGatewayStage: AwsApiGatewayStageDetails? = nil, awsApiGatewayV2Api: AwsApiGatewayV2ApiDetails? = nil, awsApiGatewayV2Stage: AwsApiGatewayV2StageDetails? = nil, awsAppSyncGraphQlApi: AwsAppSyncGraphQlApiDetails? = nil, awsAthenaWorkGroup: AwsAthenaWorkGroupDetails? = nil, awsAutoScalingAutoScalingGroup: AwsAutoScalingAutoScalingGroupDetails? = nil, awsAutoScalingLaunchConfiguration: AwsAutoScalingLaunchConfigurationDetails? = nil, awsBackupBackupPlan: AwsBackupBackupPlanDetails? = nil, awsBackupBackupVault: AwsBackupBackupVaultDetails? = nil, awsBackupRecoveryPoint: AwsBackupRecoveryPointDetails? = nil, awsCertificateManagerCertificate: AwsCertificateManagerCertificateDetails? = nil, awsCloudFormationStack: AwsCloudFormationStackDetails? = nil, awsCloudFrontDistribution: AwsCloudFrontDistributionDetails? = nil, awsCloudTrailTrail: AwsCloudTrailTrailDetails? = nil, awsCloudWatchAlarm: AwsCloudWatchAlarmDetails? = nil, awsCodeBuildProject: AwsCodeBuildProjectDetails? = nil, awsDmsEndpoint: AwsDmsEndpointDetails? = nil, awsDmsReplicationInstance: AwsDmsReplicationInstanceDetails? = nil, awsDmsReplicationTask: AwsDmsReplicationTaskDetails? = nil, awsDynamoDbTable: AwsDynamoDbTableDetails? = nil, awsEc2ClientVpnEndpoint: AwsEc2ClientVpnEndpointDetails? = nil, awsEc2Eip: AwsEc2EipDetails? = nil, awsEc2Instance: AwsEc2InstanceDetails? = nil, awsEc2LaunchTemplate: AwsEc2LaunchTemplateDetails? = nil, awsEc2NetworkAcl: AwsEc2NetworkAclDetails? = nil, awsEc2NetworkInterface: AwsEc2NetworkInterfaceDetails? = nil, awsEc2RouteTable: AwsEc2RouteTableDetails? = nil, awsEc2SecurityGroup: AwsEc2SecurityGroupDetails? = nil, awsEc2Subnet: AwsEc2SubnetDetails? = nil, awsEc2TransitGateway: AwsEc2TransitGatewayDetails? = nil, awsEc2Volume: AwsEc2VolumeDetails? = nil, awsEc2Vpc: AwsEc2VpcDetails? = nil, awsEc2VpcEndpointService: AwsEc2VpcEndpointServiceDetails? = nil, awsEc2VpcPeeringConnection: AwsEc2VpcPeeringConnectionDetails? = nil, awsEc2VpnConnection: AwsEc2VpnConnectionDetails? = nil, awsEcrContainerImage: AwsEcrContainerImageDetails? = nil, awsEcrRepository: AwsEcrRepositoryDetails? = nil, awsEcsCluster: AwsEcsClusterDetails? = nil, awsEcsContainer: AwsEcsContainerDetails? = nil, awsEcsService: AwsEcsServiceDetails? = nil, awsEcsTask: AwsEcsTaskDetails? = nil, awsEcsTaskDefinition: AwsEcsTaskDefinitionDetails? = nil, awsEfsAccessPoint: AwsEfsAccessPointDetails? = nil, awsEksCluster: AwsEksClusterDetails? = nil, awsElasticBeanstalkEnvironment: AwsElasticBeanstalkEnvironmentDetails? = nil, awsElasticsearchDomain: AwsElasticsearchDomainDetails? = nil, awsElbLoadBalancer: AwsElbLoadBalancerDetails? = nil, awsElbv2LoadBalancer: AwsElbv2LoadBalancerDetails? = nil, awsEventSchemasRegistry: AwsEventSchemasRegistryDetails? = nil, awsEventsEndpoint: AwsEventsEndpointDetails? = nil, awsEventsEventbus: AwsEventsEventbusDetails? = nil, awsGuardDutyDetector: AwsGuardDutyDetectorDetails? = nil, awsIamAccessKey: AwsIamAccessKeyDetails? = nil, awsIamGroup: AwsIamGroupDetails? = nil, awsIamPolicy: AwsIamPolicyDetails? = nil, awsIamRole: AwsIamRoleDetails? = nil, awsIamUser: AwsIamUserDetails? = nil, awsKinesisStream: AwsKinesisStreamDetails? = nil, awsKmsKey: AwsKmsKeyDetails? = nil, awsLambdaFunction: AwsLambdaFunctionDetails? = nil, awsLambdaLayerVersion: AwsLambdaLayerVersionDetails? = nil, awsMskCluster: AwsMskClusterDetails? = nil, awsNetworkFirewallFirewall: AwsNetworkFirewallFirewallDetails? = nil, awsNetworkFirewallFirewallPolicy: AwsNetworkFirewallFirewallPolicyDetails? = nil, awsNetworkFirewallRuleGroup: AwsNetworkFirewallRuleGroupDetails? = nil, awsOpenSearchServiceDomain: AwsOpenSearchServiceDomainDetails? = nil, awsRdsDbCluster: AwsRdsDbClusterDetails? = nil, awsRdsDbClusterSnapshot: AwsRdsDbClusterSnapshotDetails? = nil, awsRdsDbInstance: AwsRdsDbInstanceDetails? = nil, awsRdsDbSecurityGroup: AwsRdsDbSecurityGroupDetails? = nil, awsRdsDbSnapshot: AwsRdsDbSnapshotDetails? = nil, awsRdsEventSubscription: AwsRdsEventSubscriptionDetails? = nil, awsRedshiftCluster: AwsRedshiftClusterDetails? = nil, awsRoute53HostedZone: AwsRoute53HostedZoneDetails? = nil, awsS3AccessPoint: AwsS3AccessPointDetails? = nil, awsS3AccountPublicAccessBlock: AwsS3AccountPublicAccessBlockDetails? = nil, awsS3Bucket: AwsS3BucketDetails? = nil, awsS3Object: AwsS3ObjectDetails? = nil, awsSageMakerNotebookInstance: AwsSageMakerNotebookInstanceDetails? = nil, awsSecretsManagerSecret: AwsSecretsManagerSecretDetails? = nil, awsSnsTopic: AwsSnsTopicDetails? = nil, awsSqsQueue: AwsSqsQueueDetails? = nil, awsSsmPatchCompliance: AwsSsmPatchComplianceDetails? = nil, awsStepFunctionStateMachine: AwsStepFunctionStateMachineDetails? = nil, awsWafRateBasedRule: AwsWafRateBasedRuleDetails? = nil, awsWafRegionalRateBasedRule: AwsWafRegionalRateBasedRuleDetails? = nil, awsWafRegionalRule: AwsWafRegionalRuleDetails? = nil, awsWafRegionalRuleGroup: AwsWafRegionalRuleGroupDetails? = nil, awsWafRegionalWebAcl: AwsWafRegionalWebAclDetails? = nil, awsWafRule: AwsWafRuleDetails? = nil, awsWafRuleGroup: AwsWafRuleGroupDetails? = nil, awsWafv2RuleGroup: AwsWafv2RuleGroupDetails? = nil, awsWafv2WebAcl: AwsWafv2WebAclDetails? = nil, awsWafWebAcl: AwsWafWebAclDetails? = nil, awsXrayEncryptionConfig: AwsXrayEncryptionConfigDetails? = nil, azureResource: AWSDocument? = nil, codeRepository: CodeRepositoryDetails? = nil, container: ContainerDetails? = nil, other: [String: String]? = nil) {
+        public init(awsAmazonMqBroker: AwsAmazonMqBrokerDetails? = nil, awsApiGatewayRestApi: AwsApiGatewayRestApiDetails? = nil, awsApiGatewayStage: AwsApiGatewayStageDetails? = nil, awsApiGatewayV2Api: AwsApiGatewayV2ApiDetails? = nil, awsApiGatewayV2Stage: AwsApiGatewayV2StageDetails? = nil, awsAppSyncGraphQlApi: AwsAppSyncGraphQlApiDetails? = nil, awsAthenaWorkGroup: AwsAthenaWorkGroupDetails? = nil, awsAutoScalingAutoScalingGroup: AwsAutoScalingAutoScalingGroupDetails? = nil, awsAutoScalingLaunchConfiguration: AwsAutoScalingLaunchConfigurationDetails? = nil, awsBackupBackupPlan: AwsBackupBackupPlanDetails? = nil, awsBackupBackupVault: AwsBackupBackupVaultDetails? = nil, awsBackupRecoveryPoint: AwsBackupRecoveryPointDetails? = nil, awsCertificateManagerCertificate: AwsCertificateManagerCertificateDetails? = nil, awsCloudFormationStack: AwsCloudFormationStackDetails? = nil, awsCloudFrontDistribution: AwsCloudFrontDistributionDetails? = nil, awsCloudTrailTrail: AwsCloudTrailTrailDetails? = nil, awsCloudWatchAlarm: AwsCloudWatchAlarmDetails? = nil, awsCodeBuildProject: AwsCodeBuildProjectDetails? = nil, awsDmsEndpoint: AwsDmsEndpointDetails? = nil, awsDmsReplicationInstance: AwsDmsReplicationInstanceDetails? = nil, awsDmsReplicationTask: AwsDmsReplicationTaskDetails? = nil, awsDynamoDbTable: AwsDynamoDbTableDetails? = nil, awsEc2ClientVpnEndpoint: AwsEc2ClientVpnEndpointDetails? = nil, awsEc2Eip: AwsEc2EipDetails? = nil, awsEc2Instance: AwsEc2InstanceDetails? = nil, awsEc2LaunchTemplate: AwsEc2LaunchTemplateDetails? = nil, awsEc2NetworkAcl: AwsEc2NetworkAclDetails? = nil, awsEc2NetworkInterface: AwsEc2NetworkInterfaceDetails? = nil, awsEc2RouteTable: AwsEc2RouteTableDetails? = nil, awsEc2SecurityGroup: AwsEc2SecurityGroupDetails? = nil, awsEc2Subnet: AwsEc2SubnetDetails? = nil, awsEc2TransitGateway: AwsEc2TransitGatewayDetails? = nil, awsEc2Volume: AwsEc2VolumeDetails? = nil, awsEc2Vpc: AwsEc2VpcDetails? = nil, awsEc2VpcEndpointService: AwsEc2VpcEndpointServiceDetails? = nil, awsEc2VpcPeeringConnection: AwsEc2VpcPeeringConnectionDetails? = nil, awsEc2VpnConnection: AwsEc2VpnConnectionDetails? = nil, awsEcrContainerImage: AwsEcrContainerImageDetails? = nil, awsEcrRepository: AwsEcrRepositoryDetails? = nil, awsEcsCluster: AwsEcsClusterDetails? = nil, awsEcsContainer: AwsEcsContainerDetails? = nil, awsEcsService: AwsEcsServiceDetails? = nil, awsEcsTask: AwsEcsTaskDetails? = nil, awsEcsTaskDefinition: AwsEcsTaskDefinitionDetails? = nil, awsEfsAccessPoint: AwsEfsAccessPointDetails? = nil, awsEksCluster: AwsEksClusterDetails? = nil, awsElasticBeanstalkEnvironment: AwsElasticBeanstalkEnvironmentDetails? = nil, awsElasticsearchDomain: AwsElasticsearchDomainDetails? = nil, awsElbLoadBalancer: AwsElbLoadBalancerDetails? = nil, awsElbv2LoadBalancer: AwsElbv2LoadBalancerDetails? = nil, awsEventSchemasRegistry: AwsEventSchemasRegistryDetails? = nil, awsEventsEndpoint: AwsEventsEndpointDetails? = nil, awsEventsEventbus: AwsEventsEventbusDetails? = nil, awsGuardDutyDetector: AwsGuardDutyDetectorDetails? = nil, awsIamAccessKey: AwsIamAccessKeyDetails? = nil, awsIamGroup: AwsIamGroupDetails? = nil, awsIamPolicy: AwsIamPolicyDetails? = nil, awsIamRole: AwsIamRoleDetails? = nil, awsIamUser: AwsIamUserDetails? = nil, awsKinesisStream: AwsKinesisStreamDetails? = nil, awsKmsKey: AwsKmsKeyDetails? = nil, awsLambdaFunction: AwsLambdaFunctionDetails? = nil, awsLambdaLayerVersion: AwsLambdaLayerVersionDetails? = nil, awsMskCluster: AwsMskClusterDetails? = nil, awsNetworkFirewallFirewall: AwsNetworkFirewallFirewallDetails? = nil, awsNetworkFirewallFirewallPolicy: AwsNetworkFirewallFirewallPolicyDetails? = nil, awsNetworkFirewallRuleGroup: AwsNetworkFirewallRuleGroupDetails? = nil, awsOpenSearchServiceDomain: AwsOpenSearchServiceDomainDetails? = nil, awsRdsDbCluster: AwsRdsDbClusterDetails? = nil, awsRdsDbClusterSnapshot: AwsRdsDbClusterSnapshotDetails? = nil, awsRdsDbInstance: AwsRdsDbInstanceDetails? = nil, awsRdsDbSecurityGroup: AwsRdsDbSecurityGroupDetails? = nil, awsRdsDbSnapshot: AwsRdsDbSnapshotDetails? = nil, awsRdsEventSubscription: AwsRdsEventSubscriptionDetails? = nil, awsRedshiftCluster: AwsRedshiftClusterDetails? = nil, awsRoute53HostedZone: AwsRoute53HostedZoneDetails? = nil, awsS3AccessPoint: AwsS3AccessPointDetails? = nil, awsS3AccountPublicAccessBlock: AwsS3AccountPublicAccessBlockDetails? = nil, awsS3Bucket: AwsS3BucketDetails? = nil, awsS3Object: AwsS3ObjectDetails? = nil, awsSageMakerNotebookInstance: AwsSageMakerNotebookInstanceDetails? = nil, awsSecretsManagerSecret: AwsSecretsManagerSecretDetails? = nil, awsSnsTopic: AwsSnsTopicDetails? = nil, awsSqsQueue: AwsSqsQueueDetails? = nil, awsSsmPatchCompliance: AwsSsmPatchComplianceDetails? = nil, awsStepFunctionStateMachine: AwsStepFunctionStateMachineDetails? = nil, awsWafRateBasedRule: AwsWafRateBasedRuleDetails? = nil, awsWafRegionalRateBasedRule: AwsWafRegionalRateBasedRuleDetails? = nil, awsWafRegionalRule: AwsWafRegionalRuleDetails? = nil, awsWafRegionalRuleGroup: AwsWafRegionalRuleGroupDetails? = nil, awsWafRegionalWebAcl: AwsWafRegionalWebAclDetails? = nil, awsWafRule: AwsWafRuleDetails? = nil, awsWafRuleGroup: AwsWafRuleGroupDetails? = nil, awsWafv2RuleGroup: AwsWafv2RuleGroupDetails? = nil, awsWafv2WebAcl: AwsWafv2WebAclDetails? = nil, awsWafWebAcl: AwsWafWebAclDetails? = nil, awsXrayEncryptionConfig: AwsXrayEncryptionConfigDetails? = nil, azureResource: AWSDocument? = nil, codeRepository: CodeRepositoryDetails? = nil, container: ContainerDetails? = nil, gcpResource: AWSDocument? = nil, other: [String: String]? = nil) {
             self.awsAmazonMqBroker = awsAmazonMqBroker
             self.awsApiGatewayRestApi = awsApiGatewayRestApi
             self.awsApiGatewayStage = awsApiGatewayStage
@@ -29881,6 +31663,7 @@ extension SecurityHub {
             self.azureResource = azureResource
             self.codeRepository = codeRepository
             self.container = container
+            self.gcpResource = gcpResource
             self.other = other
         }
 
@@ -30090,6 +31873,7 @@ extension SecurityHub {
             case azureResource = "AzureResource"
             case codeRepository = "CodeRepository"
             case container = "Container"
+            case gcpResource = "GcpResource"
             case other = "Other"
         }
     }
@@ -30246,6 +32030,8 @@ extension SecurityHub {
         public let accountId: String?
         /// The name of the Amazon Web Services account that's associated with the resource.
         public let accountName: String?
+        /// The sources of criticalities determined from a resource.
+        public let criticalitySources: [CriticalitySource]?
         /// Specifies how the resource was discovered. If the value is Managed, the resource is natively provided by a cloud service provider. If the value is SelfHosted, the resource is hosted on customer-managed infrastructure, such as a compute instance or container image.
         public let discoveryType: DiscoveryType?
         /// An aggregated view of security findings associated with a resource.
@@ -30260,6 +32046,8 @@ extension SecurityHub {
         public let resourceConfig: AWSDocument?
         /// The time when the resource was created.
         public let resourceCreationTimeDt: String?
+        /// The criticality assigned to a resource.
+        public let resourceCriticality: ResourceCriticality?
         /// The timestamp when information about the resource was captured.
         public let resourceDetailCaptureTimeDt: String?
         /// The global identifier used to identify a resource.
@@ -30286,9 +32074,10 @@ extension SecurityHub {
         public let resourceType: String?
 
         @inlinable
-        public init(accountId: String? = nil, accountName: String? = nil, discoveryType: DiscoveryType? = nil, findingsSummary: [ResourceFindingsSummary]? = nil, region: String? = nil, resourceCategory: ResourceCategory? = nil, resourceCloudPartition: String? = nil, resourceConfig: AWSDocument? = nil, resourceCreationTimeDt: String? = nil, resourceDetailCaptureTimeDt: String? = nil, resourceGuid: String? = nil, resourceId: String? = nil, resourceInfo: ResourceInfo? = nil, resourceName: String? = nil, resourceOwnerAccountId: String? = nil, resourceOwnerOrgId: String? = nil, resourceProvider: String? = nil, resourceRegion: String? = nil, resourceSubCategory: ResourceSubCategory? = nil, resourceTags: [ResourceTag]? = nil, resourceType: String? = nil) {
+        public init(accountId: String? = nil, accountName: String? = nil, criticalitySources: [CriticalitySource]? = nil, discoveryType: DiscoveryType? = nil, findingsSummary: [ResourceFindingsSummary]? = nil, region: String? = nil, resourceCategory: ResourceCategory? = nil, resourceCloudPartition: String? = nil, resourceConfig: AWSDocument? = nil, resourceCreationTimeDt: String? = nil, resourceCriticality: ResourceCriticality? = nil, resourceDetailCaptureTimeDt: String? = nil, resourceGuid: String? = nil, resourceId: String? = nil, resourceInfo: ResourceInfo? = nil, resourceName: String? = nil, resourceOwnerAccountId: String? = nil, resourceOwnerOrgId: String? = nil, resourceProvider: String? = nil, resourceRegion: String? = nil, resourceSubCategory: ResourceSubCategory? = nil, resourceTags: [ResourceTag]? = nil, resourceType: String? = nil) {
             self.accountId = accountId
             self.accountName = accountName
+            self.criticalitySources = criticalitySources
             self.discoveryType = discoveryType
             self.findingsSummary = findingsSummary
             self.region = region
@@ -30296,6 +32085,7 @@ extension SecurityHub {
             self.resourceCloudPartition = resourceCloudPartition
             self.resourceConfig = resourceConfig
             self.resourceCreationTimeDt = resourceCreationTimeDt
+            self.resourceCriticality = resourceCriticality
             self.resourceDetailCaptureTimeDt = resourceDetailCaptureTimeDt
             self.resourceGuid = resourceGuid
             self.resourceId = resourceId
@@ -30313,6 +32103,7 @@ extension SecurityHub {
         private enum CodingKeys: String, CodingKey {
             case accountId = "AccountId"
             case accountName = "AccountName"
+            case criticalitySources = "CriticalitySources"
             case discoveryType = "DiscoveryType"
             case findingsSummary = "FindingsSummary"
             case region = "Region"
@@ -30320,6 +32111,7 @@ extension SecurityHub {
             case resourceCloudPartition = "ResourceCloudPartition"
             case resourceConfig = "ResourceConfig"
             case resourceCreationTimeDt = "ResourceCreationTimeDt"
+            case resourceCriticality = "ResourceCriticality"
             case resourceDetailCaptureTimeDt = "ResourceDetailCaptureTimeDt"
             case resourceGuid = "ResourceGuid"
             case resourceId = "ResourceId"
@@ -30415,7 +32207,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourcesCompositeFilter: AWSEncodableShape {
+    public struct ResourcesCompositeFilter: AWSEncodableShape & AWSDecodableShape {
         /// Enables filtering based on date and timestamp field values.
         public let dateFilters: [ResourcesDateFilter]?
         /// Enables filtering based on map-based field values.
@@ -30478,7 +32270,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourcesDateFilter: AWSEncodableShape {
+    public struct ResourcesDateFilter: AWSEncodableShape & AWSDecodableShape {
         /// The name of the field.
         public let fieldName: ResourcesDateField?
         public let filter: DateFilter?
@@ -30499,7 +32291,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourcesFilters: AWSEncodableShape {
+    public struct ResourcesFilters: AWSEncodableShape & AWSDecodableShape {
         /// A collection of complex filtering conditions that can be applied to Amazon Web Services resources.
         public let compositeFilters: [ResourcesCompositeFilter]?
         /// The logical operator used to combine multiple filter conditions in the structure.
@@ -30523,7 +32315,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourcesMapFilter: AWSEncodableShape {
+    public struct ResourcesMapFilter: AWSEncodableShape & AWSDecodableShape {
         /// The name of the field.
         public let fieldName: ResourcesMapField?
         public let filter: MapFilter?
@@ -30544,7 +32336,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourcesNumberFilter: AWSEncodableShape {
+    public struct ResourcesNumberFilter: AWSEncodableShape & AWSDecodableShape {
         /// The name of the field.
         public let fieldName: ResourcesNumberField?
         public let filter: NumberFilter?
@@ -30561,7 +32353,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourcesStringFilter: AWSEncodableShape {
+    public struct ResourcesStringFilter: AWSEncodableShape & AWSDecodableShape {
         /// The name of the field.
         public let fieldName: ResourcesStringField?
         public let filter: StringFilter?
@@ -31295,6 +33087,34 @@ extension SecurityHub {
         }
     }
 
+    public struct S3ExportDestination: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon S3 bucket that Security Hub writes the export to. You must own the bucket, and its bucket policy must grant the Security Hub service principal (exportv2.securityhub.amazonaws.com) permission to write objects. For the required bucket policy, see the Examples section of StartExportJobV2.
+        public let bucketArn: String?
+        /// The ARN of the Amazon Web Services KMS key that Security Hub uses to encrypt the export objects with server-side encryption. The key policy must allow the Security Hub service principal (exportv2.securityhub.amazonaws.com) to use the key through Amazon S3. For the required key policy, see the Examples section of StartExportJobV2. The key must meet all of the following requirements:   It must be a symmetric key with a key usage of ENCRYPT_DECRYPT.   It must be a single-Region key. Multi-Region keys, whose key IDs begin with mrk-, are rejected.   You must specify the full key ARN. Key IDs and aliases are rejected.   The key must be in the same Amazon Web Services account as the export job.   The key must be in the same Amazon Web Services Region as the export job.   The key must be in the aws, aws-cn, or aws-us-gov partition.
+        public let kmsKeyArn: String?
+        /// An optional key prefix that Security Hub prepends to the Amazon S3 object keys of the export output. Use a prefix to organize exports within the bucket. The value can be up to 512 characters.
+        public let objectPrefix: String?
+
+        @inlinable
+        public init(bucketArn: String? = nil, kmsKeyArn: String? = nil, objectPrefix: String? = nil) {
+            self.bucketArn = bucketArn
+            self.kmsKeyArn = kmsKeyArn
+            self.objectPrefix = objectPrefix
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucketArn, name: "bucketArn", parent: name, pattern: "\\S")
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "\\S")
+            try self.validate(self.objectPrefix, name: "objectPrefix", parent: name, max: 512)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucketArn = "BucketArn"
+            case kmsKeyArn = "KmsKeyArn"
+            case objectPrefix = "ObjectPrefix"
+        }
+    }
+
     public struct SecurityControl: AWSDecodableShape {
         ///  The description of a security control across standards. This typically summarizes how Security Hub CSPM evaluates the control and the conditions under which it produces a failed finding. This parameter doesn't reference a specific standard.
         public let description: String?
@@ -31302,7 +33122,7 @@ extension SecurityHub {
         public let lastUpdateReason: String?
         ///  An object that identifies the name of a control parameter, its current value, and whether it has been customized.
         public let parameters: [String: ParameterConfiguration]?
-        /// The cloud provider whose resources the security control evaluates. For example, AWS or Azure.
+        /// The cloud provider whose resources the security control evaluates. For example, AWS, Azure, or GCP.
         public let provider: SecurityControlsProvider?
         ///  A link to Security Hub CSPM documentation that explains how to remediate a failed finding for a security control.
         public let remediationUrl: String?
@@ -31387,7 +33207,7 @@ extension SecurityHub {
         ///  An object that provides a security control parameter name, description, and the options for customizing it. This
         /// object is excluded for a control that doesn't support custom parameters.
         public let parameterDefinitions: [String: ParameterDefinition]?
-        /// The cloud provider whose resources the security control evaluates. For example, AWS or Azure.
+        /// The cloud provider whose resources the security control evaluates. For example, AWS, Azure, or GCP.
         public let provider: SecurityControlsProvider?
         ///  A link to Security Hub CSPM documentation that explains how to remediate a failed finding for a security control.
         public let remediationUrl: String?
@@ -31885,6 +33705,83 @@ extension SecurityHub {
         }
     }
 
+    public struct SoftwareCompositeFilter: AWSEncodableShape {
+        /// Provides an additional level of filtering, creating a three-layer nested structure. The first layer is a CompositeFilters array with a CompositeOperator (AND/OR). The second layer is a CompositeFilter object that contains direct filters and NestedCompositeFilters. The third layer is NestedCompositeFilters, which contains additional filter conditions.
+        public let nestedCompositeFilters: [SoftwareCompositeFilter]?
+        /// The logical operator used to combine multiple filter conditions.
+        public let `operator`: AllowedOperators?
+        /// Enables filtering based on string field values.
+        public let stringFilters: [SoftwareStringFilter]?
+
+        @inlinable
+        public init(nestedCompositeFilters: [SoftwareCompositeFilter]? = nil, operator: AllowedOperators? = nil, stringFilters: [SoftwareStringFilter]? = nil) {
+            self.nestedCompositeFilters = nestedCompositeFilters
+            self.`operator` = `operator`
+            self.stringFilters = stringFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.nestedCompositeFilters?.forEach {
+                try $0.validate(name: "\(name).nestedCompositeFilters[]")
+            }
+            try self.stringFilters?.forEach {
+                try $0.validate(name: "\(name).stringFilters[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nestedCompositeFilters = "NestedCompositeFilters"
+            case `operator` = "Operator"
+            case stringFilters = "StringFilters"
+        }
+    }
+
+    public struct SoftwareFilters: AWSEncodableShape {
+        /// A collection of complex filtering conditions that can be applied to software packages.
+        public let compositeFilters: [SoftwareCompositeFilter]?
+        /// The logical operator used to combine multiple filter conditions in the structure.
+        public let compositeOperator: AllowedOperators?
+
+        @inlinable
+        public init(compositeFilters: [SoftwareCompositeFilter]? = nil, compositeOperator: AllowedOperators? = nil) {
+            self.compositeFilters = compositeFilters
+            self.compositeOperator = compositeOperator
+        }
+
+        public func validate(name: String) throws {
+            try self.compositeFilters?.forEach {
+                try $0.validate(name: "\(name).compositeFilters[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case compositeFilters = "CompositeFilters"
+            case compositeOperator = "CompositeOperator"
+        }
+    }
+
+    public struct SoftwareGroupByRule: AWSEncodableShape {
+        /// The criteria used to select the software packages included in the statistics. You can nest composite filters up to three levels deep.
+        public let filters: SoftwareFilters?
+        /// Specifies the attribute that software statistics should be grouped by.
+        public let groupByField: SoftwareGroupByField?
+
+        @inlinable
+        public init(filters: SoftwareFilters? = nil, groupByField: SoftwareGroupByField? = nil) {
+            self.filters = filters
+            self.groupByField = groupByField
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case groupByField = "GroupByField"
+        }
+    }
+
     public struct SoftwarePackage: AWSEncodableShape & AWSDecodableShape {
         /// The architecture used for the software package.
         public let architecture: String?
@@ -31953,6 +33850,120 @@ extension SecurityHub {
         }
     }
 
+    public struct SoftwareResourceResult: AWSDecodableShape {
+        /// The Amazon Web Services account that recorded the resource data in Security Hub.
+        public let accountId: String?
+        /// The Amazon Web Services Region that recorded the resource data in Security Hub.
+        public let region: String?
+        /// The cloud partition where the resource exists. For Amazon Web Services, valid values include aws, aws-cn, and aws-us-gov. This field isn't returned for cloud providers that don't use partitions.
+        public let resourceCloudPartition: String?
+        /// The unique identifier for a resource.
+        public let resourceId: String?
+        /// The identifier of the cloud account that owns the resource. For Amazon Web Services resources, this is the Amazon Web Services account ID. For Azure resources, this is the Azure subscription ID.
+        public let resourceOwnerAccountId: String?
+        /// The identifier of the cloud organization that owns the resource. For Amazon Web Services resources, this is the Organizations ID. For Azure resources, this is the Azure tenant ID.
+        public let resourceOwnerOrgId: String?
+        /// The cloud provider where the resource exists. Valid values are AWS and Azure.
+        public let resourceProvider: String?
+        /// The native cloud region where the resource is located. For Amazon Web Services, this is an Amazon Web Services Region (for example, us-east-1). For Azure resources, this is the Azure region (for example, westus2).
+        public let resourceRegion: String?
+        /// The type of resource, for example AWS::EC2::Instance or AWS::Lambda::Function.
+        public let resourceType: String?
+
+        @inlinable
+        public init(accountId: String? = nil, region: String? = nil, resourceCloudPartition: String? = nil, resourceId: String? = nil, resourceOwnerAccountId: String? = nil, resourceOwnerOrgId: String? = nil, resourceProvider: String? = nil, resourceRegion: String? = nil, resourceType: String? = nil) {
+            self.accountId = accountId
+            self.region = region
+            self.resourceCloudPartition = resourceCloudPartition
+            self.resourceId = resourceId
+            self.resourceOwnerAccountId = resourceOwnerAccountId
+            self.resourceOwnerOrgId = resourceOwnerOrgId
+            self.resourceProvider = resourceProvider
+            self.resourceRegion = resourceRegion
+            self.resourceType = resourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case region = "Region"
+            case resourceCloudPartition = "ResourceCloudPartition"
+            case resourceId = "ResourceId"
+            case resourceOwnerAccountId = "ResourceOwnerAccountId"
+            case resourceOwnerOrgId = "ResourceOwnerOrgId"
+            case resourceProvider = "ResourceProvider"
+            case resourceRegion = "ResourceRegion"
+            case resourceType = "ResourceType"
+        }
+    }
+
+    public struct SoftwareResult: AWSDecodableShape {
+        /// The name of the software package.
+        public let packageName: String?
+        /// The type of the software package, for example operating-system, application, or library.
+        public let packageType: String?
+        /// The version of the software package.
+        public let packageVersion: String?
+        /// The number of resources that contain this software package. To list these resources, call GetSoftwareResourcesV2.
+        public let resourceCount: Int?
+
+        @inlinable
+        public init(packageName: String? = nil, packageType: String? = nil, packageVersion: String? = nil, resourceCount: Int? = nil) {
+            self.packageName = packageName
+            self.packageType = packageType
+            self.packageVersion = packageVersion
+            self.resourceCount = resourceCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case packageName = "PackageName"
+            case packageType = "PackageType"
+            case packageVersion = "PackageVersion"
+            case resourceCount = "ResourceCount"
+        }
+    }
+
+    public struct SoftwareScopes: AWSEncodableShape {
+        /// A list of Organizations scopes to include in the query results. Each entry in the list specifies an organization or organizational unit to include for the delegated administrator's account. If the list specifies multiple entries, the entries are combined using OR logic.
+        public let awsOrganizations: [AwsOrganizationScope]?
+
+        @inlinable
+        public init(awsOrganizations: [AwsOrganizationScope]? = nil) {
+            self.awsOrganizations = awsOrganizations
+        }
+
+        public func validate(name: String) throws {
+            try self.awsOrganizations?.forEach {
+                try $0.validate(name: "\(name).awsOrganizations[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsOrganizations = "AwsOrganizations"
+        }
+    }
+
+    public struct SoftwareStringFilter: AWSEncodableShape {
+        /// The name of the field.
+        public let fieldName: SoftwareStringField?
+        /// The string value and comparison operator to filter on. Supported comparisons are EQUALS, NOT_EQUALS, PREFIX, and PREFIX_NOT_EQUALS.
+        public let filter: StringFilter?
+
+        @inlinable
+        public init(fieldName: SoftwareStringField? = nil, filter: StringFilter? = nil) {
+            self.fieldName = fieldName
+            self.filter = filter
+        }
+
+        public func validate(name: String) throws {
+            try self.filter?.validate(name: "\(name).filter")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fieldName = "FieldName"
+            case filter = "Filter"
+        }
+    }
+
     public struct SortCriterion: AWSEncodableShape {
         /// The finding attribute used to sort findings.
         public let field: String?
@@ -31982,7 +33993,7 @@ extension SecurityHub {
         public let enabledByDefault: Bool?
         /// The name of the standard.
         public let name: String?
-        /// The cloud provider whose resources the standard evaluates. For example, AWS or Azure.
+        /// The cloud provider whose resources the standard evaluates. For example, AWS, Azure, or GCP.
         public let provider: StandardsProvider?
         /// The ARN of the standard.
         public let standardsArn: String?
@@ -32246,7 +34257,7 @@ extension SecurityHub {
     }
 
     public struct StandardsSubscription: AWSDecodableShape {
-        /// The cloud provider whose resources the standard evaluates. For example, AWS or Azure.
+        /// The cloud provider whose resources the standard evaluates. For example, AWS, Azure, or GCP.
         public let provider: StandardsProvider?
         /// The ARN of the standard.
         public let standardsArn: String?
@@ -32333,7 +34344,7 @@ extension SecurityHub {
     }
 
     public struct StartConfigurationPolicyAssociationResponse: AWSDecodableShape {
-        ///  The current status of the association between the specified target and the configuration.
+        ///  The current status of the association between the specified target and the configuration. Possible values are:     PENDING - The association is in progress.    SUCCESS - The association succeeded.    FAILED - The association failed. For details, see AssociationStatusMessage.    DISABLED - Central configuration is disabled because the organization is managed by Security Hub CSPM policies in Organizations.
         public let associationStatus: ConfigurationPolicyAssociationStatus?
         ///  An explanation for a FAILED value for AssociationStatus.
         public let associationStatusMessage: String?
@@ -32396,6 +34407,61 @@ extension SecurityHub {
 
     public struct StartConfigurationPolicyDisassociationResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct StartExportJobV2Request: AWSEncodableShape {
+        /// A unique identifier used to ensure idempotency.
+        public let clientToken: String?
+        /// The destination that Security Hub writes the export to. You must specify exactly one destination type. Currently, the only supported type is Amazon S3.
+        public let destination: ExportDestination?
+        /// An optional, user-provided name for the export job that helps you identify it in ListExportJobsV2 results. The value can be 1–256 characters. Alphanumeric characters, spaces, and the following ASCII characters are permitted: . _ , : ( ) / + -.
+        public let name: String?
+        /// Specifies what data to export and how to format it. You must specify exactly one output type. Currently, the only supported type is Findings.
+        public let outputConfiguration: ExportOutput?
+        /// Limits the export to findings from specific organizational units (OUs) or from the delegated administrator's organization. Only the delegated administrator account can use this parameter; other accounts that specify it receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator exports findings from all accounts across the entire organization, and other accounts export only their own findings. You can specify up to 10 entries in Scopes.AwsOrganizations. If you specify multiple entries, Security Hub combines them using OR logic.
+        public let scopes: ExportScopes?
+
+        @inlinable
+        public init(clientToken: String? = StartExportJobV2Request.idempotencyToken(), destination: ExportDestination? = nil, name: String? = nil, outputConfiguration: ExportOutput? = nil, scopes: ExportScopes? = nil) {
+            self.clientToken = clientToken
+            self.destination = destination
+            self.name = name
+            self.outputConfiguration = outputConfiguration
+            self.scopes = scopes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]{1,64}$")
+            try self.destination?.validate(name: "\(name).destination")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.outputConfiguration?.validate(name: "\(name).outputConfiguration")
+            try self.scopes?.validate(name: "\(name).scopes")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case destination = "Destination"
+            case name = "Name"
+            case outputConfiguration = "OutputConfiguration"
+            case scopes = "Scopes"
+        }
+    }
+
+    public struct StartExportJobV2Response: AWSDecodableShape {
+        /// The unique identifier of the export job that Security Hub started. Use this value with GetExportJobV2 or CancelExportJobV2.
+        public let exportJobId: String?
+
+        @inlinable
+        public init(exportJobId: String? = nil) {
+            self.exportJobId = exportJobId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case exportJobId = "ExportJobId"
+        }
     }
 
     public struct StatelessCustomActionDefinition: AWSEncodableShape & AWSDecodableShape {
@@ -32500,7 +34566,7 @@ extension SecurityHub {
     }
 
     public struct StringFilter: AWSEncodableShape & AWSDecodableShape {
-        /// The condition to apply to a string value when filtering Security Hub CSPM findings. To search for values that have the filter value, use one of the following comparison operators:   To search for values that include the filter value, use CONTAINS. For example, the filter Title CONTAINS CloudFront matches findings that have a Title that includes the string CloudFront.   To search for values that exactly match the filter value, use EQUALS. For example, the filter AwsAccountId EQUALS 123456789012 only matches findings that have an account ID of 123456789012.   To search for values that start with the filter value, use PREFIX. For example, the filter ResourceRegion PREFIX us matches findings that have a ResourceRegion that starts with us. A ResourceRegion that starts with a different value, such as af, ap, or ca, doesn't match.    CONTAINS, EQUALS, and PREFIX filters on the same field are joined by OR. A finding matches if it matches any one of those filters. For example, the filters Title CONTAINS CloudFront OR Title CONTAINS CloudWatch match a finding that includes either CloudFront, CloudWatch, or both strings in the title. To search for values that don’t have the filter value, use one of the following comparison operators:   To search for values that exclude the filter value, use NOT_CONTAINS. For example, the filter Title NOT_CONTAINS CloudFront matches findings that have a Title that excludes the string CloudFront.   To search for values other than the filter value, use NOT_EQUALS. For example, the filter AwsAccountId NOT_EQUALS 123456789012 only matches findings that have an account ID other than 123456789012.   To search for values that don't start with the filter value, use PREFIX_NOT_EQUALS. For example, the filter ResourceRegion PREFIX_NOT_EQUALS us matches findings with a ResourceRegion that starts with a value other than us.    NOT_CONTAINS, NOT_EQUALS, and PREFIX_NOT_EQUALS filters on the same field are joined by AND. A finding matches only if it matches all of those filters. For example, the filters Title NOT_CONTAINS CloudFront AND Title NOT_CONTAINS CloudWatch match a finding that excludes both CloudFront and CloudWatch in the title. You can’t have both a CONTAINS filter and a NOT_CONTAINS filter on the same field. Similarly, you can't provide both an EQUALS filter and a NOT_EQUALS or PREFIX_NOT_EQUALS filter on the same field. Combining filters in this way returns an error. CONTAINS filters can only be used with other CONTAINS filters. NOT_CONTAINS filters can only be used with other NOT_CONTAINS filters.  You can combine PREFIX filters with NOT_EQUALS or PREFIX_NOT_EQUALS filters for the same field. Security Hub CSPM first processes the PREFIX filters, and then the NOT_EQUALS or PREFIX_NOT_EQUALS filters. For example, for the following filters, Security Hub CSPM first identifies findings that have resource types that start with either AwsIam or AwsEc2. It then excludes findings that have a resource type of AwsIamPolicy and findings that have a resource type of AwsEc2NetworkInterface.    ResourceType PREFIX AwsIam     ResourceType PREFIX AwsEc2     ResourceType NOT_EQUALS AwsIamPolicy     ResourceType NOT_EQUALS AwsEc2NetworkInterface    The CONTAINS operator works with automation rules V1 and V2. The NOT_CONTAINS operator works only with automation rules V1. The CONTAINS_WORD operator works only in the GetFindingsV2, GetFindingStatisticsV2, GetResourcesV2, and GetResourcesStatisticsV2 APIs. For more information, see Automation rules in the Security Hub CSPM User Guide.
+        /// The condition to apply to a string value when filtering Security Hub CSPM findings. To search for values that have the filter value, use one of the following comparison operators:   To search for values that include the filter value, use CONTAINS. For example, the filter Title CONTAINS CloudFront matches findings that have a Title that includes the string CloudFront.   To search for values that contain a word matching the filter value, regardless of case, use CONTAINS_WORD. For example, the filter Title CONTAINS_WORD lambda matches a finding whose Title is GuardDuty Lambda Protection, because the Title contains the word Lambda. Including special characters in the filter value might produce unexpected search results.   To search for values that exactly match the filter value, use EQUALS. For example, the filter AwsAccountId EQUALS 123456789012 only matches findings that have an account ID of 123456789012.   To search for values that start with the filter value, use PREFIX. For example, the filter ResourceRegion PREFIX us matches findings that have a ResourceRegion that starts with us. A ResourceRegion that starts with a different value, such as af, ap, or ca, doesn't match.    CONTAINS, EQUALS, and PREFIX filters on the same field are joined by OR. A finding matches if it matches any one of those filters. For example, the filters Title CONTAINS CloudFront OR Title CONTAINS CloudWatch match a finding that includes either CloudFront, CloudWatch, or both strings in the title. To search for values that don’t have the filter value, use one of the following comparison operators:   To search for values that exclude the filter value, use NOT_CONTAINS. For example, the filter Title NOT_CONTAINS CloudFront matches findings that have a Title that excludes the string CloudFront.   To search for values other than the filter value, use NOT_EQUALS. For example, the filter AwsAccountId NOT_EQUALS 123456789012 only matches findings that have an account ID other than 123456789012.   To search for values that don't start with the filter value, use PREFIX_NOT_EQUALS. For example, the filter ResourceRegion PREFIX_NOT_EQUALS us matches findings with a ResourceRegion that starts with a value other than us.    NOT_CONTAINS, NOT_EQUALS, and PREFIX_NOT_EQUALS filters on the same field are joined by AND. A finding matches only if it matches all of those filters. For example, the filters Title NOT_CONTAINS CloudFront AND Title NOT_CONTAINS CloudWatch match a finding that excludes both CloudFront and CloudWatch in the title. You can’t have both a CONTAINS filter and a NOT_CONTAINS filter on the same field. Similarly, you can't provide both an EQUALS filter and a NOT_EQUALS or PREFIX_NOT_EQUALS filter on the same field. Combining filters in this way returns an error. CONTAINS filters can only be used with other CONTAINS filters. NOT_CONTAINS filters can only be used with other NOT_CONTAINS filters.  You can combine PREFIX filters with NOT_EQUALS or PREFIX_NOT_EQUALS filters for the same field. Security Hub CSPM first processes the PREFIX filters, and then the NOT_EQUALS or PREFIX_NOT_EQUALS filters. For example, for the following filters, Security Hub CSPM first identifies findings that have resource types that start with either AwsIam or AwsEc2. It then excludes findings that have a resource type of AwsIamPolicy and findings that have a resource type of AwsEc2NetworkInterface.    ResourceType PREFIX AwsIam     ResourceType PREFIX AwsEc2     ResourceType NOT_EQUALS AwsIamPolicy     ResourceType NOT_EQUALS AwsEc2NetworkInterface    The CONTAINS operator works with automation rules V1 and V2. The NOT_CONTAINS operator works only with automation rules V1. The CONTAINS_WORD operator works only in the GetFindingsV2, GetFindingStatisticsV2, GetResourcesV2, and GetResourcesStatisticsV2 APIs. For more information, see Automation rules in the Security Hub CSPM User Guide.
         public let comparison: StringFilterComparison?
         /// The string filter value. Filter values are case sensitive. For example, the product name for control-based findings is Security Hub CSPM. If you provide security hub as the filter value, there's no match.
         public let value: String?
@@ -33913,71 +35979,53 @@ extension SecurityHub {
         }
     }
 
-    public struct Criteria: AWSEncodableShape & AWSDecodableShape {
-        /// The filtering conditions that align with OCSF standards.
-        public let ocsfFindingCriteria: OcsfFindingFilters?
+    public struct ExportDestination: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Simple Storage Service (Amazon S3) bucket and Amazon Web Services Key Management Service (Amazon Web Services KMS) key that Security Hub uses to write the export.
+        public let s3: S3ExportDestination?
 
         @inlinable
-        public init(ocsfFindingCriteria: OcsfFindingFilters? = nil) {
-            self.ocsfFindingCriteria = ocsfFindingCriteria
+        public init(s3: S3ExportDestination? = nil) {
+            self.s3 = s3
         }
 
         public func validate(name: String) throws {
-            try self.ocsfFindingCriteria?.validate(name: "\(name).ocsfFindingCriteria")
+            try self.s3?.validate(name: "\(name).s3")
         }
 
         private enum CodingKeys: String, CodingKey {
-            case ocsfFindingCriteria = "OcsfFindingCriteria"
+            case s3 = "S3"
         }
     }
 
-    public struct CspmProviderConfiguration: AWSEncodableShape {
-        /// The Azure provider configuration.
-        public let azure: AzureProviderConfiguration?
+    public struct ExportOutput: AWSEncodableShape & AWSDecodableShape {
+        /// Configures an export of Security Hub findings, including the output format and any filters or selected fields.
+        public let findings: FindingsOutput?
 
         @inlinable
-        public init(azure: AzureProviderConfiguration? = nil) {
-            self.azure = azure
+        public init(findings: FindingsOutput? = nil) {
+            self.findings = findings
         }
 
         public func validate(name: String) throws {
-            try self.azure?.validate(name: "\(name).azure")
+            try self.findings?.validate(name: "\(name).findings")
         }
 
         private enum CodingKeys: String, CodingKey {
-            case azure = "Azure"
+            case findings = "Findings"
         }
     }
 
-    public struct CspmProviderDetail: AWSDecodableShape {
-        /// The Azure provider detail.
-        public let azure: AzureDetail?
+    public struct ExportOutputSummary: AWSDecodableShape {
+        /// The output configuration summary for a findings export.
+        public let findings: FindingsOutputSummary?
 
         @inlinable
-        public init(azure: AzureDetail? = nil) {
-            self.azure = azure
+        public init(findings: FindingsOutputSummary? = nil) {
+            self.findings = findings
         }
 
         private enum CodingKeys: String, CodingKey {
-            case azure = "Azure"
-        }
-    }
-
-    public struct CspmProviderUpdateConfiguration: AWSEncodableShape {
-        /// The Azure update configuration.
-        public let azure: AzureUpdateConfiguration?
-
-        @inlinable
-        public init(azure: AzureUpdateConfiguration? = nil) {
-            self.azure = azure
-        }
-
-        public func validate(name: String) throws {
-            try self.azure?.validate(name: "\(name).azure")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case azure = "Azure"
+            case findings = "Findings"
         }
     }
 
