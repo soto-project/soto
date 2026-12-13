@@ -42,6 +42,7 @@ extension AWSHTTPBody {
 /// Tests to check the formatting of various AWSHTTPRequest bodies
 @Suite("AWS Request formatting tests")
 struct AWSHTTPRequestTests {
+    @available(Soto 8.0, *)
     static let client = AWSClient(credentialProvider: TestEnvironment.credentialProvider, middleware: TestEnvironment.middlewares)
 
     /// test AWSHTTPRequest body is expected string
@@ -100,6 +101,7 @@ struct AWSHTTPRequestTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testS3PutBucketLifecycleConfigurationRequest() throws {
         let s3 = S3(client: Self.client)
         let expectedResult =
@@ -139,6 +141,7 @@ struct AWSHTTPRequestTests {
         )
     }
 
+    @available(Soto 8.0, *)
     @Test func testSNSCreateTopic() throws {
         let sns = SNS(client: Self.client)
         let expectedResult =
@@ -152,6 +155,7 @@ struct AWSHTTPRequestTests {
         try self.testAWSShapeRequest(config: sns.config, operation: "CreateTopic", path: "/", method: .post, input: request, expected: expectedResult)
     }
 
+    @available(Soto 8.0, *)
     @Test func testCloudFrontCreateDistribution() throws {
         let cloudFront = CloudFront(client: Self.client)
         let expectedResult =
@@ -183,6 +187,7 @@ struct AWSHTTPRequestTests {
         )
     }
 
+    @available(Soto 8.0, *)
     @Test func testEC2CreateImage() throws {
         let ec2 = EC2(client: Self.client)
         let expectedResult = "Action=CreateImage&InstanceId=i-123123&Name=TestInstance&Version=2016-11-15"
@@ -191,6 +196,7 @@ struct AWSHTTPRequestTests {
         try self.testAWSShapeRequest(config: ec2.config, operation: "CreateImage", path: "/", method: .post, input: request, expected: expectedResult)
     }
 
+    @available(Soto 8.0, *)
     @Test func testEC2CreateInstanceExportTask() throws {
         let ec2 = EC2(client: Self.client)
         let expectedResult =
@@ -208,6 +214,7 @@ struct AWSHTTPRequestTests {
         )
     }
 
+    @available(Soto 8.0, *)
     @Test func testIAMSimulateCustomPolicy() throws {
         let iam = IAM(client: Self.client)
         let expectedResult =
@@ -217,6 +224,7 @@ struct AWSHTTPRequestTests {
         try self.testAWSShapeRequest(config: iam.config, operation: "SimulateCustomPolicy", input: request, expected: expectedResult)
     }
 
+    @available(Soto 8.0, *)
     @Test func testRoute53ChangeResourceRecordSetsRequest() throws {
         let route53 = Route53(client: Self.client)
         let expectedResult = """
@@ -232,6 +240,7 @@ struct AWSHTTPRequestTests {
         try self.testAWSShapeRequest(config: route53.config, operation: "ChangeResourceRecordSets", input: request, expected: expectedResult)
     }
 
+    @available(Soto 8.0, *)
     @Test func testSESSendEmail() throws {
         let ses = SES(client: Self.client)
         let expectedResult =
@@ -245,6 +254,7 @@ struct AWSHTTPRequestTests {
 
     // VALIDATION TESTS
 
+    @available(Soto 8.0, *)
     @Test func testS3GetObjectAclValidate() {
         // string length
         let s3 = S3(client: Self.client)
@@ -252,6 +262,7 @@ struct AWSHTTPRequestTests {
         self.testAWSValidationFail(config: s3.config, operation: "GetObjectAcl", input: request)
     }
 
+    @available(Soto 8.0, *)
     @Test func testIAMAttachGroupPolicyValidate() {
         let iam = IAM(client: Self.client)
         // regular expression fail
@@ -265,6 +276,7 @@ struct AWSHTTPRequestTests {
         self.testAWSValidationSuccess(config: iam.config, operation: "AttachGroupPolicy", input: request3)
     }
 
+    @available(Soto 8.0, *)
     @Test func testCloudFrontListTagsForResourceValidate() {
         // arn regular expressions, expect arn:aws(-cn)?:cloudfront::[0-9]+:.*
         let cloudFront = CloudFront(client: Self.client)
@@ -278,6 +290,7 @@ struct AWSHTTPRequestTests {
         self.testAWSValidationSuccess(config: cloudFront.config, operation: "ListTagsForResource", input: successRequest)
     }
 
+    @available(Soto 8.0, *)
     @Test func testACMAddTagsToCertificateValidate() {
         // test validating array members
         let request = ACM.AddTagsToCertificateRequest(
@@ -288,6 +301,7 @@ struct AWSHTTPRequestTests {
         self.testAWSValidationFail(config: acm.config, operation: "AddTagsToCertificate", input: request)
     }
 
+    @available(Soto 8.0, *)
     @Test func testCloudFrontCreateDistributionValidate() {
         let trustedSigners = CloudFront.TrustedSigners(enabled: true, quantity: 2)
         let defaultCacheBehavior = CloudFront.DefaultCacheBehavior(

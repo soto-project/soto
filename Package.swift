@@ -16,16 +16,19 @@
 import PackageDescription
 
 let swiftSettings: [SwiftSetting] = [
-    .enableUpcomingFeature("NonisolatedNonsendingByDefault")
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+    // Minimum OS versions for the Soto API. Use `@available(Soto 8.0, *)` instead of
+    // repeating the version list.
+    .enableExperimentalFeature("AvailabilityMacro=Soto 8.0:macOS 15, iOS 18, tvOS 18, watchOS 11"),
 ]
 
 let package = Package(
     name: "soto",
     platforms: [
-        .macOS(.v15),
-        .iOS(.v18),
-        .tvOS(.v18),
-        .watchOS(.v11),
+        .macOS(.v13),
+        .iOS(.v16),
+        .tvOS(.v16),
+        .watchOS(.v9),
     ],
     products: [
         .library(name: "SotoACM", targets: ["SotoACM"]),

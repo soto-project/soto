@@ -4,7 +4,8 @@
 import PackageDescription
 
 let swiftSettings: [SwiftSetting] = [
-    .enableUpcomingFeature("NonisolatedNonsendingByDefault")
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+    .enableExperimentalFeature("AvailabilityMacro=Soto 8.0:macOS 15, iOS 18, tvOS 18, watchOS 11"),
 ]
 
 let package = Package(

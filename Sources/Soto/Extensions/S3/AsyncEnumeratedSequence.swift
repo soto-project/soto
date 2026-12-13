@@ -20,7 +20,6 @@
 ///
 /// To create an instance of `EnumeratedSequence`, call `enumerated()` on an
 /// AsyncSequence.
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 struct AsyncEnumeratedSequence<Base: AsyncSequence> {
     @usableFromInline
     let base: Base
@@ -31,7 +30,7 @@ struct AsyncEnumeratedSequence<Base: AsyncSequence> {
     }
 }
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(Soto 8.0, *)
 extension AsyncEnumeratedSequence: AsyncSequence {
     typealias Element = (Int, Base.Element)
 
@@ -61,10 +60,8 @@ extension AsyncEnumeratedSequence: AsyncSequence {
     }
 }
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension AsyncEnumeratedSequence: Sendable where Base: Sendable {}
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension AsyncSequence {
     /// Return an enumaterated AsyncSequence
     func enumerated() -> AsyncEnumeratedSequence<Self> { AsyncEnumeratedSequence(self) }

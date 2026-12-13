@@ -44,12 +44,14 @@ struct TimestreamWriteTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testCreateDeleteDatabase() async throws {
         let name = TestEnvironment.generateResourceName()
         let ts = TimestreamWrite(client: AWSClientTrait.client, region: .euwest1)
         try await self.testDatabase(name: name, ts: ts) { _ in }
     }
 
+    @available(Soto 8.0, *)
     @Test func testCreateTableAndWrite() async throws {
         let name = TestEnvironment.generateResourceName()
         let tableName = "\(name)-table"

@@ -59,6 +59,7 @@ extension STS {
         let client: AWSClient
         let sts: STS
 
+        @available(Soto 8.0, *)
         init(
             requestProvider: RequestProvider<STS.AssumeRoleRequest>,
             credentialProvider: CredentialProviderFactory,
@@ -90,6 +91,7 @@ extension STS {
         let client: AWSClient
         let sts: STS
 
+        @available(Soto 8.0, *)
         init(
             requestProvider: RequestProvider<STS.AssumeRoleWithSAMLRequest>,
             region: Region,
@@ -120,6 +122,7 @@ extension STS {
         let client: AWSClient
         let sts: STS
 
+        @available(Soto 8.0, *)
         init(
             requestProvider: RequestProvider<STS.AssumeRoleWithWebIdentityRequest>,
             region: Region,
@@ -149,6 +152,7 @@ extension STS {
     struct AssumeRoleWithWebIdentityTokenFileCredentialProvider: CredentialProvider {
         let webIdentityProvider: AssumeRoleWithWebIdentityCredentialProvider
 
+        @available(Soto 8.0, *)
         init?(region: Region, context: CredentialProviderFactory.Context, retryPolicy: any RetryPolicy) {
             guard let tokenFile = Environment["AWS_WEB_IDENTITY_TOKEN_FILE"] else { return nil }
             guard let roleArn = Environment["AWS_ROLE_ARN"] else { return nil }
@@ -202,6 +206,7 @@ extension STS {
         let client: AWSClient
         let sts: STS
 
+        @available(Soto 8.0, *)
         init(
             requestProvider: RequestProvider<STS.GetFederationTokenRequest>,
             credentialProvider: CredentialProviderFactory,
@@ -233,6 +238,7 @@ extension STS {
         let client: AWSClient
         let sts: STS
 
+        @available(Soto 8.0, *)
         init(
             requestProvider: RequestProvider<STS.GetSessionTokenRequest>,
             credentialProvider: CredentialProviderFactory,
@@ -269,6 +275,7 @@ extension CredentialProviderFactory {
     ///   - credentialProvider: Credential provider used in client that runs the AssumeRole operation
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
+    @available(Soto 8.0, *)
     public static func stsAssumeRole(
         request: STS.AssumeRoleRequest,
         credentialProvider: CredentialProviderFactory = .default,
@@ -296,6 +303,7 @@ extension CredentialProviderFactory {
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
     ///   - requestProvider: Function that returns an AssumeRole request struct
+    @available(Soto 8.0, *)
     public static func stsAssumeRole(
         credentialProvider: CredentialProviderFactory = .default,
         region: Region,
@@ -322,6 +330,7 @@ extension CredentialProviderFactory {
     ///   - request: AssumeRoleWithSAML request struct
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
+    @available(Soto 8.0, *)
     public static func stsSAML(
         request: STS.AssumeRoleWithSAMLRequest,
         region: Region,
@@ -346,6 +355,7 @@ extension CredentialProviderFactory {
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
     ///   - requestProvider: Function that returns an AssumeRoleWithSAML request struct
+    @available(Soto 8.0, *)
     public static func stsSAML(
         region: Region,
         retryPolicy: any RetryPolicy = .default,
@@ -370,6 +380,7 @@ extension CredentialProviderFactory {
     ///   - request: AssumeRoleWithWebIdentity request struct
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
+    @available(Soto 8.0, *)
     public static func stsWebIdentity(
         request: STS.AssumeRoleWithWebIdentityRequest,
         region: Region,
@@ -394,6 +405,7 @@ extension CredentialProviderFactory {
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
     ///   - requestProvider: Function that returns an AssumeRoleWithWebIdentity request struct
+    @available(Soto 8.0, *)
     public static func stsWebIdentity(
         region: Region,
         retryPolicy: any RetryPolicy = .default,
@@ -418,6 +430,7 @@ extension CredentialProviderFactory {
     /// - Parameters:
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
+    @available(Soto 8.0, *)
     public static func stsWebIdentityTokenFile(
         region: Region,
         retryPolicy: any RetryPolicy = .default
@@ -445,6 +458,7 @@ extension CredentialProviderFactory {
     ///   - credentialProvider: Credential provider used in client that runs the GetFederationToken operation
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
+    @available(Soto 8.0, *)
     public static func stsFederationToken(
         request: STS.GetFederationTokenRequest,
         credentialProvider: CredentialProviderFactory = .default,
@@ -472,6 +486,7 @@ extension CredentialProviderFactory {
     ///   - credentialProvider: Credential provider used in client that runs the GetSessionToken operation
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
+    @available(Soto 8.0, *)
     public static func stsSessionToken(
         request: STS.GetSessionTokenRequest,
         credentialProvider: CredentialProviderFactory = .default,
@@ -499,6 +514,7 @@ extension CredentialProviderFactory {
     ///   - region: Region to run request in
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
     ///   - requestProvider: Function that returns a SessionToken request structure
+    @available(Soto 8.0, *)
     public static func stsSessionToken(
         credentialProvider: CredentialProviderFactory = .default,
         region: Region,

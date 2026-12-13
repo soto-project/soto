@@ -70,6 +70,7 @@ extension SageMakerRuntimeHTTP2 {
         public init() {}
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct InvokeEndpointWithBidirectionalStreamInput: AWSEncodableShape {
         /// The request payload stream.
         public let body: AWSEventStream<RequestStreamEvent>
@@ -104,6 +105,7 @@ extension SageMakerRuntimeHTTP2 {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct InvokeEndpointWithBidirectionalStreamOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The response payload stream.

@@ -50,6 +50,7 @@ struct S3Tests {
 
     // MARK: TESTS
 
+    @available(Soto 8.0, *)
     @Test
     func testPutGetObject() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -60,6 +61,7 @@ struct S3Tests {
         )
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testPutGetObjectWithSpecialName() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -71,6 +73,7 @@ struct S3Tests {
         )
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testCopy() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -98,6 +101,7 @@ struct S3Tests {
         #expect(getResponse.lastModified != nil)
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testPutObjectChecksum() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -142,6 +146,7 @@ struct S3Tests {
     }
 
     /// test uploaded objects are returned in ListObjects
+    @available(Soto 8.0, *)
     @Test
     func testListObjects() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -162,6 +167,7 @@ struct S3Tests {
     }
 
     /// test 100-Complete header forces failed request to quit before uploading everything
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator does not reject the request before the body is sent"))
     func testPut100Complete() async throws {
         struct Verify100CompleteMiddleware: AWSMiddlewareProtocol {
@@ -199,6 +205,7 @@ struct S3Tests {
     }
 
     /// test disable 100-Complete header
+    @available(Soto 8.0, *)
     @Test
     func testDisable100Complete() async throws {
         struct Disable100CompleteError: Error {
@@ -229,6 +236,7 @@ struct S3Tests {
     }
 
     /// test lifecycle rules are uploaded and downloaded ok
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testLifecycleRule() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -258,6 +266,7 @@ struct S3Tests {
         )
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testMultipleUpload() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(120))
@@ -278,6 +287,7 @@ struct S3Tests {
     }
 
     /// testing decoding of values in xml attributes
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testGetAclRequestPayer() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -295,6 +305,7 @@ struct S3Tests {
         print(getACLResponse)
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testListPaginator() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -324,6 +335,7 @@ struct S3Tests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testStreamPutObject() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(120))
@@ -341,6 +353,7 @@ struct S3Tests {
     }
 
     /// testing Date format in response headers
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testMultipartAbortDate() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -368,6 +381,7 @@ struct S3Tests {
         .disabled(if: TestEnvironment.isUsingEmulator, "The emulator answers 403 to presigned URLs"),
         .s3Bucket
     )
+    @available(Soto 8.0, *)
     func testSignedURL() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
         let s3Url = URL(
@@ -405,6 +419,7 @@ struct S3Tests {
         #expect(byteBuffer == getBuffer)
     }
 
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The test checks real AWS hostnames"))
     func testDualStack() async throws {
         struct VerifyDualStackMiddleware: AWSMiddlewareProtocol {
@@ -432,6 +447,7 @@ struct S3Tests {
         )
     }
 
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The test checks real AWS hostnames"))
     func testFIPSEndpoints() async throws {
         struct VerifyFipsEndpointMiddleware: AWSMiddlewareProtocol {
@@ -463,6 +479,7 @@ struct S3Tests {
         .disabled(if: TestEnvironment.isUsingEmulator, "The test checks real AWS hostnames"),
         .s3Bucket
     )
+    @available(Soto 8.0, *)
     func testTransferAccelerated() async throws {
         struct VerifyTransferAccelerateMiddleware: AWSMiddlewareProtocol {
             func handle(
@@ -502,6 +519,7 @@ struct S3Tests {
         #expect(getResponse.lastModified != nil)
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testWaiters() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -517,6 +535,7 @@ struct S3Tests {
         try await s3.waitUntilObjectNotExists(.init(bucket: S3BucketTrait.name, key: filename))
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testError() async {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -532,6 +551,7 @@ struct S3Tests {
     }
 
     /// test S3 control host is prefixed with account id
+    @available(Soto 8.0, *)
     func testS3ControlPrefix() async throws {
         // don't actually want to make this API call so once I've checked the host is correct
         // I will throw an error in the request middleware
@@ -563,6 +583,7 @@ struct S3Tests {
             )
         )
     )
+    @available(Soto 8.0, *)
     func testS3Express() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
         try await testAsset {
@@ -593,6 +614,7 @@ struct S3Tests {
     }
 
     /// test S3 control host is prefixed with account id
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "S3 Control puts the account ID in the hostname"))
     func testS3AccessPoints() async throws {
         let sts = STS(client: AWSClientTrait.client, region: .useast1)
@@ -642,6 +664,7 @@ struct S3BucketTrait: TestScoping, SuiteTrait, TestTrait {
     }
 
     func provideScope(for test: Test, testCase: Test.Case?, performing function: @concurrent @Sendable () async throws -> Void) async throws {
+        guard #available(Soto 8.0, *) else { fatalError() }
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
         let name = self.bucketName ?? TestEnvironment.generateResourceName(test.name)
         let input = S3.CreateBucketRequest(bucket: name, createBucketConfiguration: self.createBucketConfiguration)

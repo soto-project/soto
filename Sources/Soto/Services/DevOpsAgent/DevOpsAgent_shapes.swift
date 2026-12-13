@@ -6738,6 +6738,7 @@ extension DevOpsAgent {
         }
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct SendMessageResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The stream of chat message events

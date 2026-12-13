@@ -222,6 +222,7 @@ extension S3 {
     ///     - progress: Callback that returns the progress of the upload. It is called after each part and is called with how
     ///         many bytes have been uploaded so far.
     /// - returns: Output from CompleteMultipartUpload.
+    @available(Soto 8.0, *)
     public func multipartUpload(
         _ input: CreateMultipartUploadRequest,
         partSize: Int = 5 * 1024 * 1024,
@@ -261,6 +262,7 @@ extension S3 {
     ///     - progress: Callback that returns the progress of the upload. It is called after each part is uploaded with a value between
     ///         0.0 and 1.0 indicating how far the upload is complete (1.0 meaning finished).
     /// - returns: The output from CompleteMultipartUploadOutput once the multipart upload has finished.
+    @available(Soto 8.0, *)
     public func multipartUpload(
         _ input: CreateMultipartUploadRequest,
         partSize: Int = 5 * 1024 * 1024,
@@ -303,6 +305,7 @@ extension S3 {
     ///   - progress: Callback that returns the progress of the upload. It is called after each part and is called with how
     ///         many bytes have been uploaded so far.
     /// - Returns: Output from CompleteMultipartUpload.
+    @available(Soto 8.0, *)
     public func resumeMultipartUpload(
         _ input: ResumeMultipartUploadRequest,
         partSize: Int = 5 * 1024 * 1024,
@@ -339,6 +342,7 @@ extension S3 {
     ///     - progress: Callback that returns the progress of the upload. It is called after each part is uploaded with a value
     ///         between 0.0 and 1.0 indicating how far the upload is complete (1.0 meaning finished).
     /// - returns: Output from CompleteMultipartUpload.
+    @available(Soto 8.0, *)
     public func resumeMultipartUpload(
         _ input: ResumeMultipartUploadRequest,
         partSize: Int = 5 * 1024 * 1024,
@@ -505,6 +509,7 @@ extension S3 {
     ///     - progress: Callback that returns the progress of the upload. It is called after each part and is called with how
     ///         many bytes have been uploaded so far.
     /// - returns: Output from CompleteMultipartUpload.
+    @available(Soto 8.0, *)
     public func multipartUpload<ByteBufferSequence: AsyncSequence>(
         _ input: CreateMultipartUploadRequest,
         partSize: Int = 5 * 1024 * 1024,
@@ -590,6 +595,7 @@ extension S3 {
     ///   - progress: Callback that returns the progress of the upload. It is called after each part and is called with how
     ///         many bytes have been uploaded so far.
     /// - Returns: Output from CompleteMultipartUpload.
+    @available(Soto 8.0, *)
     public func resumeMultipartUpload<ByteBufferSequence: AsyncSequence>(
         _ input: ResumeMultipartUploadRequest,
         partSize: Int = 5 * 1024 * 1024,
@@ -631,6 +637,7 @@ extension S3 {
     ///   - progress: Callback that returns the progress of the upload. It is called after each part and is called with how
     ///         many bytes have been uploaded so far.
     /// - Returns: Output from CompleteMultipartUpload.
+    @available(Soto 8.0, *)
     public func resumeMultipartUpload<PartsSequence: AsyncSequence>(
         _ input: ResumeMultipartUploadRequest,
         partSize: Int = 5 * 1024 * 1024,
@@ -714,6 +721,7 @@ extension S3 {
     ///   - logger: logger
     ///   - progress: Progress function updated with accumulated amount uploaded.
     /// - Returns: Array of completed parts
+    @available(Soto 8.0, *)
     func multipartUploadParts<PartSequence: AsyncSequence>(
         _ input: CreateMultipartUploadRequest,
         uploadId: String,

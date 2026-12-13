@@ -22,6 +22,7 @@ struct S3ExpressCredentialProvider: CredentialProvider {
     let bucket: String
     let ownsClient: Bool
 
+    @available(Soto 8.0, *)
     init(
         bucket: String,
         region: Region,
@@ -94,6 +95,7 @@ extension CredentialProviderFactory {
     /// )
     /// let s3 = S3(client: client, region: region)
     /// ```
+    @available(Soto 8.0, *)
     public static func s3Express(
         bucket: String,
         region: Region,
@@ -123,6 +125,7 @@ extension CredentialProviderFactory {
     /// )
     /// let s3 = S3(client: client, region: region)
     /// ```
+    @available(Soto 8.0, *)
     public static func s3Express(
         bucket: String,
         s3: S3
@@ -141,6 +144,7 @@ extension S3 {
     /// Create AWSClient and S3 service for accessing S3 express one directory bucket
     /// - Parameter bucket: bucket name
     /// - Returns: AWSClient and S3 service
+    @available(Soto 8.0, *)
     public func createS3ExpressClientAndService(bucket: String) -> (client: AWSClient, s3: S3) {
         let client = AWSClient(
             credentialProvider: .s3Express(bucket: bucket, s3: self),

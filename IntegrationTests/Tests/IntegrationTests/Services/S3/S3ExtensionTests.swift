@@ -31,6 +31,7 @@ struct S3ExtensionTests {
     static let randomBuffer = createRandomBuffer(size: 11 * 1024 * 1024)
 
     /// test bucket location is correctly returned.
+    @available(Soto 8.0, *)
     @Test
     func testGetBucketLocation() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -39,6 +40,7 @@ struct S3ExtensionTests {
     }
 
     /// test metadata is uploaded and downloaded ok
+    @available(Soto 8.0, *)
     @Test
     func testMetaData() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -56,6 +58,7 @@ struct S3ExtensionTests {
         #expect(getResponse.metadata?["first"] == "one")
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testMultipartUploadDownloadToFile() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(120))
@@ -75,6 +78,7 @@ struct S3ExtensionTests {
         try await NonBlockingFileIO(threadPool: .singleton).remove(path: filename)
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testMultipartDownloadFailure() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -94,6 +98,7 @@ struct S3ExtensionTests {
         try? await NonBlockingFileIO(threadPool: .singleton).remove(path: "download-failure")
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testMultipartUploadFile() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(120))
@@ -123,6 +128,7 @@ struct S3ExtensionTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testMultipartUploadBuffer() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(120))
@@ -144,6 +150,7 @@ struct S3ExtensionTests {
         #expect(responseBody == buffer)
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testResumeMultipartUpload() async throws {
         struct CancelError: Error {}
@@ -210,6 +217,7 @@ struct S3ExtensionTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testMultipartUploadEmpty() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(120))
@@ -222,6 +230,7 @@ struct S3ExtensionTests {
         #expect(responseBody.readableBytes == 0)  // Empty
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testMultipartUploadFailure() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
@@ -239,6 +248,7 @@ struct S3ExtensionTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test(.s3Bucket)
     func testMultipartCopy() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(300))
@@ -268,6 +278,7 @@ struct S3ExtensionTests {
         }
     }
 
+    @available(Soto 8.0, *)
     func testCopySourceBucketKeyExtraction() {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
         let values = s3.getBucketKeyVersion(from: "test-bucket/test-key/path")
@@ -282,6 +293,7 @@ struct S3ExtensionTests {
         #expect(values3?.versionId == "5")
     }
 
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator does not support SelectObjectContent"))
     func testSelectObjectContent() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(120))
@@ -342,6 +354,7 @@ struct S3ExtensionTests {
         }
     }
 
+    @available(Soto 8.0, *)
     func testS3VirtualAddressing(_ urlString: String, s3URL: String, config: AWSServiceConfig? = nil) async throws {
         let config = config ?? S3(client: AWSClientTrait.client, region: .useast1).config
 
@@ -362,6 +375,7 @@ struct S3ExtensionTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testS3VirtualAddressing() async throws {
         try await self.testS3VirtualAddressing("https://s3.us-east-1.amazonaws.com/bucket", s3URL: "https://bucket.s3.us-east-1.amazonaws.com/")
@@ -393,6 +407,7 @@ struct S3ExtensionTests {
         )
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testMD5Calculation() throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, options: .calculateMD5)
@@ -436,6 +451,7 @@ struct S3ExtensionTests {
             )
         )
     )
+    @available(Soto 8.0, *)
     func testGeneratePresignedPost() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, endpoint: "https://s3.us-east-1.amazonaws.com")
 
@@ -487,6 +503,7 @@ struct S3ExtensionTests {
         #expect(presignedPost.fields["Policy"] != nil)
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testGetSignature() async throws {
         // Based on the example here: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-post-example.html
@@ -518,6 +535,7 @@ struct S3ExtensionTests {
         try await client.shutdown()
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testGetPresignedPostCredential() async throws {
         // Based on the example here: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-post-example.html
@@ -553,6 +571,7 @@ struct S3ExtensionTests {
             )
         )
     )
+    @available(Soto 8.0, *)
     func testGeneratePresignedPostWithSessionToken() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
 

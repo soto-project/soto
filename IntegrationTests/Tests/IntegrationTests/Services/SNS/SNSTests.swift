@@ -35,12 +35,14 @@ struct SNSTests {
 
     // MARK: TESTS
 
+    @available(Soto 8.0, *)
     @Test func testCreateDelete() async throws {
         let sns = SNS(client: AWSClientTrait.client, region: .useast1)
         let name = TestEnvironment.generateResourceName()
         try await self.testTopic(name: name, sns: sns) { _ in }
     }
 
+    @available(Soto 8.0, *)
     @Test func testListTopics() async throws {
         let sns = SNS(client: AWSClientTrait.client, region: .useast1)
         let name = TestEnvironment.generateResourceName()
@@ -52,6 +54,7 @@ struct SNSTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testSetTopicAttributes() async throws {
         let sns = SNS(client: AWSClientTrait.client, region: .useast1)
@@ -69,6 +72,7 @@ struct SNSTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testError() async throws {
         let sns = SNS(client: AWSClientTrait.client, region: .useast1)
         let error = await #expect(throws: SNSErrorType.self) {

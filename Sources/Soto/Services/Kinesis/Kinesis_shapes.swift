@@ -3286,6 +3286,7 @@ extension Kinesis {
         }
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct SubscribeToShardOutput: AWSDecodableShape {
         /// The event stream that your consumer can use to read records from the shard.
         public let eventStream: AWSEventStream<SubscribeToShardEventStream>

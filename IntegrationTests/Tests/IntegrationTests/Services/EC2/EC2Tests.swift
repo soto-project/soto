@@ -21,6 +21,7 @@ import Testing
 
 @Suite(.awsClient())
 struct EC2Tests {
+    @available(Soto 8.0, *)
     @Test func testDescribeImages() async throws {
         let ec2 = EC2(client: AWSClientTrait.client, region: .useast1)
         let imageRequest = EC2.DescribeImagesRequest(
@@ -32,6 +33,7 @@ struct EC2Tests {
         _ = try await ec2.with(timeout: .seconds(120)).describeImages(imageRequest)
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testDescribeInstanceTypes() async throws {
         try await testAsset {
@@ -57,6 +59,7 @@ struct EC2Tests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testDualStack() async throws {
         let ec2 = EC2(client: AWSClientTrait.client, region: .euwest1, options: .useDualStackEndpoint)
         let imageRequest = EC2.DescribeImagesRequest(
@@ -68,6 +71,7 @@ struct EC2Tests {
         _ = try await ec2.with(timeout: .seconds(120)).describeImages(imageRequest)
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testError() async throws {
         let ec2 = EC2(client: AWSClientTrait.client, region: .useast1)

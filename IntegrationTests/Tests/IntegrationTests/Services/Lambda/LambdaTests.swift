@@ -115,6 +115,7 @@ struct LambdaTrait: TestScoping, SuiteTrait {
     }
 
     func provideScope(for test: Test, testCase: Test.Case?, performing function: @concurrent @Sendable () async throws -> Void) async throws {
+        guard #available(Soto 8.0, *) else { fatalError() }
         let lambda = Lambda(client: AWSClientTrait.client, region: .euwest1)
         let iam = IAM(client: AWSClientTrait.client)
 
@@ -144,6 +145,7 @@ struct LambdaTests {
 
     // MARK: TESTS
 
+    @available(Soto 8.0, *)
     @Test
     func testInvoke() async throws {
         let lambda = Lambda(client: AWSClientTrait.client, region: .euwest1)
@@ -159,6 +161,7 @@ struct LambdaTests {
         #expect(payload == "\"hello world\"")
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testInvokeWithEventStream() async throws {
         let lambda = Lambda(client: AWSClientTrait.client, region: .euwest1)
@@ -176,12 +179,14 @@ struct LambdaTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testListFunctions() async throws {
         let lambda = Lambda(client: AWSClientTrait.client, region: .euwest1)
         let functions = try await lambda.listFunctions(.init(maxItems: 100))
         #expect(functions.functions?.contains { $0.functionName == LambdaTrait.functionName } == true)
     }
 
+    @available(Soto 8.0, *)
     @Test func testError() async throws {
         let lambda = Lambda(client: AWSClientTrait.client, region: .euwest1)
         let error = await #expect(throws: LambdaErrorType.self) {

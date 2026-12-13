@@ -64,17 +64,20 @@ struct IAMTests {
 
     // MARK: TESTS
 
+    @available(Soto 8.0, *)
     @Test func testCreateDeleteUser() async throws {
         let username = TestEnvironment.generateResourceName()
         try await self.testUser(userName: username, iam: IAM(client: AWSClientTrait.client)) { _ in }
     }
 
+    @available(Soto 8.0, *)
     @Test func testFIPSEndpoint() async throws {
         let iam = IAM(client: AWSClientTrait.client, options: .useFipsEndpoint)
         let username = TestEnvironment.generateResourceName()
         try await self.testUser(userName: username, iam: iam) { _ in }
     }
 
+    @available(Soto 8.0, *)
     @Test func testSetGetPolicy() async throws {
         let iam = IAM(client: AWSClientTrait.client)
         // put a policy on the user
@@ -110,6 +113,7 @@ struct IAMTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testSimulatePolicy() async throws {
         let iam = IAM(client: AWSClientTrait.client)
@@ -132,6 +136,7 @@ struct IAMTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testUserTags() async throws {
         let iam = IAM(client: AWSClientTrait.client)
         let username = TestEnvironment.generateResourceName()
@@ -146,6 +151,7 @@ struct IAMTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testError() async throws {
         let iam = IAM(client: AWSClientTrait.client)

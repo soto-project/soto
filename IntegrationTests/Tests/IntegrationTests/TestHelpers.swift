@@ -38,6 +38,7 @@ enum TestEnvironment {
     /// Credentials for the service under test. The emulator checks request signatures. It writes the keys it
     /// accepts to `AWS_SHARED_CREDENTIALS_FILE`, or to `~/.aws/emulator/9297/emulator_credentials` by default.
     static var credentialProvider: CredentialProviderFactory {
+        guard #available(Soto 8.0, *) else { fatalError() }
         guard self.isUsingEmulator else { return .default }
         return .configFile(
             credentialsFilePath: Environment["AWS_SHARED_CREDENTIALS_FILE"] ?? "\(emulatorDirectory)/emulator_credentials",
@@ -119,6 +120,7 @@ struct AWSClientTrait: TestScoping, SuiteTrait, TestTrait {
 
     init(credentialProvider: CredentialProviderFactory = TestEnvironment.credentialProvider) {
         self.createClient = {
+            guard #available(Soto 8.0, *) else { fatalError() }
             var logger = Logger(label: $0)
             logger.logLevel = TestEnvironment.logLevel
             return AWSClient(

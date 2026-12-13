@@ -405,6 +405,7 @@ extension SageMakerRuntime {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct InvokeEndpointWithResponseStreamOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         public let body: AWSEventStream<ResponseStream>

@@ -36,6 +36,7 @@ struct SSMTests {
 
     // MARK: TESTS
 
+    @available(Soto 8.0, *)
     @Test func testGetParameter() async throws {
         let ssm = SSM(client: AWSClientTrait.client, region: .useast1)
         // parameter names cannot begin wih "aws"
@@ -49,6 +50,7 @@ struct SSMTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testGetParametersByPath() async throws {
         let ssm = SSM(client: AWSClientTrait.client, region: .useast1)
         let name = TestEnvironment.generateResourceName()
@@ -62,6 +64,7 @@ struct SSMTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testError() async throws {
         let ssm = SSM(client: AWSClientTrait.client, region: .useast1)

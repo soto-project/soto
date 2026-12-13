@@ -26,6 +26,7 @@ import Testing
     )
 )
 struct DynamoDBCodableTests {
+    @available(Soto 8.0, *)
     @Test func testCodablePutGet() async throws {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         struct TestObject: Codable, Equatable {
@@ -60,6 +61,7 @@ struct DynamoDBCodableTests {
         #expect(test == response.item)
     }
 
+    @available(Soto 8.0, *)
     @Test func testCodablePutGetWithISO8601Date() async throws {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         struct TestObject: Codable, Equatable {
@@ -81,6 +83,7 @@ struct DynamoDBCodableTests {
         #expect(test == response.item)
     }
 
+    @available(Soto 8.0, *)
     @Test func testCodableUpdate() async throws {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         struct TestObject: Codable, Equatable {
@@ -167,6 +170,7 @@ struct DynamoDBCodableTests {
         )
     )
     struct WithValueTable {
+        @available(Soto 8.0, *)
         @Test func testCodableQuery() async throws {
             let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
             struct TestObject: Codable, Equatable {
@@ -194,6 +198,7 @@ struct DynamoDBCodableTests {
             #expect(testItems[2] == response.items?[1])
         }
 
+        @available(Soto 8.0, *)
         @Test func testCodableQueryPaginator() async throws {
             let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
             struct TestObject: Codable, Equatable {
@@ -228,6 +233,7 @@ struct DynamoDBCodableTests {
             #expect(testItems[4] == results[3])
         }
 
+        @available(Soto 8.0, *)
         @Test func testCodableScan() async throws {
             let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
             struct TestObject: Codable, Equatable {
