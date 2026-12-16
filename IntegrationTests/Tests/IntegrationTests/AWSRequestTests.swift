@@ -282,11 +282,11 @@ struct AWSHTTPRequestTests {
         let cloudFront = CloudFront(client: Self.client)
         let request = CloudFront.ListTagsForResourceRequest(resource: "test")
         self.testAWSValidationFail(config: cloudFront.config, operation: "ListTagsForResource", input: request)
-        let request2 = CloudFront.ListTagsForResourceRequest(resource: "arn:aws::58979345:test")
+        let request2 = CloudFront.ListTagsForResourceRequest(resource: "arn:aws::123456789012:test")
         self.testAWSValidationFail(config: cloudFront.config, operation: "ListTagsForResource", input: request2)
-        let request3 = CloudFront.ListTagsForResourceRequest(resource: "arn:aws:cloudfront::58979345")
+        let request3 = CloudFront.ListTagsForResourceRequest(resource: "arn:aws:cloudfront::123456789012")
         self.testAWSValidationFail(config: cloudFront.config, operation: "ListTagsForResource", input: request3)
-        let successRequest = CloudFront.ListTagsForResourceRequest(resource: "arn:aws:cloudfront::58979345:test")
+        let successRequest = CloudFront.ListTagsForResourceRequest(resource: "arn:aws:cloudfront::123456789012:test")
         self.testAWSValidationSuccess(config: cloudFront.config, operation: "ListTagsForResource", input: successRequest)
     }
 
