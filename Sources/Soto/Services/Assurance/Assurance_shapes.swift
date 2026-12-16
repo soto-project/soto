@@ -1588,6 +1588,7 @@ extension Assurance {
 
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct ChatOutput: AWSDecodableShape {
+        public static let _options: AWSShapeOptions = [.rawPayload, .eventStreamInitialResponse]
         /// The stream of chat events returned by the agent.
         public let eventStream: AWSEventStream<ChatEventStream>
         /// The updated sequence number for this session. Pass this value as expectedSequenceNumber on your next call.
@@ -1603,8 +1604,8 @@ extension Assurance {
         }
 
         public init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            self.eventStream = try container.decode(AWSEventStream<ChatEventStream>.self)
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.eventStream = try AWSEventStream<ChatEventStream>(from: decoder)
             self.sequenceNumber = try container.decode(Int64.self, forKey: .sequenceNumber)
             self.sessionId = try container.decode(String.self, forKey: .sessionId)
         }

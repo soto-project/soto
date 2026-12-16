@@ -4504,6 +4504,7 @@ extension CloudWatchLogs {
 
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct GetLogObjectResponse: AWSDecodableShape {
+        public static let _options: AWSShapeOptions = [.rawPayload, .eventStreamInitialResponse]
         /// A stream of structured log data returned by the GetLogObject operation. This stream contains log events with their associated metadata and extracted fields.
         public let fieldStream: AWSEventStream<GetLogObjectResponseStream>?
 
@@ -4513,8 +4514,7 @@ extension CloudWatchLogs {
         }
 
         public init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            self.fieldStream = try container.decode(AWSEventStream<GetLogObjectResponseStream>.self)
+            self.fieldStream = try AWSEventStream<GetLogObjectResponseStream>(from: decoder)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -8605,6 +8605,7 @@ extension CloudWatchLogs {
 
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct StartLiveTailResponse: AWSDecodableShape {
+        public static let _options: AWSShapeOptions = [.rawPayload, .eventStreamInitialResponse]
         /// An object that includes the stream returned by your request. It can include both log events and exceptions.
         public let responseStream: AWSEventStream<StartLiveTailResponseStream>?
 
@@ -8614,8 +8615,7 @@ extension CloudWatchLogs {
         }
 
         public init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            self.responseStream = try container.decode(AWSEventStream<StartLiveTailResponseStream>.self)
+            self.responseStream = try AWSEventStream<StartLiveTailResponseStream>(from: decoder)
         }
 
         private enum CodingKeys: CodingKey {}

@@ -1658,6 +1658,7 @@ extension Context {
 
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct AgenticRetrieveStreamResponse: AWSDecodableShape {
+        public static let _options: AWSShapeOptions = [.rawPayload, .eventStreamInitialResponse]
         /// The events of the retrieval, in order: progress events while the agent context is searched, chunks of the answer as it is written, and a final result with the answer and the retrieved context. An error event ends the stream.
         public let stream: AWSEventStream<AgenticRetrieveStreamOutput>
 
@@ -1667,8 +1668,7 @@ extension Context {
         }
 
         public init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            self.stream = try container.decode(AWSEventStream<AgenticRetrieveStreamOutput>.self)
+            self.stream = try AWSEventStream<AgenticRetrieveStreamOutput>(from: decoder)
         }
 
         private enum CodingKeys: CodingKey {}

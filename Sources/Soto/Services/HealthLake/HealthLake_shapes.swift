@@ -2863,7 +2863,7 @@ extension HealthLake {
 
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct UpdateProfileWithAgentResponse: AWSDecodableShape {
-        public static let _options: AWSShapeOptions = [.rawPayload]
+        public static let _options: AWSShapeOptions = [.eventStreamInitialResponse, .rawPayload]
         /// The streaming response from the agent.
         public let agentResponse: AWSEventStream<AgentOutputMessageStream>
 
@@ -2873,8 +2873,7 @@ extension HealthLake {
         }
 
         public init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            self.agentResponse = try container.decode(AWSEventStream<AgentOutputMessageStream>.self)
+            self.agentResponse = try AWSEventStream<AgentOutputMessageStream>(from: decoder)
         }
 
         private enum CodingKeys: CodingKey {}

@@ -4133,6 +4133,7 @@ extension Kinesis {
 
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct SubscribeToShardOutput: AWSDecodableShape {
+        public static let _options: AWSShapeOptions = [.rawPayload, .eventStreamInitialResponse]
         /// The event stream that your consumer can use to read records from the shard.
         public let eventStream: AWSEventStream<SubscribeToShardEventStream>
 
@@ -4142,8 +4143,7 @@ extension Kinesis {
         }
 
         public init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            self.eventStream = try container.decode(AWSEventStream<SubscribeToShardEventStream>.self)
+            self.eventStream = try AWSEventStream<SubscribeToShardEventStream>(from: decoder)
         }
 
         private enum CodingKeys: CodingKey {}
