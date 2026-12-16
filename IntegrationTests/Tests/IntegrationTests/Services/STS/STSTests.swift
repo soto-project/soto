@@ -117,6 +117,11 @@ struct STSTests {
             )
             _ = try await sts.assumeRoleWithWebIdentity(request, logger: TestEnvironment.logger)
         }
-        #expect(error?.error == .invalidIdentityTokenException)
+        switch error?.error {
+        case .invalidIdentityTokenException:
+            break
+        default:
+            Issue.record("Expected invalidIdentityTokenException, got \(String(describing: error?.error))")
+        }
     }
 }
